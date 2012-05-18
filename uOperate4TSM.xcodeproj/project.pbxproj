@@ -1,0 +1,264 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
+		01BBAAA6156646BD007C0154 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
+		01BBAAA8156646BD007C0154 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA7156646BD007C0154 /* CoreGraphics.framework */; };
+		01BBAAAE156646BD007C0154 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 01BBAAAC156646BD007C0154 /* InfoPlist.strings */; };
+		01BBAAB0156646BD007C0154 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAAF156646BD007C0154 /* main.m */; };
+		01BBAAB4156646BD007C0154 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAB3156646BD007C0154 /* AppDelegate.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		01BBAA9F156646BD007C0154 /* uOperate4TSM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = uOperate4TSM.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		01BBAAA3156646BD007C0154 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		01BBAAA5156646BD007C0154 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		01BBAAA7156646BD007C0154 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		01BBAAAB156646BD007C0154 /* uOperate4TSM-Info.plist */ = {isa = PBXFileReference; path = "uOperate4TSM-Info.plist"; sourceTree = "<group>"; };
+		01BBAAAD156646BD007C0154 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		01BBAAAF156646BD007C0154 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		01BBAAB1156646BD007C0154 /* uOperate4TSM-Prefix.pch */ = {isa = PBXFileReference; path = "uOperate4TSM-Prefix.pch"; sourceTree = "<group>"; };
+		01BBAAB2156646BD007C0154 /* AppDelegate.h */ = {isa = PBXFileReference; path = AppDelegate.h; sourceTree = "<group>"; };
+		01BBAAB3156646BD007C0154 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		01BBAA9C156646BD007C0154 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */,
+				01BBAAA6156646BD007C0154 /* Foundation.framework in Frameworks */,
+				01BBAAA8156646BD007C0154 /* CoreGraphics.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		01BBAA94156646BD007C0154 = {
+			isa = PBXGroup;
+			children = (
+				01BBAAA9156646BD007C0154 /* uOperate4TSM */,
+				01BBAAA2156646BD007C0154 /* Frameworks */,
+				01BBAAA0156646BD007C0154 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		01BBAAA0156646BD007C0154 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				01BBAA9F156646BD007C0154 /* uOperate4TSM.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		01BBAAA2156646BD007C0154 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				01BBAAA3156646BD007C0154 /* UIKit.framework */,
+				01BBAAA5156646BD007C0154 /* Foundation.framework */,
+				01BBAAA7156646BD007C0154 /* CoreGraphics.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		01BBAAA9156646BD007C0154 /* uOperate4TSM */ = {
+			isa = PBXGroup;
+			children = (
+				01BBAAB2156646BD007C0154 /* AppDelegate.h */,
+				01BBAAB3156646BD007C0154 /* AppDelegate.m */,
+				01BBAAAA156646BD007C0154 /* Supporting Files */,
+			);
+			path = uOperate4TSM;
+			sourceTree = "<group>";
+		};
+		01BBAAAA156646BD007C0154 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				01BBAAAB156646BD007C0154 /* uOperate4TSM-Info.plist */,
+				01BBAAAC156646BD007C0154 /* InfoPlist.strings */,
+				01BBAAAF156646BD007C0154 /* main.m */,
+				01BBAAB1156646BD007C0154 /* uOperate4TSM-Prefix.pch */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		01BBAA9E156646BD007C0154 /* uOperate4TSM */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01BBAAB7156646BD007C0154 /* Build configuration list for PBXNativeTarget "uOperate4TSM" */;
+			buildPhases = (
+				01BBAA9B156646BD007C0154 /* Sources */,
+				01BBAA9C156646BD007C0154 /* Frameworks */,
+				01BBAA9D156646BD007C0154 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = uOperate4TSM;
+			productName = uOperate4TSM;
+			productReference = 01BBAA9F156646BD007C0154 /* uOperate4TSM.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		01BBAA96156646BD007C0154 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0430;
+				ORGANIZATIONNAME = "UrwTec GmbH";
+			};
+			buildConfigurationList = 01BBAA99156646BD007C0154 /* Build configuration list for PBXProject "uOperate4TSM" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = 01BBAA94156646BD007C0154;
+			productRefGroup = 01BBAAA0156646BD007C0154 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				01BBAA9E156646BD007C0154 /* uOperate4TSM */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		01BBAA9D156646BD007C0154 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01BBAAAE156646BD007C0154 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		01BBAA9B156646BD007C0154 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01BBAAB0156646BD007C0154 /* main.m in Sources */,
+				01BBAAB4156646BD007C0154 /* AppDelegate.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		01BBAAAC156646BD007C0154 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				01BBAAAD156646BD007C0154 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		01BBAAB5156646BD007C0154 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		01BBAAB6156646BD007C0154 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
+				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		01BBAAB8156646BD007C0154 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "uOperate4TSM/uOperate4TSM-Prefix.pch";
+				INFOPLIST_FILE = "uOperate4TSM/uOperate4TSM-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		01BBAAB9156646BD007C0154 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "uOperate4TSM/uOperate4TSM-Prefix.pch";
+				INFOPLIST_FILE = "uOperate4TSM/uOperate4TSM-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		01BBAA99156646BD007C0154 /* Build configuration list for PBXProject "uOperate4TSM" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01BBAAB5156646BD007C0154 /* Debug */,
+				01BBAAB6156646BD007C0154 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		01BBAAB7156646BD007C0154 /* Build configuration list for PBXNativeTarget "uOperate4TSM" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01BBAAB8156646BD007C0154 /* Debug */,
+				01BBAAB9156646BD007C0154 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 01BBAA96156646BD007C0154 /* Project object */;
+}
