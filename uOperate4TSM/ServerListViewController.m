@@ -94,28 +94,6 @@
     [[self tableView] reloadData];
 }
 
-- (void)transferBarButtonToViewController:(UIViewController *)vc {
-    // Get the navigation controller in the detail spot of the split view controller 
-    UINavigationController *nvc = [[[self splitViewController] viewControllers] 
-                                   objectAtIndex:1];
-    
-    // Get the root view controller out of that nav controller
-    UIViewController *currentVC = [[nvc viewControllers] objectAtIndex:0];
-    
-    // If it's the same view controller, let's not do anything
-    if (vc == currentVC)
-        return;
-    
-    // Get that view controller's navigation item 
-    UINavigationItem *currentVCItem = [currentVC navigationItem];
-    
-    // Tell new view controller to use left bar button item of current nav item 
-    [[vc navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
-    
-    // Remove the bar button item from the current view controller's nav item
-    [currentVCItem setLeftBarButtonItem:nil];
-}
-
 #pragma mark - View functions
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -179,7 +157,6 @@
         [[self navigationController] pushViewController:menuController animated:YES];
         [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
     }else {
-        [self transferBarButtonToViewController:menuController];
         UINavigationController *nav = 
         [[UINavigationController alloc] initWithRootViewController:menuController];
         NSArray *vcs = [NSArray arrayWithObjects:[self navigationController], nav, nil];        
