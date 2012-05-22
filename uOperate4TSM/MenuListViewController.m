@@ -31,6 +31,14 @@
     return self;
 }
 
+- (id)init {
+    return [self initWithMainMenu:[[MainMenu alloc]init] andStyle:UITableViewStyleGrouped];
+}
+
+- (id)initWithStyle:(UITableViewStyle)style {
+    return [self init];
+}
+
 - (void)setMainMenu:(MainMenu *)mainMenu {
     _mainMenu = mainMenu;
     [[self tableView] reloadData];

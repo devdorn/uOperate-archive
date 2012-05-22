@@ -19,7 +19,7 @@
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
     // Override point for customization after application launch.
     
-    ServerListViewController *slvc = [[ServerListViewController alloc] initWithStyle:UITableViewStylePlain];
+    ServerListViewController *slvc = [[ServerListViewController alloc] init];
     EmptyViewController *evc = [[EmptyViewController alloc] init];
     [evc setTitle:@"Operational Panel"];
     

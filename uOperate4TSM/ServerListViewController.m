@@ -16,9 +16,9 @@
 
 #pragma mark - Initializer
 
-- (id)initWithStyle:(UITableViewStyle)style
+- (id)init
 {
-    self = [super initWithStyle:style];
+    self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
         [self setTitle:@"TSM Server"];
 
@@ -29,14 +29,15 @@
     return self;
 }
 
+- (id)initWithStyle:(UITableViewStyle)style {
+    return [self init];
+}
+
+
 - (void)initNavigationBar {
     
     // Edit button
-    UIBarButtonItem *editButton = [[UIBarButtonItem alloc] 
-                                   initWithBarButtonSystemItem:UIBarButtonSystemItemEdit 
-                                   target:self 
-                                   action:@selector(editServerList:)];        
-    [[self navigationItem] setLeftBarButtonItem:editButton];
+    [[self navigationItem] setLeftBarButtonItem:[self editButtonItem]];
     
     // Add Button
     UIBarButtonItem *addButton = [[UIBarButtonItem alloc] 
@@ -83,10 +84,6 @@
 
 - (void)showNewServerList:(id)sender {
     NSLog(@"%@", NSStringFromSelector(_cmd));    
-}
-
-- (void)editServerList:(id)sender {
-    NSLog(@"%@", NSStringFromSelector(_cmd));
 }
 
 - (void)fetchEntries {
