@@ -58,16 +58,18 @@
                                             andViewControllerClassName:[operation objectForKey:@"ViewController"]];
             [menuOperations addObject:menuOperation];
         }
-        
-        MenuGroup *menuGroup = [[MenuGroup alloc] 
-                                initWithIdentifier:groupIdentifier 
-                                title:[group objectForKey:@"Title"] 
-                                sortOrder:[[group objectForKey:@"SortOrder"] floatValue] 
-                                andMenuOperations:menuOperations];
-     
-        [menuItems addObject:menuGroup];
+
+        if ([menuOperations count] > 0) {        
+            MenuGroup *menuGroup = [[MenuGroup alloc] 
+                                    initWithIdentifier:groupIdentifier 
+                                    title:[group objectForKey:@"Title"] 
+                                    sortOrder:[[group objectForKey:@"SortOrder"] floatValue] 
+                                    andMenuOperations:menuOperations];
+         
+            [menuItems addObject:menuGroup];
+        }
     }
-    
+  
     return menuItems;
 }
 
