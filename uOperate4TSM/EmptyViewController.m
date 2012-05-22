@@ -1,0 +1,46 @@
+//
+//  EmptyViewController.m
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 21.05.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import "EmptyViewController.h"
+
+@implementation EmptyViewController
+
+- (void)loadView {
+    CGRect screenFrame = [[UIScreen mainScreen] applicationFrame];
+    UIView *view = [[UIView alloc] initWithFrame:screenFrame];
+    [view setBackgroundColor:[UIColor whiteColor]];
+    
+    [self setView:view];
+}
+
+#pragma mark - UISplitViewDelegate
+
+- (void)splitViewController:(UISplitViewController *)svc 
+     willHideViewController:(UIViewController *)aViewController 
+          withBarButtonItem:(UIBarButtonItem *)barButtonItem 
+       forPopoverController:(UIPopoverController *)pc {
+    [barButtonItem setTitle:@"TSM Server"];
+    [[self navigationItem] setLeftBarButtonItem:barButtonItem];
+}
+
+- (void)splitViewController:(UISplitViewController *)svc 
+     willShowViewController:(UIViewController *)aViewController 
+  invalidatingBarButtonItem:(UIBarButtonItem *)barButtonItem {
+    if (barButtonItem == [[self navigationItem] leftBarButtonItem]) {
+        [[self navigationItem] setLeftBarButtonItem:nil];
+    }
+}
+
+- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+        return YES;
+    }
+    return interfaceOrientation == UIInterfaceOrientationPortrait;    
+}
+
+@end

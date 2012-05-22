@@ -1,0 +1,38 @@
+//
+//  Server.m
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 18.05.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import "Server.h"
+
+@implementation Server
+@synthesize serverName = _serverName;
+@synthesize hostName = _hostName;
+@synthesize roles = _roles;
+@synthesize status  = _status;
+
+
++ (NSString *)serverRoleToString:(ServerRole)serverRole {
+    NSString *result = nil;
+    
+    switch(serverRole) {
+        case ServerRoleConfigurationManager:
+            result = @"CM"; // @"Configuration Manager";
+            break;
+        case ServerRoleEventServer:
+            result = @"ES"; //@"Event Server";
+            break;
+        case ServerRoleLibraryManager:
+            result = @"LM"; //@"Library Manager";
+            break;
+        default:
+            [NSException raise:NSGenericException format:@"Unexpected ServerRole."];
+    }
+    
+    return result;
+}
+
+@end

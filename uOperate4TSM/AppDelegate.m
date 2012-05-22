@@ -7,6 +7,8 @@
 //
 
 #import "AppDelegate.h"
+#import "ServerListViewController.h"
+#import "EmptyViewController.h"
 
 @implementation AppDelegate
 
@@ -16,6 +18,27 @@
 {
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
     // Override point for customization after application launch.
+    
+    ServerListViewController *slvc = [[ServerListViewController alloc] initWithStyle:UITableViewStylePlain];
+    EmptyViewController *evc = [[EmptyViewController alloc] init];
+    [evc setTitle:@"Operational Panel"];
+    
+    UINavigationController *masterNav = [[UINavigationController alloc] initWithRootViewController:slvc];
+    
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+        UINavigationController *detailNav = [[UINavigationController alloc] initWithRootViewController:evc];
+        
+        NSArray *vcs = [NSArray arrayWithObjects:masterNav, detailNav, nil];
+        
+        UISplitViewController *svc = [[UISplitViewController alloc] init];
+        [svc setDelegate:evc];
+        [svc setViewControllers:vcs];
+        [[self window] setRootViewController:svc];   
+        [application setStatusBarOrientation:UIInterfaceOrientationLandscapeLeft animated:NO];
+    }else {
+        [[self window] setRootViewController:masterNav];   
+    }
+    
     self.window.backgroundColor = [UIColor whiteColor];
     [self.window makeKeyAndVisible];
     return YES;

@@ -7,25 +7,60 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0136C837156A47B80085118A /* MenuGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C836156A47B80085118A /* MenuGroup.m */; };
+		0136C83A156A49010085118A /* MainMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C839156A49010085118A /* MainMenu.m */; };
+		0136C83F156A682D0085118A /* DriveListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C83E156A682D0085118A /* DriveListViewController.m */; };
+		0136C842156A7BC00085118A /* EmptyViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C841156A7BC00085118A /* EmptyViewController.m */; };
+		0136C85A156AB6A60085118A /* MainMenu.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0136C859156AB6A60085118A /* MainMenu.plist */; };
 		01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
 		01BBAAA6156646BD007C0154 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
 		01BBAAA8156646BD007C0154 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA7156646BD007C0154 /* CoreGraphics.framework */; };
 		01BBAAAE156646BD007C0154 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 01BBAAAC156646BD007C0154 /* InfoPlist.strings */; };
 		01BBAAB0156646BD007C0154 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAAF156646BD007C0154 /* main.m */; };
 		01BBAAB4156646BD007C0154 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAB3156646BD007C0154 /* AppDelegate.m */; };
+		01BBAAC1156648D3007C0154 /* OperationalStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAC0156648D3007C0154 /* OperationalStore.m */; };
+		01BBAAC41566496E007C0154 /* Server.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAC31566496E007C0154 /* Server.m */; };
+		01BBAACB15665CA1007C0154 /* ServerListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAACA15665CA1007C0154 /* ServerListViewController.m */; };
+		01BBAAD0156666FE007C0154 /* MenuListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAACF156666FE007C0154 /* MenuListViewController.m */; };
+		01BBAAEB156680AD007C0154 /* server-status-1.png in Resources */ = {isa = PBXBuildFile; fileRef = 01BBAAE51566806A007C0154 /* server-status-1.png */; };
+		01BBAAEC156680AD007C0154 /* server-status-0.png in Resources */ = {isa = PBXBuildFile; fileRef = 01BBAAE61566806A007C0154 /* server-status-0.png */; };
+		01BBAAED156680AD007C0154 /* server-status-2.png in Resources */ = {isa = PBXBuildFile; fileRef = 01BBAAE71566806A007C0154 /* server-status-2.png */; };
+		01BBAAF0156A4379007C0154 /* MenuOperation.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAEF156A4379007C0154 /* MenuOperation.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
+		0136C838156A49010085118A /* MainMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MainMenu.h; sourceTree = "<group>"; };
+		0136C839156A49010085118A /* MainMenu.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MainMenu.m; sourceTree = "<group>"; };
+		0136C83D156A682D0085118A /* DriveListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DriveListViewController.h; sourceTree = "<group>"; };
+		0136C83E156A682D0085118A /* DriveListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DriveListViewController.m; sourceTree = "<group>"; };
+		0136C840156A7BC00085118A /* EmptyViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EmptyViewController.h; sourceTree = "<group>"; };
+		0136C841156A7BC00085118A /* EmptyViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EmptyViewController.m; sourceTree = "<group>"; };
+		0136C84B156A88E60085118A /* MenuGroup.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MenuGroup.h; sourceTree = "<group>"; };
+		0136C859156AB6A60085118A /* MainMenu.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = MainMenu.plist; sourceTree = "<group>"; };
 		01BBAA9F156646BD007C0154 /* uOperate4TSM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = uOperate4TSM.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		01BBAAA3156646BD007C0154 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		01BBAAA5156646BD007C0154 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		01BBAAA7156646BD007C0154 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
-		01BBAAAB156646BD007C0154 /* uOperate4TSM-Info.plist */ = {isa = PBXFileReference; path = "uOperate4TSM-Info.plist"; sourceTree = "<group>"; };
+		01BBAAAB156646BD007C0154 /* uOperate4TSM-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "uOperate4TSM-Info.plist"; sourceTree = "<group>"; };
 		01BBAAAD156646BD007C0154 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		01BBAAAF156646BD007C0154 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
-		01BBAAB1156646BD007C0154 /* uOperate4TSM-Prefix.pch */ = {isa = PBXFileReference; path = "uOperate4TSM-Prefix.pch"; sourceTree = "<group>"; };
-		01BBAAB2156646BD007C0154 /* AppDelegate.h */ = {isa = PBXFileReference; path = AppDelegate.h; sourceTree = "<group>"; };
+		01BBAAB1156646BD007C0154 /* uOperate4TSM-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "uOperate4TSM-Prefix.pch"; sourceTree = "<group>"; };
+		01BBAAB2156646BD007C0154 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		01BBAAB3156646BD007C0154 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		01BBAABF156648D3007C0154 /* OperationalStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationalStore.h; sourceTree = "<group>"; };
+		01BBAAC0156648D3007C0154 /* OperationalStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationalStore.m; sourceTree = "<group>"; };
+		01BBAAC21566496E007C0154 /* Server.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Server.h; sourceTree = "<group>"; };
+		01BBAAC31566496E007C0154 /* Server.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Server.m; sourceTree = "<group>"; };
+		01BBAAC915665CA1007C0154 /* ServerListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerListViewController.h; sourceTree = "<group>"; };
+		01BBAACA15665CA1007C0154 /* ServerListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerListViewController.m; sourceTree = "<group>"; };
+		01BBAACE156666FE007C0154 /* MenuListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MenuListViewController.h; sourceTree = "<group>"; };
+		01BBAACF156666FE007C0154 /* MenuListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuListViewController.m; sourceTree = "<group>"; };
+		01BBAAE51566806A007C0154 /* server-status-1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "server-status-1.png"; sourceTree = "<group>"; };
+		01BBAAE61566806A007C0154 /* server-status-0.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "server-status-0.png"; sourceTree = "<group>"; };
+		01BBAAE71566806A007C0154 /* server-status-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "server-status-2.png"; sourceTree = "<group>"; };
+		01BBAAEE156A4379007C0154 /* MenuOperation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MenuOperation.h; sourceTree = "<group>"; };
+		01BBAAEF156A4379007C0154 /* MenuOperation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuOperation.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -42,6 +77,41 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0136C833156A45280085118A /* Menu */ = {
+			isa = PBXGroup;
+			children = (
+				0136C84B156A88E60085118A /* MenuGroup.h */,
+				0136C836156A47B80085118A /* MenuGroup.m */,
+				01BBAAEE156A4379007C0154 /* MenuOperation.h */,
+				01BBAAEF156A4379007C0154 /* MenuOperation.m */,
+				0136C838156A49010085118A /* MainMenu.h */,
+				0136C839156A49010085118A /* MainMenu.m */,
+			);
+			name = Menu;
+			sourceTree = "<group>";
+		};
+		0136C83B156A67E20085118A /* RootController */ = {
+			isa = PBXGroup;
+			children = (
+				01BBAAC915665CA1007C0154 /* ServerListViewController.h */,
+				01BBAACA15665CA1007C0154 /* ServerListViewController.m */,
+				01BBAACE156666FE007C0154 /* MenuListViewController.h */,
+				01BBAACF156666FE007C0154 /* MenuListViewController.m */,
+			);
+			name = RootController;
+			sourceTree = "<group>";
+		};
+		0136C83C156A67F50085118A /* SubViewController */ = {
+			isa = PBXGroup;
+			children = (
+				0136C83D156A682D0085118A /* DriveListViewController.h */,
+				0136C83E156A682D0085118A /* DriveListViewController.m */,
+				0136C840156A7BC00085118A /* EmptyViewController.h */,
+				0136C841156A7BC00085118A /* EmptyViewController.m */,
+			);
+			name = SubViewController;
+			sourceTree = "<group>";
+		};
 		01BBAA94156646BD007C0154 = {
 			isa = PBXGroup;
 			children = (
@@ -72,22 +142,73 @@
 		01BBAAA9156646BD007C0154 /* uOperate4TSM */ = {
 			isa = PBXGroup;
 			children = (
-				01BBAAB2156646BD007C0154 /* AppDelegate.h */,
-				01BBAAB3156646BD007C0154 /* AppDelegate.m */,
-				01BBAAAA156646BD007C0154 /* Supporting Files */,
+				01BBAABA156646EB007C0154 /* Model */,
+				01BBAAD515666919007C0154 /* View Controllers */,
+				01BBAAD71566698F007C0154 /* Ressources */,
+				01BBAAD615666926007C0154 /* Application */,
+				01BBAAD8156669B3007C0154 /* Other Surces */,
 			);
 			path = uOperate4TSM;
 			sourceTree = "<group>";
 		};
-		01BBAAAA156646BD007C0154 /* Supporting Files */ = {
+		01BBAABA156646EB007C0154 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				0136C833156A45280085118A /* Menu */,
+				01BBAABF156648D3007C0154 /* OperationalStore.h */,
+				01BBAAC0156648D3007C0154 /* OperationalStore.m */,
+				01BBAAC21566496E007C0154 /* Server.h */,
+				01BBAAC31566496E007C0154 /* Server.m */,
+			);
+			name = Model;
+			sourceTree = "<group>";
+		};
+		01BBAACD15666209007C0154 /* images */ = {
+			isa = PBXGroup;
+			children = (
+				01BBAAE51566806A007C0154 /* server-status-1.png */,
+				01BBAAE61566806A007C0154 /* server-status-0.png */,
+				01BBAAE71566806A007C0154 /* server-status-2.png */,
+			);
+			name = images;
+			sourceTree = "<group>";
+		};
+		01BBAAD515666919007C0154 /* View Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				0136C83C156A67F50085118A /* SubViewController */,
+				0136C83B156A67E20085118A /* RootController */,
+			);
+			name = "View Controllers";
+			sourceTree = "<group>";
+		};
+		01BBAAD615666926007C0154 /* Application */ = {
+			isa = PBXGroup;
+			children = (
+				01BBAAB2156646BD007C0154 /* AppDelegate.h */,
+				01BBAAB3156646BD007C0154 /* AppDelegate.m */,
+			);
+			name = Application;
+			sourceTree = "<group>";
+		};
+		01BBAAD71566698F007C0154 /* Ressources */ = {
+			isa = PBXGroup;
+			children = (
+				0136C859156AB6A60085118A /* MainMenu.plist */,
 				01BBAAAB156646BD007C0154 /* uOperate4TSM-Info.plist */,
 				01BBAAAC156646BD007C0154 /* InfoPlist.strings */,
+				01BBAACD15666209007C0154 /* images */,
+			);
+			name = Ressources;
+			sourceTree = "<group>";
+		};
+		01BBAAD8156669B3007C0154 /* Other Surces */ = {
+			isa = PBXGroup;
+			children = (
 				01BBAAAF156646BD007C0154 /* main.m */,
 				01BBAAB1156646BD007C0154 /* uOperate4TSM-Prefix.pch */,
 			);
-			name = "Supporting Files";
+			name = "Other Surces";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -141,7 +262,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				01BBAAEB156680AD007C0154 /* server-status-1.png in Resources */,
+				01BBAAEC156680AD007C0154 /* server-status-0.png in Resources */,
+				01BBAAED156680AD007C0154 /* server-status-2.png in Resources */,
 				01BBAAAE156646BD007C0154 /* InfoPlist.strings in Resources */,
+				0136C85A156AB6A60085118A /* MainMenu.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -154,6 +279,15 @@
 			files = (
 				01BBAAB0156646BD007C0154 /* main.m in Sources */,
 				01BBAAB4156646BD007C0154 /* AppDelegate.m in Sources */,
+				01BBAAC1156648D3007C0154 /* OperationalStore.m in Sources */,
+				01BBAAC41566496E007C0154 /* Server.m in Sources */,
+				01BBAACB15665CA1007C0154 /* ServerListViewController.m in Sources */,
+				01BBAAD0156666FE007C0154 /* MenuListViewController.m in Sources */,
+				01BBAAF0156A4379007C0154 /* MenuOperation.m in Sources */,
+				0136C837156A47B80085118A /* MenuGroup.m in Sources */,
+				0136C83A156A49010085118A /* MainMenu.m in Sources */,
+				0136C83F156A682D0085118A /* DriveListViewController.m in Sources */,
+				0136C842156A7BC00085118A /* EmptyViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -222,7 +356,9 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "uOperate4TSM/uOperate4TSM-Prefix.pch";
 				INFOPLIST_FILE = "uOperate4TSM/uOperate4TSM-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -233,7 +369,9 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "uOperate4TSM/uOperate4TSM-Prefix.pch";
 				INFOPLIST_FILE = "uOperate4TSM/uOperate4TSM-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
@@ -257,6 +395,7 @@
 				01BBAAB9156646BD007C0154 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
