@@ -12,7 +12,7 @@
 
 @property (nonatomic) int identifier;
 @property (nonatomic) float sortOrder;
-@property (nonatomic, strong) NSString *title;
+@property (nonatomic, copy) NSString *title;
 @property (nonatomic, strong) NSMutableArray *menuOperations;
 
 - (id)initWithIdentifier:(int)identifier 

@@ -22,9 +22,9 @@ typedef enum{
 
 @interface Server : NSObject
 
-@property (nonatomic, strong) NSString *serverName;
-@property (nonatomic, strong) NSString *hostName;
-@property (nonatomic, strong) NSArray *roles;
+@property (nonatomic, copy) NSString *serverName;
+@property (nonatomic, copy) NSString *hostName;
+@property (nonatomic, copy) NSArray *roles;
 @property (nonatomic) ServerStatus status;
 
 

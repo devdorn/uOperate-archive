@@ -14,9 +14,9 @@
 
 @property (nonatomic) int identifier;
 @property (nonatomic) int sectionIdentifier;
-@property (nonatomic, strong) NSString *title;
+@property (nonatomic, copy) NSString *title;
 @property (nonatomic) float sortOrder;
-@property (nonatomic, strong) NSString *viewControllerClassName;
+@property (nonatomic, copy) NSString *viewControllerClassName;
 
 - (id)initWithIdentifier:(int)identifier
        sectionIdentifier:(int)sectionIdentifier
