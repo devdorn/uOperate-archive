@@ -8,6 +8,18 @@
 
 #import <UIKit/UIKit.h>
 
-@interface DriveListViewController : UITableViewController
+typedef enum{
+    DriveActionNone = -1,
+    DriveActionSetOffline = 0,
+    DriveActionSetOnline = 1,
+    DriveActionSort = 2
+}DriveAction;
+
+@interface DriveListViewController : UITableViewController<UIActionSheetDelegate, UIAlertViewDelegate>
+{
+    NSMutableArray *_selectedDrives;
+    UIBarButtonItem *_actionButton;
+    DriveAction _currentDriveAction;
+}
 
 @end

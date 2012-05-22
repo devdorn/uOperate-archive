@@ -35,4 +35,13 @@
     return result;
 }
 
+- (BOOL)isEqual:(id)object
+{
+    if (![object isKindOfClass:[Server class]]) {
+        return NO;
+    }
+    return [[self serverName] isEqual:[object serverName]];
+}
+
+
 @end

@@ -8,13 +8,13 @@
 
 #import <Foundation/Foundation.h>
 
-typedef enum{
+typedef enum {
     ServerRoleLibraryManager = 1,
     ServerRoleConfigurationManager = 2,
     ServerRoleEventServer = 3
 }ServerRole;
 
-typedef enum{
+typedef enum {
     ServerStatusError = 0,
     ServerStatusOnline = 1,
     ServerStatusOffline = 2

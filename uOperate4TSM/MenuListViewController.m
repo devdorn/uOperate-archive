@@ -50,9 +50,7 @@
      willHideViewController:(UIViewController *)aViewController 
           withBarButtonItem:(UIBarButtonItem *)barButtonItem 
        forPopoverController:(UIPopoverController *)pc {
-
-    // TODO: dont't hardcode Headline!
-    [barButtonItem setTitle:@"TSM Server"];
+    [barButtonItem setTitle:[aViewController title]];
     [[self navigationItem] setLeftBarButtonItem:barButtonItem];
 }
 
@@ -112,6 +110,7 @@
         [alert show];
     }
 
+    [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {

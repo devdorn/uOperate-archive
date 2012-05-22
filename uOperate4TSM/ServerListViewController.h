@@ -12,8 +12,8 @@
 
 @interface ServerListViewController : UITableViewController
 {
-    NSMutableArray *serverList;
-    NSDate *lastUpdate;
+    NSMutableArray *_serverList;
+    NSDate *_lastUpdate;
 }
 
 @end

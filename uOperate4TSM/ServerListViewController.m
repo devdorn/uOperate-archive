@@ -52,7 +52,7 @@
     UIBarButtonItem *refreshButton = [[UIBarButtonItem alloc] 
                                       initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh 
                                       target:self 
-                                      action:@selector(refreshServerList:)];
+                                      action:@selector(refreshList:)];
 
     
     NSString *updateText = @"Updated 99.99.99 99:99";
@@ -78,7 +78,7 @@
 
 #pragma mark - Actions
 
-- (void)refreshServerList:(id)sender {
+- (void)refreshList:(id)sender {
     NSLog(@"%@", NSStringFromSelector(_cmd));
 }
 
@@ -87,7 +87,7 @@
 }
 
 - (void)fetchEntries {
-    serverList = [[OperationalStore sharedStore] localServer];
+    _serverList = [[OperationalStore sharedStore] localServer];
     [[self tableView] reloadData];
 }
 
@@ -101,17 +101,46 @@
     [[self navigationController] setToolbarHidden:YES];
 }
 
+- (void)transferBarButtonToViewController:(UIViewController *)vc
+{
+    // Get the navigation controller in the detail spot of the split view controller 
+    UINavigationController *nvc = [[[self splitViewController] viewControllers] 
+                                   objectAtIndex:1];
+    
+    // Get the root view controller out of that nav controller
+    UIViewController *currentVC = [[nvc viewControllers] objectAtIndex:0];
+    
+    // If it's the same view controller, let's not do anything
+    if (vc == currentVC)
+        return;
+    
+    // Get that view controller's navigation item 
+    UINavigationItem *currentVCItem = [currentVC navigationItem];
+    
+    // Tell new view controller to use left bar button item of current nav item 
+    [[vc navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
+    
+    // Remove the bar button item from the current view controller's nav item
+    [currentVCItem setLeftBarButtonItem:nil];
+}
+
+
 #pragma mark - Table view data source
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.row == 0 || indexPath.row%2 == 0) {
+    if (indexPath.row == 0 || indexPath.row % 2 == 0) {
         UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
         cell.backgroundColor = altCellColor;
     }
 }
 
+- (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath {
+    
+    
+}
+
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [serverList count];
+    return [_serverList count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -122,7 +151,7 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier];    
     }
     
-    Server *server = [serverList objectAtIndex:[indexPath row]];
+    Server *server = [_serverList objectAtIndex:[indexPath row]];
     [[cell textLabel] setText:[server serverName]];
     NSString *subText = [server hostName];
     for (id obj in [server roles]) {
@@ -143,7 +172,7 @@
     NSLog(@"%@", NSStringFromSelector(_cmd));
 
     // get server from index
-    Server *selectedServer = [serverList objectAtIndex:[indexPath row]];
+    Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
 
     MainMenu *mainMenu = [[MainMenu alloc] initWithServer:selectedServer];
     MenuListViewController *menuController = [[MenuListViewController alloc] 
@@ -154,6 +183,7 @@
         [[self navigationController] pushViewController:menuController animated:YES];
         [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
     }else {
+        [self transferBarButtonToViewController:menuController];
         UINavigationController *nav = 
         [[UINavigationController alloc] initWithRootViewController:menuController];
         NSArray *vcs = [NSArray arrayWithObjects:[self navigationController], nav, nil];        

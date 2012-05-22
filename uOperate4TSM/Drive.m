@@ -25,4 +25,13 @@
 @synthesize volumeName = _volumeName;
 @synthesize writeFormats = _writeFormats;
 
+
+- (BOOL)isEqual:(id)object
+{
+    if (![object isKindOfClass:[Drive class]]) {
+        return NO;
+    }
+    return [[self serialNumber] isEqual:[object serialNumber]];
+}
+
 @end
