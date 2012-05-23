@@ -106,6 +106,20 @@
     return [_serverList count];
 }
 
+- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if (editingStyle == UITableViewCellEditingStyleDelete) {
+        Server *selevtedServer = [_serverList objectAtIndex:[indexPath row]];
+        [_serverList removeObject:selevtedServer];
+        [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
+    }
+}
+
+- (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath
+{
+   NSLog(@"%@", NSStringFromSelector(_cmd));    
+}
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
     ThreeTextLinesWithImageTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
