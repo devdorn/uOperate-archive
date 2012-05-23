@@ -11,7 +11,7 @@
 #define UITableViewCellEditingStyleMultiSelect (3)
 
 @implementation BaseOperationsUITableViewController
-
+@synthesize currentServer = _currentServer;
 
 - (void)viewWillAppear:(BOOL)animated {
     [[self navigationController] setToolbarHidden:NO];

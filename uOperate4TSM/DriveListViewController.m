@@ -7,8 +7,12 @@
 //
 
 #import "DriveListViewController.h"
+#import "OperationalStore.h"
+#import "ThreeTextLinesWithRHLabelCell.h"
+#import "Drive.h"
 
 #define ActionsDialogTagNumber 1000
+#define CellIdentifier @"ThreeTextLinesWithRHLabelCell"
 
 @implementation DriveListViewController
 
@@ -18,10 +22,25 @@
         [self setTitle:@"Drives"];
         _selectedDrives = [NSMutableArray array];
         _currentDriveAction = DriveActionNone;
+        
+        [[self tableView] setRowHeight:ThreeTextLinesWithRHLabelCellHeight];
         [self initToolbar];
+        
+        [self fetchEntries];
     }
     
     return self;
+}
+
+- (void) viewDidLoad{
+    
+    [super viewDidLoad];
+    
+    // Load the NIB files
+    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithRHLabelCell" bundle:nil];
+    
+    // Register this NIB which contains the cell
+    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
 }
 
 - (void)initToolbar {
@@ -35,6 +54,11 @@
     UIBarButtonItem *spacer = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
     
     [self setToolbarItems:[NSArray arrayWithObjects:spacer, _actionButton, nil] animated:YES];
+}
+
+- (void)fetchEntries {
+    _driveList = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
+    [[self tableView] reloadData];
 }
 
 #pragma mark - Actions
@@ -81,34 +105,35 @@
 
 #pragma mark - AlertView Delegate
 
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
-    NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
-    if (buttonIndex == 1) { // OK
-        NSString *action = nil;
-        if (_currentDriveAction == DriveActionSetOffline) {
-            action = @"offline";
-        }else if (_currentDriveAction == DriveActionSetOnline) {
-            action = @"online";
-        }
-        
-        for (NSIndexPath *path in _selectedDrives) {
-            UITableViewCell *cell = [[self tableView] cellForRowAtIndexPath:path];
-            [cell setAccessoryType:UITableViewCellAccessoryNone];
-            [[cell textLabel] setText:[NSString stringWithFormat:@"%@ >%@<", @"Drives, TBD", action]];
-        }
-        
-        [_selectedDrives removeAllObjects];
-    }
-}
+// TEST
+//- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+//    NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
+//    if (buttonIndex == 1) { // OK
+//        NSString *action = nil;
+//        if (_currentDriveAction == DriveActionSetOffline) {
+//            action = @"offline";
+//        }else if (_currentDriveAction == DriveActionSetOnline) {
+//            action = @"online";
+//        }
+//        
+//        for (NSIndexPath *path in _selectedDrives) {
+//            UITableViewCell *cell = [[self tableView] cellForRowAtIndexPath:path];
+//            [cell setAccessoryType:UITableViewCellAccessoryNone];
+//            [[cell textLabel] setText:[NSString stringWithFormat:@"%@ >%@<", @"Drives, TBD", action]];
+//        }
+//        
+//        [_selectedDrives removeAllObjects];
+//    }
+//}
 
 #pragma mark - ActionSheet Delegate
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
     
-    _currentDriveAction = buttonIndex;
-    // Identifier th actions
+    // Identifier the actions
     if ([actionSheet tag] == ActionsDialogTagNumber) {
+         _currentDriveAction = buttonIndex;
         if (_currentDriveAction == DriveActionSetOffline 
             || _currentDriveAction == DriveActionSetOnline) { // online / offline
             
@@ -120,6 +145,21 @@
             
             [self dialogOKCancelAction];
         }
+    }else if (buttonIndex == 0) { // OK!
+        for (NSIndexPath *path in _selectedDrives) {
+            UITableViewCell *cell = [[self tableView] cellForRowAtIndexPath:path];
+            [cell setAccessoryType:UITableViewCellAccessoryNone];
+            Drive *drive = [_driveList objectAtIndex:[path row]];
+            if (_currentDriveAction == DriveActionSetOffline) {
+                [drive setOnline:NO];
+            }else if (_currentDriveAction == DriveActionSetOnline) {
+                [drive setOnline:YES];
+            }
+        }
+        if ([_selectedDrives count] >0) {
+            [[self tableView]reloadData];
+        }
+        [_selectedDrives removeAllObjects];
     }
 }
 
@@ -148,7 +188,7 @@
 #pragma mark - Table view data source
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return 100;
+    return [_driveList count];
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -166,14 +206,23 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    static NSString *cellIdentifier = @"ServerCell";
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+    ThreeTextLinesWithRHLabelCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     
-    if(cell == nil){
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier]; 
+    Drive *drive = [_driveList objectAtIndex:[indexPath row]];
+    if ([drive isOnline]) {
+        [[cell rightLabel]setText:@"online"];
+    }else {
+        [[cell rightLabel]setText:@"offline"];    
     }
-    
-    [[cell textLabel] setText:@"Drives, TBD"];
+    NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];
+    [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
+
+    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:[drive deviceType], [drive elementId], [drive acsDriveId], nil];
+    [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
+
+    NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:[drive driveSerial], [drive driveState], nil];
+    [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
+
     
     if ([_selectedDrives containsObject:indexPath]) {
         [cell setAccessoryType:UITableViewCellAccessoryCheckmark];    

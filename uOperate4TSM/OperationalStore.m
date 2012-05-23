@@ -8,6 +8,7 @@
 
 #import "OperationalStore.h"
 #import "Server.h"
+#import "Drive.h"
 
 @implementation OperationalStore
 @synthesize localServer = _localServer;
@@ -16,12 +17,12 @@
     static OperationalStore *operationalStore = nil;
     if (!operationalStore) {
         operationalStore = [[OperationalStore alloc] init];
-        [operationalStore setLocalServer:[operationalStore fetchServerList]];
+        [operationalStore setLocalServer:[operationalStore fetchLocalServerList]];
     }
     return operationalStore;
 }
 
-- (NSMutableArray *)fetchLocalList {    
+- (NSMutableArray *)fetchLocalServerList {    
     // Dummy!
     // TODO: get the User configured List
     return [self fetchServerList];
@@ -35,11 +36,39 @@
     return [self fetchDummyServerData];
 }
 
+- (NSMutableArray *)fetchDrivesForServer:(Server *)server {
+    NSMutableArray *driveList = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 200; i++) {
+        Drive *drive = [[Drive alloc] init];
+        [drive setLibraryName:[self stringWithString:@"LIBRARY NAME" andCounter:i]];
+        [drive setDriveName:[self stringWithString:@"DRIVE NAME" andCounter:i]];
+        [drive setDeviceType:[self stringWithString:@"DEVICE TYP" andCounter:i]];
+        [drive setElementId:[self stringWithString:@"ELEMENT ID" andCounter:i]];
+        [drive setAcsDriveId:[self stringWithString:@"ACS DRIVE ID" andCounter:i]];
+        [drive setDriveSerial:[self stringWithString:@"DRIVE SERIAL" andCounter:i]];
+        [drive setDriveState:[self stringWithString:@"DRIVE STATE" andCounter:i]];
+        
+        if (i % 3 == 0) {
+            [drive setOnline:YES];        
+        }else {
+            [drive setOnline:NO];        
+        }
+        [driveList addObject:drive];
+    }
+    
+    return driveList;
+}
+
+- (NSString *)stringWithString:(NSString *)string andCounter:(int)counter {
+   return [NSString stringWithFormat:[string stringByAppendingString:@" %d"], counter];
+}
+
+/*********** DUMMY DATA ************/
 - (NSMutableArray *)fetchDummyServerData {
     // Dummy data
     // TODO: delete and get real Data!
     NSMutableArray *server = [[NSMutableArray alloc]init];
-    for (int i = 0; i < 20; i++) {
+    for (int i = 0; i < 100; i++) {
         Server *newServer = [[Server alloc]init];
         [newServer setServerName:[NSString stringWithFormat:@"Server %d", i]];
         [newServer setHostName:[NSString stringWithFormat:@"Host_%d", i]];
@@ -56,9 +85,11 @@
                                  [NSNumber numberWithInt:ServerRoleLibraryManager], nil]];
         }
         
-        if (i % 2 == 0) {
+        if (i % 1 == 0) {
             [newServer setStatus:ServerStatusOK];        
-        }else {
+        }
+        
+        if (i % 2 == 0) {
             [newServer setStatus:ServerStatusWarning];        
         }
 
@@ -76,6 +107,6 @@
 
     return server;
 }
-
+/*********** END DUMMY DATA ************/
 
 @end

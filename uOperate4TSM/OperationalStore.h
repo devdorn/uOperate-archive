@@ -8,11 +8,14 @@
 
 #import <Foundation/Foundation.h>
 
+@class Server;
+
 @interface OperationalStore : NSObject
 
 @property (nonatomic, strong) NSMutableArray *localServer;
 
 + (OperationalStore *)sharedStore;
 - (NSMutableArray *)fetchServerList;
+- (NSMutableArray *)fetchDrivesForServer:(Server *)server;
 
 @end

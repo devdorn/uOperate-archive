@@ -11,41 +11,35 @@
 #import "Server.h"
 #import "MenuListViewController.h"
 #import "MainMenu.h"
-#import "ThreeTextLinesWithImageTableViewCell.h"
+#import "ThreeTextLinesWithImageCell.h"
 
-#define CellIdentifier @"ThreeTextLinesWithImageTableViewCell"
+#define CellIdentifier @"ThreeTextLinesWithImageCell"
 
 @implementation ServerListViewController
 
 #pragma mark - Initializer
 
-- (void) viewDidLoad{
-    
-    [super viewDidLoad];
-    
-    // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithImageTableViewCell" bundle:nil];
-    
-    // Register this NIB which contains the cell
-    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
-}
-
-- (id)init
-{
+- (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
         [self setTitle:@"TSM Server"];
-        [[self tableView] setRowHeight:ThreeTextLinesWithImageTableViewCellHeight];
+        [[self tableView] setRowHeight:ThreeTextLinesWithImageCellHeight];
         [self initNavigationBar];
         [self fetchEntries];
     }
     return self;
 }
 
-- (id)initWithStyle:(UITableViewStyle)style {
-    return [self init];
+- (void) viewDidLoad{
+    
+    [super viewDidLoad];
+    
+    // Load the NIB files
+    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithImageCell" bundle:nil];
+    
+    // Register this NIB which contains the cell
+    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
 }
-
 
 - (void)initNavigationBar {
     
@@ -61,10 +55,6 @@
 }
 
 #pragma mark - Actions
-
-- (void)refreshList:(id)sender {
-    NSLog(@"%@", NSStringFromSelector(_cmd));
-}
 
 - (void)showNewServerList:(id)sender {
     NSLog(@"%@", NSStringFromSelector(_cmd));    
@@ -122,7 +112,7 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
-    ThreeTextLinesWithImageTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    ThreeTextLinesWithImageCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
 
     Server *server = [_serverList objectAtIndex:[indexPath row]];
     if ([server status] == ServerStatusUndefined) {
@@ -149,7 +139,7 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     NSLog(@"%@", NSStringFromSelector(_cmd));
     
-    ThreeTextLinesWithImageTableViewCell *selectedCell = (ThreeTextLinesWithImageTableViewCell *)[[self tableView] cellForRowAtIndexPath:indexPath];
+    ThreeTextLinesWithImageCell *selectedCell = (ThreeTextLinesWithImageCell *)[[self tableView] cellForRowAtIndexPath:indexPath];
     if ([selectedCell isDisabled]) {
         return;
     }

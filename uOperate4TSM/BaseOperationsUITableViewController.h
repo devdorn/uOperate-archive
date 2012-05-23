@@ -9,6 +9,9 @@
 #import <Foundation/Foundation.h>
 #import "RefreshableUITableViewController.h"
 
+@class Server;
 @interface BaseOperationsUITableViewController : RefreshableUITableViewController<UIActionSheetDelegate>
+
+@property (nonatomic, strong) Server *currentServer;
 
 @end

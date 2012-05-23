@@ -15,11 +15,12 @@ typedef enum{
     DriveActionSetOnline = 1
 }DriveAction;
 
-@interface DriveListViewController : BaseOperationsUITableViewController <UIAlertViewDelegate>
+@interface DriveListViewController : BaseOperationsUITableViewController
 {
     NSMutableArray *_selectedDrives;
     UIBarButtonItem *_actionButton;
     DriveAction _currentDriveAction;
+    NSMutableArray *_driveList;
 }
 
 @end
