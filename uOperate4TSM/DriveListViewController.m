@@ -28,6 +28,8 @@
                                                            target:self 
                                                            action:@selector(chooseAction:)];
 
+  //  [_actionButton setEnabled:NO];
+    
     UIBarButtonItem *spacer = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
     
     [self setToolbarItems:[NSArray arrayWithObjects:spacer, _actionButton, nil] animated:YES];
@@ -39,22 +41,35 @@
     NSLog(@"%@", NSStringFromSelector(_cmd));
     int selected = [_selectedDrives count];
     // cancel is only shown on iPhone. This is by design!
-    
-    NSMutableArray *actions = [NSMutableArray array];
-
-    // TODO: flexible Action anzeige? Änderung der Button Farbe....
-    if (selected > 0) {
-        [actions addObject:[NSString stringWithFormat:@"Set %d Drive(s) Offline", selected]];
-        [actions addObject:[NSString stringWithFormat:@"Set %d Drive(s) Online", selected]];
-    }
-    
-    UIActionSheet *action = [[UIActionSheet alloc] initWithTitle:NSLocalizedString(@"Choose Action", @"Headline for ActionSheet")
+      
+    UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
                                                         delegate:self
-                                               cancelButtonTitle:@"Cancel"
+                                               cancelButtonTitle:nil
                                           destructiveButtonTitle:nil
-                                               otherButtonTitles: @"a", @"b", nil];
-    
-    [action showFromBarButtonItem:_actionButton animated:YES];
+                                               otherButtonTitles:nil];
+    //dynamic build of buttons
+    int maxCount = 10;
+    for (int i = 0; i < maxCount; i++) {
+        if (i < 2 && selected > 0) {
+            [actionSheet addButtonWithTitle:[NSString stringWithFormat:@"Set %d Drive(s) Offline", selected]];
+            [actionSheet addButtonWithTitle:[NSString stringWithFormat:@"Set %d Drive(s) Online", selected]];
+            i = 1;
+            continue;
+        }
+        
+        [actionSheet addButtonWithTitle:[NSString stringWithFormat:@"Action for operation %d", i]];
+        // Last Button
+        if (i + 1 == maxCount) {
+            // done, add last Button "Cancel"
+            [actionSheet addButtonWithTitle:@"Cancel"];
+            //set index cancel button (in the set of dynamic buttons)
+            [actionSheet setCancelButtonIndex:maxCount];
+        }
+        
+    }
+    if ([actionSheet numberOfButtons] > 0) {
+        [actionSheet showFromBarButtonItem:_actionButton animated:YES];
+    }
 
 }
 
