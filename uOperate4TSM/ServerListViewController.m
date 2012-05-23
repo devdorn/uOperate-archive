@@ -23,7 +23,6 @@
         [self setTitle:@"TSM Server"];
 
         [self initNavigationBar];
-        [self initToolbar];
         [self fetchEntries];
     }
     return self;
@@ -47,35 +46,6 @@
     [[self navigationItem] setRightBarButtonItem:addButton];
 }
 
-- (void)initToolbar {
-    // Toolbar
-    UIBarButtonItem *refreshButton = [[UIBarButtonItem alloc] 
-                                      initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh 
-                                      target:self 
-                                      action:@selector(refreshList:)];
-
-    
-    NSString *updateText = @"Updated 99.99.99 99:99";
-    UIFont *updateFont =  [UIFont fontWithName:@"Helvetica-Bold" size:12];
-    CGSize textSize = [updateText sizeWithFont:updateFont];
-    
-    UILabel *lastRefreshLabel = [[UILabel alloc] initWithFrame:CGRectMake(0.0, 11.0, textSize.width, textSize.height)];
-    [lastRefreshLabel setFont:updateFont];
-    [lastRefreshLabel setBackgroundColor:[UIColor clearColor]];
-    [lastRefreshLabel setTextColor:[UIColor lightGrayColor]];
-    [lastRefreshLabel setText:updateText];
-    [lastRefreshLabel setTextAlignment:UITextAlignmentCenter];
-    
-    UIBarButtonItem *lastRefreshItem = [[UIBarButtonItem alloc] initWithCustomView:lastRefreshLabel];
-    
-    UIBarButtonItem *spacer1 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
-    
-    UIBarButtonItem *spacer2 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];        
-    
-    [self setToolbarItems:[NSArray arrayWithObjects:refreshButton, spacer1, lastRefreshItem, spacer2, nil] animated:YES];
-
-}
-
 #pragma mark - Actions
 
 - (void)refreshList:(id)sender {
@@ -92,14 +62,6 @@
 }
 
 #pragma mark - View functions
-
-- (void)viewWillAppear:(BOOL)animated {
-    [[self navigationController] setToolbarHidden:NO];
-}
-
-- (void) viewWillDisappear:(BOOL)animated {
-    [[self navigationController] setToolbarHidden:YES];
-}
 
 - (void)transferBarButtonToViewController:(UIViewController *)vc
 {
@@ -124,7 +86,6 @@
     [currentVCItem setLeftBarButtonItem:nil];
 }
 
-
 #pragma mark - Table view data source
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -132,11 +93,6 @@
         UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
         cell.backgroundColor = altCellColor;
     }
-}
-
-- (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath {
-    
-    
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -192,11 +148,5 @@
     }
 }
 
-- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
-        return YES;
-    }
-    return interfaceOrientation == UIInterfaceOrientationPortrait;    
-}
 
 @end

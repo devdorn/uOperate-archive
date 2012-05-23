@@ -7,10 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "BaseUITableViewController.h"
 
 @class MainMenu;
 
-@interface MenuListViewController : UITableViewController<UISplitViewControllerDelegate>
+@interface MenuListViewController : BaseUITableViewController<UISplitViewControllerDelegate>
 
 @property (nonatomic, strong) MainMenu *mainMenu;
 

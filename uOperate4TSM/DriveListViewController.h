@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "BaseOperationsUITableViewController.h"
 
 typedef enum{
     DriveActionNone = -1,
@@ -15,7 +16,7 @@ typedef enum{
     DriveActionSort = 2
 }DriveAction;
 
-@interface DriveListViewController : UITableViewController<UIActionSheetDelegate, UIAlertViewDelegate>
+@interface DriveListViewController : BaseOperationsUITableViewController <UIAlertViewDelegate>
 {
     NSMutableArray *_selectedDrives;
     UIBarButtonItem *_actionButton;

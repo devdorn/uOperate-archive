@@ -7,13 +7,16 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "BaseUITableViewController.h"
+#import "RefreshableUITableViewController.h"
 
 @class MenuListViewController;
 
-@interface ServerListViewController : UITableViewController
+@interface ServerListViewController : RefreshableUITableViewController 
 {
+    
     NSMutableArray *_serverList;
-    NSDate *_lastUpdate;
+    NSDate *_lastUpdate;  
 }
 
 @end

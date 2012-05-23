@@ -8,8 +8,6 @@
 
 #import "DriveListViewController.h"
 
-#define UITableViewCellEditingStyleMultiSelect (3)
-
 @implementation DriveListViewController
 
 -(id)initWithStyle:(UITableViewStyle)style {
@@ -25,12 +23,6 @@
 }
 
 - (void)initToolbar {
-    
-    UIBarButtonItem *refreshButton = [[UIBarButtonItem alloc] 
-                                      initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh 
-                                      target:self 
-                                      action:@selector(refreshList:)];
-    
     _actionButton = [[UIBarButtonItem alloc]
                                     initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
                                                            target:self 
@@ -38,24 +30,29 @@
 
     UIBarButtonItem *spacer = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
     
-    [self setToolbarItems:[NSArray arrayWithObjects:refreshButton, spacer, _actionButton, nil] animated:YES];
+    [self setToolbarItems:[NSArray arrayWithObjects:spacer, _actionButton, nil] animated:YES];
 }
 
 #pragma mark - Actions
-
-- (void)refreshList:(id)sender {
-    NSLog(@"%@", NSStringFromSelector(_cmd));
-}
 
 - (void)chooseAction:(id)sender {
     NSLog(@"%@", NSStringFromSelector(_cmd));
     int selected = [_selectedDrives count];
     // cancel is only shown on iPhone. This is by design!
-    UIActionSheet *action = [[UIActionSheet alloc] initWithTitle:@"Choose Action:"
+    
+    NSMutableArray *actions = [NSMutableArray array];
+
+    // TODO: flexible Action anzeige? Änderung der Button Farbe....
+    if (selected > 0) {
+        [actions addObject:[NSString stringWithFormat:@"Set %d Drive(s) Offline", selected]];
+        [actions addObject:[NSString stringWithFormat:@"Set %d Drive(s) Online", selected]];
+    }
+    
+    UIActionSheet *action = [[UIActionSheet alloc] initWithTitle:NSLocalizedString(@"Choose Action", @"Headline for ActionSheet")
                                                         delegate:self
                                                cancelButtonTitle:@"Cancel"
-                                          destructiveButtonTitle:[NSString stringWithFormat:@"Set %d Drive(s) Offline", selected]
-                                               otherButtonTitles:[NSString stringWithFormat:@"Set %d Drive(s) Online", selected], @"Sort Drives", nil];
+                                          destructiveButtonTitle:nil
+                                               otherButtonTitles: @"a", @"b", nil];
     
     [action showFromBarButtonItem:_actionButton animated:YES];
 
@@ -107,17 +104,6 @@
     
 }
 
-
-#pragma mark - View functions
-
-- (void)viewWillAppear:(BOOL)animated {
-    [[self navigationController] setToolbarHidden:NO];
-}
-
-- (void) viewWillDisappear:(BOOL)animated {
-    [[self navigationController] setToolbarHidden:YES];
-}
-
 #pragma mark - Table view data source
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -156,23 +142,4 @@
     
     return cell;
 }
-
-// Testcode leave for later!!
-/*
- - (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath {
- return UITableViewCellEditingStyleMultiSelect;
- }
- 
- - (void)switchEditing {
- [self.tableView setEditing:![self.tableView isEditing]];
- [self.tableView reloadData]; // force reload to reset selection style
- }
- 
- - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
- if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
- return YES;
- }
- return interfaceOrientation == UIInterfaceOrientationPortrait;    
- }
- */
 @end
