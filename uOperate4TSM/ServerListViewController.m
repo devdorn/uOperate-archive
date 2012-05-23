@@ -11,17 +11,31 @@
 #import "Server.h"
 #import "MenuListViewController.h"
 #import "MainMenu.h"
+#import "ThreeTextLinesWithImageTableViewCell.h"
+
+#define CellIdentifier @"ThreeTextLinesWithImageTableViewCell"
 
 @implementation ServerListViewController
 
 #pragma mark - Initializer
+
+- (void) viewDidLoad{
+    
+    [super viewDidLoad];
+    
+    // Load the NIB files
+    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithImageTableViewCell" bundle:nil];
+    
+    // Register this NIB which contains the cell
+    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+}
 
 - (id)init
 {
     self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
         [self setTitle:@"TSM Server"];
-
+        [[self tableView] setRowHeight:ThreeTextLinesWithImageTableViewCellHeight];
         [self initNavigationBar];
         [self fetchEntries];
     }
@@ -88,44 +102,43 @@
 
 #pragma mark - Table view data source
 
-- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.row == 0 || indexPath.row % 2 == 0) {
-        UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
-        cell.backgroundColor = altCellColor;
-    }
-}
-
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [_serverList count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    static NSString *cellIdentifier = @"ServerCell";
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
-    
-    if(cell == nil){
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier];    
-    }
-    
+
+    ThreeTextLinesWithImageTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+
     Server *server = [_serverList objectAtIndex:[indexPath row]];
-    [[cell textLabel] setText:[server serverName]];
-    NSString *subText = [server hostName];
+    if ([server status] == ServerStatusUndefined) {
+        [cell setDisabled:YES];
+    }else {
+        UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"server-status-%d.png", [server status]]];
+        [[cell rightImageView] setImage:statusImage];
+    }
+
+    [[cell headlineLabel] setText:[server serverName]];
+    [[cell subline1Label] setText:[server hostName]];
+
+    NSMutableArray *roleTexts = [NSMutableArray array];
     for (id obj in [server roles]) {
         ServerRole role = [obj intValue];
-        // TODO: Format subtext. Use Labels and a custom cell.
-        subText = [subText stringByAppendingString:[NSString stringWithFormat:@", %@", [Server serverRoleToString:role]]];
+        [roleTexts addObject:[Server serverRoleToString:role]];
     }
-    
-    [[cell detailTextLabel] setText:subText];
-    
-    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"server-status-%d.png", [server status]]];
-    [[cell imageView] setImage:statusImage];
+
+    [[cell subline2Label] setText:[roleTexts componentsJoinedByString:@", "]];
     
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     NSLog(@"%@", NSStringFromSelector(_cmd));
+    
+    ThreeTextLinesWithImageTableViewCell *selectedCell = (ThreeTextLinesWithImageTableViewCell *)[[self tableView] cellForRowAtIndexPath:indexPath];
+    if ([selectedCell isDisabled]) {
+        return;
+    }
 
     // get server from index
     Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];

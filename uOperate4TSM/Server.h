@@ -15,9 +15,10 @@ typedef enum {
 }ServerRole;
 
 typedef enum {
+    ServerStatusUndefined = -1,
     ServerStatusError = 0,
-    ServerStatusOnline = 1,
-    ServerStatusOffline = 2
+    ServerStatusOK = 1,
+    ServerStatusWarning = 2
 }ServerStatus;
 
 @interface Server : NSObject

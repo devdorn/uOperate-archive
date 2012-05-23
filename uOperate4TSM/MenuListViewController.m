@@ -90,6 +90,9 @@
     MenuOperation *menuOperation = [[self mainMenu] menuOperationForIndexPath:indexPath];
     [[cell textLabel] setText:[menuOperation title]];
     
+    NSLog(@"Cell font is %@", cell.textLabel.font);
+
+    
     return cell;
 }
 

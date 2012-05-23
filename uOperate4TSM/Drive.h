@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import <UIKit/UIKit.h>
+#import <Foundation/Foundation.h>
 
 @interface Drive : NSObject
 

@@ -8,6 +8,8 @@
 
 #import "DriveListViewController.h"
 
+#define ActionsDialogTagNumber 1000
+
 @implementation DriveListViewController
 
 -(id)initWithStyle:(UITableViewStyle)style {
@@ -47,6 +49,10 @@
                                                cancelButtonTitle:nil
                                           destructiveButtonTitle:nil
                                                otherButtonTitles:nil];
+   
+    [actionSheet setTag:ActionsDialogTagNumber];
+    [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+    
     //dynamic build of buttons
     int maxCount = 10;
     for (int i = 0; i < maxCount; i++) {
@@ -101,23 +107,43 @@
     NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
     
     _currentDriveAction = buttonIndex;
-    
-    // Sort
-    if (_currentDriveAction == DriveActionSort) {
-        
-        // Open Sort?
-        
-    } else if (_currentDriveAction == DriveActionSetOffline 
-               || _currentDriveAction == DriveActionSetOnline) { // online / offline
-
-        BOOL setOffline = (_currentDriveAction == DriveActionSetOffline);
-        NSString *message = [NSString stringWithFormat:@"Do you really want to set the selected %d Drive(s) %@?",[_selectedDrives count], (setOffline) ? @"offline" : @"online"];
-        
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Selected Drives" message:message delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
-        [alert show];
+    // Identifier th actions
+    if ([actionSheet tag] == ActionsDialogTagNumber) {
+        if (_currentDriveAction == DriveActionSetOffline 
+            || _currentDriveAction == DriveActionSetOnline) { // online / offline
+            
+            //        BOOL setOffline = (_currentDriveAction == DriveActionSetOffline);
+            //        NSString *message = [NSString stringWithFormat:@"Do you really want to set the selected %d Drive(s) %@?",[_selectedDrives count], (setOffline) ? @"offline" : @"online"];
+            //        
+            //        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Selected Drives" message:message delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
+            //        [alert show];
+            
+            [self dialogOKCancelAction];
+        }
     }
-    
 }
+
+- (void)dialogOKCancelAction
+{
+    // TODO: not optimal!!
+    // iPad don't show cancel Button. This button is black
+	// open a dialog with an OK and cancel button
+	UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:@"Do you really want to hurt me?"
+                                                             delegate:self 
+                                                    cancelButtonTitle:nil 
+                                               destructiveButtonTitle:nil 
+                                                    otherButtonTitles:nil];
+
+    // for use with iPad. Because normaly iPad didn't hso the cancel Button
+    [actionSheet addButtonWithTitle:@"OK"];
+    [actionSheet addButtonWithTitle:@"Cancel"];
+    [actionSheet setDestructiveButtonIndex:0];
+//    [actionSheet setCancelButtonIndex:1];
+
+    [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+	[actionSheet showInView:self.view]; // show from our table view (pops up in the middle of the table)
+}
+
 
 #pragma mark - Table view data source
 

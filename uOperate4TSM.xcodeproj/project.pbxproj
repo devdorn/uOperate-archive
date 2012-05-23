@@ -26,6 +26,9 @@
 		0136C88E156CE6600085118A /* BaseUITableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C88D156CE65F0085118A /* BaseUITableViewController.m */; };
 		0136C891156CE8060085118A /* RefreshableUITableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C890156CE8060085118A /* RefreshableUITableViewController.m */; };
 		0136C894156CF0E90085118A /* BaseOperationsUITableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C893156CF0E80085118A /* BaseOperationsUITableViewController.m */; };
+		0136C8B1156D20640085118A /* ThreeTextLinesWithImageTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0136C8B0156D20640085118A /* ThreeTextLinesWithImageTableViewCell.xib */; };
+		0136C8B9156D26570085118A /* ThreeTextLinesWithImageTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C8B8156D26570085118A /* ThreeTextLinesWithImageTableViewCell.m */; };
+		0136C8C0156D3E6C0085118A /* Helper.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C8BF156D3E6C0085118A /* Helper.m */; };
 		01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
 		01BBAAA6156646BD007C0154 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
 		01BBAAA8156646BD007C0154 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA7156646BD007C0154 /* CoreGraphics.framework */; };
@@ -71,6 +74,12 @@
 		0136C890156CE8060085118A /* RefreshableUITableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RefreshableUITableViewController.m; sourceTree = "<group>"; };
 		0136C892156CF0E80085118A /* BaseOperationsUITableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseOperationsUITableViewController.h; sourceTree = "<group>"; };
 		0136C893156CF0E80085118A /* BaseOperationsUITableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseOperationsUITableViewController.m; sourceTree = "<group>"; };
+		0136C8A7156D1EA10085118A /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
+		0136C8B0156D20640085118A /* ThreeTextLinesWithImageTableViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ThreeTextLinesWithImageTableViewCell.xib; sourceTree = "<group>"; };
+		0136C8B7156D26570085118A /* ThreeTextLinesWithImageTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ThreeTextLinesWithImageTableViewCell.h; sourceTree = "<group>"; };
+		0136C8B8156D26570085118A /* ThreeTextLinesWithImageTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ThreeTextLinesWithImageTableViewCell.m; sourceTree = "<group>"; };
+		0136C8BE156D3E6C0085118A /* Helper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Helper.h; sourceTree = "<group>"; };
+		0136C8BF156D3E6C0085118A /* Helper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Helper.m; sourceTree = "<group>"; };
 		01BBAA9F156646BD007C0154 /* uOperate4TSM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = uOperate4TSM.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		01BBAAA3156646BD007C0154 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		01BBAAA5156646BD007C0154 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -180,6 +189,24 @@
 			name = PullToRefresh;
 			sourceTree = "<group>";
 		};
+		0136C89E156D1BBF0085118A /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0136C89F156D1BC80085118A /* TableViewCells */,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
+		0136C89F156D1BC80085118A /* TableViewCells */ = {
+			isa = PBXGroup;
+			children = (
+				0136C8B0156D20640085118A /* ThreeTextLinesWithImageTableViewCell.xib */,
+				0136C8B7156D26570085118A /* ThreeTextLinesWithImageTableViewCell.h */,
+				0136C8B8156D26570085118A /* ThreeTextLinesWithImageTableViewCell.m */,
+			);
+			name = TableViewCells;
+			sourceTree = "<group>";
+		};
 		01BBAA94156646BD007C0154 = {
 			isa = PBXGroup;
 			children = (
@@ -211,17 +238,18 @@
 		01BBAAA9156646BD007C0154 /* uOperate4TSM */ = {
 			isa = PBXGroup;
 			children = (
-				0136C885156CDA8C0085118A /* 3rdParty */,
-				01BBAABA156646EB007C0154 /* Model */,
+				0136C89E156D1BBF0085118A /* Views */,
+				01BBAABA156646EB007C0154 /* Models */,
 				01BBAAD515666919007C0154 /* View Controllers */,
 				01BBAAD71566698F007C0154 /* Ressources */,
+				0136C885156CDA8C0085118A /* 3rdParty */,
 				01BBAAD615666926007C0154 /* Application */,
-				01BBAAD8156669B3007C0154 /* Other Surces */,
+				01BBAAD8156669B3007C0154 /* Other Sources */,
 			);
 			path = uOperate4TSM;
 			sourceTree = "<group>";
 		};
-		01BBAABA156646EB007C0154 /* Model */ = {
+		01BBAABA156646EB007C0154 /* Models */ = {
 			isa = PBXGroup;
 			children = (
 				0136C833156A45280085118A /* Menu */,
@@ -232,7 +260,7 @@
 				0136C861156B92B20085118A /* Drive.h */,
 				0136C862156B92B20085118A /* Drive.m */,
 			);
-			name = Model;
+			name = Models;
 			sourceTree = "<group>";
 		};
 		01BBAACD15666209007C0154 /* images */ = {
@@ -264,6 +292,9 @@
 			children = (
 				01BBAAB2156646BD007C0154 /* AppDelegate.h */,
 				01BBAAB3156646BD007C0154 /* AppDelegate.m */,
+				0136C8A7156D1EA10085118A /* Constants.h */,
+				0136C8BE156D3E6C0085118A /* Helper.h */,
+				0136C8BF156D3E6C0085118A /* Helper.m */,
 			);
 			name = Application;
 			sourceTree = "<group>";
@@ -279,13 +310,13 @@
 			name = Ressources;
 			sourceTree = "<group>";
 		};
-		01BBAAD8156669B3007C0154 /* Other Surces */ = {
+		01BBAAD8156669B3007C0154 /* Other Sources */ = {
 			isa = PBXGroup;
 			children = (
 				01BBAAAF156646BD007C0154 /* main.m */,
 				01BBAAB1156646BD007C0154 /* uOperate4TSM-Prefix.pch */,
 			);
-			name = "Other Surces";
+			name = "Other Sources";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -352,6 +383,7 @@
 				0136C882156CD9FB0085118A /* grayArrow@2x.png in Resources */,
 				0136C883156CD9FB0085118A /* whiteArrow.png in Resources */,
 				0136C884156CD9FB0085118A /* whiteArrow@2x.png in Resources */,
+				0136C8B1156D20640085118A /* ThreeTextLinesWithImageTableViewCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -378,6 +410,8 @@
 				0136C88E156CE6600085118A /* BaseUITableViewController.m in Sources */,
 				0136C891156CE8060085118A /* RefreshableUITableViewController.m in Sources */,
 				0136C894156CF0E90085118A /* BaseOperationsUITableViewController.m in Sources */,
+				0136C8B9156D26570085118A /* ThreeTextLinesWithImageTableViewCell.m in Sources */,
+				0136C8C0156D3E6C0085118A /* Helper.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

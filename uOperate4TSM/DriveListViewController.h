@@ -12,8 +12,7 @@
 typedef enum{
     DriveActionNone = -1,
     DriveActionSetOffline = 0,
-    DriveActionSetOnline = 1,
-    DriveActionSort = 2
+    DriveActionSetOnline = 1
 }DriveAction;
 
 @interface DriveListViewController : BaseOperationsUITableViewController <UIAlertViewDelegate>
