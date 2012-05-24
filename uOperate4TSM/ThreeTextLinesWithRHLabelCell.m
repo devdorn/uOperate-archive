@@ -1,5 +1,5 @@
 //
-//  ThreeTextLinesWithImageTableView.m
+//  ThreeTextLinesWithRHLabelCell.m
 //  uOperate4TSM
 //
 //  Created by Bernhard Dorn on 23.05.12.
