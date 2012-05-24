@@ -13,7 +13,6 @@
 
 @interface ServerListViewController : RefreshableUITableViewController 
 {
-    
     NSMutableArray *_serverList;
 }
 
