@@ -14,6 +14,11 @@
 @synthesize currentServer = _currentServer;
 
 - (void)viewWillAppear:(BOOL)animated {
+  
+    // we need to inform the System, so that we cann ammend stuff like Serverlist, etc.
+    [[NSNotificationCenter defaultCenter]  postNotificationName:@"OperationsViewLoaded" object:self];
+
+    
     [[self navigationController] setToolbarHidden:NO];
 }
 

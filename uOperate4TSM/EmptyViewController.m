@@ -24,7 +24,14 @@
      willHideViewController:(UIViewController *)aViewController 
           withBarButtonItem:(UIBarButtonItem *)barButtonItem 
        forPopoverController:(UIPopoverController *)pc {
-    [barButtonItem setTitle:@"TSM Server"];
+    // Tabbar don't has a title, so we have to rout to selected viewController
+    UIViewController *theViewContoller = aViewController;
+    
+    if ([aViewController class] == [UITabBarController class]) {
+        UITabBarController *tabBar = (UITabBarController *) aViewController;
+        theViewContoller = [tabBar selectedViewController];
+    }
+    [barButtonItem setTitle:[theViewContoller title]];
     [[self navigationItem] setLeftBarButtonItem:barButtonItem];
 }
 
@@ -34,13 +41,6 @@
     if (barButtonItem == [[self navigationItem] leftBarButtonItem]) {
         [[self navigationItem] setLeftBarButtonItem:nil];
     }
-}
-
-- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
-        return YES;
-    }
-    return interfaceOrientation == UIInterfaceOrientationPortrait;    
 }
 
 @end

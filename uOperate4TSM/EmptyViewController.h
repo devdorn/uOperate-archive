@@ -7,7 +7,8 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "BaseUIViewController.h"
 
-@interface EmptyViewController : UIViewController<UISplitViewControllerDelegate>
+@interface EmptyViewController : BaseUIViewController<UISplitViewControllerDelegate>
 
 @end

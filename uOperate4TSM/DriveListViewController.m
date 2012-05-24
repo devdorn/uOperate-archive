@@ -174,11 +174,11 @@
                                                destructiveButtonTitle:nil 
                                                     otherButtonTitles:nil];
 
-    // for use with iPad. Because normaly iPad didn't hso the cancel Button
+    // for use with iPad. Because normaly iPad didn't uses the cancel Button
     [actionSheet addButtonWithTitle:@"OK"];
     [actionSheet addButtonWithTitle:@"Cancel"];
     [actionSheet setDestructiveButtonIndex:0];
-//    [actionSheet setCancelButtonIndex:1];
+    // -> Not for iPad because cancel button disapears! >>[actionSheet setCancelButtonIndex:1];
 
     [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
 	[actionSheet showInView:self.view]; // show from our table view (pops up in the middle of the table)

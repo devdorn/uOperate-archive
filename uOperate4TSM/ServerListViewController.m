@@ -9,9 +9,11 @@
 #import "ServerListViewController.h"
 #import "OperationalStore.h"
 #import "Server.h"
-#import "MenuListViewController.h"
-#import "MainMenu.h"
+#import "OperationsMenuListViewController.h"
+#import "OperationsMenu.h"
 #import "ThreeTextLinesWithImageCell.h"
+
+#import "AppDelegate.h"
 
 #define CellIdentifier @"ThreeTextLinesWithImageCell"
 
@@ -67,7 +69,7 @@
 
 #pragma mark - View functions
 
-- (void)transferBarButtonToViewController:(UIViewController *)vc
+- (void)transferBarButtonToViewController:(UIViewController *)viewController
 {
     // Get the navigation controller in the detail spot of the split view controller 
     UINavigationController *nvc = [[[self splitViewController] viewControllers] 
@@ -77,14 +79,14 @@
     UIViewController *currentVC = [[nvc viewControllers] objectAtIndex:0];
     
     // If it's the same view controller, let's not do anything
-    if (vc == currentVC)
+    if (viewController == currentVC)
         return;
     
     // Get that view controller's navigation item 
     UINavigationItem *currentVCItem = [currentVC navigationItem];
     
     // Tell new view controller to use left bar button item of current nav item 
-    [[vc navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
+    [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
     
     // Remove the bar button item from the current view controller's nav item
     [currentVCItem setLeftBarButtonItem:nil];
@@ -137,7 +139,7 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    NSLog(@"%@", NSStringFromSelector(_cmd));
+  //  NSLog(@"%@", NSStringFromSelector(_cmd));
     
     ThreeTextLinesWithImageCell *selectedCell = (ThreeTextLinesWithImageCell *)[[self tableView] cellForRowAtIndexPath:indexPath];
     if ([selectedCell isDisabled]) {
@@ -147,9 +149,9 @@
     // get server from index
     Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
 
-    MainMenu *mainMenu = [[MainMenu alloc] initWithServer:selectedServer];
-    MenuListViewController *menuController = [[MenuListViewController alloc] 
-                                              initWithMainMenu:mainMenu 
+    OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer:selectedServer];
+    OperationsMenuListViewController *menuController = [[OperationsMenuListViewController alloc] 
+                                              initWithOperationsMenu:operationsMenu 
                                               andStyle:UITableViewStyleGrouped];
         
     if (![self splitViewController]){
@@ -159,8 +161,10 @@
         [self transferBarButtonToViewController:menuController];
         UINavigationController *nav = 
         [[UINavigationController alloc] initWithRootViewController:menuController];
-        NSArray *vcs = [NSArray arrayWithObjects:[self navigationController], nav, nil];        
-        [[self splitViewController] setViewControllers:vcs];        
+
+       
+        NSArray *viewControllers = [NSArray arrayWithObjects:[self tabBarController], nav, nil];        
+        [[self splitViewController] setViewControllers:viewControllers];        
         [[self splitViewController] setDelegate:menuController];
     }
 }
