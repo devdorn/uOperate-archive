@@ -7,9 +7,12 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "OperationsDetail.h"
+
 @class Server;
 
-@interface Drive : NSObject
+
+@interface Drive : NSObject<OperationsDetail>
 
 @property (nonatomic, copy) NSString *libraryName;
 @property (nonatomic, copy) NSString *driveName;

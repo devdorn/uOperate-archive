@@ -10,6 +10,7 @@
 #import "OperationalStore.h"
 #import "ThreeTextLinesWithRHLabelCell.h"
 #import "Drive.h"
+#import "OperationDetailViewController.h"
 
 #define ActionsDialogTagNumber 1000
 #define CellIdentifier @"ThreeTextLinesWithRHLabelCell"
@@ -33,6 +34,46 @@
     NSLog(@"%@", NSStringFromSelector(_cmd));    
     _driveList = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
     [[self tableView] reloadData];
+}
+
+- (void)showInfo:(id)sender atIndexPath:(NSIndexPath *) ip{
+    
+    NSLog(@"Going to show the info for %@", ip);
+    
+    // get the item for the index path
+    Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[ip row]];
+
+    // Create a new DetailViewController and set its item
+    OperationDetailViewController *detailController = [[OperationDetailViewController alloc] initWithDetailObject:drive];
+    [detailController setTitle:[drive driveName]];
+    
+    UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:detailController];
+
+    [navController setModalPresentationStyle:UIModalPresentationFormSheet];
+    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+    
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+             
+        // Make a rectangle that the frame of the button relative to 
+        // our table view
+        CGRect rect = [[self view] convertRect:[sender bounds] fromView:sender];
+        
+        // Present a 500x500 popover 
+        _infoPopover = [[UIPopoverController alloc] initWithContentViewController:navController];
+        [_infoPopover setDelegate:self];
+        [_infoPopover setPopoverContentSize:CGSizeMake(320, 480)];
+        [_infoPopover presentPopoverFromRect:rect 
+                                      inView:[self view] 
+                    permittedArrowDirections:UIPopoverArrowDirectionAny 
+                                    animated:YES];
+    }else {
+        [self presentViewController:navController animated:YES completion:nil];
+    }
+}
+
+- (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController
+{
+    _infoPopover = nil;
 }
 
 - (void)viewDidLoad {
@@ -192,6 +233,8 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     ThreeTextLinesWithRHLabelCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    [cell setController:self];
+    [cell setTableView:tableView];
     
     Drive *drive = [_driveList objectAtIndex:[indexPath row]];
     if ([drive isOnline]) {

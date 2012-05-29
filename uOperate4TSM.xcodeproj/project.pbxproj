@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		01157E641575072E00253664 /* MessagePanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E631575072E00253664 /* MessagePanelViewController.m */; };
 		01157E671575078900253664 /* StatusPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E661575078900253664 /* StatusPanelViewController.m */; };
+		01157E6F15751BB300253664 /* OperationDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E6E15751BB300253664 /* OperationDetailViewController.m */; };
+		01157E7315754DB300253664 /* LabelValueView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E7215754DB300253664 /* LabelValueView.m */; };
 		0136C837156A47B80085118A /* MenuGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C836156A47B80085118A /* MenuGroup.m */; };
 		0136C83A156A49010085118A /* OperationsMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C839156A49010085118A /* OperationsMenu.m */; };
 		0136C83F156A682D0085118A /* DriveListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C83E156A682D0085118A /* DriveListViewController.m */; };
@@ -56,6 +58,11 @@
 		01157E631575072E00253664 /* MessagePanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MessagePanelViewController.m; sourceTree = "<group>"; };
 		01157E651575078900253664 /* StatusPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StatusPanelViewController.h; sourceTree = "<group>"; };
 		01157E661575078900253664 /* StatusPanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StatusPanelViewController.m; sourceTree = "<group>"; };
+		01157E6D15751BB300253664 /* OperationDetailViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationDetailViewController.h; sourceTree = "<group>"; };
+		01157E6E15751BB300253664 /* OperationDetailViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationDetailViewController.m; sourceTree = "<group>"; };
+		01157E7015751DF600253664 /* OperationsDetail.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OperationsDetail.h; sourceTree = "<group>"; };
+		01157E7115754DB300253664 /* LabelValueView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LabelValueView.h; sourceTree = "<group>"; };
+		01157E7215754DB300253664 /* LabelValueView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LabelValueView.m; sourceTree = "<group>"; };
 		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
 		0136C838156A49010085118A /* OperationsMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenu.h; sourceTree = "<group>"; };
 		0136C839156A49010085118A /* OperationsMenu.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsMenu.m; sourceTree = "<group>"; };
@@ -175,6 +182,8 @@
 				0136C893156CF0E80085118A /* BaseOperationsUITableViewController.m */,
 				0136C83D156A682D0085118A /* DriveListViewController.h */,
 				0136C83E156A682D0085118A /* DriveListViewController.m */,
+				01157E6D15751BB300253664 /* OperationDetailViewController.h */,
+				01157E6E15751BB300253664 /* OperationDetailViewController.m */,
 			);
 			name = Operations;
 			sourceTree = "<group>";
@@ -239,6 +248,8 @@
 			isa = PBXGroup;
 			children = (
 				0136C89F156D1BC80085118A /* TableViewCells */,
+				01157E7115754DB300253664 /* LabelValueView.h */,
+				01157E7215754DB300253664 /* LabelValueView.m */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -308,6 +319,7 @@
 				01BBAAC31566496E007C0154 /* Server.m */,
 				0136C861156B92B20085118A /* Drive.h */,
 				0136C862156B92B20085118A /* Drive.m */,
+				01157E7015751DF600253664 /* OperationsDetail.h */,
 			);
 			name = Models;
 			sourceTree = "<group>";
@@ -486,6 +498,8 @@
 				01ED0B24156E36CD0066214D /* SettingsListViewController.m in Sources */,
 				01157E641575072E00253664 /* MessagePanelViewController.m in Sources */,
 				01157E671575078900253664 /* StatusPanelViewController.m in Sources */,
+				01157E6F15751BB300253664 /* OperationDetailViewController.m in Sources */,
+				01157E7315754DB300253664 /* LabelValueView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

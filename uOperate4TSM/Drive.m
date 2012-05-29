@@ -36,4 +36,14 @@
     return [[self serialNumber] isEqual:[object serialNumber]];
 }
 
+- (NSDictionary *)returnLableValueListFromObject {
+    // TBD!
+    NSDictionary *result = [[NSDictionary alloc] initWithObjectsAndKeys:
+                            _libraryName, @"Library Name", 
+                            _driveName, @"Drive Name",
+                            @"Dummy Text for Test with width and so",  @"Dummy Text for Test"
+                            , nil];
+    return result;
+}
+
 @end

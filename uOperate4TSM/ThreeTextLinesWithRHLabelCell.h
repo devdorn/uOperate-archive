@@ -11,9 +11,15 @@
 
 @interface ThreeTextLinesWithRHLabelCell : UITableViewCell
 
+@property (weak, nonatomic) UITableView *tableView;
+@property (weak, nonatomic) id controller;
+
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
 @property (weak, nonatomic) IBOutlet UILabel *subline1Label;
 @property (weak, nonatomic) IBOutlet UILabel *subline2Label;
 @property (weak, nonatomic) IBOutlet UILabel *rightLabel;
+@property (weak, nonatomic) IBOutlet UIButton *infoButton;
+
+- (IBAction)showInfo:(id)sender;
 
 @end

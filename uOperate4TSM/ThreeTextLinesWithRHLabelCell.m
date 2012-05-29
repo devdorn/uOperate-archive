@@ -15,5 +15,26 @@
 @synthesize subline1Label;
 @synthesize subline2Label;
 @synthesize rightLabel;
+@synthesize infoButton;
+@synthesize controller;
+@synthesize tableView;
+
+- (IBAction)showInfo:(id)sender {
+    NSLog(@"%@", NSStringFromSelector(_cmd));    
+    NSIndexPath *indexPath = [[self tableView] indexPathForCell:self];
+    
+    NSString *selector = NSStringFromSelector(_cmd);
+    selector = [selector stringByAppendingString:@"atIndexPath:"];
+    
+    SEL newSelector = NSSelectorFromString(selector);
+    
+    if (indexPath) {
+        if ([[self controller] respondsToSelector:newSelector]) {
+            [[self controller] performSelector:newSelector 
+                                    withObject:sender 
+                                    withObject:indexPath];
+        }
+    }
+}
 
 @end
