@@ -24,15 +24,18 @@
         _currentDriveAction = DriveActionNone;
         
         [[self tableView] setRowHeight:ThreeTextLinesWithRHLabelCellHeight];
-        [self initToolbar];
-        
-        [self fetchEntries];
+        [self refreshData:nil];
     }
     
     return self;
 }
+- (void)refreshData:(id)sender {
+    NSLog(@"%@", NSStringFromSelector(_cmd));    
+    _driveList = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
+    [[self tableView] reloadData];
+}
 
-- (void) viewDidLoad{
+- (void)viewDidLoad {
     
     [super viewDidLoad];
     
@@ -41,24 +44,6 @@
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
-}
-
-- (void)initToolbar {
-    _actionButton = [[UIBarButtonItem alloc]
-                                    initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
-                                                           target:self 
-                                                           action:@selector(chooseAction:)];
-
-  //  [_actionButton setEnabled:NO];
-    
-    UIBarButtonItem *spacer = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
-    
-    [self setToolbarItems:[NSArray arrayWithObjects:spacer, _actionButton, nil] animated:YES];
-}
-
-- (void)fetchEntries {
-    _driveList = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
-    [[self tableView] reloadData];
 }
 
 #pragma mark - Actions
@@ -98,7 +83,7 @@
         
     }
     if ([actionSheet numberOfButtons] > 0) {
-        [actionSheet showFromBarButtonItem:_actionButton animated:YES];
+        [actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
     }
 
 }

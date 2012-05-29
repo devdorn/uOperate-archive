@@ -18,7 +18,6 @@ typedef enum{
 @interface DriveListViewController : BaseOperationsUITableViewController
 {
     NSMutableArray *_selectedDrives;
-    UIBarButtonItem *_actionButton;
     DriveAction _currentDriveAction;
     NSMutableArray *_driveList;
 }

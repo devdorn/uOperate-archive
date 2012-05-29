@@ -7,22 +7,52 @@
 //
 
 #import "BaseOperationsUITableViewController.h"
+#import "Constants.h"
 
 #define UITableViewCellEditingStyleMultiSelect (3)
 
 @implementation BaseOperationsUITableViewController
 @synthesize currentServer = _currentServer;
+@synthesize refreshButton = _refreshButton;
+@synthesize actionButton = _actionButton;
+
+- (id)initWithStyle:(UITableViewStyle)style
+{
+    self = [super initWithStyle:style];
+    if (self) {
+        // Add refresh Button
+        [self setRefreshButton:[[UIBarButtonItem alloc] 
+                                      initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
+                                      target:self
+                                      action:@selector(refreshData:)]];        
+        [[self navigationItem] setRightBarButtonItem:[self refreshButton]];
+        
+        // Toolbar
+        [self setActionButton:[[UIBarButtonItem alloc]
+                         initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
+                         target:self 
+                         action:@selector(chooseAction:)]];
+        
+        UIBarButtonItem *spacer1 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
+        
+        UIBarButtonItem *spacer2 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
+        
+        [self setToolbarItems:[NSArray arrayWithObjects:spacer1, [self actionButton], spacer2, nil] animated:YES];
+    }
+    return self;
+}
+- (void)chooseAction:(id)sender{ /*to override*/}
+- (void)refreshData:(id)sender{ /*to override*/}
 
 - (void)viewWillAppear:(BOOL)animated {
   
-    // we need to inform the System, so that we cann ammend stuff like Serverlist, etc.
-    [[NSNotificationCenter defaultCenter]  postNotificationName:@"OperationsViewLoaded" object:self];
-
+    // we need to inform the System, so that we can ammend stuff like Serverlist, etc.
+    [[NSNotificationCenter defaultCenter]  postNotificationName:NOTIFICATION_OP_VIEW_LOADED object:self];
     
     [[self navigationController] setToolbarHidden:NO];
 }
 
-- (void) viewWillDisappear:(BOOL)animated {
+- (void)viewWillDisappear:(BOOL)animated {
     [[self navigationController] setToolbarHidden:YES];
 }
 

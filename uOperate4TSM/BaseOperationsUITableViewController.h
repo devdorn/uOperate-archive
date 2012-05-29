@@ -7,11 +7,17 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "RefreshableUITableViewController.h"
+#import "BaseUITableViewController.h"
 
 @class Server;
-@interface BaseOperationsUITableViewController : RefreshableUITableViewController<UIActionSheetDelegate>
+@interface BaseOperationsUITableViewController : BaseUITableViewController<UIActionSheetDelegate>
 
 @property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) UIBarButtonItem *refreshButton;
+@property (nonatomic, strong) UIBarButtonItem *actionButton;
+
+/*to override*/
+- (void)refreshData:(id)sender;
+- (void)chooseAction:(id)sender;
 
 @end

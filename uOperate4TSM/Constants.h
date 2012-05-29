@@ -16,3 +16,10 @@
 #define kRightMargin			20.0
 
 #define kTextFieldHeight		30.0
+
+// Notification names
+#define NOTIFICATION_OP_VIEW_LOADED  @"OperationsViewLoaded"
+#define NOTIFICATION_SHOW_BASE_TABBAR @"ShowBaseTabbar"
+
+// Keys
+#define kShowTabbar @"ShowTabbarKey"

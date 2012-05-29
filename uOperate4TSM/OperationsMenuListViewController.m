@@ -11,6 +11,7 @@
 #import "MenuGroup.h"
 #import "MenuOperation.h"
 #import "Server.h"
+#import "Constants.h"
 
 @implementation OperationsMenuListViewController
 
@@ -37,6 +38,11 @@
 
 - (id)initWithStyle:(UITableViewStyle)style {
     return [self init];
+}
+
+-(void)viewDidAppear:(BOOL)animated {
+    // Only for iPhone. Show Tabbar (could be hidden from other views)
+    [[NSNotificationCenter defaultCenter]  postNotificationName:NOTIFICATION_SHOW_BASE_TABBAR object:self userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:NO] forKey:kShowTabbar]];
 }
 
 - (void)setOperationsMenu:(OperationsMenu *)operationsMenu {
