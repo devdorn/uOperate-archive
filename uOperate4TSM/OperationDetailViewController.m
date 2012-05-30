@@ -10,8 +10,7 @@
 #import "LabelValueView.h"
 @implementation OperationDetailViewController
 
-- (id)initWithDetailObject:(id<OperationsDetail>)detailObject andFrame:(CGRect)frame
-{
+- (id)initWithDetailObject:(id<OperationsDetail>)detailObject andFrame:(CGRect)frame {
     self = [super init];
     if (self) {
         // iPhones need "done" Button
@@ -26,15 +25,16 @@
 }
 
 -(void)loadView {
-    LabelValueView *lableView = [[LabelValueView alloc] initWithLabelAndValueCollection:[_detailObject returnLableValueListFromObject] andFrame:_frame];
+    LabelValueView *lableView = [[LabelValueView alloc] 
+                                 initWithLabelAndValueCollection:[_detailObject returnLableValueListFromObject] 
+                                 andFrame:_frame];
     
-    // we know the height, can we adjust it to the nessesary? What about ScrollView?!!
-    NSLog(@"bottomRightCorner = %@", NSStringFromCGPoint([lableView bottomRightCorner]));
-    
+    // we know the height from label creation process, use it to the nessesary height for ScrollView?!!
     _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, _frame.size.width, _frame.size.height)];
     _scrollView.contentSize =  CGSizeMake([lableView bottomRightCorner].x, [lableView bottomRightCorner].y);
     //        _scrollView.delegate = self;
     _scrollView.backgroundColor = [UIColor whiteColor];
+    _scrollView.contentInset = UIEdgeInsetsMake(0, 0, kBottomMargin, 0);
     [_scrollView addSubview:lableView];
     
     [self setView:_scrollView]; 

@@ -9,6 +9,8 @@
 #import "LabelValueView.h"
 #import "LabelValue.h"
 
+#define kDefaultLabelHeight 15
+
 @implementation LabelValueView
 
 - (id)initWithLabelAndValueCollection:(NSArray *)labelAndValues andFrame:(CGRect)frame {
@@ -65,6 +67,13 @@
         // align value labels
         CGFloat newX = maxWidth + kLeftMargin + horizontalSpace;
         [self leftAlignValueLabelsFromStart:newX ignoreXPosition:kLeftMargin];
+
+        // DUMMY, to unsave! Only Test!!
+//        UILabel *lastLabel = [[self subviews] lastObject];
+//        _bottomRightCorner = CGPointMake(lastLabel.frame.size.width + lastLabel.frame.origin.x, 
+//                                         lastLabel.frame.size.height +
+//                                         lastLabel.frame.origin.y);
+
         
         // adjust the size
         if (self.frame.size.height < _bottomRightCorner.y + kBottomMargin) {
@@ -112,6 +121,7 @@
                     horizontalAdjustment += label.frame.size.height - oldHeight;
                 }
                 
+//                NSLog(@"LastObject is last on screen: %@", ([[self subviews] lastObject] == label) ? @"YES": @"NO");
                 _bottomRightCorner = CGPointMake(label.frame.size.width + label.frame.origin.x, 
                                                  label.frame.size.height +
                                                  label.frame.origin.y);
@@ -135,15 +145,12 @@
                              label.frame.size.height);
     [label setLineBreakMode: UILineBreakModeWordWrap];
     
-    CGFloat defaultLabelHeight = label.frame.size.height;
-    
     while (shrinkTimes > 0) {
         [label setNumberOfLines:[label numberOfLines] + 1];
         label.frame = CGRectMake(label.frame.origin.x, 
                                  label.frame.origin.y, 
                                  label.frame.size.width, 
-                                 label.frame.size.height + defaultLabelHeight);
-        
+                                 label.frame.size.height + kDefaultLabelHeight);
         shrinkTimes--;
     }
     
