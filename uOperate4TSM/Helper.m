@@ -41,4 +41,22 @@
     return newImage;
 }
 
++ (NSString *)converToString:(id)object {
+    
+    NSString *result = [object description];
+    
+    if ([object isKindOfClass:[NSDate class]]) {
+        static NSDateFormatter *dateFormatter = nil;
+        if (!dateFormatter) {
+            dateFormatter = [[NSDateFormatter alloc]init];
+            //[dateFormatter setDateFormat:@"EEE, dd MMM yyyy HH:mm:ssz"];
+            [dateFormatter setDateStyle:NSDateFormatterShortStyle];
+            [dateFormatter setTimeStyle:NSDateFormatterShortStyle];
+        }
+        result = [dateFormatter stringFromDate:(NSDate *)object];
+    }
+    return result;
+}
+
+
 @end

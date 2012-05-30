@@ -13,8 +13,6 @@
 #import "OperationsMenu.h"
 #import "ThreeTextLinesWithImageCell.h"
 
-#import "Constants.h"
-
 #define CellIdentifier @"ThreeTextLinesWithImageCell"
 
 @implementation OperationPanelListViewController

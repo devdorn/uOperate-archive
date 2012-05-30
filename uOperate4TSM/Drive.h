@@ -27,8 +27,7 @@
 @property (nonatomic, copy) NSString *allocatedTo;
 @property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic, strong) NSDate *lastUpdate;
-@property (nonatomic, copy) NSString *cleanFrequency;
-@property (nonatomic, copy) NSString *serialNumber;
+@property (nonatomic, copy) NSString *cleaningFrequency;
 @property (nonatomic, copy) NSString *volumeName;
 
 @end

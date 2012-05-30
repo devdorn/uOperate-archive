@@ -11,5 +11,6 @@
 @interface Helper : NSObject
 
 + (UIImage *)convertImageToGrayScale:(UIImage *)image;
++ (NSString *)converToString:(id)object;
 
 @end

@@ -10,6 +10,6 @@
 
 @protocol OperationsDetail <NSObject>
 
-- (NSDictionary *)returnLableValueListFromObject;
+- (NSArray *)returnLableValueListFromObject;
 
 @end

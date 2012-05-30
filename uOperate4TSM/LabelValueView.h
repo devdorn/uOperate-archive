@@ -10,5 +10,5 @@
 
 @interface LabelValueView : UIView
 
-- (id)initWithLabelAndValueCollection:(NSDictionary *)labelAndValues andFrame:(CGRect)frame;
+- (id)initWithLabelAndValueCollection:(NSArray *)labelAndValues andFrame:(CGRect)frame;
 @end

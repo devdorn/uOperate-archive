@@ -13,7 +13,6 @@
 #import "SettingsListViewController.h"
 
 #import "EmptyViewController.h"
-#import "Constants.h"
 
 @implementation AppDelegate
 

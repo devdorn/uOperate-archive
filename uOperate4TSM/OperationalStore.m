@@ -40,13 +40,24 @@
     NSMutableArray *driveList = [[NSMutableArray alloc]init];
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
-        [drive setLibraryName:[self stringWithString:@"LIBRARY NAME" andCounter:i]];
-        [drive setDriveName:[self stringWithString:@"DRIVE NAME" andCounter:i]];
-        [drive setDeviceType:[self stringWithString:@"DEVICE TYP" andCounter:i]];
-        [drive setElementId:[self stringWithString:@"ELEMENT ID" andCounter:i]];
-        [drive setAcsDriveId:[self stringWithString:@"ACS DRIVE ID" andCounter:i]];
-        [drive setDriveSerial:[self stringWithString:@"DRIVE SERIAL" andCounter:i]];
-        [drive setDriveState:[self stringWithString:@"DRIVE STATE" andCounter:i]];
+        // List
+        [drive setLibraryName:[self stringWithString:@"Library Name" andCounter:i]];
+        [drive setDriveName:[self stringWithString:@"Drive Name" andCounter:i]];
+        [drive setDeviceType:[self stringWithString:@"Device Typ" andCounter:i]];
+        [drive setElementId:[self stringWithString:@"Element Id" andCounter:i]];
+        [drive setAcsDriveId:[self stringWithString:@"Acs Drive Id" andCounter:i]];
+        [drive setDriveSerial:[self stringWithString:@"Drive Serial" andCounter:i]];
+        [drive setDriveState:[self stringWithString:@"Drive State" andCounter:i]];
+        
+        // Rest
+        [drive setReadFormats:[self stringWithString:@"Read Formats" andCounter:i]];
+        [drive setWriteFormats:[self stringWithString:@"Write Formats" andCounter:i]];
+        [drive setElementId:[self stringWithString:@"Element Id" andCounter:i]];
+        [drive setAllocatedTo:[self stringWithString:@"Allocated to" andCounter:i]];
+        [drive setLastUpdateBy:[self stringWithString:@"Last Updated by" andCounter:i]];
+        [drive setLastUpdate:[NSDate date]];        
+        [drive setCleaningFrequency:[self stringWithString:@"Cleaning Frequency" andCounter:i]];        
+        [drive setVolumeName:[self stringWithString:@"Volume Name" andCounter:i]];
         
         if (i % 3 == 0) {
             [drive setOnline:YES];        
