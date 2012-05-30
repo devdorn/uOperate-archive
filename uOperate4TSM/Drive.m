@@ -41,7 +41,7 @@
     NSDictionary *result = [[NSDictionary alloc] initWithObjectsAndKeys:
                             _libraryName, @"Library Name", 
                             _driveName, @"Drive Name",
-                            @"Dummy Text for Test with width and so",  @"Dummy Text for Test"
+                            @"Dummy Text for Test with width and so and whatever content you like",  @"Dummy Text for Test"
                             , nil];
     return result;
 }
