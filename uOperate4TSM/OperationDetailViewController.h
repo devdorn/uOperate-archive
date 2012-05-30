@@ -12,10 +12,10 @@
 @interface OperationDetailViewController : BaseUIViewController<UIScrollViewDelegate>
 {
     UIScrollView *_scrollView;
+    CGRect _frame;
+    id<OperationsDetail> _detailObject;
 }
 
 - (id)initWithDetailObject:(id<OperationsDetail>)detailObject andFrame:(CGRect)frame;
-
-@property (nonatomic, strong) id <OperationsDetail> detailObject;
 
 @end

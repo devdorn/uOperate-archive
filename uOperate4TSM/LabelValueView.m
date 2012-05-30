@@ -29,6 +29,7 @@
             UILabel *textLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
             [textLabel setText: [[lv label] stringByAppendingString:@": "]];
             [textLabel setFont:[UIFont boldSystemFontOfSize:12.0]];
+            [textLabel setBackgroundColor:[UIColor clearColor]];
             [textLabel setAdjustsFontSizeToFitWidth:NO];
             [textLabel sizeToFit];
             CGSize textLabelSize = textLabel.frame.size;
@@ -41,8 +42,9 @@
             
             UILabel *valueLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
             [valueLabel setText:[Helper converToString:[lv value]]];
-            [valueLabel setAdjustsFontSizeToFitWidth:NO];
             [valueLabel setFont:[UIFont systemFontOfSize:12.0]];
+            [valueLabel setBackgroundColor:[UIColor clearColor]];
+            [valueLabel setAdjustsFontSizeToFitWidth:NO];
             [valueLabel sizeToFit];
 
             // if the current size of the label don't fit in the free space: shrink the lable width 
@@ -65,9 +67,11 @@
         [self leftAlignValueLabelsFromStart:newX ignoreXPosition:kLeftMargin];
         
         // adjust the size
-        [self setFrame:CGRectMake(self.frame.origin.x, 
-                                  self.frame.origin.y, 
-                                  self.frame.size.width, _bottomRightCorner.y + kBottomMargin)];
+        if (self.frame.size.height < _bottomRightCorner.y + kBottomMargin) {
+            [self setFrame:CGRectMake(self.frame.origin.x, 
+                                      self.frame.origin.y, 
+                                      self.frame.size.width, _bottomRightCorner.y + kBottomMargin)];
+        }
     }
     
     return self;

@@ -9,7 +9,6 @@
 #import "OperationDetailViewController.h"
 #import "LabelValueView.h"
 @implementation OperationDetailViewController
-@synthesize detailObject = _detailObject;
 
 - (id)initWithDetailObject:(id<OperationsDetail>)detailObject andFrame:(CGRect)frame
 {
@@ -19,25 +18,26 @@
         if (![[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
             UIBarButtonItem *doneItem = [[UIBarButtonItem alloc]initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
             [[self navigationItem] setRightBarButtonItem:doneItem];
+            _detailObject = detailObject;
+            _frame = frame;
         }
-      
-        LabelValueView *lableView = [[LabelValueView alloc] initWithLabelAndValueCollection:[detailObject returnLableValueListFromObject] andFrame:frame];
-        
-        // we know the height, can we adjust it to the nessesary? What about ScrollView?!!
-        NSLog(@"bottomRightCorner = %@", NSStringFromCGPoint([lableView bottomRightCorner]));
-
-        _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 
-                                                                     self.view.frame.size.height)];
-        
-        _scrollView.contentSize = 
-        CGSizeMake([lableView bottomRightCorner].x, [lableView bottomRightCorner].y);
-        _scrollView.delegate = self;
-        [_scrollView addSubview:lableView];
-        
-        [self setView:_scrollView]; 
-        
     }
     return self;
+}
+
+-(void)loadView {
+    LabelValueView *lableView = [[LabelValueView alloc] initWithLabelAndValueCollection:[_detailObject returnLableValueListFromObject] andFrame:_frame];
+    
+    // we know the height, can we adjust it to the nessesary? What about ScrollView?!!
+    NSLog(@"bottomRightCorner = %@", NSStringFromCGPoint([lableView bottomRightCorner]));
+    
+    _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, _frame.size.width, _frame.size.height)];
+    _scrollView.contentSize =  CGSizeMake([lableView bottomRightCorner].x, [lableView bottomRightCorner].y);
+    //        _scrollView.delegate = self;
+    _scrollView.backgroundColor = [UIColor whiteColor];
+    [_scrollView addSubview:lableView];
+    
+    [self setView:_scrollView]; 
 }
 
 - (void)done:(id)sender {
