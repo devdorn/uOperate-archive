@@ -17,9 +17,9 @@
         if (![[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
             UIBarButtonItem *doneItem = [[UIBarButtonItem alloc]initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
             [[self navigationItem] setRightBarButtonItem:doneItem];
-            _detailObject = detailObject;
-            _frame = frame;
         }
+        _detailObject = detailObject;
+        _frame = frame;
     }
     return self;
 }
