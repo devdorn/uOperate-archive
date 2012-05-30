@@ -35,7 +35,7 @@
 		0136C8C0156D3E6C0085118A /* Helper.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C8BF156D3E6C0085118A /* Helper.m */; };
 		0136C8C5156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C8C3156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.m */; };
 		0136C8C6156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0136C8C4156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.xib */; };
-		01ABBFE21576586700FDD481 /* KeyValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ABBFE11576586700FDD481 /* KeyValue.m */; };
+		01ABBFE21576586700FDD481 /* LabelValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ABBFE11576586700FDD481 /* LabelValue.m */; };
 		01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
 		01BBAAA6156646BD007C0154 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
 		01BBAAA8156646BD007C0154 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA7156646BD007C0154 /* CoreGraphics.framework */; };
@@ -101,8 +101,8 @@
 		0136C8C2156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ThreeTextLinesWithRHLabelCell.h; sourceTree = "<group>"; };
 		0136C8C3156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ThreeTextLinesWithRHLabelCell.m; sourceTree = "<group>"; };
 		0136C8C4156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ThreeTextLinesWithRHLabelCell.xib; sourceTree = "<group>"; };
-		01ABBFE01576586700FDD481 /* KeyValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KeyValue.h; sourceTree = "<group>"; };
-		01ABBFE11576586700FDD481 /* KeyValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KeyValue.m; sourceTree = "<group>"; };
+		01ABBFE01576586700FDD481 /* LabelValue.h */ = {isa = PBXFileReference; fileEncoding = 4; path = LabelValue.h; sourceTree = "<group>"; };
+		01ABBFE11576586700FDD481 /* LabelValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LabelValue.m; sourceTree = "<group>"; };
 		01BBAA9F156646BD007C0154 /* uOperate4TSM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = uOperate4TSM.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		01BBAAA3156646BD007C0154 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		01BBAAA5156646BD007C0154 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -273,8 +273,8 @@
 		01ABBFDF1576585500FDD481 /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				01ABBFE01576586700FDD481 /* KeyValue.h */,
-				01ABBFE11576586700FDD481 /* KeyValue.m */,
+				01ABBFE01576586700FDD481 /* LabelValue.h */,
+				01ABBFE11576586700FDD481 /* LabelValue.m */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -513,7 +513,7 @@
 				01157E671575078900253664 /* StatusPanelViewController.m in Sources */,
 				01157E6F15751BB300253664 /* OperationDetailViewController.m in Sources */,
 				01157E7315754DB300253664 /* LabelValueView.m in Sources */,
-				01ABBFE21576586700FDD481 /* KeyValue.m in Sources */,
+				01ABBFE21576586700FDD481 /* LabelValue.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

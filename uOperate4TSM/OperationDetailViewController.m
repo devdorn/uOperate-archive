@@ -23,9 +23,19 @@
       
         LabelValueView *lableView = [[LabelValueView alloc] initWithLabelAndValueCollection:[detailObject returnLableValueListFromObject] andFrame:frame];
         
-        [self setView:lableView]; 
+        // we know the height, can we adjust it to the nessesary? What about ScrollView?!!
+        NSLog(@"bottomRightCorner = %@", NSStringFromCGPoint([lableView bottomRightCorner]));
 
-        [[self view] setBackgroundColor:[UIColor whiteColor]];
+        _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 
+                                                                     self.view.frame.size.height)];
+        
+        _scrollView.contentSize = 
+        CGSizeMake([lableView bottomRightCorner].x, [lableView bottomRightCorner].y);
+        _scrollView.delegate = self;
+        [_scrollView addSubview:lableView];
+        
+        [self setView:_scrollView]; 
+        
     }
     return self;
 }

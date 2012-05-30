@@ -1,0 +1,32 @@
+//
+//  LabelValue.m
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 30.05.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import "LabelValue.h"
+
+@implementation LabelValue
+@synthesize label = _label, value = _value;
+
+- (id)initWithLabel:(NSString *)label andValue:(id)value {
+    self = [super init];
+    if (self) {
+        [self setLabel:label];
+        // we had to provide at least some space value to get the labelValue control to work
+        if (!value) {
+            value = @"  ";
+        }
+        [self setValue:value];
+    }
+    return self;
+}
+
+- (id)initWithLocalizedLabel:(NSString *)label andValue:(id)value {
+    NSString *localizedLabel = NSLocalizedString(label, @"Localized label");
+    return [self initWithLabel:localizedLabel andValue:value];
+}
+
+@end

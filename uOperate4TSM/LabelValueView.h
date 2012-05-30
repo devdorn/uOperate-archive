@@ -9,6 +9,10 @@
 #import <UIKit/UIKit.h>
 
 @interface LabelValueView : UIView
+{
+    CGPoint _bottomRightCorner;
+}
 
 - (id)initWithLabelAndValueCollection:(NSArray *)labelAndValues andFrame:(CGRect)frame;
+- (CGPoint)bottomRightCorner;
 @end

@@ -1,0 +1,19 @@
+//
+//  KeyValue.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 30.05.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+@interface LabelValue : NSObject
+
+@property (nonatomic, copy) NSString *label;
+@property (nonatomic, strong) id value;
+
+- (id)initWithLabel:(NSString *)label andValue:(id)value;
+- (id)initWithLocalizedLabel:(NSString *)label andValue:(id)value;
+
+@end

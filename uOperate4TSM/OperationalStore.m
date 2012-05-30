@@ -53,7 +53,7 @@
         [drive setReadFormats:[self stringWithString:@"Read Formats" andCounter:i]];
         [drive setWriteFormats:[self stringWithString:@"Write Formats" andCounter:i]];
         [drive setElementId:[self stringWithString:@"Element Id" andCounter:i]];
-        [drive setAllocatedTo:[self stringWithString:@"Allocated to" andCounter:i]];
+    //    [drive setAllocatedTo:[self stringWithString:@"Allocated to" andCounter:i]];
         [drive setLastUpdateBy:[self stringWithString:@"Last Updated by" andCounter:i]];
         [drive setLastUpdate:[NSDate date]];        
         [drive setCleaningFrequency:[self stringWithString:@"Cleaning Frequency" andCounter:i]];        

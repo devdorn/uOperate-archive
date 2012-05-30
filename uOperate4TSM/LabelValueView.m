@@ -7,7 +7,7 @@
 //
 
 #import "LabelValueView.h"
-#import "KeyValue.h"
+#import "LabelValue.h"
 
 @implementation LabelValueView
 
@@ -15,6 +15,8 @@
     self = [super initWithFrame:frame];
     
     if (self) {
+        [self setBackgroundColor:[UIColor whiteColor]];
+
         CGFloat horizontalSpace = 10.0;
         CGFloat verticalSpace = 5.0;
 
@@ -23,10 +25,9 @@
         
         CGFloat maxWidth = 0.0;
 
-        for (KeyValue *kv in labelAndValues) {
-            
+        for (LabelValue *lv in labelAndValues) {
             UILabel *textLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
-            [textLabel setText: [[kv key] stringByAppendingString:@": "]];
+            [textLabel setText: [[lv label] stringByAppendingString:@": "]];
             [textLabel setFont:[UIFont boldSystemFontOfSize:12.0]];
             [textLabel setAdjustsFontSizeToFitWidth:NO];
             [textLabel sizeToFit];
@@ -39,18 +40,10 @@
             currentX += textLabelSize.width + horizontalSpace;
             
             UILabel *valueLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
-            [valueLabel setText:[Helper converToString:[kv value]]];
+            [valueLabel setText:[Helper converToString:[lv value]]];
             [valueLabel setAdjustsFontSizeToFitWidth:NO];
             [valueLabel setFont:[UIFont systemFontOfSize:12.0]];
             [valueLabel sizeToFit];
-
-//            NSLog(@"*******%@********", valueLabel.text);
-//            NSLog(@"self.frame.size.width: %f", self.frame.size.width);
-//            NSLog(@"frame.size.width: %f", frame.size.width);
-//            NSLog(@"currentX: %f", currentX);
-//            NSLog(@"valueLabel.frame.size.width: %f", valueLabel.frame.size.width);
-//            NSLog(@"valueLabel.frame.size.height: %f", valueLabel.frame.size.height);
-//            NSLog(@"*****************");
 
             // if the current size of the label don't fit in the free space: shrink the lable width 
             // and do linebreaks
@@ -71,10 +64,17 @@
         CGFloat newX = maxWidth + kLeftMargin + horizontalSpace;
         [self leftAlignValueLabelsFromStart:newX ignoreXPosition:kLeftMargin];
         
-//      NSLog(@"")  self.frame.size
+        // adjust the size
+        [self setFrame:CGRectMake(self.frame.origin.x, 
+                                  self.frame.origin.y, 
+                                  self.frame.size.width, _bottomRightCorner.y + kBottomMargin)];
     }
     
     return self;
+}
+
+- (CGPoint)bottomRightCorner {
+    return _bottomRightCorner;
 }
 
 - (void)leftAlignValueLabelsFromStart:(CGFloat)start ignoreXPosition:(CGFloat)ignorePosition{
@@ -107,6 +107,10 @@
                     [self shrinkAndRepositionLabel:label fromX:start toWidth:freeSpace];
                     horizontalAdjustment += label.frame.size.height - oldHeight;
                 }
+                
+                _bottomRightCorner = CGPointMake(label.frame.size.width + label.frame.origin.x, 
+                                                 label.frame.size.height +
+                                                 label.frame.origin.y);
             }
         } 
     }
@@ -135,10 +139,6 @@
                                  label.frame.origin.y, 
                                  label.frame.size.width, 
                                  label.frame.size.height + defaultLabelHeight);
-        
-//        NSLog(@"Shorten valueLabel.frame.size.width: %f", label.frame.size.width);
-//        NSLog(@"Shorten valueLabel.frame.size.height: %f", label.frame.size.height);
-//        NSLog(@"valueLabel.numberOfLines: %d", label.numberOfLines);
         
         shrinkTimes--;
     }
