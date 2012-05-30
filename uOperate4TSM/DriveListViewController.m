@@ -38,27 +38,32 @@
 
 - (void)showInfo:(id)sender atIndexPath:(NSIndexPath *) ip{
     
-    NSLog(@"Going to show the info for %@", ip);
+ //   NSLog(@"Going to show the info for %@", ip);
     
     // get the item for the index path
     Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[ip row]];
 
+    CGSize frameSize = CGSizeMake(320, 480);
+    
     // Create a new DetailViewController and set its item
-    OperationDetailViewController *detailController = [[OperationDetailViewController alloc] initWithDetailObject:drive];
+    OperationDetailViewController *detailController = [[OperationDetailViewController alloc] initWithDetailObject:drive andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     [detailController setTitle:[drive driveName]];
     
     UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:detailController];
 
-    [navController setModalPresentationStyle:UIModalPresentationFormSheet];
-    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+//    [navController setModalPresentationStyle:UIModalPresentationFormSheet];
+//    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
     
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
-             
+        
         // Make a rectangle that the frame of the button relative to 
         // our table view
         CGRect rect = [[self view] convertRect:[sender bounds] fromView:sender];
         
-        // Present a 500x500 popover 
+        // Present a 320x500 popover 
+        // TBD!!!
+        [[detailController view] setFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+        
         _infoPopover = [[UIPopoverController alloc] initWithContentViewController:navController];
         [_infoPopover setDelegate:self];
         [_infoPopover setPopoverContentSize:CGSizeMake(320, 480)];

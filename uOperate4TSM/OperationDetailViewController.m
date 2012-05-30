@@ -11,7 +11,7 @@
 @implementation OperationDetailViewController
 @synthesize detailObject = _detailObject;
 
-- (id)initWithDetailObject:(id<OperationsDetail>)detailObject
+- (id)initWithDetailObject:(id<OperationsDetail>)detailObject andFrame:(CGRect)frame
 {
     self = [super init];
     if (self) {
@@ -21,7 +21,7 @@
             [[self navigationItem] setRightBarButtonItem:doneItem];
         }
       
-        LabelValueView *lableView = [[LabelValueView alloc] initWithLabelAndValueCollection:[detailObject returnLableValueListFromObject] andFrame:[[self view]frame]];
+        LabelValueView *lableView = [[LabelValueView alloc] initWithLabelAndValueCollection:[detailObject returnLableValueListFromObject] andFrame:frame];
         
         [self setView:lableView]; 
 

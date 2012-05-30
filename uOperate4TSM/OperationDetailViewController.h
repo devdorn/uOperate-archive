@@ -14,7 +14,7 @@
     UIScrollView *_scrollView;
 }
 
-- (id)initWithDetailObject:(id<OperationsDetail>)detailObject;
+- (id)initWithDetailObject:(id<OperationsDetail>)detailObject andFrame:(CGRect)frame;
 
 @property (nonatomic, strong) id <OperationsDetail> detailObject;
 

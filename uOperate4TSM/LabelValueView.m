@@ -41,12 +41,13 @@
             [valueLabel setFont:[UIFont systemFontOfSize:12.0]];
             [valueLabel sizeToFit];
 
-//            NSLog(@"*******%@********", valueLabel.text);
-//            NSLog(@"self.frame.size.width: %f", self.frame.size.width);
-//            NSLog(@"currentX: %f", currentX);
-//            NSLog(@"valueLabel.frame.size.width: %f", valueLabel.frame.size.width);
-//            NSLog(@"valueLabel.frame.size.height: %f", valueLabel.frame.size.height);
-//            NSLog(@"*****************");
+            NSLog(@"*******%@********", valueLabel.text);
+            NSLog(@"self.frame.size.width: %f", self.frame.size.width);
+            NSLog(@"frame.size.width: %f", frame.size.width);
+            NSLog(@"currentX: %f", currentX);
+            NSLog(@"valueLabel.frame.size.width: %f", valueLabel.frame.size.width);
+            NSLog(@"valueLabel.frame.size.height: %f", valueLabel.frame.size.height);
+            NSLog(@"*****************");
 
             // if the current size of the label don't fit in the free space: shrink the lable width 
             // and do linebreaks
