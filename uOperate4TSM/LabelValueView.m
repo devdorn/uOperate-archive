@@ -9,7 +9,7 @@
 #import "LabelValueView.h"
 #import "LabelValue.h"
 
-#define kDefaultLabelHeight 15
+#define Label_Height 15
 
 @implementation LabelValueView
 
@@ -22,8 +22,8 @@
         CGFloat horizontalSpace = 10.0;
         CGFloat verticalSpace = 5.0;
 
-        CGFloat currentX = kRightMargin;
-        CGFloat currentY = kTopMargin;
+        CGFloat currentX = DEFAULT_MARGIN_RIGHT;
+        CGFloat currentY = DEFAULT_MARGIN_TOP;
         
         CGFloat maxWidth = 0.0;
 
@@ -54,21 +54,21 @@
             // if the current size of the label don't fit in the free space: shrink the lable width 
             // and do linebreaks
             if ((currentX + valueLabel.frame.size.width >= self.frame.size.width)) {
-                 CGFloat freeSpace = self.frame.size.width - currentX - kRightMargin;
+                 CGFloat freeSpace = self.frame.size.width - currentX - DEFAULT_MARGIN_RIGHT;
                 [self shrinkAndRepositionLabel:valueLabel fromX:currentX toWidth:freeSpace];
             }
             
             [self addSubview:valueLabel];
 
             // reset
-            currentX = kLeftMargin;
+            currentX = DEFAULT_MARGIN_LEFT;
             // going down
             currentY += valueLabel.frame.size.height + verticalSpace; 
         }
         
         // align value labels
-        CGFloat newX = maxWidth + kLeftMargin + horizontalSpace;
-        [self leftAlignValueLabelsFromStart:newX ignoreXPosition:kLeftMargin];
+        CGFloat newX = maxWidth + DEFAULT_MARGIN_LEFT + horizontalSpace;
+        [self leftAlignValueLabelsFromStart:newX ignoreXPosition:DEFAULT_MARGIN_LEFT];
 
         // DUMMY, to unsave! Only Test!!
 //        UILabel *lastLabel = [[self subviews] lastObject];
@@ -118,7 +118,7 @@
                 // does it fit?
                 if ((start + label.frame.size.width >= self.frame.size.width)) {
                     CGFloat oldHeight = label.frame.size.height;
-                    CGFloat freeSpace = self.frame.size.width - start - kRightMargin;
+                    CGFloat freeSpace = self.frame.size.width - start - DEFAULT_MARGIN_RIGHT;
                     [self shrinkAndRepositionLabel:label fromX:start toWidth:freeSpace];
                     horizontalAdjustment += label.frame.size.height - oldHeight;
                 }
@@ -152,7 +152,7 @@
         label.frame = CGRectMake(label.frame.origin.x, 
                                  label.frame.origin.y, 
                                  label.frame.size.width, 
-                                 label.frame.size.height + kDefaultLabelHeight);
+                                 label.frame.size.height + Label_Height);
         shrinkTimes--;
     }
     

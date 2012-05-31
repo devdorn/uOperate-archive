@@ -14,9 +14,9 @@
     self = [super init];
     if (self) {
         // iPhones need "done" Button
-        if (![[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+        if (!Helper.isIPad) {
             UIBarButtonItem *doneItem = [[UIBarButtonItem alloc]initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
-            [[self navigationItem] setRightBarButtonItem:doneItem];
+            [[self navigationItem] setLeftBarButtonItem:doneItem];
         }
         _detailObject = detailObject;
         _frame = frame;
@@ -34,7 +34,7 @@
     _scrollView.contentSize =  CGSizeMake([lableView bottomRightCorner].x, [lableView bottomRightCorner].y);
     //        _scrollView.delegate = self;
     _scrollView.backgroundColor = [UIColor whiteColor];
-    _scrollView.contentInset = UIEdgeInsetsMake(0, 0, kBottomMargin, 0);
+    _scrollView.contentInset = UIEdgeInsetsMake(0, 0, DEFAULT_MARGIN_BOTTOM, 0);
     [_scrollView addSubview:lableView];
     
     [self setView:_scrollView]; 

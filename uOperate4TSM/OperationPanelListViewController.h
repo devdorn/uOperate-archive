@@ -9,11 +9,13 @@
 #import <Foundation/Foundation.h>
 #import "PullToRefreshUITableViewController.h"
 
-@class MenuListViewController;
+@class Server;
 
 @interface OperationPanelListViewController : PullToRefreshUITableViewController 
 {
     NSMutableArray *_serverList;
 }
+
+@property (nonatomic, strong) Server *currentServer;
 
 @end

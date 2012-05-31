@@ -58,5 +58,8 @@
     return result;
 }
 
++ (BOOL)isIPad {
+    return ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad);
+}
 
 @end

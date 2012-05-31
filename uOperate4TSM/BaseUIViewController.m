@@ -36,7 +36,7 @@
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+    if (Helper.isIPad) {
         return YES;
     }
     return interfaceOrientation == UIInterfaceOrientationPortrait;    

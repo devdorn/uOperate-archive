@@ -17,12 +17,30 @@
 
 - (void)setDisabled:(BOOL)disable {
     if (disable) {
-        [self setSelectionStyle:UITableViewCellEditingStyleNone];
+        [self setSelectionStyle:UITableViewCellSelectionStyleNone];
         UIColor *altCellColor = [UIColor colorWithWhite:0.1 alpha:0.4];
         [headlineLabel setTextColor:altCellColor];
         [subline1Label setTextColor:altCellColor];
         [subline1Label setTextColor:altCellColor];
         _disabled = YES;
+    }else {
+        [self setSelectionStyle:UITableViewCellSelectionStyleBlue];
+        [headlineLabel setTextColor:DEFAULT_TEXT_COLOR];
+        [subline1Label setTextColor:DEFAULT_TEXT_COLOR];
+        [subline1Label setTextColor:DEFAULT_TEXT_COLOR];
+        _disabled = NO;
+    }
+}
+
+- (void)willTransitionToState:(UITableViewCellStateMask)state {
+    
+    [super willTransitionToState:state];
+    
+    if ((state & UITableViewCellStateShowingDeleteConfirmationMask) == UITableViewCellStateShowingDeleteConfirmationMask) {
+        [[self rightImageView] setHidden:YES];
+    }else if ((state & UITableViewCellStateDefaultMask) == 
+                  UITableViewCellStateDefaultMask) {
+        [[self rightImageView] setHidden:NO];
     }
 }
 

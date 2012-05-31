@@ -12,5 +12,6 @@
 
 + (UIImage *)convertImageToGrayScale:(UIImage *)image;
 + (NSString *)converToString:(id)object;
++ (BOOL)isIPad;
 
 @end

@@ -16,6 +16,7 @@
 #define CellIdentifier @"ThreeTextLinesWithImageCell"
 
 @implementation OperationPanelListViewController
+@synthesize currentServer = _currentServer;
 
 #pragma mark - Initializer
 
@@ -23,6 +24,7 @@
     self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
         [self setTitle:@"TSM Server"];
+        [[self navigationItem] setTitle:@"Operational Panel"];
         [[self tableView] setRowHeight:ThreeTextLinesWithImageCellHeight];
         [self initNavigationBar];
         [self fetchEntries];
@@ -39,13 +41,31 @@
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
-
 }
 
 -(void)viewDidAppear:(BOOL)animated {
 
     // Only for iPhone. Show Tabbar (could be hidden from other views)
     [[NSNotificationCenter defaultCenter]  postNotificationName:NOTIFICATION_SHOW_BASE_TABBAR object:self userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:kShowTabbar]];
+    
+    // select the current Server in the Table
+    // TODO: Maybe just save the selected cell in UserDefaults? At this point, we onle want to recreate the selection, after Tabs changed... 
+    if (Helper.isIPad && [self currentServer]) {
+        [self selectCurrentServerTableViewCell];
+    }
+}
+
+- (void)selectCurrentServerTableViewCell {
+    
+    NSMutableArray *serverList = [[OperationalStore sharedStore] localServer];
+    NSInteger idx = [serverList indexOfObject:[self currentServer]];
+    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:idx inSection:0];
+    // show the selection
+    [[self tableView] selectRowAtIndexPath:indexPath animated:NO
+                            scrollPosition:UITableViewScrollPositionMiddle];
+    // do the selection
+    // NOPE: doesn't feel right! We loose the current navigation, if we do that!
+    // [self selectServerAtIndexPath:indexPath];
 }
 
 - (void)initNavigationBar {
@@ -103,14 +123,32 @@
     return [_serverList count];
 }
 
-- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
-{
+- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (editingStyle == UITableViewCellEditingStyleDelete) {
-        Server *selevtedServer = [_serverList objectAtIndex:[indexPath row]];
-        [_serverList removeObject:selevtedServer];
-        [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
+        Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
+        if (selectedServer != [self currentServer]) {
+            [_serverList removeObject:selectedServer];
+            [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
+        }
     }
 }
+
+//- (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath { 
+//    // do not delete current selected Server!
+//    Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
+//    if (selectedServer == [self currentServer]) {
+//        return UITableViewCellEditingStyleNone;
+//    }
+//    return UITableViewCellEditingStyleDelete; 
+//}  
+
+//- (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath {
+//    Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
+//    if (selectedServer == [self currentServer]) {
+//        return NO;
+//    }
+//    return YES;
+//}
 
 - (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath
 {
@@ -124,8 +162,10 @@
     Server *server = [_serverList objectAtIndex:[indexPath row]];
     if ([server status] == ServerStatusUndefined) {
         [cell setDisabled:YES];
+        [[cell rightImageView] setImage:nil];
     }else {
         UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"server-status-%d.png", [server status]]];
+        [cell setDisabled:NO];
         [[cell rightImageView] setImage:statusImage];
     }
 
@@ -143,36 +183,48 @@
     return cell;
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-  //  NSLog(@"%@", NSStringFromSelector(_cmd));
-    
+- (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
     ThreeTextLinesWithImageCell *selectedCell = (ThreeTextLinesWithImageCell *)[[self tableView] cellForRowAtIndexPath:indexPath];
+    
     if ([selectedCell isDisabled]) {
         return;
     }
-
+    
     // get server from index
-    Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
-
-    OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer:selectedServer];
+    [self setCurrentServer:[_serverList objectAtIndex:[indexPath row]]];
+    
+    OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: [self currentServer]];
     OperationsMenuListViewController *menuController = [[OperationsMenuListViewController alloc] 
-                                              initWithOperationsMenu:operationsMenu 
-                                              andStyle:UITableViewStyleGrouped];
-        
+                                                        initWithOperationsMenu:operationsMenu 
+                                                        andStyle:UITableViewStyleGrouped];
+    
     if (![self splitViewController]){
         [[self navigationController] pushViewController:menuController animated:YES];
-      
         // keep, don't know what best here: [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
     }else {
         [self transferBarButtonToViewController:menuController];
         UINavigationController *nav = 
         [[UINavigationController alloc] initWithRootViewController:menuController];
-
-       
+        
+        
         NSArray *viewControllers = [NSArray arrayWithObjects:[self tabBarController], nav, nil];        
         [[self splitViewController] setViewControllers:viewControllers];        
         [[self splitViewController] setDelegate:menuController];
     }
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    [self selectServerAtIndexPath:indexPath];
+}
+
+
+- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
+    // if there is no server choosen, than we don't want to see an empty Detail View
+    if (Helper.isIPad && ![self currentServer]) {
+        //return interfaceOrientation == UIInterfaceOrientationLandscapeRight;
+        return UIInterfaceOrientationIsLandscape(interfaceOrientation);
+    }
+    return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];    
 }
 
 

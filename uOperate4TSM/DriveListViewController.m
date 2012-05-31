@@ -36,14 +36,13 @@
     [[self tableView] reloadData];
 }
 
-- (void)showInfo:(id)sender atIndexPath:(NSIndexPath *) ip{
-    
- //   NSLog(@"Going to show the info for %@", ip);
+- (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)ip {
     
     // get the item for the index path
     Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[ip row]];
 
-    CGSize frameSize = CGSizeMake(320, 480);
+    CGSize frameSize = ((Helper.isIPad) ? CGSizeMake(400, 400) 
+                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item
     OperationDetailViewController *detailController = [[OperationDetailViewController alloc] initWithDetailObject:drive andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
@@ -51,22 +50,18 @@
     
     UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:detailController];
 
-//    [navController setModalPresentationStyle:UIModalPresentationFormSheet];
-//    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-    
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+    if (Helper.isIPad) {
         
         // Make a rectangle that the frame of the button relative to 
         // our table view
         CGRect rect = [[self view] convertRect:[sender bounds] fromView:sender];
         
         // Present a 320x500 popover 
-        // TBD!!!
         [[detailController view] setFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
         
         _infoPopover = [[UIPopoverController alloc] initWithContentViewController:navController];
         [_infoPopover setDelegate:self];
-        [_infoPopover setPopoverContentSize:CGSizeMake(320, 480)];
+        [_infoPopover setPopoverContentSize:CGSizeMake(frameSize.width, frameSize.height)];
         [_infoPopover presentPopoverFromRect:rect 
                                       inView:[self view] 
                     permittedArrowDirections:UIPopoverArrowDirectionAny 
@@ -78,6 +73,7 @@
 
 - (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController
 {
+    // TBD, what else?
     _infoPopover = nil;
 }
 
@@ -92,12 +88,15 @@
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
 }
 
+- (void)viewDidUnload {
+    NSLog(@"%@", NSStringFromSelector(_cmd));
+}
+
 #pragma mark - Actions
 
 - (void)chooseAction:(id)sender {
     NSLog(@"%@", NSStringFromSelector(_cmd));
     int selected = [_selectedDrives count];
-    // cancel is only shown on iPhone. This is by design!
       
     UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
                                                         delegate:self
@@ -108,7 +107,9 @@
     [actionSheet setTag:ActionsDialogTagNumber];
     [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
     
-    //dynamic build of buttons
+    // dynamic build of buttons
+    // Btw: cancel is only shown on iPhone. This is by design!
+    
     int maxCount = 10;
     for (int i = 0; i < maxCount; i++) {
         if (i < 2 && selected > 0) {
@@ -131,37 +132,13 @@
     if ([actionSheet numberOfButtons] > 0) {
         [actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
     }
-
 }
-
-#pragma mark - AlertView Delegate
-
-// TEST
-//- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
-//    NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
-//    if (buttonIndex == 1) { // OK
-//        NSString *action = nil;
-//        if (_currentDriveAction == DriveActionSetOffline) {
-//            action = @"offline";
-//        }else if (_currentDriveAction == DriveActionSetOnline) {
-//            action = @"online";
-//        }
-//        
-//        for (NSIndexPath *path in _selectedDrives) {
-//            UITableViewCell *cell = [[self tableView] cellForRowAtIndexPath:path];
-//            [cell setAccessoryType:UITableViewCellAccessoryNone];
-//            [[cell textLabel] setText:[NSString stringWithFormat:@"%@ >%@<", @"Drives, TBD", action]];
-//        }
-//        
-//        [_selectedDrives removeAllObjects];
-//    }
-//}
 
 #pragma mark - ActionSheet Delegate
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
-    
+
     // Identifier the actions
     if ([actionSheet tag] == ActionsDialogTagNumber) {
          _currentDriveAction = buttonIndex;
@@ -197,7 +174,8 @@
 - (void)dialogOKCancelAction
 {
     // TODO: not optimal!!
-    // iPad don't show cancel Button. This button is black
+    // Maybe we can build our own OK/Cancel Dialog View?
+    
 	// open a dialog with an OK and cancel button
 	UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:@"Do you really want to hurt me?"
                                                              delegate:self 
@@ -209,10 +187,20 @@
     [actionSheet addButtonWithTitle:@"OK"];
     [actionSheet addButtonWithTitle:@"Cancel"];
     [actionSheet setDestructiveButtonIndex:0];
-    // -> Not for iPad because cancel button disapears! >>[actionSheet setCancelButtonIndex:1];
+    // Not for iPad because cancel button disapears!
+    if(!Helper.isIPad){
+        [actionSheet setCancelButtonIndex:1];
+    }
 
     [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
-	[actionSheet showInView:self.view]; // show from our table view (pops up in the middle of the table)
+
+
+    if (self.parentViewController.tabBarController) {
+        // See: http://stackoverflow.com/questions/1197746/uiactionsheet-cancel-button-strange-behaviour
+        [actionSheet showInView:self.parentViewController.tabBarController.view];
+    }else {
+       [actionSheet showInView:self.view];
+    }
 }
 
 
@@ -265,4 +253,37 @@
     
     return cell;
 }
+
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+    // we don't want to show (and of course have to manually reposition!) the popover
+    if (_infoPopover) {
+        [_infoPopover dismissPopoverAnimated:YES];
+    }
+}
+
+#pragma mark - AlertView Delegate
+
+// TEST
+/*
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
+    if (buttonIndex == 1) { // OK
+        NSString *action = nil;
+        if (_currentDriveAction == DriveActionSetOffline) {
+            action = @"offline";
+        }else if (_currentDriveAction == DriveActionSetOnline) {
+            action = @"online";
+        }
+        
+        for (NSIndexPath *path in _selectedDrives) {
+            UITableViewCell *cell = [[self tableView] cellForRowAtIndexPath:path];
+            [cell setAccessoryType:UITableViewCellAccessoryNone];
+            [[cell textLabel] setText:[NSString stringWithFormat:@"%@ >%@<", @"Drives, TBD", action]];
+        }
+        
+        [_selectedDrives removeAllObjects];
+    }
+}
+*/
+
 @end

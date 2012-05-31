@@ -11,12 +11,13 @@
 // padding for margins
 
 // for general screen
-#define kLeftMargin				20.0
-#define kRightMargin			20.0
-#define kTopMargin				20.0
-#define kBottomMargin			20.0
+#define DEFAULT_MARGIN_LEFT     20.0
+#define DEFAULT_MARGIN_RIGHT	20.0
+#define DEFAULT_MARGIN_TOP		20.0
+#define DEFAULT_MARGIN_BOTTOM   20.0
 
-#define kTextFieldHeight		30.0
+// GUI
+#define DEFAULT_TEXT_COLOR [UIColor blackColor]
 
 // Notification names
 #define NOTIFICATION_OP_VIEW_LOADED  @"OperationsViewLoaded"
@@ -24,3 +25,4 @@
 
 // Keys
 #define kShowTabbar @"ShowTabbarKey"
+

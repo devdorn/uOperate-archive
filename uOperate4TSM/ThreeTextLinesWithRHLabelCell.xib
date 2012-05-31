@@ -43,7 +43,7 @@
 							<object class="IBUILabel" id="459946246">
 								<reference key="NSNextResponder" ref="739348219"/>
 								<int key="NSvFlags">290</int>
-								<string key="NSFrame">{{33, 4}, {215, 21}}</string>
+								<string key="NSFrame">{{38, 4}, {210, 21}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="426904520"/>
@@ -77,7 +77,7 @@
 							<object class="IBUILabel" id="426904520">
 								<reference key="NSNextResponder" ref="739348219"/>
 								<int key="NSvFlags">290</int>
-								<string key="NSFrame">{{33, 24}, {215, 21}}</string>
+								<string key="NSFrame">{{38, 24}, {210, 21}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
@@ -107,7 +107,7 @@
 							<object class="IBUILabel" id="266700697">
 								<reference key="NSNextResponder" ref="739348219"/>
 								<int key="NSvFlags">290</int>
-								<string key="NSFrame">{{33, 44}, {215, 21}}</string>
+								<string key="NSFrame">{{38, 44}, {210, 21}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
@@ -127,7 +127,7 @@
 							<object class="IBUILabel" id="1047771828">
 								<reference key="NSNextResponder" ref="739348219"/>
 								<int key="NSvFlags">289</int>
-								<string key="NSFrame">{{254, 24}, {41, 21}}</string>
+								<string key="NSFrame">{{252, 24}, {41, 21}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
