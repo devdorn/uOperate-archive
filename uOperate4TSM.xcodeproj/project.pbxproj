@@ -50,7 +50,7 @@
 		01BBAAEC156680AD007C0154 /* server-status-0.png in Resources */ = {isa = PBXBuildFile; fileRef = 01BBAAE61566806A007C0154 /* server-status-0.png */; };
 		01BBAAED156680AD007C0154 /* server-status-2.png in Resources */ = {isa = PBXBuildFile; fileRef = 01BBAAE71566806A007C0154 /* server-status-2.png */; };
 		01BBAAF0156A4379007C0154 /* MenuOperation.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAEF156A4379007C0154 /* MenuOperation.m */; };
-		01C3CA531577C98E00100222 /* SortView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA521577C98E00100222 /* SortView.m */; };
+		01C3CA531577C98E00100222 /* SortViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA521577C98E00100222 /* SortViewController.m */; };
 		01ED0B1C156E35D40066214D /* BaseUIViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B1B156E35D40066214D /* BaseUIViewController.m */; };
 		01ED0B24156E36CD0066214D /* SettingsListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B23156E36CD0066214D /* SettingsListViewController.m */; };
 /* End PBXBuildFile section */
@@ -127,8 +127,8 @@
 		01BBAAE71566806A007C0154 /* server-status-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "server-status-2.png"; sourceTree = "<group>"; };
 		01BBAAEE156A4379007C0154 /* MenuOperation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MenuOperation.h; sourceTree = "<group>"; };
 		01BBAAEF156A4379007C0154 /* MenuOperation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuOperation.m; sourceTree = "<group>"; };
-		01C3CA511577C98E00100222 /* SortView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SortView.h; sourceTree = "<group>"; };
-		01C3CA521577C98E00100222 /* SortView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SortView.m; sourceTree = "<group>"; };
+		01C3CA511577C98E00100222 /* SortViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SortViewController.h; sourceTree = "<group>"; };
+		01C3CA521577C98E00100222 /* SortViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SortViewController.m; sourceTree = "<group>"; };
 		01ED0B1A156E35D40066214D /* BaseUIViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseUIViewController.h; sourceTree = "<group>"; };
 		01ED0B1B156E35D40066214D /* BaseUIViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseUIViewController.m; sourceTree = "<group>"; };
 		01ED0B22156E36CD0066214D /* SettingsListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsListViewController.h; sourceTree = "<group>"; };
@@ -256,8 +256,8 @@
 				0136C89F156D1BC80085118A /* TableViewCells */,
 				01157E7115754DB300253664 /* LabelValueView.h */,
 				01157E7215754DB300253664 /* LabelValueView.m */,
-				01C3CA511577C98E00100222 /* SortView.h */,
-				01C3CA521577C98E00100222 /* SortView.m */,
+				01C3CA511577C98E00100222 /* SortViewController.h */,
+				01C3CA521577C98E00100222 /* SortViewController.m */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -519,7 +519,7 @@
 				01157E6F15751BB300253664 /* OperationDetailViewController.m in Sources */,
 				01157E7315754DB300253664 /* LabelValueView.m in Sources */,
 				01ABBFE21576586700FDD481 /* LabelValue.m in Sources */,
-				01C3CA531577C98E00100222 /* SortView.m in Sources */,
+				01C3CA531577C98E00100222 /* SortViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
