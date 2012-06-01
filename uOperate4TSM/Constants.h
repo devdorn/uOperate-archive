@@ -18,6 +18,8 @@
 
 // GUI
 #define DEFAULT_TEXT_COLOR [UIColor blackColor]
+#define DEFAULT_TEXT_BOLD_FONT [UIFont boldSystemFontOfSize:12.]
+#define DEFAULT_TEXT_FONT [UIFont systemFontOfSize:12.]
 
 // Notification names
 #define NOTIFICATION_OP_VIEW_LOADED  @"OperationsViewLoaded"

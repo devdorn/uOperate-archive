@@ -8,6 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseOperationsUITableViewController.h"
+#import "SortView.h"
 
 typedef enum{
     DriveActionNone = -1,
@@ -15,7 +16,7 @@ typedef enum{
     DriveActionSetOnline = 1
 }DriveAction;
 
-@interface DriveListViewController : BaseOperationsUITableViewController<UIPopoverControllerDelegate>
+@interface DriveListViewController : BaseOperationsUITableViewController<UIPopoverControllerDelegate, SortViewDelegate>
 {
     NSMutableArray *_selectedDrives;
     DriveAction _currentDriveAction;

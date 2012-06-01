@@ -12,6 +12,8 @@
 #import "Drive.h"
 #import "OperationDetailViewController.h"
 
+#import "SortView.h"
+
 #define ActionsDialogTagNumber 1000
 #define CellIdentifier @"ThreeTextLinesWithRHLabelCell"
 
@@ -26,6 +28,16 @@
         
         [[self tableView] setRowHeight:ThreeTextLinesWithRHLabelCellHeight];
         [self refreshData:nil];
+
+        // TEST
+        
+        NSMutableArray *sortItems = [NSMutableArray arrayWithObjects:@"Sort 6", @"Sort 4", @"Sort 3", nil];
+        SortView *sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.width) andSortItems:sortItems];
+
+        [[self tableView] setFrame:CGRectMake(self.tableView.frame.origin.x, self.tableView.frame.origin.y + sortView.frame.size.height, self.tableView.frame.size.width, self.tableView.frame.size.height)];
+        UITableView *tmp = [self tableView];
+//        [self setView:sortView];
+//        [[self view] addSubview:tmp];
     }
     
     return self;
@@ -36,12 +48,16 @@
     [[self tableView] reloadData];
 }
 
+- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger *)index withDirection:(SortDirection)sortDirection{
+    NSLog(@"Sort with %@ %@", index, sortDirection);
+}
+
 - (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)ip {
     
     // get the item for the index path
     Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[ip row]];
 
-    CGSize frameSize = ((Helper.isIPad) ? CGSizeMake(400, 400) 
+    CGSize frameSize = ((Helper.isIPad) ? CGSizeMake(320, 400) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item

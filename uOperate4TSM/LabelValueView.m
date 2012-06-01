@@ -30,7 +30,7 @@
         for (LabelValue *lv in labelAndValues) {
             UILabel *textLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
             [textLabel setText: [[lv label] stringByAppendingString:@": "]];
-            [textLabel setFont:[UIFont boldSystemFontOfSize:12.0]];
+            [textLabel setFont:DEFAULT_TEXT_BOLD_FONT];
             [textLabel setTextColor:[UIColor blackColor]];
             [textLabel setBackgroundColor:[UIColor clearColor]];
             [textLabel setAdjustsFontSizeToFitWidth:NO];
@@ -45,7 +45,7 @@
             
             UILabel *valueLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
             [valueLabel setText:[Helper converToString:[lv value]]];
-            [valueLabel setFont:[UIFont systemFontOfSize:12.0]];
+            [valueLabel setFont:DEFAULT_TEXT_FONT];
             [textLabel setTextColor:[UIColor blackColor]];
             [valueLabel setBackgroundColor:[UIColor clearColor]];
             [valueLabel setAdjustsFontSizeToFitWidth:NO];
@@ -69,22 +69,7 @@
         // align value labels
         CGFloat newX = maxWidth + DEFAULT_MARGIN_LEFT + horizontalSpace;
         [self leftAlignValueLabelsFromStart:newX ignoreXPosition:DEFAULT_MARGIN_LEFT];
-
-        // DUMMY, to unsave! Only Test!!
-//        UILabel *lastLabel = [[self subviews] lastObject];
-//        _bottomRightCorner = CGPointMake(lastLabel.frame.size.width + lastLabel.frame.origin.x, 
-//                                         lastLabel.frame.size.height +
-//                                         lastLabel.frame.origin.y);
-
-        
-        // adjust the size
-//        if (self.frame.size.height < _bottomRightCorner.y + kBottomMargin) {
-//            [self setFrame:CGRectMake(self.frame.origin.x, 
-//                                      self.frame.origin.y, 
-//                                      self.frame.size.width, _bottomRightCorner.y + kBottomMargin)];
-//        }
     }
-    
     return self;
 }
 
@@ -101,9 +86,9 @@
         if([view isKindOfClass:[UILabel class]])
         {
             UILabel *label = (UILabel *)view;
-            NSLog(@"*******%@********", label.text);
-            NSLog(@"%f == %f",label.frame.origin.x, ignorePosition);
-            
+//            NSLog(@"*******%@********", label.text);
+//            NSLog(@"%f == %f",label.frame.origin.x, ignorePosition);
+//            
             if (horizontalAdjustment > 0) {
                 [label setFrame:CGRectMake(label.frame.origin.x, 
                                           label.frame.origin.y + horizontalAdjustment, 
@@ -133,10 +118,7 @@
 }
 
 - (void)shrinkAndRepositionLabel:(UILabel *)label fromX:(CGFloat)currentX toWidth:(CGFloat)availableSpace{
-
     int shrinkTimes = floorf(label.frame.size.width / availableSpace);
-    NSLog(@"shrinkTimes of %@: %d", label.text, shrinkTimes);
-    
     if (shrinkTimes <= 0) {
         return;
     }
