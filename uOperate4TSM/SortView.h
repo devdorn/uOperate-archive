@@ -17,9 +17,15 @@ typedef enum {
 
 @protocol SortViewDelegate
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger *)index withDirection:(SortDirection)sortDirection;
+- (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect;
+- (void)sortView:(SortView *)sortView didHide:(BOOL)hide;
+
 @end
 
 @interface SortView : UIView
+{
+    CGRect _maxFrame;
+}
 
 @property (nonatomic, weak) id<SortViewDelegate> delegate;
 @property (nonatomic, strong) NSMutableArray *sortItems;
@@ -34,4 +40,7 @@ typedef enum {
 - (id)initWithFrame:(CGRect)frame andSortItems:(NSMutableArray *)sortItems;
 
 - (void)setBackgroundLayer:(CALayer *)backgroundLayer;
+
+- (void)setHidden:(BOOL)hidden animated:(BOOL)animated;
+
 @end

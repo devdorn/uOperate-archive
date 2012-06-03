@@ -7,7 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseOperationsUITableViewController.h"
+#import "BaseOperationsViewController.h"
 #import "SortView.h"
 
 typedef enum{
@@ -16,12 +16,23 @@ typedef enum{
     DriveActionSetOnline = 1
 }DriveAction;
 
-@interface DriveListViewController : BaseOperationsUITableViewController<UIPopoverControllerDelegate, SortViewDelegate>
+@interface DriveListViewController : BaseOperationsViewController<UITableViewDataSource, UITableViewDelegate, SortViewDelegate>
 {
     NSMutableArray *_selectedDrives;
     DriveAction _currentDriveAction;
     NSMutableArray *_driveList;
     UIPopoverController *_infoPopover;
+    UITableViewStyle _style;
+    
+    SortView *_sortView;
 }
+
+@property (nonatomic, strong) UITableView *tableView;
+
+// TEMP!
+@property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) UIBarButtonItem *refreshButton;
+@property (nonatomic, strong) UIBarButtonItem *actionButton;
+
 
 @end

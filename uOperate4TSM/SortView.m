@@ -36,25 +36,83 @@
         _sortItems = sortItems;
         _currentSortDirection = sortDirection;
         _startIndex = index;
+        _maxFrame = frame;
         
         [self setBackgroundLayer:[[BarBackgroundLayer alloc] init]];
         self.backgroundColor = [UIColor clearColor];
         self.autoresizingMask = UIViewAutoresizingFlexibleWidth;
         
-        UIView *buttonContainer = [[UIView alloc] initWithFrame:self.bounds];
+        UIView *buttonContainer = [[UIView alloc] initWithFrame:frame];
 
+        // Sort Column Button
         NSString *firstItemText = [sortItems objectAtIndex:index];
-        //CGSize textSize = [firstItem sizeWithFont:DEFAULT_TEXT_BOLD_FONT];
+        CGSize textSize = [firstItemText sizeWithFont:DEFAULT_TEXT_BOLD_FONT];
+                
+        UIButton *sortColumnButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+        CGSize buttonSize = CGSizeMake(textSize.width *2, 32);
+    //    [sortColumnButton setBackgroundColor:[UIColor yellowColor]];
         
-        UIButton *sortColumnButton = [[UIButton alloc] init];
+        [sortColumnButton setFrame:CGRectMake(frame.size.width / 2 - buttonSize.width / 2, 
+                                              frame.size.height / 2 - buttonSize.height / 2, 
+                                              buttonSize.width, buttonSize.height)];
         [sortColumnButton setTitle:firstItemText forState:UIControlStateNormal];
-      
+        [sortColumnButton addTarget:self action:@selector(openSortPanel:) forControlEvents:UIControlEventTouchUpInside];
         [buttonContainer addSubview:sortColumnButton];
-        [sortColumnButton centerInSuperView];
+      
+        // Sort Direction Column
+        UIButton *sortDirectionButton = [UIButton buttonWithType:UIButtonTypeContactAdd];
+        [sortDirectionButton setFrame:CGRectMake(sortColumnButton.frame.origin.x + sortColumnButton.frame.size.width, 
+                                              sortColumnButton.frame.origin.y + sortColumnButton.frame.size.height /2 - sortDirectionButton.frame.size.height / 2, 
+                                              sortDirectionButton.frame.size.width, sortDirectionButton.frame.size.height)];
+        [sortDirectionButton addTarget:self action:@selector(changeSortDirection:) forControlEvents:UIControlEventTouchUpInside];
+     //   [sortDirectionButton setBackgroundColor:[UIColor greenColor]];
+        
+        [buttonContainer addSubview:sortDirectionButton];
         
         [self addSubview:buttonContainer];
+        
+        [self setHidden:YES];
     }
     return self;
+}
+
+- (void)changeSortDirection:(id)sender {
+    NSLog(@"%@", NSStringFromSelector(_cmd));     
+}
+
+- (void)openSortPanel:(id)sender {
+     NSLog(@"%@", NSStringFromSelector(_cmd));     
+}
+
+-(void)setHidden:(BOOL)hidden {
+    [self setHidden:hidden animated:NO];
+}
+
+- (void)setHidden:(BOOL)hidden animated:(BOOL)animated {
+    if (animated) {
+        [UIView animateWithDuration:0.4 animations:^{
+            [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
+            [self hideView:hidden];
+        } completion:^(BOOL finished) {
+            if (hidden) {
+                [super setHidden:hidden];
+            }
+        }];
+    }else {
+        [self hideView:hidden];
+        [super setHidden:hidden];
+    }
+}
+
+- (void)hideView:(BOOL)hide {
+    if (hide) {
+        self.frame = CGRectMake(self.frame.origin.x, (self.frame.origin.y + self.frame.size.height) * -1, self.frame.size.width, self.frame.size.height);
+        [[self delegate] sortView:self didHide:YES];
+    } else {
+        [super setHidden:hide];
+        self.frame = CGRectMake(_maxFrame.origin.x, _maxFrame.origin.y, _maxFrame.size.width, _maxFrame.size.height);
+        [[self delegate] sortView:self didShowWithRect:self.frame];
+    }
 }
 
 - (void)setBackgroundLayer:(CALayer *)backgroundLayer {

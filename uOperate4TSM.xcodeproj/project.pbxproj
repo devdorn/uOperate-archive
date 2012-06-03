@@ -29,7 +29,7 @@
 		0136C88B156CDC030085118A /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0136C88A156CDC030085118A /* QuartzCore.framework */; };
 		0136C88E156CE6600085118A /* BaseUITableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C88D156CE65F0085118A /* BaseUITableViewController.m */; };
 		0136C891156CE8060085118A /* PullToRefreshUITableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C890156CE8060085118A /* PullToRefreshUITableViewController.m */; };
-		0136C894156CF0E90085118A /* BaseOperationsUITableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C893156CF0E80085118A /* BaseOperationsUITableViewController.m */; };
+		0136C894156CF0E90085118A /* BaseOperationsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C893156CF0E80085118A /* BaseOperationsViewController.m */; };
 		0136C8B1156D20640085118A /* ThreeTextLinesWithImageCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0136C8B0156D20640085118A /* ThreeTextLinesWithImageCell.xib */; };
 		0136C8B9156D26570085118A /* ThreeTextLinesWithImageCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C8B8156D26570085118A /* ThreeTextLinesWithImageCell.m */; };
 		0136C8C0156D3E6C0085118A /* Helper.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C8BF156D3E6C0085118A /* Helper.m */; };
@@ -70,6 +70,7 @@
 		01157E7015751DF600253664 /* OperationsDetail.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OperationsDetail.h; sourceTree = "<group>"; };
 		01157E7115754DB300253664 /* LabelValueView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LabelValueView.h; sourceTree = "<group>"; };
 		01157E7215754DB300253664 /* LabelValueView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LabelValueView.m; sourceTree = "<group>"; };
+		013327BB157BB736000B9C36 /* Dummy.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = Dummy.xib; sourceTree = "<group>"; };
 		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
 		0136C838156A49010085118A /* OperationsMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenu.h; sourceTree = "<group>"; };
 		0136C839156A49010085118A /* OperationsMenu.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsMenu.m; sourceTree = "<group>"; };
@@ -96,8 +97,8 @@
 		0136C88D156CE65F0085118A /* BaseUITableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseUITableViewController.m; sourceTree = "<group>"; };
 		0136C88F156CE8060085118A /* PullToRefreshUITableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PullToRefreshUITableViewController.h; sourceTree = "<group>"; };
 		0136C890156CE8060085118A /* PullToRefreshUITableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PullToRefreshUITableViewController.m; sourceTree = "<group>"; };
-		0136C892156CF0E80085118A /* BaseOperationsUITableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseOperationsUITableViewController.h; sourceTree = "<group>"; };
-		0136C893156CF0E80085118A /* BaseOperationsUITableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseOperationsUITableViewController.m; sourceTree = "<group>"; };
+		0136C892156CF0E80085118A /* BaseOperationsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseOperationsViewController.h; sourceTree = "<group>"; };
+		0136C893156CF0E80085118A /* BaseOperationsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseOperationsViewController.m; sourceTree = "<group>"; };
 		0136C8A7156D1EA10085118A /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
 		0136C8B0156D20640085118A /* ThreeTextLinesWithImageCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ThreeTextLinesWithImageCell.xib; sourceTree = "<group>"; };
 		0136C8B7156D26570085118A /* ThreeTextLinesWithImageCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ThreeTextLinesWithImageCell.h; sourceTree = "<group>"; };
@@ -199,8 +200,8 @@
 		01157E68157507F400253664 /* Operations */ = {
 			isa = PBXGroup;
 			children = (
-				0136C892156CF0E80085118A /* BaseOperationsUITableViewController.h */,
-				0136C893156CF0E80085118A /* BaseOperationsUITableViewController.m */,
+				0136C892156CF0E80085118A /* BaseOperationsViewController.h */,
+				0136C893156CF0E80085118A /* BaseOperationsViewController.m */,
 				0136C83D156A682D0085118A /* DriveListViewController.h */,
 				0136C83E156A682D0085118A /* DriveListViewController.m */,
 				01157E6D15751BB300253664 /* OperationDetailViewController.h */,
@@ -269,6 +270,7 @@
 		0136C89E156D1BBF0085118A /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				013327BB157BB736000B9C36 /* Dummy.xib */,
 				01C3CA7B15790D8400100222 /* Layer */,
 				0136C89F156D1BC80085118A /* TableViewCells */,
 				01157E7115754DB300253664 /* LabelValueView.h */,
@@ -549,7 +551,7 @@
 				0136C889156CDB0F0085118A /* EGORefreshTableHeaderView.m in Sources */,
 				0136C88E156CE6600085118A /* BaseUITableViewController.m in Sources */,
 				0136C891156CE8060085118A /* PullToRefreshUITableViewController.m in Sources */,
-				0136C894156CF0E90085118A /* BaseOperationsUITableViewController.m in Sources */,
+				0136C894156CF0E90085118A /* BaseOperationsViewController.m in Sources */,
 				0136C8B9156D26570085118A /* ThreeTextLinesWithImageCell.m in Sources */,
 				0136C8C0156D3E6C0085118A /* Helper.m in Sources */,
 				0136C8C5156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.m in Sources */,
