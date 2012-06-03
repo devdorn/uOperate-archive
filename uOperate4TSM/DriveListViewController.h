@@ -25,6 +25,7 @@ typedef enum{
     UITableViewStyle _style;
     
     SortView *_sortView;
+    NSArray *_sortItems;
 }
 
 @property (nonatomic, strong) UITableView *tableView;

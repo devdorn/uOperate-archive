@@ -16,31 +16,35 @@ typedef enum {
 @class SortView;
 
 @protocol SortViewDelegate
-- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger *)index withDirection:(SortDirection)sortDirection;
+- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection;
 - (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect;
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide;
 
 @end
 
-@interface SortView : UIView
+@interface SortView : UIView<UIActionSheetDelegate>
 {
     CGRect _maxFrame;
+    UIButton *_sortColumnButton;
+    UIButton *_sortDirectionButton;
+    UIActionSheet *_sortItemsSheet;
 }
 
 @property (nonatomic, weak) id<SortViewDelegate> delegate;
-@property (nonatomic, strong) NSMutableArray *sortItems;
+@property (nonatomic, strong) NSArray *sortItems;
 @property (nonatomic) SortDirection currentSortDirection;
-@property (nonatomic) NSUInteger startIndex;
+@property (nonatomic) NSInteger startIndex;
 
 
-- (id)initWithFrame:(CGRect)frame sortItems:(NSMutableArray *)sortItems startSortItemIndex:(NSUInteger)index 
-  andStartSortDirection:(SortDirection)sortDirection;
+- (id)initWithFrame:(CGRect)frame sortItems:(NSArray *)sortItems startSortItemIndex:(NSInteger)index andStartSortDirection:(SortDirection)sortDirection;
 
 // Default first item sort Ascending
-- (id)initWithFrame:(CGRect)frame andSortItems:(NSMutableArray *)sortItems;
+- (id)initWithFrame:(CGRect)frame andSortItems:(NSArray *)sortItems;
 
 - (void)setBackgroundLayer:(CALayer *)backgroundLayer;
 
 - (void)setHidden:(BOOL)hidden animated:(BOOL)animated;
+
+- (void)adjustLayoutToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation;
 
 @end

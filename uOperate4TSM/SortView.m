@@ -20,13 +20,13 @@
 }
 
 // Default first item sort Ascending
-- (id)initWithFrame:(CGRect)frame andSortItems:(NSMutableArray *)sortItems {
+- (id)initWithFrame:(CGRect)frame andSortItems:(NSArray *)sortItems {
     return [self initWithFrame:frame sortItems:sortItems 
                 startSortItemIndex:0 
              andStartSortDirection:SortDirectionAscending];
 }
 
-- (id)initWithFrame:(CGRect)frame sortItems:(NSMutableArray *)sortItems startSortItemIndex:(NSUInteger)index 
+- (id)initWithFrame:(CGRect)frame sortItems:(NSArray *)sortItems startSortItemIndex:(NSInteger)index 
   andStartSortDirection:(SortDirection)sortDirection {
     
     self = [super initWithFrame:frame];
@@ -46,28 +46,22 @@
 
         // Sort Column Button
         NSString *firstItemText = [sortItems objectAtIndex:index];
-        CGSize textSize = [firstItemText sizeWithFont:DEFAULT_TEXT_BOLD_FONT];
                 
-        UIButton *sortColumnButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-        CGSize buttonSize = CGSizeMake(textSize.width *2, 32);
-    //    [sortColumnButton setBackgroundColor:[UIColor yellowColor]];
+        _sortColumnButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+            //    [sortColumnButton setBackgroundColor:[UIColor yellowColor]];
+        [self button:_sortColumnButton setTextAndResize:firstItemText];
         
-        [sortColumnButton setFrame:CGRectMake(frame.size.width / 2 - buttonSize.width / 2, 
-                                              frame.size.height / 2 - buttonSize.height / 2, 
-                                              buttonSize.width, buttonSize.height)];
-        [sortColumnButton setTitle:firstItemText forState:UIControlStateNormal];
-        [sortColumnButton addTarget:self action:@selector(openSortPanel:) forControlEvents:UIControlEventTouchUpInside];
-        [buttonContainer addSubview:sortColumnButton];
+        [_sortColumnButton addTarget:self action:@selector(openSortPanel:) forControlEvents:UIControlEventTouchUpInside];
+        [buttonContainer addSubview:_sortColumnButton];
       
         // Sort Direction Column
-        UIButton *sortDirectionButton = [UIButton buttonWithType:UIButtonTypeContactAdd];
-        [sortDirectionButton setFrame:CGRectMake(sortColumnButton.frame.origin.x + sortColumnButton.frame.size.width, 
-                                              sortColumnButton.frame.origin.y + sortColumnButton.frame.size.height /2 - sortDirectionButton.frame.size.height / 2, 
-                                              sortDirectionButton.frame.size.width, sortDirectionButton.frame.size.height)];
-        [sortDirectionButton addTarget:self action:@selector(changeSortDirection:) forControlEvents:UIControlEventTouchUpInside];
+        _sortDirectionButton = [UIButton buttonWithType:UIButtonTypeContactAdd];
+        [self button:_sortDirectionButton setRightFromRect:_sortColumnButton.frame];
+        
+        [_sortDirectionButton addTarget:self action:@selector(changeSortDirection:) forControlEvents:UIControlEventTouchUpInside];
      //   [sortDirectionButton setBackgroundColor:[UIColor greenColor]];
         
-        [buttonContainer addSubview:sortDirectionButton];
+        [buttonContainer addSubview:_sortDirectionButton];
         
         [self addSubview:buttonContainer];
         
@@ -76,12 +70,75 @@
     return self;
 }
 
+- (void)button:(UIButton *)button setRightFromRect:(CGRect)rect {
+    [button setFrame:CGRectMake(rect.origin.x + rect.size.width, 
+                                _sortColumnButton.frame.origin.y + rect.size.height /2 - button.frame.size.height / 2, 
+                                button.frame.size.width, rect.size.height)];
+}
+
+- (void)button:(UIButton *)button setTextAndResize:(NSString *)buttonText {
+    CGSize textSize = [buttonText sizeWithFont:DEFAULT_TEXT_BOLD_FONT];
+    CGSize buttonSize = CGSizeMake(textSize.width *2, 32);
+    [button setFrame:CGRectMake(_maxFrame.size.width / 2 - buttonSize.width / 2, 
+                                           _maxFrame.size.height / 2 - buttonSize.height / 2, 
+                                           buttonSize.width, buttonSize.height)];
+    [button setTitle:buttonText forState:UIControlStateNormal];
+}
+
 - (void)changeSortDirection:(id)sender {
     NSLog(@"%@", NSStringFromSelector(_cmd));     
 }
 
 - (void)openSortPanel:(id)sender {
-     NSLog(@"%@", NSStringFromSelector(_cmd));     
+     NSLog(@"%@", NSStringFromSelector(_cmd));   
+    
+    _sortItemsSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Sort Column", @"Headline for ActionSheet") stringByAppendingString:@":"]
+                                                             delegate:self
+                                                    cancelButtonTitle:nil
+                                               destructiveButtonTitle:nil
+                                                    otherButtonTitles:nil];
+    
+    [_sortItemsSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+    
+    // dynamic build of buttons
+    // Btw: cancel is only shown on iPhone. This is by design!
+    
+    int maxCount = _sortItems.count;
+    for (int i = 0; i < maxCount; i++) {
+                
+        [_sortItemsSheet addButtonWithTitle:[_sortItems objectAtIndex:i]];
+        // Last Button
+        if (i + 1 == maxCount) {
+            // done, add last Button "Cancel"
+            [_sortItemsSheet addButtonWithTitle:@"Cancel"];
+            //set index cancel button (in the set of dynamic buttons)
+            [_sortItemsSheet setCancelButtonIndex:maxCount];
+        }
+    }
+    if ([_sortItemsSheet numberOfButtons] > 0) {
+        [_sortItemsSheet showFromRect:_sortColumnButton.frame inView:self animated:YES];
+    }
+}
+
+- (void)adjustLayoutToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation {
+    // We don't want to reposition Actionsheet (for iPad)
+    [_sortItemsSheet dismissWithClickedButtonIndex:[_sortItemsSheet cancelButtonIndex] animated:YES];
+}
+
+#pragma mark - ActionSheet Delegate
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
+    
+    if (buttonIndex <= [_sortItems count] -1) {
+        [[self delegate] sortView:self didSelectSortItemAtIndex:buttonIndex withDirection:SortDirectionAscending];
+        // new sort, new Text
+        NSString *newText = [_sortItems objectAtIndex:buttonIndex];
+        if ([_sortColumnButton currentTitle] != newText) {
+            [self button:_sortColumnButton setTextAndResize:newText];
+            [self button:_sortDirectionButton setRightFromRect:_sortColumnButton.frame];
+        }
+     }
 }
 
 -(void)setHidden:(BOOL)hidden {

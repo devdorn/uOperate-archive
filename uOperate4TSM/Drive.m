@@ -59,4 +59,27 @@
     return result;
 }
 
++ (NSArray *)returnEntitySortColumnTitles {
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                             NSLocalizedString(@"Library Name",nil),                                                            
+                             NSLocalizedString(@"Drive Name",nil), 
+                             NSLocalizedString(@"Device Type",nil), 
+                             NSLocalizedString(@"Online",nil), 
+                             NSLocalizedString(@"Read Formats",nil), 
+                             NSLocalizedString(@"Write Formats",nil), 
+                             NSLocalizedString(@"Element Id",nil), 
+                             NSLocalizedString(@"ACS Drive Id",nil),                               
+                             NSLocalizedString(@"Drive State",nil),                               
+                             NSLocalizedString(@"Allocated to",nil),                               
+                             NSLocalizedString(@"Last Update by",nil),                               
+                             NSLocalizedString(@"Last Update Date",nil),                               
+                             NSLocalizedString(@"Cleaning Frequency",nil),                                                             
+                             NSLocalizedString(@"Serial Number",nil),                                                             
+                             NSLocalizedString(@"Volume Name",nil),                                                             
+                              nil];
+    
+    return result;
+}
+
+
 @end

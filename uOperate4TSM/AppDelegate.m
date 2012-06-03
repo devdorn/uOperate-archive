@@ -7,7 +7,7 @@
 //
 
 #import "AppDelegate.h"
-#import "OperationPanelListViewController.h"
+#import "OperationsPanelListViewController.h"
 #import "MessagePanelViewController.h"
 #import "StatusPanelViewController.h"
 #import "SettingsListViewController.h"
@@ -27,7 +27,7 @@
     EmptyViewController *emptyController = [[EmptyViewController alloc] init];
     
     // Tabbar Menu Items / Panels
-    OperationPanelListViewController *operationPanelListController = [[OperationPanelListViewController alloc] init];
+    OperationsPanelListViewController *operationPanelListController = [[OperationsPanelListViewController alloc] init];
     UINavigationController *operationPanelNavController = [[UINavigationController alloc] initWithRootViewController:operationPanelListController];
     [[operationPanelNavController tabBarItem] setTitle:@"Operational Panel"];
     

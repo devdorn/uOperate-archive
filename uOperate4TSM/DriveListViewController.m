@@ -10,7 +10,7 @@
 #import "OperationalStore.h"
 #import "ThreeTextLinesWithRHLabelCell.h"
 #import "Drive.h"
-#import "OperationDetailViewController.h"
+#import "OperationsDetailViewController.h"
 #import "UIView+Positioning.h"
 
 #import "SortView.h"
@@ -86,9 +86,9 @@
    [[self view] setBackgroundColor:[UIColor redColor]];
 
     // TEST
-    NSMutableArray *sortItems = [NSMutableArray arrayWithObjects:@"Sort 6 und so weiter", @"Sort 4", @"Sort 3", nil];
+    _sortItems = [Drive returnEntitySortColumnTitles];
     _sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
-                                   andSortItems:sortItems];
+                                   andSortItems:_sortItems];
     _sortView.delegate = self;
     [[self view] addSubview:_sortView];
     
@@ -123,8 +123,13 @@
 }
 
 #pragma mark - SortViewDelegate
-- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger *)index withDirection:(SortDirection)sortDirection{
-    NSLog(@"Sort with %@ %@", index, sortDirection);
+- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
+    NSLog(@"Sort witdh %d %@", index, sortDirection);
+    
+    NSString *itemText = [_sortItems objectAtIndex:index];
+    if (itemText) {
+       NSLog(@"Found: %@",itemText);
+    }       
 }
 
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
@@ -155,7 +160,7 @@
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item
-    OperationDetailViewController *detailController = [[OperationDetailViewController alloc] initWithDetailObject:drive andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    OperationsDetailViewController *detailController = [[OperationsDetailViewController alloc] initWithDetailObject:drive andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     [detailController setTitle:[drive driveName]];
     
     UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:detailController];
@@ -366,13 +371,17 @@
 
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+
     // we don't want to show (and of course have to manually reposition!) the popover
     if (_infoPopover) {
         [_infoPopover dismissPopoverAnimated:YES];
     }
-    
+
     //CGRect frame = [self returnSplitViewDetailFrameSizeforInterfaceOrientation:self.interfaceOrientation];
     //self.view.frame = frame;
+    [_sortView adjustLayoutToInterfaceOrientation:fromInterfaceOrientation];
+    
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
 }
 
 #pragma mark - AlertView Delegate

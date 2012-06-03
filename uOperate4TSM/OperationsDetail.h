@@ -10,6 +10,7 @@
 
 @protocol OperationsDetail <NSObject>
 
++ (NSArray *)returnEntitySortColumnTitles;
 - (NSArray *)returnLableValueListFromObject;
 
 @end
