@@ -14,3 +14,26 @@
     #import "Helper.h"
     #import "Constants.h"
 #endif
+
+#define DEBUG 1
+//#define RELEASE 1
+
+#ifdef DEBUG
+
+    // Debug definitions
+    #define DEBUG_MODE
+    #define XLog(fmt, ...) NSLog(@"%s " fmt, __PRETTY_FUNCTION__, ##__VA_ARGS__)
+
+    #else
+
+    #ifndef RELEASE
+        #error DEBUG or RELEASE need to be #defined
+    #endif
+
+    // Release definitions
+    #define RELEASE_MODE
+    #define XLog(...)
+
+#endif
+
+#define DELEGATE_CALLBACK(X, Y) if (self.delegate && [self.delegate respondsToSelector:@selector(X)]) [self.delegate performSelector:@selector(X) withObject:Y];

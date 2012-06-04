@@ -131,9 +131,9 @@
         _currentSortDirection = SortDirectionAscending;
     }
     
-    [[self delegate] sortView:self 
-     didSelectSortItemAtIndex:_currenItemIndex 
-                withDirection:_currentSortDirection];
+    if ([self delegate]) {
+        [[self delegate] sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
+    }
 }
 
 #pragma mark - ActionSheet Delegate
@@ -156,7 +156,9 @@
         [self button:_sortColumnButton setTextAndResize:[newItem label]];
         [self button:_sortDirectionButton setRightFromRect:_sortColumnButton.frame];
     }
-    [[self delegate] sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
+    if ([self delegate]) {
+        [[self delegate] sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
+    }
 }
 
 -(void)setHidden:(BOOL)hidden {
