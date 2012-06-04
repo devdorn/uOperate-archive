@@ -9,7 +9,7 @@
 #import "LabelValue.h"
 
 @implementation LabelValue
-@synthesize label = _label, value = _value;
+@synthesize key = _key, label = _label, value = _value;
 
 - (id)initWithLabel:(NSString *)label andValue:(id)value {
     self = [super init];
@@ -24,9 +24,26 @@
     return self;
 }
 
+- (id)initWithKey:(NSString *)key label:(NSString *)label andValue:(id)value {
+    self = [self initWithLabel:label andValue:value];
+    if (self) {
+        [self setKey:key];
+    }
+    return self;
+}
+
 - (id)initWithLocalizedLabel:(NSString *)label andValue:(id)value {
     NSString *localizedLabel = NSLocalizedString(label, @"Localized label");
     return [self initWithLabel:localizedLabel andValue:value];
 }
+
+- (id)initWithKey:(NSString *)key localizedLabel:(NSString *)label andValue:(id)value {
+    self = [self initWithLocalizedLabel:label andValue:value];
+    if (self) {
+        [self setKey:key];
+    }
+    return self;
+}
+
 
 @end

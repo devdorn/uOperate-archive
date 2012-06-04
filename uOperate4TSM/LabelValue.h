@@ -10,10 +10,14 @@
 
 @interface LabelValue : NSObject
 
+@property (nonatomic, copy) NSString *key;
 @property (nonatomic, copy) NSString *label;
 @property (nonatomic, strong) id value;
 
+- (id)initWithKey:(NSString *)key label:(NSString *)label andValue:(id)value;
 - (id)initWithLabel:(NSString *)label andValue:(id)value;
+
+- (id)initWithKey:(NSString *)key localizedLabel:(NSString *)label andValue:(id)value;
 - (id)initWithLocalizedLabel:(NSString *)label andValue:(id)value;
 
 @end
