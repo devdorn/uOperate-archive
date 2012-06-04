@@ -11,7 +11,6 @@
 
 @class Server;
 
-
 @interface Drive : NSObject<OperationsDetail>
 
 @property (nonatomic, copy) NSString *libraryName;

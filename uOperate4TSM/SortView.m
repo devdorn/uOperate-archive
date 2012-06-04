@@ -14,7 +14,7 @@
 @synthesize delegate = _delegate;
 @synthesize sortItems = _sortItems;
 @synthesize currentSortDirection = _currentSortDirection;
-@synthesize startIndex = _startIndex;
+@synthesize currenItemIndex = _currenItemIndex;
 
 - (id)initWithFrame:(CGRect)frame {
     return [self initWithFrame:frame andSortItems:[NSMutableArray array]];
@@ -36,7 +36,7 @@
         // TBD!
         _sortItems = sortItems;
         _currentSortDirection = sortDirection;
-        _startIndex = index;
+        _currenItemIndex = index;
         _maxFrame = frame;
         
         [self setBackgroundLayer:[[BarBackgroundLayer alloc] init]];
@@ -86,10 +86,6 @@
     [button setTitle:buttonText forState:UIControlStateNormal];
 }
 
-- (void)changeSortDirection:(id)sender {
-    NSLog(@"%@", NSStringFromSelector(_cmd));     
-}
-
 - (void)openSortPanel:(id)sender {
      NSLog(@"%@", NSStringFromSelector(_cmd));   
     
@@ -127,20 +123,40 @@
     [_sortItemsSheet dismissWithClickedButtonIndex:[_sortItemsSheet cancelButtonIndex] animated:YES];
 }
 
+
+- (void)changeSortDirection:(id)sender {
+    if (_currentSortDirection == SortDirectionAscending) {
+        _currentSortDirection = SortDirectionDescending;
+    }else {
+        _currentSortDirection = SortDirectionAscending;
+    }
+    
+    [[self delegate] sortView:self 
+     didSelectSortItemAtIndex:_currenItemIndex 
+                withDirection:_currentSortDirection];
+}
+
 #pragma mark - ActionSheet Delegate
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
     
     if (buttonIndex <= [_sortItems count] -1) {
-        [[self delegate] sortView:self didSelectSortItemAtIndex:buttonIndex withDirection:SortDirectionAscending];
-        // new sort, new Text
-        KeyLabelValue *newItem = [_sortItems objectAtIndex:buttonIndex];
-        if ([_sortColumnButton currentTitle] != [newItem label]) {
-            [self button:_sortColumnButton setTextAndResize:[newItem label]];
-            [self button:_sortDirectionButton setRightFromRect:_sortColumnButton.frame];
+        if (_currenItemIndex != buttonIndex) {
+            _currenItemIndex = buttonIndex;
+            [self triggerSortWithCurrentValues];
         }
      }
+}
+
+- (void)triggerSortWithCurrentValues {
+    // new sort, new Text
+    KeyLabelValue *newItem = [_sortItems objectAtIndex:_currenItemIndex];
+    if ([_sortColumnButton currentTitle] != [newItem label]) {
+        [self button:_sortColumnButton setTextAndResize:[newItem label]];
+        [self button:_sortDirectionButton setRightFromRect:_sortColumnButton.frame];
+    }
+    [[self delegate] sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
 }
 
 -(void)setHidden:(BOOL)hidden {
@@ -165,7 +181,9 @@
 
 - (void)hideView:(BOOL)hide {
     if (hide) {
-        self.frame = CGRectMake(self.frame.origin.x, (self.frame.origin.y + self.frame.size.height) * -1, self.frame.size.width, self.frame.size.height);
+        self.frame = CGRectMake(self.frame.origin.x, 
+                                (self.frame.origin.y + self.frame.size.height) * -1, 
+                                self.frame.size.width, self.frame.size.height);
         [[self delegate] sortView:self didHide:YES];
     } else {
         [super setHidden:hide];

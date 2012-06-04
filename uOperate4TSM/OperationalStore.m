@@ -41,23 +41,23 @@
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
         // List
-        [drive setLibraryName:[self stringWithString:@"Library Name" andCounter:i]];
-        [drive setDriveName:[self stringWithString:@"Drive Name" andCounter:i]];
-        [drive setDeviceType:[self stringWithString:@"Device Typ" andCounter:i]];
-        [drive setElementId:[self stringWithString:@"Element Id" andCounter:i]];
-        [drive setAcsDriveId:[self stringWithString:@"Acs Drive Id" andCounter:i]];
-        [drive setDriveSerial:[self stringWithString:@"Drive Serial" andCounter:i]];
-        [drive setDriveState:[self stringWithString:@"Drive State" andCounter:i]];
+        [drive setLibraryName:[self stringWithString:@"A_Library Name" andCounter:10 * i]];
+        [drive setDriveName:[self stringWithString:@"B_Drive Name" andCounter:20 * i]];
+        [drive setDeviceType:[self stringWithString:@"C_Device Typ" andCounter:30 * i]];
+        [drive setElementId:[self stringWithString:@"D_Element Id" andCounter:40 * i]];
+        [drive setAcsDriveId:[self stringWithString:@"E_Acs Drive Id" andCounter:50 * i]];
+        [drive setDriveSerial:[self stringWithString:@"F_Drive Serial" andCounter:60 * i]];
+        [drive setDriveState:[self stringWithString:@"G_Drive State" andCounter:70 * i]];
         
         // Rest
-        [drive setReadFormats:[self stringWithString:@"Read Formats" andCounter:i]];
-        [drive setWriteFormats:[self stringWithString:@"Write Formats" andCounter:i]];
-        [drive setElementId:[self stringWithString:@"Element Id" andCounter:i]];
-        [drive setAllocatedTo:[self stringWithString:@"Allocated to" andCounter:i]];
-        [drive setLastUpdateBy:[self stringWithString:@"Last Updated by" andCounter:i]];
+        [drive setReadFormats:[self stringWithString:@"H_Read Formats" andCounter:80 * i]];
+        [drive setWriteFormats:[self stringWithString:@"I_Write Formats" andCounter:90 * i]];
+        [drive setElementId:[self stringWithString:@"J_Element Id" andCounter:100 * i]];
+        [drive setAllocatedTo:[self stringWithString:@"K_Allocated to" andCounter:110 * i]];
+        [drive setLastUpdateBy:[self stringWithString:@"L_Last Updated by" andCounter:120 *i]];
         [drive setLastUpdate:[NSDate date]];        
-        [drive setCleaningFrequency:[self stringWithString:@"Cleaning Frequency" andCounter:i]];        
-        [drive setVolumeName:[self stringWithString:@"Volume Name" andCounter:i]];
+        [drive setCleaningFrequency:[self stringWithString:@"M_Cleaning Frequency" andCounter:130 * i]];        
+        [drive setVolumeName:[self stringWithString:@"N_Volume Name" andCounter:140 * i]];
         
         if (i % 3 == 0) {
             [drive setOnline:YES];        
@@ -66,7 +66,6 @@
         }
         [driveList addObject:drive];
     }
-    
     return driveList;
 }
 

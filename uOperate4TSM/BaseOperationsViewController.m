@@ -17,20 +17,23 @@
 - (id)init {
     self = [super init];
     if (self) {
-        // Add refresh Button
+        // refresh Button
         [self setRefreshButton:[[UIBarButtonItem alloc] 
                                       initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
                                       target:self
                                       action:@selector(refreshData:)]];        
         [[self navigationItem] setRightBarButtonItem:[self refreshButton]];
         
-        // Toolbar
+        // action Button
         [self setActionButton:[[UIBarButtonItem alloc]
-                         initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
-                         target:self 
-                         action:@selector(chooseAction:)]];
+                               initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
+                               target:self 
+                               action:@selector(chooseAction:)]];
         
-        UIBarButtonItem *spacer1 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
+        UIBarButtonItem *spacer1 = [[UIBarButtonItem alloc] 
+                                    initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
+                                    target:nil 
+                                    action:nil];
         
         [self setToolbarItems:[NSArray arrayWithObjects:spacer1, [self actionButton], nil] animated:YES];
     }
@@ -50,7 +53,6 @@
 - (void)viewWillDisappear:(BOOL)animated {
     [[self navigationController] setToolbarHidden:YES];
 }
-
 
 #pragma mark - TableViewDelegate
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {

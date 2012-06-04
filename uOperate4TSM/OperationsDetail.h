@@ -11,6 +11,7 @@
 @protocol OperationsDetail <NSObject>
 
 + (NSArray *)returnEntitySortColumnTitles;
++ (NSArray *)returnBaseSortDescriptorsSortedAscending:(BOOL)ascending;
 - (NSArray *)returnLableValueListFromObject;
 
 @end

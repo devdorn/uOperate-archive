@@ -36,6 +36,26 @@
     return [[self driveSerial] isEqual:[object driveSerial]];
 }
 
+//- (NSComparisonResult)localizedCompare:(NSString *)aObject {
+//    return NSOrderedSame;
+//}
+//
+//- (NSComparisonResult)localizedCompare1:(id)aObject {
+//    if ([aObject isOnline]){  
+//        if ([self isOnline]) {
+//            return NSOrderedSame;
+//        }else {
+//            return NSOrderedDescending;
+//        }
+//    }else {
+//        if (![self isOnline]) {
+//            return NSOrderedSame;
+//        }else {
+//            return NSOrderedAscending;
+//        }
+//    }
+//}
+
 - (NSArray *)returnLableValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                           [[KeyLabelValue alloc]initWithLocalizedLabel:@"Library Name" andValue:self.libraryName],
@@ -81,5 +101,18 @@
     return result;
 }
 
++ (NSArray *)returnBaseSortDescriptorsSortedAscending:(BOOL)ascending {
+    
+    NSSortDescriptor *descriptor1 = [[NSSortDescriptor alloc] initWithKey:@"libraryName"
+                                                                  ascending:ascending];
+    NSSortDescriptor *descriptor2 = [[NSSortDescriptor alloc] initWithKey:@"driveName"
+                                                                ascending:ascending];
+
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              descriptor1,
+                              descriptor2,
+                              nil];
+    return result;
+}
 
 @end

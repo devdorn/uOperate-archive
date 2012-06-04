@@ -33,7 +33,7 @@ typedef enum {
 @property (nonatomic, weak) id<SortViewDelegate> delegate;
 @property (nonatomic, strong) NSArray *sortItems;
 @property (nonatomic) SortDirection currentSortDirection;
-@property (nonatomic) NSInteger startIndex;
+@property (nonatomic) NSInteger currenItemIndex;
 
 
 - (id)initWithFrame:(CGRect)frame sortItems:(NSArray *)sortItems startSortItemIndex:(NSInteger)index andStartSortDirection:(SortDirection)sortDirection;
@@ -46,5 +46,7 @@ typedef enum {
 - (void)setHidden:(BOOL)hidden animated:(BOOL)animated;
 
 - (void)adjustLayoutToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation;
+
+- (void)triggerSortWithCurrentValues;
 
 @end

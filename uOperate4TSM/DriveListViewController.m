@@ -101,9 +101,7 @@
     [self refreshData:nil];
 }
 
-
 - (void)toggleSortBar:(id)sender {
-    // DUMMY!!
     if (_sortView.isHidden) {
         [_sortView setHidden:NO animated:YES];
     }else {
@@ -114,18 +112,40 @@
 - (void)refreshData:(id)sender {
     NSLog(@"%@", NSStringFromSelector(_cmd));  
     _driveList = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
-    [[self tableView] reloadData];
+    
+    if ([_sortView isHidden]) {
+        [[self tableView] reloadData];
+    }else {
+        //trigger sort!
+        [_sortView triggerSortWithCurrentValues];
+    }
 }
 
 #pragma mark - SortViewDelegate
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
-    NSLog(@"Sort witdh %d %@", index, sortDirection);
+   // NSLog(@"Sort witdh %d %@", index, sortDirection);
     
     KeyLabelValue *item = [_sortItems objectAtIndex:index];
     if (item) {
-       NSLog(@"Found: %@, sort by %@", [item label], [item key]);
+        NSLog(@"Found: %@, sort by %@", [item label], [item key]);
+        BOOL sortAscending = (sortDirection == SortDirectionAscending);
+        
+        // litle hack, because of boolean
+        NSSortDescriptor *keyDescriptor = [[NSSortDescriptor alloc] initWithKey:[item key]
+                                                                    /* beware of the hack above, don't use sortAscending :(*/
+                                                                      ascending:([item key] == @"online")? sortDirection = (sortDirection != SortDirectionAscending) : (sortDirection == SortDirectionAscending)
+                                                                     /*  selector:@selector(localizedCompare:)*/];
+
+        NSMutableArray *descriptors = [[NSMutableArray alloc]initWithObjects:keyDescriptor, nil];
+        
+        // add base sort
+        [descriptors addObjectsFromArray:[NSMutableArray arrayWithArray:[Drive returnBaseSortDescriptorsSortedAscending:sortAscending]]];
+        [_driveList sortUsingDescriptors:descriptors];
+
+        [[self tableView] reloadData];
     }       
 }
+
 
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
     NSLog(@"%@", NSStringFromSelector(_cmd));  
@@ -324,7 +344,7 @@
     }
 
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
-    NSLog(@"%d selected", [_selectedDrives count]);
+   // NSLog(@"%d selected", [_selectedDrives count]);
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
