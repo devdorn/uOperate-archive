@@ -11,9 +11,8 @@
 #import "ThreeTextLinesWithRHLabelCell.h"
 #import "Drive.h"
 #import "OperationsDetailViewController.h"
-#import "UIView+Positioning.h"
-
 #import "SortView.h"
+#import "KeyLabelValue.h"
 
 #define ActionsDialogTagNumber 1000
 #define CellIdentifier @"ThreeTextLinesWithRHLabelCell"
@@ -25,8 +24,7 @@
 @synthesize refreshButton = _refreshButton;
 @synthesize actionButton = _actionButton;
 
-
--(id)init {
+- (id)init {
     self = [super init];
     if (self) {
         [self setTitle:@"Drives"];
@@ -38,14 +36,11 @@
                                 initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
                                 target:self
                                 action:@selector(toggleSortBar:)];        
-        [[self navigationItem] 
-         setRightBarButtonItems:[NSArray arrayWithObjects:[self refreshButton], sortBarButton, nil] animated:YES];
-
+        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:[self refreshButton], sortBarButton, nil] 
+                                             animated:YES];
     }
-    
     return self;
 }
-
 
 - (CGRect)returnSplitViewDetailFrameSizeforInterfaceOrientation:(UIInterfaceOrientation)orientation {
  
@@ -126,9 +121,9 @@
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
     NSLog(@"Sort witdh %d %@", index, sortDirection);
     
-    NSString *itemText = [_sortItems objectAtIndex:index];
-    if (itemText) {
-       NSLog(@"Found: %@",itemText);
+    KeyLabelValue *item = [_sortItems objectAtIndex:index];
+    if (item) {
+       NSLog(@"Found: %@, sort by %@", [item label], [item key]);
     }       
 }
 
@@ -259,14 +254,7 @@
          _currentDriveAction = buttonIndex;
         if (_currentDriveAction == DriveActionSetOffline 
             || _currentDriveAction == DriveActionSetOnline) { // online / offline
-            
-            //        BOOL setOffline = (_currentDriveAction == DriveActionSetOffline);
-            //        NSString *message = [NSString stringWithFormat:@"Do you really want to set the selected %d Drive(s) %@?",[_selectedDrives count], (setOffline) ? @"offline" : @"online"];
-            //        
-            //        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Selected Drives" message:message delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
-            //        [alert show];
-            
-            [self dialogOKCancelAction];
+           [self dialogOKCancelAction];
         }
     }else if (buttonIndex == 0) { // OK!
         for (NSIndexPath *path in _selectedDrives) {
@@ -369,7 +357,6 @@
     return cell;
 }
 
-
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
 
     // we don't want to show (and of course have to manually reposition!) the popover
@@ -383,30 +370,5 @@
     
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
 }
-
-#pragma mark - AlertView Delegate
-
-// TEST
-/*
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
-    NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
-    if (buttonIndex == 1) { // OK
-        NSString *action = nil;
-        if (_currentDriveAction == DriveActionSetOffline) {
-            action = @"offline";
-        }else if (_currentDriveAction == DriveActionSetOnline) {
-            action = @"online";
-        }
-        
-        for (NSIndexPath *path in _selectedDrives) {
-            UITableViewCell *cell = [[self tableView] cellForRowAtIndexPath:path];
-            [cell setAccessoryType:UITableViewCellAccessoryNone];
-            [[cell textLabel] setText:[NSString stringWithFormat:@"%@ >%@<", @"Drives, TBD", action]];
-        }
-        
-        [_selectedDrives removeAllObjects];
-    }
-}
-*/
 
 @end

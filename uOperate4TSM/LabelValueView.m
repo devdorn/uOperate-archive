@@ -7,7 +7,7 @@
 //
 
 #import "LabelValueView.h"
-#import "LabelValue.h"
+#import "KeyLabelValue.h"
 
 #define Label_Height 15
 
@@ -27,7 +27,7 @@
         
         CGFloat maxWidth = 0.0;
 
-        for (LabelValue *lv in labelAndValues) {
+        for (KeyLabelValue *lv in labelAndValues) {
             UILabel *textLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
             [textLabel setText: [[lv label] stringByAppendingString:@": "]];
             [textLabel setFont:DEFAULT_TEXT_BOLD_FONT];

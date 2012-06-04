@@ -8,6 +8,7 @@
 #import "SortView.h"
 #import "BarBackgroundLayer.h"
 #import "UIView+Positioning.h"
+#import "KeyLabelValue.h"
 
 @implementation SortView
 @synthesize delegate = _delegate;
@@ -45,11 +46,11 @@
         UIView *buttonContainer = [[UIView alloc] initWithFrame:frame];
 
         // Sort Column Button
-        NSString *firstItemText = [sortItems objectAtIndex:index];
+        KeyLabelValue *firstItemText = [sortItems objectAtIndex:index];
                 
         _sortColumnButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
             //    [sortColumnButton setBackgroundColor:[UIColor yellowColor]];
-        [self button:_sortColumnButton setTextAndResize:firstItemText];
+        [self button:_sortColumnButton setTextAndResize:[firstItemText label]];
         
         [_sortColumnButton addTarget:self action:@selector(openSortPanel:) forControlEvents:UIControlEventTouchUpInside];
         [buttonContainer addSubview:_sortColumnButton];
@@ -105,8 +106,9 @@
     
     int maxCount = _sortItems.count;
     for (int i = 0; i < maxCount; i++) {
-                
-        [_sortItemsSheet addButtonWithTitle:[_sortItems objectAtIndex:i]];
+        KeyLabelValue *sortItem = [_sortItems objectAtIndex:i];
+        
+        [_sortItemsSheet addButtonWithTitle:[sortItem label]];
         // Last Button
         if (i + 1 == maxCount) {
             // done, add last Button "Cancel"
@@ -133,9 +135,9 @@
     if (buttonIndex <= [_sortItems count] -1) {
         [[self delegate] sortView:self didSelectSortItemAtIndex:buttonIndex withDirection:SortDirectionAscending];
         // new sort, new Text
-        NSString *newText = [_sortItems objectAtIndex:buttonIndex];
-        if ([_sortColumnButton currentTitle] != newText) {
-            [self button:_sortColumnButton setTextAndResize:newText];
+        KeyLabelValue *newItem = [_sortItems objectAtIndex:buttonIndex];
+        if ([_sortColumnButton currentTitle] != [newItem label]) {
+            [self button:_sortColumnButton setTextAndResize:[newItem label]];
             [self button:_sortDirectionButton setRightFromRect:_sortColumnButton.frame];
         }
      }

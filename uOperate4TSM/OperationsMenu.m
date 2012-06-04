@@ -76,7 +76,7 @@
     NSMutableArray *menuItems = [[NSMutableArray alloc] init];
     
     // TODO: use external file (XML or better plist!)
-    NSLog(@"Items for Server:%@", [[self currentServer] serverName]);
+//    NSLog(@"Items for Server:%@", [[self currentServer] serverName]);
     
     // first the group
     int groupIdentifier = 1;
