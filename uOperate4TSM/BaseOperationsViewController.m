@@ -15,11 +15,6 @@
 @synthesize actionButton = _actionButton;
 
 - (id)init {
-//    return [self initWithStyle:UITableViewStylePlain];
-//}
-//
-//- (id)initWithStyle:(UITableViewStyle)style
-//{
     self = [super init];
     if (self) {
         // Add refresh Button
@@ -36,8 +31,6 @@
                          action:@selector(chooseAction:)]];
         
         UIBarButtonItem *spacer1 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
-        
-//        UIBarButtonItem *spacer2 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
         
         [self setToolbarItems:[NSArray arrayWithObjects:spacer1, [self actionButton], nil] animated:YES];
     }
@@ -78,13 +71,6 @@
  [self.tableView setEditing:![self.tableView isEditing]];
  [self.tableView reloadData]; // force reload to reset selection style
  }
- 
- - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
- if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
- return YES;
- }
- return interfaceOrientation == UIInterfaceOrientationPortrait;    
- }
- */
+*/
 
 @end

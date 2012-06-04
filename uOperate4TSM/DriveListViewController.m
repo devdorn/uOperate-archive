@@ -367,8 +367,6 @@
     //CGRect frame = [self returnSplitViewDetailFrameSizeforInterfaceOrientation:self.interfaceOrientation];
     //self.view.frame = frame;
     [_sortView adjustLayoutToInterfaceOrientation:fromInterfaceOrientation];
-    
-    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
 }
 
 @end
