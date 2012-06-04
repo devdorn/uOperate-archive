@@ -43,7 +43,6 @@
 }
 
 - (CGRect)returnSplitViewDetailFrameSizeforInterfaceOrientation:(UIInterfaceOrientation)orientation {
- 
     CGRect frame;
     if (Helper.isIPad) {
         // set max size iPad
@@ -54,23 +53,18 @@
     
     // CHECK:	LANDSCAPE
     if ( (orientation == UIInterfaceOrientationLandscapeLeft) 
-        || (orientation == UIInterfaceOrientationLandscapeRight) )
-    {
+        || (orientation == UIInterfaceOrientationLandscapeRight)) {
         if (self.splitViewController) {
             // get the size from MasterView in Split view
             UIView *master = [[[[self splitViewController] viewControllers]objectAtIndex:0]view];
             frame = CGRectMake(0, 0, frame.size.width - master.frame.size.width, master.frame.size.height);
         }
-    }
-    // CHECK:	PORTRAIT
-    else
-    {
+    } else {
         if (self.splitViewController) {
             frame = CGRectMake(0, 0, 768, 1024);
         }
     }	
- 
-   // NSLog(@"frame with %f, height %f", frame.size.width, frame.size.height);
+    // NSLog(@"frame with %f, height %f", frame.size.width, frame.size.height);
     return frame;
 }
 
@@ -80,7 +74,6 @@
     self.view = [[UIView alloc]initWithFrame:frame];
    [[self view] setBackgroundColor:[UIColor redColor]];
 
-    // TEST
     _sortItems = [Drive returnEntitySortColumnTitles];
     _sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
                                    andSortItems:_sortItems];
@@ -94,7 +87,7 @@
     [[self tableView] setDelegate:self];
     [[self tableView] setDataSource:self];
     [[self tableView] setRowHeight:ThreeTextLinesWithRHLabelCellHeight];
-    self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth );
+    self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
 
 
     [[self view] addSubview:self.tableView];
@@ -106,6 +99,7 @@
         [_sortView setHidden:NO animated:YES];
     }else {
         [_sortView setHidden:YES animated:YES];
+    //    [self setToolbarMessage:@""];
     }
 }
 
@@ -119,6 +113,8 @@
         //trigger sort!
         [_sortView triggerSortWithCurrentValues];
     }
+    
+   [self setToolbarMessage:[NSString stringWithFormat:@"%d Item(s)", [_driveList count]]];
 }
 
 #pragma mark - SortViewDelegate
@@ -181,12 +177,11 @@
     UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:detailController];
 
     if (Helper.isIPad) {
-        
         // Make a rectangle that the frame of the button relative to 
         // our table view
         CGRect rect = [[self view] convertRect:[sender bounds] fromView:sender];
         
-        // Present a 320x500 popover 
+        // Present a 320x400 popover 
         [[detailController view] setFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
         
         _infoPopover = [[UIPopoverController alloc] initWithContentViewController:navController];
@@ -208,7 +203,6 @@
 }
 
 - (void)viewDidLoad {
-    
     [super viewDidLoad];
     
     // Load the NIB files
@@ -277,25 +271,21 @@
            [self dialogOKCancelAction];
         }
     }else if (buttonIndex == 0) { // OK!
-        for (NSIndexPath *path in _selectedDrives) {
-            UITableViewCell *cell = [[self tableView] cellForRowAtIndexPath:path];
-            [cell setAccessoryType:UITableViewCellAccessoryNone];
-            Drive *drive = [_driveList objectAtIndex:[path row]];
+        for (Drive *drive in _selectedDrives) {
             if (_currentDriveAction == DriveActionSetOffline) {
                 [drive setOnline:NO];
             }else if (_currentDriveAction == DriveActionSetOnline) {
                 [drive setOnline:YES];
             }
         }
-        if ([_selectedDrives count] >0) {
+        if ([_selectedDrives count] > 0) {
             [[self tableView]reloadData];
         }
         [_selectedDrives removeAllObjects];
     }
 }
 
-- (void)dialogOKCancelAction
-{
+- (void)dialogOKCancelAction {
     // TODO: not optimal!!
     // Maybe we can build our own OK/Cancel Dialog View?
     
@@ -317,13 +307,10 @@
 
     [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
 
-
-    if (self.parentViewController.tabBarController) {
-        // See: http://stackoverflow.com/questions/1197746/uiactionsheet-cancel-button-strange-behaviour
-        [actionSheet showInView:self.parentViewController.tabBarController.view];
-    }else {
-       [actionSheet showInView:self.view];
-    }
+    // See: http://stackoverflow.com/questions/1197746/uiactionsheet-cancel-button-strange-behaviour
+    //[actionSheet showInView:self.parentViewController.tabBarController.view];
+    // BETTER SOLUTION: WORKS EVERYWHERE
+    [actionSheet showInView:[self.view.window.subviews objectAtIndex:0]];
 }
 
 
@@ -335,16 +322,16 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+    Drive *selectedDrive = [_driveList objectAtIndex:indexPath.row];
+    
     if ([cell accessoryType] == UITableViewCellAccessoryCheckmark) {
-        [_selectedDrives removeObject:indexPath];
+        [_selectedDrives removeObject:selectedDrive];
         [cell setAccessoryType:UITableViewCellAccessoryNone];
     }else {
-        [_selectedDrives addObject:indexPath];
+        [_selectedDrives addObject:selectedDrive];
         [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     }
-
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
-   // NSLog(@"%d selected", [_selectedDrives count]);
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -368,7 +355,7 @@
     [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
 
     
-    if ([_selectedDrives containsObject:indexPath]) {
+    if ([_selectedDrives containsObject:drive]) {
         [cell setAccessoryType:UITableViewCellAccessoryCheckmark];    
     } else {
         [cell setAccessoryType:UITableViewCellAccessoryNone];    

@@ -15,6 +15,11 @@
 @property (nonatomic, strong) Server *currentServer;
 @property (nonatomic, strong) UIBarButtonItem *refreshButton;
 @property (nonatomic, strong) UIBarButtonItem *actionButton;
+@property (nonatomic, strong) UIView *toolbarCenterView;
+@property (nonatomic, strong) UILabel *toolbarCenterViewLabel;
+
+
+- (void)setToolbarMessage:(NSString *)message;
 
 /*to override*/
 - (void)refreshData:(id)sender;

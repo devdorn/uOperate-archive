@@ -63,7 +63,7 @@
 									<bytes key="NSWhite">MQA</bytes>
 								</object>
 								<int key="IBUIBaselineAdjustment">0</int>
-								<float key="IBUIMinimumFontSize">10</float>
+								<float key="IBUIMinimumFontSize">14</float>
 								<object class="IBUIFontDescription" key="IBUIFontDescription">
 									<int key="type">2</int>
 									<double key="pointSize">18</double>
@@ -93,7 +93,7 @@
 								</object>
 								<reference key="IBUIHighlightedColor" ref="721412365"/>
 								<int key="IBUIBaselineAdjustment">0</int>
-								<float key="IBUIMinimumFontSize">10</float>
+								<float key="IBUIMinimumFontSize">12</float>
 								<object class="IBUIFontDescription" key="IBUIFontDescription" id="985075306">
 									<int key="type">1</int>
 									<double key="pointSize">14</double>
@@ -120,7 +120,7 @@
 								<reference key="IBUITextColor" ref="109224606"/>
 								<reference key="IBUIHighlightedColor" ref="721412365"/>
 								<int key="IBUIBaselineAdjustment">0</int>
-								<float key="IBUIMinimumFontSize">10</float>
+								<float key="IBUIMinimumFontSize">12</float>
 								<reference key="IBUIFontDescription" ref="985075306"/>
 								<reference key="IBUIFont" ref="722106275"/>
 							</object>
