@@ -24,6 +24,10 @@
     return self;
 }
 
+- (id)initWithKey:(NSString *)key andValue:(id)value {
+    return [self initWithKey:key label:key andValue:value];
+}
+
 - (id)initWithKey:(NSString *)key label:(NSString *)label andValue:(id)value {
     self = [self initWithLabel:label andValue:value];
     if (self) {
