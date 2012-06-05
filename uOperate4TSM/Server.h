@@ -15,7 +15,6 @@ typedef enum {
 }ServerRole;
 
 typedef enum {
-    ServerStatusUndefined = -1,
     ServerStatusError = 0,
     ServerStatusOK = 1,
     ServerStatusWarning = 2

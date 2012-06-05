@@ -1,5 +1,5 @@
 //
-//  ThreeTextLinesWithImageTableView.h
+//  ThreeTextLinesWithImageCell.h
 //  uOperate4TSM
 //
 //  Created by Bernhard Dorn on 23.05.12.

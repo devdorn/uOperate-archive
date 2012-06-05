@@ -26,6 +26,8 @@
         [self setTitle:@"TSM Server"];
         [[self navigationItem] setTitle:@"Operational Panel"];
         [[self tableView] setRowHeight:ThreeTextLinesWithImageCellHeight];
+        [[self tableView] setAllowsSelectionDuringEditing:YES];
+
         [self initNavigationBar];
         [self fetchEntries];
     }
@@ -33,7 +35,6 @@
 }
 
 - (void)viewDidLoad{
-    
     [super viewDidLoad];
     
     // Load the NIB files
@@ -118,7 +119,6 @@
 }
 
 #pragma mark - Table view data source
-
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [_serverList count];
 }
@@ -133,22 +133,14 @@
     }
 }
 
-//- (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath { 
-//    // do not delete current selected Server!
-//    Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
-//    if (selectedServer == [self currentServer]) {
-//        return UITableViewCellEditingStyleNone;
-//    }
-//    return UITableViewCellEditingStyleDelete; 
-//}  
-
-//- (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath {
-//    Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
-//    if (selectedServer == [self currentServer]) {
-//        return NO;
-//    }
-//    return YES;
-//}
+- (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath { 
+    // do not delete current selected Server!
+    Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
+    if (selectedServer == [self currentServer]) {
+        return UITableViewCellEditingStyleNone;
+    }
+    return UITableViewCellEditingStyleDelete; 
+}  
 
 - (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath
 {
@@ -156,18 +148,12 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-
     ThreeTextLinesWithImageCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
 
     Server *server = [_serverList objectAtIndex:[indexPath row]];
-    if ([server status] == ServerStatusUndefined) {
-        [cell setDisabled:YES];
-        [[cell rightImageView] setImage:nil];
-    }else {
-        UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"server-status-%d.png", [server status]]];
-        [cell setDisabled:NO];
-        [[cell rightImageView] setImage:statusImage];
-    }
+    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"server-status-%d.png", [server status]]];
+    [cell setDisabled:NO];
+    [[cell rightImageView] setImage:statusImage];
 
     [[cell headlineLabel] setText:[server serverName]];
     [[cell subline1Label] setText:[server hostName]];
@@ -184,16 +170,10 @@
 }
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
-    ThreeTextLinesWithImageCell *selectedCell = (ThreeTextLinesWithImageCell *)[[self tableView] cellForRowAtIndexPath:indexPath];
-    
-    if ([selectedCell isDisabled]) {
-        return;
-    }
-    
     // get server from index
-    [self setCurrentServer:[_serverList objectAtIndex:[indexPath row]]];
+    Server *currentServer = [_serverList objectAtIndex:[indexPath row]]; 
     
-    OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: [self currentServer]];
+    OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: currentServer];
     OperationsMenuListViewController *menuController = [[OperationsMenuListViewController alloc] 
                                                         initWithOperationsMenu:operationsMenu 
                                                         andStyle:UITableViewStyleGrouped];
@@ -201,12 +181,11 @@
     if (![self splitViewController]){
         [[self navigationController] pushViewController:menuController animated:YES];
         // keep, don't know what best here: [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
-    }else {
+    } else {
+        // Only in SplitView Environment, we have to save the current Server (eg. for check if editing is possible
+        [self setCurrentServer:currentServer];
         [self transferBarButtonToViewController:menuController];
-        UINavigationController *nav = 
-        [[UINavigationController alloc] initWithRootViewController:menuController];
-        
-        
+        UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:menuController];
         NSArray *viewControllers = [NSArray arrayWithObjects:[self tabBarController], nav, nil];        
         [[self splitViewController] setViewControllers:viewControllers];        
         [[self splitViewController] setDelegate:menuController];
@@ -216,7 +195,6 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [self selectServerAtIndexPath:indexPath];
 }
-
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     // if there is no server choosen, than we don't want to see an empty Detail View

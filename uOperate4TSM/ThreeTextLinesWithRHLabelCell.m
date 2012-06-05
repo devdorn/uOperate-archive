@@ -30,6 +30,7 @@
     
     if (indexPath) {
         if ([[self controller] respondsToSelector:newSelector]) {
+            //ignore Warning. 
             [[self controller] performSelector:newSelector 
                                     withObject:sender 
                                     withObject:indexPath];

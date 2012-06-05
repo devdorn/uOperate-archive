@@ -33,13 +33,10 @@
 }
 
 - (void)willTransitionToState:(UITableViewCellStateMask)state {
-    
     [super willTransitionToState:state];
-    
     if ((state & UITableViewCellStateShowingDeleteConfirmationMask) == UITableViewCellStateShowingDeleteConfirmationMask) {
         [[self rightImageView] setHidden:YES];
-    }else if ((state & UITableViewCellStateDefaultMask) == 
-                  UITableViewCellStateDefaultMask) {
+    } else if ((state & UITableViewCellStateDefaultMask) == UITableViewCellStateDefaultMask) {
         [[self rightImageView] setHidden:NO];
     }
 }

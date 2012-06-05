@@ -117,12 +117,12 @@
       [[self navigationController] pushViewController:detailController animated:YES];
     }else {
         // Temporary!
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Not found!" 
-                                                        message:[NSString stringWithFormat:@"No view available for operation: %@", [menuOperation title]] 
-                                                       delegate:nil 
-                                              cancelButtonTitle:@"OK" 
-                                              otherButtonTitles:nil];
-        [alert show];
+//        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Not found!" 
+//                                                        message:[NSString stringWithFormat:@"No view available for operation: %@", [menuOperation title]] 
+//                                                       delegate:nil 
+//                                              cancelButtonTitle:@"OK" 
+//                                              otherButtonTitles:nil];
+//        [alert show];
     }
 
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 

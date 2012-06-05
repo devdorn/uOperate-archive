@@ -106,11 +106,6 @@
         if (i % 3 == 0) {
                [newServer setStatus:ServerStatusError];        
         }
-
-        if (i % 4 == 0) {
-            [newServer setStatus:ServerStatusUndefined];        
-        }
-
         
         [server addObject:newServer];
     }
