@@ -44,7 +44,7 @@
             currentX += textLabelSize.width + horizontalSpace;
             
             UILabel *valueLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
-            [valueLabel setText:[Helper converToString:[lv value]]];
+            [valueLabel setText:[Common converToString:[lv value]]];
             [valueLabel setFont:DEFAULT_TEXT_FONT];
             [textLabel setTextColor:[UIColor blackColor]];
             [valueLabel setBackgroundColor:[UIColor clearColor]];

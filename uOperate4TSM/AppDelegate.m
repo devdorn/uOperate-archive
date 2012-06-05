@@ -49,7 +49,7 @@
     [[self tabBarController] setViewControllers:[NSArray arrayWithObjects:operationPanelNavController, messagePanelNavController, statusPanelNavController, settingsNavController, nil]];
 
     // Splitview Handling for iPad
-    if (Helper.isIPad) {
+    if (Common.isIPad) {
         UINavigationController *detailController = [[UINavigationController alloc] initWithRootViewController:emptyController];
         
         NSArray *viewControllers = [NSArray arrayWithObjects:[self tabBarController], detailController, nil];

@@ -23,7 +23,7 @@
     if (self) {
         [self setOperationsMenu:operationsMenu];
         // shorter Headline for iPhone
-        NSString *mainTitle = (Helper.isIPad) ? @"Operational Panel" : @"OP";
+        NSString *mainTitle = (Common.isIPad) ? @"Operational Panel" : @"OP";
         Server *currentServer = [[self operationsMenu] currentServer];
         NSString *serverName = [currentServer serverName];        
         [self setTitle:[NSString stringWithFormat:@"%@ (%@)", serverName, mainTitle]];

@@ -25,9 +25,8 @@ typedef enum {
 @interface SortView : UIView<UIActionSheetDelegate>
 {
     CGRect _maxFrame;
-    UIButton *_sortColumnButton;
-    UIButton *_sortDirectionButton;
     UIActionSheet *_sortItemsSheet;
+    UISegmentedControl *_segmentedControl;
 }
 
 @property (nonatomic, weak) id<SortViewDelegate> delegate;

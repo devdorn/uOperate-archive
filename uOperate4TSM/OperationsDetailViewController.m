@@ -15,7 +15,7 @@
     self = [super init];
     if (self) {
         // iPhones need "done" Button
-        if (!Helper.isIPad) {
+        if (!Common.isIPad) {
             UIBarButtonItem *doneItem = [[UIBarButtonItem alloc]initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
             [[self navigationItem] setLeftBarButtonItem:doneItem];
         }

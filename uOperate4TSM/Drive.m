@@ -36,26 +36,6 @@
     return [[self driveSerial] isEqual:[object driveSerial]];
 }
 
-//- (NSComparisonResult)localizedCompare:(NSString *)aObject {
-//    return NSOrderedSame;
-//}
-//
-//- (NSComparisonResult)localizedCompare1:(id)aObject {
-//    if ([aObject isOnline]){  
-//        if ([self isOnline]) {
-//            return NSOrderedSame;
-//        }else {
-//            return NSOrderedDescending;
-//        }
-//    }else {
-//        if (![self isOnline]) {
-//            return NSOrderedSame;
-//        }else {
-//            return NSOrderedAscending;
-//        }
-//    }
-//}
-
 - (NSArray *)returnLableValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                           [[KeyLabelValue alloc]initWithLocalizedLabel:@"Library Name" andValue:self.libraryName],
@@ -81,21 +61,21 @@
 
 + (NSArray *)returnEntitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                            [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Library Name"],
+                            [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Default (Library & Drive Name)"],
                             [[KeyLabelValue alloc] initWithKey:@"driveName" andLabel:@"Drive Name"],
                             [[KeyLabelValue alloc] initWithKey:@"deviceType" andLabel:@"Device Type"],
-                            [[KeyLabelValue alloc] initWithKey:@"online" andLabel:@"Online"],
-                            [[KeyLabelValue alloc] initWithKey:@"readFormats" andLabel:@"Read Formats"],
-                            [[KeyLabelValue alloc] initWithKey:@"writeFormats" andLabel:@"Write Formats"],
+//                            [[KeyLabelValue alloc] initWithKey:@"online" andLabel:@"Online"],
+//                            [[KeyLabelValue alloc] initWithKey:@"readFormats" andLabel:@"Read Formats"],
+//                            [[KeyLabelValue alloc] initWithKey:@"writeFormats" andLabel:@"Write Formats"],
                             [[KeyLabelValue alloc] initWithKey:@"elementId" andLabel:@"Element Id"],
-                            [[KeyLabelValue alloc] initWithKey:@"acsDriveId" andLabel:@"ACS Drive Id"],
+//                            [[KeyLabelValue alloc] initWithKey:@"acsDriveId" andLabel:@"ACS Drive Id"],
                             [[KeyLabelValue alloc] initWithKey:@"driveState" andLabel:@"Drive State"],
-                            [[KeyLabelValue alloc] initWithKey:@"allocatedTo" andLabel:@"Allocated to"],
-                            [[KeyLabelValue alloc] initWithKey:@"lastUpdateBy" andLabel:@"Last Update by"],
-                            [[KeyLabelValue alloc] initWithKey:@"lastUpdate" andLabel:@"Last Update Date"],
-                            [[KeyLabelValue alloc] initWithKey:@"cleaningFrequency" andLabel:@"Cleaning Frequency"],
+//                            [[KeyLabelValue alloc] initWithKey:@"allocatedTo" andLabel:@"Allocated to"],
+//                            [[KeyLabelValue alloc] initWithKey:@"lastUpdateBy" andLabel:@"Last Update by"],
+//                            [[KeyLabelValue alloc] initWithKey:@"lastUpdate" andLabel:@"Last Update Date"],
+//                            [[KeyLabelValue alloc] initWithKey:@"cleaningFrequency" andLabel:@"Cleaning Frequency"],
                             [[KeyLabelValue alloc] initWithKey:@"driveSerial" andLabel:@"Serial Number"],
-                            [[KeyLabelValue alloc] initWithKey:@"volumeName" andLabel:@"Volume Name"],
+//                            [[KeyLabelValue alloc] initWithKey:@"volumeName" andLabel:@"Volume Name"],
                             nil];
     
     return result;

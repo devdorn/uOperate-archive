@@ -8,6 +8,7 @@
 #import "SortView.h"
 #import "BarBackgroundLayer.h"
 #import "UIView+Positioning.h"
+#import "UIColor+Hex.h"
 #import "KeyLabelValue.h"
 
 @implementation SortView
@@ -29,61 +30,46 @@
 
 - (id)initWithFrame:(CGRect)frame sortItems:(NSArray *)sortItems startSortItemIndex:(NSInteger)index 
   andStartSortDirection:(SortDirection)sortDirection {
-    
     self = [super initWithFrame:frame];
-    
     if (self) {
-        // TBD!
         _sortItems = sortItems;
         _currentSortDirection = sortDirection;
         _currenItemIndex = index;
         _maxFrame = frame;
-        
-        [self setBackgroundLayer:[[BarBackgroundLayer alloc] init]];
-        self.backgroundColor = [UIColor clearColor];
-        self.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-        
-        UIView *buttonContainer = [[UIView alloc] initWithFrame:frame];
-
-        // Sort Column Button
-        KeyLabelValue *firstItemText = [sortItems objectAtIndex:index];
-                
-        _sortColumnButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-            //    [sortColumnButton setBackgroundColor:[UIColor yellowColor]];
-        [self button:_sortColumnButton setTextAndResize:[firstItemText label]];
-        
-        [_sortColumnButton addTarget:self action:@selector(openSortPanel:) forControlEvents:UIControlEventTouchUpInside];
-        [buttonContainer addSubview:_sortColumnButton];
-      
-        // Sort Direction Column
-        _sortDirectionButton = [UIButton buttonWithType:UIButtonTypeContactAdd];
-        [self button:_sortDirectionButton setRightFromRect:_sortColumnButton.frame];
-        
-        [_sortDirectionButton addTarget:self action:@selector(changeSortDirection:) forControlEvents:UIControlEventTouchUpInside];
-     //   [sortDirectionButton setBackgroundColor:[UIColor greenColor]];
-        
-        [buttonContainer addSubview:_sortDirectionButton];
-        
-        [self addSubview:buttonContainer];
         
         [self setHidden:YES];
     }
     return self;
 }
 
-- (void)button:(UIButton *)button setRightFromRect:(CGRect)rect {
-    [button setFrame:CGRectMake(rect.origin.x + rect.size.width, 
-                                _sortColumnButton.frame.origin.y + rect.size.height /2 - button.frame.size.height / 2, 
-                                button.frame.size.width, rect.size.height)];
+- (void)changeSort:(id)sender {
+    NSLog(@"%d clicked",[sender selectedSegmentIndex]);
+    if ([sender selectedSegmentIndex] == 1) {
+        [self toggleSortDirection];
+        if ([self delegate]) {
+            [[self delegate] sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
+        }
+    }else {
+        [self openSortPanel:sender];
+    }
+    [_segmentedControl setSelectedSegmentIndex:-1];
 }
 
-- (void)button:(UIButton *)button setTextAndResize:(NSString *)buttonText {
-    CGSize textSize = [buttonText sizeWithFont:DEFAULT_TEXT_BOLD_FONT];
-    CGSize buttonSize = CGSizeMake(textSize.width *2, 32);
-    [button setFrame:CGRectMake(_maxFrame.size.width / 2 - buttonSize.width / 2, 
-                                           _maxFrame.size.height / 2 - buttonSize.height / 2, 
-                                           buttonSize.width, buttonSize.height)];
-    [button setTitle:buttonText forState:UIControlStateNormal];
+- (void)toggleSortDirection {
+    if (_currentSortDirection == SortDirectionAscending) {
+        _currentSortDirection = SortDirectionDescending;
+    }else {
+        _currentSortDirection = SortDirectionAscending;
+    }
+    [self setSortImageWithDirection:_currentSortDirection];
+}
+
+- (void)setSortImageWithDirection:(SortDirection)sortDirection {
+    if (sortDirection == SortDirectionAscending) {
+        [_segmentedControl setImage:[UIImage imageNamed:@"down.png"] forSegmentAtIndex:1];
+    }else {
+        [_segmentedControl setImage:[UIImage imageNamed:@"up.png"] forSegmentAtIndex:1];
+    }
 }
 
 - (void)openSortPanel:(id)sender {
@@ -114,7 +100,7 @@
         }
     }
     if ([_sortItemsSheet numberOfButtons] > 0) {
-        [_sortItemsSheet showFromRect:_sortColumnButton.frame inView:self animated:YES];
+        [_sortItemsSheet showFromRect:[_segmentedControl frame] inView:self animated:YES];
     }
 }
 
@@ -123,24 +109,14 @@
     [_sortItemsSheet dismissWithClickedButtonIndex:[_sortItemsSheet cancelButtonIndex] animated:YES];
 }
 
-
-- (void)changeSortDirection:(id)sender {
-    if (_currentSortDirection == SortDirectionAscending) {
-        _currentSortDirection = SortDirectionDescending;
-    }else {
-        _currentSortDirection = SortDirectionAscending;
-    }
-    
-    if ([self delegate]) {
-        [[self delegate] sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
-    }
+- (BOOL)resignFirstResponder {
+    [self setHidden:YES animated:YES];
+    return [super resignFirstResponder];
 }
 
 #pragma mark - ActionSheet Delegate
-
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
-    
     if (buttonIndex <= [_sortItems count] -1) {
         if (_currenItemIndex != buttonIndex) {
             _currenItemIndex = buttonIndex;
@@ -152,9 +128,10 @@
 - (void)triggerSortWithCurrentValues {
     // new sort, new Text
     KeyLabelValue *newItem = [_sortItems objectAtIndex:_currenItemIndex];
-    if ([_sortColumnButton currentTitle] != [newItem label]) {
-        [self button:_sortColumnButton setTextAndResize:[newItem label]];
-        [self button:_sortDirectionButton setRightFromRect:_sortColumnButton.frame];
+    NSString *currentTitle = [_segmentedControl titleForSegmentAtIndex:0];
+    
+    if (currentTitle != [newItem label]) {
+        [_segmentedControl setTitle:[newItem label] forSegmentAtIndex:0];
     }
     if ([self delegate]) {
         [[self delegate] sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
@@ -187,6 +164,7 @@
                                 (self.frame.origin.y + self.frame.size.height) * -1, 
                                 self.frame.size.width, self.frame.size.height);
         [[self delegate] sortView:self didHide:YES];
+        [self becomeFirstResponder];
     } else {
         [super setHidden:hide];
         self.frame = CGRectMake(_maxFrame.origin.x, _maxFrame.origin.y, _maxFrame.size.width, _maxFrame.size.height);
@@ -202,6 +180,71 @@
         [self.layer insertSublayer:backgroundLayer atIndex:0];
     }
 }
+
+- (void)drawRect:(CGRect)rect {
+    // Background
+    CAGradientLayer *gradientLayer = [[CAGradientLayer alloc] init];
+    UIColor *darkColor = [UIColor colorWithHex:0x9F9F9F];
+    UIColor *lightColor = [UIColor colorWithHex:0xEFEFEF];
+    gradientLayer.frame = CGRectMake(0, 0, 1024, _maxFrame.size.height);
+    gradientLayer.colors = [NSArray arrayWithObjects:
+                            (id)[darkColor CGColor], 
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            (id)[lightColor CGColor],
+                            nil];
+    [self setBackgroundLayer:gradientLayer];
+    
+
+    self.backgroundColor = [UIColor clearColor];
+    self.autoresizingMask = UIViewAutoresizingFlexibleWidth;
+
+    
+    // Sort Column Button Controls
+    KeyLabelValue *firstItemText = [_sortItems objectAtIndex:_currenItemIndex];
+    
+    _segmentedControl = [[UISegmentedControl alloc] initWithItems:
+                         [NSArray arrayWithObjects:firstItemText.label, 
+                          [UIImage imageNamed:@"up.png"], nil]];
+    [self setSortImageWithDirection:_currentSortDirection];
+    
+    [_segmentedControl addTarget:self action:@selector(changeSort:) forControlEvents:UIControlEventValueChanged];
+    _segmentedControl.segmentedControlStyle = UISegmentedControlStyleBar;
+    _segmentedControl.tintColor = [UIColor darkGrayColor];
+    [_segmentedControl setWidth:200.0f forSegmentAtIndex:0];
+    [_segmentedControl setWidth:40.0f forSegmentAtIndex:1];
+    
+    [self addSubview:_segmentedControl];
+    [_segmentedControl centerInSuperView];
+    
+    // Border > doesn't work!
+//    CGContextRef context = UIGraphicsGetCurrentContext();
+//  	CGContextSaveGState(context);
+//    
+//    // Add a color for red up where the colors are
+//    CGColorRef redColor = [UIColor colorWithRed:1.0 green:0.0 
+//                                           blue:0.0 alpha:1.0].CGColor;
+//    
+//    // Add down at the bottom
+//    CGRect strokeRect = CGRectInset(self.bounds, 5.0, 5.0);
+//    
+//    CGContextSetStrokeColorWithColor(context, redColor);
+//    CGContextSetLineWidth(context, 1.0);
+//    CGContextStrokeRect(context, strokeRect);
+//  	CGContextRestoreGState(context);
+//    
+//    CGContextRelease(context);
+}
+
 
 - (void)dealloc {
     self.delegate = nil;

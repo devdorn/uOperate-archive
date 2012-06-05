@@ -42,7 +42,7 @@
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
-    if (Helper.isIPad) {
+    if (Common.isIPad) {
         return YES;
     }
     return interfaceOrientation == UIInterfaceOrientationPortrait;    

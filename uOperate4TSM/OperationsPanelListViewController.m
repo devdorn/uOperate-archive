@@ -51,7 +51,7 @@
     
     // select the current Server in the Table
     // TODO: Maybe just save the selected cell in UserDefaults? At this point, we onle want to recreate the selection, after Tabs changed... 
-    if (Helper.isIPad && [self currentServer]) {
+    if (Common.isIPad && [self currentServer]) {
         [self selectCurrentServerTableViewCell];
     }
 }
@@ -198,7 +198,7 @@
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     // if there is no server choosen, than we don't want to see an empty Detail View
-    if (Helper.isIPad && ![self currentServer]) {
+    if (Common.isIPad && ![self currentServer]) {
         //return interfaceOrientation == UIInterfaceOrientationLandscapeRight;
         return UIInterfaceOrientationIsLandscape(interfaceOrientation);
     }

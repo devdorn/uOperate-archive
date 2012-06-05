@@ -44,7 +44,7 @@
 
 - (CGRect)returnSplitViewDetailFrameSizeforInterfaceOrientation:(UIInterfaceOrientation)orientation {
     CGRect frame;
-    if (Helper.isIPad) {
+    if (Common.isIPad) {
         // set max size iPad
         frame = CGRectMake(0, 0, 1024, 768);
     } else {
@@ -159,7 +159,6 @@
                                          rect.size.height + rect.origin.y, 
                                          tableFrame.size.width, 
                                          tableFrame.size.height)];
-    
 }
 
 - (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)ip {
@@ -167,7 +166,7 @@
     // get the item for the index path
     Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[ip row]];
 
-    CGSize frameSize = ((Helper.isIPad) ? CGSizeMake(320, 400) 
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 400) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item
@@ -176,7 +175,7 @@
     
     UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:detailController];
 
-    if (Helper.isIPad) {
+    if (Common.isIPad) {
         // Make a rectangle that the frame of the button relative to 
         // our table view
         CGRect rect = [[self view] convertRect:[sender bounds] fromView:sender];
@@ -301,7 +300,7 @@
     [actionSheet addButtonWithTitle:@"Cancel"];
     [actionSheet setDestructiveButtonIndex:0];
     // Not for iPad because cancel button disapears!
-    if(!Helper.isIPad){
+    if(!Common.isIPad){
         [actionSheet setCancelButtonIndex:1];
     }
 
