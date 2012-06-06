@@ -130,7 +130,6 @@
     }       
 }
 
-
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
     XLog(@"%@", NSStringFromSelector(_cmd));  
     CGRect tableFrame = self.tableView.frame;

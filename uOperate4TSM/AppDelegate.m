@@ -13,6 +13,7 @@
 #import "SettingsListViewController.h"
 
 #import "EmptyViewController.h"
+#import "UIView+FindAndResignFirstResponder.h"
 
 @implementation AppDelegate
 
@@ -39,14 +40,14 @@
     UINavigationController *statusPanelNavController = [[UINavigationController alloc] initWithRootViewController:statusPanelController];
     [[statusPanelNavController tabBarItem] setTitle:@"Status Panel"];
     
-    SettingsListViewController *settingsListController = [[SettingsListViewController alloc] init];
-    UINavigationController *settingsNavController = [[UINavigationController alloc] initWithRootViewController:settingsListController];
-    [[settingsNavController tabBarItem] setTitle:@"Settings"];
+//    SettingsListViewController *settingsListController = [[SettingsListViewController alloc] init];
+//    UINavigationController *settingsNavController = [[UINavigationController alloc] initWithRootViewController:settingsListController];
+//    [[settingsNavController tabBarItem] setTitle:@"Settings"];
     
     // TabbarController
     [self setTabBarController:[[UITabBarController alloc] init]];
     [[self tabBarController] setDelegate:self];
-    [[self tabBarController] setViewControllers:[NSArray arrayWithObjects:operationPanelNavController, messagePanelNavController, statusPanelNavController, settingsNavController, nil]];
+    [[self tabBarController] setViewControllers:[NSArray arrayWithObjects:operationPanelNavController, messagePanelNavController, statusPanelNavController, nil]];
 
     // Splitview Handling for iPad
     if (Common.isIPad) {
@@ -79,27 +80,25 @@
     return YES;
 }
 
-- (void)operationsViewLoadedNotification:(NSNotification *)notification
-{
+- (void)operationsViewLoadedNotification:(NSNotification *)notification {
     XLog (@"Successfully received the operations notification : %@", [notification object]);
-    
 }
 
 - (void)showTabbarNotification:(NSNotification *)notification{
     BOOL showTabBar = [[[notification userInfo] objectForKey:kShowTabbar] boolValue];
     if (showTabBar) {
         [self showTabBar:[self tabBarController]];            
-    }else {
+    } else {
         [self hideTabBar:[self tabBarController]];            
     }
 }
 
 -(void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
-    XLog(@"Selected ViewController %@", [viewController title]);
+  //  XLog(@"Selected ViewController %@", [viewController title]);
 }
 
 - (void)hideTabBar:(UITabBarController *) tabbarcontroller {
-    XLog(@"%@", NSStringFromSelector(_cmd));  
+//    XLog(@"%@", NSStringFromSelector(_cmd));  
     [UIView beginAnimations:nil context:NULL];
     [UIView setAnimationDuration:0.3];
     for(UIView *view in tabbarcontroller.view.subviews)
@@ -138,35 +137,29 @@
 }
 
 
-- (void)applicationWillResignActive:(UIApplication *)application
-{
+- (void)applicationWillResignActive:(UIApplication *)application {
     // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.
     // Use this method to pause ongoing tasks, disable timers, and throttle down OpenGL ES frame rates. Games should use this method to pause the game.
 }
 
-- (void)applicationDidEnterBackground:(UIApplication *)application
-{
+- (void)applicationDidEnterBackground:(UIApplication *)application {
     // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later. 
     // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
 }
 
-- (void)applicationWillEnterForeground:(UIApplication *)application
-{
+- (void)applicationWillEnterForeground:(UIApplication *)application {
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
 }
 
-- (void)applicationDidBecomeActive:(UIApplication *)application
-{
+- (void)applicationDidBecomeActive:(UIApplication *)application {
     // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
 }
 
-- (void)applicationWillTerminate:(UIApplication *)application
-{
+- (void)applicationWillTerminate:(UIApplication *)application {
     // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
 }
 
-- (void) dealloc
-{
+- (void) dealloc {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 

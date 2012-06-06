@@ -55,7 +55,18 @@
     }
 }
 
-- (void)changeSort:(id)sender {
+- (BOOL)resignFirstResponder {
+    XLog(@"%@", NSStringFromSelector(_cmd));   
+   [self setHidden:YES animated:YES];
+   return [super resignFirstResponder];
+}
+
+- (BOOL)becomeFirstResponder{    
+    XLog(@"%@", NSStringFromSelector(_cmd));
+    return [super becomeFirstResponder];
+}
+
+ - (void)changeSort:(id)sender {
     XLog(@"%d clicked",[sender selectedSegmentIndex]);
     if ([sender selectedSegmentIndex] == 1) {
         [self toggleSortDirection];
@@ -122,11 +133,6 @@
     [_sortItemsSheet dismissWithClickedButtonIndex:[_sortItemsSheet cancelButtonIndex] animated:YES];
 }
 
-- (BOOL)resignFirstResponder {
-    [self setHidden:YES animated:YES];
-    return [super resignFirstResponder];
-}
-
 #pragma mark - ActionSheet Delegate
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
@@ -171,13 +177,16 @@
     }
 }
 
+- (void) touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
+    XLog(@"%@", NSStringFromSelector(_cmd));   
+}
+
 - (void)hideView:(BOOL)hide {
     if (hide) {
         self.frame = CGRectMake(self.frame.origin.x, 
                                 (self.frame.origin.y + self.frame.size.height) * -1, 
                                 self.frame.size.width, self.frame.size.height);
         [[self delegate] sortView:self didHide:YES];
-        [self becomeFirstResponder];
     } else {
         [super setHidden:NO];
         self.frame = _maxFrame;
