@@ -35,11 +35,24 @@
         _sortItems = sortItems;
         _currentSortDirection = sortDirection;
         _currenItemIndex = index;
-        _maxFrame = frame;
         
+        self.backgroundColor = [UIColor clearColor];
+        self.autoresizingMask = UIViewAutoresizingFlexibleWidth;
+
         [self setHidden:YES];
     }
     return self;
+}
+
+- (void)setFrame:(CGRect)frame {
+    [super setFrame:frame];
+    // set the new frame
+    if (CGRectIsEmpty(_maxFrame)) {
+        _maxFrame = frame;
+    } else {
+        //only set new width (eg. because auf rotation)
+        _maxFrame = CGRectMake(_maxFrame.origin.x, _maxFrame.origin.y, frame.size.width, _maxFrame.size.height);
+    }
 }
 
 - (void)changeSort:(id)sender {
@@ -66,9 +79,9 @@
 
 - (void)setSortImageWithDirection:(SortDirection)sortDirection {
     if (sortDirection == SortDirectionAscending) {
-        [_segmentedControl setImage:[UIImage imageNamed:@"down.png"] forSegmentAtIndex:1];
-    }else {
         [_segmentedControl setImage:[UIImage imageNamed:@"up.png"] forSegmentAtIndex:1];
+    }else {
+        [_segmentedControl setImage:[UIImage imageNamed:@"down.png"] forSegmentAtIndex:1];
     }
 }
 
@@ -166,9 +179,10 @@
         [[self delegate] sortView:self didHide:YES];
         [self becomeFirstResponder];
     } else {
-        [super setHidden:hide];
-        self.frame = CGRectMake(_maxFrame.origin.x, _maxFrame.origin.y, _maxFrame.size.width, _maxFrame.size.height);
+        [super setHidden:NO];
+        self.frame = _maxFrame;
         [[self delegate] sortView:self didShowWithRect:self.frame];
+//        XLog(@"frame with %f, height %f", self.frame.size.width, self.frame.size.height);
     }
 }
 
@@ -203,11 +217,6 @@
                             (id)[lightColor CGColor],
                             nil];
     [self setBackgroundLayer:gradientLayer];
-    
-
-    self.backgroundColor = [UIColor clearColor];
-    self.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-
     
     // Sort Column Button Controls
     KeyLabelValue *firstItemText = [_sortItems objectAtIndex:_currenItemIndex];

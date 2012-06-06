@@ -21,9 +21,9 @@
     if (self) {
         // refresh Button
         [self setRefreshButton:[[UIBarButtonItem alloc] 
-                                      initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
-                                      target:self
-                                      action:@selector(refreshData:)]];        
+                                initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
+                                target:self
+                                action:@selector(refreshData:)]];    
         [[self navigationItem] setRightBarButtonItem:[self refreshButton]];
         
         // action Button
@@ -31,7 +31,7 @@
                                initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
                                target:self 
                                action:@selector(chooseAction:)]];
-
+        
         // center View
         [self setToolbarCenterView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
         [[self toolbarCenterView] setBackgroundColor:[UIColor clearColor]];
@@ -65,8 +65,6 @@
                                     action:nil];
 
         [self setToolbarItems:[NSArray arrayWithObjects:spacer1, centerView, spacer2, [self actionButton], nil] animated:YES];
-
-        
     }
     return self;
 }

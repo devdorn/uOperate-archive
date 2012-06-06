@@ -26,7 +26,6 @@
         [self setTitle:@"TSM Server"];
         [[self navigationItem] setTitle:@"Operational Panel"];
         [[self tableView] setRowHeight:ThreeTextLinesWithImageCellHeight];
-        [[self tableView] setAllowsSelectionDuringEditing:YES];
 
         [self initNavigationBar];
         [self fetchEntries];
@@ -70,7 +69,6 @@
 }
 
 - (void)initNavigationBar {
-    
     // Edit button
     [[self navigationItem] setLeftBarButtonItem:[self editButtonItem]];
     
@@ -78,7 +76,7 @@
     UIBarButtonItem *addButton = [[UIBarButtonItem alloc] 
                                   initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
                                   target:self
-                                  action:@selector(showNewServerList:)];        
+                                  action:@selector(showNewServerList:)];  
     [[self navigationItem] setRightBarButtonItem:addButton];
 }
 

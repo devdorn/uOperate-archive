@@ -42,7 +42,7 @@
     return self;
 }
 
-- (CGRect)returnSplitViewDetailFrameSizeforInterfaceOrientation:(UIInterfaceOrientation)orientation {
+- (CGRect)returnSplitViewDetailFrameSizeForInterfaceOrientation:(UIInterfaceOrientation)orientation {
     CGRect frame;
     if (Common.isIPad) {
         // set max size iPad
@@ -64,12 +64,13 @@
             frame = CGRectMake(0, 0, 768, 1024);
         }
     }	
-    // XLog(@"frame with %f, height %f", frame.size.width, frame.size.height);
+ //   XLog(@"frame with %f, height %f", frame.size.width, frame.size.height);
     return frame;
 }
 
 - (void)loadView {
-    CGRect frame = [self returnSplitViewDetailFrameSizeforInterfaceOrientation:self.interfaceOrientation];
+    XLog(@"%@", NSStringFromSelector(_cmd));  
+    CGRect frame = [self returnSplitViewDetailFrameSizeForInterfaceOrientation:self.interfaceOrientation];
     
     self.view = [[UIView alloc]initWithFrame:frame];
    [[self view] setBackgroundColor:[UIColor redColor]];
@@ -154,6 +155,8 @@
 
 - (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect {
     XLog(@"%@", NSStringFromSelector(_cmd)); 
+    XLog(@"frame with %f, height %f", rect.size.width, rect.size.height);
+    
     CGRect tableFrame = self.tableView.frame;
     [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
                                          rect.size.height + rect.origin.y, 
@@ -364,14 +367,14 @@
 }
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
-
     // we don't want to show (and of course have to manually reposition!) the popover
     if (_infoPopover) {
         [_infoPopover dismissPopoverAnimated:YES];
     }
 
-    //CGRect frame = [self returnSplitViewDetailFrameSizeforInterfaceOrientation:self.interfaceOrientation];
-    //self.view.frame = frame;
+    CGRect frame = [self returnSplitViewDetailFrameSizeForInterfaceOrientation:self.interfaceOrientation];
+    [_sortView setFrame:frame];
+    
     [_sortView adjustLayoutToInterfaceOrientation:fromInterfaceOrientation];
 }
 

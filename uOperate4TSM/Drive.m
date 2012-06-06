@@ -64,7 +64,7 @@
                             [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Default (Library & Drive Name)"],
                             [[KeyLabelValue alloc] initWithKey:@"driveName" andLabel:@"Drive Name"],
                             [[KeyLabelValue alloc] initWithKey:@"deviceType" andLabel:@"Device Type"],
-//                            [[KeyLabelValue alloc] initWithKey:@"online" andLabel:@"Online"],
+                            [[KeyLabelValue alloc] initWithKey:@"online" andLabel:@"Online"],
 //                            [[KeyLabelValue alloc] initWithKey:@"readFormats" andLabel:@"Read Formats"],
 //                            [[KeyLabelValue alloc] initWithKey:@"writeFormats" andLabel:@"Write Formats"],
                             [[KeyLabelValue alloc] initWithKey:@"elementId" andLabel:@"Element Id"],
