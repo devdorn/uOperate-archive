@@ -27,7 +27,7 @@
 
 -(void)loadView {
     LabelValueView *lableView = [[LabelValueView alloc] 
-                                 initWithLabelAndValueCollection:[_detailObject returnLableValueListFromObject] 
+                                 initWithLabelAndValueCollection:[_detailObject lableValueListFromObject] 
                                  andFrame:_frame];
     
     // we know the height from label creation process, use it to the nessesary height for ScrollView?!!

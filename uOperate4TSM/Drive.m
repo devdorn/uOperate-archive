@@ -36,7 +36,7 @@
     return [[self driveSerial] isEqual:[object driveSerial]];
 }
 
-- (NSArray *)returnLableValueListFromObject {
+- (NSArray *)lableValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                           [[KeyLabelValue alloc]initWithLocalizedLabel:@"Library Name" andValue:self.libraryName],
                           [[KeyLabelValue alloc]initWithLocalizedLabel:@"Drive Name" andValue:self.driveName],
@@ -59,7 +59,7 @@
     return result;
 }
 
-+ (NSArray *)returnEntitySortColumnTitles {
++ (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                             [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Default (Library & Drive Name)"],
                             [[KeyLabelValue alloc] initWithKey:@"driveName" andLabel:@"Drive Name"],
@@ -81,17 +81,33 @@
     return result;
 }
 
-+ (NSArray *)returnBaseSortDescriptorsSortedAscending:(BOOL)ascending {
-    
-    NSSortDescriptor *descriptor1 = [[NSSortDescriptor alloc] initWithKey:@"libraryName"
-                                                                  ascending:ascending];
-    NSSortDescriptor *descriptor2 = [[NSSortDescriptor alloc] initWithKey:@"driveName"
-                                                                ascending:ascending];
++ (NSArray *)sortDescriptorsforKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
 
-    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              descriptor1,
-                              descriptor2,
-                              nil];
+    BOOL sortAscending = (sortDirection == SortDirectionAscending);
+    
+    NSSortDescriptor *baseDescriptor1 = [[NSSortDescriptor alloc] initWithKey:@"libraryName"
+                                                                  ascending:sortAscending];
+    NSSortDescriptor *baseDescriptor2 = [[NSSortDescriptor alloc] initWithKey:@"driveName"
+                                                                ascending:sortAscending];
+    // litle hack, because of boolean meaning
+    NSSortDescriptor *currentDescriptor = [[NSSortDescriptor alloc] initWithKey:key
+                                           /* beware of the hack above, don't use sortAscending :(*/
+                                                                      ascending:
+                                                                       (key == @"online")
+                                                                       ? sortDirection = (sortDirection != SortDirectionAscending) 
+                                                                        : (sortDirection == SortDirectionAscending)];
+    NSMutableArray *result = [NSMutableArray array];
+    
+    // special handling for BaseSort Keys
+    if (key == @"driveName") {
+        [result addObject:baseDescriptor2];
+        [result addObject:baseDescriptor1];
+    }else {
+        [result addObject:currentDescriptor];
+        [result addObject:baseDescriptor1];
+        [result addObject:baseDescriptor2];
+    }
+  
     return result;
 }
 

@@ -75,7 +75,7 @@
     self.view = [[UIView alloc]initWithFrame:frame];
    [[self view] setBackgroundColor:[UIColor redColor]];
 
-    _sortItems = [Drive returnEntitySortColumnTitles];
+    _sortItems = [Drive entitySortColumnTitles];
     _sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
                                    andSortItems:_sortItems];
     _sortView.delegate = self;
@@ -125,20 +125,7 @@
     KeyLabelValue *item = [_sortItems objectAtIndex:index];
     if (item) {
         XLog(@"Found: %@, sort by %@", [item label], [item key]);
-        BOOL sortAscending = (sortDirection == SortDirectionAscending);
-        
-        // litle hack, because of boolean
-        NSSortDescriptor *keyDescriptor = [[NSSortDescriptor alloc] initWithKey:[item key]
-                                                                    /* beware of the hack above, don't use sortAscending :(*/
-                                                                      ascending:([item key] == @"online")? sortDirection = (sortDirection != SortDirectionAscending) : (sortDirection == SortDirectionAscending)
-                                                                     /*  selector:@selector(localizedCompare:)*/];
-
-        NSMutableArray *descriptors = [[NSMutableArray alloc]initWithObjects:keyDescriptor, nil];
-        
-        // add base sort
-        [descriptors addObjectsFromArray:[NSMutableArray arrayWithArray:[Drive returnBaseSortDescriptorsSortedAscending:sortAscending]]];
-        [_driveList sortUsingDescriptors:descriptors];
-
+        [_driveList sortUsingDescriptors:[Drive sortDescriptorsforKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
 }

@@ -10,8 +10,8 @@
 
 @protocol OperationsDetail <NSObject>
 
-+ (NSArray *)returnEntitySortColumnTitles;
-+ (NSArray *)returnBaseSortDescriptorsSortedAscending:(BOOL)ascending;
-- (NSArray *)returnLableValueListFromObject;
++ (NSArray *)entitySortColumnTitles;
++ (NSArray *)sortDescriptorsforKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
+- (NSArray *)lableValueListFromObject;
 
 @end

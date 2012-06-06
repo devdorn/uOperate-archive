@@ -8,11 +8,6 @@
 
 #import <Foundation/Foundation.h>
 
-typedef enum {
-    SortDirectionAscending,
-    SortDirectionDescending
-} SortDirection;
-
 @class SortView;
 
 @protocol SortViewDelegate
