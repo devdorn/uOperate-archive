@@ -27,7 +27,6 @@ typedef enum{
     UIBarButtonItem *_sortBarButton;
     SortView *_sortView;
     NSArray *_sortItems;
-    CGRect _ignoreRectForSortView;
 }
 
 @property (nonatomic, strong) UITableView *tableView;

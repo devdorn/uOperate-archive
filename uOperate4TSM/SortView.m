@@ -60,45 +60,7 @@
     UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
     CGPoint point = [gestureRecognizer locationInView:self];
     
-    BOOL hide = false;
-    
-    if(!CGRectContainsPoint([self frame], point)){
-        hide = true;
-        if (self.delegate) {
-            CGRect ignoreRect = [[self delegate] tapRegionToIgnore];
-            XLog(@"currend point:%@", NSStringFromCGPoint(point));
-            XLog(@"currend rect:%@", NSStringFromCGRect(ignoreRect));
-
-            // HACK!
-            // it seems, that the tappable area is way bigger than the button itself :(
-            // height of Navigationbar (should be 44, but I don't wanted to hardcode this ;))
-            CGFloat tapSpace = ignoreRect.origin.y * 2 + ignoreRect.size.height;
-            // we need some tap space arroud the rect. We have to had at least the height of the navigationbar
-            CGSize newSize = ignoreRect.size;
-            
-            if (ignoreRect.size.height < tapSpace) {
-                newSize.height = tapSpace;
-            }
-            
-            if (ignoreRect.size.width < tapSpace) {
-                newSize.width = tapSpace;
-            }
-            
-            ignoreRect.size = newSize;
-            
-            if (point.y < 0) {
-                point.y = ignoreRect.origin.y;
-                XLog(@"new point:%@", NSStringFromCGPoint(point));
-            }
-            
-            if (CGRectContainsPoint(ignoreRect, point)){
-                XLog(@"sort button taped!");
-                hide = false;
-            }
-        }
-    }
-
-    if (hide) {
+    if (!CGRectContainsPoint([self frame], point)) {
        [self setHidden:YES animated:YES];
     }
 }
@@ -199,22 +161,36 @@
 }
 
 - (void)setHidden:(BOOL)hidden animated:(BOOL)animated {
+    if (_hideInProgress) {
+        return;
+    }
+    
+    XLog(@"%@", NSStringFromSelector(_cmd));   
+
+    if (hidden && !_hideInProgress) {
+        _hideInProgress = YES;
+    }
+
     if (animated) {
         [UIView animateWithDuration:0.4 animations:^{
             [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
             [self hideView:hidden];
         } completion:^(BOOL finished) {
+            XLog(@"finished = %d", finished); 
             if (hidden) {
                 [super setHidden:hidden];
             }
+           _hideInProgress = NO;
         }];
     }else {
         [self hideView:hidden];
         [super setHidden:hidden];
+        _hideInProgress = NO;
     }
 }
 
 - (void)hideView:(BOOL)hide {
+   
     if (hide) {
         self.frame = CGRectMake(self.frame.origin.x, 
                                 (self.frame.origin.y + self.frame.size.height) * -1, 
@@ -233,6 +209,7 @@
         
         [[self delegate] sortView:self didShowWithRect:self.frame];
 //        XLog(@"frame with %f, height %f", self.frame.size.width, self.frame.size.height);
+
     }
 }
 

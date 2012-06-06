@@ -14,7 +14,6 @@
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection;
 - (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect;
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide;
-- (CGRect)tapRegionToIgnore;
 
 @end
 
@@ -23,6 +22,7 @@
     CGRect _maxFrame;
     UIActionSheet *_sortItemsSheet;
     UISegmentedControl *_segmentedControl;
+    BOOL _hideInProgress;
 }
 
 @property (nonatomic, weak) id<SortViewDelegate> delegate;

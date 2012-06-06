@@ -35,7 +35,7 @@
         _sortBarButton = [[UIBarButtonItem alloc] 
                                 initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
                                 target:self
-                                action:@selector(toggleSortBar:event:)];        
+                                action:@selector(toggleSortBar:)];        
         [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:[self refreshButton], _sortBarButton, nil] 
                                              animated:YES];
     }
@@ -75,7 +75,7 @@
     CGRect frame = [self returnSplitViewDetailFrameSizeForInterfaceOrientation:self.interfaceOrientation];
     
     self.view = [[UIView alloc]initWithFrame:frame];
-    [[self view] setBackgroundColor:[UIColor whiteColor]];
+    [[self view] setBackgroundColor:[UIColor redColor]];
     
     _sortItems = [Drive entitySortColumnTitles];
     _sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
@@ -108,11 +108,7 @@
     XLog(@"%@", NSStringFromSelector(_cmd));
 }
 
-- (void)toggleSortBar:(UIBarButtonItem *)sender event:(UIEvent*)event {
-    // we need the postion and frame from the BarButton to tell the SortView to ignore Tap recognition
-    // And yes: I can't find another way :(
-    _ignoreRectForSortView = [[[event.allTouches anyObject]view]frame];
-
+- (void)toggleSortBar:(id)sender {
     if (_sortView.isHidden) {
         [_sortView setHidden:NO animated:YES];
     }else {
@@ -165,10 +161,6 @@
                                          rect.size.height + rect.origin.y, 
                                          tableFrame.size.width, 
                                          tableFrame.size.height)];
-}
-
-- (CGRect)tapRegionToIgnore {
-    return _ignoreRectForSortView;
 }
 
 - (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)ip {
