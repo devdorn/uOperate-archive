@@ -24,8 +24,10 @@ typedef enum{
     UIPopoverController *_infoPopover;
     UITableViewStyle _style;
     
+    UIBarButtonItem *_sortBarButton;
     SortView *_sortView;
     NSArray *_sortItems;
+    CGRect _ignoreRectForSortView;
 }
 
 @property (nonatomic, strong) UITableView *tableView;

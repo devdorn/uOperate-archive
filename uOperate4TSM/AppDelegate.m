@@ -14,6 +14,7 @@
 
 #import "EmptyViewController.h"
 #import "UIView+FindAndResignFirstResponder.h"
+#import "SortView.h"
 
 @implementation AppDelegate
 
@@ -74,10 +75,24 @@
                                                  name:NOTIFICATION_OP_VIEW_LOADED
                                                object:nil];
 
+    // We need to know, if someone is tapping out
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] 
+                                   initWithTarget:self 
+                                   action:@selector(globalTap:)];
+    tap.cancelsTouchesInView = NO; // So that legit taps on the table bubble up to the tableview
+    [self.window addGestureRecognizer:tap];
     
     self.window.backgroundColor = [UIColor whiteColor];
     [self.window makeKeyAndVisible];
     return YES;
+}
+
+-(void)globalTap:(UIGestureRecognizer *)gestureRecognizer {
+//    XLog(@"%@", NSStringFromSelector(_cmd));
+    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_GLOBAL_TAB 
+                                                        object:self.window 
+                                                      userInfo:[NSDictionary dictionaryWithObject:gestureRecognizer 
+                                                                                           forKey:kGlobalGestureRecognizer]];
 }
 
 - (void)operationsViewLoadedNotification:(NSNotification *)notification {

@@ -24,6 +24,8 @@
 // Notification names
 #define NOTIFICATION_OP_VIEW_LOADED  @"OperationsViewLoaded"
 #define NOTIFICATION_SHOW_BASE_TABBAR @"ShowBaseTabbar"
+#define NOTIFICATION_GLOBAL_TAB @"ShowBaseTabbar"
 
 // Keys
 #define kShowTabbar @"ShowTabbarKey"
+#define kGlobalGestureRecognizer @"kGlobalGestureRecognizer"

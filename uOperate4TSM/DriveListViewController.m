@@ -32,11 +32,11 @@
         _currentDriveAction = DriveActionNone;
         _style = UITableViewStylePlain;
         
-        UIBarButtonItem *sortBarButton = [[UIBarButtonItem alloc] 
+        _sortBarButton = [[UIBarButtonItem alloc] 
                                 initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
                                 target:self
-                                action:@selector(toggleSortBar:)];        
-        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:[self refreshButton], sortBarButton, nil] 
+                                action:@selector(toggleSortBar:event:)];        
+        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:[self refreshButton], _sortBarButton, nil] 
                                              animated:YES];
     }
     return self;
@@ -68,39 +68,55 @@
     return frame;
 }
 
+
+#pragma mark - View
 - (void)loadView {
-    XLog(@"%@", NSStringFromSelector(_cmd));  
+    //   XLog(@"%@", NSStringFromSelector(_cmd));  
     CGRect frame = [self returnSplitViewDetailFrameSizeForInterfaceOrientation:self.interfaceOrientation];
     
     self.view = [[UIView alloc]initWithFrame:frame];
-   [[self view] setBackgroundColor:[UIColor redColor]];
-
+    [[self view] setBackgroundColor:[UIColor whiteColor]];
+    
     _sortItems = [Drive entitySortColumnTitles];
     _sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
                                    andSortItems:_sortItems];
     _sortView.delegate = self;
     [[self view] addSubview:_sortView];
     
-    self.tableView = [[UITableView alloc] 
-                      initWithFrame:self.view.frame
-                      style:_style];
+    self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:_style];
     
     [[self tableView] setDelegate:self];
     [[self tableView] setDataSource:self];
     [[self tableView] setRowHeight:ThreeTextLinesWithRHLabelCellHeight];
     self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
-
-
+    
     [[self view] addSubview:self.tableView];
     [self refreshData:nil];
 }
 
-- (void)toggleSortBar:(id)sender {
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    // Load the NIB files
+    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithRHLabelCell" bundle:nil];
+    
+    // Register this NIB which contains the cell
+    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+}
+
+- (void)viewDidUnload {
+    XLog(@"%@", NSStringFromSelector(_cmd));
+}
+
+- (void)toggleSortBar:(UIBarButtonItem *)sender event:(UIEvent*)event {
+    // we need the postion and frame from the BarButton to tell the SortView to ignore Tap recognition
+    // And yes: I can't find another way :(
+    _ignoreRectForSortView = [[[event.allTouches anyObject]view]frame];
+
     if (_sortView.isHidden) {
         [_sortView setHidden:NO animated:YES];
     }else {
         [_sortView setHidden:YES animated:YES];
-    //    [self setToolbarMessage:@""];
     }
 }
 
@@ -115,7 +131,8 @@
         [_sortView triggerSortWithCurrentValues];
     }
     
-   [self setToolbarMessage:[NSString stringWithFormat:@"%d Item(s)", [_driveList count]]];
+    // Update status bar
+    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [_driveList count], [_selectedDrives count]]];
 }
 
 #pragma mark - SortViewDelegate
@@ -131,7 +148,7 @@
 }
 
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
-    XLog(@"%@", NSStringFromSelector(_cmd));  
+//    XLog(@"%@", NSStringFromSelector(_cmd));  
     CGRect tableFrame = self.tableView.frame;
     [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
                                          0, 
@@ -140,8 +157,8 @@
 }
 
 - (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect {
-    XLog(@"%@", NSStringFromSelector(_cmd)); 
-    XLog(@"frame with %f, height %f", rect.size.width, rect.size.height);
+//    XLog(@"%@", NSStringFromSelector(_cmd)); 
+//    XLog(@"frame with %f, height %f", rect.size.width, rect.size.height);
     
     CGRect tableFrame = self.tableView.frame;
     [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
@@ -150,8 +167,11 @@
                                          tableFrame.size.height)];
 }
 
+- (CGRect)tapRegionToIgnore {
+    return _ignoreRectForSortView;
+}
+
 - (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)ip {
-    
     // get the item for the index path
     Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[ip row]];
 
@@ -190,24 +210,10 @@
     _infoPopover = nil;
 }
 
-- (void)viewDidLoad {
-    [super viewDidLoad];
-    
-    // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithRHLabelCell" bundle:nil];
-    
-    // Register this NIB which contains the cell
-    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
-}
-
-- (void)viewDidUnload {
-    XLog(@"%@", NSStringFromSelector(_cmd));
-}
-
 #pragma mark - Actions
 
 - (void)chooseAction:(id)sender {
-    XLog(@"%@", NSStringFromSelector(_cmd));
+//    XLog(@"%@", NSStringFromSelector(_cmd));
     int selected = [_selectedDrives count];
       
     UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
@@ -303,7 +309,6 @@
 
 
 #pragma mark - Table view data source
-
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [_driveList count];
 }
@@ -319,6 +324,10 @@
         [_selectedDrives addObject:selectedDrive];
         [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     }
+
+    // Uodate status bar
+    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [_driveList count], [_selectedDrives count]]];
+    
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
 

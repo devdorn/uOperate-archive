@@ -13,8 +13,8 @@
 @synthesize currentServer = _currentServer;
 @synthesize refreshButton = _refreshButton;
 @synthesize actionButton = _actionButton;
-@synthesize toolbarCenterView = _toolbarCenterView;
-@synthesize toolbarCenterViewLabel = _toolbarCenterViewLabel;
+@synthesize toolbarView = _toolbarView;
+@synthesize toolbarViewLabel = _toolbarViewLabel;
 
 - (id)init {
     self = [super init];
@@ -33,38 +33,38 @@
                                action:@selector(chooseAction:)]];
         
         // center View
-        [self setToolbarCenterView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
-        [[self toolbarCenterView] setBackgroundColor:[UIColor clearColor]];
+        [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
+        [[self toolbarView] setBackgroundColor:[UIColor clearColor]];
         
         // label for Center view
-        [self setToolbarCenterViewLabel: [[UILabel alloc] initWithFrame:CGRectMake(0, 0, 
-                                                                                   [self toolbarCenterView].frame.size.width, 
-                                                                                   [self toolbarCenterView].frame.size.height)]];
-        [[self toolbarCenterViewLabel] setBackgroundColor:[UIColor clearColor]];
-        [[self toolbarCenterViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
-        [[self toolbarCenterViewLabel] setTextAlignment:UITextAlignmentCenter];
+        [self setToolbarViewLabel: [[UILabel alloc] initWithFrame:CGRectMake(0, 0,[self toolbarView].frame.size.width, 
+                                                                                [self toolbarView].frame.size.height)]];
+        [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
+        [[self toolbarViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
+//        [[self toolbarViewLabel] setTextAlignment:UITextAlignmentCenter];
         
         // TODO: different colors for different colored toolbars (iPad / iPhone)
-        //[[self toolbarCenterViewLabel] setTextColor:[UIColor colorWithRed:255/0.0 green:255/0.0 blue:255.0/50.0 alpha:0.5]];
-        [[self toolbarCenterViewLabel] setTextColor:[UIColor whiteColor]];
-        [[self toolbarCenterViewLabel] setShadowColor:[UIColor blackColor]];
-        [[self toolbarCenterViewLabel] setShadowOffset:CGSizeMake(1.0, 1.0)];
+        //[[self toolbarViewLabel] setTextColor:[UIColor colorWithRed:255/0.0 green:255/0.0 blue:255.0/50.0 alpha:0.5]];
+        [[self toolbarViewLabel] setTextColor:[UIColor blackColor]];
+//        [[self toolbarViewLabel] setShadowColor:[UIColor blackColor]];
+//        [[self toolbarViewLabel] setShadowOffset:CGSizeMake(1.0, 1.0)];
         
-        [[self toolbarCenterView] addSubview:[self toolbarCenterViewLabel]];
+        [[self toolbarView] addSubview:[self toolbarViewLabel]];
         
         UIBarButtonItem *spacer1 = [[UIBarButtonItem alloc] 
                                     initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
                                     target:nil 
                                     action:nil];
-        UIBarItem *centerView = [[UIBarButtonItem alloc] initWithCustomView:[self toolbarCenterView]];
+        
+        UIBarItem *view = [[UIBarButtonItem alloc] initWithCustomView:[self toolbarView]];
 
 
-        UIBarButtonItem *spacer2 = [[UIBarButtonItem alloc] 
-                                    initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
-                                    target:nil 
-                                    action:nil];
+//        UIBarButtonItem *spacer2 = [[UIBarButtonItem alloc] 
+//                                    initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
+//                                    target:nil 
+//                                    action:nil];
 
-        [self setToolbarItems:[NSArray arrayWithObjects:spacer1, centerView, spacer2, [self actionButton], nil] animated:YES];
+        [self setToolbarItems:[NSArray arrayWithObjects:view, spacer1, [self actionButton], nil] animated:YES];
     }
     return self;
 }
@@ -72,7 +72,7 @@
 - (void)refreshData:(id)sender{ /*to override*/}
 
 - (void)setToolbarMessage:(NSString *)message {
-    [[self toolbarCenterViewLabel] setText:message];
+    [[self toolbarViewLabel] setText:message];
 }
 
 - (void)viewWillAppear:(BOOL)animated {

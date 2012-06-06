@@ -38,7 +38,6 @@
         
         self.backgroundColor = [UIColor clearColor];
         self.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-
         [self setHidden:YES];
     }
     return self;
@@ -55,18 +54,56 @@
     }
 }
 
-- (BOOL)resignFirstResponder {
-    XLog(@"%@", NSStringFromSelector(_cmd));   
-   [self setHidden:YES animated:YES];
-   return [super resignFirstResponder];
+- (void)tapOut:(NSNotification *)notification {
+//    XLog(@"%@", NSStringFromSelector(_cmd));   
+
+    UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
+    CGPoint point = [gestureRecognizer locationInView:self];
+    
+    BOOL hide = false;
+    
+    if(!CGRectContainsPoint([self frame], point)){
+        hide = true;
+        if (self.delegate) {
+            CGRect ignoreRect = [[self delegate] tapRegionToIgnore];
+            XLog(@"currend point:%@", NSStringFromCGPoint(point));
+            XLog(@"currend rect:%@", NSStringFromCGRect(ignoreRect));
+
+            // HACK!
+            // it seems, that the tappable area is way bigger than the button itself :(
+            // height of Navigationbar (should be 44, but I don't wanted to hardcode this ;))
+            CGFloat tapSpace = ignoreRect.origin.y * 2 + ignoreRect.size.height;
+            // we need some tap space arroud the rect. We have to had at least the height of the navigationbar
+            CGSize newSize = ignoreRect.size;
+            
+            if (ignoreRect.size.height < tapSpace) {
+                newSize.height = tapSpace;
+            }
+            
+            if (ignoreRect.size.width < tapSpace) {
+                newSize.width = tapSpace;
+            }
+            
+            ignoreRect.size = newSize;
+            
+            if (point.y < 0) {
+                point.y = ignoreRect.origin.y;
+                XLog(@"new point:%@", NSStringFromCGPoint(point));
+            }
+            
+            if (CGRectContainsPoint(ignoreRect, point)){
+                XLog(@"sort button taped!");
+                hide = false;
+            }
+        }
+    }
+
+    if (hide) {
+       [self setHidden:YES animated:YES];
+    }
 }
 
-- (BOOL)becomeFirstResponder{    
-    XLog(@"%@", NSStringFromSelector(_cmd));
-    return [super becomeFirstResponder];
-}
-
- - (void)changeSort:(id)sender {
+- (void)changeSort:(id)sender {
     XLog(@"%d clicked",[sender selectedSegmentIndex]);
     if ([sender selectedSegmentIndex] == 1) {
         [self toggleSortDirection];
@@ -177,19 +214,23 @@
     }
 }
 
-- (void) touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
-    XLog(@"%@", NSStringFromSelector(_cmd));   
-}
-
 - (void)hideView:(BOOL)hide {
     if (hide) {
         self.frame = CGRectMake(self.frame.origin.x, 
                                 (self.frame.origin.y + self.frame.size.height) * -1, 
                                 self.frame.size.width, self.frame.size.height);
+        [[NSNotificationCenter defaultCenter] removeObserver:self];
         [[self delegate] sortView:self didHide:YES];
     } else {
         [super setHidden:NO];
         self.frame = _maxFrame;
+        
+        // we need to knwo when taped outside
+        [[NSNotificationCenter defaultCenter] addObserver:self
+                                                 selector:@selector(tapOut:) 
+                                                     name:NOTIFICATION_GLOBAL_TAB
+                                                   object:self.window];
+        
         [[self delegate] sortView:self didShowWithRect:self.frame];
 //        XLog(@"frame with %f, height %f", self.frame.size.width, self.frame.size.height);
     }
@@ -265,6 +306,7 @@
 
 
 - (void)dealloc {
+   [[NSNotificationCenter defaultCenter] removeObserver:self];
     self.delegate = nil;
 }
 
