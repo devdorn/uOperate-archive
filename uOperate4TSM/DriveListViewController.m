@@ -64,7 +64,7 @@
             frame = CGRectMake(0, 0, 768, 1024);
         }
     }	
-    // NSLog(@"frame with %f, height %f", frame.size.width, frame.size.height);
+    // XLog(@"frame with %f, height %f", frame.size.width, frame.size.height);
     return frame;
 }
 
@@ -104,7 +104,7 @@
 }
 
 - (void)refreshData:(id)sender {
-    NSLog(@"%@", NSStringFromSelector(_cmd));  
+    XLog(@"%@", NSStringFromSelector(_cmd));  
     _driveList = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
     
     if ([_sortView isHidden]) {
@@ -119,11 +119,11 @@
 
 #pragma mark - SortViewDelegate
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
-   // NSLog(@"Sort witdh %d %@", index, sortDirection);
+   // XLog(@"Sort witdh %d %@", index, sortDirection);
     
     KeyLabelValue *item = [_sortItems objectAtIndex:index];
     if (item) {
-        NSLog(@"Found: %@, sort by %@", [item label], [item key]);
+        XLog(@"Found: %@, sort by %@", [item label], [item key]);
         BOOL sortAscending = (sortDirection == SortDirectionAscending);
         
         // litle hack, because of boolean
@@ -144,7 +144,7 @@
 
 
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
-    NSLog(@"%@", NSStringFromSelector(_cmd));  
+    XLog(@"%@", NSStringFromSelector(_cmd));  
     CGRect tableFrame = self.tableView.frame;
     [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
                                          0, 
@@ -153,7 +153,7 @@
 }
 
 - (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect {
-    NSLog(@"%@", NSStringFromSelector(_cmd)); 
+    XLog(@"%@", NSStringFromSelector(_cmd)); 
     CGRect tableFrame = self.tableView.frame;
     [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
                                          rect.size.height + rect.origin.y, 
@@ -212,13 +212,13 @@
 }
 
 - (void)viewDidUnload {
-    NSLog(@"%@", NSStringFromSelector(_cmd));
+    XLog(@"%@", NSStringFromSelector(_cmd));
 }
 
 #pragma mark - Actions
 
 - (void)chooseAction:(id)sender {
-    NSLog(@"%@", NSStringFromSelector(_cmd));
+    XLog(@"%@", NSStringFromSelector(_cmd));
     int selected = [_selectedDrives count];
       
     UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
@@ -260,7 +260,7 @@
 #pragma mark - ActionSheet Delegate
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-    NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
+    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
 
     // Identifier the actions
     if ([actionSheet tag] == ActionsDialogTagNumber) {

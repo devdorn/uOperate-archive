@@ -17,7 +17,7 @@
 @synthesize operationsMenu = _operationsMenu;
 
 - (id)initWithOperationsMenu:(OperationsMenu *)operationsMenu andStyle:(UITableViewStyle)style {
-    NSLog(@"%@", NSStringFromSelector(_cmd));
+    XLog(@"%@", NSStringFromSelector(_cmd));
     
     self = [super initWithStyle:style];
     if (self) {
@@ -102,7 +102,7 @@
     MenuOperation *menuOperation = [[self operationsMenu] menuOperationForIndexPath:indexPath];
     [[cell textLabel] setText:[menuOperation title]];
     
-//    NSLog(@"Cell font is %@", cell.textLabel.font);
+//    XLog(@"Cell font is %@", cell.textLabel.font);
 
     
     return cell;

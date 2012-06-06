@@ -32,11 +32,11 @@
     NSMutableArray *menuItems = [[NSMutableArray alloc] init];
 
     NSString* plistPath = [[NSBundle mainBundle] pathForResource:@"OperationsMenu" ofType:@"plist"];
-   // NSLog(@"Path for MenuFile: %@", plistPath);
+   // XLog(@"Path for MenuFile: %@", plistPath);
     
     NSArray *menuDic = [NSArray arrayWithContentsOfFile:plistPath];
 //    for (id obj in menuDic) {
-//        NSLog(@"Content: %@", obj);
+//        XLog(@"Content: %@", obj);
 //    }
     
     // menuGroups
@@ -76,7 +76,7 @@
     NSMutableArray *menuItems = [[NSMutableArray alloc] init];
     
     // TODO: use external file (XML or better plist!)
-//    NSLog(@"Items for Server:%@", [[self currentServer] serverName]);
+//    XLog(@"Items for Server:%@", [[self currentServer] serverName]);
     
     // first the group
     int groupIdentifier = 1;

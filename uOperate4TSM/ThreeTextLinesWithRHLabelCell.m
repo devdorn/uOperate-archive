@@ -20,7 +20,7 @@
 @synthesize tableView;
 
 - (IBAction)showInfo:(id)sender {
-    NSLog(@"%@", NSStringFromSelector(_cmd));    
+    XLog(@"%@", NSStringFromSelector(_cmd));    
     NSIndexPath *indexPath = [[self tableView] indexPathForCell:self];
     
     NSString *selector = NSStringFromSelector(_cmd);

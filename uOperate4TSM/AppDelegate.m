@@ -82,7 +82,7 @@
 
 - (void)operationsViewLoadedNotification:(NSNotification *)notification
 {
-    NSLog (@"Successfully received the operations notification : %@", [notification object]);
+    XLog (@"Successfully received the operations notification : %@", [notification object]);
     
 }
 
@@ -96,11 +96,11 @@
 }
 
 -(void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
-    NSLog(@"Selected ViewController %@", [viewController title]);
+    XLog(@"Selected ViewController %@", [viewController title]);
 }
 
 - (void)hideTabBar:(UITabBarController *) tabbarcontroller {
-    NSLog(@"%@", NSStringFromSelector(_cmd));  
+    XLog(@"%@", NSStringFromSelector(_cmd));  
     [UIView beginAnimations:nil context:NULL];
     [UIView setAnimationDuration:0.3];
     for(UIView *view in tabbarcontroller.view.subviews)
@@ -120,7 +120,7 @@
 }
 
 - (void)showTabBar:(UITabBarController *) tabbarcontroller {
-     NSLog(@"%@", NSStringFromSelector(_cmd));  
+     XLog(@"%@", NSStringFromSelector(_cmd));  
     [UIView beginAnimations:nil context:NULL];
     [UIView setAnimationDuration:0.3];
     for(UIView *view in tabbarcontroller.view.subviews)

@@ -43,7 +43,7 @@
 }
 
 - (void)changeSort:(id)sender {
-    NSLog(@"%d clicked",[sender selectedSegmentIndex]);
+    XLog(@"%d clicked",[sender selectedSegmentIndex]);
     if ([sender selectedSegmentIndex] == 1) {
         [self toggleSortDirection];
         if ([self delegate]) {
@@ -73,7 +73,7 @@
 }
 
 - (void)openSortPanel:(id)sender {
-     NSLog(@"%@", NSStringFromSelector(_cmd));   
+     XLog(@"%@", NSStringFromSelector(_cmd));   
     
     _sortItemsSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Sort Column", @"Headline for ActionSheet") stringByAppendingString:@":"]
                                                              delegate:self
@@ -116,7 +116,7 @@
 
 #pragma mark - ActionSheet Delegate
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-    NSLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
+    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
     if (buttonIndex <= [_sortItems count] -1) {
         if (_currenItemIndex != buttonIndex) {
             _currenItemIndex = buttonIndex;

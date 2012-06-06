@@ -85,7 +85,7 @@
 #pragma mark - Actions
 
 - (void)showNewServerList:(id)sender {
-    NSLog(@"%@", NSStringFromSelector(_cmd));    
+    XLog(@"%@", NSStringFromSelector(_cmd));    
 }
 
 - (void)fetchEntries {
@@ -144,7 +144,7 @@
 
 - (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath
 {
-   NSLog(@"%@", NSStringFromSelector(_cmd));    
+   XLog(@"%@", NSStringFromSelector(_cmd));    
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

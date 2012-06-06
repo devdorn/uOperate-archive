@@ -86,8 +86,8 @@
         if([view isKindOfClass:[UILabel class]])
         {
             UILabel *label = (UILabel *)view;
-//            NSLog(@"*******%@********", label.text);
-//            NSLog(@"%f == %f",label.frame.origin.x, ignorePosition);
+//            XLog(@"*******%@********", label.text);
+//            XLog(@"%f == %f",label.frame.origin.x, ignorePosition);
 //            
             if (horizontalAdjustment > 0) {
                 [label setFrame:CGRectMake(label.frame.origin.x, 
@@ -108,7 +108,7 @@
                     horizontalAdjustment += label.frame.size.height - oldHeight;
                 }
                 
-//                NSLog(@"LastObject is last on screen: %@", ([[self subviews] lastObject] == label) ? @"YES": @"NO");
+//                XLog(@"LastObject is last on screen: %@", ([[self subviews] lastObject] == label) ? @"YES": @"NO");
                 _bottomRightCorner = CGPointMake(label.frame.size.width + label.frame.origin.x, 
                                                  label.frame.size.height +
                                                  label.frame.origin.y);
