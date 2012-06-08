@@ -137,7 +137,7 @@
     
     KeyLabelValue *item = [_sortItems objectAtIndex:index];
     if (item) {
-        XLog(@"Found: %@, sort by %@", [item label], [item key]);
+      //  XLog(@"Found: %@, sort by %@", [item label], [item key]);
         [_driveList sortUsingDescriptors:[Drive sortDescriptorsforKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
@@ -247,7 +247,7 @@
 #pragma mark - ActionSheet Delegate
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
+//    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
 
     // Identifier the actions
     if ([actionSheet tag] == ActionsDialogTagNumber) {

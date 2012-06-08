@@ -102,8 +102,10 @@
     if (key == @"driveName") {
         [result addObject:baseDescriptor2];
         [result addObject:baseDescriptor1];
-    }else {
-        [result addObject:currentDescriptor];
+    } else {
+        if (key != @"libraryName") {
+            [result addObject:currentDescriptor];
+        }
         [result addObject:baseDescriptor1];
         [result addObject:baseDescriptor2];
     }
