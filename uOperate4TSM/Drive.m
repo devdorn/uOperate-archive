@@ -61,7 +61,7 @@
 
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                            [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Default (Library & Drive Name)"],
+                            [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Library Name"],
                             [[KeyLabelValue alloc] initWithKey:@"driveName" andLabel:@"Drive Name"],
                             [[KeyLabelValue alloc] initWithKey:@"deviceType" andLabel:@"Device Type"],
                             [[KeyLabelValue alloc] initWithKey:@"online" andLabel:@"Online"],
