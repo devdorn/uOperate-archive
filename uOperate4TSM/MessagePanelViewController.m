@@ -7,22 +7,40 @@
 //
 
 #import "MessagePanelViewController.h"
+#import "Server.h"
 
 @implementation MessagePanelViewController
+@synthesize currentServer = _currentServer;
 
-- (id)init
-{
+- (id)initWithServer:(Server *)server {
     self = [super init];
     if (self) {
-        [self setTitle:@"Messages"];
+        [self setCurrentServer:server];
+        UITabBarItem *tabbarItem = [[UITabBarItem alloc] initWithTitle:@"Messages" image:nil tag:100];
+        [self setTabBarItem:tabbarItem];
     }
     return self;
+}
+
+- (id)init {
+    return [self initWithServer:nil];
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    // shorter Headline for iPhone
+    NSString *mainTitle = (Common.isIPad) ? @"Message Panel" : @"MP";
+    NSString *headline = [NSString stringWithFormat:@"%@ (%@)", [[self currentServer] serverName], mainTitle];
+    
+    if (self.tabBarController) {
+        self.tabBarController.title = headline;
+    }
 }
 
 - (void)loadView {
     CGRect screenFrame = [[UIScreen mainScreen] applicationFrame];
     UIView *view = [[UIView alloc] initWithFrame:screenFrame];
-    [view setBackgroundColor:[UIColor grayColor]];
+    [view setBackgroundColor:[UIColor greenColor]];
     
     [self setView:view];
 }

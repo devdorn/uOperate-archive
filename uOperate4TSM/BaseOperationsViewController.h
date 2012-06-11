@@ -18,7 +18,6 @@
 @property (nonatomic, strong) UIView *toolbarView;
 @property (nonatomic, strong) UILabel *toolbarViewLabel;
 
-
 - (void)setToolbarMessage:(NSString *)message;
 
 /*to override*/

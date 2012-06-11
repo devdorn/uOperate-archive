@@ -7,15 +7,14 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "PullToRefreshUITableViewController.h"
+#import "BaseUITableViewController.h"
 
-@class Server;
+@class OperationsMenu;
 
-@interface OperationsPanelListViewController : PullToRefreshUITableViewController 
-{
-    NSMutableArray *_serverList;
-}
+@interface OperationsPanelListViewController : BaseUITableViewController
 
-@property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) OperationsMenu *operationsMenu;
+
+- (id)initWithOperationsMenu:(OperationsMenu *)operationsMenu andStyle:(UITableViewStyle)style;
 
 @end

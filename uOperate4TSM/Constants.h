@@ -21,10 +21,12 @@
 #define DEFAULT_TEXT_BOLD_FONT [UIFont boldSystemFontOfSize:12.]
 #define DEFAULT_TEXT_FONT [UIFont systemFontOfSize:12.]
 
+#define DEFAULT_TAB_BAR_HEIGHT 49.0f
+#define DEFAULT_NAVIGATION_BAR_HEIGHT 44.0f
+#define DEFAULT_STATUS_BAR_HEIGHT 20.0f
+
 // Notification names
-#define NOTIFICATION_OP_VIEW_LOADED  @"OperationsViewLoaded"
-#define NOTIFICATION_SHOW_BASE_TABBAR @"ShowBaseTabbar"
-#define NOTIFICATION_GLOBAL_TAB @"ShowBaseTabbar"
+#define NOTIFICATION_GLOBAL_TAP @"GlobalTap"
 
 // Keys
 #define kShowTabbar @"ShowTabbarKey"

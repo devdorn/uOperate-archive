@@ -7,11 +7,8 @@
 //
 
 #import "AppDelegate.h"
-#import "OperationsPanelListViewController.h"
-#import "MessagePanelViewController.h"
-#import "StatusPanelViewController.h"
-#import "SettingsListViewController.h"
 
+#import "ServerListViewController.h"
 #import "EmptyViewController.h"
 #import "UIView+FindAndResignFirstResponder.h"
 #import "SortView.h"
@@ -19,7 +16,8 @@
 @implementation AppDelegate
 
 @synthesize window = _window;
-@synthesize tabBarController = _tabBarController;
+@synthesize navigationController = _navigationController;
+
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
@@ -28,53 +26,25 @@
     // Dummy for tests
     EmptyViewController *emptyController = [[EmptyViewController alloc] init];
     
-    // Tabbar Menu Items / Panels
-    OperationsPanelListViewController *operationPanelListController = [[OperationsPanelListViewController alloc] init];
-    UINavigationController *operationPanelNavController = [[UINavigationController alloc] initWithRootViewController:operationPanelListController];
-    [[operationPanelNavController tabBarItem] setTitle:@"Operational Panel"];
+    ServerListViewController *serverListController = [[ServerListViewController alloc] init];
+    [self setNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
     
-    MessagePanelViewController *messagePanelController = [[MessagePanelViewController alloc] init];
-    UINavigationController *messagePanelNavController = [[UINavigationController alloc] initWithRootViewController:messagePanelController];
-    [[messagePanelNavController tabBarItem] setTitle:@"Message Panel"];
-    
-    StatusPanelViewController *statusPanelController = [[StatusPanelViewController alloc] init];
-    UINavigationController *statusPanelNavController = [[UINavigationController alloc] initWithRootViewController:statusPanelController];
-    [[statusPanelNavController tabBarItem] setTitle:@"Status Panel"];
-    
-//    SettingsListViewController *settingsListController = [[SettingsListViewController alloc] init];
-//    UINavigationController *settingsNavController = [[UINavigationController alloc] initWithRootViewController:settingsListController];
-//    [[settingsNavController tabBarItem] setTitle:@"Settings"];
-    
-    // TabbarController
-    [self setTabBarController:[[UITabBarController alloc] init]];
-    [[self tabBarController] setDelegate:self];
-    [[self tabBarController] setViewControllers:[NSArray arrayWithObjects:operationPanelNavController, messagePanelNavController, statusPanelNavController, nil]];
-
     // Splitview Handling for iPad
     if (Common.isIPad) {
         UINavigationController *detailController = [[UINavigationController alloc] initWithRootViewController:emptyController];
-        NSArray *viewControllers = [NSArray arrayWithObjects:[self tabBarController], detailController, nil];
+        
+        NSArray *viewControllers = [NSArray arrayWithObjects:[self navigationController], detailController, nil];
         
         UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
         [splitViewController setDelegate:emptyController];
         [splitViewController setViewControllers:viewControllers];
+  
         [[self window] setRootViewController:splitViewController];   
-        [application setStatusBarOrientation:UIInterfaceOrientationLandscapeLeft animated:NO];
-    }else {
-        [[self window] setRootViewController:[self tabBarController]];   
-        // we need to know, when to hide the Tabbar for iPhone
-        [[NSNotificationCenter defaultCenter] addObserver:self
-                                                 selector:@selector(showTabbarNotification:) 
-                                                     name:NOTIFICATION_SHOW_BASE_TABBAR
-                                                   object:nil];
+        [application setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
+    } else {
+        [[self window] setRootViewController:[self navigationController]];   
     }
     
-    // We need to know if an Operations View is opened, so we could disable Editbehavior in Server List
-    [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(operationsViewLoadedNotification:) 
-                                                 name:NOTIFICATION_OP_VIEW_LOADED
-                                               object:nil];
-
     // We need to know, if someone is tapping out
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] 
                                    initWithTarget:self 
@@ -89,68 +59,11 @@
 
 -(void)globalTap:(UIGestureRecognizer *)gestureRecognizer {
 //    XLog(@"%@", NSStringFromSelector(_cmd));
-    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_GLOBAL_TAB 
+    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_GLOBAL_TAP 
                                                         object:self.window 
                                                       userInfo:[NSDictionary dictionaryWithObject:gestureRecognizer 
                                                                                            forKey:kGlobalGestureRecognizer]];
 }
-
-- (void)operationsViewLoadedNotification:(NSNotification *)notification {
-    XLog (@"Successfully received the operations notification : %@", [notification object]);
-}
-
-- (void)showTabbarNotification:(NSNotification *)notification{
-    BOOL showTabBar = [[[notification userInfo] objectForKey:kShowTabbar] boolValue];
-    if (showTabBar) {
-        [self showTabBar:[self tabBarController]];            
-    } else {
-        [self hideTabBar:[self tabBarController]];            
-    }
-}
-
--(void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
-  //  XLog(@"Selected ViewController %@", [viewController title]);
-}
-
-- (void)hideTabBar:(UITabBarController *) tabbarcontroller {
-//    XLog(@"%@", NSStringFromSelector(_cmd));  
-    [UIView beginAnimations:nil context:NULL];
-    [UIView setAnimationDuration:0.3];
-    for(UIView *view in tabbarcontroller.view.subviews)
-    {
-        if([view isKindOfClass:[UITabBar class]])
-        {
-            [view setFrame:CGRectMake(view.frame.origin.x, 480, view.frame.size.width, view.frame.size.height)];
-        } 
-        else 
-        {
-            [view setFrame:CGRectMake(view.frame.origin.x, view.frame.origin.y, view.frame.size.width, 480)];
-        }
-        
-    }
-  
-    [UIView commitAnimations];
-}
-
-- (void)showTabBar:(UITabBarController *) tabbarcontroller {
-     XLog(@"%@", NSStringFromSelector(_cmd));  
-    [UIView beginAnimations:nil context:NULL];
-    [UIView setAnimationDuration:0.3];
-    for(UIView *view in tabbarcontroller.view.subviews)
-    {
-        if([view isKindOfClass:[UITabBar class]])
-        {
-            [view setFrame:CGRectMake(view.frame.origin.x, 431, view.frame.size.width, view.frame.size.height)];
-        } 
-        else 
-        {
-            [view setFrame:CGRectMake(view.frame.origin.x, view.frame.origin.y, view.frame.size.width, 431)];
-        }
-     }
-    
-    [UIView commitAnimations]; 
-}
-
 
 - (void)applicationWillResignActive:(UIApplication *)application {
     // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.

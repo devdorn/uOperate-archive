@@ -42,37 +42,11 @@
     return self;
 }
 
-- (CGRect)returnSplitViewDetailFrameSizeForInterfaceOrientation:(UIInterfaceOrientation)orientation {
-    CGRect frame;
-    if (Common.isIPad) {
-        // set max size iPad
-        frame = CGRectMake(0, 0, 1024, 768);
-    } else {
-        frame = CGRectMake(0, 0, 320, 480);
-    }
-    
-    // CHECK:	LANDSCAPE
-    if ( (orientation == UIInterfaceOrientationLandscapeLeft) 
-        || (orientation == UIInterfaceOrientationLandscapeRight)) {
-        if (self.splitViewController) {
-            // get the size from MasterView in Split view
-            UIView *master = [[[[self splitViewController] viewControllers]objectAtIndex:0]view];
-            frame = CGRectMake(0, 0, frame.size.width - master.frame.size.width, master.frame.size.height);
-        }
-    } else {
-        if (self.splitViewController) {
-            frame = CGRectMake(0, 0, 768, 1024);
-        }
-    }	
- //   XLog(@"frame with %f, height %f", frame.size.width, frame.size.height);
-    return frame;
-}
-
 
 #pragma mark - View
 - (void)loadView {
     //   XLog(@"%@", NSStringFromSelector(_cmd));  
-    CGRect frame = [self returnSplitViewDetailFrameSizeForInterfaceOrientation:self.interfaceOrientation];
+    CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
     
     self.view = [[UIView alloc]initWithFrame:frame];
     [[self view] setBackgroundColor:[UIColor redColor]];
@@ -111,7 +85,7 @@
 - (void)toggleSortBar:(id)sender {
     if (_sortView.isHidden) {
         [_sortView setHidden:NO animated:YES];
-    }else {
+    } else {
         [_sortView setHidden:YES animated:YES];
     }
 }
@@ -359,7 +333,8 @@
         [_infoPopover dismissPopoverAnimated:YES];
     }
 
-    CGRect frame = [self returnSplitViewDetailFrameSizeForInterfaceOrientation:self.interfaceOrientation];
+    CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
+
     [_sortView setFrame:frame];
     
     [_sortView adjustLayoutToInterfaceOrientation:fromInterfaceOrientation];

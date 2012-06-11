@@ -7,201 +7,105 @@
 //
 
 #import "OperationsPanelListViewController.h"
-#import "OperationalStore.h"
-#import "Server.h"
-#import "OperationsMenuListViewController.h"
 #import "OperationsMenu.h"
-#import "ThreeTextLinesWithImageCell.h"
-
-#define CellIdentifier @"ThreeTextLinesWithImageCell"
+#import "MenuGroup.h"
+#import "MenuOperation.h"
+#import "Server.h"
 
 @implementation OperationsPanelListViewController
-@synthesize currentServer = _currentServer;
 
-#pragma mark - Initializer
+@synthesize operationsMenu = _operationsMenu;
 
-- (id)initWithStyle:(UITableViewStyle)style {
-    self = [super initWithStyle:UITableViewStylePlain];
+- (id)initWithOperationsMenu:(OperationsMenu *)operationsMenu andStyle:(UITableViewStyle)style {
+    XLog(@"%@", NSStringFromSelector(_cmd));
+    
+    self = [super initWithStyle:style];
     if (self) {
-        [self setTitle:@"TSM Server"];
-        [[self navigationItem] setTitle:@"Operational Panel"];
-        [[self tableView] setRowHeight:ThreeTextLinesWithImageCellHeight];
-
-        [self initNavigationBar];
-        [self fetchEntries];
+        [self setOperationsMenu:operationsMenu];
+        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"Operations" image:nil tag:100];
+        [self setTabBarItem:operationsItem];
     }
     return self;
 }
 
-- (void)viewDidLoad{
-    [super viewDidLoad];
-    
-    // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithImageCell" bundle:nil];
-    
-    // Register this NIB which contains the cell
-    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+- (id)init {
+    return [self initWithOperationsMenu:[[OperationsMenu alloc]init] andStyle:UITableViewStyleGrouped];
 }
 
--(void)viewDidAppear:(BOOL)animated {
+- (id)initWithStyle:(UITableViewStyle)style {
+    return [self init];
+}
 
-    // Only for iPhone. Show Tabbar (could be hidden from other views)
-    [[NSNotificationCenter defaultCenter]  postNotificationName:NOTIFICATION_SHOW_BASE_TABBAR object:self userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithBool:YES] forKey:kShowTabbar]];
+-(void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
     
-    // select the current Server in the Table
-    // TODO: Maybe just save the selected cell in UserDefaults? At this point, we onle want to recreate the selection, after Tabs changed... 
-    if (Common.isIPad && [self currentServer]) {
-        [self selectCurrentServerTableViewCell];
+    // shorter Headline for iPhone
+    NSString *mainTitle = (Common.isIPad) ? @"Operational Panel" : @"OP";
+    Server *currentServer = [[self operationsMenu] currentServer];
+    NSString *serverName = [currentServer serverName];        
+    NSString *headline = [NSString stringWithFormat:@"%@ (%@)", serverName, mainTitle];
+
+    if (self.tabBarController) {
+        self.tabBarController.title = headline;
     }
 }
 
-- (void)selectCurrentServerTableViewCell {
-    
-    NSMutableArray *serverList = [[OperationalStore sharedStore] localServer];
-    NSInteger idx = [serverList indexOfObject:[self currentServer]];
-    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:idx inSection:0];
-    // show the selection
-    [[self tableView] selectRowAtIndexPath:indexPath animated:NO
-                            scrollPosition:UITableViewScrollPositionMiddle];
-    // do the selection
-    // NOPE: doesn't feel right! We loose the current navigation, if we do that!
-    // [self selectServerAtIndexPath:indexPath];
-}
-
-- (void)initNavigationBar {
-    // Edit button
-    [[self navigationItem] setLeftBarButtonItem:[self editButtonItem]];
-    
-    // Add Button
-    UIBarButtonItem *addButton = [[UIBarButtonItem alloc] 
-                                  initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
-                                  target:self
-                                  action:@selector(showNewServerList:)];  
-    [[self navigationItem] setRightBarButtonItem:addButton];
-}
-
-#pragma mark - Actions
-
-- (void)showNewServerList:(id)sender {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
-}
-
-- (void)fetchEntries {
-    _serverList = [[OperationalStore sharedStore] localServer];
+- (void)setOperationsMenu:(OperationsMenu *)operationsMenu {
+    _operationsMenu = operationsMenu;
     [[self tableView] reloadData];
 }
 
-#pragma mark - View functions
-
-- (void)transferBarButtonToViewController:(UIViewController *)viewController
-{
-    // Get the navigation controller in the detail spot of the split view controller 
-    UINavigationController *nvc = [[[self splitViewController] viewControllers] 
-                                   objectAtIndex:1];
-    
-    // Get the root view controller out of that nav controller
-    UIViewController *currentVC = [[nvc viewControllers] objectAtIndex:0];
-    
-    // If it's the same view controller, let's not do anything
-    if (viewController == currentVC)
-        return;
-    
-    // Get that view controller's navigation item 
-    UINavigationItem *currentVCItem = [currentVC navigationItem];
-    
-    // Tell new view controller to use left bar button item of current nav item 
-    [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
-    
-    // Remove the bar button item from the current view controller's nav item
-    [currentVCItem setLeftBarButtonItem:nil];
-}
-
 #pragma mark - Table view data source
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    MenuGroup *menuGroup = [[self operationsMenu] menuGroupForSectionIndex:section];
+    return [menuGroup title];
+}
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    return [[[self operationsMenu] menuGroups] count];
+}
+
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [_serverList count];
-}
-
-- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (editingStyle == UITableViewCellEditingStyleDelete) {
-        Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
-        if (selectedServer != [self currentServer]) {
-            [_serverList removeObject:selectedServer];
-            [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
-        }
-    }
-}
-
-- (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath { 
-    // do not delete current selected Server!
-    Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
-    if (selectedServer == [self currentServer]) {
-        return UITableViewCellEditingStyleNone;
-    }
-    return UITableViewCellEditingStyleDelete; 
-}  
-
-- (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath
-{
-   XLog(@"%@", NSStringFromSelector(_cmd));    
+    MenuGroup *menuGroup = [[[self operationsMenu] menuGroups] objectAtIndex:section];
+    return [[menuGroup menuOperations] count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    ThreeTextLinesWithImageCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
-
-    Server *server = [_serverList objectAtIndex:[indexPath row]];
-    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"server-status-%d.png", [server status]]];
-    [cell setDisabled:NO];
-    [[cell rightImageView] setImage:statusImage];
-
-    [[cell headlineLabel] setText:[server serverName]];
-    [[cell subline1Label] setText:[server hostName]];
-
-    NSMutableArray *roleTexts = [NSMutableArray array];
-    for (id obj in [server roles]) {
-        ServerRole role = [obj intValue];
-        [roleTexts addObject:[Server serverRoleToString:role]];
+    static NSString *cellIdentifier = @"MenuCell";
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+    
+    if(cell == nil){
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];  
+        [cell setAccessoryType:UITableViewCellAccessoryDisclosureIndicator];
     }
+    
+    MenuOperation *menuOperation = [[self operationsMenu] menuOperationForIndexPath:indexPath];
+    [[cell textLabel] setText:[menuOperation title]];
 
-    [[cell subline2Label] setText:[roleTexts componentsJoinedByString:@", "]];
+    //    XLog(@"Cell font is %@", cell.textLabel.font);
     
     return cell;
 }
 
-- (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
-    // get server from index
-    Server *currentServer = [_serverList objectAtIndex:[indexPath row]]; 
-    
-    OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: currentServer];
-    OperationsMenuListViewController *menuController = [[OperationsMenuListViewController alloc] 
-                                                        initWithOperationsMenu:operationsMenu 
-                                                        andStyle:UITableViewStyleGrouped];
-    
-    if (![self splitViewController]){
-        [[self navigationController] pushViewController:menuController animated:YES];
-        // keep, don't know what best here: [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
-    } else {
-        // Only in SplitView Environment, we have to save the current Server (eg. for check if editing is possible
-        [self setCurrentServer:currentServer];
-        [self transferBarButtonToViewController:menuController];
-        UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:menuController];
-        NSArray *viewControllers = [NSArray arrayWithObjects:[self tabBarController], nav, nil];        
-        [[self splitViewController] setViewControllers:viewControllers];        
-        [[self splitViewController] setDelegate:menuController];
-    }
-}
-
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    [self selectServerAtIndexPath:indexPath];
-}
-
-- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
-    // if there is no server choosen, than we don't want to see an empty Detail View
-    if (Common.isIPad && ![self currentServer]) {
-        //return interfaceOrientation == UIInterfaceOrientationLandscapeRight;
-        return UIInterfaceOrientationIsLandscape(interfaceOrientation);
+    // get the next view controller "generic". Hopfully we can go with this
+    MenuOperation *menuOperation = [[self operationsMenu] menuOperationForIndexPath:indexPath];
+    UIViewController *detailController = [[self operationsMenu] viewControllerForMenuOperation:menuOperation];
+    
+    if (detailController) {
+        [[self navigationController] pushViewController:detailController animated:YES];
+    }else {
+        // Temporary!
+        //        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Not found!" 
+        //                                                        message:[NSString stringWithFormat:@"No view available for operation: %@", [menuOperation title]] 
+        //                                                       delegate:nil 
+        //                                              cancelButtonTitle:@"OK" 
+        //                                              otherButtonTitles:nil];
+        //        [alert show];
     }
-    return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];    
+    
+    [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
-
 
 @end

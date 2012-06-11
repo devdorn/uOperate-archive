@@ -204,7 +204,7 @@
         // we need to knwo when taped outside
         [[NSNotificationCenter defaultCenter] addObserver:self
                                                  selector:@selector(tapOut:) 
-                                                     name:NOTIFICATION_GLOBAL_TAB
+                                                     name:NOTIFICATION_GLOBAL_TAP
                                                    object:self.window];
         
         [[self delegate] sortView:self didShowWithRect:self.frame];

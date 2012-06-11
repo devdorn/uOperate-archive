@@ -9,6 +9,12 @@
 #import <UIKit/UIKit.h>
 #import "BaseUIViewController.h"
 
+@class Server;
+
 @interface StatusPanelViewController : BaseUIViewController
+
+@property (nonatomic, strong) Server *currentServer;
+
+- (id)initWithServer:(Server *)server;
 
 @end

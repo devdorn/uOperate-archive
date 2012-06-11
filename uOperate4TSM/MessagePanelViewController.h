@@ -9,6 +9,12 @@
 #import <UIKit/UIKit.h>
 #import "BaseUIViewController.h"
 
+@class Server;
+
 @interface MessagePanelViewController : BaseUIViewController
+
+@property (nonatomic, strong) Server *currentServer;
+
+- (id)initWithServer:(Server *)server;
 
 @end

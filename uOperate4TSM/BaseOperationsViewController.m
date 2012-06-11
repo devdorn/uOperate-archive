@@ -38,16 +38,16 @@
         
         // label for Center view
         [self setToolbarViewLabel: [[UILabel alloc] initWithFrame:CGRectMake(0, 0,[self toolbarView].frame.size.width, 
-                                                                                [self toolbarView].frame.size.height)]];
+                                                                             [self toolbarView].frame.size.height)]];
         [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
         [[self toolbarViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
-//        [[self toolbarViewLabel] setTextAlignment:UITextAlignmentCenter];
+        //        [[self toolbarViewLabel] setTextAlignment:UITextAlignmentCenter];
         
-        // TODO: different colors for different colored toolbars (iPad / iPhone)
+        // Different colors for different colored toolbars (iPad / iPhone)
         //[[self toolbarViewLabel] setTextColor:[UIColor colorWithRed:255/0.0 green:255/0.0 blue:255.0/50.0 alpha:0.5]];
-        [[self toolbarViewLabel] setTextColor:[UIColor blackColor]];
-//        [[self toolbarViewLabel] setShadowColor:[UIColor blackColor]];
-//        [[self toolbarViewLabel] setShadowOffset:CGSizeMake(1.0, 1.0)];
+        [[self toolbarViewLabel] setTextColor: (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor]];
+        //        [[self toolbarViewLabel] setShadowColor:[UIColor blackColor]];
+        //        [[self toolbarViewLabel] setShadowOffset:CGSizeMake(1.0, 1.0)];
         
         [[self toolbarView] addSubview:[self toolbarViewLabel]];
         
@@ -57,17 +57,12 @@
                                     action:nil];
         
         UIBarItem *view = [[UIBarButtonItem alloc] initWithCustomView:[self toolbarView]];
-
-
-//        UIBarButtonItem *spacer2 = [[UIBarButtonItem alloc] 
-//                                    initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
-//                                    target:nil 
-//                                    action:nil];
-
+        
         [self setToolbarItems:[NSArray arrayWithObjects:view, spacer1, [self actionButton], nil] animated:YES];
     }
     return self;
 }
+
 - (void)chooseAction:(id)sender{ /*to override*/}
 - (void)refreshData:(id)sender{ /*to override*/}
 
@@ -76,9 +71,6 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    // we need to inform the System, so that we can ammend stuff like Serverlist, etc.
-    [[NSNotificationCenter defaultCenter]  postNotificationName:NOTIFICATION_OP_VIEW_LOADED object:self];
-    
     [[self navigationController] setToolbarHidden:NO];
 }
 

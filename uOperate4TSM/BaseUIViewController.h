@@ -10,4 +10,6 @@
 
 @interface BaseUIViewController : UIViewController
 
+- (CGRect)returnSplitViewDetailFrameSizeFromUIViewController:(UIViewController * )viewController forInterfaceOrientation:(UIInterfaceOrientation)orientation;
+
 @end
