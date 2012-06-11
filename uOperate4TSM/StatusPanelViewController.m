@@ -37,7 +37,6 @@
     }
 }
 
-
 - (void)loadView {
     CGRect screenFrame = [[UIScreen mainScreen] applicationFrame];
     UIView *view = [[UIView alloc] initWithFrame:screenFrame];

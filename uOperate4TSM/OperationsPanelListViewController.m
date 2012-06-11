@@ -22,7 +22,7 @@
     self = [super initWithStyle:style];
     if (self) {
         [self setOperationsMenu:operationsMenu];
-        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"Operations" image:nil tag:100];
+        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"Operations" image:[UIImage imageNamed:@"operationalPanel"] tag:100];
         [self setTabBarItem:operationsItem];
     }
     return self;

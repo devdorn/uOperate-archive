@@ -56,6 +56,7 @@
 		0136C8C0156D3E6C0085118A /* Common.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C8BF156D3E6C0085118A /* Common.m */; };
 		0136C8C5156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C8C3156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.m */; };
 		0136C8C6156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0136C8C4156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.xib */; };
+		0163548E15864A5800AEF0D3 /* operationalPanel@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0163548D15864A5800AEF0D3 /* operationalPanel@2x.png */; };
 		017C0F8D15824ADF00B06785 /* Dummy_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017C0F8C15824ADF00B06785 /* Dummy_iPhone.xib */; };
 		01ABBFE21576586700FDD481 /* KeyLabelValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ABBFE11576586700FDD481 /* KeyLabelValue.m */; };
 		01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
@@ -152,6 +153,7 @@
 		0136C8C2156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ThreeTextLinesWithRHLabelCell.h; sourceTree = "<group>"; };
 		0136C8C3156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ThreeTextLinesWithRHLabelCell.m; sourceTree = "<group>"; };
 		0136C8C4156D4D1E0085118A /* ThreeTextLinesWithRHLabelCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ThreeTextLinesWithRHLabelCell.xib; sourceTree = "<group>"; };
+		0163548D15864A5800AEF0D3 /* operationalPanel@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "operationalPanel@2x.png"; sourceTree = "<group>"; };
 		017C0F8C15824ADF00B06785 /* Dummy_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = Dummy_iPhone.xib; sourceTree = "<group>"; };
 		01ABBFE01576586700FDD481 /* KeyLabelValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KeyLabelValue.h; sourceTree = "<group>"; };
 		01ABBFE11576586700FDD481 /* KeyLabelValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KeyLabelValue.m; sourceTree = "<group>"; };
@@ -414,6 +416,7 @@
 		01BBAACD15666209007C0154 /* images */ = {
 			isa = PBXGroup;
 			children = (
+				0163548D15864A5800AEF0D3 /* operationalPanel@2x.png */,
 				013327E2157E65B7000B9C36 /* Icon-72.png */,
 				013327E3157E65B7000B9C36 /* Icon-Small-50.png */,
 				013327E4157E65B7000B9C36 /* Icon-Small.png */,
@@ -611,6 +614,7 @@
 				013327EE157E65B7000B9C36 /* Icon@2x.png in Resources */,
 				013327EF157E65B7000B9C36 /* iTunesArtwork in Resources */,
 				017C0F8D15824ADF00B06785 /* Dummy_iPhone.xib in Resources */,
+				0163548E15864A5800AEF0D3 /* operationalPanel@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -28,7 +28,7 @@
     if (self) {
         [self setTitle:@"TSM Server"];
         [[self tableView] setRowHeight:ThreeTextLinesWithImageCellHeight];
-        
+
         [self initNavigationBar];
         [self fetchEntries];
     }
@@ -91,8 +91,7 @@
 
 #pragma mark - View functions
 
-- (void)transferBarButtonToViewController:(UIViewController *)viewController
-{
+- (void)transferBarButtonToViewController:(UIViewController *)viewController {
     // Get the navigation controller in the detail spot of the split view controller 
     UINavigationController *nvc = [[[self splitViewController] viewControllers] 
                                    objectAtIndex:1];
@@ -114,28 +113,32 @@
     [currentVCItem setLeftBarButtonItem:nil];
 }
 
+#pragma mark - UITabBarControllerDelegate
+- (void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
+    XLog(@"%@", NSStringFromSelector(_cmd));    
+    _selectedViewController = viewController;
+}
+
 #pragma mark - UISplitViewDelegate
 
 - (void)splitViewController:(UISplitViewController *)svc 
      willHideViewController:(UIViewController *)aViewController 
           withBarButtonItem:(UIBarButtonItem *)barButtonItem 
        forPopoverController:(UIPopoverController *)pc {
-    // Tabbar don't has a title, so we have to route to selected viewController
-    UIViewController *theViewContoller = aViewController;
-    
-    if ([aViewController class] == [UITabBarController class]) {
-        UITabBarController *tabBar = (UITabBarController *) aViewController;
-        theViewContoller = [tabBar selectedViewController];
+//        XLog(@"%@", NSStringFromSelector(_cmd));    
+    if (_selectedViewController) {
+        [[_selectedViewController.tabBarController navigationItem] setLeftBarButtonItem:barButtonItem];
     }
-    [barButtonItem setTitle:[theViewContoller title]];
-    [[self navigationItem] setLeftBarButtonItem:barButtonItem];
 }
 
 - (void)splitViewController:(UISplitViewController *)svc 
      willShowViewController:(UIViewController *)aViewController 
   invalidatingBarButtonItem:(UIBarButtonItem *)barButtonItem {
-    if (barButtonItem == [[self navigationItem] leftBarButtonItem]) {
-        [[self navigationItem] setLeftBarButtonItem:nil];
+//     XLog(@"%@", NSStringFromSelector(_cmd));    
+    if (_selectedViewController.tabBarController) {
+        if (barButtonItem == [[_selectedViewController.tabBarController navigationItem] leftBarButtonItem]) {
+            [[_selectedViewController.tabBarController navigationItem] setLeftBarButtonItem:nil];
+        }
     }
 }
 
@@ -204,10 +207,8 @@
     UITabBarController *tabBarController = [[UITabBarController alloc] init];
     [tabBarController setViewControllers:[NSArray arrayWithObjects:operationsViewController, 
                                           messageViewController, statusViewController, nil]];
-    
-    // TBD: Remember tab
     [tabBarController setSelectedIndex:0];
-    
+
     if (![self splitViewController]){
         [[self navigationController] pushViewController:tabBarController animated:YES];
         // keep, don't know what best here: [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
@@ -217,13 +218,18 @@
 
         // We need a Button for Portrait mode!
         // TBD!!!!
-       [self transferBarButtonToViewController:operationsViewController];
+//       [self transferBarButtonToViewController:_selectedViewController];
 
-        UINavigationController *detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:tabBarController];
-        NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, detailsNavigationController, nil];        
+        _detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:tabBarController];
+        NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, _detailsNavigationController, nil];        
         [[self splitViewController] setViewControllers:viewControllers];        
-        // TBD!!
         [[self splitViewController] setDelegate:self];
+        
+        [tabBarController setDelegate:self];
+        // TBD: Remember tab
+        // TBD: Add delegate!!
+        _selectedViewController = [tabBarController selectedViewController];
+
     }
 }
 
