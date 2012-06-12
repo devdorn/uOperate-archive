@@ -12,11 +12,11 @@
 #import "EmptyViewController.h"
 #import "UIView+FindAndResignFirstResponder.h"
 #import "SortView.h"
+#import "SettingsListViewController.h"
 
 @implementation AppDelegate
 
 @synthesize window = _window;
-@synthesize navigationController = _navigationController;
 
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -27,13 +27,20 @@
     EmptyViewController *emptyController = [[EmptyViewController alloc] init];
     
     ServerListViewController *serverListController = [[ServerListViewController alloc] init];
-    [self setNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
+    UINavigationController *serverNavigationController =  [[UINavigationController alloc] initWithRootViewController:serverListController];
     
+//    SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
+//    UINavigationController *settingsNavigationController =  [[UINavigationController alloc] initWithRootViewController:settingsController];
+    
+//    UITabBarController *tabBarController = [[UITabBarController alloc] init];
+//    [tabBarController setViewControllers:[NSArray arrayWithObjects:serverNavigationController, settingsNavigationController, nil]];
+//    [tabBarController setDelegate:self];
+
     // Splitview Handling for iPad
     if (Common.isIPad) {
         UINavigationController *detailController = [[UINavigationController alloc] initWithRootViewController:emptyController];
         
-        NSArray *viewControllers = [NSArray arrayWithObjects:[self navigationController], detailController, nil];
+        NSArray *viewControllers = [NSArray arrayWithObjects:serverNavigationController, detailController, nil];
         
         UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
         [splitViewController setDelegate:emptyController];
@@ -42,7 +49,7 @@
         [[self window] setRootViewController:splitViewController];   
         [application setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
     } else {
-        [[self window] setRootViewController:[self navigationController]];   
+        [[self window] setRootViewController:serverNavigationController];   
     }
     
     // We need to know, if someone is tapping out
@@ -63,6 +70,11 @@
                                                         object:self.window 
                                                       userInfo:[NSDictionary dictionaryWithObject:gestureRecognizer 
                                                                                            forKey:kGlobalGestureRecognizer]];
+}
+
+#pragma mark - UITabBarControllerDelegate
+- (void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
+//    XLog(@"%@", NSStringFromSelector(_cmd));    
 }
 
 - (void)applicationWillResignActive:(UIApplication *)application {

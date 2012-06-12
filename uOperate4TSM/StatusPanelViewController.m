@@ -31,9 +31,12 @@
     // shorter Headline for iPhone
     NSString *mainTitle = (Common.isIPad) ? @"Status Panel" : @"SP";
     NSString *headline = [NSString stringWithFormat:@"%@ (%@)", [[self currentServer] serverName], mainTitle];
-    
+
+    // in case we live in a tabbar Controller ;)
     if (self.tabBarController) {
         self.tabBarController.title = headline;
+    } else {
+         [self setTitle:headline];
     }
 }
 

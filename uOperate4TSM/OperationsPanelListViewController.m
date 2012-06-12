@@ -17,12 +17,14 @@
 @synthesize operationsMenu = _operationsMenu;
 
 - (id)initWithOperationsMenu:(OperationsMenu *)operationsMenu andStyle:(UITableViewStyle)style {
-    XLog(@"%@", NSStringFromSelector(_cmd));
+//    XLog(@"%@", NSStringFromSelector(_cmd));
     
     self = [super initWithStyle:style];
     if (self) {
         [self setOperationsMenu:operationsMenu];
-        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"Operations" image:[UIImage imageNamed:@"operationalPanel"] tag:100];
+        UITabBarItem *operationsItem = [[UITabBarItem alloc] 
+                                        initWithTitle:@"Operations" 
+                                        image:[UIImage imageNamed:@"operationalPanel"] tag:100];
         [self setTabBarItem:operationsItem];
     }
     return self;
@@ -44,9 +46,12 @@
     Server *currentServer = [[self operationsMenu] currentServer];
     NSString *serverName = [currentServer serverName];        
     NSString *headline = [NSString stringWithFormat:@"%@ (%@)", serverName, mainTitle];
-
+    
+    // in case we live in a tabbar Controller ;)
     if (self.tabBarController) {
         self.tabBarController.title = headline;
+    } else {
+        [self setTitle:headline];
     }
 }
 
@@ -82,8 +87,6 @@
     
     MenuOperation *menuOperation = [[self operationsMenu] menuOperationForIndexPath:indexPath];
     [[cell textLabel] setText:[menuOperation title]];
-
-    //    XLog(@"Cell font is %@", cell.textLabel.font);
     
     return cell;
 }

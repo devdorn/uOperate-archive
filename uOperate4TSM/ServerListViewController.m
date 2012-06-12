@@ -15,6 +15,8 @@
 #import "OperationsPanelListViewController.h"
 #import "MessagePanelViewController.h"
 #import "StatusPanelViewController.h"
+#import "SettingsListViewController.h"
+#import "PanelsMenuListViewController.h"
 
 #define CellIdentifier @"ThreeTextLinesWithImageCell"
 
@@ -28,6 +30,8 @@
     if (self) {
         [self setTitle:@"TSM Server"];
         [[self tableView] setRowHeight:ThreeTextLinesWithImageCellHeight];
+        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
+        [self setTabBarItem:operationsItem];
 
         [self initNavigationBar];
         [self fetchEntries];
@@ -36,6 +40,7 @@
 }
 
 - (void)viewDidLoad{
+    XLog(@"%@", NSStringFromSelector(_cmd));   
     [super viewDidLoad];
     
     // Load the NIB files
@@ -66,6 +71,41 @@
     // [self selectServerAtIndexPath:indexPath];
 }
 
+//- (void)initToolbar {
+//    // Toolbar
+//    UIBarButtonItem *settingsButton = [[UIBarButtonItem alloc] 
+//                                      initWithImage:[UIImage imageNamed:@"gear"] style:UIBarButtonItemStylePlain
+//                                      target:self 
+//                                      action:@selector(showSettings:)];
+//    [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
+//}
+
+//- (void)showSettings:(id)sender {
+//    SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
+//    [[self navigationController] pushViewController:settingsController animated:YES];
+//    
+//// nice animation, but maybe to much?
+////    [UIView beginAnimations: @"ShowSettings"context: nil];
+////    [UIView setAnimationCurve: UIViewAnimationCurveEaseInOut];
+////    [UIView setAnimationDuration:0.75];
+////    [self.navigationController pushViewController:settingsController animated:NO];
+////    [UIView setAnimationTransition:UIViewAnimationTransitionFlipFromRight forView:self.navigationController.view cache:NO];
+////    [UIView commitAnimations];
+//
+//    
+////    [UIView transitionWithView:[self view]
+////                      duration:0.75
+////                       options:UIViewAnimationOptionTransitionFlipFromLeft | UIViewAnimationOptionCurveEaseInOut
+////                    animations:^{ 
+////                       
+////                    }
+////                    completion:^(BOOL finished){
+////                     [self.navigationController pushViewController:settingsController animated:YES]; 
+////                    }];
+//
+//}
+
+
 - (void)initNavigationBar {
     // Edit button
     [[self navigationItem] setLeftBarButtonItem:[self editButtonItem]];
@@ -76,6 +116,25 @@
                                   target:self
                                   action:@selector(showNewServerList:)];  
     [[self navigationItem] setRightBarButtonItem:addButton];
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    //[[self navigationController] setToolbarHidden:NO];
+    
+//    
+//    if (self.tabBarController) {
+//        self.tabBarController.title = [self title];
+//    }
+
+    // Coloring
+//    [[[self navigationController] toolbar] setTintColor:[UIColor grayColor]];
+//    [[[self navigationController] navigationBar] setTintColor:[UIColor grayColor]];
+    [super viewWillAppear:animated];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [[self navigationController] setToolbarHidden:YES];
+    [super viewWillDisappear:animated];
 }
 
 #pragma mark - Actions
@@ -91,27 +150,27 @@
 
 #pragma mark - View functions
 
-- (void)transferBarButtonToViewController:(UIViewController *)viewController {
-    // Get the navigation controller in the detail spot of the split view controller 
-    UINavigationController *nvc = [[[self splitViewController] viewControllers] 
-                                   objectAtIndex:1];
-    
-    // Get the root view controller out of that nav controller
-    UIViewController *currentVC = [[nvc viewControllers] objectAtIndex:0];
-    
-    // If it's the same view controller, let's not do anything
-    if (viewController == currentVC)
-        return;
-    
-    // Get that view controller's navigation item 
-    UINavigationItem *currentVCItem = [currentVC navigationItem];
-    
-    // Tell new view controller to use left bar button item of current nav item 
-    [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
-    
-    // Remove the bar button item from the current view controller's nav item
-    [currentVCItem setLeftBarButtonItem:nil];
-}
+//- (void)transferBarButtonToViewController:(UIViewController *)viewController {
+//    // Get the navigation controller in the detail spot of the split view controller 
+//    UINavigationController *nvc = [[[self splitViewController] viewControllers] 
+//                                   objectAtIndex:1];
+//    
+//    // Get the root view controller out of that nav controller
+//    UIViewController *currentVC = [[nvc viewControllers] objectAtIndex:0];
+//    
+//    // If it's the same view controller, let's not do anything
+//    if (viewController == currentVC)
+//        return;
+//    
+//    // Get that view controller's navigation item 
+//    UINavigationItem *currentVCItem = [currentVC navigationItem];
+//    
+//    // Tell new view controller to use left bar button item of current nav item 
+//    [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
+//    
+//    // Remove the bar button item from the current view controller's nav item
+//    [currentVCItem setLeftBarButtonItem:nil];
+//}
 
 #pragma mark - UITabBarControllerDelegate
 - (void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
@@ -196,26 +255,37 @@
     XLog(@"%@", NSStringFromSelector(_cmd));    
     // get server from index
     Server *currentServer = [_serverList objectAtIndex:[indexPath row]]; 
-    
-    OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: currentServer];
-    OperationsPanelListViewController *operationsViewController = [[OperationsPanelListViewController alloc] 
-                                                        initWithOperationsMenu:operationsMenu 
-                                                        andStyle:UITableViewStyleGrouped];
-    MessagePanelViewController *messageViewController = [[MessagePanelViewController alloc] initWithServer: currentServer];
-    StatusPanelViewController *statusViewController = [[StatusPanelViewController alloc] initWithServer: currentServer];
-    
-    UITabBarController *tabBarController = [[UITabBarController alloc] init];
-    [tabBarController setViewControllers:[NSArray arrayWithObjects:operationsViewController, 
-                                          messageViewController, statusViewController, nil]];
-    [tabBarController setSelectedIndex:0];
-
+      
     if (![self splitViewController]){
-        [[self navigationController] pushViewController:tabBarController animated:YES];
+        PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
+        [[self navigationController] pushViewController:panelsMenuController animated:YES];
         // keep, don't know what best here: [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
     } else {
         // Only in SplitView Environment, we have to save the current Server (eg. for check if editing is possible
         [self setCurrentServer:currentServer];
 
+        OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: currentServer];
+        OperationsPanelListViewController *operationsViewController = [[OperationsPanelListViewController alloc] 
+                                                                       initWithOperationsMenu:operationsMenu 
+                                                                       andStyle:UITableViewStyleGrouped];
+        MessagePanelViewController *messageViewController = [[MessagePanelViewController alloc] initWithServer: currentServer];
+        StatusPanelViewController *statusViewController = [[StatusPanelViewController alloc] initWithServer: currentServer];
+
+        
+        UITabBarController *tabBarController = [[UITabBarController alloc] init];
+        [tabBarController setViewControllers:[NSArray arrayWithObjects:operationsViewController, 
+                                              messageViewController, statusViewController, nil]];
+        [tabBarController setDelegate:self];
+        
+        if (!_selectedViewController) {
+            [tabBarController setSelectedIndex:0];    
+            _selectedViewController = operationsViewController;
+        } else {
+            [tabBarController setSelectedIndex:[[tabBarController viewControllers] indexOfObject:_selectedViewController]];
+        }
+        
+        XLog(@"Selected Index %d", [tabBarController selectedIndex]);
+        
         // We need a Button for Portrait mode!
         // TBD!!!!
 //       [self transferBarButtonToViewController:_selectedViewController];
@@ -224,12 +294,6 @@
         NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, _detailsNavigationController, nil];        
         [[self splitViewController] setViewControllers:viewControllers];        
         [[self splitViewController] setDelegate:self];
-        
-        [tabBarController setDelegate:self];
-        // TBD: Remember tab
-        // TBD: Add delegate!!
-        _selectedViewController = [tabBarController selectedViewController];
-
     }
 }
 
