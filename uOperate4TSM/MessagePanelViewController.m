@@ -16,7 +16,7 @@
     self = [super init];
     if (self) {
         [self setCurrentServer:server];
-        UITabBarItem *tabbarItem = [[UITabBarItem alloc] initWithTitle:@"Messages" image:nil tag:100];
+        UITabBarItem *tabbarItem = [[UITabBarItem alloc] initWithTitle:@"Messages" image:[UIImage imageNamed:@"messagePanel"]  tag:100];
         [self setTabBarItem:tabbarItem];
     }
     return self;
