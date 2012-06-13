@@ -102,9 +102,6 @@
         //trigger sort!
         [_sortView triggerSortWithCurrentValues];
     }
-    
-    // Update status bar
-    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [_driveList count], [_selectedDrives count]]];
 }
 
 #pragma mark - SortViewDelegate
@@ -167,7 +164,7 @@
                                       inView:[self view] 
                     permittedArrowDirections:UIPopoverArrowDirectionAny 
                                     animated:YES];
-    }else {
+    } else {
         [self presentViewController:navController animated:YES completion:nil];
     }
 }
@@ -265,18 +262,18 @@
                                   nil];
             
             ActionPropertiesViewController *dummy = [[ActionPropertiesViewController alloc] initWithActionProperties:arr];
-            [dummy setModalPresentationStyle: UIModalPresentationFormSheet];
+           [dummy setModalPresentationStyle:UIModalPresentationFormSheet];
+            dummy.modalPresentationStyle = UIModalPresentationFormSheet;
+            [dummy setTitle:[actionSheet buttonTitleAtIndex:buttonIndex]];
             [dummy setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
             [dummy setDelegate:self];
             
-            if (buttonIndex == 2) {
-                //[self pushViewController:dummy withTransition:UIViewAnimationTransitionFlipFromRight];
-                UINavigationController *navigationController = [[UINavigationController alloc]
-                                                                initWithRootViewController:dummy];
-                
-                
-                [self presentViewController:navigationController animated:YES completion: nil];
-            }
+            //[self pushViewController:dummy withTransition:UIViewAnimationTransitionFlipFromRight];
+            UINavigationController *navigationController = [[UINavigationController alloc]
+                                                            initWithRootViewController:dummy];
+            
+            [self presentViewController:navigationController animated:YES completion: nil];
+            
         }
     } else if (buttonIndex == 0) { // OK!
         for (Drive *drive in _selectedDrives) {
