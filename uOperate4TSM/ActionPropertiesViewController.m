@@ -93,10 +93,12 @@
     // TBD DUMMY!
     XLog(@"%@", NSStringFromSelector(_cmd));
     
-    NSString *changedObject = [_changedActionProperties objectAtIndex:0];
-    
-    // Only this way kvo gets kicked!
-    [[self mutableArrayValueForKey:kObserverKeyPath] removeObject:changedObject];
+    if ([_changedActionProperties count] > 0) {
+        NSString *changedObject = [_changedActionProperties objectAtIndex:0];
+        
+        // Only this way kvo gets kicked!
+        [[self mutableArrayValueForKey:kObserverKeyPath] removeObject:changedObject];
+    }
 }
 
 - (void)validateInput {

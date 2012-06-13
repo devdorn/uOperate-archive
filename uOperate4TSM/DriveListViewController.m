@@ -8,7 +8,7 @@
 
 #import "DriveListViewController.h"
 #import "OperationalStore.h"
-#import "ThreeTextLinesWithRHLabelCell.h"
+#import "ThreeTextLinesWithInfoRHImageCell.h"
 #import "Drive.h"
 #import "OperationsDetailViewController.h"
 #import "SortView.h"
@@ -17,7 +17,7 @@
 #import "ActionPropertiesViewController.h"
 
 #define ActionsDialogTagNumber 1000
-#define CellIdentifier @"ThreeTextLinesWithRHLabelCell"
+#define CellIdentifier @"ThreeTextLinesWithInfoRHImageCell"
 
 @implementation DriveListViewController
 @synthesize tableView = _tableView;
@@ -63,7 +63,7 @@
     
     [[self tableView] setDelegate:self];
     [[self tableView] setDataSource:self];
-    [[self tableView] setRowHeight:ThreeTextLinesWithRHLabelCellHeight];
+    [[self tableView] setRowHeight:ThreeTextLinesWithInfoRHImageCellHeight];
     self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
     
     [[self view] addSubview:self.tableView];
@@ -74,7 +74,7 @@
     [super viewDidLoad];
     
     // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithRHLabelCell" bundle:nil];
+    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithInfoRHImageCell" bundle:nil];
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
@@ -139,9 +139,9 @@
                                          tableFrame.size.height)];
 }
 
-- (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)ip {
+- (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath {
     // get the item for the index path
-    Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[ip row]];
+    Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[indexPath row]];
 
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 400) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
@@ -360,16 +360,21 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    ThreeTextLinesWithRHLabelCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    ThreeTextLinesWithInfoRHImageCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     [cell setController:self];
     [cell setTableView:tableView];
     
     Drive *drive = [_driveList objectAtIndex:[indexPath row]];
-    if ([drive isOnline]) {
-        [[cell rightLabel]setText:@"online"];
-    }else {
-        [[cell rightLabel]setText:@"offline"];    
-    }
+
+    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [drive isOnline]]];
+    [[cell rightImageView] setImage:statusImage];
+
+//    if ([drive isOnline]) {
+//        [[cell rightLabel]setText:@"online"];
+//    }else {
+//        [[cell rightLabel]setText:@"offline"];    
+//    }
+    
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
 

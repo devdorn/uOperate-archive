@@ -233,7 +233,7 @@
     ThreeTextLinesWithImageCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     
     Server *server = [_serverList objectAtIndex:[indexPath row]];
-    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"server-status-%d.png", [server status]]];
+    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];
     [cell setDisabled:NO];
     [[cell rightImageView] setImage:statusImage];
     
