@@ -56,7 +56,7 @@
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] 
                                    initWithTarget:self 
                                    action:@selector(globalTap:)];
-    tap.cancelsTouchesInView = NO; // So that legit taps on the table bubble up to the tableview
+    tap.cancelsTouchesInView = NO; // So that legit taps on the table bubble up
     [self.window addGestureRecognizer:tap];
     
     self.window.backgroundColor = [UIColor whiteColor];
