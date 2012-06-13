@@ -52,7 +52,7 @@
         [[self window] setRootViewController:serverNavigationController];   
     }
     
-    // We need to know, if someone is tapping out
+    // We need to know, if someone is tapping somewhere 
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] 
                                    initWithTarget:self 
                                    action:@selector(globalTap:)];
