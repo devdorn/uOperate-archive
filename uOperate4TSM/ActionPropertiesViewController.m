@@ -39,6 +39,11 @@
     return self;
 }
 
+- (id)init {
+    NSArray *arr = [NSArray array];
+    return [self initWithActionProperties:arr];
+}
+
 - (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change context:(void *)context {
     XLog(@"%@", NSStringFromSelector(_cmd));
     //XLog(@"it changed form %@ to %@", [change objectForKey:NSKeyValueChangeOldKey], [change objectForKey:NSKeyValueChangeNewKey]);
@@ -54,11 +59,6 @@
 //    }
     
     [self validateInput];
-}
-
-- (id)init {
-    NSArray *arr = [NSArray array];
-    return [self initWithActionProperties:arr];
 }
 
 - (void)cancel:(id)sender {
