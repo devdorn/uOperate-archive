@@ -31,14 +31,10 @@
         [_doneButton setEnabled:NO];
         [[self navigationItem] setRightBarButtonItem:_doneButton];
         
-        
-        [self setModalPresentationStyle: UIModalPresentationFormSheet];
-
         [self addObserver:self
                 forKeyPath:kObserverKeyPath
                    options:(NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld)
                    context:NULL];
-
     }
     return self;
 }
@@ -117,6 +113,7 @@
     // TBD Dummy!!!
     
     CGRect screenFrame = [[UIScreen mainScreen] applicationFrame];
+   // CGRect screenFrame = CGRectMake(0, 0, 500, 500);
     UIView *view = [[UIView alloc] initWithFrame:screenFrame];
     [view setBackgroundColor:[UIColor whiteColor]];
     
@@ -129,7 +126,6 @@
     [textView setText:text];
     [textView setScrollEnabled:YES];
     [view addSubview:textView];
-
 
     UIButton *btn = [UIButton buttonWithType:UIButtonTypeRoundedRect];
     [btn setFrame:CGRectMake(0, 100, 100, 44)];
@@ -144,7 +140,6 @@
     [btn2 setTitle:@"Remove ME!" forState:UIControlStateNormal];
     [btn2 addTarget:self action:@selector(buttonRemoveTaped:) forControlEvents:UIControlEventTouchUpInside];
     [view addSubview:btn2];
-    
     
     [self setView:view];
 }

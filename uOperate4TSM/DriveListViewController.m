@@ -265,8 +265,11 @@
                                   nil];
             
             ActionPropertiesViewController *dummy = [[ActionPropertiesViewController alloc] initWithActionProperties:arr];
+            [dummy setModalPresentationStyle: UIModalPresentationFormSheet];
+//            [dummy setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+            
             if (buttonIndex == 2) {
-                //[self pushViewController:dummy withTransition:UIViewAnimationTransitionFlipFromRight];
+                [self pushViewController:dummy withTransition:UIViewAnimationTransitionFlipFromRight];
                 UINavigationController *navigationController = [[UINavigationController alloc]
                                                                 initWithRootViewController:dummy];
                 [dummy setDelegate:self];
