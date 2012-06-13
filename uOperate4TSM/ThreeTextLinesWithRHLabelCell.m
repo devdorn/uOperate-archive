@@ -8,7 +8,6 @@
 
 #import "ThreeTextLinesWithRHLabelCell.h"
 
-
 @implementation ThreeTextLinesWithRHLabelCell
 
 @synthesize headlineLabel;
@@ -20,15 +19,15 @@
 @synthesize tableView;
 
 - (IBAction)showInfo:(id)sender {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
+//    XLog(@"%@", NSStringFromSelector(_cmd));    
     NSIndexPath *indexPath = [[self tableView] indexPathForCell:self];
     
-    NSString *selector = NSStringFromSelector(_cmd);
-    selector = [selector stringByAppendingString:@"atIndexPath:"];
-    
-    SEL newSelector = NSSelectorFromString(selector);
-    
     if (indexPath) {
+        NSString *selector = NSStringFromSelector(_cmd);
+        selector = [selector stringByAppendingString:@"atIndexPath:"];
+        
+        SEL newSelector = NSSelectorFromString(selector);
+        
         if ([[self controller] respondsToSelector:newSelector]) {
             //ignore Warning. 
             [[self controller] performSelector:newSelector 

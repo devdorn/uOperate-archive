@@ -10,7 +10,7 @@
 
 @class SortView;
 
-@protocol SortViewDelegate
+@protocol SortViewDelegate <NSObject>
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection;
 - (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect;
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide;

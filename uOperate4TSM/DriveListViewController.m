@@ -14,6 +14,8 @@
 #import "SortView.h"
 #import "KeyLabelValue.h"
 
+#import "ActionPropertiesViewController.h"
+
 #define ActionsDialogTagNumber 1000
 #define CellIdentifier @"ThreeTextLinesWithRHLabelCell"
 
@@ -43,7 +45,7 @@
 }
 
 
-#pragma mark - View
+#pragma mark - View Methods
 - (void)loadView {
     //   XLog(@"%@", NSStringFromSelector(_cmd));  
     CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
@@ -170,8 +172,7 @@
     }
 }
 
-- (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController
-{
+- (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
     // TBD, what else?
     _infoPopover = nil;
 }
@@ -194,7 +195,7 @@
     // dynamic build of buttons
     // Btw: cancel is only shown on iPhone. This is by design!
     
-    int maxCount = 10;
+    int maxCount = 5;
     for (int i = 0; i < maxCount; i++) {
         if (i < 2 && selected > 0) {
             [actionSheet addButtonWithTitle:[NSString stringWithFormat:@"Set %d Drive(s) Offline", selected]];
@@ -218,7 +219,32 @@
     }
 }
 
-#pragma mark - ActionSheet Delegate
+#pragma mark - ActionPropertiesViewControllerDelegate
+
+- (void)actionPropertiesViewController:(ActionPropertiesViewController *)actionPropertiesViewController
+                    didChangeProperties:(NSArray *)properties {
+
+    if (properties) {
+        // DO something
+        XLog(@"Done with Properties %d", [properties count]);
+    }else {
+        XLog(@"Cancel");
+    }
+    
+    [self dismissModalViewControllerAnimated:YES];
+}
+
+- (BOOL)actionPropertiesViewController:(ActionPropertiesViewController *)actionPropertiesViewController 
+    canAcceptValuesOfActionsProperties:(NSArray *)properties {
+    
+    for (id obj in properties) {
+        XLog(@"Validate Values of: %@", obj);
+    }
+    
+    return YES;
+}
+
+#pragma mark - ActionSheetDelegate
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
 //    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
@@ -229,8 +255,25 @@
         if (_currentDriveAction == DriveActionSetOffline 
             || _currentDriveAction == DriveActionSetOnline) { // online / offline
            [self dialogOKCancelAction];
+        } else { // TestDialogs
+            NSArray *arr = [[NSArray alloc] 
+                                  initWithObjects:
+                                  @"Value1",
+                                  @"Value2",
+                                  @"Value3",
+                                  @"Value4",
+                                  nil];
+            
+            ActionPropertiesViewController *dummy = [[ActionPropertiesViewController alloc] initWithActionProperties:arr];
+            if (buttonIndex == 2) {
+                //[self pushViewController:dummy withTransition:UIViewAnimationTransitionFlipFromRight];
+                UINavigationController *navigationController = [[UINavigationController alloc]
+                                                                initWithRootViewController:dummy];
+                [dummy setDelegate:self];
+                [self presentViewController:navigationController animated:YES completion: nil];
+            }
         }
-    }else if (buttonIndex == 0) { // OK!
+    } else if (buttonIndex == 0) { // OK!
         for (Drive *drive in _selectedDrives) {
             if (_currentDriveAction == DriveActionSetOffline) {
                 [drive setOnline:NO];
@@ -244,6 +287,24 @@
         [_selectedDrives removeAllObjects];
     }
 }
+
+- (void)pushViewController:(UIViewController *)viewController withTransition:(UIViewAnimationTransition)transition {
+    [UIView animateWithDuration:0.75
+                     animations:^{
+                         [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
+                         [self.navigationController pushViewController:viewController animated:NO];
+                         [UIView setAnimationTransition:transition forView:self.navigationController.view cache:NO];
+                     }];
+}
+
+//- (void)popViewController:(UIViewController *)viewController {
+//    [UIView animateWithDuration:0.75
+//                     animations:^{
+//                         [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
+//                         [UIView setAnimationTransition:UIViewAnimationTransitionFlipFromLeft forView:self.navigationController.view cache:NO];
+//                     }];
+//    [self.navigationController popViewControllerAnimated:NO];
+//}
 
 - (void)dialogOKCancelAction {
     // TODO: not optimal!!
@@ -269,12 +330,13 @@
 
     // See: http://stackoverflow.com/questions/1197746/uiactionsheet-cancel-button-strange-behaviour
     //[actionSheet showInView:self.parentViewController.tabBarController.view];
-    // BETTER SOLUTION: WORKS EVERYWHERE
+    // THIS IS A BETTER SOLUTION: WORKS EVERYWHERE
     [actionSheet showInView:[self.view.window.subviews objectAtIndex:0]];
 }
 
 
-#pragma mark - Table view data source
+#pragma mark - TableView
+
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [_driveList count];
 }

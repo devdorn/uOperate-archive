@@ -10,7 +10,7 @@
 #import "BaseUIViewController.h"
 
 @class Server;
-@interface BaseOperationsViewController : BaseUIViewController <UIActionSheetDelegate,UIPopoverControllerDelegate>
+@interface BaseOperationsViewController : BaseUIViewController <UIActionSheetDelegate, UIPopoverControllerDelegate>
 
 @property (nonatomic, strong) Server *currentServer;
 @property (nonatomic, strong) UIBarButtonItem *refreshButton;
