@@ -38,9 +38,9 @@
 
     // Splitview Handling for iPad
     if (Common.isIPad) {
-        UINavigationController *detailController = [[UINavigationController alloc] initWithRootViewController:emptyController];
+        UINavigationController *detailNavigationController = [[UINavigationController alloc] initWithRootViewController:emptyController];
         
-        NSArray *viewControllers = [NSArray arrayWithObjects:serverNavigationController, detailController, nil];
+        NSArray *viewControllers = [NSArray arrayWithObjects:serverNavigationController, detailNavigationController, nil];
         
         UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
         [splitViewController setDelegate:emptyController];
