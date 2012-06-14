@@ -77,7 +77,7 @@
 		01BBAAB4156646BD007C0154 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAB3156646BD007C0154 /* AppDelegate.m */; };
 		01BBAAC1156648D3007C0154 /* OperationalStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAC0156648D3007C0154 /* OperationalStore.m */; };
 		01BBAAC41566496E007C0154 /* Server.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAC31566496E007C0154 /* Server.m */; };
-		01BBAACB15665CA1007C0154 /* OperationsPanelListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAACA15665CA1007C0154 /* OperationsPanelListViewController.m */; };
+		01BBAACB15665CA1007C0154 /* OperationsPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAACA15665CA1007C0154 /* OperationsPanelViewController.m */; };
 		01BBAAF0156A4379007C0154 /* MenuOperation.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAEF156A4379007C0154 /* MenuOperation.m */; };
 		01C3CA6C15790BA200100222 /* SortView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA6B15790BA200100222 /* SortView.m */; };
 		01C3CA7715790CB700100222 /* UIColor+Hex.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7015790CB700100222 /* UIColor+Hex.m */; };
@@ -192,8 +192,8 @@
 		01BBAAC0156648D3007C0154 /* OperationalStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationalStore.m; sourceTree = "<group>"; };
 		01BBAAC21566496E007C0154 /* Server.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Server.h; sourceTree = "<group>"; };
 		01BBAAC31566496E007C0154 /* Server.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Server.m; sourceTree = "<group>"; };
-		01BBAAC915665CA1007C0154 /* OperationsPanelListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsPanelListViewController.h; sourceTree = "<group>"; };
-		01BBAACA15665CA1007C0154 /* OperationsPanelListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsPanelListViewController.m; sourceTree = "<group>"; };
+		01BBAAC915665CA1007C0154 /* OperationsPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; path = OperationsPanelViewController.h; sourceTree = "<group>"; };
+		01BBAACA15665CA1007C0154 /* OperationsPanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsPanelViewController.m; sourceTree = "<group>"; };
 		01BBAAEE156A4379007C0154 /* MenuOperation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MenuOperation.h; sourceTree = "<group>"; };
 		01BBAAEF156A4379007C0154 /* MenuOperation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuOperation.m; sourceTree = "<group>"; };
 		01C3CA6A15790BA200100222 /* SortView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SortView.h; sourceTree = "<group>"; };
@@ -533,8 +533,8 @@
 			isa = PBXGroup;
 			children = (
 				01157E68157507F400253664 /* Operations */,
-				01BBAAC915665CA1007C0154 /* OperationsPanelListViewController.h */,
-				01BBAACA15665CA1007C0154 /* OperationsPanelListViewController.m */,
+				01BBAAC915665CA1007C0154 /* OperationsPanelViewController.h */,
+				01BBAACA15665CA1007C0154 /* OperationsPanelViewController.m */,
 			);
 			name = "Operational Panel";
 			sourceTree = "<group>";
@@ -662,7 +662,7 @@
 				01BBAAB4156646BD007C0154 /* AppDelegate.m in Sources */,
 				01BBAAC1156648D3007C0154 /* OperationalStore.m in Sources */,
 				01BBAAC41566496E007C0154 /* Server.m in Sources */,
-				01BBAACB15665CA1007C0154 /* OperationsPanelListViewController.m in Sources */,
+				01BBAACB15665CA1007C0154 /* OperationsPanelViewController.m in Sources */,
 				01BBAAF0156A4379007C0154 /* MenuOperation.m in Sources */,
 				0136C837156A47B80085118A /* MenuGroup.m in Sources */,
 				0136C83A156A49010085118A /* OperationsMenu.m in Sources */,

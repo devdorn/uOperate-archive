@@ -13,7 +13,7 @@
 #import "ThreeTextLinesWithImageCell.h"
 
 #import "OperationsMenu.h"
-#import "OperationsPanelListViewController.h"
+#import "OperationsPanelViewController.h"
 #import "MessagePanelViewController.h"
 #import "StatusPanelViewController.h"
 #import "SettingsListViewController.h"
@@ -150,7 +150,7 @@
     switch (selectedIndex) {
         case 0:{
             OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: [self currentServer]];
-            OperationsPanelListViewController *operationsViewController = [[OperationsPanelListViewController alloc] 
+            OperationsPanelViewController *operationsViewController = [[OperationsPanelViewController alloc] 
                                                                            initWithOperationsMenu:operationsMenu 
                                                                            andStyle:UITableViewStyleGrouped];    
             [[operationsViewController navigationItem] setTitleView:_segmentedControl];
@@ -176,9 +176,11 @@
             break;
     }
     
-    NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, _detailsNavigationController, nil];        
-    [[self splitViewController] setViewControllers:viewControllers];        
-    [[self splitViewController] setDelegate:self];
+    if ([self splitViewController]){
+        NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, _detailsNavigationController, nil];        
+        [[self splitViewController] setViewControllers:viewControllers];        
+        [[self splitViewController] setDelegate:self];
+    }
 }
 
 #pragma mark - UITabBarControllerDelegate

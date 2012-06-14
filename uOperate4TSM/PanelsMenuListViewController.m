@@ -10,7 +10,7 @@
 #import "Server.h"
 
 #import "OperationsMenu.h"
-#import "OperationsPanelListViewController.h"
+#import "OperationsPanelViewController.h"
 #import "MessagePanelViewController.h"
 #import "StatusPanelViewController.h"
 #import "SettingsListViewController.h"
@@ -49,7 +49,7 @@
         case 0: {
              OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer:[self currentServer]];
              
-             viewController = [[OperationsPanelListViewController alloc] 
+             viewController = [[OperationsPanelViewController alloc] 
                                 initWithOperationsMenu:operationsMenu 
                                 andStyle:UITableViewStyleGrouped];
              break;
