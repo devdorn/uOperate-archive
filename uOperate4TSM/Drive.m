@@ -28,13 +28,12 @@
 @synthesize writeFormats = _writeFormats;
 
 
-- (BOOL)isEqual:(id)object
-{
-    if (![object isKindOfClass:[Drive class]]) {
-        return NO;
-    }
-    return [[self driveSerial] isEqual:[object driveSerial]];
-}
+//- (BOOL)isEqual:(id)object {
+//    if (![object isKindOfClass:[Drive class]]) {
+//        return NO;
+//    }
+//    return [[self driveSerial] isEqual:[object driveSerial]];
+//}
 
 - (NSArray *)lableValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:

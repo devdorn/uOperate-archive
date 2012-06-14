@@ -78,7 +78,7 @@
     // Dummy data
     // TODO: delete and get real Data!
     NSMutableArray *server = [[NSMutableArray alloc]init];
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < 10; i++) {
         Server *newServer = [[Server alloc]init];
         [newServer setServerName:[NSString stringWithFormat:@"Server %d", i]];
         [newServer setHostName:[NSString stringWithFormat:@"Host_%d", i]];
@@ -112,6 +112,17 @@
 
     return server;
 }
+
++ (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource{
+    
+    for (Server *server in dataSource) {
+        if ([[server serverName] isEqualToString:serverName]) {
+            return server;
+        }
+    }
+    return nil;
+}
+
 /*********** END DUMMY DATA ************/
 
 @end

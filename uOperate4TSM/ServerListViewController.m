@@ -22,6 +22,7 @@
 #import "SettingsListViewController.h"
 
 #define CellIdentifier @"ThreeTextLinesWithImageCell"
+#define LastServerName @"LastServerName"
 
 @implementation ServerListViewController
 @synthesize currentServer = _currentServer;
@@ -33,8 +34,9 @@
     if (self) {
         [self setTitle:@"TSM Server"];
         [[self tableView] setRowHeight:ThreeTextLinesWithImageCellHeight];
-        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
-        [self setTabBarItem:operationsItem];
+        [[self tableView] setClearsContextBeforeDrawing:NO];
+//        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
+//        [self setTabBarItem:operationsItem];
          
         // TODO: remember Tab 
         // Remember Server
@@ -43,6 +45,7 @@
 //      Settings?
 //        [self initToolbar];
         [self fetchEntries];
+        
     }
     return self;
 }
@@ -59,12 +62,37 @@
 }
 
 -(void)viewDidAppear:(BOOL)animated {
+     [super viewDidAppear:animated];
     // select the current Server in the Table
     // TODO: Maybe just save the selected cell in UserDefaults? At this point, we onle want to recreate the selection, after Tabs changed... 
-    if (Common.isIPad && [self currentServer]) {
-        [self selectCurrentServerTableViewCell];
+    if (Common.isIPad && ![self currentServer]) {
+        // Get Server the data
+        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+        NSString *lastServerName = [defaults objectForKey:LastServerName];
+        Server *savedServer;
+        if (lastServerName) {
+            savedServer = [OperationalStore serverWithName:lastServerName fromDataSource:_serverList];    
+        } else {
+            savedServer = [_serverList objectAtIndex:0];
+        }
+        
+        if (savedServer) {
+            [self setCurrentServer:savedServer];
+            [self selectCurrentServerTableViewCell];
+        }
     }
 }
+
+- (void)viewWillAppear:(BOOL)animated {
+    [[self navigationController] setToolbarHidden:NO];
+    [super viewWillAppear:animated];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [[self navigationController] setToolbarHidden:YES];
+    [super viewWillDisappear:animated];
+}
+
 
 - (void)selectCurrentServerTableViewCell {
     NSMutableArray *serverList = [[OperationalStore sharedStore] localServer];
@@ -75,11 +103,10 @@
                             scrollPosition:UITableViewScrollPositionMiddle];
     // do the selection
     // NOPE: doesn't feel right! We loose the current navigation, if we do that!
-    // [self selectServerAtIndexPath:indexPath];
+    [self selectServerAtIndexPath:indexPath];
 }
 
 - (void)initToolbar {
-    // Toolbar
     UIBarButtonItem *settingsButton = [[UIBarButtonItem alloc] 
                                        initWithImage:[UIImage imageNamed:@"gear"] style:UIBarButtonItemStylePlain
                                        target:self 
@@ -102,7 +129,7 @@
     [_segmentedControl addTarget:self
                           action:@selector(showPanel:)
                 forControlEvents:UIControlEventValueChanged];
-
+    [_segmentedControl setSelectedSegmentIndex:0];
 }
 
 - (void)initNavigationBar {
@@ -117,15 +144,29 @@
     [[self navigationItem] setRightBarButtonItem:addButton];
 }
 
-- (void)viewWillAppear:(BOOL)animated {
-    [[self navigationController] setToolbarHidden:NO];
-    [super viewWillAppear:animated];
+- (void)transferBarButtonToViewController:(UIViewController *)viewController
+{
+    // Get the navigation controller in the detail spot of the split view controller 
+    UINavigationController *nvc = [[[self splitViewController] viewControllers] 
+                                   objectAtIndex:1];
+    
+    // Get the root view controller out of that nav controller
+    UIViewController *currentVC = [[nvc viewControllers] objectAtIndex:0];
+    
+    // If it's the same view controller, let's not do anything
+    if (viewController == currentVC)
+        return;
+    
+    // Get that view controller's navigation item 
+    UINavigationItem *currentVCItem = [currentVC navigationItem];
+    
+    // Tell new view controller to use left bar button item of current nav item 
+    [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
+    
+    // Remove the bar button item from the current view controller's nav item
+    [currentVCItem setLeftBarButtonItem:nil];
 }
 
-- (void)viewWillDisappear:(BOOL)animated {
-    [[self navigationController] setToolbarHidden:YES];
-    [super viewWillDisappear:animated];
-}
 
 #pragma mark - Actions
 
@@ -159,7 +200,7 @@
             break;
         }
         case 1: {
-              MessagesPanelViewController *messageViewController = [[MessagesPanelViewController alloc] initWithServer:[self currentServer]];
+            MessagesPanelViewController *messageViewController = [[MessagesPanelViewController alloc] initWithServer:[self currentServer]];
             [[messageViewController navigationItem] setTitleView:_segmentedControl];
             [_segmentedControl setSelectedSegmentIndex:1];
             _detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:messageViewController];
@@ -195,7 +236,8 @@
           withBarButtonItem:(UIBarButtonItem *)barButtonItem 
        forPopoverController:(UIPopoverController *)pc {
     //        XLog(@"%@", NSStringFromSelector(_cmd));    
-    if (_detailsNavigationController.visibleViewController) {
+    if (_detailsNavigationController.visibleViewController && 
+        ![[_detailsNavigationController.visibleViewController navigationItem] leftBarButtonItem]) {
         [[_detailsNavigationController.visibleViewController navigationItem] setLeftBarButtonItem:barButtonItem];
     }
 }
@@ -266,6 +308,9 @@
     // get server from index
     Server *currentServer = [_serverList objectAtIndex:[indexPath row]]; 
     [self setCurrentServer:currentServer];
+
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults]; 
+    [defaults setObject:[currentServer serverName] forKey:LastServerName];
     
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
@@ -282,7 +327,7 @@
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     // if there is no server choosen, than we don't want to see an empty Detail View
-    if (Common.isIPad && ![self currentServer]) {
+    if (Common.isIPad && !_detailsNavigationController) {
         //return interfaceOrientation == UIInterfaceOrientationLandscapeRight;
         return UIInterfaceOrientationIsLandscape(interfaceOrientation);
     }
