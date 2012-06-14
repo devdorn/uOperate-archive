@@ -14,7 +14,7 @@
 
 #import "OperationsMenu.h"
 #import "OperationsPanelViewController.h"
-#import "MessagePanelViewController.h"
+#import "MessagesPanelViewController.h"
 #import "StatusPanelViewController.h"
 #import "SettingsListViewController.h"
 #import "PanelsMenuListViewController.h"
@@ -159,7 +159,7 @@
             break;
         }
         case 1: {
-              MessagePanelViewController *messageViewController = [[MessagePanelViewController alloc] initWithServer:[self currentServer]];
+              MessagesPanelViewController *messageViewController = [[MessagesPanelViewController alloc] initWithServer:[self currentServer]];
             [[messageViewController navigationItem] setTitleView:_segmentedControl];
             [_segmentedControl setSelectedSegmentIndex:1];
             _detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:messageViewController];

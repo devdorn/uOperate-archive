@@ -11,7 +11,7 @@
 
 #import "OperationsMenu.h"
 #import "OperationsPanelViewController.h"
-#import "MessagePanelViewController.h"
+#import "MessagesPanelViewController.h"
 #import "StatusPanelViewController.h"
 #import "SettingsListViewController.h"
 
@@ -55,7 +55,7 @@
              break;
          }
          case 1: {
-             viewController = [[MessagePanelViewController alloc] initWithServer: [self currentServer]];
+             viewController = [[MessagesPanelViewController alloc] initWithServer: [self currentServer]];
              break;
          }
          case 2: {
