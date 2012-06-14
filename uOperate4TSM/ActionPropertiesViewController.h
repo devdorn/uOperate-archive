@@ -7,12 +7,12 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseUIViewController.h"
+#import "BaseViewController.h"
 #import "ActionPropertiesViewControllerDelegate.h"
 
 @class ActionPropertiesViewController;
 
-@interface ActionPropertiesViewController : BaseUIViewController {
+@interface ActionPropertiesViewController : BaseViewController {
     UIBarButtonItem *_cancelButton;
     UIBarButtonItem *_doneButton;
     NSMutableArray *_changedActionProperties;

@@ -1,20 +1,20 @@
 //
-//  MessagePanelViewController.h
+//  BasePanelViewController.h
 //  uOperate4TSM
 //
-//  Created by Bernhard Dorn on 21.05.12.
+//  Created by Bernhard Dorn on 14.06.12.
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseUIViewController.h"
+#import "BaseViewController.h"
 
 @class Server;
-
-@interface MessagePanelViewController : BaseUIViewController
+@interface BasePanelViewController : BaseViewController
 
 @property (nonatomic, strong) Server *currentServer;
 
 - (id)initWithServer:(Server *)server;
 
 @end
+

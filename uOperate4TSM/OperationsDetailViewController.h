@@ -6,10 +6,10 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "BaseUIViewController.h"
+#import "BaseViewController.h"
 #import "OperationsDetail.h"
 
-@interface OperationsDetailViewController : BaseUIViewController<UIScrollViewDelegate>
+@interface OperationsDetailViewController : BaseViewController<UIScrollViewDelegate>
 {
     UIScrollView *_scrollView;
     CGRect _frame;

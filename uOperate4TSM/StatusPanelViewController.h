@@ -7,11 +7,11 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseUIViewController.h"
+#import "BasePanelViewController.h"
 
 @class Server;
 
-@interface StatusPanelViewController : BaseUIViewController
+@interface StatusPanelViewController : BasePanelViewController
 
 @property (nonatomic, strong) Server *currentServer;
 

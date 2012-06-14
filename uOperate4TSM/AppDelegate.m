@@ -43,7 +43,6 @@
         
         NSArray *viewControllers = [NSArray arrayWithObjects:[self masterNavigationController], [self detailNavigationController], nil];
         UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
-        [splitViewController setDelegate:emptyController];
         [splitViewController setViewControllers:viewControllers];
 
         [[self window] setRootViewController:splitViewController];   
