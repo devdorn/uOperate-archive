@@ -14,8 +14,9 @@
     CGRect screenFrame = [[UIScreen mainScreen] applicationFrame];
     UIView *view = [[UIView alloc] initWithFrame:screenFrame];
     [view setBackgroundColor:[UIColor whiteColor]];
-    
     [self setView:view];
+    
+    [self setTitle:@"Empty!"];
 }
 
 #pragma mark - UISplitViewDelegate

@@ -11,5 +11,7 @@
 @interface AppDelegate : UIResponder <UIApplicationDelegate, UITabBarControllerDelegate>
 
 @property (nonatomic, strong) UIWindow *window;
+@property (nonatomic, strong) UINavigationController *masterNavigationController;
+@property (nonatomic, strong) UINavigationController *detailNavigationController;
 
 @end

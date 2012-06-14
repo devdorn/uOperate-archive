@@ -16,6 +16,7 @@
     NSMutableArray *_serverList;
     UINavigationController *_detailsNavigationController;
     UIViewController *_selectedViewController;
+    __strong UISegmentedControl *_segmentedControl;
 }
 
 @property (nonatomic, strong) Server *currentServer;

@@ -7,6 +7,7 @@
 //
 
 #import "ServerListViewController.h"
+#import "AppDelegate.h"
 #import "OperationalStore.h"
 #import "Server.h"
 #import "ThreeTextLinesWithImageCell.h"
@@ -17,6 +18,8 @@
 #import "StatusPanelViewController.h"
 #import "SettingsListViewController.h"
 #import "PanelsMenuListViewController.h"
+
+#import "SettingsListViewController.h"
 
 #define CellIdentifier @"ThreeTextLinesWithImageCell"
 
@@ -32,8 +35,13 @@
         [[self tableView] setRowHeight:ThreeTextLinesWithImageCellHeight];
         UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
         [self setTabBarItem:operationsItem];
-
+         
+        // TODO: remember Tab 
+        // Remember Server
+        [self initSegmentedControl];
         [self initNavigationBar];
+//      Settings?
+//        [self initToolbar];
         [self fetchEntries];
     }
     return self;
@@ -59,7 +67,6 @@
 }
 
 - (void)selectCurrentServerTableViewCell {
-    
     NSMutableArray *serverList = [[OperationalStore sharedStore] localServer];
     NSInteger idx = [serverList indexOfObject:[self currentServer]];
     NSIndexPath *indexPath = [NSIndexPath indexPathForRow:idx inSection:0];
@@ -71,40 +78,32 @@
     // [self selectServerAtIndexPath:indexPath];
 }
 
-//- (void)initToolbar {
-//    // Toolbar
-//    UIBarButtonItem *settingsButton = [[UIBarButtonItem alloc] 
-//                                      initWithImage:[UIImage imageNamed:@"gear"] style:UIBarButtonItemStylePlain
-//                                      target:self 
-//                                      action:@selector(showSettings:)];
-//    [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
-//}
+- (void)initToolbar {
+    // Toolbar
+    UIBarButtonItem *settingsButton = [[UIBarButtonItem alloc] 
+                                       initWithImage:[UIImage imageNamed:@"gear"] style:UIBarButtonItemStylePlain
+                                       target:self 
+                                       action:@selector(showSettings:)];
+    [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
+}
 
-//- (void)showSettings:(id)sender {
-//    SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
-//    [[self navigationController] pushViewController:settingsController animated:YES];
-//    
-//// nice animation, but maybe to much?
-////    [UIView beginAnimations: @"ShowSettings"context: nil];
-////    [UIView setAnimationCurve: UIViewAnimationCurveEaseInOut];
-////    [UIView setAnimationDuration:0.75];
-////    [self.navigationController pushViewController:settingsController animated:NO];
-////    [UIView setAnimationTransition:UIViewAnimationTransitionFlipFromRight forView:self.navigationController.view cache:NO];
-////    [UIView commitAnimations];
-//
-//    
-////    [UIView transitionWithView:[self view]
-////                      duration:0.75
-////                       options:UIViewAnimationOptionTransitionFlipFromLeft | UIViewAnimationOptionCurveEaseInOut
-////                    animations:^{ 
-////                       
-////                    }
-////                    completion:^(BOOL finished){
-////                     [self.navigationController pushViewController:settingsController animated:YES]; 
-////                    }];
-//
-//}
+- (void)showSettings:(id)sender {
+    SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
+    [settingsController setModalPresentationStyle:UIModalPresentationCurrentContext];
+    [settingsController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+    
+    [self presentViewController:settingsController animated:YES completion:NULL];
+}
 
+- (void)initSegmentedControl {
+    _segmentedControl = [[UISegmentedControl alloc] 
+                         initWithItems:[NSArray arrayWithObjects:@"Operational Panel", @"Messages Panel", @"Status Panel", nil]];
+    [_segmentedControl setSegmentedControlStyle:UISegmentedControlStyleBar];
+    [_segmentedControl addTarget:self
+                          action:@selector(showPanel:)
+                forControlEvents:UIControlEventValueChanged];
+
+}
 
 - (void)initNavigationBar {
     // Edit button
@@ -119,16 +118,7 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    //[[self navigationController] setToolbarHidden:NO];
-    
-//    
-//    if (self.tabBarController) {
-//        self.tabBarController.title = [self title];
-//    }
-
-    // Coloring
-//    [[[self navigationController] toolbar] setTintColor:[UIColor grayColor]];
-//    [[[self navigationController] navigationBar] setTintColor:[UIColor grayColor]];
+    [[self navigationController] setToolbarHidden:NO];
     [super viewWillAppear:animated];
 }
 
@@ -148,29 +138,48 @@
     [[self tableView] reloadData];
 }
 
-#pragma mark - View functions
+- (void)showPanel:(id)sender {
+    XLog(@"%@", NSStringFromSelector(_cmd));    
+    
+    UISegmentedControl *control = sender;
+    NSInteger selectedIndex = [control selectedSegmentIndex];
+    XLog(@"%d selected", selectedIndex);    
 
-//- (void)transferBarButtonToViewController:(UIViewController *)viewController {
-//    // Get the navigation controller in the detail spot of the split view controller 
-//    UINavigationController *nvc = [[[self splitViewController] viewControllers] 
-//                                   objectAtIndex:1];
-//    
-//    // Get the root view controller out of that nav controller
-//    UIViewController *currentVC = [[nvc viewControllers] objectAtIndex:0];
-//    
-//    // If it's the same view controller, let's not do anything
-//    if (viewController == currentVC)
-//        return;
-//    
-//    // Get that view controller's navigation item 
-//    UINavigationItem *currentVCItem = [currentVC navigationItem];
-//    
-//    // Tell new view controller to use left bar button item of current nav item 
-//    [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
-//    
-//    // Remove the bar button item from the current view controller's nav item
-//    [currentVCItem setLeftBarButtonItem:nil];
-//}
+    [self initSegmentedControl];
+    
+    switch (selectedIndex) {
+        case 0:{
+            OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: [self currentServer]];
+            OperationsPanelListViewController *operationsViewController = [[OperationsPanelListViewController alloc] 
+                                                                           initWithOperationsMenu:operationsMenu 
+                                                                           andStyle:UITableViewStyleGrouped];    
+            [[operationsViewController navigationItem] setTitleView:_segmentedControl];
+            [_segmentedControl setSelectedSegmentIndex:0];
+            _detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:operationsViewController];
+            break;
+        }
+        case 1: {
+              MessagePanelViewController *messageViewController = [[MessagePanelViewController alloc] initWithServer:[self currentServer]];
+            [[messageViewController navigationItem] setTitleView:_segmentedControl];
+            [_segmentedControl setSelectedSegmentIndex:1];
+            _detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:messageViewController];
+            break;
+        }
+        case 2: {
+            StatusPanelViewController *statusViewController = [[StatusPanelViewController alloc] initWithServer: [self currentServer]];
+            [[statusViewController navigationItem] setTitleView:_segmentedControl];
+            [_segmentedControl setSelectedSegmentIndex:2];
+            _detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:statusViewController];
+            break;
+        }
+        default:
+            break;
+    }
+    
+    NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, _detailsNavigationController, nil];        
+    [[self splitViewController] setViewControllers:viewControllers];        
+    [[self splitViewController] setDelegate:self];
+}
 
 #pragma mark - UITabBarControllerDelegate
 - (void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
@@ -179,24 +188,23 @@
 }
 
 #pragma mark - UISplitViewDelegate
-
 - (void)splitViewController:(UISplitViewController *)svc 
      willHideViewController:(UIViewController *)aViewController 
           withBarButtonItem:(UIBarButtonItem *)barButtonItem 
        forPopoverController:(UIPopoverController *)pc {
-//        XLog(@"%@", NSStringFromSelector(_cmd));    
-    if (_selectedViewController) {
-        [[_selectedViewController.tabBarController navigationItem] setLeftBarButtonItem:barButtonItem];
+    //        XLog(@"%@", NSStringFromSelector(_cmd));    
+    if (_detailsNavigationController.visibleViewController) {
+        [[_detailsNavigationController.visibleViewController navigationItem] setLeftBarButtonItem:barButtonItem];
     }
 }
 
 - (void)splitViewController:(UISplitViewController *)svc 
      willShowViewController:(UIViewController *)aViewController 
   invalidatingBarButtonItem:(UIBarButtonItem *)barButtonItem {
-//     XLog(@"%@", NSStringFromSelector(_cmd));    
-    if (_selectedViewController.tabBarController) {
-        if (barButtonItem == [[_selectedViewController.tabBarController navigationItem] leftBarButtonItem]) {
-            [[_selectedViewController.tabBarController navigationItem] setLeftBarButtonItem:nil];
+    //     XLog(@"%@", NSStringFromSelector(_cmd));    
+    if (_detailsNavigationController.visibleViewController) {
+        if (barButtonItem == [[_detailsNavigationController.visibleViewController navigationItem] leftBarButtonItem]) {
+            [[_detailsNavigationController.visibleViewController navigationItem] setLeftBarButtonItem:nil];
         }
     }
 }
@@ -255,45 +263,14 @@
     XLog(@"%@", NSStringFromSelector(_cmd));    
     // get server from index
     Server *currentServer = [_serverList objectAtIndex:[indexPath row]]; 
-      
+    [self setCurrentServer:currentServer];
+    
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
         [[self navigationController] pushViewController:panelsMenuController animated:YES];
         // keep, don't know what best here: [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
     } else {
-        // Only in SplitView Environment, we have to save the current Server (eg. for check if editing is possible
-        [self setCurrentServer:currentServer];
-
-        OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: currentServer];
-        OperationsPanelListViewController *operationsViewController = [[OperationsPanelListViewController alloc] 
-                                                                       initWithOperationsMenu:operationsMenu 
-                                                                       andStyle:UITableViewStyleGrouped];
-        MessagePanelViewController *messageViewController = [[MessagePanelViewController alloc] initWithServer: currentServer];
-        StatusPanelViewController *statusViewController = [[StatusPanelViewController alloc] initWithServer: currentServer];
-
-        
-        UITabBarController *tabBarController = [[UITabBarController alloc] init];
-        [tabBarController setViewControllers:[NSArray arrayWithObjects:operationsViewController, 
-                                              messageViewController, statusViewController, nil]];
-        [tabBarController setDelegate:self];
-        
-        if (!_selectedViewController) {
-            [tabBarController setSelectedIndex:0];    
-            _selectedViewController = operationsViewController;
-        } else {
-            [tabBarController setSelectedIndex:[[tabBarController viewControllers] indexOfObject:_selectedViewController]];
-        }
-        
-        XLog(@"Selected Index %d", [tabBarController selectedIndex]);
-        
-        // We need a Button for Portrait mode!
-        // TBD!!!!
-//       [self transferBarButtonToViewController:_selectedViewController];
-
-        _detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:tabBarController];
-        NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, _detailsNavigationController, nil];        
-        [[self splitViewController] setViewControllers:viewControllers];        
-        [[self splitViewController] setDelegate:self];
+        [self showPanel:nil];
     }
 }
 

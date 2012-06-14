@@ -17,7 +17,8 @@
 @implementation AppDelegate
 
 @synthesize window = _window;
-
+@synthesize masterNavigationController =_masterNavigationController;
+@synthesize detailNavigationController = _detailNavigationController;
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
@@ -27,7 +28,7 @@
     EmptyViewController *emptyController = [[EmptyViewController alloc] init];
     
     ServerListViewController *serverListController = [[ServerListViewController alloc] init];
-    UINavigationController *serverNavigationController =  [[UINavigationController alloc] initWithRootViewController:serverListController];
+    [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
     
 //    SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
 //    UINavigationController *settingsNavigationController =  [[UINavigationController alloc] initWithRootViewController:settingsController];
@@ -38,18 +39,17 @@
 
     // Splitview Handling for iPad
     if (Common.isIPad) {
-        UINavigationController *detailNavigationController = [[UINavigationController alloc] initWithRootViewController:emptyController];
-       
-        NSArray *viewControllers = [NSArray arrayWithObjects:serverNavigationController, detailNavigationController, nil];
+        [self setDetailNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
         
+        NSArray *viewControllers = [NSArray arrayWithObjects:[self masterNavigationController], [self detailNavigationController], nil];
         UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
         [splitViewController setDelegate:emptyController];
         [splitViewController setViewControllers:viewControllers];
-  
+
         [[self window] setRootViewController:splitViewController];   
         [application setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
     } else {
-        [[self window] setRootViewController:serverNavigationController];   
+        [[self window] setRootViewController:[self masterNavigationController]];   
     }
     
     // We need to know, if someone is tapping somewhere 
@@ -64,7 +64,7 @@
     return YES;
 }
 
--(void)globalTap:(UIGestureRecognizer *)gestureRecognizer {
+- (void)globalTap:(UIGestureRecognizer *)gestureRecognizer {
 //    XLog(@"%@", NSStringFromSelector(_cmd));
     [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_GLOBAL_TAP 
                                                         object:self.window 
