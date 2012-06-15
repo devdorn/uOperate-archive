@@ -14,7 +14,9 @@ typedef enum {
     Default1CellStyleValue1	// as Default w/o info Button and add. info label
 } Default1CellStyle;
 
-@interface Default1Cell : UITableViewCell
+@interface Default1Cell : UITableViewCell {
+    CGFloat _defaultLabelWidth;
+}
 
 @property (weak, nonatomic) UITableView *tableView;
 @property (weak, nonatomic) id controller;

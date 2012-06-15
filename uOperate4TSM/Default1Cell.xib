@@ -55,7 +55,7 @@
 								<bool key="IBUIUserInteractionEnabled">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 								<string key="IBUIText">Headline</string>
-								<object class="NSColor" key="IBUITextColor" id="676872116">
+								<object class="NSColor" key="IBUITextColor" id="242451594">
 									<int key="NSColorSpace">1</int>
 									<bytes key="NSRGB">MCAwIDAAA</bytes>
 								</object>
@@ -112,7 +112,7 @@
 								<string key="NSFrame">{{38, 44}, {185, 21}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
-								<reference key="NSNextKeyView" ref="1005198176"/>
+								<reference key="NSNextKeyView" ref="779938101"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
 								<bool key="IBUIClipsSubviews">YES</bool>
@@ -130,7 +130,7 @@
 							<object class="IBUIButton" id="474550315">
 								<reference key="NSNextResponder" ref="739348219"/>
 								<int key="NSvFlags">300</int>
-								<string key="NSFrame">{{7, 25}, {18, 19}}</string>
+								<string key="NSFrame">{{10, 25}, {18, 19}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="426904520"/>
@@ -166,14 +166,15 @@
 								<string key="NSFrame">{{290, 24}, {22, 22}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
+								<reference key="NSNextKeyView"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<int key="IBUIContentMode">4</int>
 								<bool key="IBUIUserInteractionEnabled">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 							</object>
-							<object class="IBUILabel" id="1005198176">
+							<object class="IBUILabel" id="779938101">
 								<reference key="NSNextResponder" ref="739348219"/>
-								<int key="NSvFlags">291</int>
+								<int key="NSvFlags">298</int>
 								<string key="NSFrame">{{231, 24}, {51, 21}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
@@ -185,7 +186,7 @@
 								<bool key="IBUIUserInteractionEnabled">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 								<string key="IBUIText"/>
-								<reference key="IBUITextColor" ref="676872116"/>
+								<reference key="IBUITextColor" ref="242451594"/>
 								<reference key="IBUIHighlightedColor" ref="721412365"/>
 								<int key="IBUIBaselineAdjustment">0</int>
 								<float key="IBUIMinimumFontSize">10</float>
@@ -272,7 +273,7 @@
 					<object class="IBCocoaTouchOutletConnection" key="connection">
 						<string key="label">additionalInfoLabel</string>
 						<reference key="source" ref="850254529"/>
-						<reference key="destination" ref="1005198176"/>
+						<reference key="destination" ref="779938101"/>
 					</object>
 					<int key="connectionID">28</int>
 				</object>
@@ -314,7 +315,7 @@
 							<reference ref="266700697"/>
 							<reference ref="474550315"/>
 							<reference ref="658460435"/>
-							<reference ref="1005198176"/>
+							<reference ref="779938101"/>
 						</array>
 						<reference key="parent" ref="0"/>
 					</object>
@@ -345,7 +346,7 @@
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">27</int>
-						<reference key="object" ref="1005198176"/>
+						<reference key="object" ref="779938101"/>
 						<reference key="parent" ref="850254529"/>
 					</object>
 				</array>

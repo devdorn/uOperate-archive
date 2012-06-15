@@ -339,22 +339,27 @@
     UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [drive isOnline]]];
     [[cell rightImageView] setImage:statusImage];
     
-    // TEST!
     if (indexPath.row % 2 == 0) {
-        [cell setHideAdditionalInfoLabel:YES];
-    } else {
-        [cell setHideAdditionalInfoLabel:NO];
-        if (indexPath.row % 3 == 0) {
+        int num = rand();
+        if (num % 2 == 0) {
             [[cell additionalInfoLabel] setText:@"waiting..."];
             [[cell additionalInfoLabel] setTextColor:[UIColor yellowColor]];
             [[cell additionalInfoLabel] setShadowColor:[UIColor grayColor]];
             [[cell additionalInfoLabel] setShadowOffset:CGSizeMake(0.2, 0.2)];
-        }else {
+        } else {
             [[cell additionalInfoLabel] setText:@"running..."];
             [[cell additionalInfoLabel] setTextColor:[UIColor greenColor]];
             [[cell additionalInfoLabel] setShadowColor:[UIColor grayColor]];
             [[cell additionalInfoLabel] setShadowOffset:CGSizeMake(0.2, 0.2)];
         }
+    } else {
+        [[cell additionalInfoLabel] setText:@""];
+    }
+    
+    if ([[[cell additionalInfoLabel]text]length] > 0) {
+        [cell setHideAdditionalInfoLabel:NO];
+    }else {
+        [cell setHideAdditionalInfoLabel:YES];
     }
 
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];

@@ -7,10 +7,10 @@
 //
 
 #import "Default1Cell.h"
+#define MARGIN 10.0f
 
 @implementation Default1Cell
 
-@synthesize disabled = _disabled;
 @synthesize headlineLabel;
 @synthesize subline1Label;
 @synthesize subline2Label;
@@ -19,8 +19,17 @@
 @synthesize additionalInfoLabel;
 @synthesize controller;
 @synthesize tableView;
+@synthesize disabled = _disabled;
 @synthesize hideInfoButton = _hideInfoButton;
 @synthesize hideAdditionalInfoLabel = _hideAddtionalInfoLabel;
+
+- (id)initWithCoder:(NSCoder *)coder {
+    self = [super initWithCoder:coder];
+    if (self) {
+        _defaultLabelWidth = headlineLabel.frame.size.width;
+    }
+    return self;
+}
 
 - (void)setHideInfoButton:(BOOL)hide {
     CGFloat x = self.infoButton.frame.origin.x;
@@ -42,23 +51,24 @@
 }
 
 - (void)setHideAdditionalInfoLabel:(BOOL)hide {
-    CGFloat x = self.additionalInfoLabel.frame.origin.x + self.additionalInfoLabel.frame.size.width;
+    CGFloat x = self.additionalInfoLabel.frame.origin.x;
     if (hide) {
         if (!_hideAddtionalInfoLabel) {
-            headlineLabel.frame = [Common frame:headlineLabel.frame expantToRight:x];
-            subline1Label.frame = [Common frame:subline1Label.frame expantToRight:x];
-            subline2Label.frame = [Common frame:subline2Label.frame expantToRight:x];
+            headlineLabel.frame = [Common frame:headlineLabel.frame expantToRight:x + self.additionalInfoLabel.frame.size.width];
+            subline1Label.frame = [Common frame:subline1Label.frame expantToRight:x + self.additionalInfoLabel.frame.size.width];
+            subline2Label.frame = [Common frame:subline2Label.frame expantToRight:x + self.additionalInfoLabel.frame.size.width];
         }
     } else {
         if (_hideAddtionalInfoLabel) {
-            headlineLabel.frame = [Common frame:headlineLabel.frame expantToRight:x *-1];
-            subline1Label.frame = [Common frame:subline1Label.frame expantToRight:x *-1];
-            subline2Label.frame = [Common frame:subline2Label.frame expantToRight:x *-1];
+            headlineLabel.frame = [Common frame:headlineLabel.frame expantToRight:x - (_defaultLabelWidth + MARGIN)];
+            subline1Label.frame = [Common frame:subline1Label.frame expantToRight:x - (_defaultLabelWidth + MARGIN)];
+            subline2Label.frame = [Common frame:subline2Label.frame expantToRight:x - (_defaultLabelWidth + MARGIN)];
         }
     }
     [[self additionalInfoLabel] setHidden:hide];
     _hideAddtionalInfoLabel = hide;
 }
+
 
 - (IBAction)showInfo:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));    
@@ -86,12 +96,14 @@
         [headlineLabel setTextColor:altCellColor];
         [subline1Label setTextColor:altCellColor];
         [subline1Label setTextColor:altCellColor];
+        [additionalInfoLabel setTextColor:altCellColor];
         _disabled = YES;
     }else {
         [self setSelectionStyle:UITableViewCellSelectionStyleBlue];
         [headlineLabel setTextColor:DEFAULT_TEXT_COLOR];
         [subline1Label setTextColor:DEFAULT_TEXT_COLOR];
         [subline1Label setTextColor:DEFAULT_TEXT_COLOR];
+        [additionalInfoLabel setTextColor:DEFAULT_TEXT_COLOR];
         _disabled = NO;
     }
 }

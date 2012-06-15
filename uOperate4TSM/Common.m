@@ -15,13 +15,21 @@
     CGFloat newX = frame.origin.x;
     CGFloat newWidth = frame.size.width;
     
-    if (newLeft < frame.origin.x) {
+    if (newLeft != frame.origin.x) {
         newX = newLeft;
-        newWidth += (frame.origin.x - newLeft);
+        if (newLeft < frame.origin.x) {
+            newWidth += (frame.origin.x - newLeft);
+        }else {
+            newWidth -= newLeft;
+        }
     }
     
-    if (newRight > frame.origin.x) {
-        newWidth +=  (newRight - frame.origin.x) - frame.size.width;
+    if (newRight != frame.origin.x) {
+        if (newRight > frame.origin.x) {
+            newWidth +=  (newRight - frame.origin.x) - frame.size.width;
+        } else {
+            newWidth -= newRight;
+        }
     }
     
     return CGRectMake(newX, 
