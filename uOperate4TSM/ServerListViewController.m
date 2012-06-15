@@ -55,7 +55,7 @@
     [super viewDidLoad];
     
     // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithImageCell" bundle:nil];
+    UINib *nib = [UINib nibWithNibName:@"Default1Cell" bundle:nil];
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
