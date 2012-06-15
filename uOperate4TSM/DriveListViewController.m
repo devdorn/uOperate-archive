@@ -17,7 +17,6 @@
 #import "ActionPropertiesViewController.h"
 
 #define ActionsDialogTagNumber 1000
-#define CellIdentifier @"Default1Cell"
 
 @implementation DriveListViewController
 @synthesize tableView = _tableView;
@@ -40,48 +39,15 @@
                                 action:@selector(toggleSortBar:)];        
         [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:[self refreshButton], _sortBarButton, nil] 
                                              animated:YES];
+        
+        _sortItems = [Drive entitySortColumnTitles];
+        _sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
+                                       andSortItems:_sortItems];
+        _sortView.delegate = self;
+        [[self view] addSubview:_sortView];
+
     }
     return self;
-}
-
-
-#pragma mark - View Methods
-- (void)loadView {
-    //   XLog(@"%@", NSStringFromSelector(_cmd));  
-    CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
-    
-    self.view = [[UIView alloc]initWithFrame:frame];
-    [[self view] setBackgroundColor:[UIColor redColor]];
-    
-    _sortItems = [Drive entitySortColumnTitles];
-    _sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
-                                   andSortItems:_sortItems];
-    _sortView.delegate = self;
-    [[self view] addSubview:_sortView];
-    
-    self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:_style];
-    
-    [[self tableView] setDelegate:self];
-    [[self tableView] setDataSource:self];
-    [[self tableView] setRowHeight:Default1CellHeight];
-    self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
-    
-    [[self view] addSubview:self.tableView];
-    [self refreshData:nil];
-}
-
-- (void)viewDidLoad {
-    [super viewDidLoad];
-    
-    // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"Default1Cell" bundle:nil];
-    
-    // Register this NIB which contains the cell
-    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
-}
-
-- (void)viewDidUnload {
-    XLog(@"%@", NSStringFromSelector(_cmd));
 }
 
 - (void)toggleSortBar:(id)sender {
@@ -355,7 +321,7 @@
         [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     }
 
-    // Uodate status bar
+    // Update status bar
     [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [_driveList count], [_selectedDrives count]]];
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
@@ -363,20 +329,34 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     Default1Cell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    
     [cell setController:self];
     [cell setTableView:tableView];
+    [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     
     Drive *drive = [_driveList objectAtIndex:[indexPath row]];
 
     UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [drive isOnline]]];
     [[cell rightImageView] setImage:statusImage];
-
-//    if ([drive isOnline]) {
-//        [[cell rightLabel]setText:@"online"];
-//    }else {
-//        [[cell rightLabel]setText:@"offline"];    
-//    }
     
+    // TEST!
+    if (indexPath.row % 2 == 0) {
+        [cell setHideAdditionalInfoLabel:YES];
+    } else {
+        [cell setHideAdditionalInfoLabel:NO];
+        if (indexPath.row % 3 == 0) {
+            [[cell additionalInfoLabel] setText:@"waiting..."];
+            [[cell additionalInfoLabel] setTextColor:[UIColor yellowColor]];
+            [[cell additionalInfoLabel] setShadowColor:[UIColor grayColor]];
+            [[cell additionalInfoLabel] setShadowOffset:CGSizeMake(0.2, 0.2)];
+        }else {
+            [[cell additionalInfoLabel] setText:@"running..."];
+            [[cell additionalInfoLabel] setTextColor:[UIColor greenColor]];
+            [[cell additionalInfoLabel] setShadowColor:[UIColor grayColor]];
+            [[cell additionalInfoLabel] setShadowOffset:CGSizeMake(0.2, 0.2)];
+        }
+    }
+
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
 

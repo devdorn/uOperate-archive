@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <archive type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="8.00">
 	<data>
-		<int key="IBDocument.SystemTarget">1280</int>
+		<int key="IBDocument.SystemTarget">1296</int>
 		<string key="IBDocument.SystemVersion">11E53</string>
 		<string key="IBDocument.InterfaceBuilderVersion">2182</string>
 		<string key="IBDocument.AppKitVersion">1138.47</string>
@@ -44,7 +44,7 @@
 							<object class="IBUILabel" id="459946246">
 								<reference key="NSNextResponder" ref="739348219"/>
 								<int key="NSvFlags">290</int>
-								<string key="NSFrame">{{38, 4}, {210, 21}}</string>
+								<string key="NSFrame">{{38, 4}, {185, 21}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="474550315"/>
@@ -55,7 +55,7 @@
 								<bool key="IBUIUserInteractionEnabled">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 								<string key="IBUIText">Headline</string>
-								<object class="NSColor" key="IBUITextColor">
+								<object class="NSColor" key="IBUITextColor" id="676872116">
 									<int key="NSColorSpace">1</int>
 									<bytes key="NSRGB">MCAwIDAAA</bytes>
 								</object>
@@ -77,8 +77,8 @@
 							</object>
 							<object class="IBUILabel" id="426904520">
 								<reference key="NSNextResponder" ref="739348219"/>
-								<int key="NSvFlags">290</int>
-								<string key="NSFrame">{{38, 24}, {210, 21}}</string>
+								<int key="NSvFlags">298</int>
+								<string key="NSFrame">{{38, 24}, {185, 21}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="266700697"/>
@@ -108,11 +108,11 @@
 							</object>
 							<object class="IBUILabel" id="266700697">
 								<reference key="NSNextResponder" ref="739348219"/>
-								<int key="NSvFlags">290</int>
-								<string key="NSFrame">{{38, 44}, {210, 21}}</string>
+								<int key="NSvFlags">266</int>
+								<string key="NSFrame">{{38, 44}, {185, 21}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
-								<reference key="NSNextKeyView" ref="658460435"/>
+								<reference key="NSNextKeyView" ref="1005198176"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
 								<bool key="IBUIClipsSubviews">YES</bool>
@@ -129,7 +129,7 @@
 							</object>
 							<object class="IBUIButton" id="474550315">
 								<reference key="NSNextResponder" ref="739348219"/>
-								<int key="NSvFlags">292</int>
+								<int key="NSvFlags">300</int>
 								<string key="NSFrame">{{7, 25}, {18, 19}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
@@ -163,17 +163,44 @@
 							<object class="IBUIImageView" id="658460435">
 								<reference key="NSNextResponder" ref="739348219"/>
 								<int key="NSvFlags">297</int>
-								<string key="NSFrame">{{258, 24}, {22, 22}}</string>
+								<string key="NSFrame">{{290, 24}, {22, 22}}</string>
 								<reference key="NSSuperview" ref="739348219"/>
 								<reference key="NSWindow"/>
-								<reference key="NSNextKeyView"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<int key="IBUIContentMode">4</int>
 								<bool key="IBUIUserInteractionEnabled">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 							</object>
+							<object class="IBUILabel" id="1005198176">
+								<reference key="NSNextResponder" ref="739348219"/>
+								<int key="NSvFlags">291</int>
+								<string key="NSFrame">{{231, 24}, {51, 21}}</string>
+								<reference key="NSSuperview" ref="739348219"/>
+								<reference key="NSWindow"/>
+								<reference key="NSNextKeyView" ref="658460435"/>
+								<string key="NSReuseIdentifierKey">_NS:9</string>
+								<bool key="IBUIOpaque">NO</bool>
+								<bool key="IBUIClipsSubviews">YES</bool>
+								<int key="IBUIContentMode">7</int>
+								<bool key="IBUIUserInteractionEnabled">NO</bool>
+								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
+								<string key="IBUIText"/>
+								<reference key="IBUITextColor" ref="676872116"/>
+								<reference key="IBUIHighlightedColor" ref="721412365"/>
+								<int key="IBUIBaselineAdjustment">0</int>
+								<float key="IBUIMinimumFontSize">10</float>
+								<object class="IBUIFontDescription" key="IBUIFontDescription">
+									<int key="type">1</int>
+									<double key="pointSize">13</double>
+								</object>
+								<object class="NSFont" key="IBUIFont">
+									<string key="NSName">Helvetica</string>
+									<double key="NSSize">13</double>
+									<int key="NSfFlags">16</int>
+								</object>
+							</object>
 						</array>
-						<string key="NSFrameSize">{300, 69}</string>
+						<string key="NSFrameSize">{320, 69}</string>
 						<reference key="NSSuperview" ref="850254529"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="459946246"/>
@@ -195,7 +222,6 @@
 				<reference key="NSNextKeyView" ref="739348219"/>
 				<string key="NSReuseIdentifierKey">_NS:9</string>
 				<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
-				<int key="IBUIAccessoryType">3</int>
 				<reference key="IBUIContentView" ref="739348219"/>
 				<real value="71" key="IBUIRowHeight"/>
 			</object>
@@ -243,6 +269,14 @@
 					<int key="connectionID">26</int>
 				</object>
 				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">additionalInfoLabel</string>
+						<reference key="source" ref="850254529"/>
+						<reference key="destination" ref="1005198176"/>
+					</object>
+					<int key="connectionID">28</int>
+				</object>
+				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchEventConnection" key="connection">
 						<string key="label">showInfo:</string>
 						<reference key="source" ref="474550315"/>
@@ -280,6 +314,7 @@
 							<reference ref="266700697"/>
 							<reference ref="474550315"/>
 							<reference ref="658460435"/>
+							<reference ref="1005198176"/>
 						</array>
 						<reference key="parent" ref="0"/>
 					</object>
@@ -308,6 +343,11 @@
 						<reference key="object" ref="658460435"/>
 						<reference key="parent" ref="850254529"/>
 					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">27</int>
+						<reference key="object" ref="1005198176"/>
+						<reference key="parent" ref="850254529"/>
+					</object>
 				</array>
 			</object>
 			<dictionary class="NSMutableDictionary" key="flattenedProperties">
@@ -318,6 +358,7 @@
 				<string key="2.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="22.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="25.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="27.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="4.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="5.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="6.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
@@ -326,11 +367,71 @@
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">26</int>
+			<int key="maxID">28</int>
 		</object>
-		<object class="IBClassDescriber" key="IBDocument.Classes"/>
+		<object class="IBClassDescriber" key="IBDocument.Classes">
+			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
+				<object class="IBPartialClassDescription">
+					<string key="className">Default1Cell</string>
+					<string key="superclassName">UITableViewCell</string>
+					<object class="NSMutableDictionary" key="actions">
+						<string key="NS.key.0">showInfo:</string>
+						<string key="NS.object.0">id</string>
+					</object>
+					<object class="NSMutableDictionary" key="actionInfosByName">
+						<string key="NS.key.0">showInfo:</string>
+						<object class="IBActionInfo" key="NS.object.0">
+							<string key="name">showInfo:</string>
+							<string key="candidateClassName">id</string>
+						</object>
+					</object>
+					<dictionary class="NSMutableDictionary" key="outlets">
+						<string key="additionalInfoLabel">UILabel</string>
+						<string key="headlineLabel">UILabel</string>
+						<string key="infoButton">UIButton</string>
+						<string key="rightImageView">UIImageView</string>
+						<string key="subline1Label">UILabel</string>
+						<string key="subline2Label">UILabel</string>
+					</dictionary>
+					<dictionary class="NSMutableDictionary" key="toOneOutletInfosByName">
+						<object class="IBToOneOutletInfo" key="additionalInfoLabel">
+							<string key="name">additionalInfoLabel</string>
+							<string key="candidateClassName">UILabel</string>
+						</object>
+						<object class="IBToOneOutletInfo" key="headlineLabel">
+							<string key="name">headlineLabel</string>
+							<string key="candidateClassName">UILabel</string>
+						</object>
+						<object class="IBToOneOutletInfo" key="infoButton">
+							<string key="name">infoButton</string>
+							<string key="candidateClassName">UIButton</string>
+						</object>
+						<object class="IBToOneOutletInfo" key="rightImageView">
+							<string key="name">rightImageView</string>
+							<string key="candidateClassName">UIImageView</string>
+						</object>
+						<object class="IBToOneOutletInfo" key="subline1Label">
+							<string key="name">subline1Label</string>
+							<string key="candidateClassName">UILabel</string>
+						</object>
+						<object class="IBToOneOutletInfo" key="subline2Label">
+							<string key="name">subline2Label</string>
+							<string key="candidateClassName">UILabel</string>
+						</object>
+					</dictionary>
+					<object class="IBClassDescriptionSource" key="sourceIdentifier">
+						<string key="majorKey">IBProjectSource</string>
+						<string key="minorKey">./Classes/Default1Cell.h</string>
+					</object>
+				</object>
+			</array>
+		</object>
 		<int key="IBDocument.localizationMode">0</int>
 		<string key="IBDocument.TargetRuntimeIdentifier">IBCocoaTouchFramework</string>
+		<object class="NSMutableDictionary" key="IBDocument.PluginDeclaredDependencyDefaults">
+			<string key="NS.key.0">com.apple.InterfaceBuilder.CocoaTouchPlugin.iPhoneOS</string>
+			<real value="1296" key="NS.object.0"/>
+		</object>
 		<bool key="IBDocument.PluginDeclaredDependenciesTrackSystemTargetVersion">YES</bool>
 		<int key="IBDocument.defaultPropertyAccessControl">3</int>
 		<string key="IBCocoaTouchPluginVersion">1181</string>

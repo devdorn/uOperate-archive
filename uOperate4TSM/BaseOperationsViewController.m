@@ -8,8 +8,11 @@
 
 #import "BaseOperationsViewController.h"
 #import "Constants.h"
+#import "Default1Cell.h"
 
 @implementation BaseOperationsViewController
+
+@synthesize tableView = _tableView;
 @synthesize currentServer = _currentServer;
 @synthesize refreshButton = _refreshButton;
 @synthesize actionButton = _actionButton;
@@ -78,7 +81,49 @@
     [[self navigationController] setToolbarHidden:YES];
 }
 
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    // Load the NIB files
+    UINib *nib = [UINib nibWithNibName:@"Default1Cell" bundle:nil];
+    
+    // Register this NIB which contains the cell
+    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+}
+
+- (void)loadView {
+    [super loadView];
+    
+    CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
+    
+    self.view = [[UIView alloc]initWithFrame:frame];
+    [[self view] setBackgroundColor:[UIColor redColor]];
+    
+    self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:UITableViewStylePlain];
+    
+    [[self tableView] setDelegate:self];
+    [[self tableView] setDataSource:self];
+    [[self tableView] setRowHeight:Default1CellHeight];
+    self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
+    
+    [[self view] addSubview:self.tableView];
+    [self refreshData:nil];
+}
+
+
 #pragma mark - TableViewDelegate
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    return 0;
+}
+
+// Row display. Implementers should *always* try to reuse cells by setting each cell's reuseIdentifier and querying for available reusable cells with dequeueReusableCellWithIdentifier:
+// Cell gets various attributes set automatically based on table (separators) and data source (accessory views, editing controls)
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    Default1Cell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    return cell;
+}
+
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.row % 2 != 0) {
         UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];

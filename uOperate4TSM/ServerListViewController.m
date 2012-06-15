@@ -283,6 +283,8 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     Default1Cell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    [cell setHideInfoButton:YES];
+    [cell setHideAdditionalInfoLabel:YES];
     
     Server *server = [_serverList objectAtIndex:[indexPath row]];
     UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];

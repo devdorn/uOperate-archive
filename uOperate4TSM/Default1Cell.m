@@ -16,8 +16,49 @@
 @synthesize subline2Label;
 @synthesize rightImageView;
 @synthesize infoButton;
+@synthesize additionalInfoLabel;
 @synthesize controller;
 @synthesize tableView;
+@synthesize hideInfoButton = _hideInfoButton;
+@synthesize hideAdditionalInfoLabel = _hideAddtionalInfoLabel;
+
+- (void)setHideInfoButton:(BOOL)hide {
+    CGFloat x = self.infoButton.frame.origin.x;
+    if (hide) {
+        if (!_hideInfoButton) {
+            headlineLabel.frame = [Common frame:headlineLabel.frame expantToLeft:x];
+            subline1Label.frame = [Common frame:subline1Label.frame expantToLeft:x];
+            subline2Label.frame = [Common frame:subline2Label.frame expantToLeft:x];
+        }
+    } else {
+        if (_hideInfoButton) {
+            headlineLabel.frame = [Common frame:headlineLabel.frame expantToLeft:x *-1];
+            subline1Label.frame = [Common frame:subline1Label.frame expantToLeft:x *-1];
+            subline2Label.frame = [Common frame:subline2Label.frame expantToLeft:x *-1];
+        }
+    }
+    [[self infoButton] setHidden:hide];
+     _hideInfoButton = hide;
+}
+
+- (void)setHideAdditionalInfoLabel:(BOOL)hide {
+    CGFloat x = self.additionalInfoLabel.frame.origin.x + self.additionalInfoLabel.frame.size.width;
+    if (hide) {
+        if (!_hideAddtionalInfoLabel) {
+            headlineLabel.frame = [Common frame:headlineLabel.frame expantToRight:x];
+            subline1Label.frame = [Common frame:subline1Label.frame expantToRight:x];
+            subline2Label.frame = [Common frame:subline2Label.frame expantToRight:x];
+        }
+    } else {
+        if (_hideAddtionalInfoLabel) {
+            headlineLabel.frame = [Common frame:headlineLabel.frame expantToRight:x *-1];
+            subline1Label.frame = [Common frame:subline1Label.frame expantToRight:x *-1];
+            subline2Label.frame = [Common frame:subline2Label.frame expantToRight:x *-1];
+        }
+    }
+    [[self additionalInfoLabel] setHidden:hide];
+    _hideAddtionalInfoLabel = hide;
+}
 
 - (IBAction)showInfo:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));    

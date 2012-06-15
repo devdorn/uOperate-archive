@@ -15,6 +15,13 @@ typedef enum {
 
 @interface Common : NSObject
 
++ (CGRect)frame:(CGRect)frame withNewX:(CGFloat)x;
++ (CGRect)frame:(CGRect)frame withNewY:(CGFloat)y;
++ (CGRect)frame:(CGRect)frame withNewX:(CGFloat)x andNewY:(CGFloat)y;
++ (CGRect)frame:(CGRect)frame expantToLeft:(CGFloat)newLeft;
++ (CGRect)frame:(CGRect)frame expantToRight:(CGFloat)newRight;
++ (CGRect)frame:(CGRect)frame expantToLeft:(CGFloat)newLeft andRight:(CGFloat)newRight;
+
 + (UIImage *)convertImageToGrayScale:(UIImage *)image;
 + (NSString *)converToString:(id)object;
 + (BOOL)isIPad;

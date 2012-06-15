@@ -11,6 +11,47 @@
 
 @implementation Common
 
++ (CGRect)frame:(CGRect)frame expantToLeft:(CGFloat)newLeft andRight:(CGFloat)newRight {
+    CGFloat newX = frame.origin.x;
+    CGFloat newWidth = frame.size.width;
+    
+    if (newLeft < frame.origin.x) {
+        newX = newLeft;
+        newWidth += (frame.origin.x - newLeft);
+    }
+    
+    if (newRight > frame.origin.x) {
+        newWidth +=  (newRight - frame.origin.x) - frame.size.width;
+    }
+    
+    return CGRectMake(newX, 
+                      frame.origin.y, 
+                      newWidth, 
+                      frame.size.height);
+}
+
++ (CGRect)frame:(CGRect)frame expantToLeft:(CGFloat)newLeft {
+    return [Common frame:frame expantToLeft:newLeft andRight:frame.origin.x + frame.size.width];
+}
+
++ (CGRect)frame:(CGRect)frame expantToRight:(CGFloat)newRight {
+    return [Common frame:frame expantToLeft:frame.origin.x andRight:newRight];    
+}
+    
+
++ (CGRect)frame:(CGRect)frame withNewX:(CGFloat)x {
+    return [Common frame:frame withNewX:x andNewY:frame.origin.y];
+}
+
++ (CGRect)frame:(CGRect)frame withNewY:(CGFloat)y {
+    return [Common frame:frame withNewX:frame.origin.x andNewY:y];
+}
+
++ (CGRect)frame:(CGRect)frame withNewX:(CGFloat)x andNewY:(CGFloat)y {
+    return CGRectMake(x, y, frame.size.width, frame.size.height);
+}
+
+
 + (UIImage *)convertImageToGrayScale:(UIImage *)image
 {
     // Create image rectangle with current image width/height

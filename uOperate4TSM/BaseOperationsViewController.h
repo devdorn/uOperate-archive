@@ -9,8 +9,12 @@
 #import <Foundation/Foundation.h>
 #import "BaseViewController.h"
 
+#define CellIdentifier @"Default1Cell"
+
 @class Server;
-@interface BaseOperationsViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate>
+@interface BaseOperationsViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate>
+
+@property (nonatomic, strong) UITableView *tableView;
 
 @property (nonatomic, strong) Server *currentServer;
 @property (nonatomic, strong) UIBarButtonItem *refreshButton;

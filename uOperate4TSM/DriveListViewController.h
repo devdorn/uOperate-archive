@@ -17,7 +17,7 @@ typedef enum{
     DriveActionSetOnline = 1
 }DriveAction;
 
-@interface DriveListViewController : BaseOperationsViewController<UITableViewDataSource, UITableViewDelegate, SortViewDelegate,ActionPropertiesViewControllerDelegate>
+@interface DriveListViewController : BaseOperationsViewController<SortViewDelegate,ActionPropertiesViewControllerDelegate>
 {
     NSMutableArray *_selectedDrives;
     DriveAction _currentDriveAction;
@@ -30,7 +30,6 @@ typedef enum{
     NSArray *_sortItems;
 }
 
-@property (nonatomic, strong) UITableView *tableView;
 
 // TEMP!
 @property (nonatomic, strong) Server *currentServer;
