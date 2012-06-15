@@ -10,7 +10,7 @@
 #import "AppDelegate.h"
 #import "OperationalStore.h"
 #import "Server.h"
-#import "ThreeTextLinesWithImageCell.h"
+#import "Default1Cell.h"
 
 #import "OperationsMenu.h"
 #import "OperationsPanelViewController.h"
@@ -21,7 +21,7 @@
 
 #import "SettingsListViewController.h"
 
-#define CellIdentifier @"ThreeTextLinesWithImageCell"
+#define CellIdentifier @"Default1Cell"
 #define LastServerName @"LastServerName"
 
 @implementation ServerListViewController
@@ -33,7 +33,7 @@
     self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
         [self setTitle:@"TSM Server"];
-        [[self tableView] setRowHeight:ThreeTextLinesWithImageCellHeight];
+        [[self tableView] setRowHeight:Default1CellHeight];
         [[self tableView] setClearsContextBeforeDrawing:NO];
 //        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
 //        [self setTabBarItem:operationsItem];
@@ -282,7 +282,7 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    ThreeTextLinesWithImageCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    Default1Cell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     
     Server *server = [_serverList objectAtIndex:[indexPath row]];
     UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];

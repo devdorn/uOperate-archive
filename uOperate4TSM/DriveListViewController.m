@@ -8,7 +8,7 @@
 
 #import "DriveListViewController.h"
 #import "OperationalStore.h"
-#import "ThreeTextLinesWithInfoRHImageCell.h"
+#import "Default1Cell.h"
 #import "Drive.h"
 #import "OperationsDetailViewController.h"
 #import "SortView.h"
@@ -17,7 +17,7 @@
 #import "ActionPropertiesViewController.h"
 
 #define ActionsDialogTagNumber 1000
-#define CellIdentifier @"ThreeTextLinesWithInfoRHImageCell"
+#define CellIdentifier @"Default1Cell"
 
 @implementation DriveListViewController
 @synthesize tableView = _tableView;
@@ -63,7 +63,7 @@
     
     [[self tableView] setDelegate:self];
     [[self tableView] setDataSource:self];
-    [[self tableView] setRowHeight:ThreeTextLinesWithInfoRHImageCellHeight];
+    [[self tableView] setRowHeight:Default1CellHeight];
     self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
     
     [[self view] addSubview:self.tableView];
@@ -74,7 +74,7 @@
     [super viewDidLoad];
     
     // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"ThreeTextLinesWithInfoRHImageCell" bundle:nil];
+    UINib *nib = [UINib nibWithNibName:@"Default1Cell" bundle:nil];
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
@@ -362,7 +362,7 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    ThreeTextLinesWithInfoRHImageCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    Default1Cell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     [cell setController:self];
     [cell setTableView:tableView];
     
