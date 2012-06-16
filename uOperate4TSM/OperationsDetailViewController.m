@@ -26,6 +26,7 @@
 }
 
 -(void)loadView {
+    [super loadView];
     LabelValueView *lableView = [[LabelValueView alloc] 
                                  initWithLabelAndValueCollection:[_detailObject lableValueListFromObject] 
                                  andFrame:_frame];
