@@ -41,9 +41,9 @@
         }
     } else {
         if (_hideInfoButton) {
-            headlineLabel.frame = [Common frame:headlineLabel.frame expantToLeft:x *-1];
-            subline1Label.frame = [Common frame:subline1Label.frame expantToLeft:x *-1];
-            subline2Label.frame = [Common frame:subline2Label.frame expantToLeft:x *-1];
+            headlineLabel.frame = [Common frame:headlineLabel.frame expantToLeft:x + self.infoButton.frame.size.width + MARGIN];
+            subline1Label.frame = [Common frame:subline1Label.frame expantToLeft:x + self.infoButton.frame.size.width + MARGIN];
+            subline2Label.frame = [Common frame:subline2Label.frame expantToLeft:x + self.infoButton.frame.size.width + MARGIN];
         }
     }
     [[self infoButton] setHidden:hide];

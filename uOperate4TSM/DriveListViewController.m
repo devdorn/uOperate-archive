@@ -339,6 +339,7 @@
     UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [drive isOnline]]];
     [[cell rightImageView] setImage:statusImage];
     
+    // DUMMY!!
     if (indexPath.row % 2 == 0) {
         int num = rand();
         if (num % 2 == 0) {
