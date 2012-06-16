@@ -24,7 +24,7 @@
     #define DEBUG_MODE
     #define XLog(fmt, ...) NSLog(@"%s " fmt, __PRETTY_FUNCTION__, ##__VA_ARGS__)
 
-    #else
+#else
 
     #ifndef RELEASE
         #error DEBUG or RELEASE need to be #defined

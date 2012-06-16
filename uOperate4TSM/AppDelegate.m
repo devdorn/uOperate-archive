@@ -14,6 +14,8 @@
 #import "SortView.h"
 #import "SettingsListViewController.h"
 
+#define ShowDummyView 0
+
 @implementation AppDelegate
 
 @synthesize window = _window;
@@ -26,9 +28,13 @@
 
     // Dummy for tests
     EmptyViewController *emptyController = [[EmptyViewController alloc] init];
-    
+
+#if ShowDummyView
+    [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
+#else
     ServerListViewController *serverListController = [[ServerListViewController alloc] init];
     [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
+#endif
     
 //    SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
 //    UINavigationController *settingsNavigationController =  [[UINavigationController alloc] initWithRootViewController:settingsController];
@@ -49,6 +55,7 @@
         [application setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
     } else {
         [[self window] setRootViewController:[self masterNavigationController]];   
+        [application setStatusBarOrientation:UIInterfaceOrientationPortrait animated:NO];
     }
     
     // We need to know, if someone is tapping somewhere 

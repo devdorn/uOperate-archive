@@ -110,12 +110,9 @@
 }
 
 - (void)loadView {
+    [super loadView];
     // TBD Dummy!!!
-    
-    CGRect screenFrame = [[UIScreen mainScreen] applicationFrame];
-   // CGRect screenFrame = CGRectMake(0, 0, 500, 500);
-    UIView *view = [[UIView alloc] initWithFrame:screenFrame];
-    [view setBackgroundColor:[UIColor whiteColor]];
+    [[self view] setBackgroundColor:[UIColor whiteColor]];
     
     NSMutableString *text = [[NSMutableString alloc] init];
     for (id obj in [self actionProperties]) {
@@ -125,23 +122,21 @@
     UITextView *textView = [[UITextView alloc] initWithFrame:CGRectMake(0, 0, 100, 60)];
     [textView setText:text];
     [textView setScrollEnabled:YES];
-    [view addSubview:textView];
+    [[self view] addSubview:textView];
 
     UIButton *btn = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-    [btn setFrame:CGRectMake(0, 100, 100, 44)];
+    [btn setFrame:CGRectMake(20, 100, 100, 44)];
 
     [btn setTitle:@"Hit ME!" forState:UIControlStateNormal];
     [btn addTarget:self action:@selector(buttonTaped:) forControlEvents:UIControlEventTouchUpInside];
-    [view addSubview:btn];
+    [[self view] addSubview:btn];
     
     UIButton *btn2 = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-    [btn2 setFrame:CGRectMake(0, 150, 100, 44)];
+    [btn2 setFrame:CGRectMake(20, 150, 100, 44)];
     
     [btn2 setTitle:@"Remove ME!" forState:UIControlStateNormal];
     [btn2 addTarget:self action:@selector(buttonRemoveTaped:) forControlEvents:UIControlEventTouchUpInside];
-    [view addSubview:btn2];
-    
-    [self setView:view];
+    [[self view] addSubview:btn2];
 }
 
 

@@ -24,11 +24,7 @@
 }
 
 - (void)loadView {
-    CGRect screenFrame = [[UIScreen mainScreen] applicationFrame];
-    UIView *view = [[UIView alloc] initWithFrame:screenFrame];
-    [view setBackgroundColor:[UIColor whiteColor]];
-    
-    [self setView:view];
+    [super loadView];
 }
 
 @end

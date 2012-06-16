@@ -229,17 +229,16 @@
                                       nil];
                 
                 ActionPropertiesViewController *dummy = [[ActionPropertiesViewController alloc] initWithActionProperties:arr];
-                
-                [dummy setModalPresentationStyle:UIModalPresentationFormSheet];
                 [dummy setTitle:[actionSheet buttonTitleAtIndex:buttonIndex]];
-                [dummy setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
                 [dummy setDelegate:self];
                 
-                //[self pushViewController:dummy withTransition:UIViewAnimationTransitionFlipFromRight];
                 UINavigationController *navigationController = [[UINavigationController alloc]
                                                                 initWithRootViewController:dummy];
+
+                [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
+                [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
                 
-                [self presentViewController:dummy animated:YES completion: nil];
+                [self presentViewController:navigationController animated:YES completion: nil];
             }
         }
     } else if (buttonIndex == 0) { // OK!
