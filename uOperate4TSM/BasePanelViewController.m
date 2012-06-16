@@ -25,7 +25,7 @@
 
 #pragma mark - Split view
 - (void)splitViewController:(UISplitViewController *)splitController willHideViewController:(UIViewController *)viewController withBarButtonItem:(UIBarButtonItem *)barButtonItem forPopoverController:(UIPopoverController *)popoverController {
-    barButtonItem.title = NSLocalizedString(@"Menu", @"Menu");
+    barButtonItem.title = [viewController title];
     [self.navigationItem setLeftBarButtonItem:barButtonItem animated:YES];
 }
 
