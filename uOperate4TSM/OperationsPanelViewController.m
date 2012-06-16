@@ -22,10 +22,10 @@
     self = [super initWithStyle:style];
     if (self) {
         [self setOperationsMenu:operationsMenu];
-        UITabBarItem *operationsItem = [[UITabBarItem alloc] 
-                                        initWithTitle:@"Operations" 
-                                        image:[UIImage imageNamed:@"operationalPanel"] tag:100];
-        [self setTabBarItem:operationsItem];
+//        UITabBarItem *operationsItem = [[UITabBarItem alloc] 
+//                                        initWithTitle:@"Operations" 
+//                                        image:[UIImage imageNamed:@"operationalPanel"] tag:100];
+//        [self setTabBarItem:operationsItem];
     }
     return self;
 }
@@ -59,6 +59,18 @@
     _operationsMenu = operationsMenu;
     [[self tableView] reloadData];
 }
+
+#pragma mark - Split view
+- (void)splitViewController:(UISplitViewController *)splitController willHideViewController:(UIViewController *)viewController withBarButtonItem:(UIBarButtonItem *)barButtonItem forPopoverController:(UIPopoverController *)popoverController {
+    barButtonItem.title = NSLocalizedString(@"Menu", @"Menu");
+    [self.navigationItem setLeftBarButtonItem:barButtonItem animated:YES];
+}
+
+- (void)splitViewController:(UISplitViewController *)splitController willShowViewController:(UIViewController *)viewController invalidatingBarButtonItem:(UIBarButtonItem *)barButtonItem {
+    // Called when the view is shown again in the split view, invalidating the button and popover controller.
+    [self.navigationItem setLeftBarButtonItem:nil animated:YES];
+}
+
 
 #pragma mark - Table view data source
 

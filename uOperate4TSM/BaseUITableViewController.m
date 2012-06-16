@@ -8,10 +8,6 @@
 
 #import "BaseUITableViewController.h"
 
-@interface BaseUITableViewController ()
-
-@end
-
 @implementation BaseUITableViewController
 
 - (id)initWithStyle:(UITableViewStyle)style

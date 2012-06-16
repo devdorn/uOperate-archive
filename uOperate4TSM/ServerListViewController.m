@@ -34,6 +34,11 @@
     if (self) {
         [self setTitle:@"TSM Server"];
         [[self tableView] setRowHeight:Default1CellHeight];
+        if (Common.isIPad) {
+            self.clearsSelectionOnViewWillAppear = NO;
+            self.contentSizeForViewInPopover = CGSizeMake(320.0, 600.0);
+
+        }
 //        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
 //        [self setTabBarItem:operationsItem];
          
@@ -74,9 +79,9 @@
                 savedServer = [_serverList objectAtIndex:0];
             }
             [self setCurrentServer:savedServer];
+            [self showPanel:nil];
         } 
         [self selectCurrentServerTableViewCell];
-        [self showPanel:nil];
     }
 }
 
@@ -178,10 +183,13 @@
 
 - (void)showPanel:(id)sender {
     XLog(@"%@", NSStringFromSelector(_cmd));    
-    
-    UISegmentedControl *control = sender;
-    NSInteger selectedIndex = [control selectedSegmentIndex];
-    XLog(@"%d selected", selectedIndex);    
+
+    NSInteger selectedIndex = 0;
+    if (sender) {
+        UISegmentedControl *control = sender;
+        selectedIndex = [control selectedSegmentIndex];
+        XLog(@"%d selected", selectedIndex);    
+    }
 
     [self initSegmentedControl];
     
@@ -193,21 +201,21 @@
                                                                            andStyle:UITableViewStyleGrouped];    
             [[operationsViewController navigationItem] setTitleView:_segmentedControl];
             [_segmentedControl setSelectedSegmentIndex:0];
-            _detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:operationsViewController];
+            _detailsViewController = operationsViewController;
             break;
         }
         case 1: {
             MessagesPanelViewController *messageViewController = [[MessagesPanelViewController alloc] initWithServer:[self currentServer]];
             [[messageViewController navigationItem] setTitleView:_segmentedControl];
             [_segmentedControl setSelectedSegmentIndex:1];
-            _detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:messageViewController];
+            _detailsViewController = messageViewController;
             break;
         }
         case 2: {
             StatusPanelViewController *statusViewController = [[StatusPanelViewController alloc] initWithServer: [self currentServer]];
             [[statusViewController navigationItem] setTitleView:_segmentedControl];
             [_segmentedControl setSelectedSegmentIndex:2];
-            _detailsNavigationController = [[UINavigationController alloc]initWithRootViewController:statusViewController];
+            _detailsViewController = statusViewController;
             break;
         }
         default:
@@ -215,38 +223,10 @@
     }
     
     if ([self splitViewController]){
-        NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, _detailsNavigationController, nil];        
+        UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:_detailsViewController];
+        NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, navigationController, nil];        
         [[self splitViewController] setViewControllers:viewControllers];        
-        [[self splitViewController] setDelegate:self];
-    }
-}
-
-//#pragma mark - UITabBarControllerDelegate
-//- (void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
-//    XLog(@"%@", NSStringFromSelector(_cmd));    
-//    _selectedViewController = viewController;
-//}
-
-#pragma mark - UISplitViewDelegate
-- (void)splitViewController:(UISplitViewController *)svc 
-     willHideViewController:(UIViewController *)aViewController 
-          withBarButtonItem:(UIBarButtonItem *)barButtonItem 
-       forPopoverController:(UIPopoverController *)pc {
-    //        XLog(@"%@", NSStringFromSelector(_cmd));    
-    if (_detailsNavigationController.visibleViewController && 
-        ![[_detailsNavigationController.visibleViewController navigationItem] leftBarButtonItem]) {
-        [[_detailsNavigationController.visibleViewController navigationItem] setLeftBarButtonItem:barButtonItem];
-    }
-}
-
-- (void)splitViewController:(UISplitViewController *)svc 
-     willShowViewController:(UIViewController *)aViewController 
-  invalidatingBarButtonItem:(UIBarButtonItem *)barButtonItem {
-    //     XLog(@"%@", NSStringFromSelector(_cmd));    
-    if (_detailsNavigationController.visibleViewController) {
-        if (barButtonItem == [[_detailsNavigationController.visibleViewController navigationItem] leftBarButtonItem]) {
-            [[_detailsNavigationController.visibleViewController navigationItem] setLeftBarButtonItem:nil];
-        }
+        [[self splitViewController] setDelegate:_detailsViewController];
     }
 }
 
@@ -326,7 +306,7 @@
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     // if there is no server choosen, than we don't want to see an empty Detail View
-    if (Common.isIPad && !_detailsNavigationController) {
+    if (Common.isIPad && ![self currentServer]) {
         //return interfaceOrientation == UIInterfaceOrientationLandscapeRight;
         return UIInterfaceOrientationIsLandscape(interfaceOrientation);
     }

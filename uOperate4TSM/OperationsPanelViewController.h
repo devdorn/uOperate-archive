@@ -11,7 +11,7 @@
 
 @class OperationsMenu;
 
-@interface OperationsPanelViewController : BaseUITableViewController
+@interface OperationsPanelViewController : BaseUITableViewController<UISplitViewControllerDelegate>
 
 @property (nonatomic, strong) OperationsMenu *operationsMenu;
 

@@ -10,7 +10,7 @@
 #import "BaseViewController.h"
 
 @class Server;
-@interface BasePanelViewController : BaseViewController
+@interface BasePanelViewController : BaseViewController<UISplitViewControllerDelegate>
 
 @property (nonatomic, strong) Server *currentServer;
 
