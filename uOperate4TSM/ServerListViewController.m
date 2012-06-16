@@ -23,6 +23,7 @@
 
 #define CellIdentifier @"Default1Cell"
 #define kLastServerName @"LastServerName"
+#define kLastPanelIndex @"LastPanelIndex"
 
 @implementation ServerListViewController
 @synthesize currentServer = _currentServer;
@@ -130,7 +131,14 @@
     [_segmentedControl addTarget:self
                           action:@selector(showPanel:)
                 forControlEvents:UIControlEventValueChanged];
-    [_segmentedControl setSelectedSegmentIndex:0];
+
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSInteger lastPanelIndex = [defaults integerForKey:kLastPanelIndex];
+    if (lastPanelIndex) {
+        [_segmentedControl setSelectedSegmentIndex:lastPanelIndex];
+    } else {
+        [_segmentedControl setSelectedSegmentIndex:0];
+    }
 }
 
 - (void)initNavigationBar {
@@ -160,6 +168,12 @@
     // Get that view controller's navigation item 
     UINavigationItem *currentVCItem = [currentVC navigationItem];
     
+    // Change button Text
+    NSString *buttonText = [NSString stringWithFormat:@"%@ (%@)",
+                            [self title],
+                            [[self currentServer] serverName]];
+    [[currentVCItem leftBarButtonItem] setTitle:buttonText];
+    
     // Tell new view controller to use left bar button item of current nav item 
     [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
     
@@ -182,11 +196,11 @@
 - (void)showPanel:(id)sender {
     XLog(@"%@", NSStringFromSelector(_cmd));    
 
-    NSInteger selectedIndex = 0;
+    NSInteger selectedIndex = [_segmentedControl selectedSegmentIndex];
     if (sender) {
-        UISegmentedControl *control = sender;
-        selectedIndex = [control selectedSegmentIndex];
         XLog(@"%d selected", selectedIndex);    
+        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+        [defaults setInteger:selectedIndex forKey:kLastPanelIndex];
     }
 
     [self initSegmentedControl];
@@ -227,11 +241,14 @@
             // TODO: BEIM WECHSEL DER TABS IM PORTRAIT, GEHT DER POPOVER-BUTTON VERLOREN
 //            _detailsViewController.navigationItem.leftBarButtonItem = self.navigationItem.leftBarButtonItem;
         }
+        [self transferBarButtonToViewController:_detailsViewController];
         
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:_detailsViewController];
         NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, navigationController, nil];        
         [[self splitViewController] setViewControllers:viewControllers];        
         [[self splitViewController] setDelegate:_detailsViewController];
+
+        
     }
 }
 
