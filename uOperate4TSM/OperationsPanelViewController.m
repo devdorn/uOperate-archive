@@ -15,17 +15,14 @@
 @implementation OperationsPanelViewController
 
 @synthesize operationsMenu = _operationsMenu;
+@synthesize currentServer = _currentServer;
 
 - (id)initWithOperationsMenu:(OperationsMenu *)operationsMenu andStyle:(UITableViewStyle)style {
 //    XLog(@"%@", NSStringFromSelector(_cmd));
-    
     self = [super initWithStyle:style];
     if (self) {
         [self setOperationsMenu:operationsMenu];
-//        UITabBarItem *operationsItem = [[UITabBarItem alloc] 
-//                                        initWithTitle:@"Operations" 
-//                                        image:[UIImage imageNamed:@"operationalPanel"] tag:100];
-//        [self setTabBarItem:operationsItem];
+        [self setCurrentServer:[operationsMenu currentServer]];
     }
     return self;
 }
@@ -43,16 +40,10 @@
     
     // shorter Headline for iPhone
     NSString *mainTitle = (Common.isIPad) ? @"Operational Panel" : @"OP";
-    Server *currentServer = [[self operationsMenu] currentServer];
-    NSString *serverName = [currentServer serverName];        
+    NSString *serverName = [[self currentServer] serverName];        
     NSString *headline = [NSString stringWithFormat:@"%@ (%@)", serverName, mainTitle];
     
-    // in case we live in a tabbar Controller ;)
-    if (self.tabBarController) {
-        self.tabBarController.title = headline;
-    } else {
-        [self setTitle:headline];
-    }
+   [self setTitle:headline];
 }
 
 - (void)setOperationsMenu:(OperationsMenu *)operationsMenu {
@@ -62,7 +53,10 @@
 
 #pragma mark - Split view
 - (void)splitViewController:(UISplitViewController *)splitController willHideViewController:(UIViewController *)viewController withBarButtonItem:(UIBarButtonItem *)barButtonItem forPopoverController:(UIPopoverController *)popoverController {
-    barButtonItem.title = [viewController title];
+    NSString *buttonText = [NSString stringWithFormat:@"%@ (%@)",
+                            [viewController title],
+                            [[self currentServer] serverName]];
+    barButtonItem.title = buttonText;
     [self.navigationItem setLeftBarButtonItem:barButtonItem animated:YES];
 }
 

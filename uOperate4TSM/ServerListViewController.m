@@ -36,8 +36,6 @@
         [[self tableView] setRowHeight:Default1CellHeight];
         if (Common.isIPad) {
             self.clearsSelectionOnViewWillAppear = NO;
-            self.contentSizeForViewInPopover = CGSizeMake(320.0, 600.0);
-
         }
 //        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
 //        [self setTabBarItem:operationsItem];
@@ -223,6 +221,13 @@
     }
     
     if ([self splitViewController]){
+        UIInterfaceOrientation orientation = [[UIDevice currentDevice] orientation];
+
+        if (UIInterfaceOrientationIsPortrait(orientation)) {
+            // TODO: BEIM WECHSEL DER TABS IM PORTRAIT, GEHT DER POPOVER-BUTTON VERLOREN
+//            _detailsViewController.navigationItem.leftBarButtonItem = self.navigationItem.leftBarButtonItem;
+        }
+        
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:_detailsViewController];
         NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, navigationController, nil];        
         [[self splitViewController] setViewControllers:viewControllers];        

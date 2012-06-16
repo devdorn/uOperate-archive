@@ -7,6 +7,7 @@
 //
 
 #import "BasePanelViewController.h"
+#import "Server.h"
 
 @implementation BasePanelViewController
 @synthesize currentServer = _currentServer;
@@ -25,7 +26,10 @@
 
 #pragma mark - Split view
 - (void)splitViewController:(UISplitViewController *)splitController willHideViewController:(UIViewController *)viewController withBarButtonItem:(UIBarButtonItem *)barButtonItem forPopoverController:(UIPopoverController *)popoverController {
-    barButtonItem.title = [viewController title];
+    NSString *buttonText = [NSString stringWithFormat:@"%@ (%@)",
+                            [viewController title],
+                            [[self currentServer] serverName]];
+    barButtonItem.title = buttonText;
     [self.navigationItem setLeftBarButtonItem:barButtonItem animated:YES];
 }
 

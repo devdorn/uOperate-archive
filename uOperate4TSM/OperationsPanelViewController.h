@@ -10,9 +10,11 @@
 #import "BaseUITableViewController.h"
 
 @class OperationsMenu;
+@class Server; 
 
 @interface OperationsPanelViewController : BaseUITableViewController<UISplitViewControllerDelegate>
 
+@property (nonatomic, strong) Server *currentServer;
 @property (nonatomic, strong) OperationsMenu *operationsMenu;
 
 - (id)initWithOperationsMenu:(OperationsMenu *)operationsMenu andStyle:(UITableViewStyle)style;
