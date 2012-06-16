@@ -12,8 +12,8 @@
 @implementation BasePanelViewController
 @synthesize currentServer = _currentServer;
 
-- (id)initWithServer:(Server *)server {
-    self = [super init];
+- (id)initWithServer:(Server *)server andStyle:(UITableViewStyle)style {
+    self = [super initWithStyle:style];
     if (self) {
         [self setCurrentServer:server];
    }
@@ -21,8 +21,13 @@
 }
 
 - (id)init {
-    return [self initWithServer:nil];
+    return [self initWithServer:nil andStyle:UITableViewStylePlain];
 }
+
+- (id)initWithStyle:(UITableViewStyle)style {
+    return [self init];
+}
+
 
 #pragma mark - Split view
 - (void)splitViewController:(UISplitViewController *)splitController willHideViewController:(UIViewController *)viewController withBarButtonItem:(UIBarButtonItem *)barButtonItem forPopoverController:(UIPopoverController *)popoverController {

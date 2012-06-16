@@ -13,7 +13,7 @@
 @synthesize currentServer = _currentServer;
 
 - (id)initWithServer:(Server *)server {
-    self = [super initWithServer:server];
+    self = [super initWithServer:server andStyle:UITableViewStylePlain];
     if (self) {
 //        UITabBarItem *tabbarItem = [[UITabBarItem alloc] initWithTitle:@"Messages" image:[UIImage imageNamed:@"messagePanel"]  tag:100];
 //        [self setTabBarItem:tabbarItem];

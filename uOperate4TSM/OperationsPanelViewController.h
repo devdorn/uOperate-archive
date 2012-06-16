@@ -7,14 +7,13 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "BaseUITableViewController.h"
+#import "BasePanelViewController.h"
 
 @class OperationsMenu;
 @class Server; 
 
-@interface OperationsPanelViewController : BaseUITableViewController<UISplitViewControllerDelegate>
+@interface OperationsPanelViewController : BasePanelViewController
 
-@property (nonatomic, strong) Server *currentServer;
 @property (nonatomic, strong) OperationsMenu *operationsMenu;
 
 - (id)initWithOperationsMenu:(OperationsMenu *)operationsMenu andStyle:(UITableViewStyle)style;

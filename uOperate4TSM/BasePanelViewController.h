@@ -7,14 +7,14 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseViewController.h"
+#import "BaseUITableViewController.h"
 
 @class Server;
-@interface BasePanelViewController : BaseViewController<UISplitViewControllerDelegate>
+@interface BasePanelViewController : BaseUITableViewController<UISplitViewControllerDelegate>
 
 @property (nonatomic, strong) Server *currentServer;
 
-- (id)initWithServer:(Server *)server;
+- (id)initWithServer:(Server *)server andStyle:(UITableViewStyle)style;
 
 @end
 
