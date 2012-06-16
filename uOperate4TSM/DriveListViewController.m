@@ -219,27 +219,28 @@
             || _currentDriveAction == DriveActionSetOnline) { // online / offline
            [self dialogOKCancelAction];
         } else { // TestDialogs
-            NSArray *arr = [[NSArray alloc] 
-                                  initWithObjects:
-                                  @"Value1",
-                                  @"Value2",
-                                  @"Value3",
-                                  @"Value4",
-                                  nil];
-            
-            ActionPropertiesViewController *dummy = [[ActionPropertiesViewController alloc] initWithActionProperties:arr];
-           [dummy setModalPresentationStyle:UIModalPresentationFormSheet];
-            dummy.modalPresentationStyle = UIModalPresentationFormSheet;
-            [dummy setTitle:[actionSheet buttonTitleAtIndex:buttonIndex]];
-            [dummy setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-            [dummy setDelegate:self];
-            
-            //[self pushViewController:dummy withTransition:UIViewAnimationTransitionFlipFromRight];
-            UINavigationController *navigationController = [[UINavigationController alloc]
-                                                            initWithRootViewController:dummy];
-            
-            [self presentViewController:navigationController animated:YES completion: nil];
-            
+            if ([actionSheet cancelButtonIndex] != buttonIndex) {
+                NSArray *arr = [[NSArray alloc] 
+                                      initWithObjects:
+                                      @"Value1",
+                                      @"Value2",
+                                      @"Value3",
+                                      @"Value4",
+                                      nil];
+                
+                ActionPropertiesViewController *dummy = [[ActionPropertiesViewController alloc] initWithActionProperties:arr];
+                
+                [dummy setModalPresentationStyle:UIModalPresentationFormSheet];
+                [dummy setTitle:[actionSheet buttonTitleAtIndex:buttonIndex]];
+                [dummy setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+                [dummy setDelegate:self];
+                
+                //[self pushViewController:dummy withTransition:UIViewAnimationTransitionFlipFromRight];
+                UINavigationController *navigationController = [[UINavigationController alloc]
+                                                                initWithRootViewController:dummy];
+                
+                [self presentViewController:dummy animated:YES completion: nil];
+            }
         }
     } else if (buttonIndex == 0) { // OK!
         for (Drive *drive in _selectedDrives) {

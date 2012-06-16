@@ -22,7 +22,7 @@
 #import "SettingsListViewController.h"
 
 #define CellIdentifier @"Default1Cell"
-#define LastServerName @"LastServerName"
+#define kLastServerName @"LastServerName"
 
 @implementation ServerListViewController
 @synthesize currentServer = _currentServer;
@@ -34,12 +34,10 @@
     if (self) {
         [self setTitle:@"TSM Server"];
         [[self tableView] setRowHeight:Default1CellHeight];
-        [[self tableView] setClearsContextBeforeDrawing:NO];
 //        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
 //        [self setTabBarItem:operationsItem];
          
         // TODO: remember Tab 
-        // Remember Server
         [self initSegmentedControl];
         [self initNavigationBar];
 //      Settings?
@@ -61,37 +59,37 @@
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
 }
 
--(void)viewDidAppear:(BOOL)animated {
-     [super viewDidAppear:animated];
+- (void)viewDidAppear:(BOOL)animated {
+    XLog(@"%@", NSStringFromSelector(_cmd));   
+    [super viewDidAppear:animated];
     // select the current Server in the Table
-    // TODO: Maybe just save the selected cell in UserDefaults? At this point, we onle want to recreate the selection, after Tabs changed... 
-    if (Common.isIPad && ![self currentServer]) {
-        // Get Server the data
-        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-        NSString *lastServerName = [defaults objectForKey:LastServerName];
-        Server *savedServer;
-        if (lastServerName) {
-            savedServer = [OperationalStore serverWithName:lastServerName fromDataSource:_serverList];    
-        } else {
-            savedServer = [_serverList objectAtIndex:0];
-        }
-        
-        if (savedServer) {
+    if(Common.isIPad) {
+        if (![self currentServer]) {
+            NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+            NSString *lastServerName = [defaults objectForKey:kLastServerName];
+            Server *savedServer;
+            if (lastServerName) {
+                savedServer = [OperationalStore serverWithName:lastServerName fromDataSource:_serverList];    
+            } else {
+                savedServer = [_serverList objectAtIndex:0];
+            }
             [self setCurrentServer:savedServer];
-            [self selectCurrentServerTableViewCell];
-        }
+        } 
+        [self selectCurrentServerTableViewCell];
+        [self showPanel:nil];
     }
 }
 
-- (void)viewWillAppear:(BOOL)animated {
-    [[self navigationController] setToolbarHidden:NO];
-    [super viewWillAppear:animated];
-}
+//- (void)viewWillAppear:(BOOL)animated {
+//    [[self navigationController] setToolbarHidden:NO];
+//    [super viewWillAppear:animated];
+//}
+//
 
-- (void)viewWillDisappear:(BOOL)animated {
-    [[self navigationController] setToolbarHidden:YES];
-    [super viewWillDisappear:animated];
-}
+//- (void)viewWillDisappear:(BOOL)animated {
+//    [[self navigationController] setToolbarHidden:YES];
+//    [super viewWillDisappear:animated];
+//}
 
 
 - (void)selectCurrentServerTableViewCell {
@@ -103,7 +101,7 @@
                             scrollPosition:UITableViewScrollPositionMiddle];
     // do the selection
     // NOPE: doesn't feel right! We loose the current navigation, if we do that!
-    [self selectServerAtIndexPath:indexPath];
+    //[self selectServerAtIndexPath:indexPath];
 }
 
 - (void)initToolbar {
@@ -144,8 +142,7 @@
     [[self navigationItem] setRightBarButtonItem:addButton];
 }
 
-- (void)transferBarButtonToViewController:(UIViewController *)viewController
-{
+- (void)transferBarButtonToViewController:(UIViewController *)viewController {
     // Get the navigation controller in the detail spot of the split view controller 
     UINavigationController *nvc = [[[self splitViewController] viewControllers] 
                                    objectAtIndex:1];
@@ -224,11 +221,11 @@
     }
 }
 
-#pragma mark - UITabBarControllerDelegate
-- (void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
-    _selectedViewController = viewController;
-}
+//#pragma mark - UITabBarControllerDelegate
+//- (void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
+//    XLog(@"%@", NSStringFromSelector(_cmd));    
+//    _selectedViewController = viewController;
+//}
 
 #pragma mark - UISplitViewDelegate
 - (void)splitViewController:(UISplitViewController *)svc 
@@ -312,7 +309,7 @@
     [self setCurrentServer:currentServer];
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults]; 
-    [defaults setObject:[currentServer serverName] forKey:LastServerName];
+    [defaults setObject:[currentServer serverName] forKey:kLastServerName];
     
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
