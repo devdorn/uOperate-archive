@@ -17,24 +17,16 @@ typedef enum{
     DriveActionSetOnline = 1
 }DriveAction;
 
-@interface DriveListViewController : BaseOperationsViewController<SortViewDelegate,ActionPropertiesViewControllerDelegate>
+@interface DriveListViewController : BaseOperationsViewController<SortViewDelegate>
 {
-    NSMutableArray *_selectedDrives;
+    NSMutableArray *_selectedItems;
     DriveAction _currentDriveAction;
-    NSMutableArray *_driveList;
-    UIPopoverController *_infoPopover;
+    NSMutableArray *_sourceItems;
     UITableViewStyle _style;
     
     UIBarButtonItem *_sortBarButton;
     SortView *_sortView;
     NSArray *_sortItems;
 }
-
-
-// TEMP!
-@property (nonatomic, strong) Server *currentServer;
-@property (nonatomic, strong) UIBarButtonItem *refreshButton;
-@property (nonatomic, strong) UIBarButtonItem *actionButton;
-
 
 @end

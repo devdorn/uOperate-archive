@@ -7,8 +7,8 @@
 //
 
 #import "BaseOperationsViewController.h"
-#import "Constants.h"
 #import "Default1Cell.h"
+#import "OperationsDetailViewController.h"
 
 @implementation BaseOperationsViewController
 
@@ -18,6 +18,7 @@
 @synthesize actionButton = _actionButton;
 @synthesize toolbarView = _toolbarView;
 @synthesize toolbarViewLabel = _toolbarViewLabel;
+@synthesize infoPopover = _infoPopover;
 
 - (id)init {
     self = [super init];
@@ -110,6 +111,64 @@
     [self refreshData:nil];
 }
 
+- (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath {
+    // get the item for the index path
+    OperationsDetail *detail = [self operationsViewController:self operationsDetailForRowAtIndexPath:indexPath];
+    
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 400) 
+                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
+    
+    // Create a new DetailViewController and set its item
+    OperationsDetailViewController *detailController = [[OperationsDetailViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    
+    [detailController setTitle:[detail title]];
+    
+    UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:detailController];
+    
+    if (Common.isIPad) {
+        // Make a rectangle that the frame of the button relative to 
+        // our table view
+        CGRect rect = [[self view] convertRect:[sender bounds] fromView:sender];
+        
+        // Present a 320x400 popover 
+        [[detailController view] setFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+        
+        [self setInfoPopover:[[UIPopoverController alloc] initWithContentViewController:navController]];
+        [[self infoPopover] setDelegate:self];
+        [[self infoPopover] setPopoverContentSize:CGSizeMake(frameSize.width, frameSize.height)];
+        [[self infoPopover] presentPopoverFromRect:rect 
+                                            inView:[self view] 
+                          permittedArrowDirections:UIPopoverArrowDirectionAny 
+                                          animated:YES];
+    } else {
+        [self presentViewController:navController animated:YES completion:nil];
+    }
+}
+
+- (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
+    // TBD, what else?
+    [self setInfoPopover:nil];
+}
+
+#pragma mark - OperationsViewControllerDataSource
+
+- (id<OperationsDetail>)operationsViewController:(UIViewController *)viewController 
+             operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return nil;
+}
+
+#pragma mark - ActionPropertiesViewControllerDelegate
+
+- (void)actionPropertiesViewController:(ActionPropertiesViewController *)actionPropertiesViewController
+                   didChangeProperties:(NSArray *)properties {
+    
+}
+
+- (BOOL)actionPropertiesViewController:(ActionPropertiesViewController *)actionPropertiesViewController 
+    canAcceptValuesOfActionsProperties:(NSArray *)properties {
+    return YES;
+}
+
 
 #pragma mark - TableViewDelegate
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -131,17 +190,32 @@
     }
 }
 
-// Testcode leave for later!!
-// #define UITableViewCellEditingStyleMultiSelect (3)
-/*
- - (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath {
- return UITableViewCellEditingStyleMultiSelect;
- }
- 
- - (void)switchEditing {
- [self.tableView setEditing:![self.tableView isEditing]];
- [self.tableView reloadData]; // force reload to reset selection style
- }
-*/
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
+    // we don't want to show (and of course have to manually reposition!) the popover
+    if ([self infoPopover]) {
+        [[self infoPopover] dismissPopoverAnimated:YES];
+    }
+}
+
+
+//- (void)pushViewController:(UIViewController *)viewController withTransition:(UIViewAnimationTransition)transition {
+//    [UIView animateWithDuration:0.75
+//                     animations:^{
+//                         [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
+//                         [self.navigationController pushViewController:viewController animated:NO];
+//                         [UIView setAnimationTransition:transition forView:self.navigationController.view cache:NO];
+//                     }];
+//}
+
+//- (void)popViewController:(UIViewController *)viewController {
+//    [UIView animateWithDuration:0.75
+//                     animations:^{
+//                         [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
+//                         [UIView setAnimationTransition:UIViewAnimationTransitionFlipFromLeft forView:self.navigationController.view cache:NO];
+//                     }];
+//    [self.navigationController popViewControllerAnimated:NO];
+//}
+
 
 @end

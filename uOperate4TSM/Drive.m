@@ -28,6 +28,14 @@
 @synthesize writeFormats = _writeFormats;
 
 
+- (NSString *)title {
+    return [self driveName];
+}
+- (void)setTitel:(NSString *)titel {
+    [self setDriveName:titel];
+}
+
+
 //- (BOOL)isEqual:(id)object {
 //    if (![object isKindOfClass:[Drive class]]) {
 //        return NO;

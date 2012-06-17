@@ -30,6 +30,14 @@
 @synthesize WWNNumber = _WWNNumber;
 
 
+- (NSString *)title {
+    return [self libraryName];
+}
+- (void)setTitel:(NSString *)titel {
+    [self setLibraryName:titel];
+}
+
+
 - (NSArray *)lableValueListFromObject {
     NSMutableArray *result = [NSMutableArray array];    
     // TBD!

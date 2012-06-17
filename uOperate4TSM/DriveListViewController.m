@@ -19,17 +19,12 @@
 #define ActionsDialogTagNumber 1000
 
 @implementation DriveListViewController
-@synthesize tableView = _tableView;
-
-@synthesize currentServer = _currentServer;
-@synthesize refreshButton = _refreshButton;
-@synthesize actionButton = _actionButton;
 
 - (id)init {
     self = [super init];
     if (self) {
         [self setTitle:@"Drives"];
-        _selectedDrives = [NSMutableArray array];
+        _selectedItems = [NSMutableArray array];
         _currentDriveAction = DriveActionNone;
         _style = UITableViewStylePlain;
         
@@ -60,7 +55,7 @@
 
 - (void)refreshData:(id)sender {
     XLog(@"%@", NSStringFromSelector(_cmd));  
-    _driveList = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
+    _sourceItems = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
     
     if ([_sortView isHidden]) {
         [[self tableView] reloadData];
@@ -77,7 +72,7 @@
     KeyLabelValue *item = [_sortItems objectAtIndex:index];
     if (item) {
       //  XLog(@"Found: %@, sort by %@", [item label], [item key]);
-        [_driveList sortUsingDescriptors:[Drive sortDescriptorsforKey:[item key] sortDirection:sortDirection]];
+        [_sourceItems sortUsingDescriptors:[Drive sortDescriptorsforKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
 }
@@ -102,49 +97,11 @@
                                          tableFrame.size.height)];
 }
 
-- (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath {
-    // get the item for the index path
-    Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[indexPath row]];
-
-    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 400) 
-                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
-    
-    // Create a new DetailViewController and set its item
-    OperationsDetailViewController *detailController = [[OperationsDetailViewController alloc] initWithDetailObject:drive andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-    [detailController setTitle:[drive driveName]];
-    
-    UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:detailController];
-
-    if (Common.isIPad) {
-        // Make a rectangle that the frame of the button relative to 
-        // our table view
-        CGRect rect = [[self view] convertRect:[sender bounds] fromView:sender];
-        
-        // Present a 320x400 popover 
-        [[detailController view] setFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-        
-        _infoPopover = [[UIPopoverController alloc] initWithContentViewController:navController];
-        [_infoPopover setDelegate:self];
-        [_infoPopover setPopoverContentSize:CGSizeMake(frameSize.width, frameSize.height)];
-        [_infoPopover presentPopoverFromRect:rect 
-                                      inView:[self view] 
-                    permittedArrowDirections:UIPopoverArrowDirectionAny 
-                                    animated:YES];
-    } else {
-        [self presentViewController:navController animated:YES completion:nil];
-    }
-}
-
-- (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
-    // TBD, what else?
-    _infoPopover = nil;
-}
-
 #pragma mark - Actions
 
 - (void)chooseAction:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));
-    int selected = [_selectedDrives count];
+    int selected = [_selectedItems count];
       
     UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
                                                         delegate:self
@@ -242,37 +199,28 @@
             }
         }
     } else if (buttonIndex == 0) { // OK!
-        for (Drive *drive in _selectedDrives) {
+        for (Drive *drive in _selectedItems) {
             if (_currentDriveAction == DriveActionSetOffline) {
                 [drive setOnline:NO];
             }else if (_currentDriveAction == DriveActionSetOnline) {
                 [drive setOnline:YES];
             }
         }
-        if ([_selectedDrives count] > 0) {
+        if ([_selectedItems count] > 0) {
             [[self tableView]reloadData];
         }
-        [_selectedDrives removeAllObjects];
+        [_selectedItems removeAllObjects];
     }
 }
 
-- (void)pushViewController:(UIViewController *)viewController withTransition:(UIViewAnimationTransition)transition {
-    [UIView animateWithDuration:0.75
-                     animations:^{
-                         [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
-                         [self.navigationController pushViewController:viewController animated:NO];
-                         [UIView setAnimationTransition:transition forView:self.navigationController.view cache:NO];
-                     }];
-}
+#pragma mark - OperationsViewControllerDataSource
 
-//- (void)popViewController:(UIViewController *)viewController {
-//    [UIView animateWithDuration:0.75
-//                     animations:^{
-//                         [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
-//                         [UIView setAnimationTransition:UIViewAnimationTransitionFlipFromLeft forView:self.navigationController.view cache:NO];
-//                     }];
-//    [self.navigationController popViewControllerAnimated:NO];
-//}
+- (id<OperationsDetail>)operationsViewController:(UIViewController *)viewController 
+             operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath {
+     Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[indexPath row]];
+    
+    return drive;
+}
 
 - (void)dialogOKCancelAction {
     // TODO: not optimal!!
@@ -306,23 +254,23 @@
 #pragma mark - TableView
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [_driveList count];
+    return [_sourceItems count];
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    Drive *selectedDrive = [_driveList objectAtIndex:indexPath.row];
+    Drive *selectedDrive = [_sourceItems objectAtIndex:indexPath.row];
     
     if ([cell accessoryType] == UITableViewCellAccessoryCheckmark) {
-        [_selectedDrives removeObject:selectedDrive];
+        [_selectedItems removeObject:selectedDrive];
         [cell setAccessoryType:UITableViewCellAccessoryNone];
     }else {
-        [_selectedDrives addObject:selectedDrive];
+        [_selectedItems addObject:selectedDrive];
         [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     }
 
     // Update status bar
-    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [_driveList count], [_selectedDrives count]]];
+    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [_sourceItems count], [_selectedItems count]]];
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
@@ -334,7 +282,7 @@
     [cell setTableView:tableView];
     [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     
-    Drive *drive = [_driveList objectAtIndex:[indexPath row]];
+    Drive *drive = [_sourceItems objectAtIndex:[indexPath row]];
 
     UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [drive isOnline]]];
     [[cell rightImageView] setImage:statusImage];
@@ -373,7 +321,7 @@
     [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
 
     
-    if ([_selectedDrives containsObject:drive]) {
+    if ([_selectedItems containsObject:drive]) {
         [cell setAccessoryType:UITableViewCellAccessoryCheckmark];    
     } else {
         [cell setAccessoryType:UITableViewCellAccessoryNone];    
@@ -383,15 +331,11 @@
 }
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
-    // we don't want to show (and of course have to manually reposition!) the popover
-    if (_infoPopover) {
-        [_infoPopover dismissPopoverAnimated:YES];
-    }
-
-    CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
-
-    [_sortView setFrame:frame];
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     
+    CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
+    
+    [_sortView setFrame:frame];
     [_sortView adjustLayoutToInterfaceOrientation:fromInterfaceOrientation];
 }
 
