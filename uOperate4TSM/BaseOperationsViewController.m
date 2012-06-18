@@ -145,10 +145,35 @@
     }
 }
 
-- (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
-    // TBD, what else?
-    [self setInfoPopover:nil];
+
+- (void)dialogOKCancelActionWithTitle:(NSString *)title {
+    // TODO: not optimal!!
+    // Maybe we can build our own OK/Cancel Dialog View?
+    
+	// open a dialog with an OK and cancel button
+	UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:title
+                                                             delegate:self 
+                                                    cancelButtonTitle:nil 
+                                               destructiveButtonTitle:nil 
+                                                    otherButtonTitles:nil];
+    
+    // for use with iPad. Because normaly iPad didn't uses the cancel Button
+    [actionSheet addButtonWithTitle:@"OK"];
+    [actionSheet addButtonWithTitle:@"Cancel"];
+    [actionSheet setDestructiveButtonIndex:0];
+    // Not for iPad because cancel button disapears!
+    if(!Common.isIPad){
+        [actionSheet setCancelButtonIndex:1];
+    }
+    
+    [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+    
+    // See: http://stackoverflow.com/questions/1197746/uiactionsheet-cancel-button-strange-behaviour
+    //[actionSheet showInView:self.parentViewController.tabBarController.view];
+    // THIS IS A BETTER SOLUTION: WORKS EVERYWHERE
+    [actionSheet showInView:[self.view.window.subviews objectAtIndex:0]];
 }
+
 
 #pragma mark - OperationsViewControllerDataSource
 

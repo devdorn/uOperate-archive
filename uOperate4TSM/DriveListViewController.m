@@ -174,7 +174,7 @@
          _currentDriveAction = buttonIndex;
         if (_currentDriveAction == DriveActionSetOffline 
             || _currentDriveAction == DriveActionSetOnline) { // online / offline
-           [self dialogOKCancelAction];
+           [self dialogOKCancelActionWithTitle:@"Proceed with action?"];
         } else { // TestDialogs
             if ([actionSheet cancelButtonIndex] != buttonIndex) {
                 NSArray *arr = [[NSArray alloc] 
@@ -221,35 +221,6 @@
     
     return drive;
 }
-
-- (void)dialogOKCancelAction {
-    // TODO: not optimal!!
-    // Maybe we can build our own OK/Cancel Dialog View?
-    
-	// open a dialog with an OK and cancel button
-	UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:@"Do you really want to hurt me?"
-                                                             delegate:self 
-                                                    cancelButtonTitle:nil 
-                                               destructiveButtonTitle:nil 
-                                                    otherButtonTitles:nil];
-
-    // for use with iPad. Because normaly iPad didn't uses the cancel Button
-    [actionSheet addButtonWithTitle:@"OK"];
-    [actionSheet addButtonWithTitle:@"Cancel"];
-    [actionSheet setDestructiveButtonIndex:0];
-    // Not for iPad because cancel button disapears!
-    if(!Common.isIPad){
-        [actionSheet setCancelButtonIndex:1];
-    }
-
-    [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
-
-    // See: http://stackoverflow.com/questions/1197746/uiactionsheet-cancel-button-strange-behaviour
-    //[actionSheet showInView:self.parentViewController.tabBarController.view];
-    // THIS IS A BETTER SOLUTION: WORKS EVERYWHERE
-    [actionSheet showInView:[self.view.window.subviews objectAtIndex:0]];
-}
-
 
 #pragma mark - TableView
 

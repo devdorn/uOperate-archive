@@ -39,5 +39,6 @@
 /*to override*/
 - (void)refreshData:(id)sender;
 - (void)chooseAction:(id)sender;
+- (void)dialogOKCancelActionWithTitle:(NSString *)title;
 
 @end
