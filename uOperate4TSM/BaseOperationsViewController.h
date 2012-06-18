@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "BaseViewController.h"
 #import "ActionPropertiesViewController.h"
-#import "OperationsDetail.h"
+#import "OperationItemDetail.h"
 
 #define CellIdentifier @"Default1Cell"
 
@@ -17,7 +17,7 @@
 
 @protocol OperationsViewControllerDataSource <NSObject>
 
-- (id<OperationsDetail>)operationsViewController:(UIViewController *)viewController 
+- (id<OperationItemDetail>)operationsViewController:(UIViewController *)viewController 
              operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath;
 
 - (void)refreshData:(id)sender;

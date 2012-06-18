@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationsDetail.h"
+#import "OperationItemDetail.h"
 
-@interface Drive : NSObject<OperationsDetail>
+@interface Drive : NSObject<OperationItemDetail>
 
 @property (nonatomic, copy) NSString *libraryName;
 @property (nonatomic, copy) NSString *driveName;

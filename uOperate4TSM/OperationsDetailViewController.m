@@ -11,7 +11,7 @@
 
 @implementation OperationsDetailViewController
 
-- (id)initWithDetailObject:(id<OperationsDetail>)detailObject andFrame:(CGRect)frame {
+- (id)initWithDetailObject:(id<OperationItemDetail>)detailObject andFrame:(CGRect)frame {
     self = [super init];
     if (self) {
         // iPhones need "done" Button

@@ -113,7 +113,7 @@
 
 - (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath {
     // get the item for the index path
-    OperationsDetail *detail = [self operationsViewController:self operationsDetailForRowAtIndexPath:indexPath];
+    OperationItemDetail *detail = [self operationsViewController:self operationsDetailForRowAtIndexPath:indexPath];
     
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 400) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
@@ -177,7 +177,7 @@
 
 #pragma mark - OperationsViewControllerDataSource
 
-- (id<OperationsDetail>)operationsViewController:(UIViewController *)viewController 
+- (id<OperationItemDetail>)operationsViewController:(UIViewController *)viewController 
              operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath {
     return nil;
 }
