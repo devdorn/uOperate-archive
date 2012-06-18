@@ -53,7 +53,7 @@
 }
 
 - (void)viewDidLoad{
-    XLog(@"%@", NSStringFromSelector(_cmd));   
+//    XLog(@"%@", NSStringFromSelector(_cmd));   
     [super viewDidLoad];
     
     // Load the NIB files
@@ -64,7 +64,7 @@
 }
 
 - (void)viewDidAppear:(BOOL)animated {
-    XLog(@"%@", NSStringFromSelector(_cmd));   
+//    XLog(@"%@", NSStringFromSelector(_cmd));   
     [super viewDidAppear:animated];
     // select the current Server in the Table
     if(Common.isIPad) {

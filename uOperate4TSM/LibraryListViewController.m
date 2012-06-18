@@ -37,13 +37,8 @@
 
 - (void)refreshData:(id)sender {
     _sourceItems = [[OperationalStore sharedStore]fetchLibrariesForServer:[self currentServer]];
-    
-    if ([_sortView isHidden]) {
-        [[self tableView] reloadData];
-    }else {
-        //trigger sort!
-        [_sortView triggerSortWithCurrentValues];
-    }
+    //trigger sort!
+    [_sortView triggerSortWithCurrentValues];
 }
 
 - (void)toggleSortBar:(id)sender {

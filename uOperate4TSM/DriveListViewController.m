@@ -30,15 +30,15 @@
                                 initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
                                 target:self
                                 action:@selector(toggleSortBar:)];        
-        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:[self refreshButton], _sortBarButton, nil] 
+        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
+                                                       [self refreshButton], _sortBarButton, nil] 
                                              animated:YES];
-        
         _sortItems = [Drive entitySortColumnTitles];
         _sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
                                        andSortItems:_sortItems];
         _sortView.delegate = self;
         [[self view] addSubview:_sortView];
-
+        [_sortView triggerSortWithCurrentValues];
     }
     return self;
 }
@@ -54,12 +54,9 @@
 - (void)refreshData:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));  
     _sourceItems = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
-    
-    if ([_sortView isHidden]) {
-        [[self tableView] reloadData];
-    }else {
-        //trigger sort!
-        [_sortView triggerSortWithCurrentValues];
+    // test if sortview is ready (isn't the case on load of view (see init))
+    if (_sortView) {
+        [_sortView triggerSortWithCurrentValues];        
     }
 }
 

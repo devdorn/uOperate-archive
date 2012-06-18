@@ -11,6 +11,9 @@
 #import "UIColor+Hex.h"
 #import "KeyLabelValue.h"
 
+#define kLastKeyLabelValueKey @"LastKeyLabelValueKey"
+#define kLastSortDirection @"LastSortDirection"
+
 @implementation SortView
 @synthesize delegate = _delegate;
 @synthesize sortItems = _sortItems;
@@ -65,6 +68,44 @@
     }
 }
 
+
+- (void)saveSort {
+//    XLog(@"%@", NSStringFromSelector(_cmd));     
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    KeyLabelValue *sortItem = [_sortItems objectAtIndex:_currenItemIndex];
+    [defaults setObject:[sortItem key] forKey:kLastKeyLabelValueKey];
+    [defaults setInteger:_currentSortDirection forKey:kLastSortDirection];
+    [defaults synchronize];
+}
+
+- (void)restoreSavedSort {
+//    XLog(@"%@", NSStringFromSelector(_cmd));     
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    id lastKeyLabelValueKey = [defaults objectForKey:kLastKeyLabelValueKey];
+    
+    if (lastKeyLabelValueKey) {
+        _currenItemIndex = [_sortItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            XLog(@"Searching index= %d", idx);
+            if ([obj class] == [KeyLabelValue class]) {
+                if ([[(KeyLabelValue *)obj key] isEqual:(NSString *)lastKeyLabelValueKey]) {
+                    *stop = YES;
+                    return YES;
+                }
+            }
+            return NO;
+        }];
+        
+        if (_currenItemIndex > [_sortItems count] -1) {
+            _currenItemIndex = 0;
+        }
+    }
+    
+    id lastSortDirection = [defaults objectForKey:kLastSortDirection];
+    if (lastSortDirection) {
+        _currentSortDirection =  [lastSortDirection intValue];
+    }
+}
+
 - (void)changeSort:(id)sender {
 //    XLog(@"%d clicked",[sender selectedSegmentIndex]);
     if ([sender selectedSegmentIndex] == 1) {
@@ -72,9 +113,11 @@
         if ([self delegate]) {
             [[self delegate] sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
         }
-    }else {
+    } else {
         [self openSortPanel:sender];
     }
+
+    [self saveSort];
     [_segmentedControl setSelectedSegmentIndex:-1];
 }
 
@@ -90,14 +133,13 @@
 - (void)setSortImageWithDirection:(SortDirection)sortDirection {
     if (sortDirection == SortDirectionAscending) {
         [_segmentedControl setImage:[UIImage imageNamed:@"up.png"] forSegmentAtIndex:1];
-    }else {
+    } else {
         [_segmentedControl setImage:[UIImage imageNamed:@"down.png"] forSegmentAtIndex:1];
     }
 }
 
 - (void)openSortPanel:(id)sender {
 //     XLog(@"%@", NSStringFromSelector(_cmd));   
-    
     _sortItemsSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Sort Column", @"Headline for ActionSheet") stringByAppendingString:@":"]
                                                              delegate:self
                                                     cancelButtonTitle:nil
@@ -138,25 +180,33 @@
     if (buttonIndex <= [_sortItems count] -1) {
         if (_currenItemIndex != buttonIndex) {
             _currenItemIndex = buttonIndex;
+            [self saveSort];
             [self triggerSortWithCurrentValues];
         }
      }
 }
 
 - (void)triggerSortWithCurrentValues {
-    // new sort, new Text
+    XLog(@"%@", NSStringFromSelector(_cmd));
+
+    [self restoreSavedSort];
+    
     KeyLabelValue *newItem = [_sortItems objectAtIndex:_currenItemIndex];
     NSString *currentTitle = [_segmentedControl titleForSegmentAtIndex:0];
     
+    // new sort, new Text
     if (currentTitle != [newItem label]) {
         [_segmentedControl setTitle:[newItem label] forSegmentAtIndex:0];
     }
+    
     if ([self delegate]) {
-        [[self delegate] sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
+        [[self delegate] sortView:self 
+         didSelectSortItemAtIndex:_currenItemIndex 
+                    withDirection:_currentSortDirection];
     }
 }
 
--(void)setHidden:(BOOL)hidden {
+- (void)setHidden:(BOOL)hidden {
     [self setHidden:hidden animated:NO];
 }
 
