@@ -8,8 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseOperationsViewController.h"
-#import "ActionPropertiesViewControllerDelegate.h"
 
-@interface LibraryListViewController : BaseOperationsViewController<ActionPropertiesViewControllerDelegate>
+@interface LibraryListViewController : BaseOperationsViewController
 
 @end

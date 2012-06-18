@@ -56,7 +56,7 @@
                           [[KeyLabelValue alloc]initWithLocalizedLabel:@"ACS Drive Id" andValue:self.acsDriveId],                                                            
                           [[KeyLabelValue alloc]initWithLocalizedLabel:@"Drive State" andValue:self.driveState],                              
                           [[KeyLabelValue alloc]initWithLocalizedLabel:@"Allocated to" andValue:self.allocatedTo],                                                            
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Last Update by (administrator)" andValue:self.lastUpdateBy],                                                            
+                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Last Update by" andValue:self.lastUpdateBy],                                                            
                           [[KeyLabelValue alloc]initWithLocalizedLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
                           [[KeyLabelValue alloc]initWithLocalizedLabel:@"Cleaning Frequency" andValue:self.cleaningFrequency],                                                            
                           [[KeyLabelValue alloc]initWithLocalizedLabel:@"Serial Number" andValue:self.driveSerial],                                                            

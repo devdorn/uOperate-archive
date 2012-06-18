@@ -9,7 +9,6 @@
 #import <UIKit/UIKit.h>
 #import "BaseOperationsViewController.h"
 #import "SortView.h"
-#import "ActionPropertiesViewControllerDelegate.h"
 
 typedef enum{
     DriveActionNone = -1,
@@ -22,8 +21,7 @@ typedef enum{
     NSMutableArray *_selectedItems;
     DriveAction _currentDriveAction;
     NSMutableArray *_sourceItems;
-    UITableViewStyle _style;
-    
+   
     UIBarButtonItem *_sortBarButton;
     SortView *_sortView;
     NSArray *_sortItems;

@@ -20,6 +20,10 @@
 - (id<OperationsDetail>)operationsViewController:(UIViewController *)viewController 
              operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath;
 
+- (void)refreshData:(id)sender;
+- (void)chooseAction:(id)sender;
+- (void)dialogOKCancelActionWithTitle:(NSString *)title;
+
 @end
 
 
@@ -35,10 +39,5 @@
 @property (nonatomic, strong) UIPopoverController *infoPopover;
 
 - (void)setToolbarMessage:(NSString *)message;
-
-/*to override*/
-- (void)refreshData:(id)sender;
-- (void)chooseAction:(id)sender;
-- (void)dialogOKCancelActionWithTitle:(NSString *)title;
 
 @end

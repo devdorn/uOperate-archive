@@ -95,10 +95,10 @@
 - (void)loadView {
     [super loadView];
     
-    CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
-    
-    self.view = [[UIView alloc]initWithFrame:frame];
-    [[self view] setBackgroundColor:[UIColor redColor]];
+//    CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
+//    
+//    self.view = [[UIView alloc]initWithFrame:frame];
+    [[self view] setBackgroundColor:[UIColor lightGrayColor]];
     
     self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:UITableViewStylePlain];
     

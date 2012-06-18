@@ -26,8 +26,6 @@
         [self setTitle:@"Drives"];
         _selectedItems = [NSMutableArray array];
         _currentDriveAction = DriveActionNone;
-        _style = UITableViewStylePlain;
-        
         _sortBarButton = [[UIBarButtonItem alloc] 
                                 initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
                                 target:self
@@ -54,7 +52,7 @@
 }
 
 - (void)refreshData:(id)sender {
-    XLog(@"%@", NSStringFromSelector(_cmd));  
+//    XLog(@"%@", NSStringFromSelector(_cmd));  
     _sourceItems = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
     
     if ([_sortView isHidden]) {
@@ -217,8 +215,7 @@
 
 - (id<OperationsDetail>)operationsViewController:(UIViewController *)viewController 
              operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath {
-     Drive *drive = [[[OperationalStore sharedStore] fetchDrivesForServer:[self currentServer]] objectAtIndex:[indexPath row]];
-    
+     Drive *drive = [_sourceItems objectAtIndex:[indexPath row]];
     return drive;
 }
 

@@ -66,7 +66,7 @@
 }
 
 - (void)changeSort:(id)sender {
-    XLog(@"%d clicked",[sender selectedSegmentIndex]);
+//    XLog(@"%d clicked",[sender selectedSegmentIndex]);
     if ([sender selectedSegmentIndex] == 1) {
         [self toggleSortDirection];
         if ([self delegate]) {
@@ -96,7 +96,7 @@
 }
 
 - (void)openSortPanel:(id)sender {
-     XLog(@"%@", NSStringFromSelector(_cmd));   
+//     XLog(@"%@", NSStringFromSelector(_cmd));   
     
     _sortItemsSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Sort Column", @"Headline for ActionSheet") stringByAppendingString:@":"]
                                                              delegate:self
@@ -134,7 +134,7 @@
 
 #pragma mark - ActionSheet Delegate
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
+//    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
     if (buttonIndex <= [_sortItems count] -1) {
         if (_currenItemIndex != buttonIndex) {
             _currenItemIndex = buttonIndex;
@@ -165,7 +165,7 @@
         return;
     }
     
-    XLog(@"%@", NSStringFromSelector(_cmd));   
+//    XLog(@"%@", NSStringFromSelector(_cmd));   
 
     if (hidden && !_hideInProgress) {
         _hideInProgress = YES;
@@ -176,13 +176,13 @@
             [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
             [self hideView:hidden];
         } completion:^(BOOL finished) {
-            XLog(@"finished = %d", finished); 
+//            XLog(@"finished = %d", finished); 
             if (hidden) {
                 [super setHidden:hidden];
             }
            _hideInProgress = NO;
         }];
-    }else {
+    } else {
         [self hideView:hidden];
         [super setHidden:hidden];
         _hideInProgress = NO;
@@ -190,7 +190,6 @@
 }
 
 - (void)hideView:(BOOL)hide {
-   
     if (hide) {
         self.frame = CGRectMake(self.frame.origin.x, 
                                 (self.frame.origin.y + self.frame.size.height) * -1, 
@@ -209,8 +208,7 @@
         
         [[self delegate] sortView:self didShowWithRect:self.frame];
 //        XLog(@"frame with %f, height %f", self.frame.size.width, self.frame.size.height);
-
-    }
+     }
 }
 
 - (void)setBackgroundLayer:(CALayer *)backgroundLayer {

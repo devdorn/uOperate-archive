@@ -10,4 +10,15 @@
 
 @implementation LibraryListViewController
 
+- (id)init {
+    self = [super init];
+    if (self) {
+        [self setTitle:@"Libraries"];
+        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:[self refreshButton], nil] 
+                                             animated:YES];
+    }
+    return self;
+}
+
+
 @end
