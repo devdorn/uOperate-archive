@@ -215,8 +215,8 @@
 
 - (id<OperationsDetail>)operationsViewController:(UIViewController *)viewController 
              operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath {
-     Drive *drive = [_sourceItems objectAtIndex:[indexPath row]];
-    return drive;
+     Drive *detail = [_sourceItems objectAtIndex:[indexPath row]];
+    return detail;
 }
 
 #pragma mark - TableView

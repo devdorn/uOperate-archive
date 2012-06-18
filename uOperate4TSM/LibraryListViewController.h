@@ -9,6 +9,8 @@
 #import <UIKit/UIKit.h>
 #import "BaseOperationsViewController.h"
 
-@interface LibraryListViewController : BaseOperationsViewController
-
+@interface LibraryListViewController : BaseOperationsViewController {
+    NSMutableArray *_sourceItems;
+}
+    
 @end

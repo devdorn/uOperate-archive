@@ -7,6 +7,8 @@
 //
 
 #import "LibraryListViewController.h"
+#import "OperationalStore.h"
+#import "Library.h"
 
 @implementation LibraryListViewController
 
@@ -18,6 +20,18 @@
                                              animated:YES];
     }
     return self;
+}
+
+- (void)refreshData:(id)sender {
+    _sourceItems = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
+}
+
+#pragma mark - OperationsViewControllerDataSource
+
+- (id<OperationsDetail>)operationsViewController:(UIViewController *)viewController 
+               operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath {
+    Library *detail = [_sourceItems objectAtIndex:[indexPath row]];
+    return detail;
 }
 
 
