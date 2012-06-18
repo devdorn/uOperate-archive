@@ -17,9 +17,6 @@
 - (id)initWithKey:(NSString *)key andValue:(id)value;
 - (id)initWithKey:(NSString *)key andLabel:(id)label;
 - (id)initWithKey:(NSString *)key label:(NSString *)label andValue:(id)value;
-- (id)initWithKey:(NSString *)key localizedLabel:(NSString *)label andValue:(id)value;
-
 - (id)initWithLabel:(NSString *)label andValue:(id)value;
-- (id)initWithLocalizedLabel:(NSString *)label andValue:(id)value;
 
 @end

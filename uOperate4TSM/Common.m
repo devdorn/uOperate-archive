@@ -91,7 +91,6 @@
 }
 
 + (NSString *)converToString:(id)object {
-    
     NSString *result = [object description];
     
     if ([object isKindOfClass:[NSDate class]]) {
@@ -105,6 +104,14 @@
         result = [dateFormatter stringFromDate:(NSDate *)object];
     }
     return result;
+}
+
++ (NSString *)localizedBoolean:(BOOL)value {
+    if (value) {
+        return NSLocalizedString(@"Yes", @"Yes");
+    } else {
+       return NSLocalizedString(@"No", @"No");  
+    }
 }
 
 + (BOOL)isIPad {

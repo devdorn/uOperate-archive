@@ -14,7 +14,8 @@
 - (id)initWithLabel:(NSString *)label andValue:(id)value {
     self = [super init];
     if (self) {
-        [self setLabel:label];
+        NSString *localizedLabel = NSLocalizedString(label, @"Localized label");
+        [self setLabel:localizedLabel];
         // we had to provide at least some space value to get the labelValue control to work
         if (!value) {
             value = @"  ";
@@ -39,19 +40,5 @@
     }
     return self;
 }
-
-- (id)initWithLocalizedLabel:(NSString *)label andValue:(id)value {
-    NSString *localizedLabel = NSLocalizedString(label, @"Localized label");
-    return [self initWithLabel:localizedLabel andValue:value];
-}
-
-- (id)initWithKey:(NSString *)key localizedLabel:(NSString *)label andValue:(id)value {
-    self = [self initWithLocalizedLabel:label andValue:value];
-    if (self) {
-        [self setKey:key];
-    }
-    return self;
-}
-
 
 @end

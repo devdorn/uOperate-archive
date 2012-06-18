@@ -41,7 +41,7 @@
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
-        // List
+        // list
         [drive setLibraryName:[self stringWithString:@"A_Library Name" andCounter:10 * i]];
         [drive setDriveName:[self stringWithString:@"B_Drive Name" andCounter:20 * i]];
         [drive setDeviceType:[self stringWithString:@"C_Device Typ" andCounter:30 * i]];
@@ -50,7 +50,7 @@
         [drive setDriveSerial:[self stringWithString:@"F_Drive Serial" andCounter:60 * i]];
         [drive setDriveState:[self stringWithString:@"G_Drive State" andCounter:70 * i]];
         
-        // Rest
+        // rest
         [drive setReadFormats:[self stringWithString:@"H_Read Formats" andCounter:80 * i]];
         [drive setWriteFormats:[self stringWithString:@"I_Write Formats" andCounter:90 * i]];
         [drive setElementId:[self stringWithString:@"J_Element Id" andCounter:100 * i]];
@@ -74,27 +74,29 @@
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 50; i++) {
         Library *library = [[Library alloc] init];
-        
+        // list
         [library setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
         [library setLibraryType:[self stringWithString:@"Library Typ" andCounter:20 * i]];
+        [library setPrimaryLibMgr:[self stringWithString:@"Primary Mgr" andCounter:40 * i]];
+        [library setExternalMgr:[self stringWithString:@"External Mgr" andCounter:30 * i]];
+        [library setLibrarySerial:[self stringWithString:@"Library Serial" andCounter:50 * i]];
+        
+        // rest
         [library setAcsId:(10 * i)];
         [library setPrivateCategory:(20 * i)];
         [library setScratchCategory:(30 * i)];
         [library setWormscratchCat:(40 * i)];
-        [library setExternalMgr:[self stringWithString:@"External Mgr" andCounter:30 * i]];
-        [library setPrimaryLibMgr:[self stringWithString:@"Primary Mgr" andCounter:40 * i]];
         [library setWWNNumber:[self stringWithString:@"WWN" andCounter:50 * i]];
-        [library setLibrarySerial:[self stringWithString:@"Library Serial" andCounter:50 * i]];
         [library setAutolabel:[self stringWithString:@"Autolabel" andCounter:50 * i]];
         
         if (i % 3 == 0) {
             [library setShared:YES];        
-            [library setLanfree:NO];        
+            [library setLanFree:NO];        
             [library setObeyMountRetention:YES];
             [library setRelabelScratch:YES];
         } else {
             [library setShared:NO];        
-            [library setLanfree:YES];
+            [library setLanFree:YES];
             [library setObeyMountRetention:NO];             
             [library setRelabelScratch:NO];
         }

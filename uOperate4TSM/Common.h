@@ -24,6 +24,8 @@ typedef enum {
 
 + (UIImage *)convertImageToGrayScale:(UIImage *)image;
 + (NSString *)converToString:(id)object;
++ (NSString *)localizedBoolean:(BOOL)value;
+
 + (BOOL)isIPad;
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 

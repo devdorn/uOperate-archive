@@ -14,7 +14,7 @@
 @synthesize acsId = _acsId;
 @synthesize autolabel = _autolabel;
 @synthesize externalMgr = _externalMgr;
-@synthesize lanfree = _lanfree;
+@synthesize lanFree = _lanFree;
 @synthesize lastUpdate = _lastUpdate;
 @synthesize lastUpdateBy = _lastUpdateBy;
 @synthesize libraryName = _libraryName;
@@ -33,26 +33,64 @@
 - (NSString *)title {
     return [self libraryName];
 }
+
 - (void)setTitel:(NSString *)titel {
     [self setLibraryName:titel];
 }
 
-
 - (NSArray *)lableValueListFromObject {
-    NSMutableArray *result = [NSMutableArray array];    
-    // TBD!
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              [[KeyLabelValue alloc]initWithLabel:@"Library Name" andValue:self.libraryName],
+                              [[KeyLabelValue alloc]initWithLabel:@"Library Type" andValue:self.libraryType],
+                              [[KeyLabelValue alloc]initWithLabel:@"ACS Id" andValue:[NSNumber numberWithInt:self.acsId]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Private Category" andValue:[NSNumber numberWithInt:self.privateCategory]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Scratch Category" andValue:[NSNumber numberWithInt:self.scratchCategory]],
+                              [[KeyLabelValue alloc]initWithLabel:@"WORM Scratch Category" andValue:[NSNumber numberWithInt:self.wormscratchCat]],
+                              [[KeyLabelValue alloc]initWithLabel:@"External Manager" andValue:self.externalMgr],
+                              [[KeyLabelValue alloc]initWithLabel:@"Shared" andValue:[Common localizedBoolean:self.isShared]],
+                              [[KeyLabelValue alloc]initWithLabel:@"LanFree" andValue:[Common localizedBoolean:self.isLanFree]],
+                              [[KeyLabelValue alloc]initWithLabel:@"ObeyMountRetention" andValue:[Common localizedBoolean:self.isObeyMountRetention]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Primary Library Manager" andValue:self.primaryLibMgr],
+                              [[KeyLabelValue alloc]initWithLabel:@"WWN" andValue:self.WWNNumber],
+                              [[KeyLabelValue alloc]initWithLabel:@"Serial Number" andValue:self.librarySerial],
+                              [[KeyLabelValue alloc]initWithLabel:@"AutoLabel" andValue:self.autolabel],
+                              [[KeyLabelValue alloc]initWithLabel:@"Relabel Scratch" andValue:[Common localizedBoolean:self.isRelabelScratch]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],                                                            
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              nil];    
+
     return result;
 }
 
 + (NSArray *)entitySortColumnTitles {
-    NSMutableArray *result = [NSMutableArray array];    
-    // TBD!    
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Library Name"],
+                              [[KeyLabelValue alloc] initWithKey:@"libraryType" andLabel:@"Library Typ"],
+                              [[KeyLabelValue alloc] initWithKey:@"primaryLibMgr" andLabel:@"Primary Mgr."],
+                              [[KeyLabelValue alloc] initWithKey:@"externalMgr" andLabel:@"External Mgr."],
+                              [[KeyLabelValue alloc] initWithKey:@"librarySerial" andLabel:@"Library Serial"],
+                              nil];
+    
+    return result;  
     return result;
 }
 
 + (NSArray *)sortDescriptorsforKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
+    BOOL sortAscending = (sortDirection == SortDirectionAscending);
+    
+    NSSortDescriptor *baseDescriptor1 = [[NSSortDescriptor alloc] initWithKey:@"libraryName"
+                                                                    ascending:sortAscending];
+    NSSortDescriptor *currentDescriptor = [[NSSortDescriptor alloc] initWithKey:key
+                                                                      ascending: (sortDirection == SortDirectionAscending)];
     NSMutableArray *result = [NSMutableArray array];
-    // TBD!
+
+    // ignore basDisciptor in current sort request
+    if (key != @"libraryName") {
+        [result addObject:currentDescriptor];
+    }
+    
+    [result addObject:baseDescriptor1];
+
     return result;
 }
 

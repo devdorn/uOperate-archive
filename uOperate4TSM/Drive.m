@@ -45,22 +45,22 @@
 
 - (NSArray *)lableValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Library Name" andValue:self.libraryName],
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Drive Name" andValue:self.driveName],
-//                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Dummy Text for Test" andValue:@"Prosciutto shankle short loin ham hock meatball chuck. Tongue pork pork belly, meatloaf pig flank tenderloin ham hock prosciutto venison bresaola pastrami jowl. Pork chop sirloin kielbasa ball tip, bacon hamburger corned beef ribeye flank brisket meatball short loin strip steak beef ribs pork loin. Chuck chicken frankfurter, prosciutto pork belly strip steak shankle spare ribs fatback venison sausage brisket turkey tail. Pork belly frankfurter shankle, biltong ham prosciutto ham hock short loin drumstick tri-tip pork loin swine jerky spare ribs. Flank sirloin prosciutto salami."],
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Device Type" andValue:self.deviceType],
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Online" andValue:(self.isOnline) ? @"Yes" : @"No"],
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Read Formats" andValue:self.readFormats],
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Write Formats" andValue:self.writeFormats],                              
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Element Id" andValue:self.elementId],                              
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"ACS Drive Id" andValue:self.acsDriveId],                                                            
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Drive State" andValue:self.driveState],                              
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Allocated to" andValue:self.allocatedTo],                                                            
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Last Update by" andValue:self.lastUpdateBy],                                                            
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Cleaning Frequency" andValue:self.cleaningFrequency],                                                            
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Serial Number" andValue:self.driveSerial],                                                            
-                          [[KeyLabelValue alloc]initWithLocalizedLabel:@"Volume Name" andValue:self.volumeName],                                                            
+                          [[KeyLabelValue alloc]initWithLabel:@"Library Name" andValue:self.libraryName],
+                          [[KeyLabelValue alloc]initWithLabel:@"Drive Name" andValue:self.driveName],
+//                          [[KeyLabelValue alloc]initWithLabel:@"Dummy Text for Test" andValue:@"Prosciutto shankle short loin ham hock meatball chuck. Tongue pork pork belly, meatloaf pig flank tenderloin ham hock prosciutto venison bresaola pastrami jowl. Pork chop sirloin kielbasa ball tip, bacon hamburger corned beef ribeye flank brisket meatball short loin strip steak beef ribs pork loin. Chuck chicken frankfurter, prosciutto pork belly strip steak shankle spare ribs fatback venison sausage brisket turkey tail. Pork belly frankfurter shankle, biltong ham prosciutto ham hock short loin drumstick tri-tip pork loin swine jerky spare ribs. Flank sirloin prosciutto salami."],
+                          [[KeyLabelValue alloc]initWithLabel:@"Device Type" andValue:self.deviceType],
+                          [[KeyLabelValue alloc]initWithLabel:@"Online" andValue:[Common localizedBoolean:self.isOnline]],
+                          [[KeyLabelValue alloc]initWithLabel:@"Read Formats" andValue:self.readFormats],
+                          [[KeyLabelValue alloc]initWithLabel:@"Write Formats" andValue:self.writeFormats],                              
+                          [[KeyLabelValue alloc]initWithLabel:@"Element Id" andValue:self.elementId],                              
+                          [[KeyLabelValue alloc]initWithLabel:@"ACS Drive Id" andValue:self.acsDriveId],                                                            
+                          [[KeyLabelValue alloc]initWithLabel:@"Drive State" andValue:self.driveState],                              
+                          [[KeyLabelValue alloc]initWithLabel:@"Allocated to" andValue:self.allocatedTo],                                                            
+                          [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],                                                            
+                          [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                          [[KeyLabelValue alloc]initWithLabel:@"Cleaning Frequency" andValue:self.cleaningFrequency],                                                            
+                          [[KeyLabelValue alloc]initWithLabel:@"Serial Number" andValue:self.driveSerial],                                                            
+                          [[KeyLabelValue alloc]initWithLabel:@"Volume Name" andValue:self.volumeName],                                                            
                           nil];
     
     return result;

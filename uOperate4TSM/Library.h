@@ -19,7 +19,7 @@
 @property (nonatomic ) NSInteger wormscratchCat;
 @property (nonatomic, copy) NSString *externalMgr;
 @property (nonatomic, getter = isShared) BOOL shared;
-@property (nonatomic, getter = isLanfree) BOOL lanfree;
+@property (nonatomic, getter = isLanFree) BOOL lanFree;
 @property (nonatomic, getter = isObeyMountRetention) BOOL obeyMountRetention;
 @property (nonatomic, copy) NSString *primaryLibMgr;
 @property (nonatomic, copy) NSString *WWNNumber;
