@@ -1,0 +1,20 @@
+//
+//  OperationItemActionParameterValue.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 18.06.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+typedef enum {
+    OperationItemActionParameterValueTypeList = 0
+} OperationItemActionParameterValueType;
+
+@interface OperationItemActionParameterValue : NSObject
+
+@property (nonatomic) OperationItemActionParameterValueType type;
+@property (nonatomic, strong) id value;
+
+@end

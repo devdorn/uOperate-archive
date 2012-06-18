@@ -10,7 +10,7 @@
 #import "OperationalStore.h"
 #import "Default1Cell.h"
 #import "Drive.h"
-#import "OperationsDetailViewController.h"
+#import "OperationItemDetail.h"
 #import "SortView.h"
 #import "KeyLabelValue.h"
 
