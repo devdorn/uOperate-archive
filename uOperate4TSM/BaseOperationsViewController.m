@@ -8,7 +8,7 @@
 
 #import "BaseOperationsViewController.h"
 #import "Default1Cell.h"
-#import "OperationsDetailViewController.h"
+#import "OperationItemDetailViewController.h"
 
 @implementation BaseOperationsViewController
 
@@ -119,7 +119,7 @@
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item
-    OperationsDetailViewController *detailController = [[OperationsDetailViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    OperationItemDetailViewController *detailController = [[OperationItemDetailViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
     [detailController setTitle:[detail title]];
     
