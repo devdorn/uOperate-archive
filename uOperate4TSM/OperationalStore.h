@@ -16,7 +16,9 @@
 
 + (OperationalStore *)sharedStore;
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;
+
 - (NSMutableArray *)fetchServerList;
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server;
+- (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
 
 @end

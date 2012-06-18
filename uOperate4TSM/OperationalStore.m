@@ -9,6 +9,7 @@
 #import "OperationalStore.h"
 #import "Server.h"
 #import "Drive.h"
+#import "Library.h"
 
 @implementation OperationalStore
 @synthesize localServer = _localServer;
@@ -37,7 +38,7 @@
 }
 
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server {
-    NSMutableArray *driveList = [[NSMutableArray alloc]init];
+    NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
         // List
@@ -64,9 +65,47 @@
         }else {
             [drive setOnline:NO];        
         }
-        [driveList addObject:drive];
+        [result addObject:drive];
     }
-    return driveList;
+    return result;
+}
+
+- (NSMutableArray *)fetchLibrariesForServer:(Server *)server {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 50; i++) {
+        Library *library = [[Library alloc] init];
+        
+        [library setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
+        [library setLibraryType:[self stringWithString:@"Library Typ" andCounter:20 * i]];
+        [library setAcsId:(10 * i)];
+        [library setPrivateCategory:(20 * i)];
+        [library setScratchCategory:(30 * i)];
+        [library setWormscratchCat:(40 * i)];
+        [library setExternalMgr:[self stringWithString:@"External Mgr" andCounter:30 * i]];
+        [library setPrimaryLibMgr:[self stringWithString:@"Primary Mgr" andCounter:40 * i]];
+        [library setWWNNumber:[self stringWithString:@"WWN" andCounter:50 * i]];
+        [library setLibrarySerial:[self stringWithString:@"Library Serial" andCounter:50 * i]];
+        [library setAutolabel:[self stringWithString:@"Autolabel" andCounter:50 * i]];
+        
+        if (i % 3 == 0) {
+            [library setShared:YES];        
+            [library setLanfree:NO];        
+            [library setObeyMountRetention:YES];
+            [library setRelabelScratch:YES];
+        } else {
+            [library setShared:NO];        
+            [library setLanfree:YES];
+            [library setObeyMountRetention:NO];             
+            [library setRelabelScratch:NO];
+        }
+
+        [library setLastUpdateBy:[self stringWithString:@"Last Updated by" andCounter:120 *i]];
+        [library setLastUpdate:[NSDate date]];        
+
+        [result addObject:library];
+    }
+    
+    return result;
 }
 
 - (NSString *)stringWithString:(NSString *)string andCounter:(int)counter {
