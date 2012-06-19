@@ -75,7 +75,7 @@
     return result;
 }
 
-+ (NSArray *)sortDescriptorsforKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
++ (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
     BOOL sortAscending = (sortDirection == SortDirectionAscending);
     
     NSSortDescriptor *baseDescriptor1 = [[NSSortDescriptor alloc] initWithKey:@"libraryName"

@@ -7,7 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseOperationsViewController.h"
+#import "OperationsViewController.h"
 #import "SortView.h"
 
 typedef enum{
@@ -16,7 +16,7 @@ typedef enum{
     DriveActionSetOnline = 1
 }DriveAction;
 
-@interface DriveListViewController : BaseOperationsViewController<SortViewDelegate> {
+@interface DriveListViewController : OperationsViewController<SortViewDelegate> {
     NSMutableArray *_selectedItems;
     DriveAction _currentDriveAction;
     NSMutableArray *_sourceItems;

@@ -7,10 +7,10 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseOperationsViewController.h"
+#import "OperationsViewController.h"
 #import "SortView.h"
 
-@interface LibraryListViewController : BaseOperationsViewController<SortViewDelegate> {
+@interface LibraryListViewController : OperationsViewController<SortViewDelegate> {
     NSMutableArray *_sourceItems;
     
     UIBarButtonItem *_sortBarButton;

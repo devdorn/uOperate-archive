@@ -12,7 +12,7 @@
 @optional
 + (NSArray *)entitySortColumnTitles;
 @required
-+ (NSArray *)sortDescriptorsforKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
++ (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
 - (NSArray *)lableValueListFromObject;
 - (NSString *)title;
 - (void)setTitel:(NSString *)titel;

@@ -54,7 +54,7 @@
 		0136C88B156CDC030085118A /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0136C88A156CDC030085118A /* QuartzCore.framework */; };
 		0136C88E156CE6600085118A /* BaseUITableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C88D156CE65F0085118A /* BaseUITableViewController.m */; };
 		0136C891156CE8060085118A /* PullToRefreshUITableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C890156CE8060085118A /* PullToRefreshUITableViewController.m */; };
-		0136C894156CF0E90085118A /* BaseOperationsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C893156CF0E80085118A /* BaseOperationsViewController.m */; };
+		0136C894156CF0E90085118A /* OperationsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C893156CF0E80085118A /* OperationsViewController.m */; };
 		0136C8C0156D3E6C0085118A /* Common.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C8BF156D3E6C0085118A /* Common.m */; };
 		013B927C158F641500F43568 /* OperationItemAction.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B927B158F641500F43568 /* OperationItemAction.m */; };
 		013B927F158F649400F43568 /* OperationItemActionParameter.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B927E158F649400F43568 /* OperationItemActionParameter.m */; };
@@ -156,8 +156,8 @@
 		0136C88D156CE65F0085118A /* BaseUITableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseUITableViewController.m; sourceTree = "<group>"; };
 		0136C88F156CE8060085118A /* PullToRefreshUITableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PullToRefreshUITableViewController.h; sourceTree = "<group>"; };
 		0136C890156CE8060085118A /* PullToRefreshUITableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PullToRefreshUITableViewController.m; sourceTree = "<group>"; };
-		0136C892156CF0E80085118A /* BaseOperationsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseOperationsViewController.h; sourceTree = "<group>"; };
-		0136C893156CF0E80085118A /* BaseOperationsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseOperationsViewController.m; sourceTree = "<group>"; };
+		0136C892156CF0E80085118A /* OperationsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; path = OperationsViewController.h; sourceTree = "<group>"; };
+		0136C893156CF0E80085118A /* OperationsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsViewController.m; sourceTree = "<group>"; };
 		0136C8A7156D1EA10085118A /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
 		0136C8BE156D3E6C0085118A /* Common.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Common.h; sourceTree = "<group>"; };
 		0136C8BF156D3E6C0085118A /* Common.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Common.m; sourceTree = "<group>"; };
@@ -281,8 +281,8 @@
 				01B056FF158E1FD400837375 /* LibraryListViewController.m */,
 				01157E6D15751BB300253664 /* OperationItemDetailViewController.h */,
 				01157E6E15751BB300253664 /* OperationItemDetailViewController.m */,
-				0136C892156CF0E80085118A /* BaseOperationsViewController.h */,
-				0136C893156CF0E80085118A /* BaseOperationsViewController.m */,
+				0136C892156CF0E80085118A /* OperationsViewController.h */,
+				0136C893156CF0E80085118A /* OperationsViewController.m */,
 			);
 			name = Operations;
 			sourceTree = "<group>";
@@ -300,7 +300,7 @@
 			name = Menu;
 			sourceTree = "<group>";
 		};
-		0136C83C156A67F50085118A /* SubViewController */ = {
+		0136C83C156A67F50085118A /* SubViewControllers */ = {
 			isa = PBXGroup;
 			children = (
 				01157E60157505AF00253664 /* Status Panel */,
@@ -308,7 +308,7 @@
 				01ED0B1E156E36650066214D /* Common */,
 				01ED0B1D156E364E0066214D /* Operational Panel */,
 			);
-			name = SubViewController;
+			name = SubViewControllers;
 			sourceTree = "<group>";
 		};
 		0136C874156CD9C40085118A /* PullToRefresh */ = {
@@ -502,7 +502,7 @@
 		01BBAAD515666919007C0154 /* View Controllers */ = {
 			isa = PBXGroup;
 			children = (
-				0136C83C156A67F50085118A /* SubViewController */,
+				0136C83C156A67F50085118A /* SubViewControllers */,
 				01157E611575062300253664 /* Base Controller */,
 			);
 			name = "View Controllers";
@@ -703,7 +703,7 @@
 				0136C889156CDB0F0085118A /* EGORefreshTableHeaderView.m in Sources */,
 				0136C88E156CE6600085118A /* BaseUITableViewController.m in Sources */,
 				0136C891156CE8060085118A /* PullToRefreshUITableViewController.m in Sources */,
-				0136C894156CF0E90085118A /* BaseOperationsViewController.m in Sources */,
+				0136C894156CF0E90085118A /* OperationsViewController.m in Sources */,
 				0136C8C0156D3E6C0085118A /* Common.m in Sources */,
 				01ED0B1C156E35D40066214D /* BaseViewController.m in Sources */,
 				01ED0B24156E36CD0066214D /* SettingsListViewController.m in Sources */,

@@ -67,7 +67,7 @@
     KeyLabelValue *item = [_sortItems objectAtIndex:index];
     if (item) {
       //  XLog(@"Found: %@, sort by %@", [item label], [item key]);
-        [_sourceItems sortUsingDescriptors:[Drive sortDescriptorsforKey:[item key] sortDirection:sortDirection]];
+        [_sourceItems sortUsingDescriptors:[Drive sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
 }

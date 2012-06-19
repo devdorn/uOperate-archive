@@ -11,17 +11,31 @@
 @implementation OperationItemDetail
 
 + (NSArray *)entitySortColumnTitles {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
     return [NSArray array];
 }
-+ (NSArray *)sortDescriptorsforKey:(NSString *)key sortDirection:(SortDirection)sortDirection{
++ (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection{
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
     return [NSArray array];
 }
 - (NSArray *)lableValueListFromObject {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
     return [NSArray array];
 }
 
-- (NSString *)title {return @"";}
-- (void)setTitel:(NSString *)titel {}
+- (NSString *)title {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
+    return @"";
+}
+
+- (void)setTitel:(NSString *)titel {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
+}
 
 
 @end
