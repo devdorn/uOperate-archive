@@ -8,7 +8,6 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseViewController.h"
-#import "ActionPropertiesViewControllerDelegate.h"
 
 @interface EmptyViewController : BaseViewController
 

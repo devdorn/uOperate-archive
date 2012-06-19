@@ -14,7 +14,7 @@
 #import "SortView.h"
 #import "KeyLabelValue.h"
 
-#import "ActionPropertiesViewController.h"
+#import "ActionParametersViewController.h"
 
 #define ActionsDialogTagNumber 1000
 
@@ -136,7 +136,7 @@
 
 #pragma mark - ActionPropertiesViewControllerDelegate
 
-- (void)actionPropertiesViewController:(ActionPropertiesViewController *)actionPropertiesViewController
+- (void)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController
                     didChangeProperties:(NSArray *)properties {
 
     if (properties) {
@@ -149,7 +149,7 @@
     [self dismissModalViewControllerAnimated:YES];
 }
 
-- (BOOL)actionPropertiesViewController:(ActionPropertiesViewController *)actionPropertiesViewController 
+- (BOOL)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController 
     canAcceptValuesOfActionsProperties:(NSArray *)properties {
     
     for (id obj in properties) {
@@ -180,7 +180,7 @@
                                       @"Value4",
                                       nil];
                 
-                ActionPropertiesViewController *dummy = [[ActionPropertiesViewController alloc] initWithActionProperties:arr];
+                ActionParametersViewController *dummy = [[ActionParametersViewController alloc] initWithActionProperties:arr];
                 [dummy setTitle:[actionSheet buttonTitleAtIndex:buttonIndex]];
                 [dummy setDelegate:self];
                 

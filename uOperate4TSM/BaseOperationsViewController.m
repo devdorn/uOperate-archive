@@ -194,14 +194,14 @@
 
 #pragma mark - ActionPropertiesViewControllerDelegate
 
-- (void)actionPropertiesViewController:(ActionPropertiesViewController *)actionPropertiesViewController
+- (void)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController
                    didChangeProperties:(NSArray *)properties {
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
     
 }
 
-- (BOOL)actionPropertiesViewController:(ActionPropertiesViewController *)actionPropertiesViewController 
+- (BOOL)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController 
     canAcceptValuesOfActionsProperties:(NSArray *)properties {
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];

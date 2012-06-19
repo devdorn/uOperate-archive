@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseViewController.h"
-#import "ActionPropertiesViewController.h"
+#import "ActionParametersViewController.h"
 #import "OperationItemDetail.h"
 
 #define CellIdentifier @"Default1Cell"
@@ -27,7 +27,7 @@
 @end
 
 
-@interface BaseOperationsViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, ActionPropertiesViewControllerDelegate, OperationsViewControllerDataSource>
+@interface BaseOperationsViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, ActionParametersViewControllerDelegate, OperationsViewControllerDataSource>
 
 @property (nonatomic, strong) UITableView *tableView;
 
