@@ -67,8 +67,16 @@
     return self;
 }
 
-- (void)chooseAction:(id)sender{ /*to override*/}
-- (void)refreshData:(id)sender{ /*to override*/}
+- (void)chooseAction:(id)sender{
+    /*to override*/
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+}
+- (void)refreshData:(id)sender{ 
+    /*to override*/
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+}
 
 - (void)setToolbarMessage:(NSString *)message {
     [[self toolbarViewLabel] setText:message];
@@ -179,6 +187,8 @@
 
 - (id<OperationItemDetail>)operationsViewController:(UIViewController *)viewController 
              operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
     return nil;
 }
 
@@ -186,11 +196,16 @@
 
 - (void)actionPropertiesViewController:(ActionPropertiesViewController *)actionPropertiesViewController
                    didChangeProperties:(NSArray *)properties {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
     
 }
 
 - (BOOL)actionPropertiesViewController:(ActionPropertiesViewController *)actionPropertiesViewController 
     canAcceptValuesOfActionsProperties:(NSArray *)properties {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+
     return YES;
 }
 
