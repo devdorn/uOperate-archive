@@ -122,7 +122,7 @@
 - (NSMutableArray *)fetchDummyServerData {
     // Dummy data
     // TODO: delete and get real Data!
-    NSMutableArray *server = [[NSMutableArray alloc]init];
+    NSMutableArray *serverList = [[NSMutableArray alloc]init];
     for (int i = 0; i < 10; i++) {
         Server *newServer = [[Server alloc]init];
         [newServer setServerName:[NSString stringWithFormat:@"Server %d", i]];
@@ -152,10 +152,11 @@
                [newServer setStatus:ServerStatusError];        
         }
         
-        [server addObject:newServer];
+        [newServer setVersion:5];
+        [serverList addObject:newServer];
     }
 
-    return server;
+    return serverList;
 }
 
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource{
