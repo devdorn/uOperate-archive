@@ -12,13 +12,15 @@
 
 @synthesize type = _type;
 @synthesize value = _value;
+@synthesize availableVersionRange = _availableVersionRange;
 
-- (id)initWithType:(OperationItemActionParameterValueType)type andValue:(id)value {
+- (id)initForVersionRange:(SoftwareVersionRange)versionRange withType:(OperationItemActionParameterValueType)type andValue:(id)value {
     self = [super init];
     
     if (self) {
         _type = type;
         _value = value;
+        _availableVersionRange = versionRange;
     }
     
     return self;

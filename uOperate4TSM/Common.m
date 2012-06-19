@@ -122,6 +122,13 @@
     return ([[firstString lowercaseString] isEqualToString:[secondString lowercaseString]]);
 }
 
+struct SoftwareVersionRange makeSoftwareVersionRange(NSUInteger min, NSUInteger max) {
+    struct SoftwareVersionRange result;
+    result.minVersion = min;
+    result.maxVersion = max;
+    return result;
+}
+
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor) {
     CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();

@@ -12,32 +12,28 @@
 #import "OperationItem.h"
 
 #define CellIdentifier @"Default1Cell"
+#define ActionsDialogTagNumber 1000
 
 @class Server;
 
-@protocol OperationsViewControllerDataSource <NSObject>
-
-- (OperationItem *)operationsViewController:(UIViewController *)viewController 
-             operationItemForRowAtIndexPath:(NSIndexPath *)indexPath;
-
-- (void)refreshData:(id)sender;
-- (void)chooseAction:(id)sender;
-- (void)dialogOKCancelActionWithTitle:(NSString *)title;
-
-@end
-
-
-@interface OperationsViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, ActionParametersViewControllerDelegate, OperationsViewControllerDataSource>
+@interface OperationsViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, ActionParametersViewControllerDelegate>
 
 @property (nonatomic, strong) UITableView *tableView;
-
 @property (nonatomic, strong) Server *currentServer;
 @property (nonatomic, strong) UIBarButtonItem *refreshButton;
 @property (nonatomic, strong) UIBarButtonItem *actionButton;
 @property (nonatomic, strong) UIView *toolbarView;
 @property (nonatomic, strong) UILabel *toolbarViewLabel;
 @property (nonatomic, strong) UIPopoverController *infoPopover;
+@property (nonatomic, strong) NSMutableArray *selectedItems;
 
+- (void)enableActionButton:(BOOL)enable;
 - (void)setToolbarMessage:(NSString *)message;
+- (void)dialogOKCancelWithTitle:(NSString *)title;
+- (OperationItem *)operationsViewController:(UIViewController *)viewController 
+             operationItemForRowAtIndexPath:(NSIndexPath *)indexPath;
+- (NSArray *)operationItemActionsForSelectedOperationItems;
+- (void)refreshData:(id)sender;
+- (void)chooseAction:(id)sender;
 
 @end

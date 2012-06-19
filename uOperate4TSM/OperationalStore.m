@@ -78,6 +78,8 @@
         [library setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
         if (i % 2 == 0) {
             [library setLibraryType:@"SCSI"];
+        } else {
+            [library setLibraryType:@"ACSLS"];
         }
         [library setPrimaryLibMgr:[self stringWithString:@"Primary Mgr" andCounter:40 * i]];
         [library setExternalMgr:[self stringWithString:@"External Mgr" andCounter:30 * i]];

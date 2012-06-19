@@ -13,7 +13,7 @@
 @synthesize hostName = _hostName;
 @synthesize roles = _roles;
 @synthesize status  = _status;
-
+@synthesize version = _version;
 
 + (NSString *)serverRoleToString:(ServerRole)serverRole {
     NSString *result = nil;

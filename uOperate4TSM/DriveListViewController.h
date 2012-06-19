@@ -17,7 +17,6 @@ typedef enum{
 }DriveAction;
 
 @interface DriveListViewController : OperationsViewController<SortViewDelegate> {
-    NSMutableArray *_selectedItems;
     DriveAction _currentDriveAction;
     NSMutableArray *_sourceItems;
    

@@ -14,11 +14,13 @@
 @synthesize name = _name;
 @synthesize possibleValues = _possibleValues;
 @synthesize value = _value;
+@synthesize availableVersionRange = _availableVersionRange;
 
-- (id)init {
+- (id)initWithVersionRange:(SoftwareVersionRange)versionRange {
     self = [super init];
     if (self) {
         _defaultValueIndex  = 0;
+        _availableVersionRange = versionRange;
     }
     return self;
 }

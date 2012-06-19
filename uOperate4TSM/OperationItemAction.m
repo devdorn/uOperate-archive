@@ -14,6 +14,17 @@
 @synthesize name = _name;
 @synthesize titel = _titel;
 @synthesize operationItems = _operationItems;
+@synthesize availableVersionRange = availableVersionRange;
+
+- (id)initForVersionRange:(SoftwareVersionRange)versionRange {
+    self = [super init];
+    
+    if (self) {
+            // TODO!
+    }
+        
+    return self;
+}
 
 - (NSString*)executionCommand {
     // TBD!

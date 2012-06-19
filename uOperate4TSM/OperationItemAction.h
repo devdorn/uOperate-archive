@@ -16,6 +16,9 @@
 @property (nonatomic, copy) NSString *titel;
 @property (nonatomic, strong) NSMutableArray *parameters;
 @property (nonatomic, strong) NSMutableArray *operationItems;
+@property (nonatomic) SoftwareVersionRange availableVersionRange;
+
+- (id)initForVersionRange:(SoftwareVersionRange)versionRange;
 
 - (NSString*)executionCommand;
 

@@ -16,15 +16,12 @@
 
 #import "ActionParametersViewController.h"
 
-#define ActionsDialogTagNumber 1000
-
 @implementation DriveListViewController
 
 - (id)init {
     self = [super init];
     if (self) {
         [self setTitle:@"Drives"];
-        _selectedItems = [NSMutableArray array];
         _currentDriveAction = DriveActionNone;
         _sortBarButton = [[UIBarButtonItem alloc] 
                                 initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
@@ -96,7 +93,7 @@
 
 - (void)chooseAction:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));
-    int selected = [_selectedItems count];
+    int selected = [[self selectedItems] count];
       
     UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
                                                         delegate:self
@@ -134,6 +131,12 @@
     }
 }
 
+- (NSArray *)operationItemActionsForSelectedOperationItems {
+    // DUMMY!!!
+    return [NSArray arrayWithObjects:@"Set Drive(s) Offline", @"Set Drive(s) Online", nil];
+}
+
+
 #pragma mark - ActionPropertiesViewControllerDelegate
 
 - (void)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController
@@ -169,7 +172,7 @@
          _currentDriveAction = buttonIndex;
         if (_currentDriveAction == DriveActionSetOffline 
             || _currentDriveAction == DriveActionSetOnline) { // online / offline
-           [self dialogOKCancelActionWithTitle:@"Proceed with action?"];
+           [self dialogOKCancelWithTitle:@"Proceed with action?"];
         } else { // TestDialogs
             if ([actionSheet cancelButtonIndex] != buttonIndex) {
                 NSArray *arr = [[NSArray alloc] 
@@ -194,17 +197,17 @@
             }
         }
     } else if (buttonIndex == 0) { // OK!
-        for (Drive *drive in _selectedItems) {
+        for (Drive *drive in [self selectedItems]) {
             if (_currentDriveAction == DriveActionSetOffline) {
                 [drive setOnline:NO];
             }else if (_currentDriveAction == DriveActionSetOnline) {
                 [drive setOnline:YES];
             }
         }
-        if ([_selectedItems count] > 0) {
-            [[self tableView]reloadData];
-        }
-        [_selectedItems removeAllObjects];
+//        if ([[self selectedItems] count] > 0) {
+//            [[self tableView]reloadData];
+//        }
+//        [[self selectedItems] removeAllObjects];
     }
 }
 
@@ -212,8 +215,7 @@
 
 - (OperationItem *)operationsViewController:(UIViewController *)viewController 
              operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
-     Drive *detail = [_sourceItems objectAtIndex:[indexPath row]];
-    return detail;
+     return [_sourceItems objectAtIndex:[indexPath row]];
 }
 
 #pragma mark - TableView
@@ -227,15 +229,18 @@
     Drive *selectedDrive = [_sourceItems objectAtIndex:indexPath.row];
     
     if ([cell accessoryType] == UITableViewCellAccessoryCheckmark) {
-        [_selectedItems removeObject:selectedDrive];
+        [[self selectedItems] removeObject:selectedDrive];
         [cell setAccessoryType:UITableViewCellAccessoryNone];
     }else {
-        [_selectedItems addObject:selectedDrive];
+        [[self selectedItems] addObject:selectedDrive];
         [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     }
 
     // Update status bar
-    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [_sourceItems count], [_selectedItems count]]];
+    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [_sourceItems count], [[self selectedItems] count]]];
+
+    NSArray *actions = [self operationItemActionsForSelectedOperationItems];
+    [self enableActionButton:([actions count] > 0)];
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
@@ -286,7 +291,7 @@
     [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
 
     
-    if ([_selectedItems containsObject:drive]) {
+    if ([[self selectedItems] containsObject:drive]) {
         [cell setAccessoryType:UITableViewCellAccessoryCheckmark];    
     } else {
         [cell setAccessoryType:UITableViewCellAccessoryNone];    

@@ -17,4 +17,8 @@
 // should be alway first position (0) if negativ, default value "not set"
 @property (nonatomic) NSInteger defaultValueIndex;
 @property (nonatomic, strong) NSMutableArray *possibleValues;
+@property (nonatomic) SoftwareVersionRange availableVersionRange;
+
+- (id)initWithVersionRange:(SoftwareVersionRange)versionRange;
+
 @end

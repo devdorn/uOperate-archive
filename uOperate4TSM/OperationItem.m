@@ -37,7 +37,7 @@
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
 }
 
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems {
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSUInteger)version {
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
     return [NSArray array];

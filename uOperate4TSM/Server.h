@@ -26,7 +26,7 @@ typedef enum {
 @property (nonatomic, copy) NSString *hostName;
 @property (nonatomic, copy) NSArray *roles;
 @property (nonatomic) ServerStatus status;
-
+@property (nonatomic) NSUInteger version;
 
 + (NSString *)serverRoleToString:(ServerRole)serverRole;
 

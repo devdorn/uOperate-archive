@@ -11,6 +11,8 @@
 #import "Library.h"
 #import "Default1Cell.h"
 #import "KeyLabelValue.h"
+#import "OperationItemAction.h"
+#import "Server.h"
 
 @implementation LibraryListViewController
 
@@ -79,16 +81,30 @@
                                          tableFrame.size.height)];
 }
 
+- (NSArray *)operationItemActionsForSelectedOperationItems {
+    Library *lib = [_sourceItems objectAtIndex:[[[self tableView] indexPathForSelectedRow] row]];
+    NSArray *result = [Library operationItemActionsForOperationItems:[NSArray arrayWithObject:lib] 
+                        andVersion:[[self currentServer]version]];
+    return result;
+}
+
 #pragma mark - OperationsViewControllerDataSource
 
 - (OperationItem *)operationsViewController:(UIViewController *)viewController 
                operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
-    Library *detail = [_sourceItems objectAtIndex:[indexPath row]];
-    return detail;
+    return [_sourceItems objectAtIndex:[indexPath row]];
 }
 
-
 #pragma mark - TableView
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+//    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+//    Library *selectedLibrary = [_sourceItems objectAtIndex:indexPath.row];
+    
+    NSArray *actions = [self operationItemActionsForSelectedOperationItems];
+    [self enableActionButton:([actions count] > 0)];
+}
+
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [_sourceItems count];
@@ -98,33 +114,9 @@
     Default1Cell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     [cell setController:self];
     [cell setTableView:tableView];
+    [cell setHideAdditionalInfoLabel:YES];
     
     Library *library = [_sourceItems objectAtIndex:[indexPath row]];
-    
-    // DUMMY!!
-    if (indexPath.row % 2 == 0) {
-        int num = rand();
-        if (num % 2 == 0) {
-            [[cell additionalInfoLabel] setText:@"waiting..."];
-            [[cell additionalInfoLabel] setTextColor:[UIColor yellowColor]];
-            [[cell additionalInfoLabel] setShadowColor:[UIColor grayColor]];
-            [[cell additionalInfoLabel] setShadowOffset:CGSizeMake(0.2, 0.2)];
-        } else {
-            [[cell additionalInfoLabel] setText:@"running..."];
-            [[cell additionalInfoLabel] setTextColor:[UIColor greenColor]];
-            [[cell additionalInfoLabel] setShadowColor:[UIColor grayColor]];
-            [[cell additionalInfoLabel] setShadowOffset:CGSizeMake(0.2, 0.2)];
-        }
-    } else {
-        [[cell additionalInfoLabel] setText:@""];
-    }
-    
-    if ([[[cell additionalInfoLabel]text]length] > 0) {
-        [cell setHideAdditionalInfoLabel:NO];
-    }else {
-        [cell setHideAdditionalInfoLabel:YES];
-    }
-    
     [[cell headlineLabel]setText:[library libraryName]];
     
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:[library libraryType], [library primaryLibMgr], [library externalMgr], nil];

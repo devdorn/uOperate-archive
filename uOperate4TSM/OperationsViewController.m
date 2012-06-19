@@ -9,6 +9,7 @@
 #import "OperationsViewController.h"
 #import "Default1Cell.h"
 #import "OperationItemDetailViewController.h"
+#import "OperationItemAction.h"
 
 @implementation OperationsViewController
 
@@ -19,10 +20,12 @@
 @synthesize toolbarView = _toolbarView;
 @synthesize toolbarViewLabel = _toolbarViewLabel;
 @synthesize infoPopover = _infoPopover;
+@synthesize selectedItems = _selectedItems;
 
 - (id)init {
     self = [super init];
     if (self) {
+         _selectedItems = [NSMutableArray array];
         // refresh Button
         [self setRefreshButton:[[UIBarButtonItem alloc] 
                                 initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
@@ -35,6 +38,8 @@
                                initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
                                target:self 
                                action:@selector(chooseAction:)]];
+        
+        [self enableActionButton:NO];
         
         // center View
         [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
@@ -67,12 +72,11 @@
     return self;
 }
 
-- (void)chooseAction:(id)sender{
-    /*to override*/
-    [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+- (void)enableActionButton:(BOOL)enable {
+    [[self actionButton] setEnabled:enable];
 }
-- (void)refreshData:(id)sender{ 
+
+- (void)refreshData:(id)sender { 
     /*to override*/
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
@@ -153,8 +157,37 @@
     }
 }
 
+- (NSArray *)operationItemActionsForSelectedOperationItems {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+    return [NSArray array];
+}
 
-- (void)dialogOKCancelActionWithTitle:(NSString *)title {
+- (void)chooseAction:(id)sender {
+    UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
+                                                             delegate:self
+                                                    cancelButtonTitle:nil
+                                               destructiveButtonTitle:nil
+                                                    otherButtonTitles:nil];
+    
+    [actionSheet setTag:ActionsDialogTagNumber];
+    [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+    NSArray *actions = [self operationItemActionsForSelectedOperationItems];
+    for (OperationItemAction *action in actions) {
+        [actionSheet addButtonWithTitle:[action titel]];
+    }
+        
+    [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", "Cancel")];
+    [actionSheet setCancelButtonIndex:[actions count]];
+
+    
+    if ([actionSheet numberOfButtons] > 0) {
+        [actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
+    }
+}
+
+
+- (void)dialogOKCancelWithTitle:(NSString *)title {
     // TODO: not optimal!!
     // Maybe we can build our own OK/Cancel Dialog View?
     

@@ -99,11 +99,12 @@
 }
 
 // TBD!!
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItem {
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems 
+                                        andVersion:(NSUInteger)version {
     NSMutableArray *result = [NSMutableArray array];
     
     // libray Actions can only performed on one library at the time
-    Library *currentItem = (Library *)operationItem;
+    Library *currentItem = (Library *) [operationItems objectAtIndex:0];
     OperationItemAction *action;
     
     // TBD: Get possible actions, parameter and values from plist. 
@@ -117,11 +118,10 @@
         // Action
         action = [[OperationItemAction alloc] init];
         [action setOperationItems:[NSMutableArray arrayWithObject:currentItem]];
-        [action setName:@"AUDIT LIBary"];
+        [action setName:@"AUDIT LIBrary"];
         [action setTitel:@"audit library"];
         
-        NSMutableArray *parameterList = [[NSMutableArray alloc] init];
-        [action setParameters:parameterList];
+        [action setParameters:[[NSMutableArray alloc] init]];
 
         // Parameters
         OperationItemActionParameter *parmeter;
@@ -131,21 +131,26 @@
 
         // Values
         OperationItemActionParameterValue *value;
+        
+        // Dummy
+        SoftwareVersionRange versionRange = makeSoftwareVersionRange(5,7);
 
         NSMutableArray *possibleValues = [[NSMutableArray alloc] initWithObjects:
                                 [[OperationItemActionParameterValue alloc] 
-                                 initWithType:OperationItemActionParameterValueTypeList 
+                                 initForVersionRange:versionRange withType:OperationItemActionParameterValueTypeList 
                                  andValue:@"Yes"], 
                                  [[OperationItemActionParameterValue alloc] 
-                                  initWithType:OperationItemActionParameterValueTypeList 
+                                 initForVersionRange:versionRange withType:OperationItemActionParameterValueTypeList 
                                   andValue:@"Barcode"], 
                                   nil];
-        value = [[OperationItemActionParameterValue alloc] initWithType:OperationItemActionParameterValueTypeList andValue:@"Yes"];
-        [parmeter setValue:value];
         [parmeter setPossibleValues:possibleValues];
         
-        [parameterList addObject:parmeter];
-     
+        value = [[OperationItemActionParameterValue alloc] initForVersionRange:versionRange withType:OperationItemActionParameterValueTypeList andValue:@"Yes"];
+        [parmeter setValue:value];
+
+        [[action parameters] addObject:parmeter];
+
+        [result addObject:action];
     }
     
     return result;
