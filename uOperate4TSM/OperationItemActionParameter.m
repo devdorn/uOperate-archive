@@ -15,4 +15,12 @@
 @synthesize possibleValues = _possibleValues;
 @synthesize value = _value;
 
+- (id)init {
+    self = [super init];
+    if (self) {
+        _defaultValueIndex  = 0;
+    }
+    return self;
+}
+
 @end

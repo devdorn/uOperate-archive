@@ -17,7 +17,7 @@
 
 @protocol OperationsViewControllerDataSource <NSObject>
 
-- (id<OperationItem>)operationsViewController:(UIViewController *)viewController 
+- (OperationItem *)operationsViewController:(UIViewController *)viewController 
              operationItemForRowAtIndexPath:(NSIndexPath *)indexPath;
 
 - (void)refreshData:(id)sender;

@@ -8,12 +8,15 @@
 
 #import <Foundation/Foundation.h>
 
+@class OperationItem;
+
 @interface OperationItemAction : NSObject
 
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, copy) NSString *titel;
-@property (nonatomic, copy) NSString *rawCommand;
-@property (nonatomic, getter = isMultiple) BOOL multiple;
-@property (nonatomic, strong) NSMutableArray *actionParameter;
+@property (nonatomic, strong) NSMutableArray *parameters;
+@property (nonatomic, strong) NSMutableArray *operationItems;
+
+- (NSString*)executionCommand;
 
 @end

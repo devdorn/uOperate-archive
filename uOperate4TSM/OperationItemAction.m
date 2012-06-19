@@ -10,10 +10,16 @@
 
 @implementation OperationItemAction
 
-@synthesize actionParameter = _actionParameter;
-@synthesize multiple = _multiple;
+@synthesize parameters = _parameters;
 @synthesize name = _name;
-@synthesize rawCommand = _rawCommand;
 @synthesize titel = _titel;
+@synthesize operationItems = _operationItems;
+
+- (NSString*)executionCommand {
+    // TBD!
+    return [NSString stringWithFormat:@"%@ %@", 
+            [self name], 
+            ([_operationItems count] > 1) ? @"" : [[_operationItems objectAtIndex:0] title]];
+}
 
 @end

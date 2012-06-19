@@ -13,4 +13,15 @@
 @synthesize type = _type;
 @synthesize value = _value;
 
+- (id)initWithType:(OperationItemActionParameterValueType)type andValue:(id)value {
+    self = [super init];
+    
+    if (self) {
+        _type = type;
+        _value = value;
+    }
+    
+    return self;
+}
+
 @end

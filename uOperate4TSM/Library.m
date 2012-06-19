@@ -9,6 +9,10 @@
 #import "Library.h"
 #import "KeyLabelValue.h"
 
+#import "OperationItemAction.h"
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
+
 @implementation Library
 
 @synthesize acsId = _acsId;
@@ -99,7 +103,50 @@
     NSMutableArray *result = [NSMutableArray array];
     
     // libray Actions can only performed on one library at the time
+    Library *currentItem = (Library *)operationItem;
+    OperationItemAction *action;
     
+    // TBD: Get possible actions, parameter and values from plist. 
+    // Only runtime validation / checks at this point
+    
+    // Audit
+    if ([Common string:currentItem.libraryType isEqualToString:@"SCSI"]
+        || [Common string:currentItem.libraryType isEqualToString:@"349X"]
+        || [Common string:currentItem.libraryType isEqualToString:@"ACSLS"]) {
+        
+        // Action
+        action = [[OperationItemAction alloc] init];
+        [action setOperationItems:[NSMutableArray arrayWithObject:currentItem]];
+        [action setName:@"AUDIT LIBary"];
+        [action setTitel:@"audit library"];
+        
+        NSMutableArray *parameterList = [[NSMutableArray alloc] init];
+        [action setParameters:parameterList];
+
+        // Parameters
+        OperationItemActionParameter *parmeter;
+
+        parmeter = [[OperationItemActionParameter alloc] init];
+        [parmeter setName:@"CHECKLabel"];
+
+        // Values
+        OperationItemActionParameterValue *value;
+
+        NSMutableArray *possibleValues = [[NSMutableArray alloc] initWithObjects:
+                                [[OperationItemActionParameterValue alloc] 
+                                 initWithType:OperationItemActionParameterValueTypeList 
+                                 andValue:@"Yes"], 
+                                 [[OperationItemActionParameterValue alloc] 
+                                  initWithType:OperationItemActionParameterValueTypeList 
+                                  andValue:@"Barcode"], 
+                                  nil];
+        value = [[OperationItemActionParameterValue alloc] initWithType:OperationItemActionParameterValueTypeList andValue:@"Yes"];
+        [parmeter setValue:value];
+        [parmeter setPossibleValues:possibleValues];
+        
+        [parameterList addObject:parmeter];
+     
+    }
     
     return result;
 }

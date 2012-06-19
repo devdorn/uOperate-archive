@@ -118,6 +118,10 @@
     return ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad);
 }
 
++ (BOOL)string:(NSString *)firstString isEqualToString:(NSString *)secondString {
+    return ([[firstString lowercaseString] isEqualToString:[secondString lowercaseString]]);
+}
+
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor) {
     CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();

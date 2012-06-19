@@ -210,7 +210,7 @@
 
 #pragma mark - OperationsViewControllerDataSource
 
-- (id<OperationItem>)operationsViewController:(UIViewController *)viewController 
+- (OperationItem *)operationsViewController:(UIViewController *)viewController 
              operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
      Drive *detail = [_sourceItems objectAtIndex:[indexPath row]];
     return detail;

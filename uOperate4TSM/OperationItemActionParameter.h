@@ -7,13 +7,14 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItemActionParameterValue.h"
+
+@class OperationItemActionParameterValue;
 
 @interface OperationItemActionParameter : NSObject
 
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, strong) OperationItemActionParameterValue *value;
-// should be alway first position (0) if negativ, no default value
+// should be alway first position (0) if negativ, default value "not set"
 @property (nonatomic) NSInteger defaultValueIndex;
 @property (nonatomic, strong) NSMutableArray *possibleValues;
 @end

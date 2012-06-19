@@ -185,7 +185,7 @@
 
 #pragma mark - OperationsViewControllerDataSource
 
-- (id<OperationItem>)operationsViewController:(UIViewController *)viewController 
+- (OperationItem *)operationsViewController:(UIViewController *)viewController 
              operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];

@@ -76,7 +76,9 @@
         Library *library = [[Library alloc] init];
         // list
         [library setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
-        [library setLibraryType:[self stringWithString:@"Library Typ" andCounter:20 * i]];
+        if (i % 2 == 0) {
+            [library setLibraryType:@"SCSI"];
+        }
         [library setPrimaryLibMgr:[self stringWithString:@"Primary Mgr" andCounter:40 * i]];
         [library setExternalMgr:[self stringWithString:@"External Mgr" andCounter:30 * i]];
         [library setLibrarySerial:[self stringWithString:@"Library Serial" andCounter:50 * i]];
