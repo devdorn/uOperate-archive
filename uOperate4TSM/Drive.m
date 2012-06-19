@@ -120,4 +120,10 @@
     return result;
 }
 
+// TBD!!
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItem {
+    NSMutableArray *result = [NSMutableArray array];
+    return result;
+}
+
 @end

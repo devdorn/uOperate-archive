@@ -7,15 +7,15 @@
 //
 
 #import "BaseViewController.h"
-#import "OperationItemDetail.h"
+#import "OperationItem.h"
 
 @interface OperationItemDetailViewController : BaseViewController<UIScrollViewDelegate>
 {
     UIScrollView *_scrollView;
     CGRect _frame;
-    id<OperationItemDetail> _detailObject;
+    id<OperationItem> _detailObject;
 }
 
-- (id)initWithDetailObject:(id<OperationItemDetail>)detailObject andFrame:(CGRect)frame;
+- (id)initWithDetailObject:(id<OperationItem>)detailObject andFrame:(CGRect)frame;
 
 @end

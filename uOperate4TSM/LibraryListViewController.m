@@ -81,8 +81,8 @@
 
 #pragma mark - OperationsViewControllerDataSource
 
-- (id<OperationItemDetail>)operationsViewController:(UIViewController *)viewController 
-               operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath {
+- (id<OperationItem>)operationsViewController:(UIViewController *)viewController 
+               operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
     Library *detail = [_sourceItems objectAtIndex:[indexPath row]];
     return detail;
 }

@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItemDetail.h"
+#import "OperationItem.h"
 
-@interface Library : NSObject<OperationItemDetail>
+@interface Library : NSObject<OperationItem>
 
 @property (nonatomic, copy) NSString *libraryName;
 @property (nonatomic, copy) NSString *libraryType;

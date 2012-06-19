@@ -71,7 +71,7 @@
 		01ABBFE21576586700FDD481 /* KeyLabelValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ABBFE11576586700FDD481 /* KeyLabelValue.m */; };
 		01B056FC158E188C00837375 /* Library.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FB158E188C00837375 /* Library.m */; };
 		01B05700158E1FD400837375 /* LibraryListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FF158E1FD400837375 /* LibraryListViewController.m */; };
-		01B05707158E2C1600837375 /* OperationItemDetail.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B05706158E2C1600837375 /* OperationItemDetail.m */; };
+		01B05707158E2C1600837375 /* OperationItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B05706158E2C1600837375 /* OperationItem.m */; };
 		01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
 		01BBAAA6156646BD007C0154 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
 		01BBAAA8156646BD007C0154 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA7156646BD007C0154 /* CoreGraphics.framework */; };
@@ -111,7 +111,7 @@
 		01157E661575078900253664 /* StatusPanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StatusPanelViewController.m; sourceTree = "<group>"; };
 		01157E6D15751BB300253664 /* OperationItemDetailViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemDetailViewController.h; sourceTree = "<group>"; };
 		01157E6E15751BB300253664 /* OperationItemDetailViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemDetailViewController.m; sourceTree = "<group>"; };
-		01157E7015751DF600253664 /* OperationItemDetail.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OperationItemDetail.h; sourceTree = "<group>"; };
+		01157E7015751DF600253664 /* OperationItem.h */ = {isa = PBXFileReference; path = OperationItem.h; sourceTree = "<group>"; };
 		01157E7115754DB300253664 /* LabelValueView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LabelValueView.h; sourceTree = "<group>"; };
 		01157E7215754DB300253664 /* LabelValueView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LabelValueView.m; sourceTree = "<group>"; };
 		013327BB157BB736000B9C36 /* Dummy_iPad.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = Dummy_iPad.xib; sourceTree = "<group>"; };
@@ -187,7 +187,7 @@
 		01B056FB158E188C00837375 /* Library.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Library.m; sourceTree = "<group>"; };
 		01B056FE158E1FD400837375 /* LibraryListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LibraryListViewController.h; sourceTree = "<group>"; };
 		01B056FF158E1FD400837375 /* LibraryListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LibraryListViewController.m; sourceTree = "<group>"; };
-		01B05706158E2C1600837375 /* OperationItemDetail.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemDetail.m; sourceTree = "<group>"; };
+		01B05706158E2C1600837375 /* OperationItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItem.m; sourceTree = "<group>"; };
 		01BBAA9F156646BD007C0154 /* uOperate4TSM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = uOperate4TSM.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		01BBAAA3156646BD007C0154 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		01BBAAA5156646BD007C0154 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -377,8 +377,8 @@
 				0136C862156B92B20085118A /* Drive.m */,
 				01B056FA158E188C00837375 /* Library.h */,
 				01B056FB158E188C00837375 /* Library.m */,
-				01157E7015751DF600253664 /* OperationItemDetail.h */,
-				01B05706158E2C1600837375 /* OperationItemDetail.m */,
+				01157E7015751DF600253664 /* OperationItem.h */,
+				01B05706158E2C1600837375 /* OperationItem.m */,
 			);
 			name = OperationItems;
 			sourceTree = "<group>";
@@ -725,7 +725,7 @@
 				01A6E5C7158A0D7C002FB79B /* BasePanelViewController.m in Sources */,
 				01B056FC158E188C00837375 /* Library.m in Sources */,
 				01B05700158E1FD400837375 /* LibraryListViewController.m in Sources */,
-				01B05707158E2C1600837375 /* OperationItemDetail.m in Sources */,
+				01B05707158E2C1600837375 /* OperationItem.m in Sources */,
 				013B927C158F641500F43568 /* OperationItemAction.m in Sources */,
 				013B927F158F649400F43568 /* OperationItemActionParameter.m in Sources */,
 				013B9283158F64E900F43568 /* OperationItemActionParameterValue.m in Sources */,

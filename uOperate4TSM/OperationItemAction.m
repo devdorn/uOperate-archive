@@ -14,5 +14,6 @@
 @synthesize multiple = _multiple;
 @synthesize name = _name;
 @synthesize rawCommand = _rawCommand;
+@synthesize titel = _titel;
 
 @end

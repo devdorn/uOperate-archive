@@ -121,7 +121,7 @@
 
 - (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath {
     // get the item for the index path
-    OperationItemDetail *detail = [self operationsViewController:self operationsDetailForRowAtIndexPath:indexPath];
+    OperationItem *detail = [self operationsViewController:self operationItemForRowAtIndexPath:indexPath];
     
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 400) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
@@ -185,8 +185,8 @@
 
 #pragma mark - OperationsViewControllerDataSource
 
-- (id<OperationItemDetail>)operationsViewController:(UIViewController *)viewController 
-             operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath {
+- (id<OperationItem>)operationsViewController:(UIViewController *)viewController 
+             operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
     return nil;

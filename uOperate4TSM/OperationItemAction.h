@@ -11,10 +11,9 @@
 @interface OperationItemAction : NSObject
 
 @property (nonatomic, copy) NSString *name;
+@property (nonatomic, copy) NSString *titel;
 @property (nonatomic, copy) NSString *rawCommand;
 @property (nonatomic, getter = isMultiple) BOOL multiple;
 @property (nonatomic, strong) NSMutableArray *actionParameter;
-
-
 
 @end

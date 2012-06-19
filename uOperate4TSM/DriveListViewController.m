@@ -10,7 +10,7 @@
 #import "OperationalStore.h"
 #import "Default1Cell.h"
 #import "Drive.h"
-#import "OperationItemDetail.h"
+#import "OperationItem.h"
 #import "SortView.h"
 #import "KeyLabelValue.h"
 
@@ -210,8 +210,8 @@
 
 #pragma mark - OperationsViewControllerDataSource
 
-- (id<OperationItemDetail>)operationsViewController:(UIViewController *)viewController 
-             operationsDetailForRowAtIndexPath:(NSIndexPath *)indexPath {
+- (id<OperationItem>)operationsViewController:(UIViewController *)viewController 
+             operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
      Drive *detail = [_sourceItems objectAtIndex:[indexPath row]];
     return detail;
 }

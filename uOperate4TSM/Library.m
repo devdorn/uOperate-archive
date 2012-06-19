@@ -94,5 +94,15 @@
     return result;
 }
 
+// TBD!!
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItem {
+    NSMutableArray *result = [NSMutableArray array];
+    
+    // libray Actions can only performed on one library at the time
+    
+    
+    return result;
+}
+
 
 @end
