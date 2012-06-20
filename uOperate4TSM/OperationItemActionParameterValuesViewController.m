@@ -110,7 +110,7 @@
     if (_hasDefaultSection && indexPath.section == 0) {
         cell.textLabel.text = NSLocalizedString(@"not set", @"Default value if not required");
         // Default (nil) Value select
-        if (![paramValue value]) {
+        if (![[self operationItemActionParameter] parameterValue]) {
             [self setCheckedItem:indexPath];
         }
     } else {

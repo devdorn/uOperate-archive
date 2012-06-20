@@ -170,7 +170,7 @@
     
     if ([cellType isEqualToString:kStaticParameterListWithDefault]) {
         cell.textLabel.text = [param name];
-        cell.detailTextLabel.text = [[param parameterValue]value];
+        cell.detailTextLabel.text = ([[param parameterValue] value]) ?: NSLocalizedString(@"not set", @"Default value if not required");
     }
     
     return cell;
