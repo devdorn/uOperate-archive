@@ -244,7 +244,9 @@
                                 (self.frame.origin.y + self.frame.size.height) * -1, 
                                 self.frame.size.width, self.frame.size.height);
         [[NSNotificationCenter defaultCenter] removeObserver:self];
-        [[self delegate] sortView:self didHide:YES];
+        if ([self delegate]) {
+            [[self delegate] sortView:self didHide:YES];
+        }
     } else {
         [super setHidden:NO];
         self.frame = _maxFrame;
@@ -254,8 +256,10 @@
                                                  selector:@selector(tapOut:) 
                                                      name:NOTIFICATION_GLOBAL_TAP
                                                    object:self.window];
-        
-        [[self delegate] sortView:self didShowWithRect:self.frame];
+
+        if ([self delegate]) {
+            [[self delegate] sortView:self didShowWithRect:self.frame];
+        }
 //        XLog(@"frame with %f, height %f", self.frame.size.width, self.frame.size.height);
      }
 }

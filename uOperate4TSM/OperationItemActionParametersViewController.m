@@ -18,7 +18,7 @@
 @synthesize operationItemAction = _operationItemAction;
 
 - (id)initWithOperationItemAction:(OperationItemAction *)operationItemAction {
-    self = [self init];
+    self = [self initWithStyle:UITableViewStyleGrouped];
     if (self) {
         [self setOperationItemAction:operationItemAction];
         [self setTitle:[[self operationItemAction] title]];
@@ -32,8 +32,8 @@
     return self;
 }
 
-- (id)init {
-    self = [super init];
+- (id)initWithStyle:(UITableViewStyle)style {
+    self = [super initWithStyle:style];
     if (self) {
         _cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel 
                                                                       target:self 
@@ -54,6 +54,11 @@
     return self;
 }
 
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    [self removeObserver:self forKeyPath:kObserverKeyPath];
+}
+
 - (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change context:(void *)context {
     XLog(@"%@", NSStringFromSelector(_cmd));
     //XLog(@"it changed form %@ to %@", [change objectForKey:NSKeyValueChangeOldKey], [change objectForKey:NSKeyValueChangeNewKey]);
@@ -72,13 +77,15 @@
 }
 
 - (void)cancel:(id)sender {
-    if ([self delegate]) {
+    if ([self delegate] 
+        && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]) {
         [[self delegate] operationItemActionParametersViewController:self didChangeOperationItemActionParametersOfOperationItemAction:nil];
     }
 }
 
 - (void)done:(id)sender {
-    if ([self delegate]) {
+    if ([self delegate]
+        && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]) {
         [[self delegate] operationItemActionParametersViewController:self didChangeOperationItemActionParametersOfOperationItemAction:[self operationItemAction]];
     }
 }
@@ -130,6 +137,7 @@
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
 		cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 	}
+    
     return cell;
 }
 
@@ -137,6 +145,10 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     return [[[[self operationItemAction] operationItems] objectAtIndex:0] title];
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
+    return [NSString stringWithFormat:@"Command to be executed:\n%@", [[self operationItemAction] name]];
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -164,7 +176,10 @@
     return cell;
 }
 
-
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    
+    [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+}
 
 
 //- (void)loadView {

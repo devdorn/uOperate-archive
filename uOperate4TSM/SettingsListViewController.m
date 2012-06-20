@@ -11,7 +11,7 @@
 @implementation SettingsListViewController
 
 - (id)initWithStyle:(UITableViewStyle)style {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
+//    XLog(@"%@", NSStringFromSelector(_cmd));    
     self = [super initWithStyle:style];
     if (self) {
         [self setTitle:@"Settings"];

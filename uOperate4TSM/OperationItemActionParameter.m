@@ -16,6 +16,7 @@
 @synthesize parameterValue = _parameterValue;
 @synthesize availableVersionRange = _availableVersionRange;
 @synthesize type = _type;
+@synthesize required = _required;
 
 - (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange {
     self = [super init];
@@ -23,6 +24,7 @@
         _type = type;
         _defaultValueIndex  = 0;
         _availableVersionRange = versionRange;
+        _required = NO;
     }
     return self;
 }

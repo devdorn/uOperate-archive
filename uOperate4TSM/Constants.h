@@ -16,10 +16,10 @@
 #define DEFAULT_MARGIN_TOP		20.0
 #define DEFAULT_MARGIN_BOTTOM   20.0
 
-// GUI
+// UI
 #define DEFAULT_TEXT_COLOR [UIColor blackColor]
-#define DEFAULT_TEXT_BOLD_FONT [UIFont boldSystemFontOfSize:12.]
-#define DEFAULT_TEXT_FONT [UIFont systemFontOfSize:12.]
+#define DEFAULT_LABEL_BOLD_FONT [UIFont boldSystemFontOfSize:[UIFont labelFontSize]]
+#define DEFAULT_LABEL_FONT [UIFont systemFontOfSize:[UIFont labelFontSize]]
 
 #define DEFAULT_TAB_BAR_HEIGHT 49.0f
 #define DEFAULT_NAVIGATION_BAR_HEIGHT 44.0f
