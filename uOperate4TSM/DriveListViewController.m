@@ -204,10 +204,9 @@
                 [drive setOnline:YES];
             }
         }
-//        if ([[self selectedItems] count] > 0) {
-//            [[self tableView]reloadData];
-//        }
-//        [[self selectedItems] removeAllObjects];
+        if ([[self selectedItems] count] > 0) {
+            [[self tableView]reloadData];
+        }
     }
 }
 
