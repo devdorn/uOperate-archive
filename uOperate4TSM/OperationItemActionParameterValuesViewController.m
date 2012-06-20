@@ -78,12 +78,10 @@
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
     NSString *footerText = nil;
 
-    if (_hasDefaultSection) {
-        if (section == 0) {
-            footerText = @"By selecting no set, the parameter will be ignored within the command to be executed.";
-        } else {
-            footerText = [NSString stringWithFormat:@"Parameter %@ as used", [[self operationItemActionParameter] name]];
-        }
+    if (_hasDefaultSection && section == 0) {
+        footerText = @"By selecting no set, the parameter will be ignored within the command to be executed.";
+    } else {
+        footerText = [NSString stringWithFormat:@"Parameter %@ as used", [[self operationItemActionParameter] name]];
     }
     
     return footerText;

@@ -132,6 +132,7 @@
 
         parmeter = [[OperationItemActionParameter alloc] initWithType:kStaticParameterListWithDefault andVersionRange:versionRange];
         [parmeter setName:@"CHECKLabel"];
+        //[parmeter setRequired:YES];
 
         // Values
         OperationItemActionParameterValue *value;
