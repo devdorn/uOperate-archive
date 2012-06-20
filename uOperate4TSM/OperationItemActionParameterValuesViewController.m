@@ -147,12 +147,12 @@
     OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
 
     if (![paramValue isEqual:[[self operationItemActionParameter] parameterValue]]) {
+        [[self operationItemActionParameter] setParameterValue:paramValue];
         [self valueChanged];
     }
 
     // uncheck > back to default (if any)
     if ([indexPath isEqual:[self checkedItem]]) {
-        
         if ([paramValue isRequired] || [paramValue isDefaultValue]) {
             // do nothing
             return;
@@ -162,6 +162,7 @@
                 NSIndexPath *path = [NSIndexPath indexPathForRow:0 inSection:0]; 
                 [self selectCellAtIndexPath:path];
                 [[self tableView] deselectRowAtIndexPath:indexPath animated:YES];
+                [[self operationItemActionParameter] setParameterValue:nil];
                 [self valueChanged];
                 return;
             }

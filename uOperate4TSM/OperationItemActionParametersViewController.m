@@ -145,6 +145,7 @@
 
 - (void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     XLog(@"changed value");
+    [[self tableView] reloadData];
 }
 
 #pragma mark - TableViewDelegate
