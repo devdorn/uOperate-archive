@@ -108,10 +108,14 @@
 - (void)loadView {
     [super loadView];
     
-//    CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
-//    
-//    self.view = [[UIView alloc]initWithFrame:frame];
-    [[self view] setBackgroundColor:[UIColor lightGrayColor]];
+    // for whatever reason, on iPhone the view is missing 20px!!
+    // XLog(@"Framesize: %@", NSStringFromCGRect(self.view.frame));
+    // {{0, 20}, {320, 460}}
+    if (!Common.isIPad) {
+        [[self view] setFrame:CGRectMake(0, 0, 320, 480)]; 
+    }
+    
+    [[self view] setBackgroundColor:[UIColor redColor]];
     
     self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:UITableViewStylePlain];
     

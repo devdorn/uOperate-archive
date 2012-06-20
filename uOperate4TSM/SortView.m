@@ -39,8 +39,8 @@
         _currentSortDirection = sortDirection;
         _currenItemIndex = index;
         
-        self.backgroundColor = [UIColor clearColor];
-        self.autoresizingMask = UIViewAutoresizingFlexibleWidth;
+        [self setBackgroundColor:[UIColor clearColor]];
+        [self setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
         [self setHidden:YES];
     }
     return self;
@@ -68,7 +68,6 @@
     }
 }
 
-
 - (void)saveSort {
 //    XLog(@"%@", NSStringFromSelector(_cmd));     
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
@@ -85,7 +84,7 @@
     
     if (lastKeyLabelValueKey) {
         _currenItemIndex = [_sortItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-            XLog(@"Searching index= %d", idx);
+//            XLog(@"Searching index= %d", idx);
             if ([obj class] == [KeyLabelValue class]) {
                 if ([[(KeyLabelValue *)obj key] isEqual:(NSString *)lastKeyLabelValueKey]) {
                     *stop = YES;
@@ -187,7 +186,7 @@
 }
 
 - (void)triggerSortWithCurrentValues {
-    XLog(@"%@", NSStringFromSelector(_cmd));
+//    XLog(@"%@", NSStringFromSelector(_cmd));
 
     [self restoreSavedSort];
     
@@ -217,7 +216,7 @@
     
 //    XLog(@"%@", NSStringFromSelector(_cmd));   
 
-    if (hidden && !_hideInProgress) {
+    if (!_hideInProgress) {
         _hideInProgress = YES;
     }
 
@@ -292,7 +291,7 @@
                             (id)[lightColor CGColor],
                             nil];
     [self setBackgroundLayer:gradientLayer];
-    
+
     // Sort Column Button Controls
     KeyLabelValue *firstItemText = [_sortItems objectAtIndex:_currenItemIndex];
     

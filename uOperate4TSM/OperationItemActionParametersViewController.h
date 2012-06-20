@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseViewController.h"
-#import "ActionParametersViewControllerDelegate.h"
+#import "OperationItemActionParametersViewControllerDelegate.h"
 
 @interface OperationItemActionParametersViewController : BaseViewController {
     UIBarButtonItem *_cancelButton;

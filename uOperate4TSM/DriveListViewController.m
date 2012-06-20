@@ -64,7 +64,7 @@
     KeyLabelValue *item = [_sortItems objectAtIndex:index];
     if (item) {
       //  XLog(@"Found: %@, sort by %@", [item label], [item key]);
-        [_sourceItems sortUsingDescriptors:[Drive sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
+        [[self sourceItems] sortUsingDescriptors:[Drive sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
 }
@@ -218,7 +218,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    Drive *selectedDrive = [_sourceItems objectAtIndex:indexPath.row];
+    Drive *selectedDrive = [[self sourceItems] objectAtIndex:indexPath.row];
     
     if ([cell accessoryType] == UITableViewCellAccessoryCheckmark) {
         [[self selectedItems] removeObject:selectedDrive];
@@ -229,7 +229,7 @@
     }
 
     // Update status bar
-    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [_sourceItems count], [[self selectedItems] count]]];
+    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]]];
 
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     [self enableActionButton:([actions count] > 0)];
@@ -244,7 +244,7 @@
     [cell setTableView:tableView];
     [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     
-    Drive *drive = [_sourceItems objectAtIndex:[indexPath row]];
+    Drive *drive = [[self sourceItems] objectAtIndex:[indexPath row]];
 
     UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [drive isOnline]]];
     [[cell rightImageView] setImage:statusImage];
@@ -290,15 +290,6 @@
     }
     
     return cell;
-}
-
-- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
-    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
-    
-    CGRect frame = [self returnSplitViewDetailFrameSizeFromUIViewController:self forInterfaceOrientation:self.interfaceOrientation];
-    
-    [_sortView setFrame:frame];
-    [_sortView adjustLayoutToInterfaceOrientation:fromInterfaceOrientation];
 }
 
 @end

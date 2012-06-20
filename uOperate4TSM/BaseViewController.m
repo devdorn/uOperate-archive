@@ -54,7 +54,7 @@
             frame = CGRectMake(0, 0, 768, 1004);
         }
     }	
-    XLog(@"Viewcontroller: %@ frame with %f, height %f", self.title, frame.size.width, frame.size.height);
+//    XLog(@"Viewcontroller: %@ frame with %f, height %f", self.title, frame.size.width, frame.size.height);
     return frame;
 }
 

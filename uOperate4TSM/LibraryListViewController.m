@@ -38,7 +38,7 @@
 }
 
 - (void)refreshData:(id)sender {
-    _sourceItems = [[OperationalStore sharedStore]fetchLibrariesForServer:[self currentServer]];
+    [self setSourceItems:[[OperationalStore sharedStore]fetchLibrariesForServer:[self currentServer]]];
     //trigger sort!
     [_sortView triggerSortWithCurrentValues];
 }
@@ -58,7 +58,7 @@
     KeyLabelValue *item = [_sortItems objectAtIndex:index];
     if (item) {
         //  XLog(@"Found: %@, sort by %@", [item label], [item key]);
-        [_sourceItems sortUsingDescriptors:[Library sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
+        [[self sourceItems] sortUsingDescriptors:[Library sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
 }
@@ -82,7 +82,7 @@
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
-    Library *lib = [_sourceItems objectAtIndex:[[[self tableView] indexPathForSelectedRow] row]];
+    Library *lib = [[self sourceItems] objectAtIndex:[[[self tableView] indexPathForSelectedRow] row]];
     NSArray *result = [Library operationItemActionsForOperationItems:[NSArray arrayWithObject:lib] 
                         andVersion:[[self currentServer]version]];
     return result;
@@ -127,19 +127,29 @@
     }
 }
 
+#pragma mark - OperationItemActionParametersViewControllerDelegate
+- (void)actionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController
+                   didChangeParameters:(NSArray *)parameters {
+    
+}
+
+- (BOOL)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController 
+canAcceptValuesOfActionsParameters:(NSArray *)parameters {
+    return YES;
+}
+
 #pragma mark - TableView
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
 //    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-//    Library *selectedLibrary = [_sourceItems objectAtIndex:indexPath.row];
+//    Library *selectedLibrary = [[self sourceItems] objectAtIndex:indexPath.row];
     
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     [self enableActionButton:([actions count] > 0)];
 }
 
-
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [_sourceItems count];
+    return [[self sourceItems] count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -148,7 +158,7 @@
     [cell setTableView:tableView];
     [cell setHideAdditionalInfoLabel:YES];
     
-    Library *library = [_sourceItems objectAtIndex:[indexPath row]];
+    Library *library = [[self sourceItems] objectAtIndex:[indexPath row]];
     [[cell headlineLabel]setText:[library libraryName]];
     
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:[library libraryType], [library primaryLibMgr], [library externalMgr], nil];
