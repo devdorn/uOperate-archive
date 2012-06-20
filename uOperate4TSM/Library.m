@@ -105,6 +105,7 @@
     
     // libray Actions can only performed on one library at the time
     Library *currentItem = (Library *) [operationItems objectAtIndex:0];
+    
     OperationItemAction *action;
     
     // TBD: Get possible actions, parameter and values from plist. 
@@ -115,38 +116,36 @@
         || [Common string:currentItem.libraryType isEqualToString:@"349X"]
         || [Common string:currentItem.libraryType isEqualToString:@"ACSLS"]) {
         
+        // Dummy
+        SoftwareVersionRange versionRange = makeSoftwareVersionRange(5,7);
+        
         // Action
         action = [[OperationItemAction alloc] init];
         [action setOperationItems:[NSMutableArray arrayWithObject:currentItem]];
         [action setName:@"AUDIT LIBrary"];
-        [action setTitel:@"audit library"];
+        [action setTitle:@"audit library"];
         
         [action setParameters:[[NSMutableArray alloc] init]];
 
         // Parameters
         OperationItemActionParameter *parmeter;
 
-        parmeter = [[OperationItemActionParameter alloc] init];
+        parmeter = [[OperationItemActionParameter alloc] initWithType:kListSelectParameter andVersionRange:versionRange];
         [parmeter setName:@"CHECKLabel"];
 
         // Values
         OperationItemActionParameterValue *value;
-        
-        // Dummy
-        SoftwareVersionRange versionRange = makeSoftwareVersionRange(5,7);
 
         NSMutableArray *possibleValues = [[NSMutableArray alloc] initWithObjects:
                                 [[OperationItemActionParameterValue alloc] 
-                                 initForVersionRange:versionRange withType:OperationItemActionParameterValueTypeList 
-                                 andValue:@"Yes"], 
-                                 [[OperationItemActionParameterValue alloc] 
-                                 initForVersionRange:versionRange withType:OperationItemActionParameterValueTypeList 
-                                  andValue:@"Barcode"], 
+                                 initWithType:kListSelectParameter value:@"Yes" andVersionRange:versionRange], 
+                                  [[OperationItemActionParameterValue alloc] 
+                                   initWithType:kListSelectParameter value:@"Barcode" andVersionRange:versionRange], 
                                   nil];
         [parmeter setPossibleValues:possibleValues];
         
-        value = [[OperationItemActionParameterValue alloc] initForVersionRange:versionRange withType:OperationItemActionParameterValueTypeList andValue:@"Yes"];
-        [parmeter setValue:value];
+        value = [possibleValues objectAtIndex:0];
+        [parmeter setParameterValue:value];
 
         [[action parameters] addObject:parmeter];
 

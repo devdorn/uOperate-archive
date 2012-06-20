@@ -13,7 +13,7 @@
 @interface OperationItemAction : NSObject
 
 @property (nonatomic, copy) NSString *name;
-@property (nonatomic, copy) NSString *titel;
+@property (nonatomic, copy) NSString *title;
 @property (nonatomic, strong) NSMutableArray *parameters;
 @property (nonatomic, strong) NSMutableArray *operationItems;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;

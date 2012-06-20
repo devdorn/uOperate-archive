@@ -14,7 +14,7 @@
 @synthesize value = _value;
 @synthesize availableVersionRange = _availableVersionRange;
 
-- (id)initForVersionRange:(SoftwareVersionRange)versionRange withType:(OperationItemActionParameterValueType)type andValue:(id)value {
+- (id)initWithType:(NSString *)type value:(id)value andVersionRange:(SoftwareVersionRange)versionRange {
     self = [super init];
     
     if (self) {

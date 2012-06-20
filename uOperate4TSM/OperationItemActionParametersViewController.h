@@ -7,17 +7,20 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseViewController.h"
+#import "BaseUITableViewController.h"
 #import "OperationItemActionParametersViewControllerDelegate.h"
 
-@interface OperationItemActionParametersViewController : BaseViewController {
+@class OperationItemAction;
+
+@interface OperationItemActionParametersViewController : BaseUITableViewController {
     UIBarButtonItem *_cancelButton;
     UIBarButtonItem *_doneButton;
     NSMutableArray *_changedActionParameters;
 }
 
-- (id)initWithActionParameters:(NSArray *)actionParameters;
+- (id)initWithOperationItemAction:(OperationItemAction *)operationItemAction;
+
 @property (nonatomic, weak) id<OperationItemActionParametersViewControllerDelegate> delegate;
-@property (nonatomic, strong) NSArray *actionParameters;
+@property (nonatomic, strong) OperationItemAction *operationItemAction;
 
 @end

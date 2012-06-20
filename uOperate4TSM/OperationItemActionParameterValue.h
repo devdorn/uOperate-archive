@@ -8,17 +8,13 @@
 
 #import <Foundation/Foundation.h>
 
-typedef enum {
-    OperationItemActionParameterValueTypeList = 0
-} OperationItemActionParameterValueType;
+#define kListSelectParameter @"ListSelectParameter"
 
 @interface OperationItemActionParameterValue : NSObject
 
-- (id)initForVersionRange:(SoftwareVersionRange)versionRange 
-                 withType:(OperationItemActionParameterValueType)type 
-                 andValue:(id)value;
+- (id)initWithType:(NSString *)type value:(id)value andVersionRange:(SoftwareVersionRange)versionRange;
 
-@property (nonatomic) OperationItemActionParameterValueType type;
+@property (nonatomic) NSString *type;
 @property (nonatomic, strong) id value;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 

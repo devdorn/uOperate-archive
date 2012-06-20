@@ -11,8 +11,12 @@
 #import "Library.h"
 #import "Default1Cell.h"
 #import "KeyLabelValue.h"
-#import "OperationItemAction.h"
 #import "Server.h"
+
+#import "OperationItemActionParametersViewController.h"
+#import "OperationItemAction.h"
+#import "OperationItemActionParameter.h"
+
 
 @implementation LibraryListViewController
 
@@ -84,7 +88,7 @@
 - (NSArray *)operationItemActionsForSelectedOperationItems {
     Library *lib = [[self sourceItems] objectAtIndex:[[[self tableView] indexPathForSelectedRow] row]];
     NSArray *result = [Library operationItemActionsForOperationItems:[NSArray arrayWithObject:lib] 
-                        andVersion:[[self currentServer]version]];
+                        andVersion:[[self currentServer] version]];
     return result;
 }
 
@@ -98,29 +102,27 @@
     if ([actionSheet tag] == ActionsDialogTagNumber) {
         // TestDialogs
         if ([actionSheet cancelButtonIndex] != buttonIndex) {
-                NSArray *arr = [[NSArray alloc] 
-                                initWithObjects:
-                                @"Value1",
-                                @"Value2",
-                                @"Value3",
-                                @"Value4",
-                                nil];
-                
-                OperationItemActionParametersViewController *dummy = [[OperationItemActionParametersViewController alloc] initWithActionParameters:arr];
-                [dummy setTitle:[actionSheet buttonTitleAtIndex:buttonIndex]];
-                [dummy setDelegate:self];
-                
-                UINavigationController *navigationController = [[UINavigationController alloc]
-                                                                initWithRootViewController:dummy];
-                
-                [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
-                [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-                
-                [self presentViewController:navigationController animated:YES completion: nil];
-        
+            
+            
+            NSArray *parameters = [self operationItemActionsForSelectedOperationItems];
+            // TODO: mke this call save!
+            OperationItemAction *action = [parameters objectAtIndex:buttonIndex];
+            
+            
+            OperationItemActionParametersViewController *actionParametersController = [[OperationItemActionParametersViewController alloc] initWithOperationItemAction:action];
+            [actionParametersController setDelegate:self];
+            
+            UINavigationController *navigationController = [[UINavigationController alloc]
+                                                            initWithRootViewController:actionParametersController];
+            
+            [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
+            [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+            
+            [self presentViewController:navigationController animated:YES completion: nil];
+            
         }
     } else if (buttonIndex == 0) { // OK!
-       
+        
         if ([[self selectedItems] count] > 0) {
             [[self tableView] reloadData];
         }
@@ -128,13 +130,24 @@
 }
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
-- (void)actionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController
-                   didChangeParameters:(NSArray *)parameters {
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
     
+    if (operationItemAction) {
+        // DO something
+        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
+    }else {
+        XLog(@"Cancel");
+    }
+    
+    [self dismissModalViewControllerAnimated:YES];
 }
 
-- (BOOL)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController 
-canAcceptValuesOfActionsParameters:(NSArray *)parameters {
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
+    
+    for (OperationItemActionParameter *param in [operationItemAction parameters]) {
+        XLog(@"Validate Values of: %@", [param name]);
+    }
     return YES;
 }
 
@@ -142,7 +155,9 @@ canAcceptValuesOfActionsParameters:(NSArray *)parameters {
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
 //    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-//    Library *selectedLibrary = [[self sourceItems] objectAtIndex:indexPath.row];
+    Library *selectedLibrary = [[self sourceItems] objectAtIndex:indexPath.row];
+    [[self selectedItems] removeAllObjects];
+    [[self selectedItems] addObject:selectedLibrary];
     
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     [self enableActionButton:([actions count] > 0)];

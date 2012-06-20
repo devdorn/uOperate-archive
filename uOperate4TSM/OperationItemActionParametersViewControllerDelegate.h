@@ -9,12 +9,14 @@
 #import <Foundation/Foundation.h>
 
 @class OperationItemActionParametersViewController;
+@class OperationItemAction;
+
 @protocol OperationItemActionParametersViewControllerDelegate <NSObject>
 
-- (void)actionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController
-                    didChangeParameters:(NSArray *)parameters;
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController
+                    didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction;
 
-- (BOOL)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController 
-                 canAcceptValuesOfActionsParameters:(NSArray *)parameters;
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController 
+                 canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction;
 
 @end

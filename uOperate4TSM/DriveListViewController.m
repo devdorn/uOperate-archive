@@ -15,6 +15,8 @@
 #import "KeyLabelValue.h"
 
 #import "OperationItemActionParametersViewController.h"
+#import "OperationItemAction.h"
+#import "OperationItemActionParameter.h"
 
 @implementation DriveListViewController
 
@@ -137,30 +139,29 @@
 }
 
 
-#pragma mark - ActionPropertiesViewControllerDelegate
+#pragma mark - OperationItemActionParametersViewControllerDelegate
 
-- (void)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController
-                    didChangeParameters:(NSArray *)properties {
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
 
-    if (properties) {
+    if (operationItemAction) {
         // DO something
-        XLog(@"Done with Properties %d", [properties count]);
+        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
     }else {
         XLog(@"Cancel");
     }
     
     [self dismissModalViewControllerAnimated:YES];
+
 }
 
-- (BOOL)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController 
-    canAcceptValuesOfActionsParameters:(NSArray *)properties {
-    
-    for (id obj in properties) {
-        XLog(@"Validate Values of: %@", obj);
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
+   
+    for (OperationItemActionParameter *param in [operationItemAction parameters]) {
+        XLog(@"Validate Values of: %@", [param name]);
     }
-    
     return YES;
 }
+
 
 #pragma mark - ActionSheetDelegate
 
@@ -175,15 +176,7 @@
            [self dialogOKCancelWithTitle:@"Proceed with action?"];
         } else { // TestDialogs
             if ([actionSheet cancelButtonIndex] != buttonIndex) {
-                NSArray *arr = [[NSArray alloc] 
-                                      initWithObjects:
-                                      @"Value1",
-                                      @"Value2",
-                                      @"Value3",
-                                      @"Value4",
-                                      nil];
-                
-                OperationItemActionParametersViewController *dummy = [[OperationItemActionParametersViewController alloc] initWithActionParameters:arr];
+                OperationItemActionParametersViewController *dummy = [[OperationItemActionParametersViewController alloc] init];
                 [dummy setTitle:[actionSheet buttonTitleAtIndex:buttonIndex]];
                 [dummy setDelegate:self];
                 

@@ -264,9 +264,9 @@
 				01A6E5C6158A0D7C002FB79B /* BasePanelViewController.m */,
 				0136C88C156CE65F0085118A /* BaseUITableViewController.h */,
 				0136C88D156CE65F0085118A /* BaseUITableViewController.m */,
-				0136C88F156CE8060085118A /* PullToRefreshUITableViewController.h */,
 				01ED0B1A156E35D40066214D /* BaseViewController.h */,
 				01ED0B1B156E35D40066214D /* BaseViewController.m */,
+				0136C88F156CE8060085118A /* PullToRefreshUITableViewController.h */,
 				0136C890156CE8060085118A /* PullToRefreshUITableViewController.m */,
 			);
 			name = "Base Controller";

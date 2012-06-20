@@ -12,7 +12,7 @@
 
 @synthesize parameters = _parameters;
 @synthesize name = _name;
-@synthesize titel = _titel;
+@synthesize title = _title;
 @synthesize operationItems = _operationItems;
 @synthesize availableVersionRange = availableVersionRange;
 

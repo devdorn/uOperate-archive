@@ -13,16 +13,19 @@
 @synthesize defaultValueIndex = _defaultValueIndex;
 @synthesize name = _name;
 @synthesize possibleValues = _possibleValues;
-@synthesize value = _value;
+@synthesize parameterValue = _parameterValue;
 @synthesize availableVersionRange = _availableVersionRange;
+@synthesize type = _type;
 
-- (id)initWithVersionRange:(SoftwareVersionRange)versionRange {
+- (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange {
     self = [super init];
     if (self) {
+        _type = type;
         _defaultValueIndex  = 0;
         _availableVersionRange = versionRange;
     }
     return self;
 }
+
 
 @end

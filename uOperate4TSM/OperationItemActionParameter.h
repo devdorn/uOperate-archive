@@ -12,13 +12,14 @@
 
 @interface OperationItemActionParameter : NSObject
 
+@property (nonatomic) NSString *type;
 @property (nonatomic, copy) NSString *name;
-@property (nonatomic, strong) OperationItemActionParameterValue *value;
+@property (nonatomic, strong) OperationItemActionParameterValue *parameterValue;
 // should be alway first position (0) if negativ, default value "not set"
 @property (nonatomic) NSInteger defaultValueIndex;
 @property (nonatomic, strong) NSMutableArray *possibleValues;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 
-- (id)initWithVersionRange:(SoftwareVersionRange)versionRange;
+- (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange;
 
 @end

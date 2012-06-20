@@ -179,7 +179,7 @@
     [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     for (OperationItemAction *action in actions) {
-        [actionSheet addButtonWithTitle:[action titel]];
+        [actionSheet addButtonWithTitle:[action title]];
     }
         
     [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", "Cancel")];
@@ -230,18 +230,15 @@
 
 #pragma mark - ActionPropertiesViewControllerDelegate
 
-- (void)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController
-                   didChangeParameters:(NSArray *)properties {
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+}
+
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
     
-}
-
-- (BOOL)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController 
-    canAcceptValuesOfActionsParameters:(NSArray *)properties {
-    [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
-
     return YES;
 }
 
