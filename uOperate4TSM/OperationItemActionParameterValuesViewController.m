@@ -16,6 +16,7 @@
 
 @synthesize operationItemActionParameter = _operationItemActionParameter;
 @synthesize checkedItem = _checkedItem;
+@synthesize delegate = _delegate;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super initWithStyle:UITableViewStyleGrouped];
@@ -29,6 +30,12 @@
     return self;
 }
 
+- (void)valueChanged {
+    if ([self delegate]
+        && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
+        [[self delegate] operationItemActionParameterValuesViewController:self didChangeOperationItemActionParameter:[self operationItemActionParameter]];
+    }
+}
 
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
@@ -136,9 +143,15 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+
+    OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
+
+    if (![paramValue isEqual:[[self operationItemActionParameter] parameterValue]]) {
+        [self valueChanged];
+    }
+
     // uncheck > back to default (if any)
     if ([indexPath isEqual:[self checkedItem]]) {
-        OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
         
         if ([paramValue isRequired] || [paramValue isDefaultValue]) {
             // do nothing
@@ -149,6 +162,7 @@
                 NSIndexPath *path = [NSIndexPath indexPathForRow:0 inSection:0]; 
                 [self selectCellAtIndexPath:path];
                 [[self tableView] deselectRowAtIndexPath:indexPath animated:YES];
+                [self valueChanged];
                 return;
             }
         }

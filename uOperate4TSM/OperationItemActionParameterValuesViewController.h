@@ -10,6 +10,14 @@
 #import "BaseUITableViewController.h"
 
 @class OperationItemActionParameter;
+@class OperationItemActionParameterValuesViewController;
+
+@protocol OperationItemActionParameterValuesViewControllerDelegate <NSObject> 
+
+-(void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController 
+                  didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
+
+@end
 
 @interface OperationItemActionParameterValuesViewController : BaseUITableViewController {
     BOOL _hasDefaultValue;
@@ -19,6 +27,7 @@
 
 @property (nonatomic, strong) OperationItemActionParameter *operationItemActionParameter;
 @property (nonatomic, retain) NSIndexPath *checkedItem;
+@property (nonatomic, weak) id<OperationItemActionParameterValuesViewControllerDelegate> delegate;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
 

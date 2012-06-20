@@ -9,10 +9,11 @@
 #import <UIKit/UIKit.h>
 #import "BaseUITableViewController.h"
 #import "OperationItemActionParametersViewControllerDelegate.h"
+#import "OperationItemActionParameterValuesViewController.h"
 
 @class OperationItemAction;
 
-@interface OperationItemActionParametersViewController : BaseUITableViewController {
+@interface OperationItemActionParametersViewController : BaseUITableViewController<OperationItemActionParameterValuesViewControllerDelegate> {
     UIBarButtonItem *_cancelButton;
     UIBarButtonItem *_doneButton;
     NSMutableArray *_changedActionParameters;

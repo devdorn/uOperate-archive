@@ -7,7 +7,6 @@
 //
 
 #import "OperationItemActionParametersViewController.h"
-#import "OperationItemActionParameterValuesViewController.h"
 #import "OperationItemAction.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
@@ -142,6 +141,12 @@
     return cell;
 }
 
+#pragma mark - OperationItemActionParameterValuesViewControllerDelegate
+
+- (void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
+    XLog(@"changed value");
+}
+
 #pragma mark - TableViewDelegate
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
@@ -178,6 +183,8 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionParameterValuesViewController *valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:[[self operationItemAction] operationItemActionParameterAtIndex:indexPath.row]];
+    
+    [valuesController setDelegate:self];
     
     [[self navigationController] pushViewController:valuesController animated:YES];
 
