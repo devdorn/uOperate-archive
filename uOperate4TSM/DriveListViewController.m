@@ -14,7 +14,7 @@
 #import "SortView.h"
 #import "KeyLabelValue.h"
 
-#import "ActionParametersViewController.h"
+#import "OperationItemActionParametersViewController.h"
 
 @implementation DriveListViewController
 
@@ -50,7 +50,7 @@
 
 - (void)refreshData:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));  
-    _sourceItems = [[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]];
+    [self setSourceItems:[[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]]];
     // test if sortview is ready (isn't the case on load of view (see init))
     if (_sortView) {
         [_sortView triggerSortWithCurrentValues];        
@@ -139,8 +139,8 @@
 
 #pragma mark - ActionPropertiesViewControllerDelegate
 
-- (void)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController
-                    didChangeProperties:(NSArray *)properties {
+- (void)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController
+                    didChangeParameters:(NSArray *)properties {
 
     if (properties) {
         // DO something
@@ -152,8 +152,8 @@
     [self dismissModalViewControllerAnimated:YES];
 }
 
-- (BOOL)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController 
-    canAcceptValuesOfActionsProperties:(NSArray *)properties {
+- (BOOL)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController 
+    canAcceptValuesOfActionsParameters:(NSArray *)properties {
     
     for (id obj in properties) {
         XLog(@"Validate Values of: %@", obj);
@@ -183,7 +183,7 @@
                                       @"Value4",
                                       nil];
                 
-                ActionParametersViewController *dummy = [[ActionParametersViewController alloc] initWithActionProperties:arr];
+                OperationItemActionParametersViewController *dummy = [[OperationItemActionParametersViewController alloc] initWithActionParameters:arr];
                 [dummy setTitle:[actionSheet buttonTitleAtIndex:buttonIndex]];
                 [dummy setDelegate:self];
                 
@@ -210,17 +210,10 @@
     }
 }
 
-#pragma mark - OperationsViewControllerDataSource
-
-- (OperationItem *)operationsViewController:(UIViewController *)viewController 
-             operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
-     return [_sourceItems objectAtIndex:[indexPath row]];
-}
-
 #pragma mark - TableView
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [_sourceItems count];
+    return [[self sourceItems] count];
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {

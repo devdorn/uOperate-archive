@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseViewController.h"
-#import "ActionParametersViewController.h"
+#import "OperationItemActionParametersViewController.h"
 #import "OperationItem.h"
 
 #define CellIdentifier @"Default1Cell"
@@ -16,7 +16,7 @@
 
 @class Server;
 
-@interface OperationsViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, ActionParametersViewControllerDelegate>
+@interface OperationsViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemActionParametersViewControllerDelegate>
 
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) Server *currentServer;
@@ -26,6 +26,7 @@
 @property (nonatomic, strong) UILabel *toolbarViewLabel;
 @property (nonatomic, strong) UIPopoverController *infoPopover;
 @property (nonatomic, strong) NSMutableArray *selectedItems;
+@property (nonatomic, strong) NSMutableArray *sourceItems;
 
 - (void)enableActionButton:(BOOL)enable;
 - (void)setToolbarMessage:(NSString *)message;

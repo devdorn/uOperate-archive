@@ -8,14 +8,13 @@
 
 #import <Foundation/Foundation.h>
 
-@class ActionParametersViewController;
-@protocol ActionParametersViewControllerDelegate <NSObject>
+@class OperationItemActionParametersViewController;
+@protocol OperationItemActionParametersViewControllerDelegate <NSObject>
 
-- (void)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController
-                    didChangeProperties:(NSArray *)properties;
+- (void)actionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController
+                    didChangeParameters:(NSArray *)parameters;
 
-- (BOOL)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController 
-                 canAcceptValuesOfActionsProperties:(NSArray *)properties;
+- (BOOL)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController 
+                 canAcceptValuesOfActionsParameters:(NSArray *)parameters;
 
 @end
-

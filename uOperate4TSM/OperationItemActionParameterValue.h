@@ -14,7 +14,9 @@ typedef enum {
 
 @interface OperationItemActionParameterValue : NSObject
 
-- (id)initForVersionRange:(SoftwareVersionRange)versionRange withType:(OperationItemActionParameterValueType)type andValue:(id)value;
+- (id)initForVersionRange:(SoftwareVersionRange)versionRange 
+                 withType:(OperationItemActionParameterValueType)type 
+                 andValue:(id)value;
 
 @property (nonatomic) OperationItemActionParameterValueType type;
 @property (nonatomic, strong) id value;

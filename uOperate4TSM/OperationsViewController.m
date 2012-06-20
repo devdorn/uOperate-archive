@@ -21,6 +21,7 @@
 @synthesize toolbarViewLabel = _toolbarViewLabel;
 @synthesize infoPopover = _infoPopover;
 @synthesize selectedItems = _selectedItems;
+@synthesize sourceItems = _sourceItems;
 
 - (id)init {
     self = [super init];
@@ -220,22 +221,20 @@
 
 - (OperationItem *)operationsViewController:(UIViewController *)viewController 
              operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
-    [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
-    return nil;
+    return ([self sourceItems]) ? [[self sourceItems] objectAtIndex:[indexPath row]] : nil;
 }
 
 #pragma mark - ActionPropertiesViewControllerDelegate
 
-- (void)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController
-                   didChangeProperties:(NSArray *)properties {
+- (void)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController
+                   didChangeParameters:(NSArray *)properties {
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
     
 }
 
-- (BOOL)actionPropertiesViewController:(ActionParametersViewController *)actionPropertiesViewController 
-    canAcceptValuesOfActionsProperties:(NSArray *)properties {
+- (BOOL)actionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController 
+    canAcceptValuesOfActionsParameters:(NSArray *)properties {
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
 

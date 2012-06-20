@@ -33,4 +33,7 @@
             ([_operationItems count] > 1) ? @"" : [[_operationItems objectAtIndex:0] title]];
 }
 
+- (BOOL)isParameterless {
+    return ((![self parameters]) || ([[self parameters] count] == 0));
+}
 @end

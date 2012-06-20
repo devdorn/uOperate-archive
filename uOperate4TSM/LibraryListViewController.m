@@ -88,11 +88,43 @@
     return result;
 }
 
-#pragma mark - OperationsViewControllerDataSource
 
-- (OperationItem *)operationsViewController:(UIViewController *)viewController 
-               operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
-    return [_sourceItems objectAtIndex:[indexPath row]];
+#pragma mark - ActionSheetDelegate
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    //    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
+    
+    // Identifier the actions
+    if ([actionSheet tag] == ActionsDialogTagNumber) {
+        // TestDialogs
+        if ([actionSheet cancelButtonIndex] != buttonIndex) {
+                NSArray *arr = [[NSArray alloc] 
+                                initWithObjects:
+                                @"Value1",
+                                @"Value2",
+                                @"Value3",
+                                @"Value4",
+                                nil];
+                
+                OperationItemActionParametersViewController *dummy = [[OperationItemActionParametersViewController alloc] initWithActionParameters:arr];
+                [dummy setTitle:[actionSheet buttonTitleAtIndex:buttonIndex]];
+                [dummy setDelegate:self];
+                
+                UINavigationController *navigationController = [[UINavigationController alloc]
+                                                                initWithRootViewController:dummy];
+                
+                [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
+                [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+                
+                [self presentViewController:navigationController animated:YES completion: nil];
+        
+        }
+    } else if (buttonIndex == 0) { // OK!
+       
+        if ([[self selectedItems] count] > 0) {
+            [[self tableView] reloadData];
+        }
+    }
 }
 
 #pragma mark - TableView

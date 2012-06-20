@@ -20,6 +20,7 @@
 
 - (id)initForVersionRange:(SoftwareVersionRange)versionRange;
 
-- (NSString*)executionCommand;
+- (NSString *)executionCommand;
+- (BOOL)isParameterless;
 
 @end
