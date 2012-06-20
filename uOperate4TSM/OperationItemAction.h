@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 
 @class OperationItem;
+@class OperationItemActionParameter;
 
 @interface OperationItemAction : NSObject
 
@@ -18,9 +19,11 @@
 @property (nonatomic, strong) NSMutableArray *operationItems;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 
-- (id)initForVersionRange:(SoftwareVersionRange)versionRange;
-
 - (NSString *)executionCommand;
 - (BOOL)isParameterless;
+
+- (id)initForVersionRange:(SoftwareVersionRange)versionRange;
+- (OperationItemActionParameter *)operationItemActionParameterAtIndex:(NSUInteger)index;
+
 
 @end

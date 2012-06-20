@@ -18,9 +18,10 @@
     NSMutableArray *_changedActionParameters;
 }
 
-- (id)initWithOperationItemAction:(OperationItemAction *)operationItemAction;
-
 @property (nonatomic, weak) id<OperationItemActionParametersViewControllerDelegate> delegate;
 @property (nonatomic, strong) OperationItemAction *operationItemAction;
+
+
+- (id)initWithOperationItemAction:(OperationItemAction *)operationItemAction;
 
 @end

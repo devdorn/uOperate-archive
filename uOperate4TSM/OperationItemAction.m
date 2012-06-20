@@ -18,11 +18,9 @@
 
 - (id)initForVersionRange:(SoftwareVersionRange)versionRange {
     self = [super init];
-    
     if (self) {
             // TODO!
     }
-        
     return self;
 }
 
@@ -36,4 +34,9 @@
 - (BOOL)isParameterless {
     return ((![self parameters]) || ([[self parameters] count] == 0));
 }
+
+- (OperationItemActionParameter *)operationItemActionParameterAtIndex:(NSUInteger)index {
+    return [[self parameters] objectAtIndex:index];
+}
+
 @end

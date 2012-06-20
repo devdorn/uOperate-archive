@@ -7,7 +7,7 @@
 //
 
 #import "OperationItemActionParameter.h"
-
+#import "OperationItemActionParameterValue.h"
 @implementation OperationItemActionParameter
 
 @synthesize defaultValueIndex = _defaultValueIndex;
@@ -29,5 +29,16 @@
     return self;
 }
 
+- (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index {
+    return [[self possibleValues] objectAtIndex:index];
+}
+
+- (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue {
+    if ([self defaultValueIndex] >= 0 
+        && ([self defaultValueIndex] <= ([[self possibleValues] count] -1))) {
+        return [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
+    }
+    return nil;
+}
 
 @end

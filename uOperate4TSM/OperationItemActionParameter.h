@@ -10,8 +10,13 @@
 
 @class OperationItemActionParameterValue;
 
+#define kStaticParameterListWithDefault @"StaticParameterListWithDefault"
+#define kDynamicParameterList @"DynamicParameterList"
+#define kNumericParameter @"NumericParameter"
+
 @interface OperationItemActionParameter : NSObject
 
+// to indicate custom controls?
 @property (nonatomic) NSString *type;
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, strong) OperationItemActionParameterValue *parameterValue;
@@ -22,5 +27,7 @@
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 
 - (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange;
+- (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;
+- (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
 
 @end

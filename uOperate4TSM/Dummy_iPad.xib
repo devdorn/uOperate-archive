@@ -80,7 +80,7 @@
 						<bool key="IBUIMultipleTouchEnabled">YES</bool>
 						<string key="targetRuntimeIdentifier">IBIPadFramework</string>
 					</object>
-					<array key="IBUIViewControllers">
+					<array class="NSMutableArray" key="IBUIViewControllers">
 						<object class="IBUITableViewController" id="1007400985">
 							<object class="IBUINavigationItem" key="IBUINavigationItem" id="497460277">
 								<string key="IBUITitle">Root View Controller</string>
@@ -110,6 +110,7 @@
 								<int key="NSvFlags">266</int>
 								<string key="NSFrame">{{0, 699}, {703, 49}}</string>
 								<reference key="NSSuperview" ref="233835120"/>
+								<reference key="NSWindow"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<object class="NSColor" key="IBUIBackgroundColor">
 									<int key="NSColorSpace">3</int>
@@ -132,6 +133,7 @@
 						</array>
 						<string key="NSFrameSize">{703, 748}</string>
 						<reference key="NSSuperview"/>
+						<reference key="NSWindow"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<object class="NSColor" key="IBUIBackgroundColor">
 							<int key="NSColorSpace">3</int>
@@ -277,7 +279,7 @@
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">29</int>
+			<int key="maxID">30</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes"/>
 		<int key="IBDocument.localizationMode">0</int>

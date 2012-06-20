@@ -7,6 +7,7 @@
 //
 
 #import "OperationItemActionParametersViewController.h"
+#import "OperationItemActionParameterValuesViewController.h"
 #import "OperationItemAction.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
@@ -133,7 +134,7 @@
         return cell;
     }
     
-    if ([identifier isEqualToString:kListSelectParameter]) {
+    if ([identifier isEqualToString:kStaticParameterListWithDefault]) {
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
 		cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 	}
@@ -160,15 +161,14 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    
     // Parameter
-    OperationItemActionParameter *param = [[[self operationItemAction] parameters] objectAtIndex:indexPath.row];
+    OperationItemActionParameter *param = [[self operationItemAction] operationItemActionParameterAtIndex:indexPath.row];
     
     NSString *cellType = [param type];
     
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
     
-    if ([cellType isEqualToString:kListSelectParameter]) {
+    if ([cellType isEqualToString:kStaticParameterListWithDefault]) {
         cell.textLabel.text = [param name];
         cell.detailTextLabel.text = [[param parameterValue]value];
     }
@@ -177,26 +177,12 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    OperationItemActionParameterValuesViewController *valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:[[self operationItemAction] operationItemActionParameterAtIndex:indexPath.row]];
     
+    [[self navigationController] pushViewController:valuesController animated:YES];
+
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
-
-
-//- (void)loadView {
-//    [super loadView];
-//    // TBD Dummy!!!
-//    [[self view] setBackgroundColor:[UIColor whiteColor]];
-//    
-//    NSMutableString *text = [[NSMutableString alloc] init];
-//    for (OperationItemActionParameter *param in [[self operationItemAction]parameters]) {
-//        [text appendFormat:@"%@\n", param.name];
-//    }
-//
-//    UITextView *textView = [[UITextView alloc] initWithFrame:CGRectMake(0, 0, 100, 60)];
-//    [textView setText:text];
-//    [textView setScrollEnabled:YES];
-//    [[self view] addSubview:textView];
-//}
 
 
 -(void)dealloc {
