@@ -129,8 +129,9 @@
 
         // Parameters
         OperationItemActionParameter *parmeter;
-
-        parmeter = [[OperationItemActionParameter alloc] initWithType:kStaticParameterListWithDefault andVersionRange:versionRange];
+        NSString *parameterType = kStaticParameterList;
+        
+        parmeter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
         [parmeter setName:@"CHECKLabel"];
         //[parmeter setRequired:YES];
 
@@ -139,9 +140,9 @@
 
         NSMutableArray *possibleValues = [[NSMutableArray alloc] initWithObjects:
                                 [[OperationItemActionParameterValue alloc] 
-                                 initWithType:kStaticParameterListWithDefault value:@"Yes" andVersionRange:versionRange], 
+                                 initWithType:parameterType value:@"Yes" andVersionRange:versionRange], 
                                   [[OperationItemActionParameterValue alloc] 
-                                   initWithType:kStaticParameterListWithDefault value:@"Barcode" andVersionRange:versionRange], 
+                                   initWithType:parameterType value:@"Barcode" andVersionRange:versionRange], 
                                   nil];
         [parmeter setPossibleValues:possibleValues];
         

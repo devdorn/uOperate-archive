@@ -10,7 +10,7 @@
 
 @class OperationItemActionParameterValue;
 
-#define kStaticParameterListWithDefault @"StaticParameterListWithDefault"
+#define kStaticParameterList @"StaticParameterList"
 #define kDynamicParameterList @"DynamicParameterList"
 #define kNumericParameter @"NumericParameter"
 

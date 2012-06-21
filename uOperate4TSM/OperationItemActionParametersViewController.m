@@ -133,7 +133,7 @@
         return cell;
     }
     
-    if ([identifier isEqualToString:kStaticParameterListWithDefault]) {
+    if ([identifier isEqualToString:kStaticParameterList]) {
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
 		cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 	}
@@ -174,7 +174,7 @@
     
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
     
-    if ([cellType isEqualToString:kStaticParameterListWithDefault]) {
+    if ([cellType isEqualToString:kStaticParameterList]) {
         cell.textLabel.text = [param name];
         cell.detailTextLabel.text = ([[param parameterValue] value]) ?: NSLocalizedString(@"not set", @"Default value if not required");
     }

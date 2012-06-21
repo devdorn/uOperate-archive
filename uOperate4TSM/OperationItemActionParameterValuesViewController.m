@@ -54,7 +54,7 @@
         return cell;
     }
     
-    if ([identifier isEqualToString:kStaticParameterListWithDefault]) {
+    if ([identifier isEqualToString:kStaticParameterList]) {
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
 	}
     
@@ -121,7 +121,7 @@
             [self setCheckedItem:indexPath];
         }
     } else {
-        if ([cellType isEqualToString:kStaticParameterListWithDefault]) {
+        if ([cellType isEqualToString:kStaticParameterList]) {
             cell.textLabel.text = [paramValue value];
             if (_isRequired) {
                 // TBD Underline!
