@@ -26,8 +26,10 @@
 }
 
 @property (nonatomic, strong) OperationItemActionParameter *operationItemActionParameter;
-@property (nonatomic, retain) NSIndexPath *checkedItem;
+@property (nonatomic, strong) NSMutableArray *selectedItems;
 @property (nonatomic, weak) id<OperationItemActionParameterValuesViewControllerDelegate> delegate;
+- (void)setSelectedItem:(NSIndexPath *)selectedItem; 
+- (NSIndexPath *)selectedItem;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
 

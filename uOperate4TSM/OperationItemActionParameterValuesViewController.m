@@ -15,8 +15,8 @@
 @implementation OperationItemActionParameterValuesViewController
 
 @synthesize operationItemActionParameter = _operationItemActionParameter;
-@synthesize checkedItem = _checkedItem;
 @synthesize delegate = _delegate;
+@synthesize selectedItems = _selectedItems;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super initWithStyle:UITableViewStyleGrouped];
@@ -37,6 +37,30 @@
     }
 }
 
+- (NSMutableArray *)selectedItems {
+    if (!_selectedItems) {
+        _selectedItems = [[NSMutableArray alloc] init];
+    }
+    return _selectedItems;
+}
+
+- (void)setSelectedItem:(NSIndexPath *)selectedItem {
+    if (![self selectedItems]) {
+        [self setSelectedItems:[NSMutableArray arrayWithObject:selectedItem]];
+    } else {
+        [[self selectedItems] removeAllObjects];
+        [[self selectedItems] addObject:selectedItem];
+    }
+}
+
+- (NSIndexPath *)selectedItem {
+    if (![self selectedItems] || [[self selectedItems] count] == 0) {
+        return nil;
+    }
+    return [[self selectedItems]objectAtIndex:0];
+}
+
+
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
 	[[cell textLabel] setTextColor:kGrayColor];
@@ -54,7 +78,8 @@
         return cell;
     }
     
-    if ([identifier isEqualToString:kStaticParameterList]) {
+    if ([identifier isEqualToString:kStaticParameterList]
+        || [identifier isEqualToString:kDynamicParameterList]) {
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
 	}
     
@@ -63,9 +88,9 @@
 
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
     [[self tableView] deselectRowAtIndexPath:indexPath animated:YES];
-    [self deselectCell:[[self tableView] cellForRowAtIndexPath:[self checkedItem]]];
+    [self deselectCell:[[self tableView] cellForRowAtIndexPath:[self selectedItem]]];
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
-    [self setCheckedItem:indexPath];
+    [self setSelectedItem:indexPath];
 }
 
 #pragma mark - TableViewDelegate
@@ -78,7 +103,6 @@
     } else {
         headerText = NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
     }
-    
     return headerText;
 }
 
@@ -118,7 +142,7 @@
         cell.textLabel.text = NSLocalizedString(@"not set", @"Default value if not required");
         // Default (nil) Value select
         if (![[self operationItemActionParameter] parameterValue]) {
-            [self setCheckedItem:indexPath];
+            [self setSelectedItem:indexPath];
         }
     } else {
         if ([cellType isEqualToString:kStaticParameterList]) {
@@ -128,12 +152,12 @@
                 // it's not easy!!
             }
             if ([paramValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
-                [self setCheckedItem:indexPath];    
+                [self setSelectedItem:indexPath];    
             }
         }
     }
-    
-    if ([indexPath isEqual:[self checkedItem]]) {
+
+    if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
         [self selectCell:cell];
     } else {
         [self deselectCell:cell];
@@ -152,7 +176,7 @@
     }
 
     // uncheck > back to default (if any)
-    if ([indexPath isEqual:[self checkedItem]]) {
+    if ([indexPath isEqual:[self selectedItem]]) {
         if ([paramValue isRequired] || [paramValue isDefaultValue]) {
             // do nothing
             return;
