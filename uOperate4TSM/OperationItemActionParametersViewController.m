@@ -134,11 +134,12 @@
     }
     
     if ([identifier isEqualToString:kStaticParameterList]
-        || [identifier isEqualToString:kDynamicParameterList]) {
+        || [identifier isEqualToString:kDynamicParameterList]
+        || [identifier isEqualToString:kNumericParameter]) {
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
 		cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 	}
-    
+
     return cell;
 }
 
@@ -177,7 +178,8 @@
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
     cell.textLabel.text = [param name];
 
-    if ([cellType isEqualToString:kStaticParameterList])  {
+    if ([cellType isEqualToString:kStaticParameterList]
+        || [cellType isEqualToString:kNumericParameter])  {
         cell.detailTextLabel.text = [[param parameterValue] value] ?: notSet;
     }
         

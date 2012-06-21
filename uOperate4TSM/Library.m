@@ -151,11 +151,40 @@
         [parameter setPossibleValues:possibleValues];
         
         value = [possibleValues objectAtIndex:0];
+        [value setDefaultValue:YES];
         [parameter setParameterValue:value];
 
         [[action parameters] addObject:parameter];
 
         [result addObject:action];
+        
+        /// TEST Required
+        // Parameters
+        parameterType = kStaticParameterList;
+        
+        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
+        [parameter setName:@"STATus"];
+        [parameter setRequired:YES];
+        
+        // Values
+        
+        possibleValues = [[NSMutableArray alloc] initWithObjects:
+                                      [[OperationItemActionParameterValue alloc] 
+                                           initWithType:parameterType value:@"PRIvate" andVersionRange:versionRange], 
+                                      [[OperationItemActionParameterValue alloc] 
+                                       initWithType:parameterType value:@"SCRatch" andVersionRange:versionRange], 
+                                      [[OperationItemActionParameterValue alloc] 
+                                       initWithType:parameterType value:@"CLEaner" andVersionRange:versionRange], 
+
+                                      nil];
+        [parameter setPossibleValues:possibleValues];
+        
+        value = [possibleValues objectAtIndex:0];
+        [value setDefaultValue:YES];
+        [parameter setParameterValue:value];
+        
+        [[action parameters] addObject:parameter];
+        
         
         ///// TEST Dynamic List //////
         

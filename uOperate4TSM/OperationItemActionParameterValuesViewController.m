@@ -11,6 +11,7 @@
 #import "OperationItemActionParameterValue.h"
 
 #define kLightBlueColor [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
+#define kDefaultSection @"DefaultSection"
 
 @implementation OperationItemActionParameterValuesViewController
 
@@ -84,10 +85,20 @@
         return cell;
     }
     
+    if ([identifier isEqualToString:kDefaultSection]) {
+   		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        cell.textLabel.text = NSLocalizedString(@"not set", @"Default value if not required");
+    }
+    
     if ([identifier isEqualToString:kStaticParameterList]
         || [identifier isEqualToString:kDynamicParameterList]) {
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
 	}
+    
+    if ([identifier isEqualToString:kNumericParameter]) {
+        // TBD: Special Numeric Value Cell!
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+    }
     
     return cell;
 }
@@ -100,7 +111,11 @@
     if (_hasDefaultSection && section == 0) {
         headerText = NSLocalizedString(@"Default", @"Default (eg. in TableHeader)");
     } else {
-        headerText = NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
+        if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]) {
+            headerText = NSLocalizedString(@"Value", @"Value (eg. in TableHeader)");    
+        } else {
+            headerText = NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
+        }
     }
     return headerText;
 }
@@ -132,13 +147,16 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     // Parameter
     OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
-   
+
+    BOOL showDefaultSection = (_hasDefaultSection && indexPath.section == 0);
     NSString *cellType = [paramValue type];
-    UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
+    
+    UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:(showDefaultSection) 
+                             ? kDefaultSection
+                             : cellType];
 
     // default section?
-    if (_hasDefaultSection && indexPath.section == 0) {
-        cell.textLabel.text = NSLocalizedString(@"not set", @"Default value if not required");
+    if (showDefaultSection) {
         // Default (nil) Value select
         if (![[self operationItemActionParameter] parameterValue]) {
             [self setSelectedItem:indexPath];
@@ -146,11 +164,12 @@
     } else {
         if ([cellType isEqualToString:kStaticParameterList]) {
             cell.textLabel.text = [paramValue value];
-            if (_isRequired) {
+            if (_isRequired && [paramValue isDefaultValue]) {
                 // TBD Underline!
                 // it's not easy!!
-                cell.textLabel.shadowColor = [UIColor blueColor];
-                cell.textLabel.shadowOffset = CGSizeMake(0.5, 0.5);
+                cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
+            } else {
+                // reset underline
             }
             if ([paramValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
                 [self setSelectedItem:indexPath];    
