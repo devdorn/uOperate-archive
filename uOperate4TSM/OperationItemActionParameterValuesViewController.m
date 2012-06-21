@@ -9,6 +9,7 @@
 #import "OperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
+#import "NumericSelectViewCell.h"
 
 #define kLightBlueColor [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
 #define kDefaultSection @"DefaultSection"
@@ -61,7 +62,6 @@
     return [[self selectedItems]objectAtIndex:0];
 }
 
-
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
 	[[cell textLabel] setTextColor:kLightBlueColor];
@@ -76,6 +76,11 @@
     [self deselectCell:[[self tableView] cellForRowAtIndexPath:[self selectedItem]]];
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
     [self setSelectedItem:indexPath];
+}
+
+
+- (BOOL)showDefaultSectionAtIndexPath:(NSIndexPath *)indexPath {
+    return (_hasDefaultSection && indexPath.section == 0);
 }
 
 - (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString*)identifier {
@@ -97,13 +102,36 @@
     
     if ([identifier isEqualToString:kNumericParameter]) {
         // TBD: Special Numeric Value Cell!
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+//        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+//        cell = [[[NSBundle mainBundle] loadNibNamed:@"NumericSelectViewCell" 
+//                                                  owner:self 
+//                                                options:nil] objectAtIndex:0];
+        // Load the NIB files
+        UINib *nib = [UINib nibWithNibName:@"NumericSelectViewCell" bundle:nil];
+        
+        // Register this NIB which contains the cell
+        [[self tableView] registerNib:nib forCellReuseIdentifier:kNumericParameter];
+
+        cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
+//        NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
+//        [[numCell numericPicker] setDelegate:self];
+//        [[numCell numericPicker] setDataSource:self];
     }
     
     return cell;
 }
 
 #pragma mark - TableViewDelegate
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+     OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
+    
+    if ([[paramValue type] isEqualToString:kNumericParameter] 
+        && ![self showDefaultSectionAtIndexPath:indexPath]) {
+        return 216.0f;
+	}
+	return tableView.rowHeight;
+}
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *headerText = nil;
@@ -145,15 +173,16 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+
+    BOOL showDefaultSection = [self showDefaultSectionAtIndexPath:indexPath];
+    NSString *cellType = [[self operationItemActionParameter] type];
+    
+    UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:((showDefaultSection) 
+                                                                     ? kDefaultSection
+                                                                     : cellType)];
+
     // Parameter
     OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
-
-    BOOL showDefaultSection = (_hasDefaultSection && indexPath.section == 0);
-    NSString *cellType = [paramValue type];
-    
-    UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:(showDefaultSection) 
-                             ? kDefaultSection
-                             : cellType];
 
     // default section?
     if (showDefaultSection) {
@@ -175,6 +204,7 @@
                 [self setSelectedItem:indexPath];    
             }
         }
+        
         if ([cellType isEqualToString:kDynamicParameterList]) {
             cell.textLabel.text = [paramValue value];
             if ([[[self operationItemActionParameter] parameterValues] indexOfObject:paramValue] 
@@ -182,6 +212,12 @@
                 [[self selectedItems] addObject:indexPath];    
             }
         }
+        
+        if ([cellType isEqualToString:kNumericParameter]) {
+            //NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
+            // TBD!
+        }
+
     }
     
     if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {

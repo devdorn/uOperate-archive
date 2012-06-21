@@ -178,9 +178,13 @@
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
     cell.textLabel.text = [param name];
 
-    if ([cellType isEqualToString:kStaticParameterList]
-        || [cellType isEqualToString:kNumericParameter])  {
+    if ([cellType isEqualToString:kStaticParameterList])  {
         cell.detailTextLabel.text = [[param parameterValue] value] ?: notSet;
+    }
+    
+    if ([cellType isEqualToString:kNumericParameter]) {
+        // todo: numerci format
+        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [[param parameterValue] value] ?: notSet];
     }
         
     if ([cellType isEqualToString:kDynamicParameterList]) {

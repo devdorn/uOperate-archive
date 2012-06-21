@@ -186,6 +186,31 @@
         [[action parameters] addObject:parameter];
         
         
+        
+        ///// TEST Numeric Value
+        // Parameters
+        parameterType = kNumericParameter;
+        
+        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
+        [parameter setName:@"MAXProcess"];
+//        [parameter setRequired:YES];
+        
+        // Values
+        // Dummy -> only one possible because we ony have one numericPicker
+        possibleValues = [[NSMutableArray alloc] initWithObjects:
+                          [[OperationItemActionParameterValue alloc] 
+                           initWithType:parameterType value:[NSNumber numberWithInt:0] andVersionRange:versionRange], 
+                          nil];
+        // TODO: MIN / MAX!
+        [parameter setPossibleValues:possibleValues];
+        
+        value =  [[OperationItemActionParameterValue alloc] 
+                  initWithType:parameterType value:[NSNumber numberWithInt:321] andVersionRange:versionRange], 
+        [parameter setParameterValue:value];
+        
+        [[action parameters] addObject:parameter];
+        
+        
         ///// TEST Dynamic List //////
         
         action = [[OperationItemAction alloc] initForVersionRange:versionRange];
