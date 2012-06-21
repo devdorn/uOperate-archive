@@ -10,7 +10,7 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 
-#define kGrayColor [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
+#define kLightBlueColor [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
 
 @implementation OperationItemActionParameterValuesViewController
 
@@ -63,12 +63,18 @@
 
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:kGrayColor];
+	[[cell textLabel] setTextColor:kLightBlueColor];
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryNone];
 	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
+}
+
+- (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
+    [self deselectCell:[[self tableView] cellForRowAtIndexPath:[self selectedItem]]];
+    [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
+    [self setSelectedItem:indexPath];
 }
 
 - (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString*)identifier {
@@ -84,13 +90,6 @@
 	}
     
     return cell;
-}
-
-- (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
-    [[self tableView] deselectRowAtIndexPath:indexPath animated:YES];
-    [self deselectCell:[[self tableView] cellForRowAtIndexPath:[self selectedItem]]];
-    [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
-    [self setSelectedItem:indexPath];
 }
 
 #pragma mark - TableViewDelegate
@@ -150,6 +149,8 @@
             if (_isRequired) {
                 // TBD Underline!
                 // it's not easy!!
+                cell.textLabel.shadowColor = [UIColor blueColor];
+                cell.textLabel.shadowOffset = CGSizeMake(0.5, 0.5);
             }
             if ([paramValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
                 [self setSelectedItem:indexPath];    
@@ -176,11 +177,6 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
 
-    if (![paramValue isEqual:[[self operationItemActionParameter] parameterValue]]) {
-        [[self operationItemActionParameter] setParameterValue:paramValue];
-        [self valueChanged];
-    }
-
     // uncheck > back to default (if any)
     if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
         if ([paramValue isRequired] || [paramValue isDefaultValue]) {
@@ -197,10 +193,10 @@
                 return;
             } else {
                 if (_isRequired && [[self selectedItems] count] > 1) {
-                    [[self tableView] deselectRowAtIndexPath:indexPath animated:YES];
                     [[self selectedItems] removeObject:indexPath];
-                    [[[self operationItemActionParameter] parameterValues] removeObject:paramValue];
                     [self deselectCell:[tableView cellForRowAtIndexPath:indexPath]];
+                    [[self tableView] deselectRowAtIndexPath:indexPath animated:YES];
+                    [[[self operationItemActionParameter] parameterValues] removeObject:paramValue];
                     [self valueChanged];
                     return;
                 }
@@ -208,15 +204,21 @@
         }
     }
     
+
     if ([[paramValue type] isEqualToString:kStaticParameterList]) {
         [self selectCellAtIndexPath:indexPath];
-    } else if ([[paramValue type] isEqualToString:kDynamicParameterList]) {
-        [tableView deselectRowAtIndexPath:indexPath animated:YES];
-        [[self selectedItems] addObject:indexPath];
-        [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
-        [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
+        [[self operationItemActionParameter] setParameterValue:paramValue];
         [self valueChanged];
+    } else if ([[paramValue type] isEqualToString:kDynamicParameterList]) {
+        if ([[[self operationItemActionParameter] parameterValues] indexOfObject:paramValue] == INT_MAX) {
+            [[self selectedItems] addObject:indexPath];
+            [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
+            [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
+            [self valueChanged];
+        }
     }
+    
+   [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
 

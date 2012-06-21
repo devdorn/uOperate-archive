@@ -145,7 +145,8 @@
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate
 
 - (void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
-    XLog(@"changed value");
+    XLog(@"changed value, current value count = %d", [[operationItemActionParameter parameterValues] count]);
+    
     [[self tableView] reloadData];
 }
 
