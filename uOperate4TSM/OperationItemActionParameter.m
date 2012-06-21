@@ -13,7 +13,7 @@
 @synthesize defaultValueIndex = _defaultValueIndex;
 @synthesize name = _name;
 @synthesize possibleValues = _possibleValues;
-@synthesize parameterValue = _parameterValue;
+@synthesize parameterValues = _parameterValues;
 @synthesize availableVersionRange = _availableVersionRange;
 @synthesize type = _type;
 @synthesize required = _required;
@@ -27,6 +27,36 @@
         _required = NO;
     }
     return self;
+}
+
+- (NSMutableArray *)possibleValues {
+    if (!_possibleValues) {
+        _possibleValues = [[NSMutableArray alloc] init];
+    }
+    return _possibleValues;
+}
+
+- (NSMutableArray *)parameterValues {
+    if (!_parameterValues) {
+        _parameterValues = [[NSMutableArray alloc] init];
+    }
+    return _parameterValues;
+}
+
+- (void)setParameterValue:(OperationItemActionParameterValue *)parameterValue {
+    if (![self parameterValues]) {
+        [self setParameterValues:[NSMutableArray arrayWithObject:parameterValue]];
+    } else {
+        [[self parameterValues] removeAllObjects];
+        [[self parameterValues] addObject:parameterValue];
+    }
+}
+
+- (OperationItemActionParameterValue *)parameterValue {
+    if (![self parameterValues] || [[self parameterValues] count] == 0) {
+        return nil;
+    }
+    return [[self parameterValues] objectAtIndex:0];
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index {

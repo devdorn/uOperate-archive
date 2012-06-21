@@ -120,13 +120,11 @@
         SoftwareVersionRange versionRange = makeSoftwareVersionRange(5,7);
         
         // Action
-        action = [[OperationItemAction alloc] init];
-        [action setOperationItems:[NSMutableArray arrayWithObject:currentItem]];
+        action = [[OperationItemAction alloc] initForVersionRange:versionRange];
+        [[action operationItems] addObject:currentItem];
         [action setName:@"AUDIT LIBrary"];
         [action setTitle:@"audit library"];
         
-        [action setParameters:[[NSMutableArray alloc] init]];
-
         // Parameters
         OperationItemActionParameter *parmeter;
         NSString *parameterType = kStaticParameterList;

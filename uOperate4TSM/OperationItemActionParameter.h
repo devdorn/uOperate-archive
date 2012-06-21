@@ -19,15 +19,20 @@
 // to indicate custom controls?
 @property (nonatomic) NSString *type;
 @property (nonatomic, copy) NSString *name;
-@property (nonatomic, strong) OperationItemActionParameterValue *parameterValue;
+@property (nonatomic, strong) NSMutableArray *parameterValues;
 // should be alway first position (0) if negativ, default value "not set"
 @property (nonatomic) NSInteger defaultValueIndex;
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, strong) NSMutableArray *possibleValues;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
+- (void)setParameterValue:(OperationItemActionParameterValue *)selectedItem; 
+- (OperationItemActionParameterValue *)parameterValue;
+
 
 - (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange;
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
+
+
 
 @end

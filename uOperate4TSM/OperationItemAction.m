@@ -35,6 +35,20 @@
     return ((![self parameters]) || ([[self parameters] count] == 0));
 }
 
+- (NSMutableArray *)operationItems {
+    if (!_operationItems) {
+        _operationItems = [[NSMutableArray alloc] init];
+    }
+    return _operationItems;
+}
+
+- (NSMutableArray *)parameters {
+    if (!_parameters) {
+        _parameters = [[NSMutableArray alloc] init];
+    }
+    return _parameters;
+}
+
 - (OperationItemActionParameter *)operationItemActionParameterAtIndex:(NSUInteger)index {
     return [[self parameters] objectAtIndex:index];
 }
