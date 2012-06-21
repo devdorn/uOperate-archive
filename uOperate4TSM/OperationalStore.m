@@ -23,6 +23,10 @@
     return operationalStore;
 }
 
+- (NSMutableArray *)localServer {
+    return [self fetchLocalServerList];
+}
+
 - (NSMutableArray *)fetchLocalServerList {    
     // Dummy!
     // TODO: get the User configured List

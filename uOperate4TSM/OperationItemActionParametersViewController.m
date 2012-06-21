@@ -133,7 +133,8 @@
         return cell;
     }
     
-    if ([identifier isEqualToString:kStaticParameterList]) {
+    if ([identifier isEqualToString:kStaticParameterList]
+        || [identifier isEqualToString:kDynamicParameterList]) {
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
 		cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 	}
@@ -168,17 +169,22 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     // Parameter
+    NSString *notSet = NSLocalizedString(@"not set", @"Default value if not required");
     OperationItemActionParameter *param = [[self operationItemAction] operationItemActionParameterAtIndex:indexPath.row];
     
     NSString *cellType = [param type];
-    
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
-    
-    if ([cellType isEqualToString:kStaticParameterList]) {
-        cell.textLabel.text = [param name];
-        cell.detailTextLabel.text = ([[param parameterValue] value]) ?: NSLocalizedString(@"not set", @"Default value if not required");
+    cell.textLabel.text = [param name];
+
+    if ([cellType isEqualToString:kStaticParameterList])  {
+        cell.detailTextLabel.text = [[param parameterValue] value] ?: notSet;
     }
-    
+        
+    if ([cellType isEqualToString:kDynamicParameterList]) {
+        cell.detailTextLabel.text = [[param parameterValues] count] > 0 
+        ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[param parameterValues] objectAtIndex:0] value]]
+        : notSet; 
+    }
     return cell;
 }
 

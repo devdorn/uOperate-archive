@@ -156,7 +156,7 @@
             }
         }
     }
-
+    
     if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
         [self selectCell:cell];
     } else {

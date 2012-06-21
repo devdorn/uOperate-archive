@@ -13,6 +13,10 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 
+// TEST
+#import "OperationalStore.h"
+#import "Server.h"
+
 @implementation Library
 
 @synthesize acsId = _acsId;
@@ -101,6 +105,8 @@
 // TBD!!
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems 
                                         andVersion:(NSUInteger)version {
+    XLog(@"%@", NSStringFromSelector(_cmd));  
+
     NSMutableArray *result = [NSMutableArray array];
     
     // libray Actions can only performed on one library at the time
@@ -126,11 +132,11 @@
         [action setTitle:@"audit library"];
         
         // Parameters
-        OperationItemActionParameter *parmeter;
+        OperationItemActionParameter *parameter;
         NSString *parameterType = kStaticParameterList;
         
-        parmeter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
-        [parmeter setName:@"CHECKLabel"];
+        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
+        [parameter setName:@"CHECKLabel"];
         //[parmeter setRequired:YES];
 
         // Values
@@ -142,16 +148,44 @@
                                   [[OperationItemActionParameterValue alloc] 
                                    initWithType:parameterType value:@"Barcode" andVersionRange:versionRange], 
                                   nil];
-        [parmeter setPossibleValues:possibleValues];
+        [parameter setPossibleValues:possibleValues];
         
         value = [possibleValues objectAtIndex:0];
-        [parmeter setParameterValue:value];
+        [parameter setParameterValue:value];
 
-        [[action parameters] addObject:parmeter];
+        [[action parameters] addObject:parameter];
 
         [result addObject:action];
+        
+        ///// TEST Dynamic List //////
+        
+        action = [[OperationItemAction alloc] initForVersionRange:versionRange];
+        [[action operationItems]addObject:currentItem];
+        
+        [action setName:@"DYN LISt"];
+        [action setTitle:@"dynamic list"];
+        
+        parameterType = kDynamicParameterList;
+        
+        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
+        [parameter setName:@"SOMESERVER"];
+        [parameter setRequired:YES];
+
+        NSMutableArray *serverList = [[OperationalStore sharedStore] localServer];
+        
+        for (Server *server in serverList) {
+            OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] 
+                                                        initWithType:parameterType 
+                                                        value:[server serverName] 
+                                                        andVersionRange:versionRange];
+            [[parameter possibleValues] addObject:value];
+        }
+//        value = [[parmeter possibleValues] objectAtIndex:0];
+//        [parmeter setParameterValue:value];
+        
+        [[action parameters] addObject:parameter];
+        [result addObject:action];
     }
-    
     return result;
 }
 

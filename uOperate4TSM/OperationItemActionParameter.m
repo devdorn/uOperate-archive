@@ -44,6 +44,11 @@
 }
 
 - (void)setParameterValue:(OperationItemActionParameterValue *)parameterValue {
+    if (!parameterValue) {
+        [[self parameterValues] removeAllObjects];        
+        return;
+    }
+
     if (![self parameterValues]) {
         [self setParameterValues:[NSMutableArray arrayWithObject:parameterValue]];
     } else {
