@@ -26,6 +26,8 @@
 @property (nonatomic, strong) OperationItemActionParameter *operationItemActionParameter;
 @property (nonatomic, strong) NSMutableArray *selectedItems;
 @property (nonatomic, weak) id<OperationItemActionParameterValuesViewControllerDelegate> delegate;
+@property (nonatomic, retain) id currentFirstResponder;
+
 - (void)setSelectedItem:(NSIndexPath *)selectedItem; 
 - (NSIndexPath *)selectedItem;
 

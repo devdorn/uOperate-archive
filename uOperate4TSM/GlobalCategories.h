@@ -1,0 +1,12 @@
+//
+//  NSObject+GlobalCategories.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 22.06.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+// see: http://stackoverflow.com/questions/3019709/modal-dialog-does-not-dismiss-keyboard/6268520#6268520
+@interface UINavigationController (DelegateAutomaticDismissKeyboard)
+- (BOOL)disablesAutomaticKeyboardDismissal;
+@end

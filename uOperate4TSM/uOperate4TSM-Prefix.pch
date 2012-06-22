@@ -13,6 +13,8 @@
     #import <Foundation/Foundation.h>
     #import "Common.h"
     #import "Constants.h"
+    #import "GlobalCategories.h"
+
 #endif
 
 #define DEBUG 1

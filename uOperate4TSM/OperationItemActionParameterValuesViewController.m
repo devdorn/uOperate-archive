@@ -18,6 +18,7 @@
 @synthesize operationItemActionParameter = _operationItemActionParameter;
 @synthesize delegate = _delegate;
 @synthesize selectedItems = _selectedItems;
+@synthesize currentFirstResponder = _currentFirstResponder;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super initWithStyle:UITableViewStyleGrouped];
@@ -29,6 +30,12 @@
     return self;
 }
 
+- (void)viewDidDisappear:(BOOL)animated {
+    // hide the keyboard
+    [[self currentFirstResponder] resignFirstResponder];
+	[super viewDidDisappear:animated];
+}
+
 - (void)valueChanged {
     if ([self delegate]
         && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
@@ -36,13 +43,34 @@
     }
 }
 
-- (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
-//    [textField resignFirstResponder];
-    [[self view] endEditing:YES];
-    return NO;
+
+#pragma mark - UITextFieldDelegate Functions
+
+- (BOOL)textFieldShouldBeginEditing:(UITextField *)textField {
+	[self setCurrentFirstResponder:textField];
+	return YES;
 }
 
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    XLog(@"%@", NSStringFromSelector(_cmd));    
+    NSString *type = [[self operationItemActionParameter] type];
+    if ([type isEqualToString:kNumericParameter]) {
+        OperationItemActionParameterValue *paramVal = [[self operationItemActionParameter] parameterValue];
+        NSNumber *oldVal = [paramVal value]; 
+        NSNumber *newVal =  [NumericSelectViewCell numberWithString:[textField text]];
+        if (![newVal isEqualToNumber:oldVal]) {
+            [paramVal setValue:newVal];
+            [self valueChanged];            
+        }
+    }
+
+    [textField resignFirstResponder];
+    [self setCurrentFirstResponder:nil];
+    [[self view] endEditing:YES];
+    return YES;
+}
+
+#pragma mark - Table Helper
 
 - (NSMutableArray *)selectedItems {
     if (!_selectedItems) {
@@ -142,23 +170,17 @@
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
 
     // Parameter
-    OperationItemActionParameterValue *parameterValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
+    OperationItemActionParameterValue *possibleValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
 
-    if (!parameterValue) {
-        if ([cellType isEqualToString:kNumericParameter]) {
-            NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
-            // cell has current value?
-            if ([parameterValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
-                [self setSelectedItem:indexPath];    
-                [numCell setValue:[parameterValue value]];
-            }
-        }
-        return cell;
+
+    if ([cellType isEqualToString:kNumericParameter]) {
+        NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
+       [numCell setValue:[[[self operationItemActionParameter] parameterValue] value]];
     }
-    
+
     if ([cellType isEqualToString:kStaticParameterList]) {
-        cell.textLabel.text = [parameterValue value];
-        if ([parameterValue isDefaultValue]) {
+        cell.textLabel.text = [possibleValue value];
+        if ([possibleValue isDefaultValue]) {
             // TBD Underline!
             // it's not easy!!
             cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
@@ -166,15 +188,15 @@
             // reset underline
         }
         // cell has current value?
-        if ([parameterValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
+        if ([possibleValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
             [self setSelectedItem:indexPath];    
         }
     }
     
     if ([cellType isEqualToString:kDynamicParameterList]) {
-        cell.textLabel.text = [parameterValue value];
+        cell.textLabel.text = [possibleValue value];
         // cell has current value?
-        if ([[[self operationItemActionParameter] parameterValues] indexOfObject:parameterValue] 
+        if ([[[self operationItemActionParameter] parameterValues] indexOfObject:possibleValue] 
             < [[[self operationItemActionParameter] parameterValues] count]) {
             [[self selectedItems] addObject:indexPath];    
         }

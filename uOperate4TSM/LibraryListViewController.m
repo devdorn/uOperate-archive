@@ -92,7 +92,6 @@
     return result;
 }
 
-
 #pragma mark - ActionSheetDelegate
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {

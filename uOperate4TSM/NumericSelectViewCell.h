@@ -11,8 +11,9 @@
 @interface NumericSelectViewCell : UITableViewCell
 
 @property (weak, nonatomic) IBOutlet UITextField *numericTextField;
-
 - (NSNumber *)value;
 - (void)setValue:(NSNumber *)value;
+
++ (NSNumber *)numberWithString:(NSString *)string;
 
 @end

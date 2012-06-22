@@ -24,16 +24,16 @@
 }
 
 - (NSNumber *)value {
-    NSNumber *result;
-    if ([self numberText]) {
-        NSNumberFormatter * f = [[NSNumberFormatter alloc] init];
-        result = [f numberFromString:[self numberText]];
-    }
-    return result;
+    return [NumericSelectViewCell numberWithString:[self numberText]];
 }
 
 - (void)setValue:(NSNumber *)value {
     [[self numericTextField] setText:[value stringValue]];
+}
+
++ (NSNumber *)numberWithString:(NSString *)string {
+    NSNumberFormatter * f = [[NSNumberFormatter alloc] init];
+    return [f numberFromString:string];
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {
