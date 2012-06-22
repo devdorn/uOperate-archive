@@ -15,16 +15,27 @@
 
 @implementation OperationItemActionParameterValuesViewController
 
+@synthesize tableView = _tableView;
+@synthesize infoSectionView = _infoSectionView;
 @synthesize operationItemActionParameter = _operationItemActionParameter;
 @synthesize delegate = _delegate;
 @synthesize selectedItems = _selectedItems;
 
+
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil {
+    if (self = [super initWithNibName:@"OperationItemActionParameterAndValuesViewController" bundle:nibBundleOrNil]) {
+        // Custom initialization
+    }
+    return self;
+}
+
+
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
-    self = [super initWithStyle:UITableViewStyleGrouped];
+    self = [super init];
     if (self) {
         [self setOperationItemActionParameter:operationItemActionParameter];
         [self setTitle:[[self operationItemActionParameter] name]];
-        _isRequired = [[self operationItemActionParameter] isRequired];
+
     }
     return self;
 }
@@ -261,4 +272,9 @@
 }
 
 
+- (void)viewDidUnload {
+    [self setTableView:nil];
+    [self setInfoSectionView:nil];
+    [super viewDidUnload];
+}
 @end
