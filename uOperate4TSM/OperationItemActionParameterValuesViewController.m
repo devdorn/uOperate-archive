@@ -18,7 +18,6 @@
 @synthesize operationItemActionParameter = _operationItemActionParameter;
 @synthesize delegate = _delegate;
 @synthesize selectedItems = _selectedItems;
-@synthesize currentFirstResponder = _currentFirstResponder;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super initWithStyle:UITableViewStyleGrouped];
@@ -31,9 +30,8 @@
 }
 
 - (void)viewDidDisappear:(BOOL)animated {
-    // hide the keyboard
-    [[self currentFirstResponder] resignFirstResponder];
 	[super viewDidDisappear:animated];
+    [[self view] endEditing:YES];
 }
 
 - (void)valueChanged {
@@ -46,11 +44,6 @@
 
 #pragma mark - UITextFieldDelegate Functions
 
-- (BOOL)textFieldShouldBeginEditing:(UITextField *)textField {
-	[self setCurrentFirstResponder:textField];
-	return YES;
-}
-
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     XLog(@"%@", NSStringFromSelector(_cmd));    
     NSString *type = [[self operationItemActionParameter] type];
@@ -62,12 +55,12 @@
             [paramVal setValue:newVal];
             [self valueChanged];            
         }
+        [[self view] endEditing:YES];
+        [[self navigationController] popViewControllerAnimated:YES];
+        return YES;
     }
 
-    [textField resignFirstResponder];
-    [self setCurrentFirstResponder:nil];
-    [[self view] endEditing:YES];
-    return YES;
+    return NO;
 }
 
 // http://stackoverflow.com/questions/9344159/validate-numeric-input-to-uitextfield-as-the-user-enters-input
@@ -146,7 +139,9 @@
         UINib *nib = [UINib nibWithNibName:@"NumericSelectViewCell" bundle:nil];
         [[self tableView] registerNib:nib forCellReuseIdentifier:kNumericParameter];
         cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
-        [[(NumericSelectViewCell *)cell numericTextField] setDelegate:self];
+        UITextField *textField = [(NumericSelectViewCell *)cell numericTextField];
+        [textField setDelegate:self];
+        [textField becomeFirstResponder];
     }
     
     return cell;
