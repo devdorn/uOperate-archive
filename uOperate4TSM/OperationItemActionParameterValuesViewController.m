@@ -146,8 +146,12 @@
 
     if (!parameterValue) {
         if ([cellType isEqualToString:kNumericParameter]) {
-            //NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
-            // TBD!
+            NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
+            // cell has current value?
+            if ([parameterValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
+                [self setSelectedItem:indexPath];    
+                [numCell setValue:[parameterValue value]];
+            }
         }
         return cell;
     }
@@ -161,6 +165,7 @@
         } else {
             // reset underline
         }
+        // cell has current value?
         if ([parameterValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
             [self setSelectedItem:indexPath];    
         }
@@ -168,6 +173,7 @@
     
     if ([cellType isEqualToString:kDynamicParameterList]) {
         cell.textLabel.text = [parameterValue value];
+        // cell has current value?
         if ([[[self operationItemActionParameter] parameterValues] indexOfObject:parameterValue] 
             < [[[self operationItemActionParameter] parameterValues] count]) {
             [[self selectedItems] addObject:indexPath];    
@@ -184,39 +190,37 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-//    OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
+   
+    OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
 
-    // uncheck
-// TODO!!!!
-//    if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
-//        if ([paramValue isRequired]) {
-//            // do nothing
-//            return;
-//        } else {
-//            if (_isRequired && [[self selectedItems] count] > 1) {
-//                [[self selectedItems] removeObject:indexPath];
-//                [self deselectCell:[tableView cellForRowAtIndexPath:indexPath]];
-//                [[self tableView] deselectRowAtIndexPath:indexPath animated:YES];
-//                [[[self operationItemActionParameter] parameterValues] removeObject:paramValue];
-//                [self valueChanged];
-//                return;
-//            }
-//        }
-//    }
-//    
-//
-//    if ([[paramValue type] isEqualToString:kStaticParameterList]) {
-//        [self selectCellAtIndexPath:indexPath];
-//        [[self operationItemActionParameter] setParameterValue:paramValue];
-//        [self valueChanged];
-//    } else if ([[paramValue type] isEqualToString:kDynamicParameterList]) {
-//        if ([[[self operationItemActionParameter] parameterValues] indexOfObject:paramValue] == INT_MAX) {
-//            [[self selectedItems] addObject:indexPath];
-//            [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
-//            [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
-//            [self valueChanged];
-//        }
-//    }
+    BOOL isRequired = [[self operationItemActionParameter] isRequired];
+    NSString *type = [[self operationItemActionParameter] type];
+    
+    // uncheck handling
+    if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
+        // is already selected, don't deselct to 0
+        if (!(isRequired && [[self selectedItems] count] < 2)) {
+            [[self selectedItems] removeObject:indexPath];
+            [[[self operationItemActionParameter] parameterValues] removeObject:paramValue];
+            [self deselectCell:[tableView cellForRowAtIndexPath:indexPath]];
+            [self valueChanged];
+        }
+        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        return;
+    }
+    
+    // check handling
+    if ([type isEqualToString:kStaticParameterList]) {
+        // single select
+        [self selectCellAtIndexPath:indexPath];
+        [[self operationItemActionParameter] setParameterValue:paramValue];
+        [self valueChanged];
+    } else if ([type isEqualToString:kDynamicParameterList]) {
+        [[self selectedItems] addObject:indexPath];
+        [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
+        [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
+        [self valueChanged];
+    }
     
    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }

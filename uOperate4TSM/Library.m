@@ -210,7 +210,7 @@
         
         parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
         [parameter setName:@"SOMESERVER"];
-        [parameter setRequired:YES];
+        //[parameter setRequired:YES];
 
         NSMutableArray *serverList = [[OperationalStore sharedStore] localServer];
         
