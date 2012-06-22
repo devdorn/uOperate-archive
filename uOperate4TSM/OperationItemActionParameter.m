@@ -58,19 +58,22 @@
 }
 
 - (OperationItemActionParameterValue *)parameterValue {
-    if (![self parameterValues] || [[self parameterValues] count] == 0) {
-        return nil;
+    if ([self parameterValues] && [[self parameterValues] count] > 0) {
+       return [[self parameterValues] objectAtIndex:0];
     }
-    return [[self parameterValues] objectAtIndex:0];
+    return nil;
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index {
-    return [[self possibleValues] objectAtIndex:index];
+    if ([self possibleValues] && (index < [[self possibleValues] count])) {
+        return [[self possibleValues] objectAtIndex:index];
+    }
+    return nil;
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue {
     if ([self defaultValueIndex] >= 0 
-        && ([self defaultValueIndex] <= ([[self possibleValues] count] -1))) {
+        && ([self defaultValueIndex] < ([[self possibleValues] count]))) {
         return [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
     }
     return nil;

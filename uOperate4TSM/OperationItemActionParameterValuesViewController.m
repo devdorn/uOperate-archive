@@ -12,7 +12,6 @@
 #import "NumericSelectViewCell.h"
 
 #define kLightBlueColor [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
-#define kDefaultSection @"DefaultSection"
 
 @implementation OperationItemActionParameterValuesViewController
 
@@ -25,9 +24,7 @@
     if (self) {
         [self setOperationItemActionParameter:operationItemActionParameter];
         [self setTitle:[[self operationItemActionParameter] name]];
-        _hasDefaultValue =  ([[self operationItemActionParameter] operationItemActionParameterDefaultValue] != nil);
         _isRequired = [[self operationItemActionParameter] isRequired];
-        _hasDefaultSection = !_isRequired;
     }
     return self;
 }
@@ -38,6 +35,14 @@
         [[self delegate] operationItemActionParameterValuesViewController:self didChangeOperationItemActionParameter:[self operationItemActionParameter]];
     }
 }
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    XLog(@"%@", NSStringFromSelector(_cmd));    
+//    [textField resignFirstResponder];
+    [[self view] endEditing:YES];
+    return NO;
+}
+
 
 - (NSMutableArray *)selectedItems {
     if (!_selectedItems) {
@@ -79,20 +84,11 @@
 }
 
 
-- (BOOL)showDefaultSectionAtIndexPath:(NSIndexPath *)indexPath {
-    return (_hasDefaultSection && indexPath.section == 0);
-}
-
 - (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString*)identifier {
     UITableViewCell *cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
     
     if (cell) {
         return cell;
-    }
-    
-    if ([identifier isEqualToString:kDefaultSection]) {
-   		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
-        cell.textLabel.text = NSLocalizedString(@"not set", @"Default value if not required");
     }
     
     if ([identifier isEqualToString:kStaticParameterList]
@@ -101,21 +97,10 @@
 	}
     
     if ([identifier isEqualToString:kNumericParameter]) {
-        // TBD: Special Numeric Value Cell!
-//        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
-//        cell = [[[NSBundle mainBundle] loadNibNamed:@"NumericSelectViewCell" 
-//                                                  owner:self 
-//                                                options:nil] objectAtIndex:0];
-        // Load the NIB files
         UINib *nib = [UINib nibWithNibName:@"NumericSelectViewCell" bundle:nil];
-        
-        // Register this NIB which contains the cell
         [[self tableView] registerNib:nib forCellReuseIdentifier:kNumericParameter];
-
         cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
-//        NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
-//        [[numCell numericPicker] setDelegate:self];
-//        [[numCell numericPicker] setDataSource:self];
+        [[(NumericSelectViewCell *)cell numericTextField] setDelegate:self];
     }
     
     return cell;
@@ -123,101 +108,70 @@
 
 #pragma mark - TableViewDelegate
 
-- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-     OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
-    
-    if ([[paramValue type] isEqualToString:kNumericParameter] 
-        && ![self showDefaultSectionAtIndexPath:indexPath]) {
-        return 216.0f;
-	}
-	return tableView.rowHeight;
-}
-
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *headerText = nil;
 
-    if (_hasDefaultSection && section == 0) {
-        headerText = NSLocalizedString(@"Default", @"Default (eg. in TableHeader)");
+    if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]) {
+        headerText = NSLocalizedString(@"Value", @"Value (eg. in TableHeader)");    
     } else {
-        if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]) {
-            headerText = NSLocalizedString(@"Value", @"Value (eg. in TableHeader)");    
-        } else {
-            headerText = NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
-        }
+        headerText = NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
     }
+
     return headerText;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    NSString *footerText = nil;
-
-    if (_hasDefaultSection && section == 0) {
-        footerText = @"By selecting no set, the parameter will be ignored within the command to be executed.";
-    } else {
-        footerText = [NSString stringWithFormat:@"Parameter %@ as used", [[self operationItemActionParameter] name]];
-    }
-    
-    return footerText;
+    return [NSString stringWithFormat:@"Parameter %@ as used", 
+                            [[self operationItemActionParameter] name]];
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return  (_hasDefaultSection ? 2 : 1);
+    return 1;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (_hasDefaultSection && section == 0) {
+    if ([[self operationItemActionParameter] type] == kNumericParameter) {
         return 1;
-    } else {
-        return [[[self operationItemActionParameter] possibleValues] count];
     }
+    return [[[self operationItemActionParameter] possibleValues] count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
-    BOOL showDefaultSection = [self showDefaultSectionAtIndexPath:indexPath];
     NSString *cellType = [[self operationItemActionParameter] type];
-    
-    UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:((showDefaultSection) 
-                                                                     ? kDefaultSection
-                                                                     : cellType)];
+    UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
 
     // Parameter
-    OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
+    OperationItemActionParameterValue *parameterValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
 
-    // default section?
-    if (showDefaultSection) {
-        // Default (nil) Value select
-        if (![[self operationItemActionParameter] parameterValue]) {
-            [self setSelectedItem:indexPath];
-        }
-    } else {
-        if ([cellType isEqualToString:kStaticParameterList]) {
-            cell.textLabel.text = [paramValue value];
-            if (_isRequired && [paramValue isDefaultValue]) {
-                // TBD Underline!
-                // it's not easy!!
-                cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
-            } else {
-                // reset underline
-            }
-            if ([paramValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
-                [self setSelectedItem:indexPath];    
-            }
-        }
-        
-        if ([cellType isEqualToString:kDynamicParameterList]) {
-            cell.textLabel.text = [paramValue value];
-            if ([[[self operationItemActionParameter] parameterValues] indexOfObject:paramValue] 
-                < [[[self operationItemActionParameter] parameterValues] count]) {
-                [[self selectedItems] addObject:indexPath];    
-            }
-        }
-        
+    if (!parameterValue) {
         if ([cellType isEqualToString:kNumericParameter]) {
             //NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
             // TBD!
         }
-
+        return cell;
+    }
+    
+    if ([cellType isEqualToString:kStaticParameterList]) {
+        cell.textLabel.text = [parameterValue value];
+        if ([parameterValue isDefaultValue]) {
+            // TBD Underline!
+            // it's not easy!!
+            cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
+        } else {
+            // reset underline
+        }
+        if ([parameterValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
+            [self setSelectedItem:indexPath];    
+        }
+    }
+    
+    if ([cellType isEqualToString:kDynamicParameterList]) {
+        cell.textLabel.text = [parameterValue value];
+        if ([[[self operationItemActionParameter] parameterValues] indexOfObject:parameterValue] 
+            < [[[self operationItemActionParameter] parameterValues] count]) {
+            [[self selectedItems] addObject:indexPath];    
+        }
     }
     
     if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
@@ -230,48 +184,39 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
+//    OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
 
-    // uncheck > back to default (if any)
-    if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
-        if ([paramValue isRequired] || [paramValue isDefaultValue]) {
-            // do nothing
-            return;
-        } else {
-            // find default value cell and check it
-            if (_hasDefaultSection) {
-                NSIndexPath *path = [NSIndexPath indexPathForRow:0 inSection:0]; 
-                [self selectCellAtIndexPath:path];
-                [[self tableView] deselectRowAtIndexPath:indexPath animated:YES];
-                [[self operationItemActionParameter] setParameterValue:nil];
-                [self valueChanged];
-                return;
-            } else {
-                if (_isRequired && [[self selectedItems] count] > 1) {
-                    [[self selectedItems] removeObject:indexPath];
-                    [self deselectCell:[tableView cellForRowAtIndexPath:indexPath]];
-                    [[self tableView] deselectRowAtIndexPath:indexPath animated:YES];
-                    [[[self operationItemActionParameter] parameterValues] removeObject:paramValue];
-                    [self valueChanged];
-                    return;
-                }
-            }
-        }
-    }
-    
-
-    if ([[paramValue type] isEqualToString:kStaticParameterList]) {
-        [self selectCellAtIndexPath:indexPath];
-        [[self operationItemActionParameter] setParameterValue:paramValue];
-        [self valueChanged];
-    } else if ([[paramValue type] isEqualToString:kDynamicParameterList]) {
-        if ([[[self operationItemActionParameter] parameterValues] indexOfObject:paramValue] == INT_MAX) {
-            [[self selectedItems] addObject:indexPath];
-            [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
-            [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
-            [self valueChanged];
-        }
-    }
+    // uncheck
+// TODO!!!!
+//    if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
+//        if ([paramValue isRequired]) {
+//            // do nothing
+//            return;
+//        } else {
+//            if (_isRequired && [[self selectedItems] count] > 1) {
+//                [[self selectedItems] removeObject:indexPath];
+//                [self deselectCell:[tableView cellForRowAtIndexPath:indexPath]];
+//                [[self tableView] deselectRowAtIndexPath:indexPath animated:YES];
+//                [[[self operationItemActionParameter] parameterValues] removeObject:paramValue];
+//                [self valueChanged];
+//                return;
+//            }
+//        }
+//    }
+//    
+//
+//    if ([[paramValue type] isEqualToString:kStaticParameterList]) {
+//        [self selectCellAtIndexPath:indexPath];
+//        [[self operationItemActionParameter] setParameterValue:paramValue];
+//        [self valueChanged];
+//    } else if ([[paramValue type] isEqualToString:kDynamicParameterList]) {
+//        if ([[[self operationItemActionParameter] parameterValues] indexOfObject:paramValue] == INT_MAX) {
+//            [[self selectedItems] addObject:indexPath];
+//            [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
+//            [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
+//            [self valueChanged];
+//        }
+//    }
     
    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }

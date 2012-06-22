@@ -19,9 +19,7 @@
 
 @end
 
-@interface OperationItemActionParameterValuesViewController : BaseUITableViewController {
-    BOOL _hasDefaultValue;
-    BOOL _hasDefaultSection;
+@interface OperationItemActionParameterValuesViewController : BaseUITableViewController<UITextFieldDelegate>  {
     BOOL _isRequired;
 }
 

@@ -137,7 +137,6 @@
         
         parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
         [parameter setName:@"CHECKLabel"];
-        //[parmeter setRequired:YES];
 
         // Values
         OperationItemActionParameterValue *value;
@@ -151,7 +150,6 @@
         [parameter setPossibleValues:possibleValues];
         
         value = [possibleValues objectAtIndex:0];
-        [value setDefaultValue:YES];
         [parameter setParameterValue:value];
 
         [[action parameters] addObject:parameter];
@@ -167,7 +165,6 @@
         [parameter setRequired:YES];
         
         // Values
-        
         possibleValues = [[NSMutableArray alloc] initWithObjects:
                                       [[OperationItemActionParameterValue alloc] 
                                            initWithType:parameterType value:@"PRIvate" andVersionRange:versionRange], 
@@ -186,7 +183,6 @@
         [[action parameters] addObject:parameter];
         
         
-        
         ///// TEST Numeric Value
         // Parameters
         parameterType = kNumericParameter;
@@ -196,18 +192,9 @@
 //        [parameter setRequired:YES];
         
         // Values
-        // Dummy -> only one possible because we ony have one numericPicker
-        possibleValues = [[NSMutableArray alloc] initWithObjects:
-                          [[OperationItemActionParameterValue alloc] 
-                           initWithType:parameterType value:[NSNumber numberWithInt:0] andVersionRange:versionRange], 
-                          nil];
-        // TODO: MIN / MAX!
-        [parameter setPossibleValues:possibleValues];
-        
         value =  [[OperationItemActionParameterValue alloc] 
                   initWithType:parameterType value:[NSNumber numberWithInt:321] andVersionRange:versionRange], 
         [parameter setParameterValue:value];
-        
         [[action parameters] addObject:parameter];
         
         

@@ -10,6 +10,9 @@
 
 @interface NumericSelectViewCell : UITableViewCell
 
-@property (weak, nonatomic) IBOutlet UIPickerView *numericPicker;
+@property (weak, nonatomic) IBOutlet UITextField *numericTextField;
+
+- (NSNumber *)value;
+- (void)setValue:(NSNumber *)value;
 
 @end
