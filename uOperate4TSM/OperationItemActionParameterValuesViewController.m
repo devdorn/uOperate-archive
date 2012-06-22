@@ -57,7 +57,7 @@
     if ([type isEqualToString:kNumericParameter]) {
         OperationItemActionParameterValue *paramVal = [[self operationItemActionParameter] parameterValue];
         NSNumber *oldVal = [paramVal value]; 
-        NSNumber *newVal =  [NumericSelectViewCell numberWithString:[textField text]];
+        NSNumber *newVal = [NumericSelectViewCell numberWithString:[textField text]];
         if (![newVal isEqualToNumber:oldVal]) {
             [paramVal setValue:newVal];
             [self valueChanged];            
@@ -67,6 +67,24 @@
     [textField resignFirstResponder];
     [self setCurrentFirstResponder:nil];
     [[self view] endEditing:YES];
+    return YES;
+}
+
+// http://stackoverflow.com/questions/9344159/validate-numeric-input-to-uitextfield-as-the-user-enters-input
+- (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
+    NSString *type = [[self operationItemActionParameter] type];
+    if ([type isEqualToString:kNumericParameter]) {
+        NSString *newString = [textField.text stringByReplacingCharactersInRange:range withString:string];
+        NSString *expression = @"^([0-9]+)?$";
+        NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expression 
+                                                                               options:NSRegularExpressionCaseInsensitive 
+                                                                                 error:nil];
+        NSUInteger numberOfMatches = [regex numberOfMatchesInString:newString
+                                                            options:0
+                                                              range:NSMakeRange(0, [newString length])];        
+        if (numberOfMatches == 0)
+            return NO;        
+    }
     return YES;
 }
 
