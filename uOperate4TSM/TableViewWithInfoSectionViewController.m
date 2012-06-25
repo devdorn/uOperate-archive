@@ -10,6 +10,7 @@
 #import "RoundedRectView.h"
 
 #define VIEW_BACKGROUND_COLOR [UIColor colorWithRed: 208.0/255.0 green: 210.0/255.0 blue: 216.0/255.0 alpha:1.0];
+#define INFO_SECTION_BACKGROUND_COLOR [UIColor colorWithRed: 224.0/255.0 green: 227.0/255.0 blue: 232.0/255.0 alpha:1.0];
 #define TABLE_SECTION_HEADER_TEXT_COLOR [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0]
 
 @implementation TableViewWithInfoSectionViewController
@@ -52,6 +53,8 @@
     self.tableView = [[UITableView alloc] initWithFrame:tableFrame style:_style];
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
+    self.tableView.backgroundColor = VIEW_BACKGROUND_COLOR;
+    
     [[self view] addSubview:self.tableView];
     
     CGRect sectionFrame = CGRectMake(0, tableFrame.size.height, 
@@ -98,7 +101,7 @@
 //    XLog(@"infoViewFrame: %@ ", NSStringFromCGRect(infoViewFrame));
     
     self.sectionInfoView = [[RoundedRectView alloc] initWithFrame:infoViewFrame];
-    self.sectionInfoView.backgroundColor = VIEW_BACKGROUND_COLOR;
+    self.sectionInfoView.backgroundColor = INFO_SECTION_BACKGROUND_COLOR;
     [self.sectionView addSubview:self.sectionInfoView];
 
     CGFloat labelMargin = 5.0f;
@@ -113,10 +116,10 @@
 
     [self.sectionInfoView addSubview:self.sectionInfoScrollView];
     
-    CGRect infoContentLabelFrame = CGRectMake(labelMargin, 
+    CGRect infoContentLabelFrame = CGRectMake(labelMargin * 2, 
                                              labelMargin, 
-                                             self.sectionInfoScrollView.frame.size.width - (labelMargin * 2),
-                                             self.sectionInfoScrollView.frame.size.height - (labelMargin * 2));
+                                             self.sectionInfoScrollView.frame.size.width - (labelMargin * 3),
+                                             self.sectionInfoScrollView.frame.size.height);
     
 //    XLog(@"infoContenLabelFrame: %@ ", NSStringFromCGRect(infoContentLabelFrame));
     
