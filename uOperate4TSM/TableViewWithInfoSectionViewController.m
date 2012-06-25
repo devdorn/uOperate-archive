@@ -122,6 +122,8 @@
     
     _infoContentLabel = [[UILabel alloc] initWithFrame:infoContentLabelFrame];
     _infoContentLabel.textColor = [UIColor grayColor];
+    _infoContentLabel.font = [UIFont systemFontOfSize:14.0];
+    
     _infoContentLabel.backgroundColor = [UIColor clearColor];
     _infoContentLabel.numberOfLines = 0; //will wrap text in new line
     _infoContentLabel.lineBreakMode = UILineBreakModeWordWrap;
