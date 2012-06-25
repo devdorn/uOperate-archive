@@ -7,7 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseViewController.h"
+#import "TableViewWithInfoSectionViewController.h"
 
 @class OperationItemActionParameter;
 @class OperationItemActionParameterValuesViewController;
@@ -20,12 +20,7 @@
 @end
 
 
-@interface OperationItemActionParameterValuesViewController : BaseViewController <UITableViewDataSource, UITableViewDelegate, UITextFieldDelegate>  {
-
-}
-
-@property (weak, nonatomic) IBOutlet UITableView *tableView;
-@property (weak, nonatomic) IBOutlet UIView *infoSectionView;
+@interface OperationItemActionParameterValuesViewController : TableViewWithInfoSectionViewController <UITextFieldDelegate>  
 
 @property (nonatomic, strong) OperationItemActionParameter *operationItemActionParameter;
 @property (nonatomic, strong) NSMutableArray *selectedItems;

@@ -92,7 +92,8 @@
 		01C3CA7A15790CB700100222 /* UIView+Size.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7615790CB700100222 /* UIView+Size.m */; };
 		01C3CA7E15790D9D00100222 /* BarBackgroundLayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7D15790D9D00100222 /* BarBackgroundLayer.m */; };
 		01D899031594B82200D3C775 /* GlobalCategories.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D899021594B82200D3C775 /* GlobalCategories.m */; };
-		01D899051594C38800D3C775 /* OperationItemActionParameterAndValuesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01D899041594C38700D3C775 /* OperationItemActionParameterAndValuesViewController.xib */; };
+		01D8990D15984E1200D3C775 /* RoundedRectView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D8990C15984E1200D3C775 /* RoundedRectView.m */; };
+		01D8991015986C2200D3C775 /* TableViewWithInfoSectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D8990F15986C2100D3C775 /* TableViewWithInfoSectionViewController.m */; };
 		01ED0B1C156E35D40066214D /* BaseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B1B156E35D40066214D /* BaseViewController.m */; };
 		01ED0B24156E36CD0066214D /* SettingsListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B23156E36CD0066214D /* SettingsListViewController.m */; };
 /* End PBXBuildFile section */
@@ -230,7 +231,10 @@
 		01C3CA7D15790D9D00100222 /* BarBackgroundLayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BarBackgroundLayer.m; sourceTree = "<group>"; };
 		01D898FE1594B5AA00D3C775 /* GlobalCategories.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GlobalCategories.h; sourceTree = "<group>"; };
 		01D899021594B82200D3C775 /* GlobalCategories.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GlobalCategories.m; sourceTree = "<group>"; };
-		01D899041594C38700D3C775 /* OperationItemActionParameterAndValuesViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = OperationItemActionParameterAndValuesViewController.xib; sourceTree = "<group>"; };
+		01D8990B15984E1200D3C775 /* RoundedRectView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RoundedRectView.h; sourceTree = "<group>"; };
+		01D8990C15984E1200D3C775 /* RoundedRectView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RoundedRectView.m; sourceTree = "<group>"; };
+		01D8990E15986C2000D3C775 /* TableViewWithInfoSectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; path = TableViewWithInfoSectionViewController.h; sourceTree = "<group>"; };
+		01D8990F15986C2100D3C775 /* TableViewWithInfoSectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TableViewWithInfoSectionViewController.m; sourceTree = "<group>"; };
 		01ED0B1A156E35D40066214D /* BaseViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseViewController.h; sourceTree = "<group>"; };
 		01ED0B1B156E35D40066214D /* BaseViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseViewController.m; sourceTree = "<group>"; };
 		01ED0B22156E36CD0066214D /* SettingsListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsListViewController.h; sourceTree = "<group>"; };
@@ -301,7 +305,8 @@
 				01A6E5AC1588C1F9002FB79B /* OperationItemActionParametersViewControllerDelegate.h */,
 				01B0EBAC159203DC001836C9 /* OperationItemActionParameterValuesViewController.h */,
 				01B0EBAD159203DD001836C9 /* OperationItemActionParameterValuesViewController.m */,
-				01D899041594C38700D3C775 /* OperationItemActionParameterAndValuesViewController.xib */,
+				01D8990E15986C2000D3C775 /* TableViewWithInfoSectionViewController.h */,
+				01D8990F15986C2100D3C775 /* TableViewWithInfoSectionViewController.m */,
 			);
 			name = Operations;
 			sourceTree = "<group>";
@@ -374,6 +379,8 @@
 				01157E7215754DB300253664 /* LabelValueView.m */,
 				01C3CA6A15790BA200100222 /* SortView.h */,
 				01C3CA6B15790BA200100222 /* SortView.m */,
+				01D8990B15984E1200D3C775 /* RoundedRectView.h */,
+				01D8990C15984E1200D3C775 /* RoundedRectView.m */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -701,7 +708,6 @@
 				01A6E5BB1588F250002FB79B /* status-1.png in Resources */,
 				01A6E5BC1588F250002FB79B /* status-2.png in Resources */,
 				01B0EBB315935B8B001836C9 /* NumericSelectViewCell.xib in Resources */,
-				01D899051594C38800D3C775 /* OperationItemActionParameterAndValuesViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -756,6 +762,8 @@
 				01B0EBAE159203DF001836C9 /* OperationItemActionParameterValuesViewController.m in Sources */,
 				01B0EBB115935B17001836C9 /* NumericSelectViewCell.m in Sources */,
 				01D899031594B82200D3C775 /* GlobalCategories.m in Sources */,
+				01D8990D15984E1200D3C775 /* RoundedRectView.m in Sources */,
+				01D8991015986C2200D3C775 /* TableViewWithInfoSectionViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

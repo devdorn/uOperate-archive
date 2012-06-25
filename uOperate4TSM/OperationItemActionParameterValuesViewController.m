@@ -15,27 +15,18 @@
 
 @implementation OperationItemActionParameterValuesViewController
 
-@synthesize tableView = _tableView;
-@synthesize infoSectionView = _infoSectionView;
 @synthesize operationItemActionParameter = _operationItemActionParameter;
 @synthesize delegate = _delegate;
 @synthesize selectedItems = _selectedItems;
 
-
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil {
-    if (self = [super initWithNibName:@"OperationItemActionParameterAndValuesViewController" bundle:nibBundleOrNil]) {
-        // Custom initialization
-    }
-    return self;
-}
-
-
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
-    self = [super init];
+    self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
         [self setOperationItemActionParameter:operationItemActionParameter];
         [self setTitle:[[self operationItemActionParameter] name]];
-
+        
+        self.sectionInfoTitleLabel.text = [NSString stringWithFormat:@"Parameter %@ as used", 
+                                           [[self operationItemActionParameter] name]];
     }
     return self;
 }
@@ -172,11 +163,6 @@
     return headerText;
 }
 
-- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    return [NSString stringWithFormat:@"Parameter %@ as used", 
-                            [[self operationItemActionParameter] name]];
-}
-
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     return 1;
 }
@@ -271,10 +257,8 @@
    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
-
-- (void)viewDidUnload {
-    [self setTableView:nil];
-    [self setInfoSectionView:nil];
-    [super viewDidUnload];
+- (void)dealloc {
+    self.delegate = nil;
 }
+
 @end

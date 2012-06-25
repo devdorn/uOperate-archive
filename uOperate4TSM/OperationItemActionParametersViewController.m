@@ -51,12 +51,15 @@
                forKeyPath:kObserverKeyPath
                   options:(NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld)
                   context:NULL];
+        
+        self.sectionInfoTitleLabel.text = [NSString stringWithFormat:@"Command to be executed:\n%@", [[self operationItemAction] name]];
+
     }
     return self;
 }
 
-- (void)viewDidLoad {
-    [super viewDidLoad];
+- (void)viewDidUnload {
+    [super viewDidUnload];
     [self removeObserver:self forKeyPath:kObserverKeyPath];
 }
 
@@ -150,16 +153,13 @@
     XLog(@"changed value, current value count = %d", [[operationItemActionParameter parameterValues] count]);
     
     [[self tableView] reloadData];
+    
 }
 
 #pragma mark - TableViewDelegate
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     return [[[[self operationItemAction] operationItems] objectAtIndex:0] title];
-}
-
-- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    return [NSString stringWithFormat:@"Command to be executed:\n%@", [[self operationItemAction] name]];
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {

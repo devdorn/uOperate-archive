@@ -7,13 +7,13 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseUITableViewController.h"
+#import "TableViewWithInfoSectionViewController.h"
 #import "OperationItemActionParametersViewControllerDelegate.h"
 #import "OperationItemActionParameterValuesViewController.h"
 
 @class OperationItemAction;
 
-@interface OperationItemActionParametersViewController : BaseUITableViewController<OperationItemActionParameterValuesViewControllerDelegate> {
+@interface OperationItemActionParametersViewController : TableViewWithInfoSectionViewController<OperationItemActionParameterValuesViewControllerDelegate> {
     UIBarButtonItem *_cancelButton;
     UIBarButtonItem *_doneButton;
     NSMutableArray *_changedActionParameters;
