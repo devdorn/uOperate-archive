@@ -26,6 +26,8 @@
 #define DEFAULT_NAVIGATION_BAR_HEIGHT 44.0f
 #define DEFAULT_STATUS_BAR_HEIGHT 20.0f
 
+#define TABLE_SECTION_HEADER_TEXT_COLOR [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0]
+
 
 // Notification names
 #define NOTIFICATION_GLOBAL_TAP @"GlobalTap"

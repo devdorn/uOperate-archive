@@ -11,7 +11,6 @@
 
 #define VIEW_BACKGROUND_COLOR [UIColor colorWithRed: 208.0/255.0 green: 210.0/255.0 blue: 216.0/255.0 alpha:1.0];
 #define INFO_SECTION_BACKGROUND_COLOR [UIColor colorWithRed: 224.0/255.0 green: 227.0/255.0 blue: 232.0/255.0 alpha:1.0];
-#define TABLE_SECTION_HEADER_TEXT_COLOR [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0]
 
 @implementation TableViewWithInfoSectionViewController
 
@@ -42,7 +41,7 @@
     
     self.view.backgroundColor = [UIColor clearColor];
     
-    XLog(@"self.view.frame: %@ ", NSStringFromCGRect(self.view.frame));
+//    XLog(@"self.view.frame: %@ ", NSStringFromCGRect(self.view.frame));
     
     CGRect maxFrame = self.view.frame;
     // wee ned some odd calculation because we need to show the last cell half as indication for the user, that there is more data
@@ -118,7 +117,7 @@
     
     CGRect infoContentLabelFrame = CGRectMake(labelMargin * 2, 
                                              labelMargin, 
-                                             self.sectionInfoScrollView.frame.size.width - (labelMargin * 3),
+                                             self.sectionInfoScrollView.frame.size.width - (labelMargin * 4),
                                              self.sectionInfoScrollView.frame.size.height);
     
 //    XLog(@"infoContenLabelFrame: %@ ", NSStringFromCGRect(infoContentLabelFrame));
@@ -137,7 +136,16 @@
 - (void)setSectionInfoContent:(NSString *)infoContent {
     _sectionInfoContent = infoContent;
     _infoContentLabel.text = _sectionInfoContent;
+    CGRect oldFrame = _infoContentLabel.frame;
     [_infoContentLabel sizeToFit];
+
+    // we need to adjust the label height again, because we get sometimes two lines, where only one is needet
+    if (_infoContentLabel.frame.size.width < oldFrame.size.width) {
+        _infoContentLabel.frame = CGRectMake(_infoContentLabel.frame.origin.x, 
+                                             _infoContentLabel.frame.origin.y, 
+                                             oldFrame.size.width, 
+                                             _infoContentLabel.frame.size.height);
+    }
     
     self.sectionInfoScrollView.contentSize = CGSizeMake(self.sectionInfoScrollView.frame.size.width,
                                                         _infoContentLabel.frame.size.height + 10.0f);
