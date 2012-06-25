@@ -28,7 +28,7 @@ typedef struct SoftwareVersionRange {
 + (CGRect)frame:(CGRect)frame expantToLeft:(CGFloat)newLeft andRight:(CGFloat)newRight;
 
 + (UIImage *)convertImageToGrayScale:(UIImage *)image;
-+ (NSString *)converToString:(id)object;
++ (NSString *)convertToString:(id)object;
 + (NSString *)localizedBoolean:(BOOL)value;
 
 + (BOOL)string:(NSString *)firstString isEqualToString:(NSString *)secondString;

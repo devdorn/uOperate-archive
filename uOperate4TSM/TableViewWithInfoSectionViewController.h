@@ -12,8 +12,8 @@
 @class RoundedRectView;
 
 @interface TableViewWithInfoSectionViewController :  BaseViewController <UITableViewDataSource, UITableViewDelegate> {
-    
     UITableViewStyle _style;
+    UILabel *_infoContentLabel;
 }
 
 @property (nonatomic, strong) UITableView *tableView;
@@ -21,6 +21,7 @@
 @property (nonatomic, strong) RoundedRectView *sectionInfoView;
 @property (nonatomic, strong) UIScrollView *sectionInfoScrollView;
 @property (nonatomic, strong) UILabel *sectionInfoTitleLabel;
+@property (nonatomic, strong) NSString *sectionInfoContent;
 
 - (id)initWithStyle:(UITableViewStyle)style;
 

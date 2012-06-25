@@ -90,7 +90,7 @@
     return newImage;
 }
 
-+ (NSString *)converToString:(id)object {
++ (NSString *)convertToString:(id)object {
     NSString *result = [object description];
     
     if ([object isKindOfClass:[NSDate class]]) {
