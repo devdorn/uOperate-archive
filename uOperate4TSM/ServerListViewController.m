@@ -38,7 +38,6 @@
 //        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
 //        [self setTabBarItem:operationsItem];
          
-        // TODO: remember Tab 
         [self initSegmentedControl];
         [self initNavigationBar];
 //      Settings?
@@ -63,7 +62,7 @@
 - (void)viewDidAppear:(BOOL)animated {
 //    XLog(@"%@", NSStringFromSelector(_cmd));   
     [super viewDidAppear:animated];
-    // select the current Server in the Table
+    // select the current saved server in the table
     if(Common.isIPad) {
         if (![self currentServer]) {
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
@@ -93,18 +92,6 @@
 //}
 
 
-- (void)selectCurrentServerTableViewCell {
-    NSMutableArray *serverList = [[OperationalStore sharedStore] localServer];
-    NSInteger idx = [serverList indexOfObject:[self currentServer]];
-    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:idx inSection:0];
-    // show the selection
-    [[self tableView] selectRowAtIndexPath:indexPath animated:NO
-                            scrollPosition:UITableViewScrollPositionMiddle];
-    // do the selection
-    // NOPE: doesn't feel right! We loose the current navigation, if we do that!
-    //[self selectServerAtIndexPath:indexPath];
-}
-
 - (void)initToolbar {
     UIBarButtonItem *settingsButton = [[UIBarButtonItem alloc] 
                                        initWithImage:[UIImage imageNamed:@"gear"] style:UIBarButtonItemStylePlain
@@ -112,6 +99,22 @@
                                        action:@selector(showSettings:)];
     [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
 }
+
+- (void)initNavigationBar {
+    // Edit button
+    [[self navigationItem] setLeftBarButtonItem:[self editButtonItem]];
+    
+    // Add Button
+    UIBarButtonItem *addButton = [[UIBarButtonItem alloc] 
+                                  initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
+                                  target:self
+                                  action:@selector(showNewServerList:)];  
+    [[self navigationItem] setRightBarButtonItem:addButton];
+}
+
+
+#pragma mark -
+
 
 - (void)showSettings:(id)sender {
     SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
@@ -128,7 +131,7 @@
     [_segmentedControl addTarget:self
                           action:@selector(showPanel:)
                 forControlEvents:UIControlEventValueChanged];
-
+    
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     NSInteger lastPanelIndex = [defaults integerForKey:kLastPanelIndex];
     if (lastPanelIndex) {
@@ -138,16 +141,14 @@
     }
 }
 
-- (void)initNavigationBar {
-    // Edit button
-    [[self navigationItem] setLeftBarButtonItem:[self editButtonItem]];
+- (void)selectCurrentServerTableViewCell {
+    NSInteger idx = [_serverList indexOfObject:[self currentServer]];
+    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:idx inSection:0];
+    // show the selection
+    [[self tableView] selectRowAtIndexPath:indexPath animated:NO
+                            scrollPosition:UITableViewScrollPositionNone];
+//    XLog(@"%@ > indexpath: %@", NSStringFromSelector(_cmd), indexPath);   
     
-    // Add Button
-    UIBarButtonItem *addButton = [[UIBarButtonItem alloc] 
-                                  initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
-                                  target:self
-                                  action:@selector(showNewServerList:)];  
-    [[self navigationItem] setRightBarButtonItem:addButton];
 }
 
 - (void)transferBarButtonToViewController:(UIViewController *)viewController {
@@ -292,7 +293,8 @@
 }
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
+//    XLog(@"%@", NSStringFromSelector(_cmd));    
+
     // get server from index
     Server *currentServer = [_serverList objectAtIndex:[indexPath row]]; 
     [self setCurrentServer:currentServer];
@@ -312,6 +314,8 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [self selectServerAtIndexPath:indexPath];
 }
+
+#pragma mark -
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     // if there is no server choosen, than we don't want to see an empty Detail View
