@@ -139,7 +139,7 @@
     CGRect oldFrame = _infoContentLabel.frame;
     [_infoContentLabel sizeToFit];
 
-    // we need to adjust the label height again, because we get sometimes two lines, where only one is needet
+    // we need to adjust the label height again, because we get sometimes two lines, where only one is needed
     if (_infoContentLabel.frame.size.width < oldFrame.size.width) {
         _infoContentLabel.frame = CGRectMake(_infoContentLabel.frame.origin.x, 
                                              _infoContentLabel.frame.origin.y, 
