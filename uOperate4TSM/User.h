@@ -10,4 +10,8 @@
 
 @interface User : NSObject
 
+@property (nonatomic, copy) NSString *username;
+
++ (User *)currentUser;
+
 @end

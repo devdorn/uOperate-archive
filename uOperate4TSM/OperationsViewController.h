@@ -11,6 +11,7 @@
 #import "OperationItemActionParametersViewController.h"
 #import "OperationItem.h"
 #import "OperationItemCell.h"
+#import "SortView.h"
 
 #define CellIdentifier @"OperationItemCell"
 #define ActionsDialogTagNumber 1000
@@ -22,20 +23,25 @@
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) Server *currentServer;
 @property (nonatomic, strong) UIBarButtonItem *refreshButton;
+@property (nonatomic, strong) UIBarButtonItem *actionLogButton;
+@property (nonatomic, strong) UIBarButtonItem *sortButton;
 @property (nonatomic, strong) UIBarButtonItem *actionButton;
 @property (nonatomic, strong) UIView *toolbarView;
 @property (nonatomic, strong) UILabel *toolbarViewLabel;
 @property (nonatomic, strong) UIPopoverController *infoPopover;
 @property (nonatomic, strong) NSMutableArray *selectedItems;
 @property (nonatomic, strong) NSMutableArray *sourceItems;
+@property (nonatomic, strong) SortView *sortView;
 
 - (void)enableActionButton:(BOOL)enable;
 - (void)setToolbarMessage:(NSString *)message;
 - (void)dialogOKCancelWithTitle:(NSString *)title;
-- (OperationItem *)operationsViewController:(UIViewController *)viewController 
-             operationItemForRowAtIndexPath:(NSIndexPath *)indexPath;
 - (NSArray *)operationItemActionsForSelectedOperationItems;
 - (void)refreshData:(id)sender;
 - (void)chooseAction:(id)sender;
+
+- (void)initToolBar;
+- (void)initNavigationBar;
+- (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender;
 
 @end

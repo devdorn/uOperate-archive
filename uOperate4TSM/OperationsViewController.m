@@ -7,10 +7,12 @@
 //
 
 #import "OperationsViewController.h"
+#import "SortView.h"
 #import "OperationItemDetailViewController.h"
 #import "OperationItemActionsLogViewController.h"
 #import "OperationItemAction.h"
 #import "OperationsProcessStore.h"
+#import "User.h"
 
 @implementation OperationsViewController
 
@@ -23,55 +25,80 @@
 @synthesize infoPopover = _infoPopover;
 @synthesize selectedItems = _selectedItems;
 @synthesize sourceItems = _sourceItems;
+@synthesize sortView = _sortView;
+@synthesize actionLogButton = _actionLogButton;
+@synthesize sortButton = _sortButton;
 
 - (id)init {
     self = [super init];
     if (self) {
          _selectedItems = [NSMutableArray array];
-        // refresh Button
-        [self setRefreshButton:[[UIBarButtonItem alloc] 
-                                initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
-                                target:self
-                                action:@selector(refreshData:)]];    
-        [[self navigationItem] setRightBarButtonItem:[self refreshButton]];
-        
-        // action Button
-        [self setActionButton:[[UIBarButtonItem alloc]
-                               initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
-                               target:self 
-                               action:@selector(chooseAction:)]];
-        
-        [self enableActionButton:NO];
-        
-        // center View
-        [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
-        [[self toolbarView] setBackgroundColor:[UIColor clearColor]];
-        
-        // label for Center view
-        [self setToolbarViewLabel: [[UILabel alloc] initWithFrame:CGRectMake(0, 0,[self toolbarView].frame.size.width, 
-                                                                             [self toolbarView].frame.size.height)]];
-        [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
-        [[self toolbarViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
-        //        [[self toolbarViewLabel] setTextAlignment:UITextAlignmentCenter];
-        
-        // Different colors for different colored toolbars (iPad / iPhone)
-        //[[self toolbarViewLabel] setTextColor:[UIColor colorWithRed:255/0.0 green:255/0.0 blue:255.0/50.0 alpha:0.5]];
-        [[self toolbarViewLabel] setTextColor: (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor]];
-        //        [[self toolbarViewLabel] setShadowColor:[UIColor blackColor]];
-        //        [[self toolbarViewLabel] setShadowOffset:CGSizeMake(1.0, 1.0)];
-        
-        [[self toolbarView] addSubview:[self toolbarViewLabel]];
-        
-        UIBarButtonItem *spacer1 = [[UIBarButtonItem alloc] 
-                                    initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
-                                    target:nil 
-                                    action:nil];
-        
-        UIBarItem *view = [[UIBarButtonItem alloc] initWithCustomView:[self toolbarView]];
-        
-        [self setToolbarItems:[NSArray arrayWithObjects:view, spacer1, [self actionButton], nil] animated:YES];
+        [self initNavigationBar];
+        [self initToolBar];
     }
     return self;
+}
+
+- (void)initNavigationBar {
+    [self setRefreshButton:[[UIBarButtonItem alloc] 
+                            initWithTitle:@"Refresh" style:UIBarButtonItemStyleBordered
+                            target:self
+                            action:@selector(refreshData:)]];    
+    [self setActionLogButton:[[UIBarButtonItem alloc] 
+                            initWithTitle:@"Log" style:UIBarButtonItemStyleBordered
+                            target:self
+                            action:@selector(showActionLog:event:)]];    
+    
+    [self setSortButton : [[UIBarButtonItem alloc] 
+                           initWithTitle:@"Sort" style:UIBarButtonItemStyleBordered
+                           target:self
+                           action:@selector(toggleSortBar:)]];        
+    
+    
+    [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
+                                                   [self refreshButton], 
+                                                   [self sortButton], 
+                                                   [self actionLogButton], nil] 
+                                         animated:YES];
+}
+
+- (void)initToolBar {
+    // action Button
+    [self setActionButton:[[UIBarButtonItem alloc]
+                           initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
+                           target:self 
+                           action:@selector(chooseAction:)]];
+    
+    [self enableActionButton:NO];
+    
+    // center View
+    [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
+    [[self toolbarView] setBackgroundColor:[UIColor clearColor]];
+    
+    // label for Center view
+    [self setToolbarViewLabel: [[UILabel alloc] initWithFrame:CGRectMake(0, 0,[self toolbarView].frame.size.width, 
+                                                                         [self toolbarView].frame.size.height)]];
+    [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
+    [[self toolbarViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
+    //        [[self toolbarViewLabel] setTextAlignment:UITextAlignmentCenter];
+    
+    // Different colors for different colored toolbars (iPad / iPhone)
+    //[[self toolbarViewLabel] setTextColor:[UIColor colorWithRed:255/0.0 green:255/0.0 blue:255.0/50.0 alpha:0.5]];
+    [[self toolbarViewLabel] setTextColor: (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor]];
+    //        [[self toolbarViewLabel] setShadowColor:[UIColor blackColor]];
+    //        [[self toolbarViewLabel] setShadowOffset:CGSizeMake(1.0, 1.0)];
+    
+    [[self toolbarView] addSubview:[self toolbarViewLabel]];
+    
+    UIBarButtonItem *spacer1 = [[UIBarButtonItem alloc] 
+                                initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
+                                target:nil 
+                                action:nil];
+    
+    UIBarItem *view = [[UIBarButtonItem alloc] initWithCustomView:[self toolbarView]];
+    
+    [self setToolbarItems:[NSArray arrayWithObjects:view, spacer1, [self actionButton], nil] animated:YES];
+
 }
 
 - (void)enableActionButton:(BOOL)enable {
@@ -82,6 +109,19 @@
     /*to override*/
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+}
+
+- (void)showActionLog:(id)sender event:(UIEvent*)event { 
+    // workarround, because we need a sender with "bounds", which BarButton doesn't have
+    [self showItemProcessesInfoForCurrentOperationItemType:[[event.allTouches anyObject] view]];
+}
+
+- (void)toggleSortBar:(id)sender {
+    if (_sortView.isHidden) {
+        [_sortView setHidden:NO animated:YES];
+    } else {
+        [_sortView setHidden:YES animated:YES];
+    }
 }
 
 - (void)setToolbarMessage:(NSString *)message {
@@ -129,18 +169,20 @@
     [self refreshData:nil];
 }
 
-- (void)presentPopoverControllerWithOperationItem:(OperationItem *)operationItem sender:(id)sender andViewController:(UIViewController *)viewController {
+- (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender  {
     
     UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:viewController];
     
     if (Common.isIPad) {
         // Make a rectangle that the frame of the button relative to 
         // our table view
-        CGRect rect = [[self view] convertRect:[sender bounds] fromView:sender];
-        
-        // Present a 320x400 popover 
-       // [[viewController view] setFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-        
+        CGRect rect;
+        if ([sender respondsToSelector:@selector(bounds)]) {
+           rect = [[self view] convertRect:[sender bounds] fromView:sender];
+        } else {
+            return;
+        }
+
         [self setInfoPopover:[[UIPopoverController alloc] initWithContentViewController:navController]];
         [[self infoPopover] setDelegate:self];
         [[self infoPopover] setPopoverContentSize:CGSizeMake(viewController.view.frame.size.width, 
@@ -165,7 +207,7 @@
 - (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
 //    XLog(@"%@", NSStringFromSelector(_cmd));  
     // get the item for the index path
-    OperationItem *detail = [self operationsViewController:self operationItemForRowAtIndexPath:indexPath];
+    OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
     
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 400) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
@@ -174,13 +216,13 @@
     OperationItemDetailViewController *detailController = [[OperationItemDetailViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
     [detailController setTitle:[detail title]];
-    [self presentPopoverControllerWithOperationItem:detail sender:sender andViewController:detailController];
+    [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
 - (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
      XLog(@"%@", NSStringFromSelector(_cmd));     
     
-    OperationItem *detail = [self operationsViewController:self operationItemForRowAtIndexPath:indexPath];
+    OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
     
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
@@ -191,9 +233,26 @@
     OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
     [detailController setTitle:[detail title]];
-    [self presentPopoverControllerWithOperationItem:detail sender:sender andViewController:detailController];
-
+    [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
+
+- (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
+    XLog(@"%@", NSStringFromSelector(_cmd));     
+    
+    OperationItem *detail = [self operationItemForIndex:0];
+    
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
+                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
+    
+    NSMutableArray *logEntries =  [[OperationsProcessStore sharedStore] fetchCurrentProcessesForOperationItemType:detail.operationItemType startedByUser:[User currentUser]];
+    
+    // Create a new DetailViewController and set its item
+    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    
+    [detailController setTitle:[detail title]];
+    [self presentPopoverControllerWithViewController:detailController sender:sender];
+}
+
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
     [NSException raise:@"Unimplemented"
@@ -224,7 +283,6 @@
     }
 }
 
-
 - (void)dialogOKCancelWithTitle:(NSString *)title {
     // TODO: not optimal!!
     // Maybe we can build our own OK/Cancel Dialog View?
@@ -254,12 +312,14 @@
 }
 
 
-#pragma mark - OperationsViewControllerDataSource
-
-- (OperationItem *)operationsViewController:(UIViewController *)viewController 
-             operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
-    return ([self sourceItems]) ? [[self sourceItems] objectAtIndex:[indexPath row]] : nil;
+- (OperationItem *)operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return [self operationItemForIndex:[indexPath row]];
 }
+
+- (OperationItem *)operationItemForIndex:(NSUInteger)index {
+    return ([self sourceItems]) ? [[self sourceItems] objectAtIndex:index] : nil;    
+}
+    
 
 #pragma mark - ActionPropertiesViewControllerDelegate
 

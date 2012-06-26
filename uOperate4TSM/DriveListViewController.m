@@ -11,8 +11,8 @@
 #import "OperationItemCell.h"
 #import "Drive.h"
 #import "OperationItem.h"
-#import "SortView.h"
 #import "KeyLabelValue.h"
+#import "SortView.h"
 
 #import "OperationItemActionParametersViewController.h"
 #import "OperationItemAction.h"
@@ -25,37 +25,23 @@
     if (self) {
         [self setTitle:@"Drives"];
         _currentDriveAction = DriveActionNone;
-        _sortBarButton = [[UIBarButtonItem alloc] 
-                                initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
-                                target:self
-                                action:@selector(toggleSortBar:)];        
-        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
-                                                       [self refreshButton], _sortBarButton, nil] 
-                                             animated:YES];
         _sortItems = [Drive entitySortColumnTitles];
-        _sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
-                                       andSortItems:_sortItems];
-        _sortView.delegate = self;
-        [[self view] addSubview:_sortView];
-        [_sortView triggerSortWithCurrentValues];
+        [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
+                                             andSortItems:_sortItems]];
+        [[self sortView] setDelegate:self];
+        [[self view] addSubview:[self sortView]];
+
+        [[self sortView] triggerSortWithCurrentValues];
     }
     return self;
-}
-
-- (void)toggleSortBar:(id)sender {
-    if (_sortView.isHidden) {
-        [_sortView setHidden:NO animated:YES];
-    } else {
-        [_sortView setHidden:YES animated:YES];
-    }
 }
 
 - (void)refreshData:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));  
     [self setSourceItems:[[OperationsStore sharedStore]fetchDrivesForServer:[self currentServer]]];
     // test if sortview is ready (isn't the case on load of view (see init))
-    if (_sortView) {
-        [_sortView triggerSortWithCurrentValues];        
+    if ([self sortView]) {
+        [[self sortView] triggerSortWithCurrentValues];        
     }
 }
 

@@ -8,7 +8,6 @@
 
 #import <UIKit/UIKit.h>
 #import "OperationsViewController.h"
-#import "SortView.h"
 
 typedef enum{
     DriveActionNone = -1,
@@ -18,10 +17,6 @@ typedef enum{
 
 @interface DriveListViewController : OperationsViewController<SortViewDelegate> {
     DriveAction _currentDriveAction;
-    NSMutableArray *_sourceItems;
-   
-    UIBarButtonItem *_sortBarButton;
-    SortView *_sortView;
     NSArray *_sortItems;
 }
 

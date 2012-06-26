@@ -11,10 +11,6 @@
 #import "SortView.h"
 
 @interface LibraryListViewController : OperationsViewController<SortViewDelegate> {
-    NSMutableArray *_sourceItems;
-    
-    UIBarButtonItem *_sortBarButton;
-    SortView *_sortView;
     NSArray *_sortItems;
 }
     

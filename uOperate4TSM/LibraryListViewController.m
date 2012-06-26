@@ -24,18 +24,14 @@
     self = [super init];
     if (self) {
         [self setTitle:@"Libraries"];
-        _sortBarButton = [[UIBarButtonItem alloc] 
-                          initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
-                          target:self
-                          action:@selector(toggleSortBar:)];        
-        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:[self refreshButton], _sortBarButton, nil] 
-                                             animated:YES];
-        
         _sortItems = [Library entitySortColumnTitles];
-        _sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
-                                       andSortItems:_sortItems];
-        _sortView.delegate = self;
-        [[self view] addSubview:_sortView];
+
+        [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
+                                             andSortItems:_sortItems]];
+        [[self sortView] setDelegate:self];
+        [[self view] addSubview:[self sortView]];
+        
+        [[self sortView] triggerSortWithCurrentValues];
 
     }
     return self;
@@ -44,14 +40,8 @@
 - (void)refreshData:(id)sender {
     [self setSourceItems:[[OperationsStore sharedStore]fetchLibrariesForServer:[self currentServer]]];
     //trigger sort!
-    [_sortView triggerSortWithCurrentValues];
-}
-
-- (void)toggleSortBar:(id)sender {
-    if (_sortView.isHidden) {
-        [_sortView setHidden:NO animated:YES];
-    } else {
-        [_sortView setHidden:YES animated:YES];
+    if ([self sortView]) {
+        [[self sortView] triggerSortWithCurrentValues];        
     }
 }
 

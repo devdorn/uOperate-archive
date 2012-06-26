@@ -17,10 +17,20 @@
 + (OperationsStore *)sharedStore {
     static OperationsStore *operationalStore = nil;
     if (!operationalStore) {
-        operationalStore = [[OperationsStore alloc] init];
+        operationalStore = [[super allocWithZone:NULL] init];
         [operationalStore setLocalServer:[operationalStore fetchLocalServerList]];
     }
     return operationalStore;
+}
+
+// Apple suggestion for singleton
++ (id)allocWithZone:(NSZone *)zone {
+    return [self sharedStore];
+}
+
+// we don't want to generate multiple copies of the singleton.
+- (id)copyWithZone:(NSZone *)zone {
+    return self;
 }
 
 - (NSMutableArray *)localServer {

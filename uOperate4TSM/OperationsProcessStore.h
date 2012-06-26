@@ -8,8 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "OperationItem.h"
-
-@class User;
+#import "User.h"
 
 @interface OperationsProcessStore : NSObject
 
