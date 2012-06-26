@@ -182,7 +182,7 @@
     
     OperationItem *detail = [self operationsViewController:self operationItemForRowAtIndexPath:indexPath];
     
-    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(500, 400) 
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     NSMutableArray *logEntries =  [[OperationsProcessStore sharedStore] fetchCurrentProcessesForOperationItem:detail];

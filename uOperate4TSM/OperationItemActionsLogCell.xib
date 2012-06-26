@@ -45,7 +45,7 @@
 						<array class="NSMutableArray" key="NSSubviews">
 							<object class="IBUILabel" id="1000934386">
 								<reference key="NSNextResponder" ref="806219036"/>
-								<int key="NSvFlags">294</int>
+								<int key="NSvFlags">290</int>
 								<string key="NSFrame">{{10, 9}, {243, 21}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
@@ -79,7 +79,7 @@
 							</object>
 							<object class="IBUITextView" id="924620559">
 								<reference key="NSNextResponder" ref="806219036"/>
-								<int key="NSvFlags">310</int>
+								<int key="NSvFlags">282</int>
 								<string key="NSFrame">{{10, 34}, {176, 64}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
@@ -111,11 +111,10 @@
 							</object>
 							<object class="IBUIButton" id="24396629">
 								<reference key="NSNextResponder" ref="806219036"/>
-								<int key="NSvFlags">269</int>
+								<int key="NSvFlags">265</int>
 								<string key="NSFrame">{{259, 73}, {50, 25}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
-								<reference key="NSNextKeyView"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -144,7 +143,7 @@
 							</object>
 							<object class="IBUIButton" id="60475586">
 								<reference key="NSNextResponder" ref="806219036"/>
-								<int key="NSvFlags">269</int>
+								<int key="NSvFlags">265</int>
 								<string key="NSFrame">{{197, 73}, {50, 25}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
@@ -173,7 +172,7 @@
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="60475586"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
-								<object class="NSColor" key="IBUIBackgroundColor" id="711446035">
+								<object class="NSColor" key="IBUIBackgroundColor" id="85138490">
 									<int key="NSColorSpace">3</int>
 									<bytes key="NSWhite">MCAwAA</bytes>
 								</object>
@@ -198,7 +197,7 @@
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="1000934386"/>
 						<string key="NSReuseIdentifierKey">_NS:11</string>
-						<reference key="IBUIBackgroundColor" ref="711446035"/>
+						<reference key="IBUIBackgroundColor" ref="85138490"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<bool key="IBUIClipsSubviews">YES</bool>
 						<int key="IBUIContentMode">4</int>
