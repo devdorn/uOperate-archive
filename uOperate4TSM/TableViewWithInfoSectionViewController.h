@@ -13,16 +13,15 @@
 
 @interface TableViewWithInfoSectionViewController :  BaseViewController <UITableViewDataSource, UITableViewDelegate> {
     UITableViewStyle _style;
-    UILabel *_infoContentLabel;
 }
 
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) UIView *sectionView;
 @property (nonatomic, strong) RoundedRectView *sectionInfoView;
-@property (nonatomic, strong) UIScrollView *sectionInfoScrollView;
 @property (nonatomic, strong) UILabel *sectionInfoTitleLabel;
-@property (nonatomic, strong) NSString *sectionInfoContent;
+@property (nonatomic, strong) UITextView *sectionInfoTextView;
 
 - (id)initWithStyle:(UITableViewStyle)style;
+- (void)setSectionInfoContent:(NSString *)infoContent;
 
 @end

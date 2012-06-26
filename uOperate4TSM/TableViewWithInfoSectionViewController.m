@@ -17,9 +17,8 @@
 @synthesize tableView = _tableView;
 @synthesize sectionView = _sectionView;
 @synthesize sectionInfoView = _sectionInfoView;
-@synthesize sectionInfoScrollView = _sectionInfoScrollView;
 @synthesize sectionInfoTitleLabel = _sectionInfoTitleLabel;
-@synthesize sectionInfoContent = _sectionInfoContent;
+@synthesize sectionInfoTextView = _sectionInfoTextView;
 
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super init];
@@ -103,52 +102,23 @@
     self.sectionInfoView.backgroundColor = INFO_SECTION_BACKGROUND_COLOR;
     [self.sectionView addSubview:self.sectionInfoView];
 
-    CGFloat labelMargin = 5.0f;
-    CGRect infoScrollViewFrame = CGRectMake(0, 0, 
+
+    CGRect infoTextViewFrame = CGRectMake(0, 0, 
                                             self.sectionInfoView.frame.size.width, 
                                             self.sectionInfoView.frame.size.height);
 
-//    XLog(@"infoScrollViewFrame: %@ ", NSStringFromCGRect(infoScrollViewFrame));
+//    XLog(@"infoScrollViewFrame: %@ ", NSStringFromCGRect(infoTextViewFrame));
     
-    self.sectionInfoScrollView = [[UIScrollView alloc] initWithFrame:infoScrollViewFrame];
-
-
-    [self.sectionInfoView addSubview:self.sectionInfoScrollView];
-    
-    CGRect infoContentLabelFrame = CGRectMake(labelMargin * 2, 
-                                             labelMargin, 
-                                             self.sectionInfoScrollView.frame.size.width - (labelMargin * 4),
-                                             self.sectionInfoScrollView.frame.size.height);
-    
-//    XLog(@"infoContenLabelFrame: %@ ", NSStringFromCGRect(infoContentLabelFrame));
-    
-    _infoContentLabel = [[UILabel alloc] initWithFrame:infoContentLabelFrame];
-    _infoContentLabel.textColor = [UIColor grayColor];
-    _infoContentLabel.font = [UIFont systemFontOfSize:14.0];
-    
-    _infoContentLabel.backgroundColor = [UIColor clearColor];
-    _infoContentLabel.numberOfLines = 0; //will wrap text in new line
-    _infoContentLabel.lineBreakMode = UILineBreakModeWordWrap;
-    
-    [self.sectionInfoScrollView addSubview:_infoContentLabel];
+    self.sectionInfoTextView = [[UITextView alloc] initWithFrame:infoTextViewFrame];
+    [self.sectionInfoView addSubview:self.sectionInfoTextView];
+    self.sectionInfoTextView.textColor = [UIColor grayColor];
+    self.sectionInfoTextView.font = [UIFont systemFontOfSize:14.0];
+    self.sectionInfoTextView.backgroundColor = [UIColor clearColor];
+    self.sectionInfoTextView.editable = NO;
 }
 
 - (void)setSectionInfoContent:(NSString *)infoContent {
-    _sectionInfoContent = infoContent;
-    _infoContentLabel.text = _sectionInfoContent;
-    CGRect oldFrame = _infoContentLabel.frame;
-    [_infoContentLabel sizeToFit];
-
-    // we need to adjust the label height again, because we get sometimes two lines, where only one is needed
-    if (_infoContentLabel.frame.size.width < oldFrame.size.width) {
-        _infoContentLabel.frame = CGRectMake(_infoContentLabel.frame.origin.x, 
-                                             _infoContentLabel.frame.origin.y, 
-                                             oldFrame.size.width, 
-                                             _infoContentLabel.frame.size.height);
-    }
-    
-    self.sectionInfoScrollView.contentSize = CGSizeMake(self.sectionInfoScrollView.frame.size.width,
-                                                        _infoContentLabel.frame.size.height + 10.0f);
+    self.sectionInfoTextView.text = infoContent;
 }
 
 #pragma mark - UITableViewDataSource

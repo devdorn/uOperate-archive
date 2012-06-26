@@ -26,15 +26,6 @@
 
     self.layer.borderColor = [UIColor blackColor].CGColor;
     self.layer.borderWidth = 0.2;
-    
-    
-//    self.layer.shadowColor = [UIColor colorWithRed:127.0/255.0 
-//                                             green:127.0/255.0 
-//                                              blue:127.0/255.0 
-//                                             alpha:1.0].CGColor;
-//    self.layer.shadowOpacity = 0.8;
-//    self.layer.shadowRadius = 3.0;
-//    self.layer.shadowOffset = CGSizeMake(1.0, 1.0);
 }
 
 @end
