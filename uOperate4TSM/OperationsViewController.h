@@ -10,13 +10,14 @@
 #import "BaseViewController.h"
 #import "OperationItemActionParametersViewController.h"
 #import "OperationItem.h"
+#import "OperationItemCell.h"
 
-#define CellIdentifier @"Default1Cell"
+#define CellIdentifier @"OperationItemCell"
 #define ActionsDialogTagNumber 1000
 
 @class Server;
 
-@interface OperationsViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemActionParametersViewControllerDelegate>
+@interface OperationsViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate>
 
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) Server *currentServer;

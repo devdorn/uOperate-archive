@@ -7,7 +7,6 @@
 //
 
 #import "OperationsViewController.h"
-#import "Default1Cell.h"
 #import "OperationItemDetailViewController.h"
 #import "OperationItemAction.h"
 
@@ -97,9 +96,9 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
+
     // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"Default1Cell" bundle:nil];
+    UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
@@ -121,14 +120,48 @@
     
     [[self tableView] setDelegate:self];
     [[self tableView] setDataSource:self];
-    [[self tableView] setRowHeight:Default1CellHeight];
+    [[self tableView] setRowHeight:OperationItemCellHeight];
     self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
     
     [[self view] addSubview:self.tableView];
     [self refreshData:nil];
 }
 
-- (void)showInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath {
+- (void)presentPopoverControllerWithOperationItem:(OperationItem *)operationItem sender:(id)sender andViewController:(UIViewController *)viewController {
+    
+    UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:viewController];
+    
+    if (Common.isIPad) {
+        // Make a rectangle that the frame of the button relative to 
+        // our table view
+        CGRect rect = [[self view] convertRect:[sender bounds] fromView:sender];
+        
+        // Present a 320x400 popover 
+       // [[viewController view] setFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+        
+        [self setInfoPopover:[[UIPopoverController alloc] initWithContentViewController:navController]];
+        [[self infoPopover] setDelegate:self];
+        [[self infoPopover] setPopoverContentSize:CGSizeMake(viewController.view.frame.size.width, 
+                                                             viewController.view.frame.size.height)];
+        [[self infoPopover] presentPopoverFromRect:rect 
+                                            inView:[self view] 
+                          permittedArrowDirections:UIPopoverArrowDirectionAny 
+                                          animated:YES];
+    } else {
+        [self presentViewController:navController animated:YES completion:nil];
+    }
+    
+}
+
+#pragma mark - OperationItemCellDelegate
+
+- (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell {
+    XLog(@"%@", NSStringFromSelector(_cmd));  
+    return [[self tableView] indexPathForCell:cell];
+}
+
+- (void)showItemInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath {
+    XLog(@"%@", NSStringFromSelector(_cmd));  
     // get the item for the index path
     OperationItem *detail = [self operationsViewController:self operationItemForRowAtIndexPath:indexPath];
     
@@ -139,27 +172,11 @@
     OperationItemDetailViewController *detailController = [[OperationItemDetailViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
     [detailController setTitle:[detail title]];
-    
-    UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:detailController];
-    
-    if (Common.isIPad) {
-        // Make a rectangle that the frame of the button relative to 
-        // our table view
-        CGRect rect = [[self view] convertRect:[sender bounds] fromView:sender];
-        
-        // Present a 320x400 popover 
-        [[detailController view] setFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-        
-        [self setInfoPopover:[[UIPopoverController alloc] initWithContentViewController:navController]];
-        [[self infoPopover] setDelegate:self];
-        [[self infoPopover] setPopoverContentSize:CGSizeMake(frameSize.width, frameSize.height)];
-        [[self infoPopover] presentPopoverFromRect:rect 
-                                            inView:[self view] 
-                          permittedArrowDirections:UIPopoverArrowDirectionAny 
-                                          animated:YES];
-    } else {
-        [self presentViewController:navController animated:YES completion:nil];
-    }
+    [self presentPopoverControllerWithOperationItem:detail sender:sender andViewController:detailController];
+}
+
+- (void)showItemProcessesInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath {
+     XLog(@"%@", NSStringFromSelector(_cmd));     
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
@@ -252,7 +269,7 @@
 // Cell gets various attributes set automatically based on table (separators) and data source (accessory views, editing controls)
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    Default1Cell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     return cell;
 }
 

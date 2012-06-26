@@ -8,7 +8,7 @@
 
 #import "DriveListViewController.h"
 #import "OperationalStore.h"
-#import "Default1Cell.h"
+#import "OperationItemCell.h"
 #import "Drive.h"
 #import "OperationItem.h"
 #import "SortView.h"
@@ -231,10 +231,9 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    Default1Cell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     
-    [cell setController:self];
-    [cell setTableView:tableView];
+    [cell setDelegate:self];
     [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     
     Drive *drive = [[self sourceItems] objectAtIndex:[indexPath row]];
@@ -244,28 +243,11 @@
     
     // DUMMY!!
     if (indexPath.row % 2 == 0) {
-        int num = rand();
-        if (num % 2 == 0) {
-            [[cell additionalInfoLabel] setText:@"waiting..."];
-            [[cell additionalInfoLabel] setTextColor:[UIColor yellowColor]];
-            [[cell additionalInfoLabel] setShadowColor:[UIColor grayColor]];
-            [[cell additionalInfoLabel] setShadowOffset:CGSizeMake(0.2, 0.2)];
-        } else {
-            [[cell additionalInfoLabel] setText:@"running..."];
-            [[cell additionalInfoLabel] setTextColor:[UIColor greenColor]];
-            [[cell additionalInfoLabel] setShadowColor:[UIColor grayColor]];
-            [[cell additionalInfoLabel] setShadowOffset:CGSizeMake(0.2, 0.2)];
-        }
+        [[cell processIndicatorButton] setHidden:YES]; 
     } else {
-        [[cell additionalInfoLabel] setText:@""];
+        [[cell processIndicatorButton] setHidden:NO]; 
     }
     
-    if ([[[cell additionalInfoLabel]text]length] > 0) {
-        [cell setHideAdditionalInfoLabel:NO];
-    }else {
-        [cell setHideAdditionalInfoLabel:YES];
-    }
-
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
 

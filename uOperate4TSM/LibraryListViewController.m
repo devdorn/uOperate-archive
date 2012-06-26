@@ -9,7 +9,7 @@
 #import "LibraryListViewController.h"
 #import "OperationalStore.h"
 #import "Library.h"
-#import "Default1Cell.h"
+#import "OperationItemCell.h"
 #import "KeyLabelValue.h"
 #import "Server.h"
 
@@ -167,10 +167,16 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    Default1Cell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
-    [cell setController:self];
-    [cell setTableView:tableView];
-    [cell setHideAdditionalInfoLabel:YES];
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    [cell setDelegate:self];
+    [cell setHideProcessIndicatorButton:YES];
+    
+    // DUMMY!!
+    if (indexPath.row % 2 == 0) {
+        [[cell processIndicatorButton] setHidden:YES]; 
+    } else {
+        [[cell processIndicatorButton] setHidden:NO]; 
+    }
     
     Library *library = [[self sourceItems] objectAtIndex:[indexPath row]];
     [[cell headlineLabel]setText:[library libraryName]];

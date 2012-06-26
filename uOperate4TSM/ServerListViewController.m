@@ -10,7 +10,7 @@
 #import "AppDelegate.h"
 #import "OperationalStore.h"
 #import "Server.h"
-#import "Default1Cell.h"
+#import "OperationItemCell.h"
 
 #import "OperationsMenu.h"
 #import "OperationsPanelViewController.h"
@@ -21,7 +21,7 @@
 
 #import "SettingsListViewController.h"
 
-#define CellIdentifier @"Default1Cell"
+#define CellIdentifier @"OperationItemCell"
 #define kLastServerName @"LastServerName"
 #define kLastPanelIndex @"LastPanelIndex"
 
@@ -34,10 +34,7 @@
     self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
         [self setTitle:@"TSM Server"];
-        [[self tableView] setRowHeight:Default1CellHeight];
-        if (Common.isIPad) {
-            self.clearsSelectionOnViewWillAppear = NO;
-        }
+        [[self tableView] setRowHeight:OperationItemCellHeight];
 //        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
 //        [self setTabBarItem:operationsItem];
          
@@ -57,7 +54,7 @@
     [super viewDidLoad];
     
     // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"Default1Cell" bundle:nil];
+    UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
@@ -194,11 +191,11 @@
 }
 
 - (void)showPanel:(id)sender {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
+//    XLog(@"%@", NSStringFromSelector(_cmd));    
 
     NSInteger selectedIndex = [_segmentedControl selectedSegmentIndex];
     if (sender) {
-        XLog(@"%d selected", selectedIndex);    
+//        XLog(@"%d selected", selectedIndex);    
         NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
         [defaults setInteger:selectedIndex forKey:kLastPanelIndex];
     }
@@ -235,20 +232,11 @@
     }
     
     if ([self splitViewController]){
-        UIInterfaceOrientation orientation = [[UIDevice currentDevice] orientation];
-
-        if (UIInterfaceOrientationIsPortrait(orientation)) {
-            // TODO: BEIM WECHSEL DER TABS IM PORTRAIT, GEHT DER POPOVER-BUTTON VERLOREN
-//            _detailsViewController.navigationItem.leftBarButtonItem = self.navigationItem.leftBarButtonItem;
-        }
         [self transferBarButtonToViewController:_detailsViewController];
-        
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:_detailsViewController];
         NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, navigationController, nil];        
         [[self splitViewController] setViewControllers:viewControllers];        
         [[self splitViewController] setDelegate:_detailsViewController];
-
-        
     }
 }
 
@@ -281,13 +269,12 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    Default1Cell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     [cell setHideInfoButton:YES];
-    [cell setHideAdditionalInfoLabel:YES];
+    [cell setHideProcessIndicatorButton:YES];
     
     Server *server = [_serverList objectAtIndex:[indexPath row]];
     UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];
-    [cell setDisabled:NO];
     [[cell rightImageView] setImage:statusImage];
     
     [[cell headlineLabel] setText:[server serverName]];
@@ -329,7 +316,6 @@
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     // if there is no server choosen, than we don't want to see an empty Detail View
     if (Common.isIPad && ![self currentServer]) {
-        //return interfaceOrientation == UIInterfaceOrientationLandscapeRight;
         return UIInterfaceOrientationIsLandscape(interfaceOrientation);
     }
     return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];    

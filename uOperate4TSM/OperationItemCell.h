@@ -1,0 +1,42 @@
+//
+//  ThreeTextLinesWithInfoRHImageCell.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 13.06.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+#import <UIKit/UIKit.h>
+
+#define OperationItemCellHeight 70.0
+
+@protocol OperationItemCellDelegate <NSObject>
+
+- (void)showItemInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath;
+- (void)showItemProcessesInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath;
+- (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell;
+
+@end
+
+@interface OperationItemCell : UITableViewCell {
+    CGFloat _defaultLabelWidth;
+    NSIndexPath *_indexPath;
+}
+
+@property (weak, nonatomic) UITableView *tableView;
+@property (weak, nonatomic) id controller;
+@property (nonatomic, weak) id<OperationItemCellDelegate> delegate;
+@property (nonatomic) BOOL hideInfoButton;
+@property (nonatomic) BOOL hideProcessIndicatorButton;
+
+@property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
+@property (weak, nonatomic) IBOutlet UILabel *subline1Label;
+@property (weak, nonatomic) IBOutlet UILabel *subline2Label;
+@property (weak, nonatomic) IBOutlet UIImageView *rightImageView;
+@property (weak, nonatomic) IBOutlet UIButton *infoButton;
+@property (weak, nonatomic) IBOutlet UIButton *processIndicatorButton;
+
+- (IBAction)showItemInfo:(id)sender;
+- (IBAction)showProcessInfo:(id)sender;
+
+
+@end
