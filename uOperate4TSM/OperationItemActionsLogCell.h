@@ -8,7 +8,22 @@
 
 #import <UIKit/UIKit.h>
 
-@interface OperationItemActionsLogCell : UITableViewCell
+#define ActionsLogCellHeight 110.0
+
+@protocol OperationItemActionsLogCellDelegate <NSObject>
+
+- (void)cancelProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
+- (void)replyProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
+- (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell;
+
+@end
+
+@interface OperationItemActionsLogCell : UITableViewCell {
+    NSIndexPath *_indexPath;    
+}
+
+@property (nonatomic, weak) id<OperationItemActionsLogCellDelegate> delegate;
+
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
 @property (weak, nonatomic) IBOutlet UITextView *contentTextView;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *activityIndicatorView;

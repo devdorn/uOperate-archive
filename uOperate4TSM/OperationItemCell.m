@@ -81,17 +81,15 @@
 
 - (IBAction)showItemInfo:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));    
-    
-    
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemCellDelegate)]) {
-        [self.delegate showItemInfo:sender atIndexPath:[self indexPath]];
+        [self.delegate showItemInfo:sender forCellAtIndexPath:[self indexPath]];
     }
 }
 
 - (IBAction)showProcessInfo:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));        
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemCellDelegate)]) {
-        [self.delegate showItemProcessesInfo:sender atIndexPath:[self indexPath]];
+        [self.delegate showItemProcessesInfo:sender forCellAtIndexPath:[self indexPath]];
     }
 }
 

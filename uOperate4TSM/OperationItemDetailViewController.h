@@ -9,10 +9,8 @@
 #import "BaseViewController.h"
 #import "OperationItem.h"
 
-@interface OperationItemDetailViewController : BaseViewController<UIScrollViewDelegate>
-{
+@interface OperationItemDetailViewController : BaseViewController<UIScrollViewDelegate> {
     UIScrollView *_scrollView;
-    CGRect _frame;
     id<OperationItem> _detailObject;
 }
 

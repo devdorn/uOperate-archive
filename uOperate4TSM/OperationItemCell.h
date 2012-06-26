@@ -11,8 +11,8 @@
 
 @protocol OperationItemCellDelegate <NSObject>
 
-- (void)showItemInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath;
-- (void)showItemProcessesInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath;
+- (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
+- (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
 - (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell;
 
 @end

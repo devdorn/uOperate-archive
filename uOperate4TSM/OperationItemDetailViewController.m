@@ -20,19 +20,20 @@
             [[self navigationItem] setLeftBarButtonItem:doneItem];
         }
         _detailObject = detailObject;
-        _frame = frame;
+        self.view.frame = frame;
     }
     return self;
 }
 
 -(void)loadView {
     [super loadView];
+
     LabelValueView *lableView = [[LabelValueView alloc] 
                                  initWithLabelAndValueCollection:[_detailObject lableValueListFromObject] 
-                                 andFrame:_frame];
+                                 andFrame:self.view.frame];
     
     // we know the height from label creation process, use it to the nessesary height for ScrollView?!!
-    _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, _frame.size.width, _frame.size.height)];
+    _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)];
     _scrollView.contentSize =  CGSizeMake([lableView bottomRightCorner].x, [lableView bottomRightCorner].y);
     //        _scrollView.delegate = self;
     _scrollView.backgroundColor = [UIColor whiteColor];

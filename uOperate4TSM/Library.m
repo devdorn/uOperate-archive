@@ -14,7 +14,7 @@
 #import "OperationItemActionParameterValue.h"
 
 // TEST
-#import "OperationalStore.h"
+#import "OperationsStore.h"
 #import "Server.h"
 
 @implementation Library
@@ -37,6 +37,9 @@
 @synthesize wormscratchCat = _wormscratchCat;
 @synthesize WWNNumber = _WWNNumber;
 
+- (OperationItemType)operationItemType {
+    return OperationItemTypeLibrary;
+}
 
 - (NSString *)title {
     return [self libraryName];
@@ -212,7 +215,7 @@
         [parameter setName:@"SOMESERVER"];
         //[parameter setRequired:YES];
 
-        NSMutableArray *serverList = [[OperationalStore sharedStore] localServer];
+        NSMutableArray *serverList = [[OperationsStore sharedStore] localServer];
         
         for (Server *server in serverList) {
             OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] 

@@ -7,7 +7,7 @@
 //
 
 #import "DriveListViewController.h"
-#import "OperationalStore.h"
+#import "OperationsStore.h"
 #import "OperationItemCell.h"
 #import "Drive.h"
 #import "OperationItem.h"
@@ -52,7 +52,7 @@
 
 - (void)refreshData:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));  
-    [self setSourceItems:[[OperationalStore sharedStore]fetchDrivesForServer:[self currentServer]]];
+    [self setSourceItems:[[OperationsStore sharedStore]fetchDrivesForServer:[self currentServer]]];
     // test if sortview is ready (isn't the case on load of view (see init))
     if (_sortView) {
         [_sortView triggerSortWithCurrentValues];        

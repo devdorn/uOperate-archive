@@ -9,12 +9,14 @@
 #import "OperationItemActionsLogCell.h"
 
 @implementation OperationItemActionsLogCell
+
 @synthesize headlineLabel = _headlineLabel;
 @synthesize contentTextView = _contentTextView;
 @synthesize activityIndicatorView = _activityIndicatorView;
 @synthesize statusView = _statusView;
 @synthesize replyButton = _replyButton;
 @synthesize cancelButton = _cancelButton;
+@synthesize delegate;
 
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
@@ -31,10 +33,31 @@
     // Configure the view for the selected state
 }
 
+- (NSIndexPath *)indexPath {
+    //    XLog(@"%@", NSStringFromSelector(_cmd));    
+    if (!_indexPath) {
+        if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemActionsLogCellDelegate)]) {
+            _indexPath  = [self.delegate indexPathForCell:self];
+        }
+    }
+    return _indexPath;
+}
 
 - (IBAction)cancel:(id)sender {
+    //    XLog(@"%@", NSStringFromSelector(_cmd));    
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemActionsLogCellDelegate)]) {
+        [self.delegate cancelProcess:self forCellAtIndexPath:[self indexPath]];
+    }
 }
 
 - (IBAction)reply:(id)sender {
+    //    XLog(@"%@", NSStringFromSelector(_cmd));    
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemActionsLogCellDelegate)]) {
+        [self.delegate replyProcess:self forCellAtIndexPath:[self indexPath]];
+    }
+}
+
+- (void)dealloc {
+    self.delegate = nil;
 }
 @end

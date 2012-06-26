@@ -7,40 +7,49 @@
 //
 
 #import "OperationItem.h"
+#define ERROR_TEXT @"'%@' must be implemented in subclasses of OperationItemDetail."
 
 @implementation OperationItem
 
 + (NSArray *)entitySortColumnTitles {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
+                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
     return [NSArray array];
 }
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection{
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
+                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
     return [NSArray array];
 }
 - (NSArray *)lableValueListFromObject {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
+                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
     return [NSArray array];
 }
 
 - (NSString *)title {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
+                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
     return @"";
 }
 
 - (void)setTitel:(NSString *)titel {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
+                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSUInteger)version {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of OperationItemDetail.",  NSStringFromSelector(_cmd)]];
+                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
     return [NSArray array];
 }
 
+- (OperationItemType)operationItemType {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
+    return OperationItemTypeUnknown;
+}
+
 @end
+
+

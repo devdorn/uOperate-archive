@@ -8,7 +8,9 @@
 
 #import "OperationsViewController.h"
 #import "OperationItemDetailViewController.h"
+#import "OperationItemActionsLogViewController.h"
 #import "OperationItemAction.h"
+#import "OperationsProcessStore.h"
 
 @implementation OperationsViewController
 
@@ -156,12 +158,12 @@
 #pragma mark - OperationItemCellDelegate
 
 - (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell {
-    XLog(@"%@", NSStringFromSelector(_cmd));  
+//    XLog(@"%@", NSStringFromSelector(_cmd));  
     return [[self tableView] indexPathForCell:cell];
 }
 
-- (void)showItemInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath {
-    XLog(@"%@", NSStringFromSelector(_cmd));  
+- (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
+//    XLog(@"%@", NSStringFromSelector(_cmd));  
     // get the item for the index path
     OperationItem *detail = [self operationsViewController:self operationItemForRowAtIndexPath:indexPath];
     
@@ -175,8 +177,22 @@
     [self presentPopoverControllerWithOperationItem:detail sender:sender andViewController:detailController];
 }
 
-- (void)showItemProcessesInfo:(id)sender atIndexPath:(NSIndexPath *)indexPath {
+- (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
      XLog(@"%@", NSStringFromSelector(_cmd));     
+    
+    OperationItem *detail = [self operationsViewController:self operationItemForRowAtIndexPath:indexPath];
+    
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(500, 400) 
+                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
+    
+    NSMutableArray *logEntries =  [[OperationsProcessStore sharedStore] fetchCurrentProcessesForOperationItem:detail];
+
+    // Create a new DetailViewController and set its item
+    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    
+    [detailController setTitle:[detail title]];
+    [self presentPopoverControllerWithOperationItem:detail sender:sender andViewController:detailController];
+
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {

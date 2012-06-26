@@ -7,7 +7,7 @@
 //
 
 #import "LibraryListViewController.h"
-#import "OperationalStore.h"
+#import "OperationsStore.h"
 #import "Library.h"
 #import "OperationItemCell.h"
 #import "KeyLabelValue.h"
@@ -42,7 +42,7 @@
 }
 
 - (void)refreshData:(id)sender {
-    [self setSourceItems:[[OperationalStore sharedStore]fetchLibrariesForServer:[self currentServer]]];
+    [self setSourceItems:[[OperationsStore sharedStore]fetchLibrariesForServer:[self currentServer]]];
     //trigger sort!
     [_sortView triggerSortWithCurrentValues];
 }

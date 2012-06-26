@@ -8,7 +8,7 @@
 
 #import "ServerListViewController.h"
 #import "AppDelegate.h"
-#import "OperationalStore.h"
+#import "OperationsStore.h"
 #import "Server.h"
 #import "OperationItemCell.h"
 
@@ -69,7 +69,7 @@
             NSString *lastServerName = [defaults objectForKey:kLastServerName];
             Server *savedServer;
             if (lastServerName) {
-                savedServer = [OperationalStore serverWithName:lastServerName fromDataSource:_serverList];    
+                savedServer = [OperationsStore serverWithName:lastServerName fromDataSource:_serverList];    
             } else {
                 savedServer = [_serverList objectAtIndex:0];
             }
@@ -187,7 +187,7 @@
 }
 
 - (void)fetchEntries {
-    _serverList = [[OperationalStore sharedStore] localServer];
+    _serverList = [[OperationsStore sharedStore] localServer];
     [[self tableView] reloadData];
 }
 

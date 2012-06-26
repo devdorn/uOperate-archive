@@ -28,9 +28,14 @@
 @synthesize writeFormats = _writeFormats;
 
 
+- (OperationItemType)operationItemType {
+    return OperationItemTypeDrive;
+}
+
 - (NSString *)title {
     return [self driveName];
 }
+
 - (void)setTitel:(NSString *)titel {
     [self setDriveName:titel];
 }

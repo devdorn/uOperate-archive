@@ -28,7 +28,6 @@
     // Release any retained subviews of the main view.
 }
 
-
 - (CGRect)returnSplitViewDetailFrameSizeFromUIViewController:(UIViewController * )viewController forInterfaceOrientation:(UIInterfaceOrientation)orientation {
     CGRect frame;
     if (Common.isIPad) {

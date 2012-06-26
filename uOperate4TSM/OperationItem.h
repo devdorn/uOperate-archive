@@ -8,6 +8,12 @@
 
 #import <Foundation/Foundation.h>
 
+typedef enum OperationItemType{
+    OperationItemTypeUnknown,
+    OperationItemTypeLibrary,
+    OperationItemTypeDrive,
+}OperationItemType;
+
 @protocol OperationItem <NSObject>
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
 + (NSArray *)entitySortColumnTitles;
@@ -16,6 +22,8 @@
 - (NSArray *)lableValueListFromObject;
 - (NSString *)title;
 - (void)setTitel:(NSString *)titel;
+
+- (OperationItemType)operationItemType;
 
 @end
 
