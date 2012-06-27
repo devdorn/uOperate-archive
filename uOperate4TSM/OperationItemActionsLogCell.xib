@@ -115,7 +115,6 @@
 								<string key="NSFrame">{{239, 73}, {70, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
-								<reference key="NSNextKeyView"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -144,7 +143,7 @@
 							</object>
 							<object class="IBUIButton" id="60475586">
 								<reference key="NSNextResponder" ref="806219036"/>
-								<int key="NSvFlags">-2147483359</int>
+								<int key="NSvFlags">289</int>
 								<string key="NSFrame">{{239, 37}, {70, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>

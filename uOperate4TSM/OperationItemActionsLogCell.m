@@ -22,10 +22,15 @@
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
-        // Initialization code
-        [self.activityIndicatorView stopAnimating];
     }
     return self;
+}
+
+-(void)awakeFromNib {
+    [super awakeFromNib];   
+    [self.activityIndicatorView stopAnimating];
+    // Only Libraries use reply
+    self.replyButton.hidden = YES;
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {
