@@ -14,9 +14,9 @@
 @synthesize headlineLabel = _headlineLabel;
 @synthesize contentTextView = _contentTextView;
 @synthesize activityIndicatorView = _activityIndicatorView;
-@synthesize statusView = _statusView;
 @synthesize replyButton = _replyButton;
 @synthesize cancelButton = _cancelButton;
+@synthesize statusImageView = _statusImageView;
 @synthesize delegate;
 
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
