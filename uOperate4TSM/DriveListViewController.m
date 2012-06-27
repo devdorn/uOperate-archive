@@ -229,9 +229,9 @@
     
     // DUMMY!!
     if (indexPath.row % 2 == 0) {
-        [[cell processIndicatorButton] setHidden:YES]; 
+        [cell setHideProcessIndicatorButton:YES]; 
     } else {
-        [[cell processIndicatorButton] setHidden:NO]; 
+        [cell setHideProcessIndicatorButton:NO]; 
     }
     
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];

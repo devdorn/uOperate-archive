@@ -159,13 +159,12 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     [cell setDelegate:self];
-    [cell setHideProcessIndicatorButton:YES];
     
     // DUMMY!!
     if (indexPath.row % 2 == 0) {
-        [[cell processIndicatorButton] setHidden:YES]; 
+       [cell setHideProcessIndicatorButton:YES]; 
     } else {
-        [[cell processIndicatorButton] setHidden:NO]; 
+       [cell setHideProcessIndicatorButton:NO];  
     }
     
     Library *library = [[self sourceItems] objectAtIndex:[indexPath row]];
