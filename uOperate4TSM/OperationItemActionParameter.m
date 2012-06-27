@@ -35,9 +35,6 @@
     if (self.possibleValues.count > 0 && self.validPossibleValues.count == 0) {
         _disabled = YES;
     }
-    
-//    XLog(@"possiblie: %d valid: %d", self.possibleValues.count, self.validPossibleValues.count);
-    XLog(@"Disabled :%@", _disabled ? @"YES":@"NO");
     return _disabled;
 }
 
