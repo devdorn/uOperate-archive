@@ -9,20 +9,17 @@
 #import <Foundation/Foundation.h>
 
 typedef enum {
-    OperationItemActionStatusCompletedError = 0,
-    OperationItemActionStatusRunning = 1,
-    OperationItemActionStatusWaiting = 2
-} OperationItemActionStatus;
+    ProcessStatusCompletedError = 0,
+    ProcessStatusRunning = 1,
+    ProcessStatusWaiting = 2
+} ProcessStatus;
 
 @interface OperationItemActionLogEntry : NSObject
 
-@property (nonatomic, copy) NSString *operationItemName;
-@property (nonatomic, copy) NSString *operationItemActionName;
-@property (nonatomic, strong) NSDate *actionStartDate;
-@property (nonatomic, strong) NSDate *actionEndDate;
-@property (nonatomic) OperationItemActionStatus actionStatus;
-@property (nonatomic, copy) NSString *returnCode;
-@property (nonatomic, copy) NSString *requestText;
+@property (nonatomic, copy) NSString *processItemTitle;
+@property (nonatomic, copy) NSString *processDescription;
+@property (nonatomic, copy) NSString *processStatusText;
+@property (nonatomic) ProcessStatus processStatus;
 @property (nonatomic, copy) NSString *processId;
 @property (nonatomic, copy) NSString *requestId;
 

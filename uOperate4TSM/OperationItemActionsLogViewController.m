@@ -62,13 +62,13 @@
 - (void)cancelProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
 //    XLog(@"%@", NSStringFromSelector(_cmd));      
     OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.row];
-    XLog(@"cancel process for entry: %@", logEntry.operationItemName);      
+    XLog(@"cancel process for entry: %@", logEntry.processItemTitle);      
 }
 
 - (void)replyProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
 //    XLog(@"%@", NSStringFromSelector(_cmd));          
     OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.row];
-    XLog(@"reply process for entry: %@", logEntry.operationItemName);      
+    XLog(@"reply process for entry: %@", logEntry.processItemTitle);      
 }
 
 #pragma mark - TableViewDelegate
@@ -118,12 +118,12 @@
     OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.section];
     
     // TBD!
-    cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.operationItemActionName, logEntry.operationItemName];
-    cell.contentTextView.text = @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
+    cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.processItemTitle, logEntry.processDescription];
+    cell.contentTextView.text = logEntry.processStatusText;
     
-    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", logEntry.actionStatus]];
+    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", logEntry.processStatus]];
     [cell.statusImageView setImage:statusImage];
-    if (logEntry.actionStatus == OperationItemActionStatusWaiting) {
+    if (logEntry.processStatus == ProcessStatusWaiting) {
         cell.replyButton.hidden = NO;
     }
     

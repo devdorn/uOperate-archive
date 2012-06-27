@@ -216,7 +216,7 @@
 }
 
 - (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-     XLog(@"%@", NSStringFromSelector(_cmd));     
+//     XLog(@"%@", NSStringFromSelector(_cmd));     
     
     OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
     
@@ -228,12 +228,12 @@
     // Create a new DetailViewController and set its item
     OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
-    [detailController setTitle:[detail title]];
+    [detailController setTitle:[NSString stringWithFormat:NSLocalizedString(@"Current processes %@", @"Headline Actionlog"), [detail title]]];
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
 - (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
-    XLog(@"%@", NSStringFromSelector(_cmd));     
+//    XLog(@"%@", NSStringFromSelector(_cmd));     
     
     OperationItem *detail = [self operationItemForIndex:0];
     
@@ -245,7 +245,7 @@
     // Create a new DetailViewController and set its item
     OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
-    [detailController setTitle:[detail title]];
+    [detailController setTitle:NSLocalizedString(@"Triggered activities for all list entries", @"Headline Actionlog")];
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
@@ -270,7 +270,7 @@
         [actionSheet addButtonWithTitle:[action title]];
     }
         
-    [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", "Cancel")];
+    [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", "Cancel Button")];
     [actionSheet setCancelButtonIndex:[actions count]];
 
     
@@ -291,8 +291,8 @@
                                                     otherButtonTitles:nil];
     
     // for use with iPad. Because normaly iPad didn't uses the cancel Button
-    [actionSheet addButtonWithTitle:@"OK"];
-    [actionSheet addButtonWithTitle:@"Cancel"];
+    [actionSheet addButtonWithTitle:NSLocalizedString(@"OK", @"OK Button")];
+    [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", @"Cancel Button")];
     [actionSheet setDestructiveButtonIndex:0];
     // Not for iPad because cancel button disapears!
     if(!Common.isIPad){

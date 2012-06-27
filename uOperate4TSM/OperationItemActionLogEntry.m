@@ -10,14 +10,11 @@
 
 @implementation OperationItemActionLogEntry
 
-@synthesize operationItemName = _operationItemName;
-@synthesize operationItemActionName = _operationItemActionName;
-@synthesize actionStartDate = _actionStartDate;
-@synthesize actionEndDate = _actionEndDate;
-@synthesize actionStatus = _actionStatus;
-@synthesize returnCode = _returnCode;
-@synthesize requestText = _requestText;
+@synthesize processItemTitle = _processItemTitle;
+@synthesize processDescription = _processDescription;
+@synthesize processStatusText = _processStatusText;
 @synthesize processId = _processId;
 @synthesize requestId = _requestId;
+@synthesize processStatus = _processStatus;
 
 @end

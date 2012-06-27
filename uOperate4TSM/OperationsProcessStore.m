@@ -38,17 +38,24 @@
     return [self dummyEntriesWithOperationItemType:operationItemType andUser:user];
 }
 
+- (NSString *)dummyDescription {
+    return @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
+}
+
 - (NSMutableArray *)dummyEntriesWithOperationItemType:(OperationItemType)operationItemType andUser:(User *)user {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 5; i++) {
         OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
-        entry.actionStatus = OperationItemActionStatusRunning;
-        entry.operationItemName = [NSString stringWithFormat:@"Entries by User=%@ and type=%d", user.username,  operationItemType];
-        entry.operationItemActionName = [NSString stringWithFormat:@"dummy action %d", i];
+
+        entry.processId = [NSString stringWithFormat:@"37%d00", i];
+        entry.processItemTitle = entry.processId;//[NSString stringWithFormat:@"Entries by User=%@ and type=%d", user.username,  operationItemType];
+        entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
+        entry.processStatusText = [self dummyDescription];
+        
         if (i % 2 == 0) {
-            entry.actionStatus = OperationItemActionStatusWaiting;
+            entry.processStatus = ProcessStatusWaiting;
         } else {
-            entry.actionStatus = OperationItemActionStatusRunning;
+            entry.processStatus = ProcessStatusRunning;
         }
         
         [result addObject:entry];
@@ -59,16 +66,17 @@
 
 - (NSMutableArray *)dummyEntriesWithOperationItem:(OperationItem *)operationItem {
     NSMutableArray *result = [[NSMutableArray alloc]init];
+    
     for (int i = 0; i < 5; i++) {
         OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
-        entry.actionStatus = OperationItemActionStatusRunning;
-        entry.operationItemName = operationItem.title;
-        entry.operationItemActionName = [NSString stringWithFormat:@"audit library %d", i];
+        entry.processItemTitle = operationItem.title;
+        entry.processDescription = [NSString stringWithFormat:@"audit library %d", i];
+        entry.processStatusText = [self dummyDescription];
         
         if (i % 2 == 0) {
-            entry.actionStatus = OperationItemActionStatusWaiting;
+            entry.processStatus = ProcessStatusWaiting;
         } else {
-            entry.actionStatus = OperationItemActionStatusRunning;
+            entry.processStatus = ProcessStatusRunning;
         }
         
         [result addObject:entry];
