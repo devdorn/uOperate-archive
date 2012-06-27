@@ -23,8 +23,5 @@
     return self;
 }
 
-- (BOOL)showGroupHeader {
-    return self.title.length > 0;
-}
 
 @end

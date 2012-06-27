@@ -188,7 +188,9 @@
         
         [parameters addObject:parameter];
         
-        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:@"Tests" description:@"some explaination" andParameters:parameters];
+        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:@"Tests" 
+                                                                      description:@"some explanation" 
+                                                                    andParameters:parameters];
         
         [[action parameterGroups] addObject:parameterGroup];
         
@@ -196,16 +198,38 @@
         // Parameters
         parameterType = kNumericParameter;
         
-        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
+        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType 
+                                                       andVersionRange:versionRange];
         [parameter setName:@"MAXProcess"];
 //        [parameter setRequired:YES];
         
         // Values
-        value =  [[OperationItemActionParameterValue alloc] 
-                  initWithType:parameterType value:[NSNumber numberWithInt:321] andVersionRange:versionRange], 
+        value =  [[OperationItemActionParameterValue alloc] initWithType:parameterType 
+                                                                   value:[NSNumber numberWithInt:321] 
+                                                         andVersionRange:versionRange], 
         [parameter setParameterValue:value];
 //        [[action parameters] addObject:parameter];
         
+        
+        //// Test Group w/o titel
+        
+        parameterType = kNumericParameter;
+        
+        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType 
+                                                       andVersionRange:versionRange];
+        [parameter setName:@"NoGroupTitleItem"];
+
+        
+        // Values
+        value =  [[OperationItemActionParameterValue alloc] initWithType:parameterType 
+                                                                   value:[NSNumber numberWithInt:150471] 
+                                                         andVersionRange:versionRange], 
+        [parameter setParameterValue:value];
+        
+        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:nil description:nil andParameters:[[NSMutableArray alloc] initWithObjects:parameter, nil]];
+        
+        [[action parameterGroups] addObject:parameterGroup];
+
         
         ///// TEST Dynamic List //////
         

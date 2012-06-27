@@ -157,13 +157,20 @@
 
 #pragma mark - TableViewDelegate
 
+//- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+//    if (section == 0) {
+//        return 50.0;
+//    }
+//    return tableView.sectionHeaderHeight;
+//}
+
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *sectionTitle = [[[[self operationItemAction] parameterGroups] objectAtIndex:section] title];
     if (section == 0) {
         return [NSString stringWithFormat:@"%@%@", 
                 [[[[self operationItemAction] operationItems] objectAtIndex:0] title], 
                 (sectionTitle.length > 0)
-                ? [NSString stringWithFormat:@"\n%@", sectionTitle]  
+                ? [NSString stringWithFormat:@"\n\n%@", sectionTitle]  
                 : @""];
     }
    return sectionTitle;
@@ -174,7 +181,7 @@
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 1;
+    return [[[self operationItemAction] parameterGroups] count];
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {

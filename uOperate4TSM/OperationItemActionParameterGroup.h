@@ -16,6 +16,4 @@
 
 - (id)initWithTitle:(NSString *)title description:(NSString *)description andParameters:(NSMutableArray *)parameters;
 
-- (BOOL)showGroupHeader;
-
 @end
