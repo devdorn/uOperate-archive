@@ -25,13 +25,16 @@
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, strong) NSMutableArray *possibleValues;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
+@property (nonatomic, getter = isDisabled) BOOL disabled;
 
 - (void)setParameterValue:(OperationItemActionParameterValue *)selectedItem; 
 - (OperationItemActionParameterValue *)parameterValue;
-
+- (NSArray *)validPossibleValues;
+- (void)clearValues;
 
 - (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange;
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;
+- (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
 
 

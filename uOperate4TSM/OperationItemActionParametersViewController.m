@@ -156,14 +156,6 @@
 }
 
 #pragma mark - TableViewDelegate
-
-//- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-//    if (section == 0) {
-//        return 50.0;
-//    }
-//    return tableView.sectionHeaderHeight;
-//}
-
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *sectionTitle = [[[[self operationItemAction] parameterGroups] objectAtIndex:section] title];
     if (section == 0) {
@@ -211,13 +203,19 @@
         ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[param parameterValues] objectAtIndex:0] value]]
         : NOTSET_STRING; 
     }
+    
+    if ([param isDisabled]) {
+        [cell setAccessoryType:UITableViewCellAccessoryNone];
+    }
+    
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionParameter *param = [[self operationItemAction] operationItemActionParameterAtIndexPath:indexPath];
     
-    if (param.parameterValues == 0) {
+    if (param.isDisabled) {
+        [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
         return;
     }
     

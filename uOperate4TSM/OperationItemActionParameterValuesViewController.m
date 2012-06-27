@@ -177,7 +177,7 @@
     if ([[self operationItemActionParameter] type] == kNumericParameter) {
         return 1;
     }
-    return [[[self operationItemActionParameter] possibleValues] count];
+    return [[[self operationItemActionParameter] validPossibleValues] count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

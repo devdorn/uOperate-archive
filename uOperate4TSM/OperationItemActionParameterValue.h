@@ -18,6 +18,8 @@
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, getter = isDefaultValue) BOOL defaultValue;
+@property (nonatomic, getter = isDisabled) BOOL disabled;
+
 @property (nonatomic, copy) NSString *description;
 
 @end

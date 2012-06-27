@@ -8,6 +8,7 @@
 
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
+
 @implementation OperationItemActionParameter
 
 @synthesize defaultValueIndex = _defaultValueIndex;
@@ -17,6 +18,7 @@
 @synthesize availableVersionRange = _availableVersionRange;
 @synthesize type = _type;
 @synthesize required = _required;
+@synthesize disabled = _disabled;
 
 - (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange {
     self = [super init];
@@ -27,6 +29,32 @@
         _required = NO;
     }
     return self;
+}
+
+- (BOOL)isDisabled {
+    if (self.possibleValues.count > 0 && self.validPossibleValues.count == 0) {
+        _disabled = YES;
+    }
+    
+//    XLog(@"possiblie: %d valid: %d", self.possibleValues.count, self.validPossibleValues.count);
+    XLog(@"Disabled :%@", _disabled ? @"YES":@"NO");
+    return _disabled;
+}
+
+- (void)clearValues {
+    self.parameterValues = nil;
+}
+
+- (void)setDisabled:(BOOL)disabled {
+    _disabled = disabled;
+    if (_disabled) {
+        [self clearValues];
+    }
+}
+
+- (NSArray *)validPossibleValues {
+    NSArray *valid =  [_possibleValues filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isDisabled == NO"]];
+    return valid;
 }
 
 - (NSMutableArray *)possibleValues {
@@ -71,10 +99,21 @@
     return nil;
 }
 
+- (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index {
+    if ([self validPossibleValues] && (index < [[self validPossibleValues] count])) {
+        return [[self validPossibleValues] objectAtIndex:index];
+    }
+    return nil;
+}
+
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue {
     if ([self defaultValueIndex] >= 0 
         && ([self defaultValueIndex] < ([[self possibleValues] count]))) {
-        return [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
+        OperationItemActionParameterValue *value =  [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
+        if (value.isDisabled) {
+            return nil;
+        }
+        return value;
     }
     return nil;
 }

@@ -170,6 +170,7 @@
         [parameter setName:@"STATus"];
         [parameter setRequired:YES];
         
+        
         // Values
         possibleValues = [[NSMutableArray alloc] initWithObjects:
                                       [[OperationItemActionParameterValue alloc] 
@@ -185,7 +186,7 @@
         value = [possibleValues objectAtIndex:0];
         [value setDefaultValue:YES];
         [parameter setParameterValue:value];
-        
+
         [parameters addObject:parameter];
         
         parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:@"Tests" 
