@@ -189,11 +189,6 @@
 
         [parameters addObject:parameter];
         
-        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:@"Tests" 
-                                                                      description:@"some explanation" 
-                                                                    andParameters:parameters];
-        
-        [[action parameterGroups] addObject:parameterGroup];
         
         ///// TEST Numeric Value
         // Parameters
@@ -202,6 +197,7 @@
         parameter = [[OperationItemActionParameter alloc] initWithType:parameterType 
                                                        andVersionRange:versionRange];
         [parameter setName:@"MAXProcess"];
+        [parameter setDescription:@"Range 1-400.\nDon't be silly!"];
 //        [parameter setRequired:YES];
         
         // Values
@@ -209,7 +205,12 @@
                                                                    value:[NSNumber numberWithInt:321] 
                                                          andVersionRange:versionRange], 
         [parameter setParameterValue:value];
-//        [[action parameters] addObject:parameter];
+        [parameters addObject:parameter];
+        
+        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:@"Tests" 
+                                                                      description:@"some explanation" 
+                                                                    andParameters:parameters];
+        [[action parameterGroups] addObject:parameterGroup];
         
         
         //// Test Group w/o titel
@@ -227,7 +228,9 @@
                                                          andVersionRange:versionRange], 
         [parameter setParameterValue:value];
         
-        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:nil description:nil andParameters:[[NSMutableArray alloc] initWithObjects:parameter, nil]];
+        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:nil 
+                                                                      description:nil 
+                                                                    andParameters:[[NSMutableArray alloc] initWithObjects:parameter, nil]];
         
         [[action parameterGroups] addObject:parameterGroup];
 
@@ -244,6 +247,7 @@
         
         parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
         [parameter setName:@"SOMESERVER"];
+        [parameter setDescription:@"choose wise!"];
         //[parameter setRequired:YES];
 
         NSMutableArray *serverList = [[OperationsStore sharedStore] localServer];

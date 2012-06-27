@@ -19,6 +19,7 @@
 @synthesize type = _type;
 @synthesize required = _required;
 @synthesize disabled = _disabled;
+@synthesize description = _description;
 
 - (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange {
     self = [super init];

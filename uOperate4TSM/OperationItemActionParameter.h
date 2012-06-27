@@ -26,6 +26,8 @@
 @property (nonatomic, strong) NSMutableArray *possibleValues;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 @property (nonatomic, getter = isDisabled) BOOL disabled;
+@property (nonatomic, copy) NSString *description;
+
 
 - (void)setParameterValue:(OperationItemActionParameterValue *)selectedItem; 
 - (OperationItemActionParameterValue *)parameterValue;
