@@ -7,6 +7,7 @@
 //
 
 #import "OperationItemActionsLogCell.h"
+#import <QuartzCore/QuartzCore.h>
 
 @implementation OperationItemActionsLogCell
 
@@ -25,6 +26,14 @@
         [self.activityIndicatorView stopAnimating];
     }
     return self;
+}
+
+-(void)drawRect:(CGRect)rect {
+    [super drawRect:rect];
+    self.clipsToBounds = YES;
+    
+    self.layer.cornerRadius = 10.0;
+
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

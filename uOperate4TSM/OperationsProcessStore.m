@@ -44,7 +44,7 @@
         OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
         entry.actionStatus = OperationItemActionStatusRunning;
         entry.operationItemName = [NSString stringWithFormat:@"Entries by User=%@ and type=%d", user.username,  operationItemType];
-        entry.operationItemActionName = @"dummy action";
+        entry.operationItemActionName = [NSString stringWithFormat:@"dummy action %d", i];
         [result addObject:entry];
     }
     return result;
@@ -57,7 +57,7 @@
         OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
         entry.actionStatus = OperationItemActionStatusRunning;
         entry.operationItemName = operationItem.title;
-        entry.operationItemActionName = @"audit library";
+        entry.operationItemActionName = [NSString stringWithFormat:@"audit library %d", i];
         [result addObject:entry];
     }
     return result;

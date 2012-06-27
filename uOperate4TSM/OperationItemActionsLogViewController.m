@@ -72,7 +72,37 @@
 }
 
 #pragma mark - TableViewDelegate
+
+-(CGFloat)tableView:(UITableView*)tableView heightForHeaderInSection:(NSInteger)section {
+    // we need this do get the little gab between the cells (except for the first header)
+    if(section == 0)
+        return 6.0;
+    return 1.0;
+}
+
+-(CGFloat)tableView:(UITableView*)tableView heightForFooterInSection:(NSInteger)section {
+    // we need this do get the little gab between the cells
+    return 1.0;
+}
+
+
+-(UIView*)tableView:(UITableView*)tableView viewForHeaderInSection:(NSInteger)section {
+    // we need this do get the little gab between the cells
+    return [[UIView alloc] initWithFrame:CGRectMake(0, 0, 0, 0)];
+}
+
+-(UIView*)tableView:(UITableView*)tableView viewForFooterInSection:(NSInteger)section {
+    // we need this do get the little gab between the cells
+    return [[UIView alloc] initWithFrame:CGRectMake(0, 0, 0, 0)];
+}
+
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+     // we use section in case of rows do get the little gab between the cells
+    return 1;
+}
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+     // we use section in case of rows do get the little gab between the cells
     return self.operationItemLogItems.count;
 }
 
@@ -84,7 +114,8 @@
     OperationItemActionsLogCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     cell.delegate = self;
     
-    OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.row];
+    // we use section in case of rows!
+    OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.section];
     
     // TBD!
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.operationItemActionName, logEntry.operationItemName];
