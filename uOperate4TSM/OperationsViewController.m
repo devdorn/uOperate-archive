@@ -54,7 +54,6 @@
                            target:self
                            action:@selector(toggleSortBar:)]];        
     
-    
     [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
                                                    [self refreshButton], 
                                                    [self sortButton], 
@@ -80,25 +79,19 @@
                                                                          [self toolbarView].frame.size.height)]];
     [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
     [[self toolbarViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
-    //        [[self toolbarViewLabel] setTextAlignment:UITextAlignmentCenter];
     
     // Different colors for different colored toolbars (iPad / iPhone)
-    //[[self toolbarViewLabel] setTextColor:[UIColor colorWithRed:255/0.0 green:255/0.0 blue:255.0/50.0 alpha:0.5]];
     [[self toolbarViewLabel] setTextColor: (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor]];
-    //        [[self toolbarViewLabel] setShadowColor:[UIColor blackColor]];
-    //        [[self toolbarViewLabel] setShadowOffset:CGSizeMake(1.0, 1.0)];
-    
     [[self toolbarView] addSubview:[self toolbarViewLabel]];
     
-    UIBarButtonItem *spacer1 = [[UIBarButtonItem alloc] 
+    UIBarButtonItem *spacer = [[UIBarButtonItem alloc] 
                                 initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
                                 target:nil 
                                 action:nil];
     
     UIBarItem *view = [[UIBarButtonItem alloc] initWithCustomView:[self toolbarView]];
     
-    [self setToolbarItems:[NSArray arrayWithObjects:view, spacer1, [self actionButton], nil] animated:YES];
-
+    [self setToolbarItems:[NSArray arrayWithObjects:view, spacer, [self actionButton], nil] animated:YES];
 }
 
 - (void)enableActionButton:(BOOL)enable {
@@ -117,6 +110,9 @@
 }
 
 - (void)toggleSortBar:(id)sender {
+    if (!_sortView) {
+        return;
+    }
     if (_sortView.isHidden) {
         [_sortView setHidden:NO animated:YES];
     } else {
@@ -321,6 +317,31 @@
 }
     
 
+#pragma mark - SortViewDelegate
+
+- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{}
+
+- (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
+    //    XLog(@"%@", NSStringFromSelector(_cmd));  
+    CGRect tableFrame = self.tableView.frame;
+    [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
+                                         0, 
+                                         tableFrame.size.width, 
+                                         tableFrame.size.height)];
+}
+
+- (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect {
+    //    XLog(@"%@", NSStringFromSelector(_cmd)); 
+    //    XLog(@"frame with %f, height %f", rect.size.width, rect.size.height);
+    
+    CGRect tableFrame = self.tableView.frame;
+    [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
+                                         rect.size.height + rect.origin.y, 
+                                         tableFrame.size.width, 
+                                         tableFrame.size.height)];
+}
+
+
 #pragma mark - ActionPropertiesViewControllerDelegate
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
@@ -335,14 +356,11 @@
     return YES;
 }
 
-
 #pragma mark - TableViewDelegate
+
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return 0;
 }
-
-// Row display. Implementers should *always* try to reuse cells by setting each cell's reuseIdentifier and querying for available reusable cells with dequeueReusableCellWithIdentifier:
-// Cell gets various attributes set automatically based on table (separators) and data source (accessory views, editing controls)
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
@@ -356,6 +374,7 @@
     }
 }
 
+#pragma mark - Misc
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     // we don't want to show (and of course have to manually reposition!) the popover

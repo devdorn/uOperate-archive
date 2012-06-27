@@ -45,7 +45,15 @@
     }
 }
 
+- (NSArray *)operationItemActionsForSelectedOperationItems {
+    Library *lib = [[self sourceItems] objectAtIndex:[[[self tableView] indexPathForSelectedRow] row]];
+    NSArray *result = [Library operationItemActionsForOperationItems:[NSArray arrayWithObject:lib] 
+                                                          andVersion:[[self currentServer] version]];
+    return result;
+}
+
 #pragma mark - SortViewDelegate
+
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
     // XLog(@"Sort witdh %d %@", index, sortDirection);
     
@@ -55,31 +63,6 @@
         [[self sourceItems] sortUsingDescriptors:[Library sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
-}
-
-- (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
-    //    XLog(@"%@", NSStringFromSelector(_cmd));  
-    CGRect tableFrame = self.tableView.frame;
-    [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
-                                         0, 
-                                         tableFrame.size.width, 
-                                         tableFrame.size.height)];
-}
-
-- (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect {
-//    XLog(@"%@", NSStringFromSelector(_cmd));  
-    CGRect tableFrame = self.tableView.frame;
-    [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
-                                         rect.size.height + rect.origin.y, 
-                                         tableFrame.size.width, 
-                                         tableFrame.size.height)];
-}
-
-- (NSArray *)operationItemActionsForSelectedOperationItems {
-    Library *lib = [[self sourceItems] objectAtIndex:[[[self tableView] indexPathForSelectedRow] row]];
-    NSArray *result = [Library operationItemActionsForOperationItems:[NSArray arrayWithObject:lib] 
-                        andVersion:[[self currentServer] version]];
-    return result;
 }
 
 #pragma mark - ActionSheetDelegate

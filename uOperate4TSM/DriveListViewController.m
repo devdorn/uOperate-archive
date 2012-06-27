@@ -30,7 +30,7 @@
                                              andSortItems:_sortItems]];
         [[self sortView] setDelegate:self];
         [[self view] addSubview:[self sortView]];
-
+        
         [[self sortView] triggerSortWithCurrentValues];
     }
     return self;
@@ -46,6 +46,7 @@
 }
 
 #pragma mark - SortViewDelegate
+
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
    // XLog(@"Sort witdh %d %@", index, sortDirection);
     
@@ -55,26 +56,6 @@
         [[self sourceItems] sortUsingDescriptors:[Drive sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
-}
-
-- (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
-//    XLog(@"%@", NSStringFromSelector(_cmd));  
-    CGRect tableFrame = self.tableView.frame;
-    [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
-                                         0, 
-                                         tableFrame.size.width, 
-                                         tableFrame.size.height)];
-}
-
-- (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect {
-//    XLog(@"%@", NSStringFromSelector(_cmd)); 
-//    XLog(@"frame with %f, height %f", rect.size.width, rect.size.height);
-    
-    CGRect tableFrame = self.tableView.frame;
-    [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
-                                         rect.size.height + rect.origin.y, 
-                                         tableFrame.size.width, 
-                                         tableFrame.size.height)];
 }
 
 #pragma mark - Actions

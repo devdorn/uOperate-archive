@@ -15,7 +15,7 @@ typedef enum{
     DriveActionSetOnline = 1
 }DriveAction;
 
-@interface DriveListViewController : OperationsViewController<SortViewDelegate> {
+@interface DriveListViewController : OperationsViewController {
     DriveAction _currentDriveAction;
     NSArray *_sortItems;
 }
