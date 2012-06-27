@@ -7,10 +7,11 @@
 //
 
 #import "OperationItemAction.h"
+#import "OperationItemActionParameterGroup.h"
 
 @implementation OperationItemAction
 
-@synthesize parameters = _parameters;
+@synthesize parameterGroups = _parameterGroups;
 @synthesize name = _name;
 @synthesize title = _title;
 @synthesize operationItems = _operationItems;
@@ -32,7 +33,7 @@
 }
 
 - (BOOL)isParameterless {
-    return ((![self parameters]) || ([[self parameters] count] == 0));
+    return ((![self parameterGroups]) || ([[self parameterGroups] count] == 0));
 }
 
 - (NSMutableArray *)operationItems {
@@ -42,15 +43,19 @@
     return _operationItems;
 }
 
-- (NSMutableArray *)parameters {
-    if (!_parameters) {
-        _parameters = [[NSMutableArray alloc] init];
+- (NSMutableArray *)parameterGroups {
+    if (!_parameterGroups) {
+        _parameterGroups = [[NSMutableArray alloc] init];
     }
-    return _parameters;
+    return _parameterGroups;
 }
 
-- (OperationItemActionParameter *)operationItemActionParameterAtIndex:(NSUInteger)index {
-    return [[self parameters] objectAtIndex:index];
+- (OperationItemActionParameter *)operationItemActionParameterAtIndexPath:(NSIndexPath *)indexPath {
+    return [[[self.parameterGroups objectAtIndex:indexPath.section] parameters] objectAtIndex:indexPath.row];
+}
+
+- (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index {
+    return [[[self.parameterGroups objectAtIndex:index] parameters] count];
 }
 
 @end

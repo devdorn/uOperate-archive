@@ -10,6 +10,7 @@
 #import "KeyLabelValue.h"
 
 #import "OperationItemAction.h"
+#import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 
@@ -133,6 +134,10 @@
         [[action operationItems] addObject:currentItem];
         [action setName:@"AUDIT LIBrary"];
         [action setTitle:@"audit library"];
+        [result addObject:action];
+        
+        OperationItemActionParameterGroup *parameterGroup;
+        NSMutableArray *parameters = [[NSMutableArray alloc] init];
         
         // Parameters
         OperationItemActionParameter *parameter;
@@ -154,11 +159,9 @@
         
         value = [possibleValues objectAtIndex:0];
         [parameter setParameterValue:value];
-
-        [[action parameters] addObject:parameter];
-
-        [result addObject:action];
         
+        [parameters addObject:parameter];
+
         /// TEST Required
         // Parameters
         parameterType = kStaticParameterList;
@@ -183,8 +186,11 @@
         [value setDefaultValue:YES];
         [parameter setParameterValue:value];
         
-        [[action parameters] addObject:parameter];
+        [parameters addObject:parameter];
         
+        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:@"Tests" description:@"some explaination" andParameters:parameters];
+        
+        [[action parameterGroups] addObject:parameterGroup];
         
         ///// TEST Numeric Value
         // Parameters
@@ -198,16 +204,16 @@
         value =  [[OperationItemActionParameterValue alloc] 
                   initWithType:parameterType value:[NSNumber numberWithInt:321] andVersionRange:versionRange], 
         [parameter setParameterValue:value];
-        [[action parameters] addObject:parameter];
+//        [[action parameters] addObject:parameter];
         
         
         ///// TEST Dynamic List //////
         
         action = [[OperationItemAction alloc] initForVersionRange:versionRange];
         [[action operationItems]addObject:currentItem];
-        
         [action setName:@"DYN LISt"];
         [action setTitle:@"dynamic list"];
+        [result addObject:action];
         
         parameterType = kDynamicParameterList;
         
@@ -224,11 +230,12 @@
                                                         andVersionRange:versionRange];
             [[parameter possibleValues] addObject:value];
         }
-//        value = [[parmeter possibleValues] objectAtIndex:0];
-//        [parmeter setParameterValue:value];
+        parameterGroup = [[OperationItemActionParameterGroup alloc] 
+                          initWithTitle:nil 
+                          description:nil 
+                          andParameters:[[NSMutableArray alloc] initWithObjects:parameter, nil]];
         
-        [[action parameters] addObject:parameter];
-        [result addObject:action];
+        [[action parameterGroups] addObject:parameterGroup];
     }
     return result;
 }

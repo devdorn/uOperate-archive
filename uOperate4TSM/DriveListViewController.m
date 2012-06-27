@@ -16,6 +16,7 @@
 
 #import "OperationItemActionParametersViewController.h"
 #import "OperationItemAction.h"
+#import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
 
 @implementation DriveListViewController
@@ -123,8 +124,10 @@
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
    
-    for (OperationItemActionParameter *param in [operationItemAction parameters]) {
-        XLog(@"Validate Values of: %@", [param name]);
+    for (OperationItemActionParameterGroup *group in operationItemAction.parameterGroups) {
+        for (OperationItemActionParameter *param in group.parameters) {
+            XLog(@"Validate Values of: %@", [param name]);
+        }
     }
     return YES;
 }

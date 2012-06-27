@@ -60,6 +60,7 @@
 		013B927F158F649400F43568 /* OperationItemActionParameter.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B927E158F649400F43568 /* OperationItemActionParameter.m */; };
 		013B9283158F64E900F43568 /* OperationItemActionParameterValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */; };
 		013B9286158F68B000F43568 /* OperationItemActionLogEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */; };
+		0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */; };
 		017BD3D11599D7CC00846200 /* OperationItemActionsLogViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */; };
 		017BD3D51599D9B400846200 /* OperationItemActionsLogCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */; };
 		017BD3D71599D9D700846200 /* OperationItemActionsLogCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */; };
@@ -181,6 +182,8 @@
 		013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterValue.m; sourceTree = "<group>"; };
 		013B9284158F68B000F43568 /* OperationItemActionLogEntry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionLogEntry.h; sourceTree = "<group>"; };
 		013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionLogEntry.m; sourceTree = "<group>"; };
+		0179C96C159B403C00253105 /* OperationItemActionParameterGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParameterGroup.h; sourceTree = "<group>"; };
+		0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterGroup.m; sourceTree = "<group>"; };
 		017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionsLogViewController.h; sourceTree = "<group>"; };
 		017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionsLogViewController.m; sourceTree = "<group>"; };
 		017BD3D31599D9B400846200 /* OperationItemActionsLogCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionsLogCell.h; sourceTree = "<group>"; };
@@ -431,6 +434,8 @@
 			children = (
 				013B927A158F641500F43568 /* OperationItemAction.h */,
 				013B927B158F641500F43568 /* OperationItemAction.m */,
+				0179C96C159B403C00253105 /* OperationItemActionParameterGroup.h */,
+				0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */,
 				013B927D158F649400F43568 /* OperationItemActionParameter.h */,
 				013B927E158F649400F43568 /* OperationItemActionParameter.m */,
 				013B9281158F64E900F43568 /* OperationItemActionParameterValue.h */,
@@ -804,6 +809,7 @@
 				017BD3D51599D9B400846200 /* OperationItemActionsLogCell.m in Sources */,
 				01A27793159A0B8300A3E0F6 /* OperationsProcessStore.m in Sources */,
 				01A27796159A0C4400A3E0F6 /* User.m in Sources */,
+				0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

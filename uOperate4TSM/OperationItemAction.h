@@ -15,7 +15,8 @@
 
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, copy) NSString *title;
-@property (nonatomic, strong) NSMutableArray *parameters;
+@property (nonatomic, strong) NSMutableArray *parameterGroups;
+
 @property (nonatomic, strong) NSMutableArray *operationItems;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 
@@ -23,7 +24,8 @@
 - (BOOL)isParameterless;
 
 - (id)initForVersionRange:(SoftwareVersionRange)versionRange;
-- (OperationItemActionParameter *)operationItemActionParameterAtIndex:(NSUInteger)index;
+- (OperationItemActionParameter *)operationItemActionParameterAtIndexPath:(NSIndexPath *)indexPath;
+- (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index;
 
 
 @end

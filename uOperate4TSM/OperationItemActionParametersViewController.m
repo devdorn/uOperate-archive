@@ -11,7 +11,8 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 
-#define kObserverKeyPath @"_changedActionProperties"
+#define kObserverKeyPath @"_changedActionParameters"
+#define NOTSET_STRING NSLocalizedString(@"not set", @"Default value if not required")
 
 @implementation OperationItemActionParametersViewController
 @synthesize delegate = _delegate;
@@ -24,10 +25,6 @@
         [self setTitle:[[self operationItemAction] title]];
         
         _changedActionParameters = [NSMutableArray array];
-        [self addObserver:self
-               forKeyPath:kObserverKeyPath
-                  options:(NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld)
-                  context:NULL];
     }
     return self;
 }
@@ -46,11 +43,6 @@
                                                                     action:@selector(done:)];
         [_doneButton setEnabled:NO];
         [[self navigationItem] setRightBarButtonItem:_doneButton];
-        
-        [self addObserver:self
-               forKeyPath:kObserverKeyPath
-                  options:(NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld)
-                  context:NULL];
     }
     return self;
 }
@@ -58,15 +50,20 @@
 -(void)viewDidLoad {
     self.sectionInfoTitleLabel.text = [NSString stringWithFormat:@"Command to be executed"];
     self.sectionInfoContent = @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec id metus purus, ut volutpat mauris. Duis ac diam mauris. Aliquam molestie metus quis ante lacinia feugiat ultrices lorem facilisis. Cras porttitor odio vitae justo varius tristique. Cras convallis nibh ut eros luctus sit amet feugiat odio congue. Suspendisse fringilla, arcu et vehicula fringilla, mauris risus ultrices nulla, ut pellentesque urna odio a nisl. Nulla nec sem sit amet arcu congue fermentum vitae a elit. Sed et orci nisl, venenatis elementum mi. Morbi ullamcorper, nunc eget venenatis hendrerit, velit felis pulvinar sapien, non tristique est nibh id orci. Morbi non elit et sapien luctus mollis. Proin ac quam at urna eleifend lacinia. Proin ornare nunc non enim rhoncus tempor. Aliquam elit mauris, vestibulum vel sollicitudin a, ornare sit amet arcu. Cras sit amet tortor id massa pulvinar blandit vel sed augue. Aenean pellentesque felis ac sapien hendrerit sagittis.";
+    
+    [self addObserver:self
+           forKeyPath:kObserverKeyPath
+              options:(NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld)
+              context:NULL];
 }
 
 - (void)viewDidUnload {
-    [super viewDidUnload];
+    [super viewWillUnload];
     [self removeObserver:self forKeyPath:kObserverKeyPath];
 }
 
 - (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change context:(void *)context {
-    XLog(@"%@", NSStringFromSelector(_cmd));
+//    XLog(@"%@", NSStringFromSelector(_cmd));
     //XLog(@"it changed form %@ to %@", [change objectForKey:NSKeyValueChangeOldKey], [change objectForKey:NSKeyValueChangeNewKey]);
     
     if ((NSKeyValueChange)[change objectForKey:NSKeyValueChangeKindKey] == NSKeyValueChangeInsertion) {
@@ -161,7 +158,19 @@
 #pragma mark - TableViewDelegate
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    return [[[[self operationItemAction] operationItems] objectAtIndex:0] title];
+    NSString *sectionTitle = [[[[self operationItemAction] parameterGroups] objectAtIndex:section] title];
+    if (section == 0) {
+        return [NSString stringWithFormat:@"%@%@", 
+                [[[[self operationItemAction] operationItems] objectAtIndex:0] title], 
+                (sectionTitle.length > 0)
+                ? [NSString stringWithFormat:@"\n%@", sectionTitle]  
+                : @""];
+    }
+   return sectionTitle;
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
+   return [[[[self operationItemAction] parameterGroups] objectAtIndex:section] description]; 
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -169,37 +178,43 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [[[self operationItemAction] parameters] count];
+    return [self.operationItemAction numberOfParametersInGroupAtIndex:section];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     // Parameter
-    NSString *notSet = NSLocalizedString(@"not set", @"Default value if not required");
-    OperationItemActionParameter *param = [[self operationItemAction] operationItemActionParameterAtIndex:indexPath.row];
+
+    OperationItemActionParameter *param = [[self operationItemAction] operationItemActionParameterAtIndexPath:indexPath];
     
     NSString *cellType = [param type];
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
     cell.textLabel.text = [param name];
 
     if ([cellType isEqualToString:kStaticParameterList])  {
-        cell.detailTextLabel.text = [[param parameterValue] value] ?: notSet;
+        cell.detailTextLabel.text = [[param parameterValue] value] ?: NOTSET_STRING;
     }
     
     if ([cellType isEqualToString:kNumericParameter]) {
         // todo: numerci format
-        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [[param parameterValue] value] ?: notSet];
+        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", ([[param parameterValue] value] ?: NOTSET_STRING)];
     }
         
     if ([cellType isEqualToString:kDynamicParameterList]) {
         cell.detailTextLabel.text = [[param parameterValues] count] > 0 
         ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[param parameterValues] objectAtIndex:0] value]]
-        : notSet; 
+        : NOTSET_STRING; 
     }
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemActionParameterValuesViewController *valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:[[self operationItemAction] operationItemActionParameterAtIndex:indexPath.row]];
+    OperationItemActionParameter *param = [[self operationItemAction] operationItemActionParameterAtIndexPath:indexPath];
+    
+    if (param.parameterValues == 0) {
+        return;
+    }
+    
+    OperationItemActionParameterValuesViewController *valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
     
     [valuesController setDelegate:self];
     
@@ -210,8 +225,8 @@
 
 
 -(void)dealloc {
-    _delegate = nil;
     [self removeObserver:self forKeyPath:kObserverKeyPath];
+    _delegate = nil;
 }
 
 @end

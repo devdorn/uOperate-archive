@@ -13,10 +13,11 @@
 - (id)initWithType:(NSString *)type value:(id)value andVersionRange:(SoftwareVersionRange)versionRange;
 
 // to indicate custom controls?
-@property (nonatomic) NSString *type;
+@property (nonatomic, copy) NSString *type;
 @property (nonatomic, strong) id value;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, getter = isDefaultValue) BOOL defaultValue;
+@property (nonatomic, copy) NSString *description;
 
 @end

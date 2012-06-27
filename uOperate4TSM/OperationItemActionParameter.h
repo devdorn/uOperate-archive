@@ -25,6 +25,7 @@
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, strong) NSMutableArray *possibleValues;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
+
 - (void)setParameterValue:(OperationItemActionParameterValue *)selectedItem; 
 - (OperationItemActionParameterValue *)parameterValue;
 
