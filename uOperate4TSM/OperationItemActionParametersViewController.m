@@ -47,6 +47,17 @@
     return self;
 }
 
+-(void)viewWillAppear:(BOOL)animated {
+    // let the responsable Controller (hopefully the guy we got the OperationItemAction in the first place) handle 
+    // connected parameter checks and let him disable parameters if necessary
+    if ([self delegate]
+        && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]) {
+        [[self delegate] operationItemActionParametersViewController:self evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]];
+        
+        [[self tableView] reloadData];
+    }
+}
+
 -(void)viewDidLoad {
     self.sectionInfoTitleLabel.text = [NSString stringWithFormat:@"Command to be executed"];
     self.sectionInfoContent = @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec id metus purus, ut volutpat mauris. Duis ac diam mauris. Aliquam molestie metus quis ante lacinia feugiat ultrices lorem facilisis. Cras porttitor odio vitae justo varius tristique. Cras convallis nibh ut eros luctus sit amet feugiat odio congue. Suspendisse fringilla, arcu et vehicula fringilla, mauris risus ultrices nulla, ut pellentesque urna odio a nisl. Nulla nec sem sit amet arcu congue fermentum vitae a elit. Sed et orci nisl, venenatis elementum mi. Morbi ullamcorper, nunc eget venenatis hendrerit, velit felis pulvinar sapien, non tristique est nibh id orci. Morbi non elit et sapien luctus mollis. Proin ac quam at urna eleifend lacinia. Proin ornare nunc non enim rhoncus tempor. Aliquam elit mauris, vestibulum vel sollicitudin a, ornare sit amet arcu. Cras sit amet tortor id massa pulvinar blandit vel sed augue. Aenean pellentesque felis ac sapien hendrerit sagittis.";
@@ -58,7 +69,7 @@
 }
 
 - (void)viewDidUnload {
-    [super viewWillUnload];
+    [super viewDidUnload];
     [self removeObserver:self forKeyPath:kObserverKeyPath];
 }
 
@@ -149,10 +160,10 @@
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate
 
 - (void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
-    XLog(@"changed value, current value count = %d", [[operationItemActionParameter parameterValues] count]);
+//    XLog(@"%@", NSStringFromSelector(_cmd));
     
-    [[self tableView] reloadData];
-    
+   XLog(@"changed value, current value count = %d", [[operationItemActionParameter parameterValues] count]);
+
 }
 
 #pragma mark - TableViewDelegate
@@ -181,8 +192,6 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    // Parameter
-
     OperationItemActionParameter *param = [[self operationItemAction] operationItemActionParameterAtIndexPath:indexPath];
     
     NSString *cellType = [param type];

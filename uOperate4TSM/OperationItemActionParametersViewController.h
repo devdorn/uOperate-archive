@@ -8,10 +8,23 @@
 
 #import <UIKit/UIKit.h>
 #import "TableViewWithInfoSectionViewController.h"
-#import "OperationItemActionParametersViewControllerDelegate.h"
 #import "OperationItemActionParameterValuesViewController.h"
 
 @class OperationItemAction;
+@class OperationItemActionParametersViewController;
+
+
+@protocol OperationItemActionParametersViewControllerDelegate <NSObject>
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController
+didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction;
+
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController 
+canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction;
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction;
+
+@end
 
 @interface OperationItemActionParametersViewController : TableViewWithInfoSectionViewController<OperationItemActionParameterValuesViewControllerDelegate> {
     UIBarButtonItem *_cancelButton;

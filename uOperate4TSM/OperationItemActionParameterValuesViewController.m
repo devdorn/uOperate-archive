@@ -44,8 +44,8 @@
         && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
         [[self delegate] operationItemActionParameterValuesViewController:self 
                                     didChangeOperationItemActionParameter:[self operationItemActionParameter]];
-        
-        self.sectionInfoContent = [NSString stringWithFormat:@"new Value (%@), ask the server (or C class) for calculated parameter string", [[[self operationItemActionParameter] parameterValue] value]];
+        OperationItemActionParameter *param = [self operationItemActionParameter];
+        self.sectionInfoContent = [NSString stringWithFormat:@"%@ = %@",[param name], [[param parameterValue] value]];
     }
 }
 

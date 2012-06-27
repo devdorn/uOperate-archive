@@ -7,9 +7,10 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "OperationItemActionParameter.h"
 
 @class OperationItem;
-@class OperationItemActionParameter;
+
 
 @interface OperationItemAction : NSObject
 
@@ -26,6 +27,7 @@
 - (id)initForVersionRange:(SoftwareVersionRange)versionRange;
 - (OperationItemActionParameter *)operationItemActionParameterAtIndexPath:(NSIndexPath *)indexPath;
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index;
+- (OperationItemActionParameter *)operationItemActionParameterForName:(NSString *)name;
 
 
 @end

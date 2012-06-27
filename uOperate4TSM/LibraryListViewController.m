@@ -17,7 +17,7 @@
 #import "OperationItemAction.h"
 #import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
-
+#import "OperationItemActionParameterValue.h"
 
 @implementation LibraryListViewController
 
@@ -103,6 +103,21 @@
 }
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
+    XLog(@"%@", NSStringFromSelector(_cmd));    
+
+    if (operationItemAction) {
+        XLog(@"Check, and maybe change Values of dependent Parameters from Action: %@", [operationItemAction name]);
+        
+        // DUMMY!
+       
+        OperationItemActionParameter *paramCheckLabel = [operationItemAction operationItemActionParameterForName:@"CHECKLabel"];
+        if ([paramCheckLabel.parameterValue.value isEqual:@"Barcode"]) {
+            OperationItemActionParameter *paramMAXProcess = [operationItemAction operationItemActionParameterForName:@"MAXProcess"];    
+            paramMAXProcess.parameterValue.value = [NSNumber numberWithInt:150471];
+        }
+    }
+}
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
     
@@ -125,8 +140,6 @@
     }
     return YES;
 }
-
-
 
 #pragma mark - TableView
 

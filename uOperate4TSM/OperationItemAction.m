@@ -58,4 +58,15 @@
     return [[[self.parameterGroups objectAtIndex:index] parameters] count];
 }
 
+- (OperationItemActionParameter *)operationItemActionParameterForName:(NSString *)name {
+    for (OperationItemActionParameterGroup *group in self.parameterGroups) {
+        for (OperationItemActionParameter *param in group.parameters) {
+            if ([param.name isEqualToString:name]) {
+                return param;
+            }
+        }
+    }
+    return nil;
+}
+
 @end

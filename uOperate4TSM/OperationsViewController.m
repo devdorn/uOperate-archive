@@ -14,6 +14,8 @@
 #import "OperationsProcessStore.h"
 #import "User.h"
 
+#define ERROR_STRING @"'%@' must be implemented in subclasses of BaseOperationsViewController."
+
 @implementation OperationsViewController
 
 @synthesize tableView = _tableView;
@@ -101,7 +103,7 @@
 - (void)refreshData:(id)sender { 
     /*to override*/
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+                format:[NSString stringWithFormat:ERROR_STRING, NSStringFromSelector(_cmd)]];
 }
 
 - (void)showActionLog:(id)sender event:(UIEvent*)event { 
@@ -252,7 +254,7 @@
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
     return [NSArray array];
 }
 
@@ -344,14 +346,19 @@
 
 #pragma mark - ActionPropertiesViewControllerDelegate
 
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
+}
+
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
 }
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:@"'%@' must be implemented in subclasses of BaseOperationsViewController.",  NSStringFromSelector(_cmd)]];
+                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
     
     return YES;
 }

@@ -197,7 +197,6 @@
 		01A27795159A0C4400A3E0F6 /* User.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = User.m; sourceTree = "<group>"; };
 		01A6E5A815889678002FB79B /* OperationItemActionParametersViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParametersViewController.h; sourceTree = "<group>"; };
 		01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParametersViewController.m; sourceTree = "<group>"; };
-		01A6E5AC1588C1F9002FB79B /* OperationItemActionParametersViewControllerDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParametersViewControllerDelegate.h; sourceTree = "<group>"; };
 		01A6E5B11588F0D5002FB79B /* OperationItemCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemCell.h; sourceTree = "<group>"; };
 		01A6E5B21588F0D5002FB79B /* OperationItemCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemCell.m; sourceTree = "<group>"; };
 		01A6E5B31588F0D5002FB79B /* OperationItemCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = OperationItemCell.xib; sourceTree = "<group>"; };
@@ -316,7 +315,6 @@
 				01157E6E15751BB300253664 /* OperationItemDetailViewController.m */,
 				01A6E5A815889678002FB79B /* OperationItemActionParametersViewController.h */,
 				01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */,
-				01A6E5AC1588C1F9002FB79B /* OperationItemActionParametersViewControllerDelegate.h */,
 				01B0EBAC159203DC001836C9 /* OperationItemActionParameterValuesViewController.h */,
 				01B0EBAD159203DD001836C9 /* OperationItemActionParameterValuesViewController.m */,
 				017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */,
