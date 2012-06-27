@@ -10,9 +10,8 @@
 
 typedef enum {
     OperationItemActionStatusCompletedError = 0,
-    OperationItemActionStatusCompletedSuccessed = 1,
-    OperationItemActionStatusRunning = 2,
-    OperationItemActionStatusWaiting = 3
+    OperationItemActionStatusRunning = 1,
+    OperationItemActionStatusWaiting = 2
 } OperationItemActionStatus;
 
 @interface OperationItemActionLogEntry : NSObject

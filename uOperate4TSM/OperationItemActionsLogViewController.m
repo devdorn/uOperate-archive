@@ -121,6 +121,13 @@
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.operationItemActionName, logEntry.operationItemName];
     cell.contentTextView.text = @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
     
+    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", logEntry.actionStatus]];
+    UIImageView *imageView = [[UIImageView alloc] initWithImage:statusImage];
+    [cell.statusView addSubview:imageView];
+    if (logEntry.actionStatus == OperationItemActionStatusWaiting) {
+        cell.replyButton.hidden = NO;
+    }
+    
     return cell;
 }
 

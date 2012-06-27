@@ -45,6 +45,12 @@
         entry.actionStatus = OperationItemActionStatusRunning;
         entry.operationItemName = [NSString stringWithFormat:@"Entries by User=%@ and type=%d", user.username,  operationItemType];
         entry.operationItemActionName = [NSString stringWithFormat:@"dummy action %d", i];
+        if (i % 2 == 0) {
+            entry.actionStatus = OperationItemActionStatusWaiting;
+        } else {
+            entry.actionStatus = OperationItemActionStatusRunning;
+        }
+        
         [result addObject:entry];
     }
     return result;
@@ -58,6 +64,13 @@
         entry.actionStatus = OperationItemActionStatusRunning;
         entry.operationItemName = operationItem.title;
         entry.operationItemActionName = [NSString stringWithFormat:@"audit library %d", i];
+        
+        if (i % 2 == 0) {
+            entry.actionStatus = OperationItemActionStatusWaiting;
+        } else {
+            entry.actionStatus = OperationItemActionStatusRunning;
+        }
+        
         [result addObject:entry];
     }
     return result;
