@@ -4,7 +4,7 @@
 <array>
 	<dict>
 		<key>Identifier</key>
-		<integer>1</integer>
+		<integer>010000</integer>
 		<key>Title</key>
 		<string>Hardware</string>
 		<key>SortOrder</key>
@@ -55,7 +55,7 @@
 	</dict>
 	<dict>
 		<key>Identifier</key>
-		<integer>2</integer>
+		<integer>020000</integer>
 		<key>Title</key>
 		<string>Volumes and Storagepools</string>
 		<key>SortOrder</key>
@@ -86,7 +86,7 @@
 	</dict>
 	<dict>
 		<key>Identifier</key>
-		<integer>3</integer>
+		<integer>030000</integer>
 		<key>Title</key>
 		<string>Server Operations</string>
 		<key>SortOrder</key>
@@ -147,7 +147,7 @@
 	</dict>
 	<dict>
 		<key>Identifier</key>
-		<integer>4</integer>
+		<integer>040000</integer>
 		<key>Title</key>
 		<string>Policy Domain</string>
 		<key>SortOrder</key>
@@ -198,7 +198,7 @@
 	</dict>
 	<dict>
 		<key>Identifier</key>
-		<integer>5</integer>
+		<integer>050000</integer>
 		<key>Title</key>
 		<string>Client</string>
 		<key>SortOrder</key>
@@ -259,7 +259,7 @@
 	</dict>
 	<dict>
 		<key>Identifier</key>
-		<integer>6</integer>
+		<integer>060000</integer>
 		<key>Title</key>
 		<string>Processes and Sessions</string>
 		<key>SortOrder</key>

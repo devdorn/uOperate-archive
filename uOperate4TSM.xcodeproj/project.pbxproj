@@ -23,6 +23,7 @@
 		01157E6F15751BB300253664 /* OperationItemDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E6E15751BB300253664 /* OperationItemDetailViewController.m */; };
 		01157E7315754DB300253664 /* LabelValueView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E7215754DB300253664 /* LabelValueView.m */; };
 		0119242A159C4EFF0007F253 /* OperationItemActionsReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 01192429159C4EFF0007F253 /* OperationItemActionsReader.m */; };
+		0119242C159C55D20007F253 /* LibraryActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119242B159C55D20007F253 /* LibraryActions.plist */; };
 		013327C8157E5B6D000B9C36 /* down.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327C6157E5B6D000B9C36 /* down.png */; };
 		013327C9157E5B6D000B9C36 /* down@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327C7157E5B6D000B9C36 /* down@2x.png */; };
 		013327D0157E5CB0000B9C36 /* settings_toolbar.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327CE157E5CB0000B9C36 /* settings_toolbar.png */; };
@@ -130,6 +131,7 @@
 		01157E7215754DB300253664 /* LabelValueView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LabelValueView.m; sourceTree = "<group>"; };
 		01192428159C4EFE0007F253 /* OperationItemActionsReader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionsReader.h; sourceTree = "<group>"; };
 		01192429159C4EFF0007F253 /* OperationItemActionsReader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionsReader.m; sourceTree = "<group>"; };
+		0119242B159C55D20007F253 /* LibraryActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = LibraryActions.plist; sourceTree = "<group>"; };
 		013327BB157BB736000B9C36 /* Dummy_iPad.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = Dummy_iPad.xib; sourceTree = "<group>"; };
 		013327C6157E5B6D000B9C36 /* down.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = down.png; sourceTree = "<group>"; };
 		013327C7157E5B6D000B9C36 /* down@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "down@2x.png"; sourceTree = "<group>"; };
@@ -329,6 +331,7 @@
 		01192422159C4B7A0007F253 /* OperationItemActions */ = {
 			isa = PBXGroup;
 			children = (
+				0119242B159C55D20007F253 /* LibraryActions.plist */,
 			);
 			name = OperationItemActions;
 			sourceTree = "<group>";
@@ -760,6 +763,7 @@
 				01B0EBB315935B8B001836C9 /* NumericSelectViewCell.xib in Resources */,
 				017BD3D71599D9D700846200 /* OperationItemActionsLogCell.xib in Resources */,
 				017BD3D91599EA4200846200 /* runningProcess.png in Resources */,
+				0119242C159C55D20007F253 /* LibraryActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
