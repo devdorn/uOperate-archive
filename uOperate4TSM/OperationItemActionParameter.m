@@ -66,7 +66,8 @@
 }
 
 - (NSArray *)validPossibleValues {
-    NSArray *valid =  [_possibleValues filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isDisabled == NO"]];
+    NSArray *valid =  [_possibleValues 
+                       filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isDisabled == NO"]];
     return valid;
 }
 

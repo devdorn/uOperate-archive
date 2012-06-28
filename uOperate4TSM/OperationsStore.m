@@ -166,7 +166,7 @@
                [newServer setStatus:ServerStatusError];        
         }
         
-        [newServer setVersion:5];
+        [newServer setVersion:[NSNumber numberWithFloat:10.0]];
         [serverList addObject:newServer];
     }
 

@@ -11,8 +11,8 @@
 		<string>audit library</string>
 		<key>VersionRange</key>
 		<array>
-			<integer>0</integer>
-			<integer>5</integer>
+			<string>1.0</string>
+			<string>12.5</string>
 		</array>
 		<key>ParameterGroups</key>
 		<array>
@@ -34,8 +34,8 @@
 						<string>testdescription</string>
 						<key>VersionRange</key>
 						<array>
-							<integer>0</integer>
-							<integer>5</integer>
+							<string>3.7</string>
+							<string>15.0</string>
 						</array>
                         <key>Required</key>
 						<false/>
@@ -51,6 +51,36 @@
 							</dict>
 						</array>
 					</dict>
+                    
+                    <dict>
+						<key>Type</key>
+						<string>StaticParameterList</string>
+						<key>Name</key>
+						<string>REFRESHstate</string>
+						<key>DefaultValueIndex</key>
+						<integer>0</integer>
+						<key>Description</key>
+						<string></string>
+						<key>VersionRange</key>
+						<array>
+                            <string>6.3</string>
+							<string>6.3</string>
+						</array>
+                        <key>Required</key>
+						<false/>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>Yes</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>No</string>
+							</dict>
+						</array>
+					</dict>
+
 				</array>
 			</dict>
 		</array>

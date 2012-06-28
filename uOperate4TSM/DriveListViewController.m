@@ -21,8 +21,8 @@
 
 @implementation DriveListViewController
 
-- (id)init {
-    self = [super init];
+- (id)initWithServer:(Server *)server {
+    self = [super initWithServer:server];
     if (self) {
         [self setTitle:@"Drives"];
         _currentDriveAction = DriveActionNone;

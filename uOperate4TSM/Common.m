@@ -122,7 +122,7 @@
     return ([[firstString lowercaseString] isEqualToString:[secondString lowercaseString]]);
 }
 
-struct SoftwareVersionRange makeSoftwareVersionRange(NSUInteger min, NSUInteger max) {
+struct SoftwareVersionRange makeSoftwareVersionRange(float min, float max) {
     struct SoftwareVersionRange result;
     result.minVersion = min;
     result.maxVersion = max;

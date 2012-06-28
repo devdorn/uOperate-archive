@@ -9,8 +9,8 @@
 #import "Library.h"
 #import "KeyLabelValue.h"
 
-//#import "OperationItemAction.h"
-//#import "OperationItemActionParameterGroup.h"
+#import "OperationItemAction.h"
+#import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
 //#import "OperationItemActionParameterValue.h"
 
@@ -107,10 +107,11 @@
     return result;
 }
 
-// TBD!!
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems 
-                                        andVersion:(NSUInteger)version {
-    XLog(@"%@", NSStringFromSelector(_cmd));  
+                                        andVersion:(NSNumber *)version {
+    XLog();  
+    
+    XLog(@"Server Version: %f", [version floatValue]);
 
     // libray Actions can only performed on one library at the time
     Library *currentItem = (Library *) [operationItems objectAtIndex:0];
@@ -125,18 +126,17 @@
         || [Common string:currentItem.libraryType isEqualToString:@"ACSLS"])) {
 
         // NO Audit for these types
-        
+        [OperationItemActionsReader disableOperationItemActions:result withValues:[NSArray arrayWithObject:@"AUDIT LIBrary"] forKey:@"name"];
     }
     
     // check, if we have actions with dynamic content
+    NSArray *typeArray = [OperationItemActionsReader operationItemActionsForOperationItemActionParameters:result withParameterType:kDynamicParameterList];
     
-    NSArray *paramsWithDynamicValues = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"type == %@", kDynamicParameterList]];
-    for (OperationItemActionParameter *param in paramsWithDynamicValues) {
-        // TODO!
-        XLog(@"Dynamic params");
-    }
+    XLog(@"typeArray kDynamicParameterList count = %d", [typeArray count]);
     
     
+    // only enabled actions
+    result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isDisabled == NO"]];
     return result;
     
 //    NSMutableArray *result = [NSMutableArray array];

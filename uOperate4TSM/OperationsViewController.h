@@ -33,6 +33,8 @@
 @property (nonatomic, strong) NSMutableArray *sourceItems;
 @property (nonatomic, strong) SortView *sortView;
 
+
+- (id)initWithServer:(Server *)server;
 - (void)enableActionButton:(BOOL)enable;
 - (void)setToolbarMessage:(NSString *)message;
 - (void)dialogOKCancelWithTitle:(NSString *)title;

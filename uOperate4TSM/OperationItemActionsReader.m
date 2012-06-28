@@ -23,35 +23,97 @@
     return self;
 }
 
-- (NSArray *)operationItemActionsForSoftwareVersion:(NSInteger)version {
+- (NSArray *)operationItemActionsForSoftwareVersion:(NSNumber *)version {
     NSMutableArray *actions = [self operationItemActionsForOperationItemType:_type];
+    XLog(@"actions count %d", [actions count]);
     
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
-        
+
         OperationItemAction *action = evaluatedObject;
-        
-        if (action.availableVersionRange.minVersion >= version
-            && action.availableVersionRange.maxVersion <= version) {
-            return YES;
-        }
-        
-        return NO;
+        return ([version floatValue] >= action.availableVersionRange.minVersion 
+                && [version floatValue] <= action.availableVersionRange.maxVersion);
     }];
 
     NSArray *result =  [actions filteredArrayUsingPredicate:predicate];
-    
+        XLog(@"result count %d", [result count]);
     return result;
 }
+
++ (NSArray *)operationItemActionsForOperationItemActionParameters:(NSArray*)operationItemActions withParameterType:(NSString *)type {
+    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        OperationItemAction *action = evaluatedObject;
+        
+        for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
+            for (OperationItemActionParameter *param in paramGroup.parameters) {
+                if ([param.type isEqualToString:type]) {
+                    return YES;
+                }
+            }
+        }
+        return NO;
+    }];
+    
+    return [operationItemActions filteredArrayUsingPredicate:predicate];
+}
+
++ (NSArray *)operationItemActionsForOperationItemActionParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
+    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        OperationItemAction *action = evaluatedObject;
+        
+        for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
+            for (OperationItemActionParameter *param in paramGroup.parameters) {
+                return [values containsObject:[param valueForKey:key]];
+            }
+        }
+        return NO;
+    }];
+    
+    return [operationItemActions filteredArrayUsingPredicate:predicate];
+}
+
++ (NSArray *)disableOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
+    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        OperationItemAction *action = evaluatedObject;
+        
+        for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
+            for (OperationItemActionParameter *param in paramGroup.parameters) {
+                if ([values containsObject:[param valueForKey:key]]) {
+                    param.disabled = YES;
+                    return YES;
+                } 
+            }
+        }
+        return NO;
+    }];
+    
+    return [operationItemActions filteredArrayUsingPredicate:predicate];
+}
+
++ (NSArray *)disableOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
+    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        OperationItemAction *action = evaluatedObject;
+        
+        if ([values containsObject:[action valueForKey:key]]) {
+            action.disabled = YES;
+            return YES;
+        }
+        return NO;
+    }];
+    
+    return [operationItemActions filteredArrayUsingPredicate:predicate];
+}
+
 
 - (SoftwareVersionRange)versionRangeForArray:(NSArray *)rangeArray {
     SoftwareVersionRange versionRange = MAX_SOFTWARE_VERSION_RANGE;
     if (!rangeArray || rangeArray.count != 2) {
         if (rangeArray.count == 1) {
             // only min is given
-            versionRange.minVersion = [[rangeArray objectAtIndex:0] intValue];
+            versionRange.minVersion = [[rangeArray objectAtIndex:0] floatValue];
         }
     } else {
-        versionRange = makeSoftwareVersionRange([[rangeArray objectAtIndex:0] intValue], [[rangeArray objectAtIndex:1] intValue]);
+        versionRange = makeSoftwareVersionRange([[rangeArray objectAtIndex:0] floatValue], 
+                                                [[rangeArray objectAtIndex:1] floatValue]);
     }
     return versionRange;
 }

@@ -38,7 +38,7 @@
                 format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
 }
 
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSUInteger)version {
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSNumber *)version {
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
     return [NSArray array];

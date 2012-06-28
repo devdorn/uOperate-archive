@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#define MAX_SOFTWARE_VERSION_RANGE makeSoftwareVersionRange(0,99999);
+#define MAX_SOFTWARE_VERSION_RANGE makeSoftwareVersionRange(0.0,99999.99);
 
 // padding for margins
 

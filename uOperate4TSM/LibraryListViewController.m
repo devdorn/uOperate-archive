@@ -21,8 +21,8 @@
 
 @implementation LibraryListViewController
 
-- (id)init {
-    self = [super init];
+- (id)initServer:(Server *)server {
+    self = [super initWithServer:server];
     if (self) {
         [self setTitle:@"Libraries"];
         _sortItems = [Library entitySortColumnTitles];
@@ -51,7 +51,7 @@
     NSArray *result = [Library operationItemActionsForOperationItems:[NSArray arrayWithObject:lib] 
                                                           andVersion:[[self currentServer] version]];
     return result;
-}
+} 
 
 #pragma mark - SortViewDelegate
 

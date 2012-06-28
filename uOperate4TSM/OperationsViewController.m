@@ -31,9 +31,10 @@
 @synthesize actionLogButton = _actionLogButton;
 @synthesize sortButton = _sortButton;
 
-- (id)init {
+- (id)initWithServer:(Server *)server {
     self = [super init];
     if (self) {
+        _currentServer = server;
          _selectedItems = [NSMutableArray array];
         [self initNavigationBar];
         [self initToolBar];
@@ -274,10 +275,9 @@
         }
     }
         
-    [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", "Cancel Button")];
-    [actionSheet setCancelButtonIndex:[actions count]];
-
     if ([actionSheet numberOfButtons] > 0) {
+        [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", "Cancel Button")];
+        [actionSheet setCancelButtonIndex:[actions count]];
         [actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
     }
 }

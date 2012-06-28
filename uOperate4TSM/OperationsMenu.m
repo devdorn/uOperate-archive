@@ -87,7 +87,7 @@
     UIViewController *result = nil;
     Class viewControllerClass = NSClassFromString([menuOperation viewControllerClassName]);
     
-    result = [[viewControllerClass alloc] init];
+    result = [[viewControllerClass alloc] initWithServer:_currentServer];
     
     return result;
 }
