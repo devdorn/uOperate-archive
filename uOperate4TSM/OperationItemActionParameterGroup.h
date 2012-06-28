@@ -19,6 +19,6 @@
 @property (nonatomic, strong) NSMutableArray *parameters;
 
 - (id)initWithTitle:(NSString *)title description:(NSString *)description andParameters:(NSMutableArray *)parameters;
-- (id)initWithTitle:(NSString *)title description:(NSString *)description Parameters:(NSMutableArray *)parameters andOperationItemAction:(OperationItemAction *)operationItemAction;
+- (id)initWithTitle:(NSString *)title description:(NSString *)description andOperationItemAction:(OperationItemAction *)operationItemAction;
 
 @end

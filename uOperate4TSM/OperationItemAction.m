@@ -17,12 +17,17 @@
 @synthesize title = _title;
 @synthesize operationItems = _operationItems;
 @synthesize availableVersionRange = availableVersionRange;
+@synthesize disabled = _disabled;
 
-- (id)initForVersionRange:(SoftwareVersionRange)versionRange {
+- (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems  andIdentifier:(NSInteger)indentifier {
     self = [super init];
     if (self) {
-            // TODO!
+        _name = name;
+        _title = title;
+        _operationItems = operationItems;
+        _identifier = indentifier;
     }
+    
     return self;
 }
 
@@ -37,12 +42,12 @@
     return ((![self parameterGroups]) || ([[self parameterGroups] count] == 0));
 }
 
-- (NSMutableArray *)operationItems {
-    if (!_operationItems) {
-        _operationItems = [[NSMutableArray alloc] init];
-    }
-    return _operationItems;
-}
+//- (NSMutableArray *)operationItems {
+//    if (!_operationItems) {
+//        _operationItems = [[NSMutableArray alloc] init];
+//    }
+//    return _operationItems;
+//}
 
 - (NSMutableArray *)parameterGroups {
     if (!_parameterGroups) {

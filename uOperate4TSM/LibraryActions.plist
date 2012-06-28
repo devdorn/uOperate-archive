@@ -3,10 +3,10 @@
 <plist version="1.0">
 <array>
 	<dict>
+        <key>Identifier</key>
+		<integer>10101</integer>
         <key>Name</key>
 		<string>AUDIT LIBrary</string>
-		<key>Identifier</key>
-		<integer>10101</integer>
 		<key>Title</key>
 		<string>audit library</string>
 		<key>VersionRange</key>
@@ -18,9 +18,9 @@
 		<array>
 			<dict>
 				<key>Title</key>
-				<string>audit library</string>
+				<string>Tests</string>
 				<key>Description</key>
-				<string>audit library</string>
+				<string>some explanation</string>
 				<key>Parameters</key>
 				<array>
 					<dict>

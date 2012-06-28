@@ -22,14 +22,15 @@
 // to indicate custom controls?
 @property (nonatomic) NSString *type;
 @property (nonatomic, copy) NSString *name;
-@property (nonatomic, strong) NSMutableArray *parameterValues;
+@property (nonatomic, copy) NSString *description;
 // should be alway first position (0) if negativ, default value "not set"
 @property (nonatomic) NSInteger defaultValueIndex;
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, strong) NSMutableArray *possibleValues;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 @property (nonatomic, getter = isDisabled) BOOL disabled;
-@property (nonatomic, copy) NSString *description;
+
+@property (nonatomic, strong) NSMutableArray *parameterValues;
 
 
 - (void)setParameterValue:(OperationItemActionParameterValue *)selectedItem; 
@@ -38,7 +39,7 @@
 - (void)clearValues;
 
 - (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange;
-- (id)initWithType:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
+- (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;

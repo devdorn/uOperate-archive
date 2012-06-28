@@ -26,12 +26,11 @@
     return self;
 }
 
-- (id)initWithTitle:(NSString *)title description:(NSString *)description Parameters:(NSMutableArray *)parameters andOperationItemAction:(OperationItemAction *)operationItemAction {
+- (id)initWithTitle:(NSString *)title description:(NSString *)description andOperationItemAction:(OperationItemAction *)operationItemAction {
     self = [super init];
     if (self) {
         _title = title;
         _description = description;
-        _parameters = parameters;
         _operationItemAction = operationItemAction;
     }
     return self;

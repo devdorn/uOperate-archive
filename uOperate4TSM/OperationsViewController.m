@@ -269,13 +269,14 @@
     [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     for (OperationItemAction *action in actions) {
-        [actionSheet addButtonWithTitle:[action title]];
+        if (![action isDisabled]) {
+            [actionSheet addButtonWithTitle:[action title]];
+        }
     }
         
     [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", "Cancel Button")];
     [actionSheet setCancelButtonIndex:[actions count]];
 
-    
     if ([actionSheet numberOfButtons] > 0) {
         [actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
     }

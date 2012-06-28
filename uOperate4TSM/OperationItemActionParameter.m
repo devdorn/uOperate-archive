@@ -34,9 +34,10 @@
     return self;
 }
 
-- (id)initWithType:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
+- (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
     self = [super init];
     if (self) {
+        _name = name;
         _type = type;
         _operationItemActionParameterGroup = operationItemActionParameterGroup;
         _defaultValueIndex  = 0;

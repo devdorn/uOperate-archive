@@ -27,7 +27,6 @@
 @synthesize volumeName = _volumeName;
 @synthesize writeFormats = _writeFormats;
 
-
 - (OperationItemType)operationItemType {
     return OperationItemTypeDrive;
 }

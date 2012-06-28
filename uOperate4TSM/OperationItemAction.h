@@ -13,21 +13,22 @@
 
 @interface OperationItemAction : NSObject
 
-@property (nonatomic) int identifier;
+@property (nonatomic) NSInteger identifier;
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, strong) NSMutableArray *parameterGroups;
+@property (nonatomic, getter = isDisabled) BOOL disabled;
 
-@property (nonatomic, strong) NSMutableArray *operationItems;
+@property (nonatomic, strong) NSArray *operationItems;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 
 - (NSString *)executionCommand;
 - (BOOL)isParameterless;
 
-- (id)initForVersionRange:(SoftwareVersionRange)versionRange;
+- (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems andIdentifier:(NSInteger)indentifier;
+
 - (OperationItemActionParameter *)operationItemActionParameterAtIndexPath:(NSIndexPath *)indexPath;
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index;
 - (OperationItemActionParameter *)operationItemActionParameterForName:(NSString *)name;
-
 
 @end

@@ -12,8 +12,10 @@
 @interface OperationItemActionsReader : NSObject {
     
     OperationItemType _type;
+    NSArray *_operationItems;
 }
 
-- (id)initWithOperationItemType:(OperationItemType)type;
+- (id)initWithOperationItemType:(OperationItemType)type andOperationItems:(NSArray *)operationItems;
+- (NSArray *)operationItemActionsForSoftwareVersion:(NSInteger)version;
 
 @end

@@ -9,10 +9,12 @@
 #import "Library.h"
 #import "KeyLabelValue.h"
 
-#import "OperationItemAction.h"
-#import "OperationItemActionParameterGroup.h"
+//#import "OperationItemAction.h"
+//#import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
-#import "OperationItemActionParameterValue.h"
+//#import "OperationItemActionParameterValue.h"
+
+#import "OperationItemActionsReader.h"
 
 // TEST
 #import "OperationsStore.h"
@@ -83,7 +85,6 @@
                               [[KeyLabelValue alloc] initWithKey:@"librarySerial" andLabel:@"Library Serial"],
                               nil];
     
-    return result;  
     return result;
 }
 
@@ -111,162 +112,183 @@
                                         andVersion:(NSUInteger)version {
     XLog(@"%@", NSStringFromSelector(_cmd));  
 
-    NSMutableArray *result = [NSMutableArray array];
-    
     // libray Actions can only performed on one library at the time
     Library *currentItem = (Library *) [operationItems objectAtIndex:0];
     
-    OperationItemAction *action;
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeLibrary
+                                          andOperationItems:operationItems];
+    NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    // TBD: Get possible actions, parameter and values from plist. 
-    // Only runtime validation / checks at this point
-    
-    // Audit
-    if ([Common string:currentItem.libraryType isEqualToString:@"SCSI"]
+    // check item dependent actions
+    if (!([Common string:currentItem.libraryType isEqualToString:@"SCSI"]
         || [Common string:currentItem.libraryType isEqualToString:@"349X"]
-        || [Common string:currentItem.libraryType isEqualToString:@"ACSLS"]) {
-        
-        // Dummy
-        SoftwareVersionRange versionRange = makeSoftwareVersionRange(5,7);
-        
-        // Action
-        action = [[OperationItemAction alloc] initForVersionRange:versionRange];
-        [[action operationItems] addObject:currentItem];
-        [action setName:@"AUDIT LIBrary"];
-        [action setTitle:@"audit library"];
-        [result addObject:action];
-        
-        OperationItemActionParameterGroup *parameterGroup;
-        NSMutableArray *parameters = [[NSMutableArray alloc] init];
-        
-        // Parameters
-        OperationItemActionParameter *parameter;
-        NSString *parameterType = kStaticParameterList;
-        
-        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
-        [parameter setName:@"CHECKLabel"];
+        || [Common string:currentItem.libraryType isEqualToString:@"ACSLS"])) {
 
-        // Values
-        OperationItemActionParameterValue *value;
-
-        NSMutableArray *possibleValues = [[NSMutableArray alloc] initWithObjects:
-                                [[OperationItemActionParameterValue alloc] 
-                                 initWithType:parameterType value:@"Yes" andVersionRange:versionRange], 
-                                  [[OperationItemActionParameterValue alloc] 
-                                   initWithType:parameterType value:@"Barcode" andVersionRange:versionRange], 
-                                  nil];
-        [parameter setPossibleValues:possibleValues];
+        // NO Audit for these types
         
-        value = [possibleValues objectAtIndex:0];
-        [parameter setParameterValue:value];
-        
-        [parameters addObject:parameter];
-
-        /// TEST Required
-        // Parameters
-        parameterType = kStaticParameterList;
-        
-        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
-        [parameter setName:@"STATus"];
-        [parameter setRequired:YES];
-        
-        
-        // Values
-        possibleValues = [[NSMutableArray alloc] initWithObjects:
-                                      [[OperationItemActionParameterValue alloc] 
-                                           initWithType:parameterType value:@"PRIvate" andVersionRange:versionRange], 
-                                      [[OperationItemActionParameterValue alloc] 
-                                       initWithType:parameterType value:@"SCRatch" andVersionRange:versionRange], 
-                                      [[OperationItemActionParameterValue alloc] 
-                                       initWithType:parameterType value:@"CLEaner" andVersionRange:versionRange], 
-
-                                      nil];
-        [parameter setPossibleValues:possibleValues];
-        
-        value = [possibleValues objectAtIndex:0];
-        [value setDefaultValue:YES];
-        [parameter setParameterValue:value];
-
-        [parameters addObject:parameter];
-        
-        
-        ///// TEST Numeric Value
-        // Parameters
-        parameterType = kNumericParameter;
-        
-        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType 
-                                                       andVersionRange:versionRange];
-        [parameter setName:@"MAXProcess"];
-        [parameter setDescription:@"Range 1-400.\nDon't be silly!"];
-//        [parameter setRequired:YES];
-        
-        // Values
-        value =  [[OperationItemActionParameterValue alloc] initWithType:parameterType 
-                                                                   value:[NSNumber numberWithInt:321] 
-                                                         andVersionRange:versionRange], 
-        [parameter setParameterValue:value];
-        [parameters addObject:parameter];
-        
-        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:@"Tests" 
-                                                                      description:@"some explanation" 
-                                                                    andParameters:parameters];
-        [[action parameterGroups] addObject:parameterGroup];
-        
-        
-        //// Test Group w/o titel
-        
-        parameterType = kNumericParameter;
-        
-        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType 
-                                                       andVersionRange:versionRange];
-        [parameter setName:@"NoGroupTitleItem"];
-
-        
-        // Values
-        value =  [[OperationItemActionParameterValue alloc] initWithType:parameterType 
-                                                                   value:[NSNumber numberWithInt:150471] 
-                                                         andVersionRange:versionRange], 
-        [parameter setParameterValue:value];
-        
-        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:nil 
-                                                                      description:nil 
-                                                                    andParameters:[[NSMutableArray alloc] initWithObjects:parameter, nil]];
-        
-        [[action parameterGroups] addObject:parameterGroup];
-
-        
-        ///// TEST Dynamic List //////
-        
-        action = [[OperationItemAction alloc] initForVersionRange:versionRange];
-        [[action operationItems]addObject:currentItem];
-        [action setName:@"DYN LISt"];
-        [action setTitle:@"dynamic list"];
-        [result addObject:action];
-        
-        parameterType = kDynamicParameterList;
-        
-        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
-        [parameter setName:@"SOMESERVER"];
-        [parameter setDescription:@"choose wise!"];
-        //[parameter setRequired:YES];
-
-        NSMutableArray *serverList = [[OperationsStore sharedStore] localServer];
-        
-        for (Server *server in serverList) {
-            OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] 
-                                                        initWithType:parameterType 
-                                                        value:[server serverName] 
-                                                        andVersionRange:versionRange];
-            [[parameter possibleValues] addObject:value];
-        }
-        parameterGroup = [[OperationItemActionParameterGroup alloc] 
-                          initWithTitle:nil 
-                          description:nil 
-                          andParameters:[[NSMutableArray alloc] initWithObjects:parameter, nil]];
-        
-        [[action parameterGroups] addObject:parameterGroup];
     }
+    
+    // check, if we have actions with dynamic content
+    
+    NSArray *paramsWithDynamicValues = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"type == %@", kDynamicParameterList]];
+    for (OperationItemActionParameter *param in paramsWithDynamicValues) {
+        // TODO!
+        XLog(@"Dynamic params");
+    }
+    
+    
     return result;
+    
+//    NSMutableArray *result = [NSMutableArray array];
+//    
+//    
+//    OperationItemAction *action;
+//    
+//    // TBD: Get possible actions, parameter and values from plist. 
+//    // Only runtime validation / checks at this point
+//    
+//    // Audit
+//    if ([Common string:currentItem.libraryType isEqualToString:@"SCSI"]
+//        || [Common string:currentItem.libraryType isEqualToString:@"349X"]
+//        || [Common string:currentItem.libraryType isEqualToString:@"ACSLS"]) {
+//        
+//        // Dummy
+//        SoftwareVersionRange versionRange = makeSoftwareVersionRange(5,7);
+//        
+//        // Action
+//        action = [[OperationItemAction alloc] initWithName:@"AUDIT LIBrary" title:@"audit library" andIdentifier:123];
+//        [[action operationItems] addObject:currentItem];
+//        [result addObject:action];
+//        
+//        OperationItemActionParameterGroup *parameterGroup;
+//        NSMutableArray *parameters = [[NSMutableArray alloc] init];
+//        
+//        // Parameters
+//        OperationItemActionParameter *parameter;
+//        NSString *parameterType = kStaticParameterList;
+//        
+//        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
+//        [parameter setName:@"CHECKLabel"];
+//
+//        // Values
+//        OperationItemActionParameterValue *value;
+//
+//        NSMutableArray *possibleValues = [[NSMutableArray alloc] initWithObjects:
+//                                [[OperationItemActionParameterValue alloc] 
+//                                 initWithType:parameterType value:@"Yes" andVersionRange:versionRange], 
+//                                  [[OperationItemActionParameterValue alloc] 
+//                                   initWithType:parameterType value:@"Barcode" andVersionRange:versionRange], 
+//                                  nil];
+//        [parameter setPossibleValues:possibleValues];
+//        
+//        value = [possibleValues objectAtIndex:0];
+//        [parameter setParameterValue:value];
+//        
+//        [parameters addObject:parameter];
+//
+//        /// TEST Required
+//        // Parameters
+//        parameterType = kStaticParameterList;
+//        
+//        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
+//        [parameter setName:@"STATus"];
+//        [parameter setRequired:YES];
+//        
+//        
+//        // Values
+//        possibleValues = [[NSMutableArray alloc] initWithObjects:
+//                                      [[OperationItemActionParameterValue alloc] 
+//                                           initWithType:parameterType value:@"PRIvate" andVersionRange:versionRange], 
+//                                      [[OperationItemActionParameterValue alloc] 
+//                                       initWithType:parameterType value:@"SCRatch" andVersionRange:versionRange], 
+//                                      [[OperationItemActionParameterValue alloc] 
+//                                       initWithType:parameterType value:@"CLEaner" andVersionRange:versionRange], 
+//
+//                                      nil];
+//        [parameter setPossibleValues:possibleValues];
+//        
+//        value = [possibleValues objectAtIndex:0];
+//        [value setDefaultValue:YES];
+//        [parameter setParameterValue:value];
+//
+//        [parameters addObject:parameter];
+//        
+//        
+//        ///// TEST Numeric Value
+//        // Parameters
+//        parameterType = kNumericParameter;
+//        
+//        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType 
+//                                                       andVersionRange:versionRange];
+//        [parameter setName:@"MAXProcess"];
+//        [parameter setDescription:@"Range 1-400.\nDon't be silly!"];
+////        [parameter setRequired:YES];
+//        
+//        // Values
+//        value =  [[OperationItemActionParameterValue alloc] initWithType:parameterType 
+//                                                                   value:[NSNumber numberWithInt:321] 
+//                                                         andVersionRange:versionRange], 
+//        [parameter setParameterValue:value];
+//        [parameters addObject:parameter];
+//        
+//        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:@"Tests" 
+//                                                                      description:@"some explanation" 
+//                                                                    andParameters:parameters];
+//        [[action parameterGroups] addObject:parameterGroup];
+//        
+//        
+//        //// Test Group w/o titel
+//        
+//        parameterType = kNumericParameter;
+//        
+//        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType 
+//                                                       andVersionRange:versionRange];
+//        [parameter setName:@"NoGroupTitleItem"];
+//
+//        
+//        // Values
+//        value =  [[OperationItemActionParameterValue alloc] initWithType:parameterType 
+//                                                                   value:[NSNumber numberWithInt:150471] 
+//                                                         andVersionRange:versionRange], 
+//        [parameter setParameterValue:value];
+//        
+//        parameterGroup = [[OperationItemActionParameterGroup alloc] initWithTitle:nil 
+//                                                                      description:nil 
+//                                                                    andParameters:[[NSMutableArray alloc] initWithObjects:parameter, nil]];
+//        
+//        [[action parameterGroups] addObject:parameterGroup];
+//
+//        
+//        ///// TEST Dynamic List //////
+//        
+//        action = [[OperationItemAction alloc] initWithName:@"DYN LISt" title:@"dynamic list" andIdentifier:12345];
+//        [[action operationItems]addObject:currentItem];
+//        [result addObject:action];
+//        
+//        parameterType = kDynamicParameterList;
+//        
+//        parameter = [[OperationItemActionParameter alloc] initWithType:parameterType andVersionRange:versionRange];
+//        [parameter setName:@"SOMESERVER"];
+//        [parameter setDescription:@"choose wise!"];
+//        //[parameter setRequired:YES];
+//
+//        NSMutableArray *serverList = [[OperationsStore sharedStore] localServer];
+//        
+//        for (Server *server in serverList) {
+//            OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] 
+//                                                        initWithType:parameterType 
+//                                                        value:[server serverName] 
+//                                                        andVersionRange:versionRange];
+//            [[parameter possibleValues] addObject:value];
+//        }
+//        parameterGroup = [[OperationItemActionParameterGroup alloc] 
+//                          initWithTitle:nil 
+//                          description:nil 
+//                          andParameters:[[NSMutableArray alloc] initWithObjects:parameter, nil]];
+//        
+//        [[action parameterGroups] addObject:parameterGroup];
+//    }
+//    return result;
 }
 
 
