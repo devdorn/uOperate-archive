@@ -41,7 +41,7 @@
     
     // menuGroups
     for (NSDictionary *group in menuDic) {
-        float groupIdentifier = [[group objectForKey:@"Identifier"] intValue];
+        int groupIdentifier = [[group objectForKey:@"Identifier"] intValue];
 
         NSMutableArray *menuOperations = [NSMutableArray array];
         
