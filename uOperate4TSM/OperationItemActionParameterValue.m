@@ -10,6 +10,9 @@
 
 @implementation OperationItemActionParameterValue
 
+@synthesize identifier = _identifier;
+@synthesize parameterIdentifier = _parameterIdentifier;
+
 @synthesize type = _type;
 @synthesize value = _value;
 @synthesize availableVersionRange = _availableVersionRange;

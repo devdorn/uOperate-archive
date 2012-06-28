@@ -22,6 +22,7 @@
 		01157E671575078900253664 /* StatusPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E661575078900253664 /* StatusPanelViewController.m */; };
 		01157E6F15751BB300253664 /* OperationItemDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E6E15751BB300253664 /* OperationItemDetailViewController.m */; };
 		01157E7315754DB300253664 /* LabelValueView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E7215754DB300253664 /* LabelValueView.m */; };
+		0119242A159C4EFF0007F253 /* OperationItemActionsReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 01192429159C4EFF0007F253 /* OperationItemActionsReader.m */; };
 		013327C8157E5B6D000B9C36 /* down.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327C6157E5B6D000B9C36 /* down.png */; };
 		013327C9157E5B6D000B9C36 /* down@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327C7157E5B6D000B9C36 /* down@2x.png */; };
 		013327D0157E5CB0000B9C36 /* settings_toolbar.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327CE157E5CB0000B9C36 /* settings_toolbar.png */; };
@@ -127,6 +128,8 @@
 		01157E7015751DF600253664 /* OperationItem.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OperationItem.h; sourceTree = "<group>"; };
 		01157E7115754DB300253664 /* LabelValueView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LabelValueView.h; sourceTree = "<group>"; };
 		01157E7215754DB300253664 /* LabelValueView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LabelValueView.m; sourceTree = "<group>"; };
+		01192428159C4EFE0007F253 /* OperationItemActionsReader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionsReader.h; sourceTree = "<group>"; };
+		01192429159C4EFF0007F253 /* OperationItemActionsReader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionsReader.m; sourceTree = "<group>"; };
 		013327BB157BB736000B9C36 /* Dummy_iPad.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = Dummy_iPad.xib; sourceTree = "<group>"; };
 		013327C6157E5B6D000B9C36 /* down.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = down.png; sourceTree = "<group>"; };
 		013327C7157E5B6D000B9C36 /* down@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "down@2x.png"; sourceTree = "<group>"; };
@@ -323,6 +326,13 @@
 			name = Operations;
 			sourceTree = "<group>";
 		};
+		01192422159C4B7A0007F253 /* OperationItemActions */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = OperationItemActions;
+			sourceTree = "<group>";
+		};
 		0136C833156A45280085118A /* Menu */ = {
 			isa = PBXGroup;
 			children = (
@@ -430,6 +440,8 @@
 		013B9280158F64A000F43568 /* OperationItemAction */ = {
 			isa = PBXGroup;
 			children = (
+				01192428159C4EFE0007F253 /* OperationItemActionsReader.h */,
+				01192429159C4EFF0007F253 /* OperationItemActionsReader.m */,
 				013B927A158F641500F43568 /* OperationItemAction.h */,
 				013B927B158F641500F43568 /* OperationItemAction.m */,
 				0179C96C159B403C00253105 /* OperationItemActionParameterGroup.h */,
@@ -587,6 +599,7 @@
 		01BBAAD71566698F007C0154 /* Ressources */ = {
 			isa = PBXGroup;
 			children = (
+				01192422159C4B7A0007F253 /* OperationItemActions */,
 				0136C859156AB6A60085118A /* OperationsMenu.plist */,
 				01BBAAAB156646BD007C0154 /* uOperate4TSM-Info.plist */,
 				01BBAAAC156646BD007C0154 /* InfoPlist.strings */,
@@ -808,6 +821,7 @@
 				01A27793159A0B8300A3E0F6 /* OperationsProcessStore.m in Sources */,
 				01A27796159A0C4400A3E0F6 /* User.m in Sources */,
 				0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */,
+				0119242A159C4EFF0007F253 /* OperationItemActionsReader.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

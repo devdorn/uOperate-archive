@@ -11,6 +11,7 @@
 
 @implementation OperationItemAction
 
+@synthesize identifier = _identifier;
 @synthesize parameterGroups = _parameterGroups;
 @synthesize name = _name;
 @synthesize title = _title;

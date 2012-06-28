@@ -11,9 +11,9 @@
 
 @class OperationItem;
 
-
 @interface OperationItemAction : NSObject
 
+@property (nonatomic) int identifier;
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, strong) NSMutableArray *parameterGroups;

@@ -11,6 +11,9 @@
 
 @implementation OperationItemActionParameter
 
+@synthesize identifier = _identifier;
+@synthesize groupIdentifier = _groupIdentifier;
+
 @synthesize defaultValueIndex = _defaultValueIndex;
 @synthesize name = _name;
 @synthesize possibleValues = _possibleValues;

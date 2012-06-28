@@ -9,6 +9,8 @@
 #import "OperationItemActionParameterGroup.h"
 
 @implementation OperationItemActionParameterGroup
+
+@synthesize identifier = _identifier;
 @synthesize title = _title;
 @synthesize description = _description;
 @synthesize parameters = _parameters;

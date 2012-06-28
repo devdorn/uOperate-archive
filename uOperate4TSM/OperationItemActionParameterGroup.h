@@ -10,6 +10,7 @@
 
 @interface OperationItemActionParameterGroup : NSObject
 
+@property (nonatomic) int identifier;
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, copy) NSString *description;
 @property (nonatomic, strong) NSMutableArray *parameters;

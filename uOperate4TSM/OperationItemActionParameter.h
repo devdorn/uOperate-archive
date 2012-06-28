@@ -16,6 +16,9 @@
 
 @interface OperationItemActionParameter : NSObject
 
+@property (nonatomic) int identifier;
+@property (nonatomic) int groupIdentifier;
+
 // to indicate custom controls?
 @property (nonatomic) NSString *type;
 @property (nonatomic, copy) NSString *name;
