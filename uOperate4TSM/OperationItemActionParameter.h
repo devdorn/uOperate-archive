@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 
 @class OperationItemActionParameterValue;
+@class OperationItemActionParameterGroup;
 
 #define kStaticParameterList @"StaticParameterList"
 #define kDynamicParameterList @"DynamicParameterList"
@@ -16,8 +17,7 @@
 
 @interface OperationItemActionParameter : NSObject
 
-@property (nonatomic) int identifier;
-@property (nonatomic) int groupIdentifier;
+@property (nonatomic, weak) OperationItemActionParameterGroup *operationItemActionParameterGroup;
 
 // to indicate custom controls?
 @property (nonatomic) NSString *type;
@@ -38,6 +38,8 @@
 - (void)clearValues;
 
 - (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange;
+- (id)initWithType:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
+
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;

@@ -10,7 +10,8 @@
 
 @implementation OperationItemActionParameterGroup
 
-@synthesize identifier = _identifier;
+@synthesize operationItemAction = _operationItemAction;
+
 @synthesize title = _title;
 @synthesize description = _description;
 @synthesize parameters = _parameters;
@@ -25,5 +26,15 @@
     return self;
 }
 
+- (id)initWithTitle:(NSString *)title description:(NSString *)description Parameters:(NSMutableArray *)parameters andOperationItemAction:(OperationItemAction *)operationItemAction {
+    self = [super init];
+    if (self) {
+        _title = title;
+        _description = description;
+        _parameters = parameters;
+        _operationItemAction = operationItemAction;
+    }
+    return self;
+}
 
 @end

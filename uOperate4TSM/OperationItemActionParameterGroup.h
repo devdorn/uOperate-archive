@@ -8,13 +8,17 @@
 
 #import <Foundation/Foundation.h>
 
+@class OperationItemAction;
+
 @interface OperationItemActionParameterGroup : NSObject
 
-@property (nonatomic) int identifier;
+@property (nonatomic, weak) OperationItemAction *operationItemAction;
+
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, copy) NSString *description;
 @property (nonatomic, strong) NSMutableArray *parameters;
 
 - (id)initWithTitle:(NSString *)title description:(NSString *)description andParameters:(NSMutableArray *)parameters;
+- (id)initWithTitle:(NSString *)title description:(NSString *)description Parameters:(NSMutableArray *)parameters andOperationItemAction:(OperationItemAction *)operationItemAction;
 
 @end

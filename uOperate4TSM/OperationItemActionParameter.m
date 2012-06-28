@@ -11,8 +11,7 @@
 
 @implementation OperationItemActionParameter
 
-@synthesize identifier = _identifier;
-@synthesize groupIdentifier = _groupIdentifier;
+@synthesize operationItemActionParameterGroup = _operationItemActionParameterGroup;
 
 @synthesize defaultValueIndex = _defaultValueIndex;
 @synthesize name = _name;
@@ -30,6 +29,18 @@
         _type = type;
         _defaultValueIndex  = 0;
         _availableVersionRange = versionRange;
+        _required = NO;
+    }
+    return self;
+}
+
+- (id)initWithType:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
+    self = [super init];
+    if (self) {
+        _type = type;
+        _operationItemActionParameterGroup = operationItemActionParameterGroup;
+        _defaultValueIndex  = 0;
+        _availableVersionRange = MAX_SOFTWARE_VERSION_RANGE;
         _required = NO;
     }
     return self;

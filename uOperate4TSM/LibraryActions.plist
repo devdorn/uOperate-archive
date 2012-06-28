@@ -1,5 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict/>
+<array>
+	<dict>
+        <key>Name</key>
+		<string>AUDIT LIBrary</string>
+		<key>Identifier</key>
+		<integer>10101</integer>
+		<key>Title</key>
+		<string>audit library</string>
+		<key>VersionRange</key>
+		<array>
+			<integer>0</integer>
+			<integer>5</integer>
+		</array>
+		<key>ParameterGroups</key>
+		<array>
+			<dict>
+				<key>Title</key>
+				<string>audit library</string>
+				<key>Description</key>
+				<string>audit library</string>
+				<key>Parameters</key>
+				<array>
+					<dict>
+						<key>Type</key>
+						<string>StaticParameterList</string>
+						<key>Name</key>
+						<string>CHECKLabel</string>
+						<key>DefaultValueIndex</key>
+						<integer>0</integer>
+						<key>Description</key>
+						<string>testdescription</string>
+						<key>VersionRange</key>
+						<array>
+							<integer>0</integer>
+							<integer>5</integer>
+						</array>
+                        <key>Required</key>
+						<false/>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>Yes</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>Barcode</string>
+							</dict>
+						</array>
+					</dict>
+				</array>
+			</dict>
+		</array>
+	</dict>
+</array>
 </plist>

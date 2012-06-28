@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-// these are the various screen placement constants used across most the UIViewControllers
+#define MAX_SOFTWARE_VERSION_RANGE makeSoftwareVersionRange(0,99999);
 
 // padding for margins
 

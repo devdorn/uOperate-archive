@@ -10,8 +10,7 @@
 
 @implementation OperationItemActionParameterValue
 
-@synthesize identifier = _identifier;
-@synthesize parameterIdentifier = _parameterIdentifier;
+@synthesize operationItemActionParameter = _operationItemActionParameter;
 
 @synthesize type = _type;
 @synthesize value = _value;
@@ -33,5 +32,22 @@
 
     return self;
 }
+
+- (id)initWithType:(NSString *)type value:(id)value andOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
+    
+    self = [super init];
+    
+    if (self) {
+        _type = type;
+        _value = value;
+        _operationItemActionParameter = operationItemActionParameter;
+        _availableVersionRange = MAX_SOFTWARE_VERSION_RANGE;
+        _required = NO;
+        _defaultValue = NO;
+    }
+    
+    return self;
+}
+
 
 @end
