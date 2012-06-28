@@ -44,9 +44,12 @@
 }
 
 - (SoftwareVersionRange)versionRangeForArray:(NSArray *)rangeArray {
-    SoftwareVersionRange versionRange;
+    SoftwareVersionRange versionRange = MAX_SOFTWARE_VERSION_RANGE;
     if (!rangeArray || rangeArray.count != 2) {
-        versionRange = MAX_SOFTWARE_VERSION_RANGE;
+        if (rangeArray.count == 1) {
+            // only min is given
+            versionRange.minVersion = [[rangeArray objectAtIndex:0] intValue];
+        }
     } else {
         versionRange = makeSoftwareVersionRange([[rangeArray objectAtIndex:0] intValue], [[rangeArray objectAtIndex:1] intValue]);
     }
