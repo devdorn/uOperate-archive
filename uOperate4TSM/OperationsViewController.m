@@ -292,7 +292,9 @@
         }
     } else if (buttonIndex == 0) { // OK!
         if (self.currentOperationItemAction) {
-            XLog(@"Proceed Action %@", self.currentOperationItemAction.title);
+            XLog(@"Proceed Action %@ for %d OperationItems", 
+                 self.currentOperationItemAction.title, 
+                 [self.currentOperationItemAction.operationItems count]);
         }
         
         if ([[self selectedItems] count] > 0) {

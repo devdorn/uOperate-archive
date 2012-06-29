@@ -29,9 +29,10 @@
 }
 
 - (void)viewDidLoad {
-    self.sectionInfoTitleLabel.text = [NSString stringWithFormat:@"Parameter %@ as used", 
+    self.sectionInfoTitleLabel.text = [NSString stringWithFormat:
+                                       NSLocalizedString(@"Parameter %@ as used", @"Hader Infosection in ActionParameter Dialog"), 
                                        [[self operationItemActionParameter] name]];
-    self.sectionInfoContent = @"not used (see documentation for default value)";
+    self.sectionInfoContent = NSLocalizedString(@"not used (see documentation for default value)", @"Infosection in ActionParameter Dialog");
 }
 
 - (void)viewDidDisappear:(BOOL)animated {
