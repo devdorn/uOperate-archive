@@ -17,18 +17,39 @@
 @synthesize title = _title;
 @synthesize operationItems = _operationItems;
 @synthesize availableVersionRange = availableVersionRange;
-@synthesize disabled = _disabled;
+@synthesize hidden = _hidden;
 
-- (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems  andIdentifier:(NSInteger)indentifier {
+- (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems andIdentifier:(NSInteger)indentifier {
     self = [super init];
     if (self) {
         _name = name;
         _title = title;
         _operationItems = operationItems;
         _identifier = indentifier;
+        _hidden = NO;
     }
     
     return self;
+}
+
+#pragma mark NSCopying protocoll
+- (id)copyWithZone:(NSZone *)zone {
+    id copy = [[[self class] alloc] init];
+    
+    if (copy) {
+        [copy setParameterGroups:[[NSMutableArray alloc] initWithArray:self.parameterGroups copyItems:YES]];
+        // No deep copy, we only need the reference!
+        [copy setOperationItems:self.operationItems];
+        
+        // Set primitives
+        [copy setIdentifier:self.identifier];
+        [copy setName:self.name];
+        [copy setTitle:self.title];
+        [copy setAvailableVersionRange:self.availableVersionRange];
+        [copy setHidden:self.hidden];
+    }
+    
+    return copy;
 }
 
 - (NSString*)executionCommand {
@@ -40,20 +61,6 @@
 
 - (BOOL)isParameterless {
     return ((![self parameterGroups]) || ([[self parameterGroups] count] == 0));
-}
-
-//- (NSMutableArray *)operationItems {
-//    if (!_operationItems) {
-//        _operationItems = [[NSMutableArray alloc] init];
-//    }
-//    return _operationItems;
-//}
-
-- (NSMutableArray *)parameterGroups {
-    if (!_parameterGroups) {
-        _parameterGroups = [[NSMutableArray alloc] init];
-    }
-    return _parameterGroups;
 }
 
 - (OperationItemActionParameter *)operationItemActionParameterAtIndexPath:(NSIndexPath *)indexPath {

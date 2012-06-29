@@ -125,7 +125,7 @@
 }
 
 // TBD!!
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItem {
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSNumber *)version {
     NSMutableArray *result = [NSMutableArray array];
     return result;
 }

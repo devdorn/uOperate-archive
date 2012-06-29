@@ -16,8 +16,11 @@
 }
 + (NSArray *)operationItemActionsForOperationItemActionParameters:(NSArray *)operationItemActions withParameterType:(NSString *)type;
 + (NSArray *)operationItemActionsForOperationItemActionParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key ;
+
 + (NSArray *)disableOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
-+ (NSArray *)disableOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
++ (NSArray *)hideOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
+
++ (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
 
 - (id)initWithOperationItemType:(OperationItemType)type andOperationItems:(NSArray *)operationItems;
 - (NSArray *)operationItemActionsForSoftwareVersion:(NSNumber *)version;

@@ -21,18 +21,8 @@
 @synthesize type = _type;
 @synthesize required = _required;
 @synthesize disabled = _disabled;
+@synthesize hidden = _hidden;
 @synthesize description = _description;
-
-- (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange {
-    self = [super init];
-    if (self) {
-        _type = type;
-        _defaultValueIndex  = 0;
-        _availableVersionRange = versionRange;
-        _required = NO;
-    }
-    return self;
-}
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
     self = [super init];
@@ -43,9 +33,34 @@
         _defaultValueIndex  = 0;
         _availableVersionRange = MAX_SOFTWARE_VERSION_RANGE;
         _required = NO;
+        _disabled = NO;
+        _hidden = NO;
+        
     }
     return self;
 }
+
+#pragma mark NSCopying protocoll
+- (id)copyWithZone:(NSZone *)zone {
+    id copy = [[[self class] alloc] init];
+    
+    if (copy) {
+        [copy setPossibleValues:[[NSMutableArray alloc] initWithArray:self.possibleValues copyItems:YES]];
+        [copy setParameterValues:[[NSMutableArray alloc] initWithArray:self.parameterValues copyItems:YES]];
+        
+        // Set primitives
+        [copy setName:self.name];
+        [copy setDefaultValueIndex:self.defaultValueIndex];
+        [copy setAvailableVersionRange:self.availableVersionRange];
+        [copy setType:self.type];
+        [copy setRequired:self.required];
+        [copy setDisabled:self.disabled];
+        [copy setHidden:self.hidden];
+        [copy setDescription:self.description];
+    }
+    return copy;
+}
+
 
 - (BOOL)isDisabled {
     if (self.possibleValues.count > 0 && self.validPossibleValues.count == 0) {
@@ -67,23 +82,24 @@
 
 - (NSArray *)validPossibleValues {
     NSArray *valid =  [_possibleValues 
-                       filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isDisabled == NO"]];
+                       filteredArrayUsingPredicate:[NSPredicate 
+                                                    predicateWithFormat:@"isHidden == NO"]];
     return valid;
 }
 
-- (NSMutableArray *)possibleValues {
-    if (!_possibleValues) {
-        _possibleValues = [[NSMutableArray alloc] init];
-    }
-    return _possibleValues;
-}
-
-- (NSMutableArray *)parameterValues {
-    if (!_parameterValues) {
-        _parameterValues = [[NSMutableArray alloc] init];
-    }
-    return _parameterValues;
-}
+//- (NSMutableArray *)possibleValues {
+//    if (!_possibleValues) {
+//        _possibleValues = [[NSMutableArray alloc] init];
+//    }
+//    return _possibleValues;
+//}
+//
+//- (NSMutableArray *)parameterValues {
+//    if (!_parameterValues) {
+//        _parameterValues = [[NSMutableArray alloc] init];
+//    }
+//    return _parameterValues;
+//}
 
 - (void)setParameterValue:(OperationItemActionParameterValue *)parameterValue {
     if (!parameterValue) {
@@ -124,7 +140,7 @@
     if ([self defaultValueIndex] >= 0 
         && ([self defaultValueIndex] < ([[self possibleValues] count]))) {
         OperationItemActionParameterValue *value =  [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
-        if (value.isDisabled) {
+        if (value.isHidden) {
             return nil;
         }
         return value;

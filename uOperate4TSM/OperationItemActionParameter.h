@@ -15,7 +15,7 @@
 #define kDynamicParameterList @"DynamicParameterList"
 #define kNumericParameter @"NumericParameter"
 
-@interface OperationItemActionParameter : NSObject
+@interface OperationItemActionParameter : NSObject <NSCopying>
 
 @property (nonatomic, weak) OperationItemActionParameterGroup *operationItemActionParameterGroup;
 
@@ -29,7 +29,7 @@
 @property (nonatomic, strong) NSMutableArray *possibleValues;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 @property (nonatomic, getter = isDisabled) BOOL disabled;
-
+@property (nonatomic, getter = isHidden) BOOL hidden;
 @property (nonatomic, strong) NSMutableArray *parameterValues;
 
 
@@ -38,7 +38,6 @@
 - (NSArray *)validPossibleValues;
 - (void)clearValues;
 
-- (id)initWithType:(NSString *)type andVersionRange:(SoftwareVersionRange)versionRange;
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;

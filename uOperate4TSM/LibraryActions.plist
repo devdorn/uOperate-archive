@@ -9,11 +9,13 @@
 		<string>AUDIT LIBrary</string>
 		<key>Title</key>
 		<string>audit library</string>
-		<key>VersionRange</key>
+<!--		
+        <key>VersionRange</key>
 		<array>
-			<string>1.0</string>
-			<string>12.5</string>
+			<string>0</string>
+			<string>0</string>
 		</array>
+ -->
 		<key>ParameterGroups</key>
 		<array>
 			<dict>
@@ -34,8 +36,7 @@
 						<string>testdescription</string>
 						<key>VersionRange</key>
 						<array>
-							<string>3.7</string>
-							<string>15.0</string>
+							<string>0</string>
 						</array>
                         <key>Required</key>
 						<false/>
@@ -63,7 +64,6 @@
 						<string></string>
 						<key>VersionRange</key>
 						<array>
-                            <string>6.3</string>
 							<string>6.3</string>
 						</array>
                         <key>Required</key>
@@ -80,7 +80,6 @@
 							</dict>
 						</array>
 					</dict>
-
 				</array>
 			</dict>
 		</array>

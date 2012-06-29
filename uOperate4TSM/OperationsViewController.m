@@ -270,7 +270,7 @@
     [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     for (OperationItemAction *action in actions) {
-        if (![action isDisabled]) {
+        if (![action isHidden]) {
             [actionSheet addButtonWithTitle:[action title]];
         }
     }

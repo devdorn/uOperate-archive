@@ -199,17 +199,17 @@
     cell.textLabel.text = [param name];
 
     if ([cellType isEqualToString:kStaticParameterList])  {
-        cell.detailTextLabel.text = [[param parameterValue] value] ?: NOTSET_STRING;
+        cell.detailTextLabel.text = [[param parameterValue] content] ?: NOTSET_STRING;
     }
     
     if ([cellType isEqualToString:kNumericParameter]) {
         // todo: numerci format
-        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", ([[param parameterValue] value] ?: NOTSET_STRING)];
+        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", ([[param parameterValue] content] ?: NOTSET_STRING)];
     }
         
     if ([cellType isEqualToString:kDynamicParameterList]) {
         cell.detailTextLabel.text = [[param parameterValues] count] > 0 
-        ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[param parameterValues] objectAtIndex:0] value]]
+        ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[param parameterValues] objectAtIndex:0] content]]
         : NOTSET_STRING; 
     }
     

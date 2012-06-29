@@ -24,19 +24,35 @@
 }
 
 - (NSArray *)operationItemActionsForSoftwareVersion:(NSNumber *)version {
-    NSMutableArray *actions = [self operationItemActionsForOperationItemType:_type];
-    XLog(@"actions count %d", [actions count]);
+    NSArray *actions = [self operationItemActionsForOperationItemType:_type];
+    // we want to remove stuff, so make a copy!
+    NSMutableArray *copyActions = [[NSMutableArray alloc] initWithArray:actions copyItems:YES];
     
-    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+    for (OperationItemAction *action in copyActions) {
+        if (![self version:version inSoftwareVersionRange:action.availableVersionRange]) {
+            [copyActions removeObject:action];
+        }
+        for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
+            for (OperationItemActionParameter *param in paramGroup.parameters) {
+                if (![self version:version inSoftwareVersionRange:param.availableVersionRange]) {
+                    [paramGroup.parameters removeObject:param];
+                } else {
+                    for (OperationItemActionParameterValue *value in param.possibleValues) {
+                        if (![self version:version inSoftwareVersionRange:value.availableVersionRange]) {
+                            [param.possibleValues removeObject:value];
+                        }
+                    }
+                }
+            }
+        }
+    }
 
-        OperationItemAction *action = evaluatedObject;
-        return ([version floatValue] >= action.availableVersionRange.minVersion 
-                && [version floatValue] <= action.availableVersionRange.maxVersion);
-    }];
+    return copyActions;
+}
 
-    NSArray *result =  [actions filteredArrayUsingPredicate:predicate];
-        XLog(@"result count %d", [result count]);
-    return result;
+- (BOOL)version:(NSNumber *)version inSoftwareVersionRange:(SoftwareVersionRange)range {
+    return ([version floatValue] >= range.minVersion 
+            && [version floatValue] <= range.maxVersion);
 }
 
 + (NSArray *)operationItemActionsForOperationItemActionParameters:(NSArray*)operationItemActions withParameterType:(NSString *)type {
@@ -71,30 +87,57 @@
     return [operationItemActions filteredArrayUsingPredicate:predicate];
 }
 
-+ (NSArray *)disableOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
++ (OperationItemActionParameter *)filterOperationItemActionsParameterForOperationItemAction:(OperationItemAction *)operationItemAction withValues:(NSArray *)values forKey:(NSString *)key {
+
+    for (OperationItemActionParameterGroup *paramGroup in operationItemAction.parameterGroups) {
+        for (OperationItemActionParameter *param in paramGroup.parameters) {
+            if ([values containsObject:[param valueForKey:key]]) {
+                return param;
+            }
+        }
+    }
+    
+    return nil;
+}
+
++ (NSArray *)hideOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
         OperationItemAction *action = evaluatedObject;
         
-        for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
-            for (OperationItemActionParameter *param in paramGroup.parameters) {
-                if ([values containsObject:[param valueForKey:key]]) {
-                    param.disabled = YES;
-                    return YES;
-                } 
-            }
+        OperationItemActionParameter *param = [self filterOperationItemActionsParameterForOperationItemAction:action withValues:values forKey:key];
+        if (param) {
+            param.hidden = YES;
+            return YES;
         }
+        
         return NO;
     }];
     
     return [operationItemActions filteredArrayUsingPredicate:predicate];
 }
 
-+ (NSArray *)disableOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
++ (NSArray *)disableOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
+    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        OperationItemAction *action = evaluatedObject;
+        
+        OperationItemActionParameter *param = [self filterOperationItemActionsParameterForOperationItemAction:action withValues:values forKey:key];
+        if (param) {
+            param.disabled = YES;
+            return YES;
+        }
+        
+        return NO;
+    }];
+    
+    return [operationItemActions filteredArrayUsingPredicate:predicate];
+}
+
++ (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
         OperationItemAction *action = evaluatedObject;
         
         if ([values containsObject:[action valueForKey:key]]) {
-            action.disabled = YES;
+            action.hidden = YES;
             return YES;
         }
         return NO;
@@ -118,7 +161,7 @@
     return versionRange;
 }
 
-- (NSMutableArray *)operationItemActionsForOperationItemType:(OperationItemType)type {
+- (NSArray *)operationItemActionsForOperationItemType:(OperationItemType)type {
     static NSMutableDictionary *cachedActions = nil;
 
     if (!cachedActions) {
@@ -221,7 +264,7 @@
             type = param.type;
         }
         
-        OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:type value:[actionParamValueDict objectForKey:@"Value"] andOperationItemActionParameter:param];
+        OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:type content:[actionParamValueDict objectForKey:@"Value"] andOperationItemActionParameter:param];
         
         paramValue.required = param.required;
         

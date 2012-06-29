@@ -11,13 +11,13 @@
 
 @class OperationItem;
 
-@interface OperationItemAction : NSObject
+@interface OperationItemAction : NSObject <NSCopying> 
 
 @property (nonatomic) NSInteger identifier;
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, strong) NSMutableArray *parameterGroups;
-@property (nonatomic, getter = isDisabled) BOOL disabled;
+@property (nonatomic, getter = isHidden) BOOL hidden;
 
 @property (nonatomic, strong) NSArray *operationItems;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;

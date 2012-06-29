@@ -13,41 +13,43 @@
 @synthesize operationItemActionParameter = _operationItemActionParameter;
 
 @synthesize type = _type;
-@synthesize value = _value;
+@synthesize content = _content;
 @synthesize availableVersionRange = _availableVersionRange;
 @synthesize required = _required;
 @synthesize defaultValue = _defaultValue;
-@synthesize disabled = _disabled;
+@synthesize hidden = _hidden;
 
-- (id)initWithType:(NSString *)type value:(id)value andVersionRange:(SoftwareVersionRange)versionRange {
-    self = [super init];
-    
-    if (self) {
-        _type = type;
-        _value = value;
-        _availableVersionRange = versionRange;
-        _required = NO;
-        _defaultValue = NO;
-    }
-
-    return self;
-}
-
-- (id)initWithType:(NSString *)type value:(id)value andOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
+- (id)initWithType:(NSString *)type content:(id)content andOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     
     self = [super init];
     
     if (self) {
         _type = type;
-        _value = value;
+        _content = content;
         _operationItemActionParameter = operationItemActionParameter;
         _availableVersionRange = MAX_SOFTWARE_VERSION_RANGE;
         _required = NO;
         _defaultValue = NO;
     }
-    
     return self;
 }
+
+#pragma mark NSCopying protocoll
+- (id)copyWithZone:(NSZone *)zone {
+    id copy = [[[self class] alloc] init];
+    
+    if (copy) {
+        // Set primitives
+        [copy setType:self.type];
+        [copy setContent:self.content];
+        [copy setAvailableVersionRange:self.availableVersionRange];
+        [copy setRequired:self.required];
+        [copy setDefaultValue:self.defaultValue];
+        [copy setHidden:self.hidden];
+   }
+    return copy;
+}
+
 
 
 @end

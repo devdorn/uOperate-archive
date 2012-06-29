@@ -47,8 +47,8 @@
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
-    Library *lib = [[self sourceItems] objectAtIndex:[[[self tableView] indexPathForSelectedRow] row]];
-    NSArray *result = [Library operationItemActionsForOperationItems:[NSArray arrayWithObject:lib] 
+    Library *library = [[self sourceItems] objectAtIndex:[[[self tableView] indexPathForSelectedRow] row]];
+    NSArray *result = [Library operationItemActionsForOperationItems:[NSArray arrayWithObject:library] 
                                                           andVersion:[[self currentServer] version]];
     return result;
 } 
@@ -112,9 +112,9 @@
         // DUMMY!
        
         OperationItemActionParameter *paramCheckLabel = [operationItemAction operationItemActionParameterForName:@"CHECKLabel"];
-        if ([paramCheckLabel.parameterValue.value isEqual:@"Barcode"]) {
+        if ([paramCheckLabel.parameterValue.content isEqual:@"Barcode"]) {
             OperationItemActionParameter *paramMAXProcess = [operationItemAction operationItemActionParameterForName:@"MAXProcess"];    
-            paramMAXProcess.parameterValue.value = [NSNumber numberWithInt:150471];
+            paramMAXProcess.parameterValue.content = [NSNumber numberWithInt:150471];
         }
     }
 }

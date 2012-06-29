@@ -45,7 +45,7 @@
         [[self delegate] operationItemActionParameterValuesViewController:self 
                                     didChangeOperationItemActionParameter:[self operationItemActionParameter]];
         OperationItemActionParameter *param = [self operationItemActionParameter];
-        self.sectionInfoContent = [NSString stringWithFormat:@"%@ = %@",[param name], [[param parameterValue] value]];
+        self.sectionInfoContent = [NSString stringWithFormat:@"%@ = %@",[param name], [[param parameterValue] content]];
     }
 }
 
@@ -57,10 +57,10 @@
     NSString *type = [[self operationItemActionParameter] type];
     if ([type isEqualToString:kNumericParameter]) {
         OperationItemActionParameterValue *paramVal = [[self operationItemActionParameter] parameterValue];
-        NSNumber *oldVal = [paramVal value]; 
+        NSNumber *oldVal = [paramVal content]; 
         NSNumber *newVal = [NumericSelectViewCell numberWithString:[textField text]];
         if (![newVal isEqualToNumber:oldVal]) {
-            [paramVal setValue:newVal];
+            [paramVal setContent:newVal];
             [self valueChanged];            
         }
         [[self view] endEditing:YES];
@@ -195,11 +195,11 @@
 
     if ([cellType isEqualToString:kNumericParameter]) {
         NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
-       [numCell setValue:[[[self operationItemActionParameter] parameterValue] value]];
+       [numCell setValue:[[[self operationItemActionParameter] parameterValue] content]];
     }
 
     if ([cellType isEqualToString:kStaticParameterList]) {
-        cell.textLabel.text = [possibleValue value];
+        cell.textLabel.text = [possibleValue content];
         if ([possibleValue isDefaultValue]) {
             // TBD Underline!
             // it's not easy!!
@@ -214,7 +214,7 @@
     }
     
     if ([cellType isEqualToString:kDynamicParameterList]) {
-        cell.textLabel.text = [possibleValue value];
+        cell.textLabel.text = [possibleValue content];
         // cell has current value?
         if ([[[self operationItemActionParameter] parameterValues] indexOfObject:possibleValue] 
             < [[[self operationItemActionParameter] parameterValues] count]) {

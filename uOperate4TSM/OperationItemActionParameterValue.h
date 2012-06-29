@@ -10,19 +10,17 @@
 
 @class OperationItemActionParameter;
 
-@interface OperationItemActionParameterValue : NSObject
+@interface OperationItemActionParameterValue : NSObject<NSCopying>
 
 @property (nonatomic, weak) OperationItemActionParameter *operationItemActionParameter;
 // to indicate custom controls?
 @property (nonatomic, copy) NSString *type;
-@property (nonatomic, strong) id value;
+@property (nonatomic, strong) id content;
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, getter = isDefaultValue) BOOL defaultValue;
-@property (nonatomic, getter = isDisabled) BOOL disabled;
+@property (nonatomic, getter = isHidden) BOOL hidden;
 
-- (id)initWithType:(NSString *)type value:(id)value andVersionRange:(SoftwareVersionRange)versionRange;
-
-- (id)initWithType:(NSString *)type value:(id)value andOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
+- (id)initWithType:(NSString *)type content:(id)content andOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
 
 @end
