@@ -59,8 +59,8 @@
 }
 
 -(void)viewDidLoad {
-    self.sectionInfoTitleLabel.text = [NSString stringWithFormat:@"Command to be executed"];
-    self.sectionInfoContent = @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec id metus purus, ut volutpat mauris. Duis ac diam mauris. Aliquam molestie metus quis ante lacinia feugiat ultrices lorem facilisis. Cras porttitor odio vitae justo varius tristique. Cras convallis nibh ut eros luctus sit amet feugiat odio congue. Suspendisse fringilla, arcu et vehicula fringilla, mauris risus ultrices nulla, ut pellentesque urna odio a nisl. Nulla nec sem sit amet arcu congue fermentum vitae a elit. Sed et orci nisl, venenatis elementum mi. Morbi ullamcorper, nunc eget venenatis hendrerit, velit felis pulvinar sapien, non tristique est nibh id orci. Morbi non elit et sapien luctus mollis. Proin ac quam at urna eleifend lacinia. Proin ornare nunc non enim rhoncus tempor. Aliquam elit mauris, vestibulum vel sollicitudin a, ornare sit amet arcu. Cras sit amet tortor id massa pulvinar blandit vel sed augue. Aenean pellentesque felis ac sapien hendrerit sagittis.";
+    self.sectionInfoTitleLabel.text = NSLocalizedString(@"Command to be executed", @"Header Infosection in ActionParameter Dialog");   
+    self.sectionInfoContent = self.operationItemAction.name;
     
     [self addObserver:self
            forKeyPath:kObserverKeyPath
