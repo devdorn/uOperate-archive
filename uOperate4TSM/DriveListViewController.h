@@ -9,14 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "OperationsViewController.h"
 
-typedef enum{
-    DriveActionNone = -1,
-    DriveActionSetOffline = 0,
-    DriveActionSetOnline = 1
-}DriveAction;
-
 @interface DriveListViewController : OperationsViewController {
-    DriveAction _currentDriveAction;
     NSArray *_sortItems;
 }
 

@@ -14,7 +14,7 @@
 #import "OperationsProcessStore.h"
 #import "User.h"
 
-#define ERROR_STRING @"'%@' must be implemented in subclasses of BaseOperationsViewController."
+#define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
 @implementation OperationsViewController
 
@@ -30,6 +30,7 @@
 @synthesize sortView = _sortView;
 @synthesize actionLogButton = _actionLogButton;
 @synthesize sortButton = _sortButton;
+@synthesize currentOperationItemAction = _currentOperationItemAction;
 
 - (id)initWithServer:(Server *)server {
     self = [super init];
@@ -259,6 +260,47 @@
     return [NSArray array];
 }
 
+#pragma mark - ActionSheetDelegate
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+//    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
+    
+    // Identifier the actions
+    if ([actionSheet tag] == ActionsDialogTagNumber) {
+        if ([actionSheet cancelButtonIndex] != buttonIndex) {
+            
+            NSArray *operationItemActions = [self operationItemActionsForSelectedOperationItems];
+            // TODO: make this call save!
+            self.currentOperationItemAction = [operationItemActions objectAtIndex:buttonIndex];
+            
+            if (!self.currentOperationItemAction.isParameterless) {
+                OperationItemActionParametersViewController *actionParametersController = [[OperationItemActionParametersViewController alloc] initWithOperationItemAction:self.currentOperationItemAction];
+                [actionParametersController setDelegate:self];
+                
+                UINavigationController *navigationController = [[UINavigationController alloc]
+                                                                initWithRootViewController:actionParametersController];
+                
+                [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
+                [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+                
+                [self presentViewController:navigationController animated:YES completion: nil];
+                
+            } else {
+                [self dialogOKCancelWithTitle:[NSString stringWithFormat:NSLocalizedString(@"Proceed with %@?", @"Headline for ActionSheet Alert"), 
+                                               self.currentOperationItemAction.title]];
+            }
+        }
+    } else if (buttonIndex == 0) { // OK!
+        if (self.currentOperationItemAction) {
+            XLog(@"Proceed Action %@", self.currentOperationItemAction.title);
+        }
+        
+        if ([[self selectedItems] count] > 0) {
+            [[self tableView] reloadData];
+        }
+    }
+}
+
 - (void)chooseAction:(id)sender {
     UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
                                                              delegate:self
@@ -348,13 +390,9 @@
 #pragma mark - ActionPropertiesViewControllerDelegate
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-    [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
 }
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-    [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
 }
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {

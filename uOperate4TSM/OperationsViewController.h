@@ -32,7 +32,7 @@
 @property (nonatomic, strong) NSMutableArray *selectedItems;
 @property (nonatomic, strong) NSMutableArray *sourceItems;
 @property (nonatomic, strong) SortView *sortView;
-
+@property (nonatomic, strong) OperationItemAction *currentOperationItemAction;
 
 - (id)initWithServer:(Server *)server;
 - (void)enableActionButton:(BOOL)enable;

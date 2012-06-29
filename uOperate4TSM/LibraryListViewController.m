@@ -66,42 +66,6 @@
     }       
 }
 
-#pragma mark - ActionSheetDelegate
-
-- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-    //    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
-    
-    // Identifier the actions
-    if ([actionSheet tag] == ActionsDialogTagNumber) {
-        // TestDialogs
-        if ([actionSheet cancelButtonIndex] != buttonIndex) {
-            
-            
-            NSArray *parameters = [self operationItemActionsForSelectedOperationItems];
-            // TODO: mke this call save!
-            OperationItemAction *action = [parameters objectAtIndex:buttonIndex];
-            
-            
-            OperationItemActionParametersViewController *actionParametersController = [[OperationItemActionParametersViewController alloc] initWithOperationItemAction:action];
-            [actionParametersController setDelegate:self];
-            
-            UINavigationController *navigationController = [[UINavigationController alloc]
-                                                            initWithRootViewController:actionParametersController];
-            
-            [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
-            [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-            
-            [self presentViewController:navigationController animated:YES completion: nil];
-            
-        }
-    } else if (buttonIndex == 0) { // OK!
-        
-        if ([[self selectedItems] count] > 0) {
-            [[self tableView] reloadData];
-        }
-    }
-}
-
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
     XLog(@"%@", NSStringFromSelector(_cmd));    

@@ -8,16 +8,16 @@
 
 #import "DriveListViewController.h"
 #import "OperationsStore.h"
-#import "OperationItemCell.h"
 #import "Drive.h"
-#import "OperationItem.h"
+#import "OperationItemCell.h"
 #import "KeyLabelValue.h"
-#import "SortView.h"
+#import "Server.h"
 
 #import "OperationItemActionParametersViewController.h"
 #import "OperationItemAction.h"
 #import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
 
 @implementation DriveListViewController
 
@@ -25,7 +25,6 @@
     self = [super initWithServer:server];
     if (self) {
         [self setTitle:@"Drives"];
-        _currentDriveAction = DriveActionNone;
         _sortItems = [Drive entitySortColumnTitles];
         [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
                                              andSortItems:_sortItems]];
@@ -46,6 +45,11 @@
     }
 }
 
+- (NSArray *)operationItemActionsForSelectedOperationItems {
+    return [Drive operationItemActionsForOperationItems:[self selectedItems] 
+                                             andVersion:[[self currentServer] version]];
+} 
+
 #pragma mark - SortViewDelegate
 
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
@@ -58,54 +62,6 @@
         [[self tableView] reloadData];
     }       
 }
-
-#pragma mark - Actions
-
-- (void)chooseAction:(id)sender {
-//    XLog(@"%@", NSStringFromSelector(_cmd));
-    int selected = [[self selectedItems] count];
-      
-    UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
-                                                        delegate:self
-                                               cancelButtonTitle:nil
-                                          destructiveButtonTitle:nil
-                                               otherButtonTitles:nil];
-   
-    [actionSheet setTag:ActionsDialogTagNumber];
-    [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
-    
-    // dynamic build of buttons
-    // Btw: cancel is only shown on iPhone. This is by design!
-    
-    int maxCount = 5;
-    for (int i = 0; i < maxCount; i++) {
-        if (i < 2 && selected > 0) {
-            [actionSheet addButtonWithTitle:[NSString stringWithFormat:@"Set %d Drive(s) Offline", selected]];
-            [actionSheet addButtonWithTitle:[NSString stringWithFormat:@"Set %d Drive(s) Online", selected]];
-            i = 1;
-            continue;
-        }
-        
-        [actionSheet addButtonWithTitle:[NSString stringWithFormat:@"Action for operation %d", i]];
-        // Last Button
-        if (i + 1 == maxCount) {
-            // done, add last Button "Cancel"
-            [actionSheet addButtonWithTitle:@"Cancel"];
-            //set index cancel button (in the set of dynamic buttons)
-            [actionSheet setCancelButtonIndex:maxCount];
-        }
-        
-    }
-    if ([actionSheet numberOfButtons] > 0) {
-        [actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
-    }
-}
-
-- (NSArray *)operationItemActionsForSelectedOperationItems {
-    // DUMMY!!!
-    return [NSArray arrayWithObjects:@"Set Drive(s) Offline", @"Set Drive(s) Online", nil];
-}
-
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 
@@ -132,46 +88,6 @@
     return YES;
 }
 
-
-#pragma mark - ActionSheetDelegate
-
-- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-//    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
-
-    // Identifier the actions
-    if ([actionSheet tag] == ActionsDialogTagNumber) {
-         _currentDriveAction = buttonIndex;
-        if (_currentDriveAction == DriveActionSetOffline 
-            || _currentDriveAction == DriveActionSetOnline) { // online / offline
-           [self dialogOKCancelWithTitle:@"Proceed with action?"];
-        } else { // TestDialogs
-            if ([actionSheet cancelButtonIndex] != buttonIndex) {
-                OperationItemActionParametersViewController *dummy = [[OperationItemActionParametersViewController alloc] init];
-                [dummy setTitle:[actionSheet buttonTitleAtIndex:buttonIndex]];
-                [dummy setDelegate:self];
-                
-                UINavigationController *navigationController = [[UINavigationController alloc]
-                                                                initWithRootViewController:dummy];
-
-                [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
-                [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-                
-                [self presentViewController:navigationController animated:YES completion: nil];
-            }
-        }
-    } else if (buttonIndex == 0) { // OK!
-        for (Drive *drive in [self selectedItems]) {
-            if (_currentDriveAction == DriveActionSetOffline) {
-                [drive setOnline:NO];
-            }else if (_currentDriveAction == DriveActionSetOnline) {
-                [drive setOnline:YES];
-            }
-        }
-        if ([[self selectedItems] count] > 0) {
-            [[self tableView]reloadData];
-        }
-    }
-}
 
 #pragma mark - TableView
 

@@ -10,15 +10,7 @@
 #import "KeyLabelValue.h"
 
 #import "OperationItemAction.h"
-#import "OperationItemActionParameterGroup.h"
-#import "OperationItemActionParameter.h"
-//#import "OperationItemActionParameterValue.h"
-
 #import "OperationItemActionsReader.h"
-
-// TEST
-#import "OperationsStore.h"
-#import "Server.h"
 
 @implementation Library
 
@@ -111,7 +103,7 @@
                                         andVersion:(NSNumber *)version {
     XLog();  
     
-    // libray Actions can only performed on one library at the time
+    // libray Actions can only be performed on one library at the time
     Library *currentItem = (Library *) [operationItems objectAtIndex:0];
     
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeLibrary
@@ -132,6 +124,8 @@
     
     // TODO: implement > what source for dynamic lists?
     XLog(@"typeArray kDynamicParameterList count = %d", [typeArray count]);
+    
+    // TODO: check processes for current operationItem(s)
     
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
