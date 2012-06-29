@@ -61,6 +61,21 @@
     return copy;
 }
 
+- (NSString *)executionCommand {
+    NSString *result;
+    NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+    for (OperationItemActionParameterValue *val in self.parameterValues) {
+        if (val.content) {
+            [tmpArray addObject:val.content];
+        }
+    }
+    
+    if ([tmpArray count] > 0) {
+        result = [NSString stringWithFormat:@"%@ = %@", self.name, [tmpArray componentsJoinedByString:@", "]];
+    }
+    
+    return result;
+}
 
 - (BOOL)isDisabled {
     if (self.possibleValues.count > 0 && self.validPossibleValues.count == 0) {
@@ -86,20 +101,6 @@
                                                     predicateWithFormat:@"isHidden == NO"]];
     return valid;
 }
-
-//- (NSMutableArray *)possibleValues {
-//    if (!_possibleValues) {
-//        _possibleValues = [[NSMutableArray alloc] init];
-//    }
-//    return _possibleValues;
-//}
-//
-//- (NSMutableArray *)parameterValues {
-//    if (!_parameterValues) {
-//        _parameterValues = [[NSMutableArray alloc] init];
-//    }
-//    return _parameterValues;
-//}
 
 - (void)setParameterValue:(OperationItemActionParameterValue *)parameterValue {
     if (!parameterValue) {

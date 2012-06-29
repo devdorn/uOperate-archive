@@ -32,12 +32,14 @@
     self.sectionInfoTitleLabel.text = [NSString stringWithFormat:
                                        NSLocalizedString(@"Parameter %@ as used", @"Header Infosection in ActionParameterValues Dialog"), 
                                        [[self operationItemActionParameter] name]];
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    OperationItemActionParameter *param = [self operationItemActionParameter];
     
-   OperationItemActionParameter *param = [self operationItemActionParameter];
-    
-    NSString *text = (param && param.parameterValue) 
-    ?  [NSString stringWithFormat:@"%@ = %@",[param name], [[param parameterValue] content]]
-    :   NSLocalizedString(@"not used (see documentation for default value)", @"Infosection in ActionParameterValues Dialog");
+    NSString *text = (param && param.executionCommand) 
+    ?  param.executionCommand
+    :  NSLocalizedString(@"not used (see documentation for default value)", @"Infosection in ActionParameterValues Dialog");
     
     self.sectionInfoContent = text;
 }
@@ -53,10 +55,9 @@
         [[self delegate] operationItemActionParameterValuesViewController:self 
                                     didChangeOperationItemActionParameter:[self operationItemActionParameter]];
         OperationItemActionParameter *param = [self operationItemActionParameter];
-        self.sectionInfoContent = [NSString stringWithFormat:@"%@ = %@",[param name], [[param parameterValue] content]];
+        self.sectionInfoContent = param.executionCommand;
     }
 }
-
 
 #pragma mark - UITextFieldDelegate Functions
 

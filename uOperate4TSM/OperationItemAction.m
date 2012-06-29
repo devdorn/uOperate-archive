@@ -52,11 +52,23 @@
     return copy;
 }
 
-- (NSString*)executionCommand {
-    // TBD!
-    return [NSString stringWithFormat:@"%@ %@", 
-            [self name], 
-            ([_operationItems count] > 1) ? @"" : [[_operationItems objectAtIndex:0] title]];
+- (NSString *)executionCommand {
+    NSString *command = self.name;
+    
+    NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+    for (OperationItemActionParameterGroup *group in self.parameterGroups) {
+        for (OperationItemActionParameter *parameter in group.parameters) {
+            if (parameter.executionCommand) {
+                [tmpArray addObject:parameter.executionCommand];                
+            }
+        }
+    }
+    
+    if ([tmpArray count] > 0) {
+        command = [command stringByAppendingFormat:@" %@", [tmpArray componentsJoinedByString:@", "]];
+    }
+    
+    return command;
 }
 
 - (BOOL)isParameterless {

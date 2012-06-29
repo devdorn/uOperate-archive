@@ -37,6 +37,7 @@
 - (OperationItemActionParameterValue *)parameterValue;
 - (NSArray *)validPossibleValues;
 - (void)clearValues;
+- (NSString *)executionCommand;
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
 

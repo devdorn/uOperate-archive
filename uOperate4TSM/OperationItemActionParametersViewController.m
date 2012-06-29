@@ -56,11 +56,12 @@
         
         [[self tableView] reloadData];
     }
+    
+    self.sectionInfoContent = self.operationItemAction.executionCommand;
 }
 
--(void)viewDidLoad {
+- (void)viewDidLoad {
     self.sectionInfoTitleLabel.text = NSLocalizedString(@"Command to be executed", @"Header Infosection in ActionParameter Dialog");   
-    self.sectionInfoContent = self.operationItemAction.name;
     
     [self addObserver:self
            forKeyPath:kObserverKeyPath
