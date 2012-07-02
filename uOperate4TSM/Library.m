@@ -101,7 +101,7 @@
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems 
                                         andVersion:(NSNumber *)version {
-    XLog();  
+//    XLog();  
     
     // libray Actions can only be performed on one library at the time
     Library *currentItem = (Library *) [operationItems objectAtIndex:0];
@@ -120,10 +120,10 @@
     }
     
     // check, if we have actions with dynamic content
-    NSArray *typeArray = [OperationItemActionsReader operationItemActionsForOperationItemActionParameters:result withParameterType:kDynamicParameterList];
+//    NSArray *typeArray = [OperationItemActionsReader operationItemActionsForOperationItemActionParameters:result withParameterType:kDynamicParameterList];
     
     // TODO: implement > what source for dynamic lists?
-    XLog(@"typeArray kDynamicParameterList count = %d", [typeArray count]);
+//    XLog(@"typeArray kDynamicParameterList count = %d", [typeArray count]);
     
     // TODO: check processes for current operationItem(s)
     

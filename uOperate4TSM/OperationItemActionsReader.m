@@ -236,6 +236,8 @@
        // if ([actionParamDict objectForKey:@"Required"]) {
         parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue];    
        // }
+        
+        parameter.saveParameterValuesForOperationItemInstance = [[actionParamDict objectForKey:@"SaveParameterValuesForOperationItemInstance"] boolValue];    
 
         if ([actionParamDict objectForKey:@"VersionRange"]) {
             parameter.availableVersionRange = [self versionRangeForArray:[actionParamDict objectForKey:@"VersionRange"]];

@@ -11,7 +11,6 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 
-#define kObserverKeyPath @"_changedActionParameters"
 #define NOTSET_STRING NSLocalizedString(@"not set", @"Default value if not required")
 
 @implementation OperationItemActionParametersViewController
@@ -23,12 +22,10 @@
     if (self) {
         [self setOperationItemAction:operationItemAction];
         [self setTitle:[[self operationItemAction] title]];
-        
-        _changedActionParameters = [NSMutableArray array];
+        self.sectionInfoTitleLabel.text = NSLocalizedString(@"Command to be executed", @"Header Infosection in ActionParameter Dialog");   
     }
     return self;
 }
-
 
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
@@ -60,37 +57,6 @@
     self.sectionInfoContent = self.operationItemAction.executionCommand;
 }
 
-- (void)viewDidLoad {
-    self.sectionInfoTitleLabel.text = NSLocalizedString(@"Command to be executed", @"Header Infosection in ActionParameter Dialog");   
-    
-    [self addObserver:self
-           forKeyPath:kObserverKeyPath
-              options:(NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld)
-              context:NULL];
-}
-
-- (void)viewDidUnload {
-    [super viewDidUnload];
-    [self removeObserver:self forKeyPath:kObserverKeyPath];
-}
-
-- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change context:(void *)context {
-//    XLog(@"%@", NSStringFromSelector(_cmd));
-    //XLog(@"it changed form %@ to %@", [change objectForKey:NSKeyValueChangeOldKey], [change objectForKey:NSKeyValueChangeNewKey]);
-    
-    if ((NSKeyValueChange)[change objectForKey:NSKeyValueChangeKindKey] == NSKeyValueChangeInsertion) {
-        // do something
-    } else if ((NSKeyValueChange)[change objectForKey:NSKeyValueChangeKindKey] == NSKeyValueChangeRemoval) {
-        // do something
-    }
-    
-//    for (id key in change) {
-//        XLog(@"%@ = %@", key, [change objectForKey:key]);
-//    }
-    
-    [self validateInput];
-}
-
 - (void)cancel:(id)sender {
     if ([self delegate] 
         && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]) {
@@ -105,41 +71,28 @@
     }
 }
 
-//- (void)buttonTaped:(id)sender {
-//    // TBD DUMMY!
-//    
+#pragma mark - OperationItemActionParameterValuesViewControllerDelegate
+- (void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {    
 //    XLog(@"%@", NSStringFromSelector(_cmd));
-//
-//    NSString *changedObject = [[self actionParameters] objectAtIndex:0];
-//    changedObject = [changedObject stringByAppendingString:@"Changed!"];
-//    
-//    // Only this way kvo gets kicked!
-//    [[self mutableArrayValueForKey:kObserverKeyPath] addObject:changedObject];
-//}
-//
-//- (void)buttonRemoveTaped:(id)sender {
-//    // TBD DUMMY!
-//    XLog(@"%@", NSStringFromSelector(_cmd));
-//    
-//    if ([_changedActionParameters count] > 0) {
-//        NSString *changedObject = [_changedActionParameters objectAtIndex:0];
-//        
-//        // Only this way kvo gets kicked!
-//        [[self mutableArrayValueForKey:kObserverKeyPath] removeObject:changedObject];
-//    }
-//}
-
-- (void)validateInput {
-//    XLog(@"%@", NSStringFromSelector(_cmd));
-    // Do validation
-    if ([_changedActionParameters count] > 0
-        && [[self delegate] operationItemActionParametersViewController:self 
-                        canAcceptOperationItemActionParameterValuesOfOperationItemAction:[self operationItemAction]]) {
+    
+    BOOL isValid = NO;
+    
+    //   XLog(@"changed value, current value count = %d", [[operationItemActionParameter parameterValues] count]);
+    if ([self delegate] && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]) {
+        isValid = [[self delegate] operationItemActionParametersViewController:self 
+              canAcceptOperationItemActionParameterValuesOfOperationItemAction:[self operationItemAction]];
+    }
+    
+    if (isValid) {
         [_doneButton setEnabled:YES];
+        [operationItemActionParameter saveChoosenPrameterValuesAsUserDefault];
     } else {
         [_doneButton setEnabled:NO];
     }
 }
+
+
+#pragma mark -
 
 - (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString*)identifier {
     UITableViewCell *cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
@@ -156,15 +109,6 @@
 	}
 
     return cell;
-}
-
-#pragma mark - OperationItemActionParameterValuesViewControllerDelegate
-
-- (void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
-//    XLog(@"%@", NSStringFromSelector(_cmd));
-    
-   XLog(@"changed value, current value count = %d", [[operationItemActionParameter parameterValues] count]);
-
 }
 
 #pragma mark - TableViewDelegate
@@ -240,7 +184,6 @@
 
 
 -(void)dealloc {
-    [self removeObserver:self forKeyPath:kObserverKeyPath];
     _delegate = nil;
 }
 

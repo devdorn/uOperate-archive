@@ -11,11 +11,14 @@
 @class OperationItemActionParameterValue;
 @class OperationItemActionParameterGroup;
 
+
 #define kStaticParameterList @"StaticParameterList"
 #define kDynamicParameterList @"DynamicParameterList"
 #define kNumericParameter @"NumericParameter"
 
-@interface OperationItemActionParameter : NSObject <NSCopying>
+@interface OperationItemActionParameter : NSObject <NSCopying> {
+//    NSMutableArray *_parameterValues;
+}
 
 @property (nonatomic, weak) OperationItemActionParameterGroup *operationItemActionParameterGroup;
 
@@ -30,9 +33,11 @@
 @property (nonatomic) SoftwareVersionRange availableVersionRange;
 @property (nonatomic, getter = isDisabled) BOOL disabled;
 @property (nonatomic, getter = isHidden) BOOL hidden;
+@property (nonatomic, getter = shouldSaveParameterValuesForOperationItemInstance) BOOL saveParameterValuesForOperationItemInstance;
 @property (nonatomic, strong) NSMutableArray *parameterValues;
 
 
+- (NSString *)keyForCurrentParameter;
 - (void)setParameterValue:(OperationItemActionParameterValue *)selectedItem; 
 - (OperationItemActionParameterValue *)parameterValue;
 - (NSArray *)validPossibleValues;
@@ -41,10 +46,10 @@
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
 
+-(void)saveChoosenPrameterValuesAsUserDefault;
+
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
-
-
 
 @end

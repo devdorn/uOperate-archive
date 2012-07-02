@@ -19,8 +19,8 @@
 @synthesize defaultValue = _defaultValue;
 @synthesize hidden = _hidden;
 
+
 - (id)initWithType:(NSString *)type content:(id)content andOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
-    
     self = [super init];
     
     if (self) {
@@ -34,7 +34,12 @@
     return self;
 }
 
-#pragma mark NSCopying protocoll
+-(id)init {
+    return [self initWithType:@"" content:nil andOperationItemActionParameter:nil];
+}
+
+
+#pragma mark - NSCopying protocoll
 - (id)copyWithZone:(NSZone *)zone {
     id copy = [[[self class] alloc] init];
     

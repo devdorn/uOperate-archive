@@ -252,6 +252,7 @@
         // is already selected, don't deselct to 0
         if (!(isRequired && [[self selectedItems] count] < 2)) {
             [[self selectedItems] removeObject:indexPath];
+//            [[self operationItemActionParameter] removeParameterValue:paramValue];
             [[[self operationItemActionParameter] parameterValues] removeObject:paramValue];
             [self deselectCell:[tableView cellForRowAtIndexPath:indexPath]];
             [self valueChanged];
@@ -268,6 +269,7 @@
         [self valueChanged];
     } else if ([type isEqualToString:kDynamicParameterList]) {
         [[self selectedItems] addObject:indexPath];
+//        [[self operationItemActionParameter] addParameterValue:paramValue];
         [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
         [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
         [self valueChanged];

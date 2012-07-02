@@ -29,12 +29,10 @@ canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemA
 @interface OperationItemActionParametersViewController : TableViewWithInfoSectionViewController<OperationItemActionParameterValuesViewControllerDelegate> {
     UIBarButtonItem *_cancelButton;
     UIBarButtonItem *_doneButton;
-    NSMutableArray *_changedActionParameters;
 }
 
 @property (nonatomic, weak) id<OperationItemActionParametersViewControllerDelegate> delegate;
 @property (nonatomic, strong) OperationItemAction *operationItemAction;
-
 
 - (id)initWithOperationItemAction:(OperationItemAction *)operationItemAction;
 

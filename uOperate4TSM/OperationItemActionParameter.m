@@ -7,7 +7,14 @@
 //
 
 #import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameterValue.h"
+
+#import "SettingsStoreUserDefaults.h"
+#import "OperationItem.h"
+#import "OperationItemAction.h"
+
+#define kKVOPath @"parameterValues"
 
 @implementation OperationItemActionParameter
 
@@ -16,13 +23,14 @@
 @synthesize defaultValueIndex = _defaultValueIndex;
 @synthesize name = _name;
 @synthesize possibleValues = _possibleValues;
-@synthesize parameterValues = _parameterValues;
 @synthesize availableVersionRange = _availableVersionRange;
 @synthesize type = _type;
 @synthesize required = _required;
 @synthesize disabled = _disabled;
 @synthesize hidden = _hidden;
 @synthesize description = _description;
+@synthesize saveParameterValuesForOperationItemInstance = _saveParameterValuesForOperationItemInstance;
+@synthesize parameterValues = _parameterValues;
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
     self = [super init];
@@ -35,7 +43,7 @@
         _required = NO;
         _disabled = NO;
         _hidden = NO;
-        
+        _saveParameterValuesForOperationItemInstance = NO;
     }
     return self;
 }
@@ -57,10 +65,78 @@
         [copy setDisabled:self.disabled];
         [copy setHidden:self.hidden];
         [copy setDescription:self.description];
+        [copy setSaveParameterValuesForOperationItemInstance:self.shouldSaveParameterValuesForOperationItemInstance];
     }
     return copy;
 }
 
+- (NSString *)keyForCurrentParameter {
+    
+    OperationItemAction *action = self.operationItemActionParameterGroup.operationItemAction;
+    NSString *result = [[action.operationItems lastObject] title];
+    
+    result = [result stringByAppendingFormat:@".%@.%@",action.name, self.name];
+    
+    XLog(@"Key = %@", result);
+    
+    return result;
+}
+
+- (NSMutableArray *)parameterValues {
+    XLog();
+    
+    if (self.saveParameterValuesForOperationItemInstance && !_parameterValues) {
+//TODO: use only values and only one no array
+        
+//        NSData *dataRepresentingSavedArray = [[SettingsStoreUserDefaults sharedStore] objectForKey:self.keyForCurrentParameter];
+//
+//        if (dataRepresentingSavedArray != nil) {
+//            NSArray *oldSavedArray = [NSKeyedUnarchiver unarchiveObjectWithData:dataRepresentingSavedArray];
+//            _parameterValues = [[NSMutableArray alloc] initWithArray:oldSavedArray];
+//        }
+    }
+    
+//    for (OperationItemActionParameterValue *val in _parameterValues) {
+//        XLog(@"Content %@", val.content);
+//    }
+    
+    return _parameterValues;
+}
+
+-(void)saveChoosenPrameterValuesAsUserDefault {
+    
+    XLog(@"%@ saveParameterValuesForOperationItemInstance %@",
+         self.name, [NSNumber numberWithBool:self.saveParameterValuesForOperationItemInstance]);
+
+//    
+//    if (self.saveParameterValuesForOperationItemInstance) {
+//        [[SettingsStoreUserDefaults sharedStore] setObject:[NSKeyedArchiver archivedDataWithRootObject:self.parameterValues] forKey:self.keyForCurrentParameter];
+//        [[SettingsStoreUserDefaults sharedStore] synchronize];
+//    }
+}
+
+- (void)setParameterValue:(OperationItemActionParameterValue *)parameterValue {
+    if (!parameterValue) {
+        [[self parameterValues] removeAllObjects];        
+        return;
+    }
+    
+    if (![self parameterValues]) {
+        [self setParameterValues:[NSMutableArray arrayWithObject:parameterValue]];
+    } else {
+        [[self parameterValues] removeAllObjects];
+        [[self parameterValues] addObject:parameterValue];
+    }
+}
+
+- (OperationItemActionParameterValue *)parameterValue {
+    if ([self parameterValues] && [[self parameterValues] count] > 0) {
+        return [[self parameterValues] objectAtIndex:0];
+    }
+    return nil;
+}
+
+#pragma mark -
 - (NSString *)executionCommand {
     NSString *result;
     NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
@@ -102,26 +178,6 @@
     return valid;
 }
 
-- (void)setParameterValue:(OperationItemActionParameterValue *)parameterValue {
-    if (!parameterValue) {
-        [[self parameterValues] removeAllObjects];        
-        return;
-    }
-
-    if (![self parameterValues]) {
-        [self setParameterValues:[NSMutableArray arrayWithObject:parameterValue]];
-    } else {
-        [[self parameterValues] removeAllObjects];
-        [[self parameterValues] addObject:parameterValue];
-    }
-}
-
-- (OperationItemActionParameterValue *)parameterValue {
-    if ([self parameterValues] && [[self parameterValues] count] > 0) {
-       return [[self parameterValues] objectAtIndex:0];
-    }
-    return nil;
-}
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index {
     if ([self possibleValues] && (index < [[self possibleValues] count])) {

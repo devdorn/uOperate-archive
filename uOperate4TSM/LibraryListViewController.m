@@ -41,8 +41,7 @@
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
-    Library *library = [[self sourceItems] objectAtIndex:[[[self tableView] indexPathForSelectedRow] row]];
-    NSArray *result = [Library operationItemActionsForOperationItems:[NSArray arrayWithObject:library] 
+    NSArray *result = [Library operationItemActionsForOperationItems:[self selectedItems] 
                                                           andVersion:[[self currentServer] version]];
     return result;
 } 

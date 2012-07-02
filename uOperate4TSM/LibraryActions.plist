@@ -32,6 +32,8 @@
 						<string>CHECKLabel</string>
 						<key>DefaultValueIndex</key>
 						<integer>0</integer>
+                        <key>SaveParameterValuesForOperationItemInstance</key>
+						<true/>
 						<key>Description</key>
 						<string>testdescription</string>
 						<key>VersionRange</key>
