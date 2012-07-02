@@ -25,6 +25,8 @@
 		0119242A159C4EFF0007F253 /* OperationItemActionsReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 01192429159C4EFF0007F253 /* OperationItemActionsReader.m */; };
 		0119242C159C55D20007F253 /* LibraryActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119242B159C55D20007F253 /* LibraryActions.plist */; };
 		0119242E159DE9330007F253 /* DriveActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119242D159DE9330007F253 /* DriveActions.plist */; };
+		0119243515A187D30007F253 /* BaseSettingsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243415A187D30007F253 /* BaseSettingsStore.m */; };
+		0119243815A188820007F253 /* SettingsStoreUserDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243715A188800007F253 /* SettingsStoreUserDefaults.m */; };
 		013327C8157E5B6D000B9C36 /* down.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327C6157E5B6D000B9C36 /* down.png */; };
 		013327C9157E5B6D000B9C36 /* down@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327C7157E5B6D000B9C36 /* down@2x.png */; };
 		013327D0157E5CB0000B9C36 /* settings_toolbar.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327CE157E5CB0000B9C36 /* settings_toolbar.png */; };
@@ -134,6 +136,10 @@
 		01192429159C4EFF0007F253 /* OperationItemActionsReader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionsReader.m; sourceTree = "<group>"; };
 		0119242B159C55D20007F253 /* LibraryActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = LibraryActions.plist; sourceTree = "<group>"; };
 		0119242D159DE9330007F253 /* DriveActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = DriveActions.plist; sourceTree = "<group>"; };
+		0119243315A187D30007F253 /* BaseSettingsStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseSettingsStore.h; sourceTree = "<group>"; };
+		0119243415A187D30007F253 /* BaseSettingsStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseSettingsStore.m; sourceTree = "<group>"; };
+		0119243615A1887E0007F253 /* SettingsStoreUserDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsStoreUserDefaults.h; sourceTree = "<group>"; };
+		0119243715A188800007F253 /* SettingsStoreUserDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsStoreUserDefaults.m; sourceTree = "<group>"; };
 		013327BB157BB736000B9C36 /* Dummy_iPad.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = Dummy_iPad.xib; sourceTree = "<group>"; };
 		013327C6157E5B6D000B9C36 /* down.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = down.png; sourceTree = "<group>"; };
 		013327C7157E5B6D000B9C36 /* down@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "down@2x.png"; sourceTree = "<group>"; };
@@ -535,6 +541,10 @@
 				01BBAAC0156648D3007C0154 /* OperationsStore.m */,
 				01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */,
 				01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */,
+				0119243615A1887E0007F253 /* SettingsStoreUserDefaults.h */,
+				0119243715A188800007F253 /* SettingsStoreUserDefaults.m */,
+				0119243315A187D30007F253 /* BaseSettingsStore.h */,
+				0119243415A187D30007F253 /* BaseSettingsStore.m */,
 				01BBAAC21566496E007C0154 /* Server.h */,
 				01BBAAC31566496E007C0154 /* Server.m */,
 				01A27794159A0C4400A3E0F6 /* User.h */,
@@ -830,6 +840,8 @@
 				01A27796159A0C4400A3E0F6 /* User.m in Sources */,
 				0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */,
 				0119242A159C4EFF0007F253 /* OperationItemActionsReader.m in Sources */,
+				0119243515A187D30007F253 /* BaseSettingsStore.m in Sources */,
+				0119243815A188820007F253 /* SettingsStoreUserDefaults.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

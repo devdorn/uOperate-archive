@@ -10,6 +10,7 @@
 #import "UIView+Positioning.h"
 #import "UIColor+Hex.h"
 #import "KeyLabelValue.h"
+#import "SettingsStoreUserDefaults.h"
 
 #define kLastKeyLabelValueKey @"LastKeyLabelValueKey"
 #define kLastSortDirection @"LastSortDirection"
@@ -70,11 +71,11 @@
 
 - (void)saveSort {
 //    XLog(@"%@", NSStringFromSelector(_cmd));     
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     KeyLabelValue *sortItem = [_sortItems objectAtIndex:_currenItemIndex];
-    [defaults setObject:[sortItem key] forKey:kLastKeyLabelValueKey];
-    [defaults setInteger:_currentSortDirection forKey:kLastSortDirection];
-    [defaults synchronize];
+
+    [[SettingsStoreUserDefaults sharedStore] setObject:[sortItem key] forKey:kLastKeyLabelValueKey];
+    [[SettingsStoreUserDefaults sharedStore] setInteger:_currentSortDirection forKey:kLastSortDirection];    
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
 - (void)restoreSavedSort {

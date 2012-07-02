@@ -19,7 +19,9 @@
 #import "SettingsListViewController.h"
 #import "PanelsMenuListViewController.h"
 
-#import "SettingsListViewController.h"
+//#import "SettingsListViewController.h"
+
+#import "SettingsStoreUserDefaults.h"
 
 #define CellIdentifier @"OperationItemCell"
 #define kLastServerName @"LastServerName"
@@ -65,8 +67,7 @@
     // select the current saved server in the table
     if(Common.isIPad) {
         if (![self currentServer]) {
-            NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-            NSString *lastServerName = [defaults objectForKey:kLastServerName];
+            NSString *lastServerName = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerName];
             Server *savedServer;
             if (lastServerName) {
                 savedServer = [OperationsStore serverWithName:lastServerName fromDataSource:_serverList];    
@@ -132,8 +133,7 @@
                           action:@selector(showPanel:)
                 forControlEvents:UIControlEventValueChanged];
     
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    NSInteger lastPanelIndex = [defaults integerForKey:kLastPanelIndex];
+    NSInteger lastPanelIndex = [[SettingsStoreUserDefaults sharedStore] integerForKey:kLastPanelIndex];
     if (lastPanelIndex) {
         [_segmentedControl setSelectedSegmentIndex:lastPanelIndex];
     } else {
@@ -197,8 +197,8 @@
     NSInteger selectedIndex = [_segmentedControl selectedSegmentIndex];
     if (sender) {
 //        XLog(@"%d selected", selectedIndex);    
-        NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-        [defaults setInteger:selectedIndex forKey:kLastPanelIndex];
+        [[SettingsStoreUserDefaults sharedStore] setInteger:selectedIndex forKey:kLastPanelIndex];
+        [[SettingsStoreUserDefaults sharedStore] synchronize];
     }
 
     [self initSegmentedControl];
@@ -299,8 +299,8 @@
     Server *currentServer = [_serverList objectAtIndex:[indexPath row]]; 
     [self setCurrentServer:currentServer];
 
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults]; 
-    [defaults setObject:[currentServer serverName] forKey:kLastServerName];
+    [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer serverName] forKey:kLastServerName];
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
     
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
