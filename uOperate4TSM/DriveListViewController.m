@@ -21,8 +21,8 @@
 
 @implementation DriveListViewController
 
-- (id)initWithServer:(Server *)server {
-    self = [super initWithServer:server];
+- (id)init {
+    self = [super init];
     if (self) {
         [self setTitle:@"Drives"];
         _sortItems = [Drive entitySortColumnTitles];
@@ -61,6 +61,10 @@
         [[self sourceItems] sortUsingDescriptors:[Drive sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
+}
+
+- (NSString *)keyPrefixForSavedSortParameters {
+    return @"Drives";
 }
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate

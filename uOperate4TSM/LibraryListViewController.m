@@ -21,19 +21,18 @@
 
 @implementation LibraryListViewController
 
-- (id)initServer:(Server *)server {
-    self = [super initWithServer:server];
+- (id)init {
+    self = [super init];
     if (self) {
         [self setTitle:@"Libraries"];
         _sortItems = [Library entitySortColumnTitles];
-
+        
         [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
                                              andSortItems:_sortItems]];
         [[self sortView] setDelegate:self];
         [[self view] addSubview:[self sortView]];
         
         [[self sortView] triggerSortWithCurrentValues];
-
     }
     return self;
 }
@@ -64,6 +63,10 @@
         [[self sourceItems] sortUsingDescriptors:[Library sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
+}
+
+- (NSString *)keyPrefixForSavedSortParameters {
+    return @"Library";
 }
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate

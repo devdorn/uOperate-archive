@@ -34,7 +34,6 @@
 @property (nonatomic, strong) SortView *sortView;
 @property (nonatomic, strong) OperationItemAction *currentOperationItemAction;
 
-- (id)initWithServer:(Server *)server;
 - (void)enableActionButton:(BOOL)enable;
 - (void)setToolbarMessage:(NSString *)message;
 - (void)dialogOKCancelWithTitle:(NSString *)title;

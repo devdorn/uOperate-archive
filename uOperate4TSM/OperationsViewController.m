@@ -32,10 +32,9 @@
 @synthesize sortButton = _sortButton;
 @synthesize currentOperationItemAction = _currentOperationItemAction;
 
-- (id)initWithServer:(Server *)server {
+- (id)init {
     self = [super init];
     if (self) {
-        _currentServer = server;
          _selectedItems = [NSMutableArray array];
         [self initNavigationBar];
         [self initToolBar];
@@ -367,6 +366,13 @@
 #pragma mark - SortViewDelegate
 
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{}
+
+- (NSString *)keyPrefixForSavedSortParameters {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
+    
+    return @"";
+}
 
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
     //    XLog(@"%@", NSStringFromSelector(_cmd));  

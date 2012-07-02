@@ -14,6 +14,7 @@
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection;
 - (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect;
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide;
+- (NSString *)keyPrefixForSavedSortParameters;
 
 @end
 
@@ -29,6 +30,7 @@
 @property (nonatomic, strong) NSArray *sortItems;
 @property (nonatomic) SortDirection currentSortDirection;
 @property (nonatomic) NSInteger currenItemIndex;
+@property (nonatomic) NSString *keyPrefix;
 
 
 - (id)initWithFrame:(CGRect)frame sortItems:(NSArray *)sortItems startSortItemIndex:(NSInteger)index andStartSortDirection:(SortDirection)sortDirection;

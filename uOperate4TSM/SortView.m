@@ -20,6 +20,7 @@
 @synthesize sortItems = _sortItems;
 @synthesize currentSortDirection = _currentSortDirection;
 @synthesize currenItemIndex = _currenItemIndex;
+@synthesize keyPrefix = _keyPrefix;
 
 - (id)initWithFrame:(CGRect)frame {
     return [self initWithFrame:frame andSortItems:[NSMutableArray array]];
@@ -45,6 +46,14 @@
         [self setHidden:YES];
     }
     return self;
+}
+
+- (NSString *)keyPrefix {
+    if (!_keyPrefix  && [self delegate] && [[self delegate] conformsToProtocol:@protocol(SortViewDelegate)]) {
+        _keyPrefix =  [[self delegate] keyPrefixForSavedSortParameters];
+     }
+
+    return _keyPrefix;
 }
 
 - (void)setFrame:(CGRect)frame {
@@ -73,21 +82,21 @@
 //    XLog(@"%@", NSStringFromSelector(_cmd));     
     KeyLabelValue *sortItem = [_sortItems objectAtIndex:_currenItemIndex];
 
-    [[SettingsStoreUserDefaults sharedStore] setObject:[sortItem key] forKey:kLastKeyLabelValueKey];
-    [[SettingsStoreUserDefaults sharedStore] setInteger:_currentSortDirection forKey:kLastSortDirection];    
+    [[SettingsStoreUserDefaults sharedStore] setObject:[sortItem key] forKey:[[self keyPrefix] stringByAppendingString:kLastKeyLabelValueKey]];
+    [[SettingsStoreUserDefaults sharedStore] setInteger:_currentSortDirection forKey:[[self keyPrefix] stringByAppendingString:kLastSortDirection]];    
     [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
 - (void)restoreSavedSort {
 //    XLog(@"%@", NSStringFromSelector(_cmd));     
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    id lastKeyLabelValueKey = [defaults objectForKey:kLastKeyLabelValueKey];
+    NSString *lastKeyLabelValueKey = [defaults objectForKey:[[self keyPrefix] stringByAppendingString:kLastKeyLabelValueKey]];
     
     if (lastKeyLabelValueKey) {
         _currenItemIndex = [_sortItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
 //            XLog(@"Searching index= %d", idx);
             if ([obj class] == [KeyLabelValue class]) {
-                if ([[(KeyLabelValue *)obj key] isEqual:(NSString *)lastKeyLabelValueKey]) {
+                if ([[(KeyLabelValue *)obj key] isEqual:lastKeyLabelValueKey]) {
                     *stop = YES;
                     return YES;
                 }
@@ -100,7 +109,7 @@
         }
     }
     
-    id lastSortDirection = [defaults objectForKey:kLastSortDirection];
+    id lastSortDirection = [defaults objectForKey:[[self keyPrefix] stringByAppendingString:kLastSortDirection]];
     if (lastSortDirection) {
         _currentSortDirection =  [lastSortDirection intValue];
     }
@@ -280,6 +289,7 @@
     UIColor *darkColor = [UIColor colorWithHex:0x9F9F9F];
     UIColor *lightColor = [UIColor colorWithHex:0xEFEFEF];
     gradientLayer.frame = CGRectMake(0, 0, 1024, _maxFrame.size.height);
+    // TODO: USE IMAGE!!!
     gradientLayer.colors = [NSArray arrayWithObjects:
                             (id)[darkColor CGColor], 
                             (id)[lightColor CGColor],

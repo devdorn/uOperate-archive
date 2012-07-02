@@ -87,7 +87,11 @@
     UIViewController *result = nil;
     Class viewControllerClass = NSClassFromString([menuOperation viewControllerClassName]);
     
-    result = [[viewControllerClass alloc] initWithServer:_currentServer];
+    result = [[viewControllerClass alloc] init];
+    
+    if ([result respondsToSelector:@selector(setCurrentServer:)]) {
+        [result performSelector:@selector(setCurrentServer:) withObject:_currentServer];
+    }
     
     return result;
 }
