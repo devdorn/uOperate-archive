@@ -153,12 +153,12 @@
 - (void)loadView {
     [super loadView];
     
-    // for whatever reason, on iPhone the view is missing 20px!!
-    // XLog(@"Framesize: %@", NSStringFromCGRect(self.view.frame));
-    // {{0, 20}, {320, 460}}
-    if (!Common.isIPad) {
-        [[self view] setFrame:CGRectMake(0, 0, 320, 480)]; 
-    }
+    // for whatever reason, on iPhone and iPad the view is missing 20px!!
+    // wrong original size iPhone {{0, 20}, {320, 460}}
+    // wrong original size iPad {{20, 0}, {748, 1024}}
+
+//    XLog(@"Framesize: %@", NSStringFromCGRect(self.view.frame));
+    [[self view] setFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)]; 
     
     [[self view] setBackgroundColor:[UIColor redColor]];
     
