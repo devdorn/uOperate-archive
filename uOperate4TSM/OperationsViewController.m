@@ -36,6 +36,11 @@
     self = [super init];
     if (self) {
          _selectedItems = [NSMutableArray array];
+        
+        [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0)]];
+        [[self sortView] setDelegate:self];
+        [[self view] addSubview:[self sortView]];
+        
         [self initNavigationBar];
         [self initToolBar];
     }

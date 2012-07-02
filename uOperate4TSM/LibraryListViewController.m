@@ -26,12 +26,7 @@
     if (self) {
         [self setTitle:@"Libraries"];
         _sortItems = [Library entitySortColumnTitles];
-        
-        [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0) 
-                                             andSortItems:_sortItems]];
-        [[self sortView] setDelegate:self];
-        [[self view] addSubview:[self sortView]];
-        
+        [[self sortView] setSortItems:_sortItems];
         [[self sortView] triggerSortWithCurrentValues];
     }
     return self;

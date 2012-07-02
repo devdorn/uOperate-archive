@@ -38,6 +38,8 @@
 // Default first item sort Ascending
 - (id)initWithFrame:(CGRect)frame andSortItems:(NSArray *)sortItems;
 
+- (id)initWithFrame:(CGRect)frame;
+
 - (void)setBackgroundLayer:(CALayer *)backgroundLayer;
 
 - (void)setHidden:(BOOL)hidden animated:(BOOL)animated;
