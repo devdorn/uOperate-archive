@@ -55,7 +55,7 @@
 						</array>
 					</dict>
                     
-                    <dict>
+<!--                    <dict>
 						<key>Type</key>
 						<string>StaticParameterList</string>
 						<key>Name</key>
@@ -81,8 +81,8 @@
 								<string>No</string>
 							</dict>
 						</array>
-					</dict>
-				</array>
+					</dict> -->
+				</array> 
 			</dict>
 		</array>
 	</dict>

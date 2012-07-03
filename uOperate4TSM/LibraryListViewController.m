@@ -65,24 +65,24 @@
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
+//    XLog(@"%@", NSStringFromSelector(_cmd));    
 
     if (operationItemAction) {
-        XLog(@"Check, and maybe change Values of dependent Parameters from Action: %@", [operationItemAction name]);
+//        XLog(@"Check, and maybe change Values of dependent Parameters from Action: %@", [operationItemAction name]);
         
         // DUMMY!
-       
-        OperationItemActionParameter *paramCheckLabel = [operationItemAction operationItemActionParameterForName:@"CHECKLabel"];
-        if ([paramCheckLabel.parameterValue.content isEqual:@"Barcode"]) {
-            OperationItemActionParameter *paramMAXProcess = [operationItemAction operationItemActionParameterForName:@"MAXProcess"];    
-            paramMAXProcess.parameterValue.content = [NSNumber numberWithInt:150471];
-        }
+//        OperationItemActionParameter *paramCheckLabel = [operationItemAction operationItemActionParameterForName:@"CHECKLabel"];
+//        if ([paramCheckLabel.parameterValue.content isEqual:@"Barcode"]) {
+//            OperationItemActionParameter *paramMAXProcess = [operationItemAction operationItemActionParameterForName:@"MAXProcess"];    
+//            paramMAXProcess.parameterValue.content = [NSNumber numberWithInt:150471];
+//        }
     }
 }
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
     
     if (operationItemAction) {
+        [operationItemAction saveChoosenParameterValuesAsUserDefault];
         // DO something
         XLog(@"Done with operationItemAction %@", [operationItemAction name]);
     }else {
@@ -96,7 +96,7 @@
     
     for (OperationItemActionParameterGroup *group in operationItemAction.parameterGroups) {
         for (OperationItemActionParameter *param in group.parameters) {
-            XLog(@"Validate Values of: %@", [param name]);
+//            XLog(@"Validate Values of: %@", [param name]);
         }
     }
     return YES;

@@ -45,6 +45,7 @@
     id copy = [[[self class] alloc] init];
     
     if (copy) {
+
         // Set primitives
         [copy setType:self.type];
         [copy setContent:self.content];
@@ -55,6 +56,8 @@
 
         // we don't want a copy of the pointer
         [copy setOperationItemActionParameter:self.operationItemActionParameter];
+        
+//        XLog(@"copy : %@", [copy content]);
    }
     return copy;
 }

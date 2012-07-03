@@ -67,17 +67,20 @@
         [copy setHidden:self.hidden];
         [copy setDescription:self.description];
         [copy setSaveParameterValuesForOperationItems:self.shouldSaveParameterValuesForOperationItems];
+//        XLog(@"copy : %@", [copy name]);        
     }
+    
     return copy;
 }
 
 - (NSString *)keyForCurrentParameter {
-    OperationItemAction *action = self.operationItemActionParameterGroup.operationItemAction;
+    OperationItemActionParameterGroup *group = self.operationItemActionParameterGroup;
+    OperationItemAction *action = group.operationItemAction;
     NSString *result = [[action.operationItems lastObject] title];
     
-    result = [result stringByAppendingFormat:@".%@.%@",action.name, self.name];
+    result = [[result stringByAppendingFormat:@".%@.%@",action.name, self.name] lowercaseString];
     
-//    XLog(@"Key = %@", result);
+    XLog(@"Key = %@", result);
     return result;
 }
 
@@ -109,14 +112,14 @@
                     if (foundIdx < self.possibleValues.count) {
                         OperationItemActionParameterValue *value = [self.possibleValues objectAtIndex:foundIdx];                        
                         // add value
-                        [self.parameterValues addObject:value];
-//                        XLog(@"found content %@ for key %@", value.content, [self keyForCurrentParameter]);
+                        [_parameterValues addObject:value];
+                        XLog(@"found content %@ for key %@", value.content, [self keyForCurrentParameter]);
                     }
                 } else {
                     // generate and set saved single value
                     self.parameterValue = [[OperationItemActionParameterValue alloc] initWithType:self.type content:content andOperationItemActionParameter:self]; 
                     self.parameterValue.required = self.required;
-//                    XLog(@"found content %@ for key %@", self.parameterValue.content, [self keyForCurrentParameter]);
+                    XLog(@"found content %@ for key %@", self.parameterValue.content, [self keyForCurrentParameter]);
                 }
             }
         }
@@ -130,9 +133,9 @@
 
     NSString *content;
     
-    if (_parameterValues.count > 1) {
+    if (self.parameterValues.count > 1) {
         NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
-        for (OperationItemActionParameterValue *value in _parameterValues) {
+        for (OperationItemActionParameterValue *value in self.parameterValues) {
             // current state > only strings!
             if ([value.content class] == [NSString class]) {
                 [tmpArray addObject:value.content];
@@ -148,7 +151,7 @@
     [[SettingsStoreUserDefaults sharedStore] setObject:content forKey:[self keyForCurrentParameter]];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
     
-//    XLog(@"saved content %@ for key %@", content, [self keyForCurrentParameter]);
+    XLog(@"saved content %@ for key %@", content, [self keyForCurrentParameter]);
 }
 
 - (void)setParameterValue:(OperationItemActionParameterValue *)parameterValue {

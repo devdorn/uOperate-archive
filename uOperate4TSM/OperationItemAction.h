@@ -32,4 +32,6 @@
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index;
 - (OperationItemActionParameter *)operationItemActionParameterForName:(NSString *)name;
 
+- (void)saveChoosenParameterValuesAsUserDefault;
+
 @end

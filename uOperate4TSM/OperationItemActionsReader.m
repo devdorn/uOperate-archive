@@ -65,24 +65,6 @@
         [action.parameterGroups filterUsingPredicate:parameterGroupPredicate];
     }
 
-//    for (OperationItemAction *action in copyActions) {
-//        if (![self version:version inSoftwareVersionRange:action.availableVersionRange]) {
-//            [copyActions removeObject:action];
-//        }
-//        for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
-//            for (OperationItemActionParameter *param in paramGroup.parameters) {
-//                if (![self version:version inSoftwareVersionRange:param.availableVersionRange]) {
-//                    [paramGroup.parameters removeObject:param];
-//                } else {
-//                    for (OperationItemActionParameterValue *value in param.possibleValues) {
-//                        if (![self version:version inSoftwareVersionRange:value.availableVersionRange]) {
-//                            [param.possibleValues removeObject:value];
-//                        }
-//                    }
-//                }
-//            }
-//        }
-//    }
     return copyActions;
 }
 
@@ -179,36 +161,23 @@
 }
 
 - (NSArray *)operationItemActionsForOperationItemType:(OperationItemType)type {
-    static NSMutableDictionary *cachedActions = nil;
-
-    if (!cachedActions) {
-        cachedActions = [[NSMutableDictionary alloc] init];
-    }
- 
-    NSString *key = [NSString stringWithFormat:@"ItemType_%d", type];
+    NSMutableArray *actions = [[NSMutableArray alloc] init];
     
-    if (![cachedActions objectForKey:key]) {
-           
+    NSArray *plistContent = [self plistContentForOperationItemType:type];
     
-        NSMutableArray *actions = [[NSMutableArray alloc] init];
-        NSArray *plistContent = [self plistContentForOperationItemType:type];
+    for (NSDictionary *actionDict in plistContent) {
+        OperationItemAction *action = [[OperationItemAction alloc] 
+                                       initWithName:[actionDict objectForKey:@"Name"]  
+                                       title:[actionDict objectForKey:@"Title"] 
+                                       operationItems:_operationItems
+                                       andIdentifier:[[actionDict objectForKey:@"Identifier"] intValue]];
+        action.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionDict objectForKey:@"VersionRange"]];
+        action.parameterGroups = [self operationItemActionParameterGroupsFromPlistArray:[actionDict objectForKey:@"ParameterGroups"] andOperationItemAction:action];
         
-        for (NSDictionary *actionDict in plistContent) {
-            OperationItemAction *action = [[OperationItemAction alloc] 
-                                           initWithName:[actionDict objectForKey:@"Name"]  
-                                           title:[actionDict objectForKey:@"Title"] 
-                                           operationItems:_operationItems
-                                           andIdentifier:[[actionDict objectForKey:@"Identifier"] intValue]];
-            action.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionDict objectForKey:@"VersionRange"]];
-            action.parameterGroups = [self operationItemActionParameterGroupsFromPlistArray:[actionDict objectForKey:@"ParameterGroups"] andOperationItemAction:action];
-            
-            [actions addObject:action];
-        }
-    
-        [cachedActions setObject:actions forKey:key];
+        [actions addObject:action];
     }
-    
-    return [cachedActions objectForKey:key];
+
+    return actions;
 }
 
 - (NSMutableArray *)operationItemActionParameterGroupsFromPlistArray:(NSArray *)plistContent 

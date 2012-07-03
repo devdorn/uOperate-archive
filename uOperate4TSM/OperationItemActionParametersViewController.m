@@ -85,7 +85,6 @@
     
     if (isValid) {
         [_doneButton setEnabled:YES];
-        [operationItemActionParameter saveChoosenParameterValuesAsUserDefault];
     } else {
         [_doneButton setEnabled:NO];
     }
@@ -176,9 +175,7 @@
     OperationItemActionParameterValuesViewController *valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
     
     [valuesController setDelegate:self];
-    
     [[self navigationController] pushViewController:valuesController animated:YES];
-
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
 

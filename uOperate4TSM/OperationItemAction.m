@@ -19,6 +19,7 @@
 @synthesize availableVersionRange = availableVersionRange;
 @synthesize hidden = _hidden;
 
+
 - (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems andIdentifier:(NSInteger)indentifier {
     self = [super init];
     if (self) {
@@ -47,8 +48,8 @@
         [copy setTitle:self.title];
         [copy setAvailableVersionRange:self.availableVersionRange];
         [copy setHidden:self.hidden];
+//        XLog(@"copy : %@", [copy title]);        
     }
-    
     return copy;
 }
 
@@ -94,6 +95,23 @@
         }
     }
     return nil;
+}
+
+- (void)saveChoosenParameterValuesAsUserDefault {
+  // !!!!!
+  // TODO: we've lost the pointers (parameterGroup -> action, param -> parameterGroup)
+  // !!!!!    
+    for (OperationItemActionParameterGroup *group in self.parameterGroups) {
+        // BAD!        
+        group.operationItemAction = self;
+//        XLog(@"Action = %@", group.operationItemAction.title);
+        for (OperationItemActionParameter *param in group.parameters) {
+            // BAD!
+            param.operationItemActionParameterGroup = group;
+//            XLog(@"Group = %@", param.operationItemActionParameterGroup.title);
+            [param saveChoosenParameterValuesAsUserDefault];
+        }
+    }
 }
 
 @end

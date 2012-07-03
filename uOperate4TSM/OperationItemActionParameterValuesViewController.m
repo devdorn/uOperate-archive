@@ -217,7 +217,7 @@
             // reset underline
         }
         // cell has current value?
-        if ([possibleValue isEqual:[[self operationItemActionParameter] parameterValue]] ) {
+        if ([possibleValue isEqual:[[self operationItemActionParameter] parameterValue]]) {
             [self setSelectedItem:indexPath];    
         }
     }
@@ -249,10 +249,9 @@
     
     // uncheck handling
     if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
-        // is already selected, don't deselct to 0
+        // is already selected, don't deselect to 0
         if (!(isRequired && [[self selectedItems] count] < 2)) {
             [[self selectedItems] removeObject:indexPath];
-//            [[self operationItemActionParameter] removeParameterValue:paramValue];
             [[[self operationItemActionParameter] parameterValues] removeObject:paramValue];
             [self deselectCell:[tableView cellForRowAtIndexPath:indexPath]];
             [self valueChanged];
@@ -269,7 +268,6 @@
         [self valueChanged];
     } else if ([type isEqualToString:kDynamicParameterList]) {
         [[self selectedItems] addObject:indexPath];
-//        [[self operationItemActionParameter] addParameterValue:paramValue];
         [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
         [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
         [self valueChanged];

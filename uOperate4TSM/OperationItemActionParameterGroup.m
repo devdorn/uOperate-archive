@@ -39,9 +39,9 @@
         [copy setDescription:self.description];
         // we don't want a copy of the pointer
         [copy setOperationItemAction:self.operationItemAction];
+        
+//        XLog(@"copy : %@", [copy title]);        
     }
     return copy;
 }
-
-
 @end
