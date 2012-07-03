@@ -254,7 +254,7 @@
         parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue];    
        // }
         
-        parameter.saveParameterValuesForOperationItemInstance = [[actionParamDict objectForKey:@"SaveParameterValuesForOperationItemInstance"] boolValue];    
+        parameter.saveParameterValuesForOperationItems = [[actionParamDict objectForKey:@"SaveParameterValuesForOperationItems"] boolValue];    
 
         if ([actionParamDict objectForKey:@"VersionRange"]) {
             parameter.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionParamDict objectForKey:@"VersionRange"]];

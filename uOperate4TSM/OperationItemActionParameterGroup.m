@@ -7,6 +7,7 @@
 //
 
 #import "OperationItemActionParameterGroup.h"
+#import "OperationItemAction.h"
 
 @implementation OperationItemActionParameterGroup
 
@@ -36,6 +37,8 @@
         // Set primitives
         [copy setTitle:self.title];
         [copy setDescription:self.description];
+        // we don't want a copy of the pointer
+        [copy setOperationItemAction:self.operationItemAction];
     }
     return copy;
 }

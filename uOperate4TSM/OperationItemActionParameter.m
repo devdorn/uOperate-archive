@@ -29,7 +29,7 @@
 @synthesize disabled = _disabled;
 @synthesize hidden = _hidden;
 @synthesize description = _description;
-@synthesize saveParameterValuesForOperationItemInstance = _saveParameterValuesForOperationItemInstance;
+@synthesize saveParameterValuesForOperationItems = _saveParameterValuesForOperationItems;
 @synthesize parameterValues = _parameterValues;
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
@@ -42,7 +42,7 @@
         _required = NO;
         _disabled = NO;
         _hidden = NO;
-        _saveParameterValuesForOperationItemInstance = NO;
+        _saveParameterValuesForOperationItems = NO;
     }
     return self;
 }
@@ -54,6 +54,8 @@
     if (copy) {
         [copy setPossibleValues:[[NSMutableArray alloc] initWithArray:self.possibleValues copyItems:YES]];
         [copy setParameterValues:[[NSMutableArray alloc] initWithArray:self.parameterValues copyItems:YES]];
+         // we don't want a copy of the pointer
+        [copy setOperationItemActionParameterGroup:self.operationItemActionParameterGroup];
         
         // Set primitives
         [copy setName:self.name];
@@ -64,54 +66,89 @@
         [copy setDisabled:self.disabled];
         [copy setHidden:self.hidden];
         [copy setDescription:self.description];
-        [copy setSaveParameterValuesForOperationItemInstance:self.shouldSaveParameterValuesForOperationItemInstance];
+        [copy setSaveParameterValuesForOperationItems:self.shouldSaveParameterValuesForOperationItems];
     }
     return copy;
 }
 
 - (NSString *)keyForCurrentParameter {
-    
     OperationItemAction *action = self.operationItemActionParameterGroup.operationItemAction;
     NSString *result = [[action.operationItems lastObject] title];
     
     result = [result stringByAppendingFormat:@".%@.%@",action.name, self.name];
     
 //    XLog(@"Key = %@", result);
-    
     return result;
 }
 
 - (NSMutableArray *)parameterValues {
-    XLog();
-    
-    if (self.saveParameterValuesForOperationItemInstance && !_parameterValues) {
-//TODO: use only values and only one no array
-        
-//        NSData *dataRepresentingSavedArray = [[SettingsStoreUserDefaults sharedStore] objectForKey:self.keyForCurrentParameter];
-//
-//        if (dataRepresentingSavedArray != nil) {
-//            NSArray *oldSavedArray = [NSKeyedUnarchiver unarchiveObjectWithData:dataRepresentingSavedArray];
-//            _parameterValues = [[NSMutableArray alloc] initWithArray:oldSavedArray];
-//        }
+    // only if "savable" and no current parameter values
+    if (self.saveParameterValuesForOperationItems && !_parameterValues) {
+        // get the saved value for the current parameter value
+        id savedContent = [[SettingsStoreUserDefaults sharedStore] 
+                           objectForKey:[self keyForCurrentParameter]];            
+        if (savedContent) {
+            NSArray *savedContents = [savedContent componentsSeparatedByString:@","];
+            // check all saved contents (note, if multiple selection, values must be saved comma sep.
+            for (NSString *content in savedContents) {
+                // handle multiple values
+                if ([self.possibleValues count] > 0) {
+                    _parameterValues = [[NSMutableArray alloc] init];
+                    
+                    // find value in possibleParameterList
+                    NSUInteger foundIdx = [self.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                        if ([obj class] == [OperationItemActionParameterValue class]) {
+                            if ([[(OperationItemActionParameterValue *)obj content] isEqual:content]) {
+                                *stop = YES;
+                                return YES;
+                            }
+                        }
+                        return NO;
+                    }];
+                    
+                    if (foundIdx < self.possibleValues.count) {
+                        OperationItemActionParameterValue *value = [self.possibleValues objectAtIndex:foundIdx];                        
+                        // add value
+                        [self.parameterValues addObject:value];
+//                        XLog(@"found content %@ for key %@", value.content, [self keyForCurrentParameter]);
+                    }
+                } else {
+                    // generate and set saved single value
+                    self.parameterValue = [[OperationItemActionParameterValue alloc] initWithType:self.type content:content andOperationItemActionParameter:self]; 
+                    self.parameterValue.required = self.required;
+//                    XLog(@"found content %@ for key %@", self.parameterValue.content, [self keyForCurrentParameter]);
+                }
+            }
+        }
     }
-    
-//    for (OperationItemActionParameterValue *val in _parameterValues) {
-//        XLog(@"Content %@", val.content);
-//    }
-    
     return _parameterValues;
 }
 
--(void)saveChoosenPrameterValuesAsUserDefault {
-    
-    XLog(@"%@ saveParameterValuesForOperationItemInstance %@",
-         self.name, [NSNumber numberWithBool:self.saveParameterValuesForOperationItemInstance]);
+-(void)saveChoosenParameterValuesAsUserDefault {
+//    XLog(@"%@ saveParameterValuesForOperationItemInstance %@",
+//         self.name, [NSNumber numberWithBool:self.saveParameterValuesForOperationItems]);
 
-//    
-//    if (self.saveParameterValuesForOperationItemInstance) {
-//        [[SettingsStoreUserDefaults sharedStore] setObject:[NSKeyedArchiver archivedDataWithRootObject:self.parameterValues] forKey:self.keyForCurrentParameter];
-//        [[SettingsStoreUserDefaults sharedStore] synchronize];
-//    }
+    NSString *content;
+    
+    if (_parameterValues.count > 1) {
+        NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+        for (OperationItemActionParameterValue *value in _parameterValues) {
+            // current state > only strings!
+            if ([value.content class] == [NSString class]) {
+                [tmpArray addObject:value.content];
+            }
+        }
+        // save content (multible contents are csv)
+        content = [tmpArray componentsJoinedByString:@","];
+    } else {
+        // single value could always be accesed via convenience property
+        content = self.parameterValue.content;  
+    }
+
+    [[SettingsStoreUserDefaults sharedStore] setObject:content forKey:[self keyForCurrentParameter]];
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
+    
+//    XLog(@"saved content %@ for key %@", content, [self keyForCurrentParameter]);
 }
 
 - (void)setParameterValue:(OperationItemActionParameterValue *)parameterValue {
@@ -136,6 +173,7 @@
 }
 
 #pragma mark -
+
 - (NSString *)executionCommand {
     NSString *result;
     NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
@@ -171,30 +209,29 @@
 }
 
 - (NSArray *)validPossibleValues {
-    NSArray *valid =  [_possibleValues 
+    NSArray *valid =  [[self possibleValues] 
                        filteredArrayUsingPredicate:[NSPredicate 
                                                     predicateWithFormat:@"isHidden == NO"]];
     return valid;
 }
 
-
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index {
-    if ([self possibleValues] && (index < [[self possibleValues] count])) {
+    if (self.possibleValues && (index < self.possibleValues.count)) {
         return [[self possibleValues] objectAtIndex:index];
     }
     return nil;
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index {
-    if ([self validPossibleValues] && (index < [[self validPossibleValues] count])) {
+    if (self.validPossibleValues && (index < self.possibleValues.count)) {
         return [[self validPossibleValues] objectAtIndex:index];
     }
     return nil;
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue {
-    if ([self defaultValueIndex] >= 0 
-        && ([self defaultValueIndex] < ([[self possibleValues] count]))) {
+    if (self.defaultValueIndex >= 0 
+        && (self.defaultValueIndex < self.possibleValues.count)) {
         OperationItemActionParameterValue *value =  [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
         if (value.isHidden) {
             return nil;

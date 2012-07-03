@@ -85,7 +85,7 @@
     
     if (isValid) {
         [_doneButton setEnabled:YES];
-        [operationItemActionParameter saveChoosenPrameterValuesAsUserDefault];
+        [operationItemActionParameter saveChoosenParameterValuesAsUserDefault];
     } else {
         [_doneButton setEnabled:NO];
     }

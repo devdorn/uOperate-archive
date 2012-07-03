@@ -33,7 +33,7 @@
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, getter = isDisabled) BOOL disabled;
 @property (nonatomic, getter = isHidden) BOOL hidden;
-@property (nonatomic, getter = shouldSaveParameterValuesForOperationItemInstance) BOOL saveParameterValuesForOperationItemInstance;
+@property (nonatomic, getter = shouldSaveParameterValuesForOperationItems) BOOL saveParameterValuesForOperationItems;
 @property (nonatomic, strong) NSMutableArray *parameterValues;
 
 
@@ -46,7 +46,7 @@
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
 
--(void)saveChoosenPrameterValuesAsUserDefault;
+-(void)saveChoosenParameterValuesAsUserDefault;
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;

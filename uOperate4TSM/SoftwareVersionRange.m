@@ -83,4 +83,17 @@
     return (isGreaterThenOrEqual && isLessThenOrEqual);
 }
 
+#pragma mark -
+
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[SoftwareVersionRange class]]) {
+        return NO;
+    }
+    SoftwareVersionRange *val = object;
+    
+    BOOL result = [self.minVersion isEqualToString:val.minVersion];
+    result &= [self.maxVersion isEqualToString:val.maxVersion];
+    return result;
+}
+
 @end

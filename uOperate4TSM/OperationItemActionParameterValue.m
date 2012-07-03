@@ -7,6 +7,8 @@
 //
 
 #import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameter.h"
+#import "SoftwareVersionRange.h"
 
 @implementation OperationItemActionParameterValue
 
@@ -50,10 +52,28 @@
         [copy setRequired:self.required];
         [copy setDefaultValue:self.defaultValue];
         [copy setHidden:self.hidden];
+
+        // we don't want a copy of the pointer
+        [copy setOperationItemActionParameter:self.operationItemActionParameter];
    }
     return copy;
 }
 
 
+#pragma mark -
+
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[OperationItemActionParameterValue class]]) {
+        return NO;
+    }
+    OperationItemActionParameterValue *val = object;
+    
+    BOOL result = [self.type isEqualToString:val.type];
+    result &= [self.content isEqual:val.content];
+    result &= [self.availableVersionRange isEqual:self.availableVersionRange];
+    result &= (self.required == self.required);
+    
+    return result;
+}
 
 @end
