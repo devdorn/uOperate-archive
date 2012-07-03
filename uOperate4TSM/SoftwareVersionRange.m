@@ -77,8 +77,8 @@
     result = [version compare:range.maxVersion];
     isLessThenOrEqual = (result == NSOrderedAscending || result == NSOrderedSame);
     
-    XLog(@"version(%@) >= range.minVersion(%@) = %d && version <= range.maxVersion(%@) = %d", 
-         version, range.minVersion, isGreaterThenOrEqual, range.maxVersion, isLessThenOrEqual);
+//    XLog(@"version(%@) >= range.minVersion(%@) = %d && version <= range.maxVersion(%@) = %d", 
+//         version, range.minVersion, isGreaterThenOrEqual, range.maxVersion, isLessThenOrEqual);
 
     return (isGreaterThenOrEqual && isLessThenOrEqual);
 }
