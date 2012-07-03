@@ -76,11 +76,18 @@
 - (NSString *)keyForCurrentParameter {
     OperationItemActionParameterGroup *group = self.operationItemActionParameterGroup;
     OperationItemAction *action = group.operationItemAction;
-    NSString *result = [[action.operationItems lastObject] title];
+    NSString *result = @"";
     
-    result = [[result stringByAppendingFormat:@".%@.%@",action.name, self.name] lowercaseString];
+    // if single select, we remember the choices for this item
+    if ([action.operationItems count] == 1) {
+        result = [[action.operationItems objectAtIndex:0] title];            
+    }
     
-    XLog(@"Key = %@", result);
+    //no space lowercase
+    result = [[[result stringByAppendingFormat:@"%@%@",action.name, self.name] lowercaseString] 
+              stringByReplacingOccurrencesOfString:@" " withString:@""];
+
+//    XLog(@"Key = %@", result);
     return result;
 }
 
@@ -113,13 +120,13 @@
                         OperationItemActionParameterValue *value = [self.possibleValues objectAtIndex:foundIdx];                        
                         // add value
                         [_parameterValues addObject:value];
-                        XLog(@"found content %@ for key %@", value.content, [self keyForCurrentParameter]);
+//                        XLog(@"found content %@ for key %@", value.content, [self keyForCurrentParameter]);
                     }
                 } else {
                     // generate and set saved single value
                     self.parameterValue = [[OperationItemActionParameterValue alloc] initWithType:self.type content:content andOperationItemActionParameter:self]; 
                     self.parameterValue.required = self.required;
-                    XLog(@"found content %@ for key %@", self.parameterValue.content, [self keyForCurrentParameter]);
+//                    XLog(@"found content %@ for key %@", self.parameterValue.content, [self keyForCurrentParameter]);
                 }
             }
         }
@@ -151,7 +158,7 @@
     [[SettingsStoreUserDefaults sharedStore] setObject:content forKey:[self keyForCurrentParameter]];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
     
-    XLog(@"saved content %@ for key %@", content, [self keyForCurrentParameter]);
+//    XLog(@"saved content %@ for key %@", content, [self keyForCurrentParameter]);
 }
 
 - (void)setParameterValue:(OperationItemActionParameterValue *)parameterValue {
