@@ -27,7 +27,6 @@
         _type = type;
         _content = content;
         _operationItemActionParameter = operationItemActionParameter;
-        _availableVersionRange = MAX_SOFTWARE_VERSION_RANGE;
         _required = NO;
         _defaultValue = NO;
     }

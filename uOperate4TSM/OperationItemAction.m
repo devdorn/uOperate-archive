@@ -73,7 +73,8 @@
 }
 
 - (BOOL)isParameterless {
-    return ((![self parameterGroups]) || ([[self parameterGroups] count] == 0));
+    return ((![self parameterGroups]) 
+            || ([[self parameterGroups] count] == 0));
 }
 
 - (OperationItemActionParameter *)operationItemActionParameterAtIndexPath:(NSIndexPath *)indexPath {

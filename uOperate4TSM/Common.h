@@ -13,11 +13,6 @@ typedef enum {
     SortDirectionDescending
 } SortDirection;
 
-typedef struct SoftwareVersionRange {
-    float minVersion;
-    float maxVersion;
-} SoftwareVersionRange;
-
 @interface Common : NSObject
 
 + (CGRect)frame:(CGRect)frame withNewX:(CGFloat)x;
@@ -34,8 +29,6 @@ typedef struct SoftwareVersionRange {
 + (BOOL)string:(NSString *)firstString isEqualToString:(NSString *)secondString;
 
 + (BOOL)isIPad;
-
-struct SoftwareVersionRange makeSoftwareVersionRange(float min, float max);
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor);

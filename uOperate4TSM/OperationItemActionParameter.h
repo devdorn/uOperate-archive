@@ -10,7 +10,7 @@
 
 @class OperationItemActionParameterValue;
 @class OperationItemActionParameterGroup;
-
+@class SoftwareVersionRange;
 
 #define kStaticParameterList @"StaticParameterList"
 #define kDynamicParameterList @"DynamicParameterList"
@@ -30,7 +30,7 @@
 @property (nonatomic) NSInteger defaultValueIndex;
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, strong) NSMutableArray *possibleValues;
-@property (nonatomic) SoftwareVersionRange availableVersionRange;
+@property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, getter = isDisabled) BOOL disabled;
 @property (nonatomic, getter = isHidden) BOOL hidden;
 @property (nonatomic, getter = shouldSaveParameterValuesForOperationItemInstance) BOOL saveParameterValuesForOperationItemInstance;

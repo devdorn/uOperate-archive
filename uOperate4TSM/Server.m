@@ -7,6 +7,7 @@
 //
 
 #import "Server.h"
+#import "SoftwareVersionRange.h"
 
 @implementation Server
 @synthesize serverName = _serverName;
@@ -33,6 +34,10 @@
     }
     
     return result;
+}
+
+- (void)setVersion:(NSString *)version {
+    _version = [SoftwareVersionRange adjustVersionString:version];
 }
 
 //- (BOOL)isEqual:(id)object {

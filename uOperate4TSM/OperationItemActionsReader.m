@@ -11,6 +11,7 @@
 #import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
+#import "SoftwareVersionRange.h"
 
 @implementation OperationItemActionsReader
 
@@ -23,37 +24,68 @@
     return self;
 }
 
-- (NSArray *)operationItemActionsForSoftwareVersion:(NSNumber *)version {
+- (NSArray *)operationItemActionsForSoftwareVersion:(NSString *)version {
     NSArray *actions = [self operationItemActionsForOperationItemType:_type];
     // we want to remove stuff, so make a copy!
     NSMutableArray *copyActions = [[NSMutableArray alloc] initWithArray:actions copyItems:YES];
     
+    // Filter actions
+    NSPredicate *actionPredicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        OperationItemAction *action = evaluatedObject;
+        return ([SoftwareVersionRange isVersion:version inSoftwareVersionRange:action.availableVersionRange]);
+    }];
+
+    // filter parameterGroup
+    NSPredicate *parameterGroupPredicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        OperationItemActionParameterGroup *actionParameterGroup = evaluatedObject;
+        return ([actionParameterGroup.parameters count] > 0);
+    }];
+    
+    // filter parameters
+    NSPredicate *parameterPredicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        OperationItemActionParameter *actionParameter = evaluatedObject;
+        return ([SoftwareVersionRange isVersion:version inSoftwareVersionRange:actionParameter.availableVersionRange]);
+    }];
+
+    // filter parameter values
+    NSPredicate *parameterValuePredicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        OperationItemActionParameterValue *actionParameterValue = evaluatedObject;
+        return ([SoftwareVersionRange isVersion:version inSoftwareVersionRange:actionParameterValue.availableVersionRange]);
+    }];
+
+    [copyActions filterUsingPredicate:actionPredicate];
+    
     for (OperationItemAction *action in copyActions) {
-        if (![self version:version inSoftwareVersionRange:action.availableVersionRange]) {
-            [copyActions removeObject:action];
-        }
-        for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
-            for (OperationItemActionParameter *param in paramGroup.parameters) {
-                if (![self version:version inSoftwareVersionRange:param.availableVersionRange]) {
-                    [paramGroup.parameters removeObject:param];
-                } else {
-                    for (OperationItemActionParameterValue *value in param.possibleValues) {
-                        if (![self version:version inSoftwareVersionRange:value.availableVersionRange]) {
-                            [param.possibleValues removeObject:value];
-                        }
-                    }
-                }
-            }
-        }
+      for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
+          [paramGroup.parameters filterUsingPredicate:parameterPredicate];
+          for (OperationItemActionParameter *param in paramGroup.parameters) {
+              [param.parameterValues filterUsingPredicate:parameterValuePredicate];
+          }
+      }
+        [action.parameterGroups filterUsingPredicate:parameterGroupPredicate];
     }
 
+//    for (OperationItemAction *action in copyActions) {
+//        if (![self version:version inSoftwareVersionRange:action.availableVersionRange]) {
+//            [copyActions removeObject:action];
+//        }
+//        for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
+//            for (OperationItemActionParameter *param in paramGroup.parameters) {
+//                if (![self version:version inSoftwareVersionRange:param.availableVersionRange]) {
+//                    [paramGroup.parameters removeObject:param];
+//                } else {
+//                    for (OperationItemActionParameterValue *value in param.possibleValues) {
+//                        if (![self version:version inSoftwareVersionRange:value.availableVersionRange]) {
+//                            [param.possibleValues removeObject:value];
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//    }
     return copyActions;
 }
 
-- (BOOL)version:(NSNumber *)version inSoftwareVersionRange:(SoftwareVersionRange)range {
-    return ([version floatValue] >= range.minVersion 
-            && [version floatValue] <= range.maxVersion);
-}
 
 + (NSArray *)operationItemActionsForOperationItemActionParameters:(NSArray*)operationItemActions withParameterType:(NSString *)type {
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
@@ -146,21 +178,6 @@
     return [operationItemActions filteredArrayUsingPredicate:predicate];
 }
 
-
-- (SoftwareVersionRange)versionRangeForArray:(NSArray *)rangeArray {
-    SoftwareVersionRange versionRange = MAX_SOFTWARE_VERSION_RANGE;
-    if (!rangeArray || rangeArray.count != 2) {
-        if (rangeArray.count == 1) {
-            // only min is given
-            versionRange.minVersion = [[rangeArray objectAtIndex:0] floatValue];
-        }
-    } else {
-        versionRange = makeSoftwareVersionRange([[rangeArray objectAtIndex:0] floatValue], 
-                                                [[rangeArray objectAtIndex:1] floatValue]);
-    }
-    return versionRange;
-}
-
 - (NSArray *)operationItemActionsForOperationItemType:(OperationItemType)type {
     static NSMutableDictionary *cachedActions = nil;
 
@@ -182,7 +199,7 @@
                                            title:[actionDict objectForKey:@"Title"] 
                                            operationItems:_operationItems
                                            andIdentifier:[[actionDict objectForKey:@"Identifier"] intValue]];
-            action.availableVersionRange = [self versionRangeForArray:[actionDict objectForKey:@"VersionRange"]];
+            action.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionDict objectForKey:@"VersionRange"]];
             action.parameterGroups = [self operationItemActionParameterGroupsFromPlistArray:[actionDict objectForKey:@"ParameterGroups"] andOperationItemAction:action];
             
             [actions addObject:action];
@@ -217,7 +234,7 @@
 
 
 - (NSMutableArray *)operationItemActionParametersFromPlistArray:(NSArray *)plistContent
-                                                   versionRange:(SoftwareVersionRange)versionRange
+                                                   versionRange:(SoftwareVersionRange *)versionRange
                                               andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)paramGroup {
     NSMutableArray *actionParams = [[NSMutableArray alloc] init];
     
@@ -240,7 +257,7 @@
         parameter.saveParameterValuesForOperationItemInstance = [[actionParamDict objectForKey:@"SaveParameterValuesForOperationItemInstance"] boolValue];    
 
         if ([actionParamDict objectForKey:@"VersionRange"]) {
-            parameter.availableVersionRange = [self versionRangeForArray:[actionParamDict objectForKey:@"VersionRange"]];
+            parameter.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionParamDict objectForKey:@"VersionRange"]];
         } else {
             // use given versionRange (from Action)
             parameter.availableVersionRange = versionRange;
@@ -271,7 +288,7 @@
         paramValue.required = param.required;
         
         if ([actionParamValueDict objectForKey:@"VersionRange"]) {
-            paramValue.availableVersionRange = [self versionRangeForArray:[actionParamValueDict objectForKey:@"VersionRange"]];
+            paramValue.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionParamValueDict objectForKey:@"VersionRange"]];
         } else {
             // use versionRange from parameter
             paramValue.availableVersionRange = param.availableVersionRange;

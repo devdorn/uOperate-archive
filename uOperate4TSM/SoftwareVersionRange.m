@@ -1,0 +1,86 @@
+//
+//  SoftwareVersionRange.m
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 03.07.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import "SoftwareVersionRange.h"
+
+#define MAX_VERSION @"99.99.99"
+
+@implementation SoftwareVersionRange
+@synthesize minVersion = _minVersion, maxVersion = _maxVersion;
+
+- (id)initWithMinVersion:(NSString *)minVersion andMaxVersion:(NSString *)maxVersion {
+    self = [super init];
+    
+    if (self) {
+        _minVersion = [SoftwareVersionRange adjustVersionString:minVersion];
+        _maxVersion = [SoftwareVersionRange adjustVersionString:maxVersion];
+    }
+    
+    return self;
+}
+
+- (id)initWithMinVersion:(NSString *)minVersion {
+    return [self initWithMinVersion:minVersion andMaxVersion:MAX_VERSION];
+}
+
+- (id)init {
+    return [self initWithMinVersion:@"00"];
+}
+
++ (NSString *)adjustVersionString:(NSString*)input {
+    NSString *result = input.copy;
+    
+    while ([result componentsSeparatedByString:@"."].count < 3) {
+        result = [result stringByAppendingString:@".00"];
+    }
+    
+    return result;
+}
+
++ (SoftwareVersionRange *)versionRangeForArray:(NSArray *)rangeArray {
+    SoftwareVersionRange *versionRange;
+    if (!rangeArray || rangeArray.count != 2) {
+        if (rangeArray.count == 1) {
+            // only min is given
+            versionRange = [[SoftwareVersionRange alloc] initWithMinVersion:[rangeArray objectAtIndex:0]];
+        }else {
+            versionRange = [[SoftwareVersionRange alloc] init];
+        }
+    } else {
+        versionRange = [[SoftwareVersionRange alloc] initWithMinVersion:[rangeArray objectAtIndex:0] 
+                                                          andMaxVersion:[rangeArray objectAtIndex:1]];
+    }
+    return versionRange;
+}
+
++ (BOOL)isVersion:(NSString *)version inSoftwareVersionRange:(SoftwareVersionRange * )range {
+    if (!range) {
+        return YES;
+    }
+    
+    // (result == NSOrderedAscending) // version < range...
+    // (result == NSOrderedDescending) // version > range...
+    // (result == NSOrderedSame) // version == range.range...
+
+    BOOL isGreaterThenOrEqual;
+    BOOL isLessThenOrEqual;
+    NSComparisonResult result;
+    
+    result = [version compare:range.minVersion];
+    isGreaterThenOrEqual = (result == NSOrderedDescending || result == NSOrderedSame);
+
+    result = [version compare:range.maxVersion];
+    isLessThenOrEqual = (result == NSOrderedAscending || result == NSOrderedSame);
+    
+    XLog(@"version(%@) >= range.minVersion(%@) = %d && version <= range.maxVersion(%@) = %d", 
+         version, range.minVersion, isGreaterThenOrEqual, range.maxVersion, isLessThenOrEqual);
+
+    return (isGreaterThenOrEqual && isLessThenOrEqual);
+}
+
+@end

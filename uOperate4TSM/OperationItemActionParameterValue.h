@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 
 @class OperationItemActionParameter;
+@class SoftwareVersionRange;
 
 @interface OperationItemActionParameterValue : NSObject<NSCopying>
 
@@ -16,7 +17,7 @@
 // to indicate custom controls?
 @property (nonatomic, copy) NSString *type;
 @property (nonatomic, strong) id content;
-@property (nonatomic) SoftwareVersionRange availableVersionRange;
+@property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, getter = isDefaultValue) BOOL defaultValue;
 @property (nonatomic, getter = isHidden) BOOL hidden;

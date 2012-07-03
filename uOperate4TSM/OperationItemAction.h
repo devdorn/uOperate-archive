@@ -10,6 +10,7 @@
 #import "OperationItemActionParameter.h"
 
 @class OperationItem;
+@class SoftwareVersionRange;
 
 @interface OperationItemAction : NSObject <NSCopying> 
 
@@ -20,7 +21,7 @@
 @property (nonatomic, getter = isHidden) BOOL hidden;
 
 @property (nonatomic, strong) NSArray *operationItems;
-@property (nonatomic) SoftwareVersionRange availableVersionRange;
+@property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 
 - (NSString *)executionCommand;
 - (BOOL)isParameterless;

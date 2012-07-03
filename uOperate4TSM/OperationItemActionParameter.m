@@ -39,7 +39,6 @@
         _type = type;
         _operationItemActionParameterGroup = operationItemActionParameterGroup;
         _defaultValueIndex  = 0;
-        _availableVersionRange = MAX_SOFTWARE_VERSION_RANGE;
         _required = NO;
         _disabled = NO;
         _hidden = NO;

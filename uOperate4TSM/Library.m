@@ -100,7 +100,7 @@
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems 
-                                        andVersion:(NSNumber *)version {
+                                        andVersion:(NSString *)version {
 //    XLog();  
     
     // libray Actions can only be performed on one library at the time

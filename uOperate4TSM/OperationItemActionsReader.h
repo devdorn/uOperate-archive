@@ -10,10 +10,10 @@
 #import "OperationItem.h"
 
 @interface OperationItemActionsReader : NSObject {
-    
     OperationItemType _type;
     NSArray *_operationItems;
 }
+
 + (NSArray *)operationItemActionsForOperationItemActionParameters:(NSArray *)operationItemActions withParameterType:(NSString *)type;
 + (NSArray *)operationItemActionsForOperationItemActionParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key ;
 
@@ -23,6 +23,6 @@
 + (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
 
 - (id)initWithOperationItemType:(OperationItemType)type andOperationItems:(NSArray *)operationItems;
-- (NSArray *)operationItemActionsForSoftwareVersion:(NSNumber *)version;
+- (NSArray *)operationItemActionsForSoftwareVersion:(NSString *)version;
 
 @end
