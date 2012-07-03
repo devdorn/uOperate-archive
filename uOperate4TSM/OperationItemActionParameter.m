@@ -77,7 +77,7 @@
     
     result = [result stringByAppendingFormat:@".%@.%@",action.name, self.name];
     
-    XLog(@"Key = %@", result);
+//    XLog(@"Key = %@", result);
     
     return result;
 }
@@ -147,7 +147,7 @@
     }
     
     if ([tmpArray count] > 0) {
-        result = [NSString stringWithFormat:@"%@ = %@", self.name, [tmpArray componentsJoinedByString:@", "]];
+        result = [NSString stringWithFormat:@"%@=%@", self.name, [tmpArray componentsJoinedByString:@","]];
     }
     
     return result;

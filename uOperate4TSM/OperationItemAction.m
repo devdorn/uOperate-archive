@@ -53,8 +53,6 @@
 }
 
 - (NSString *)executionCommand {
-    NSString *command = self.name;
-    
     NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterGroup *group in self.parameterGroups) {
         for (OperationItemActionParameter *parameter in group.parameters) {
@@ -64,11 +62,14 @@
         }
     }
     
-    if ([tmpArray count] > 0) {
-        command = [command stringByAppendingFormat:@" %@", [tmpArray componentsJoinedByString:@", "]];
+    NSString *operartionItemName = [[[self operationItems] lastObject] title];
+    
+    // word with spaces > use ""
+    if ([operartionItemName componentsSeparatedByString:@" "].count > 1) {
+        operartionItemName = [NSString stringWithFormat:@"\"%@\"", operartionItemName];
     }
     
-    return command;
+    return [NSString stringWithFormat:@"%@ %@ %@", self.name, operartionItemName, [tmpArray componentsJoinedByString:@" "]];
 }
 
 - (BOOL)isParameterless {
