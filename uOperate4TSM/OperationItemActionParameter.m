@@ -259,4 +259,22 @@
     return nil;
 }
 
+
+//#pragma mark -
+//
+//- (BOOL)isEqual:(id)object {
+//    if (![object isKindOfClass:[OperationItemActionParameter class]]) {
+//        return NO;
+//    }
+//    // TODO!!!
+//    return YES;
+//    
+////    BOOL result = [self.type isEqualToString:val.type];
+////    result &= [self.name isEqual:val.name];
+////    
+////    return result;
+//    
+//}
+
+
 @end

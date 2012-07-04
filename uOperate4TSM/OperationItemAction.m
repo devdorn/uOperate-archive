@@ -114,4 +114,22 @@
     }
 }
 
+
+
+//#pragma mark -
+//
+//- (BOOL)isEqual:(id)object {
+//    if (![object isKindOfClass:[OperationItemAction class]]) {
+//        return NO;
+//    }
+//    // TODO!!!
+//    return YES;
+//    
+//    //    BOOL result = [self.name isEqualToString:val.name];
+//    //    result &= [self.title isEqual:val.title];
+//    //    
+//    //    return result;
+//    
+//}
+
 @end
