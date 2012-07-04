@@ -137,7 +137,7 @@
     return _selectedItems;
 }
 
-- (void)setSelectedItem:(NSIndexPath *)selectedItem {
+- (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem {
     if (![self selectedItems]) {
         [self setSelectedItems:[NSMutableArray arrayWithObject:selectedItem]];
     } else {
@@ -146,7 +146,7 @@
     }
 }
 
-- (NSIndexPath *)selectedItem {
+- (OperationItemActionParameterValue *)selectedItem {
     if (![self selectedItems] || [[self selectedItems] count] == 0) {
         return nil;
     }
@@ -164,9 +164,12 @@
 }
 
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
-    [self deselectCell:[[self tableView] cellForRowAtIndexPath:[self selectedItem]]];
+    NSIndexPath *oldPath = [NSIndexPath indexPathForRow:
+                            [[self dataSourceItems] indexOfObject:[self selectedItem]] inSection:0];
+    
+    [self deselectCell:[[self tableView] cellForRowAtIndexPath:oldPath]];
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
-    [self setSelectedItem:indexPath];
+    [self setSelectedItem:[self dataSourceItemAtIndexPath:indexPath]];
 }
 
 - (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString*)identifier {
@@ -326,7 +329,7 @@
         }
         // cell has current value?
         if ([possibleValue isEqual:[[self operationItemActionParameter] parameterValue]]) {
-            [self setSelectedItem:indexPath];    
+            [self setSelectedItem:possibleValue];    
         }
     }
     
@@ -335,11 +338,11 @@
         // cell has current value?
         if ([[[self operationItemActionParameter] parameterValues] indexOfObject:possibleValue] 
             < [[[self operationItemActionParameter] parameterValues] count]) {
-            [[self selectedItems] addObject:indexPath];    
+            [[self selectedItems] addObject:possibleValue];    
         }
     }
     
-    if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
+    if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
         [self selectCell:cell];
     } else {
         [self deselectCell:cell];
@@ -361,10 +364,10 @@
     NSString *type = [[self operationItemActionParameter] type];
     
     // uncheck handling
-    if ([[self selectedItems] indexOfObject:indexPath] < [[self selectedItems] count]) {
+    if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {
         // is already selected, don't deselect to 0
         if (!(isRequired && [[self selectedItems] count] < 2)) {
-            [[self selectedItems] removeObject:indexPath];
+            [[self selectedItems] removeObject:paramValue];
             [[[self operationItemActionParameter] parameterValues] removeObject:paramValue];
             [self deselectCell:[tableView cellForRowAtIndexPath:indexPath]];
             [self valueChanged];
@@ -380,7 +383,7 @@
         [[self operationItemActionParameter] setParameterValue:paramValue];
         [self valueChanged];
     } else if ([type isEqualToString:kDynamicParameterList]) {
-        [[self selectedItems] addObject:indexPath];
+        [[self selectedItems] addObject:paramValue];
         [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
         [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
         [self valueChanged];

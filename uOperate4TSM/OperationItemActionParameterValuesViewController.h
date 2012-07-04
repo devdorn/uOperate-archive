@@ -11,6 +11,7 @@
 
 @class OperationItemActionParameter;
 @class OperationItemActionParameterValuesViewController;
+@class OperationItemActionParameterValue;
 
 @protocol OperationItemActionParameterValuesViewControllerDelegate <NSObject> 
 
@@ -32,7 +33,7 @@
 @property (nonatomic, strong) NSMutableArray *selectedItems;
 @property (nonatomic, weak) id<OperationItemActionParameterValuesViewControllerDelegate> delegate;
 
-- (void)setSelectedItem:(NSIndexPath *)selectedItem; 
+- (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem; 
 - (NSIndexPath *)selectedItem;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
