@@ -190,8 +190,14 @@
     NSString *result;
     NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterValue *val in self.parameterValues) {
-        if (val.content) {
-            [tmpArray addObject:val.content];
+        NSString *content = val.content;
+        
+        if (content) {
+            // word with spaces > use ""
+            if ([content componentsSeparatedByString:@" "].count > 1) {
+                content = [NSString stringWithFormat:@"\"%@\"", content];
+            }
+            [tmpArray addObject:content];
         }
     }
     
