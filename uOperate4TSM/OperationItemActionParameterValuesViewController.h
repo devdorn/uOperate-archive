@@ -20,7 +20,13 @@
 @end
 
 
-@interface OperationItemActionParameterValuesViewController : TableViewWithInfoSectionViewController <UITextFieldDelegate, UISearchBarDelegate>  
+@interface OperationItemActionParameterValuesViewController : TableViewWithInfoSectionViewController 
+<UITextFieldDelegate, UISearchBarDelegate> {
+
+    BOOL _isSearching;
+    NSArray *_filteredItems;
+    BOOL _hasNoResults;
+}
 
 @property (nonatomic, strong) OperationItemActionParameter *operationItemActionParameter;
 @property (nonatomic, strong) NSMutableArray *selectedItems;

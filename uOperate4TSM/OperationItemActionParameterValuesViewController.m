@@ -190,6 +190,57 @@
     return cell;
 }
 
+#pragma mark - SearchBarDelegate
+
+- (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar {
+    [searchBar setShowsCancelButton:YES animated:YES];
+    _isSearching = YES;
+//    self.tableView.allowsSelection = NO;
+//    self.tableView.scrollEnabled = NO;
+    
+}
+
+
+- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText {
+    
+}
+
+- (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar {
+    _filteredItems = [[OperationsStore sharedStore] searchForServerWithServerName:searchBar.text];
+    [searchBar resignFirstResponder];
+    [self.tableView reloadData];
+}
+
+- (void)searchBarCancelButtonClicked:(UISearchBar *)searchBar {
+    [searchBar setShowsCancelButton:NO animated:YES];
+    [searchBar resignFirstResponder];
+//    self.tableView.allowsSelection = YES;
+//    self.tableView.scrollEnabled = YES;
+    searchBar.text = @"";
+    _isSearching = NO;
+    [self.tableView reloadData];
+}
+
+- (NSArray *)dataSourceItems {
+    if (_isSearching) {
+        return _filteredItems;
+    } else {
+        return [[self operationItemActionParameter] validPossibleValues];
+    }
+}
+
+- (OperationItemActionParameterValue *)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
+    OperationItemActionParameterValue *paramValue;
+    
+    if (_isSearching) {
+        paramValue = [[self dataSourceItems] objectAtIndex:indexPath.row];
+    } else {
+        paramValue = [[self operationItemActionParameter] operationItemActionParameterValidValueAtIndex:indexPath.row];        
+    }
+    
+    return paramValue;
+}
+
 #pragma mark - TableViewDelegate
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
@@ -216,17 +267,36 @@
     if ([[self operationItemActionParameter] type] == kNumericParameter) {
         return 1;
     }
-    return [[[self operationItemActionParameter] validPossibleValues] count];
+    
+    NSInteger count = [[self dataSourceItems] count];
+    if (count == 0) {
+        count = 1;
+        _hasNoResults = YES;
+    }else {
+        _hasNoResults = NO;
+    }
+    
+    return count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
+    if (_hasNoResults) {
+        NSString *emptyResultCellIdentifier = @"EmptyResultCell";
+        UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:emptyResultCellIdentifier];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:emptyResultCellIdentifier];
+        }
+        
+        cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
+        return cell;
+    }
+    
     NSString *cellType = [[self operationItemActionParameter] type];
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
 
     // Parameter
-    OperationItemActionParameterValue *possibleValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
-
+    OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
 
     if ([cellType isEqualToString:kNumericParameter]) {
         NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
@@ -268,8 +338,13 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
    
-    OperationItemActionParameterValue *paramValue = [[self operationItemActionParameter] operationItemActionParameterValueAtIndex:indexPath.row];
-
+    if (_hasNoResults) {
+        [tableView deselectRowAtIndexPath:indexPath animated:NO];
+        return;
+    }
+    
+    OperationItemActionParameterValue *paramValue = [self dataSourceItemAtIndexPath:indexPath]; 
+    
     BOOL isRequired = [[self operationItemActionParameter] isRequired];
     NSString *type = [[self operationItemActionParameter] type];
     

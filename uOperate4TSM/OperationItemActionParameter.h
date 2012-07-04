@@ -51,7 +51,7 @@
 
 -(void)saveChoosenParameterValuesAsUserDefault;
 
-- (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;
+//- (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
 

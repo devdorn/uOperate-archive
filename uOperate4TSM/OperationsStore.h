@@ -18,6 +18,8 @@
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;
 
 - (NSMutableArray *)fetchServerList;
+- (NSArray *)searchForServerWithServerName:(NSString *)serverName;
+
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server;
 - (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
 
