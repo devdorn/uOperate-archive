@@ -20,7 +20,7 @@
 @end
 
 
-@interface OperationItemActionParameterValuesViewController : TableViewWithInfoSectionViewController <UITextFieldDelegate>  
+@interface OperationItemActionParameterValuesViewController : TableViewWithInfoSectionViewController <UITextFieldDelegate, UISearchBarDelegate>  
 
 @property (nonatomic, strong) OperationItemActionParameter *operationItemActionParameter;
 @property (nonatomic, strong) NSMutableArray *selectedItems;

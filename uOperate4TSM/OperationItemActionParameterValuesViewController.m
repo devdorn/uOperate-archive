@@ -10,6 +10,8 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 #import "NumericSelectViewCell.h"
+#import "OperationsStore.h"
+#import "Server.h"
 
 #define kLightBlueColor [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
 
@@ -29,19 +31,37 @@
 }
 
 - (void)viewDidLoad {
-    self.sectionInfoTitleLabel.text = [NSString stringWithFormat:
-                                       NSLocalizedString(@"Parameter %@ as used", @"Header Infosection in ActionParameterValues Dialog"), 
-                                       [[self operationItemActionParameter] name]];
+    [super viewDidLoad];
     
-    // check, if we have actions with dynamic content
-    if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-        // we have a bunch of data and nees a Searchbar
+    // dynamic value handling
+    if ([self.operationItemActionParameter.type isEqualToString:kDynamicParameterList]) {
         
+        // check, if we have actions with dynamic content
+        if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
+            // we have a bunch of data and nees a Searchbar
+            NSMutableArray *serverList = [[OperationsStore sharedStore] fetchServerList];
+            
+            for (Server *server in serverList) {
+                OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:[server serverName] andOperationItemActionParameter:self.operationItemActionParameter];
+                
+                [[self.operationItemActionParameter possibleValues] addObject:value];
+            }
+        }
+        
+        UISearchBar *searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 45)];
+        searchBar.delegate = self;
+        self.tableView.tableHeaderView = searchBar;
     }
 }
 
 - (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated]; 
+    
     OperationItemActionParameter *param = [self operationItemActionParameter];
+
+    self.sectionInfoTitleLabel.text = [NSString stringWithFormat:
+                                       NSLocalizedString(@"Parameter %@ as used", @"Header Infosection in ActionParameterValues Dialog"), 
+                                       [param name]];
     
     NSString *text = (param && param.executionCommand) 
     ?  param.executionCommand

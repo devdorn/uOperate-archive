@@ -45,6 +45,8 @@
 }
 
 -(void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    
     // let the responsable Controller (hopefully the guy we got the OperationItemAction in the first place) handle 
     // connected parameter checks and let him disable parameters if necessary
     if ([self delegate]

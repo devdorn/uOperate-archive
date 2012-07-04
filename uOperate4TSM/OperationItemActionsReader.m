@@ -213,7 +213,7 @@
                                                    type:[actionParamDict objectForKey:@"Type"] 
                                                    andOperationItemActionParameterGroup:paramGroup];
         
-        if (parameter.type == kDynamicParameterList) {
+        if ([parameter.type isEqualToString:kDynamicParameterList]) {
             parameter.dataSourceKey = [actionParamDict objectForKey:@"DataSourceKey"];     
         }
         
