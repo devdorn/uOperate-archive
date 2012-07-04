@@ -7,10 +7,12 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "BaseUOperateModel.h"
 
-@interface User : NSObject
+@interface User : NSObject<BaseUOperateModel>
 
 @property (nonatomic, copy) NSString *username;
+@property (nonatomic, copy) NSString *title;
 
 + (User *)currentUser;
 

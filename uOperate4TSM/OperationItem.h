@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "BaseUOperateModel.h"
 
 typedef enum OperationItemType{
     OperationItemTypeUnknown,
@@ -14,15 +15,15 @@ typedef enum OperationItemType{
     OperationItemTypeDrive,
 }OperationItemType;
 
-@protocol OperationItem <NSObject>
+@protocol OperationItem <NSObject, BaseUOperateModel>
+
+@property (nonatomic, copy) NSString *title;
+
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
 + (NSArray *)entitySortColumnTitles;
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version;
 
 - (NSArray *)lableValueListFromObject;
-- (NSString *)title;
-- (void)setTitel:(NSString *)titel;
-
 - (OperationItemType)operationItemType;
 
 @end

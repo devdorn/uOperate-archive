@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "BaseUOperateModel.h"
 
 typedef enum {
     ServerRoleLibraryManager = 1,
@@ -20,13 +21,14 @@ typedef enum {
     ServerStatusWarning = 2
 }ServerStatus;
 
-@interface Server : NSObject
+@interface Server : NSObject <BaseUOperateModel>
 
 @property (nonatomic, copy) NSString *serverName;
 @property (nonatomic, copy) NSString *hostName;
 @property (nonatomic, copy) NSArray *roles;
 @property (nonatomic) ServerStatus status;
 @property (nonatomic, copy) NSString *version;
+@property (nonatomic, copy) NSString *title;
 
 + (NSString *)serverRoleToString:(ServerRole)serverRole;
 

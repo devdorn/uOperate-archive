@@ -24,7 +24,7 @@
 <UITextFieldDelegate, UISearchBarDelegate> {
 
     BOOL _isSearching;
-    NSArray *_filteredItems;
+    NSMutableArray *_filteredItems;
     BOOL _hasNoResults;
 }
 

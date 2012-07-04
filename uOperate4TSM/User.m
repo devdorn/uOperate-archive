@@ -10,6 +10,7 @@
 
 @implementation User
 @synthesize username = _username;
+@synthesize title = _title;
 
 + (User *)currentUser {
     static User *user = nil;

@@ -134,21 +134,10 @@
 
 - (NSArray *)searchForServerWithServerName:(NSString *)serverName {
     // decide, where to filter / search: Server or Client?
-    
     NSMutableArray *serverList = [self fetchServerList];
-    return [self filterList:serverList forKey:@"serverName" andValue:serverName];
+    return [serverList filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"serverName CONTAINS[c] %@", serverName]];
 }
 
-- (NSArray *)filterList:(NSArray *)list forKey:(NSString *)key andValue:(NSString *)value {
-    if (!list || list.count == 0 || !value || value.length == 0) {
-        return list;
-    }
-    
-    NSMutableArray *filteredResult = [[NSMutableArray alloc] initWithArray:list];
-    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"%@ LIKE %@", key, value];
-    [filteredResult filterUsingPredicate:predicate];
-    return filteredResult;
-}
 
 /*********** DUMMY DATA ************/
 - (NSMutableArray *)fetchDummyServerData {

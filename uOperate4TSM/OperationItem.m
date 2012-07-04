@@ -10,6 +10,7 @@
 #define ERROR_TEXT @"'%@' must be implemented in subclasses of OperationItemDetail."
 
 @implementation OperationItem
+@synthesize title = _title;
 
 + (NSArray *)entitySortColumnTitles {
     [NSException raise:@"Unimplemented"
@@ -25,17 +26,6 @@
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
     return [NSArray array];
-}
-
-- (NSString *)title {
-    [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
-    return @"";
-}
-
-- (void)setTitel:(NSString *)titel {
-    [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSNumber *)version {

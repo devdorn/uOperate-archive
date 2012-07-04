@@ -14,6 +14,7 @@
 #import "Server.h"
 
 #define kLightBlueColor [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
+#define kEmptyResult @"EmptyResult"
 
 @implementation OperationItemActionParameterValuesViewController
 
@@ -35,17 +36,9 @@
     
     // dynamic value handling
     if ([self.operationItemActionParameter.type isEqualToString:kDynamicParameterList]) {
-        
-        // check, if we have actions with dynamic content
         if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-            // we have a bunch of data and nees a Searchbar
-            NSMutableArray *serverList = [[OperationsStore sharedStore] fetchServerList];
-            
-            for (Server *server in serverList) {
-                OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:[server serverName] andOperationItemActionParameter:self.operationItemActionParameter];
-                
-                [[self.operationItemActionParameter possibleValues] addObject:value];
-            }
+            NSArray *serverList = [[OperationsStore sharedStore] fetchServerList];
+            self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:serverList];
         }
         
         UISearchBar *searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 45)];
@@ -83,6 +76,17 @@
         OperationItemActionParameter *param = [self operationItemActionParameter];
         self.sectionInfoContent = param.executionCommand;
     }
+}
+
+- (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list {
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    
+    for (id<BaseUOperateModel> item in list) {
+        OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:[item title] andOperationItemActionParameter:self.operationItemActionParameter];
+        
+        [result addObject:value];
+    }
+    return result;
 }
 
 #pragma mark - UITextFieldDelegate Functions
@@ -165,12 +169,16 @@
     [self setSelectedItem:indexPath];
 }
 
-
 - (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString*)identifier {
     UITableViewCell *cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
     
     if (cell) {
         return cell;
+    }
+    
+    if ([identifier isEqualToString:kEmptyResult]) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
     }
     
     if ([identifier isEqualToString:kStaticParameterList]
@@ -190,32 +198,43 @@
     return cell;
 }
 
+- (void)filterItemsWithSearchText:(NSString *)searchText {
+    if (!searchText || searchText.length == 0) {
+        _isSearching = NO;
+        [self.tableView reloadData];
+        return;
+    }
+
+    _isSearching = YES;
+    
+    NSArray *searchResult; 
+    if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
+        searchResult = [[OperationsStore sharedStore] searchForServerWithServerName:searchText];
+    }
+    
+    _filteredItems = [self operationItemActionParameterValuesForList:searchResult];
+    [self.tableView reloadData];
+}
+
 #pragma mark - SearchBarDelegate
 
 - (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar {
     [searchBar setShowsCancelButton:YES animated:YES];
-    _isSearching = YES;
-//    self.tableView.allowsSelection = NO;
-//    self.tableView.scrollEnabled = NO;
-    
 }
 
-
 - (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText {
-    
+    // TODO: Check performance of this!!
+    [self filterItemsWithSearchText:searchText];
 }
 
 - (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar {
-    _filteredItems = [[OperationsStore sharedStore] searchForServerWithServerName:searchBar.text];
+    [self filterItemsWithSearchText:searchBar.text];
     [searchBar resignFirstResponder];
-    [self.tableView reloadData];
 }
 
 - (void)searchBarCancelButtonClicked:(UISearchBar *)searchBar {
     [searchBar setShowsCancelButton:NO animated:YES];
     [searchBar resignFirstResponder];
-//    self.tableView.allowsSelection = YES;
-//    self.tableView.scrollEnabled = YES;
     searchBar.text = @"";
     _isSearching = NO;
     [self.tableView reloadData];
@@ -231,7 +250,7 @@
 
 - (OperationItemActionParameterValue *)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionParameterValue *paramValue;
-    
+
     if (_isSearching) {
         paramValue = [[self dataSourceItems] objectAtIndex:indexPath.row];
     } else {
@@ -282,14 +301,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
     if (_hasNoResults) {
-        NSString *emptyResultCellIdentifier = @"EmptyResultCell";
-        UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:emptyResultCellIdentifier];
-        if (!cell) {
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:emptyResultCellIdentifier];
-        }
-        
-        cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
-        return cell;
+        return [self dequeueReusableCellWithIdentifier:kEmptyResult];
     }
     
     NSString *cellType = [[self operationItemActionParameter] type];

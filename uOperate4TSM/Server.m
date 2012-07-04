@@ -15,6 +15,7 @@
 @synthesize roles = _roles;
 @synthesize status  = _status;
 @synthesize version = _version;
+@synthesize title = _title;
 
 + (NSString *)serverRoleToString:(ServerRole)serverRole {
     NSString *result = nil;
@@ -36,16 +37,18 @@
     return result;
 }
 
+- (NSString *)title {
+    if (!_title) {
+        return self.serverName;
+    }
+    
+    return _title;
+}
+
 - (void)setVersion:(NSString *)version {
     _version = [SoftwareVersionRange adjustVersionString:version];
 }
 
-//- (BOOL)isEqual:(id)object {
-//    if (![object isKindOfClass:[Server class]]) {
-//        return NO;
-//    }
-//    return [[self serverName] isEqual:[object serverName]];
-//}
 
 
 @end

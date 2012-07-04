@@ -62,7 +62,6 @@
     return copy;
 }
 
-
 #pragma mark -
 
 - (BOOL)isEqual:(id)object {
@@ -73,8 +72,6 @@
     
     BOOL result = [self.type isEqualToString:val.type];
     result &= [self.content isEqual:val.content];
-    result &= [self.availableVersionRange isEqual:self.availableVersionRange];
-    result &= (self.required == self.required);
     
     return result;
 }
