@@ -16,6 +16,8 @@
 #define kDynamicParameterList @"DynamicParameterList"
 #define kNumericParameter @"NumericParameter"
 
+#define kDataSourceKeyServerList @"ServerList"
+
 @interface OperationItemActionParameter : NSObject <NSCopying> {
 //    NSMutableArray *_parameterValues;
 }
@@ -35,6 +37,7 @@
 @property (nonatomic, getter = isHidden) BOOL hidden;
 @property (nonatomic, getter = shouldSaveParameterValuesForOperationItems) BOOL saveParameterValuesForOperationItems;
 @property (nonatomic, strong) NSMutableArray *parameterValues;
+@property (nonatomic, copy) NSString * dataSourceKey;
 
 
 - (NSString *)keyForCurrentParameter;

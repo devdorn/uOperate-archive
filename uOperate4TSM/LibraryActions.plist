@@ -54,8 +54,7 @@
 							</dict>
 						</array>
 					</dict>
-                    
-<!--                    <dict>
+                    <dict>
 						<key>Type</key>
 						<string>StaticParameterList</string>
 						<key>Name</key>
@@ -66,7 +65,7 @@
 						<string></string>
 						<key>VersionRange</key>
 						<array>
-							<string>06.03</string>
+							<string>6.3</string>
 						</array>
                         <key>Required</key>
 						<false/>
@@ -81,7 +80,19 @@
 								<string>No</string>
 							</dict>
 						</array>
-					</dict> -->
+                    </dict>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicParameterList</string>
+                        <key>DataSourceKey</key>
+                        <string>ServerList</string>
+                        <key>Name</key>
+                        <string>DynamicTable</string>
+                        <key>DefaultValueIndex</key>
+                        <integer>0</integer>
+                        <key>Description</key>
+                        <string></string>
+                    </dict>
 				</array> 
 			</dict>
 		</array>

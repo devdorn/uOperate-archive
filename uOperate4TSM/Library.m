@@ -10,6 +10,8 @@
 #import "KeyLabelValue.h"
 
 #import "OperationItemAction.h"
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionsReader.h"
 
 @implementation Library
@@ -118,9 +120,6 @@
         // NO Audit for these types
         [OperationItemActionsReader hideOperationItemActions:result withValues:[NSArray arrayWithObject:@"AUDIT LIBrary"] forKey:@"name"];
     }
-    
-    // check, if we have actions with dynamic content
-//    NSArray *typeArray = [OperationItemActionsReader operationItemActionsForOperationItemActionParameters:result withParameterType:kDynamicParameterList];
     
     // TODO: implement > what source for dynamic lists?
 //    XLog(@"typeArray kDynamicParameterList count = %d", [typeArray count]);

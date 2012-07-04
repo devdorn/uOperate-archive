@@ -32,6 +32,12 @@
     self.sectionInfoTitleLabel.text = [NSString stringWithFormat:
                                        NSLocalizedString(@"Parameter %@ as used", @"Header Infosection in ActionParameterValues Dialog"), 
                                        [[self operationItemActionParameter] name]];
+    
+    // check, if we have actions with dynamic content
+    if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
+        // we have a bunch of data and nees a Searchbar
+        
+    }
 }
 
 - (void)viewWillAppear:(BOOL)animated {

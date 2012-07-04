@@ -31,6 +31,7 @@
 @synthesize description = _description;
 @synthesize saveParameterValuesForOperationItems = _saveParameterValuesForOperationItems;
 @synthesize parameterValues = _parameterValues;
+@synthesize dataSourceKey = _dataSourceKey;
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
     self = [super init];
@@ -67,6 +68,7 @@
         [copy setHidden:self.hidden];
         [copy setDescription:self.description];
         [copy setSaveParameterValuesForOperationItems:self.shouldSaveParameterValuesForOperationItems];
+        [copy setDataSourceKey:self.dataSourceKey];
 //        XLog(@"copy : %@", [copy name]);        
     }
     
