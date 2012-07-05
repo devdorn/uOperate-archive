@@ -20,7 +20,7 @@
 @synthesize required = _required;
 @synthesize defaultValue = _defaultValue;
 @synthesize hidden = _hidden;
-
+@synthesize customControllerName = _customControllerName;
 
 - (id)initWithType:(NSString *)type content:(id)content andOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super init];
@@ -39,7 +39,6 @@
     return [self initWithType:@"" content:nil andOperationItemActionParameter:nil];
 }
 
-
 #pragma mark - NSCopying protocoll
 - (id)copyWithZone:(NSZone *)zone {
     id copy = [[[self class] alloc] init];
@@ -53,6 +52,7 @@
         [copy setRequired:self.required];
         [copy setDefaultValue:self.defaultValue];
         [copy setHidden:self.hidden];
+        [copy setCustomControllerName:self.customControllerName];
 
         // we don't want a copy of the pointer
         [copy setOperationItemActionParameter:self.operationItemActionParameter];

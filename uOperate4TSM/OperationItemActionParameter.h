@@ -15,6 +15,7 @@
 #define kStaticParameterList @"StaticParameterList"
 #define kDynamicParameterList @"DynamicParameterList"
 #define kNumericParameter @"NumericParameter"
+#define kStringParameter @"StringParameter"
 
 #define kDataSourceKeyServerList @"ServerList"
 

@@ -189,6 +189,11 @@
         [(NumericSelectViewCell *)cell setDelegate:self];
     }
     
+    if ([identifier isEqualToString:kStringParameter]) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        cell.textLabel.text = @"TODO StringParameter";
+    }
+    
     return cell;
 }
 
@@ -277,7 +282,9 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]) {
+    if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]
+        || 
+        [[[self operationItemActionParameter] type] isEqualToString:kStringParameter]) {
         return 1;
     }
     
