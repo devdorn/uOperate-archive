@@ -60,7 +60,18 @@
 					</dict>
                 </array> 
 			</dict>
+        </array>
+	</dict>
 <!-- ///////////////////// T E S T S //////////////////////////// -->        
+    <dict>
+        <key>Identifier</key>
+		<integer>150471</integer>
+        <key>Name</key>
+		<string>Tests</string>
+		<key>Title</key>
+		<string>My Tests</string>
+		<key>ParameterGroups</key>
+		<array>
             <dict>
 				<key>Title</key>
 				<string>Tests</string>
