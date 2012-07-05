@@ -90,15 +90,25 @@
 
 #pragma mark - NumericCellDelegate
 - (BOOL)numericFieldShouldReturnWithNumber:(NSNumber *)number {
-    OperationItemActionParameterValue *paramVal = [[self operationItemActionParameter] parameterValue];
-    NSNumber *oldVal = [paramVal content]; 
-
     BOOL changed = NO;
-    if ((oldVal && number) && ![number isEqualToNumber:oldVal]) {
-        changed = YES;
-    // can't compare nil
-    } else if ((!oldVal && number) || (oldVal && !number)) {
-        changed = YES;
+    
+    OperationItemActionParameterValue *paramVal = self.operationItemActionParameter.parameterValue;
+
+    if (!paramVal) { 
+        if (number) {
+            changed = YES;
+            paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:number andOperationItemActionParameter:self.operationItemActionParameter];
+            self.operationItemActionParameter.parameterValue = paramVal;
+        }
+    } else {
+        NSNumber *oldVal = [paramVal content]; 
+        
+        if ((oldVal && number) && ![number isEqualToNumber:oldVal]) {
+            changed = YES;
+            // can't compare nil
+        } else if ((!oldVal && number) || (oldVal && !number)) {
+            changed = YES;
+        }
     }
     
     if (changed) {

@@ -70,6 +70,7 @@
     [super layoutSubviews];
     self.numericTextField.delegate = self;
     [self.numericTextField becomeFirstResponder];
+    self.backgroundColor = [UIColor clearColor];
 }
 
 @end

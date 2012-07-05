@@ -98,6 +98,8 @@
                         <string>NumericParameter</string>
                         <key>Name</key>
                         <string>NUMBer</string>
+                        <key>SaveParameterValuesForOperationItems</key>
+						<true/>
                     </dict>
 				</array> 
 			</dict>
