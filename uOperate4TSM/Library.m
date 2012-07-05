@@ -114,6 +114,12 @@
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
     // check item dependent actions
+    
+    // ### audit library ###
+    // -    Die ausgewählte Library ist vom Typ SCSI, 349X oder ACSLS.
+    // -    Es existieren keine aktiven Prozesse für die ausgewählte Library und es ist kein - der Library zugeordnetes - Laufwerk in Benutzung.
+    // -    Es steht mindestens ein - der Library zugeordnetes - Laufwerk zur Verfügung.
+    
     if (!([Common string:currentItem.libraryType isEqualToString:@"SCSI"]
         || [Common string:currentItem.libraryType isEqualToString:@"349X"]
         || [Common string:currentItem.libraryType isEqualToString:@"ACSLS"])) {
@@ -121,12 +127,9 @@
         // NO Audit for these types
         [OperationItemActionsReader hideOperationItemActions:result withValues:[NSArray arrayWithObject:@"AUDIT LIBrary"] forKey:@"name"];
     }
-    
-    // TODO: implement > what source for dynamic lists?
-//    XLog(@"typeArray kDynamicParameterList count = %d", [typeArray count]);
-    
     // TODO: check processes for current operationItem(s)
     
+
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
     return result;

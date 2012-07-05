@@ -9,20 +9,9 @@
 		<string>AUDIT LIBrary</string>
 		<key>Title</key>
 		<string>audit library</string>
-<!--		
-        <key>VersionRange</key>
-		<array>
-			<string>0</string>
-			<string>0</string>
-		</array>
- -->
 		<key>ParameterGroups</key>
 		<array>
 			<dict>
-				<key>Title</key>
-				<string>Tests</string>
-				<key>Description</key>
-				<string>some explanation</string>
 				<key>Parameters</key>
 				<array>
 					<dict>
@@ -30,18 +19,10 @@
 						<string>StaticParameterList</string>
 						<key>Name</key>
 						<string>CHECKLabel</string>
-						<key>DefaultValueIndex</key>
-						<integer>0</integer>
                         <key>SaveParameterValuesForOperationItems</key>
 						<true/>
 						<key>Description</key>
 						<string>testdescription</string>
-						<key>VersionRange</key>
-						<array>
-							<string>0</string>
-						</array>
-                        <key>Required</key>
-						<false/>
 						<key>PossibleValues</key>
 						<array>
 							<dict>
@@ -54,33 +35,39 @@
 							</dict>
 						</array>
 					</dict>
-                    <dict>
+					<dict>
 						<key>Type</key>
 						<string>StaticParameterList</string>
 						<key>Name</key>
 						<string>REFRESHstate</string>
-						<key>DefaultValueIndex</key>
-						<integer>0</integer>
-						<key>Description</key>
-						<string></string>
-						<key>VersionRange</key>
+                        <key>SaveParameterValuesForOperationItems</key>
+						<true/>
+                        <key>VersionRange</key>
 						<array>
 							<string>6.3</string>
 						</array>
-                        <key>Required</key>
-						<false/>
 						<key>PossibleValues</key>
 						<array>
 							<dict>
 								<key>Value</key>
-								<string>Yes</string>
+								<string>No</string>
 							</dict>
 							<dict>
 								<key>Value</key>
-								<string>No</string>
+								<string>Yes</string>
 							</dict>
 						</array>
-                    </dict>
+					</dict>
+                </array> 
+			</dict>
+<!-- ///////////////////// T E S T S //////////////////////////// -->        
+            <dict>
+				<key>Title</key>
+				<string>Tests</string>
+				<key>Description</key>
+				<string>some explanation</string>
+				<key>Parameters</key>
+				<array>
                     <dict>
                         <key>Type</key>
                         <string>DynamicParameterList</string>
@@ -101,7 +88,7 @@
                         <key>SaveParameterValuesForOperationItems</key>
 						<true/>
                     </dict>
-				</array> 
+                </array> 
 			</dict>
 		</array>
 	</dict>

@@ -105,17 +105,6 @@
 }
 
 #pragma mark - TableView
-
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-//    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    Library *selectedLibrary = [[self sourceItems] objectAtIndex:indexPath.row];
-    [[self selectedItems] removeAllObjects];
-    [[self selectedItems] addObject:selectedLibrary];
-    
-    NSArray *actions = [self operationItemActionsForSelectedOperationItems];
-    [self enableActionButton:([actions count] > 0)];
-}
-
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [[self sourceItems] count];
 }
@@ -140,6 +129,19 @@
     [[cell subline2Label]setText:[library librarySerial]];
     
     return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    //    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+    Library *selectedLibrary = [[self sourceItems] objectAtIndex:indexPath.row];
+    [[self selectedItems] removeAllObjects];
+    [[self selectedItems] addObject:selectedLibrary];
+    
+    NSArray *actions = [self operationItemActionsForSelectedOperationItems];
+    [self enableActionButton:([actions count] > 0)];
+    
+    // Update status bar
+    [self updateStatusBarItemStatistic];
 }
 
 @end

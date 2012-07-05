@@ -166,9 +166,8 @@
     }
 }
 
-
 - (void)updateStatusBarItemStatistic {
-    [self setToolbarMessage:[NSString stringWithFormat:@"%d", [[self sourceItems] count]]];
+    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]]];
 }
 
 - (void)setToolbarMessage:(NSString *)message {

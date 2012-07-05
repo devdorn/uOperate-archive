@@ -35,10 +35,6 @@
     return [[OperationsStore sharedStore]fetchDrivesForServer:[self currentServer]];
 }
 
-- (void)updateStatusBarItemStatistic {
-    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]]];
-}
-
 - (NSArray *)operationItemActionsForSelectedOperationItems {
     return [Drive operationItemActionsForOperationItems:[self selectedItems] 
                                              andVersion:[[self currentServer] version]];
@@ -93,27 +89,6 @@
     return [[self sourceItems] count];
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    Drive *selectedDrive = [[self sourceItems] objectAtIndex:indexPath.row];
-    
-    if ([cell accessoryType] == UITableViewCellAccessoryCheckmark) {
-        [[self selectedItems] removeObject:selectedDrive];
-        [cell setAccessoryType:UITableViewCellAccessoryNone];
-    }else {
-        [[self selectedItems] addObject:selectedDrive];
-        [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-    }
-
-    // Update status bar
-    [self updateStatusBarItemStatistic];
-
-    NSArray *actions = [self operationItemActionsForSelectedOperationItems];
-    [self enableActionButton:([actions count] > 0)];
-    
-    [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
-}
-
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     
@@ -150,5 +125,27 @@
     
     return cell;
 }
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+    Drive *selectedDrive = [[self sourceItems] objectAtIndex:indexPath.row];
+    
+    if ([cell accessoryType] == UITableViewCellAccessoryCheckmark) {
+        [[self selectedItems] removeObject:selectedDrive];
+        [cell setAccessoryType:UITableViewCellAccessoryNone];
+    }else {
+        [[self selectedItems] addObject:selectedDrive];
+        [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
+    }
+    
+    // Update status bar
+    [self updateStatusBarItemStatistic];
+    
+    NSArray *actions = [self operationItemActionsForSelectedOperationItems];
+    [self enableActionButton:([actions count] > 0)];
+    
+    [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+}
+
 
 @end

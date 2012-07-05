@@ -33,12 +33,26 @@
 }
 
 + (NSString *)adjustVersionString:(NSString*)input {
-    NSString *result = input.copy;
-    
-    while ([result componentsSeparatedByString:@"."].count < 3) {
-        result = [result stringByAppendingString:@".00"];
+    NSString *result = @"";
+
+    NSMutableArray *digits = [[NSMutableArray alloc] init];
+
+    NSArray *parts = [input componentsSeparatedByString:@"."];
+    for (NSString *s in parts) {
+        [digits addObject:[NSNumber numberWithInt:[s intValue]]];
+    }
+
+    while (digits.count < 3) {
+        [digits addObject:[NSNumber numberWithInt:0]];
     }
     
+    NSString *formatString = @"%02d.%02d.%02d";
+    result = [NSString stringWithFormat:formatString,
+                                          [[digits objectAtIndex:0] intValue],
+                                          [[digits objectAtIndex:1] intValue],
+                                          [[digits objectAtIndex:2] intValue]];
+    
+//    XLog(@"Version:%@", result);
     return result;
 }
 
