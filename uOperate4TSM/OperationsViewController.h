@@ -44,7 +44,9 @@
 - (void)dialogOKCancelWithTitle:(NSString *)title;
 - (NSArray *)operationItemActionsForSelectedOperationItems;
 - (void)refreshData:(id)sender;
+- (NSMutableArray *)fetchOperationItems;
 - (void)chooseAction:(id)sender;
+- (void)updateStatusBarItemStatistic;
 
 - (void)initToolBar;
 - (void)initNavigationBar;

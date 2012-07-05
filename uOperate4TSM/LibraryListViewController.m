@@ -31,17 +31,8 @@
     return self;
 }
 
-- (void)refreshData:(id)sender {
-    [self setSourceItems:[[OperationsStore sharedStore]fetchLibrariesForServer:[self currentServer]]];
-
-    if (self.sourceItems.count == 0) {
-        [self enableAllButtons:NO];
-    }
-
-    //trigger sort!
-    if ([self sortView]) {
-        [[self sortView] triggerSortWithCurrentValues];        
-    }
+- (NSMutableArray *)fetchOperationItems {
+    return [[OperationsStore sharedStore]fetchLibrariesForServer:[self currentServer]];
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {

@@ -49,9 +49,10 @@
 
 - (void)initNavigationBar {
     [self setRefreshButton:[[UIBarButtonItem alloc] 
-                            initWithTitle:@"Refresh" style:UIBarButtonItemStylePlain
+                            initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
                             target:self
                             action:@selector(refreshData:)]];    
+    
     [self setActionLogButton:[[UIBarButtonItem alloc] 
                             initWithTitle:@"Log" style:UIBarButtonItemStylePlain
                             target:self
@@ -125,10 +126,28 @@
     [[self sortButton] setEnabled:enable];
 }
 
-- (void)refreshData:(id)sender { 
+- (NSMutableArray *)fetchOperationItems {
     /*to override*/
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:ERROR_STRING, NSStringFromSelector(_cmd)]];
+    return nil;
+}
+
+- (void)refreshData:(id)sender {
+    [self setSourceItems:[self fetchOperationItems]];
+    
+    [self.selectedItems removeAllObjects];
+    if (self.sourceItems.count == 0) {
+        [self enableAllButtons:NO];
+        return;
+    }
+    
+    [self updateStatusBarItemStatistic];
+    
+    //trigger sort!
+    if ([self sortView]) {
+        [[self sortView] triggerSortWithCurrentValues];        
+    }
 }
 
 - (void)showActionLog:(id)sender event:(UIEvent*)event { 
@@ -145,6 +164,11 @@
     } else {
         [_sortView setHidden:YES animated:YES];
     }
+}
+
+
+- (void)updateStatusBarItemStatistic {
+    [self setToolbarMessage:[NSString stringWithFormat:@"%d", [[self sourceItems] count]]];
 }
 
 - (void)setToolbarMessage:(NSString *)message {

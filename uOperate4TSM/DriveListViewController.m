@@ -31,18 +31,12 @@
     return self;
 }
 
-- (void)refreshData:(id)sender {
-//    XLog(@"%@", NSStringFromSelector(_cmd));  
-    [self setSourceItems:[[OperationsStore sharedStore]fetchDrivesForServer:[self currentServer]]];
+- (NSMutableArray *)fetchOperationItems {
+    return [[OperationsStore sharedStore]fetchDrivesForServer:[self currentServer]];
+}
 
-    if (self.sourceItems.count == 0) {
-        [self enableAllButtons:NO];
-    }
-    
-    // test if sortview is ready (isn't the case on load of view (see init))
-    if ([self sortView]) {
-        [[self sortView] triggerSortWithCurrentValues];        
-    }
+- (void)updateStatusBarItemStatistic {
+    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]]];
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
@@ -86,7 +80,7 @@
    
     for (OperationItemActionParameterGroup *group in operationItemAction.parameterGroups) {
         for (OperationItemActionParameter *param in group.parameters) {
-            XLog(@"Validate Values of: %@", [param name]);
+//            XLog(@"Validate Values of: %@", [param name]);
         }
     }
     return YES;
@@ -112,7 +106,7 @@
     }
 
     // Update status bar
-    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]]];
+    [self updateStatusBarItemStatistic];
 
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     [self enableActionButton:([actions count] > 0)];
