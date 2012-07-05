@@ -8,9 +8,17 @@
 
 #import <UIKit/UIKit.h>
 
-@interface NumericSelectViewCell : UITableViewCell
+@protocol NumericCellDelegate <NSObject>
 
-@property (weak, nonatomic) IBOutlet UITextField *numericTextField;
+- (BOOL)numericFieldShouldReturnWithNumber:(NSNumber *)number;
+
+@end
+
+@interface NumericSelectViewCell : UITableViewCell<UITextFieldDelegate>
+
+@property (nonatomic, weak) IBOutlet UITextField *numericTextField;
+@property (nonatomic, weak) id<NumericCellDelegate> delegate;
+
 - (NSNumber *)value;
 - (void)setValue:(NSNumber *)value;
 

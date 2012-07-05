@@ -9,7 +9,6 @@
 #import "OperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
-#import "NumericSelectViewCell.h"
 #import "OperationsStore.h"
 #import "Server.h"
 
@@ -89,42 +88,26 @@
     return result;
 }
 
-#pragma mark - UITextFieldDelegate Functions
+#pragma mark - NumericCellDelegate
+- (BOOL)numericFieldShouldReturnWithNumber:(NSNumber *)number {
+    OperationItemActionParameterValue *paramVal = [[self operationItemActionParameter] parameterValue];
+    NSNumber *oldVal = [paramVal content]; 
 
-- (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
-    NSString *type = [[self operationItemActionParameter] type];
-    if ([type isEqualToString:kNumericParameter]) {
-        OperationItemActionParameterValue *paramVal = [[self operationItemActionParameter] parameterValue];
-        NSNumber *oldVal = [paramVal content]; 
-        NSNumber *newVal = [NumericSelectViewCell numberWithString:[textField text]];
-        if (![newVal isEqualToNumber:oldVal]) {
-            [paramVal setContent:newVal];
-            [self valueChanged];            
-        }
-        [[self view] endEditing:YES];
-        [[self navigationController] popViewControllerAnimated:YES];
-        return YES;
+    BOOL changed = NO;
+    if ((oldVal && number) && ![number isEqualToNumber:oldVal]) {
+        changed = YES;
+    // can't compare nil
+    } else if ((!oldVal && number) || (oldVal && !number)) {
+        changed = YES;
     }
-
-    return NO;
-}
-
-// http://stackoverflow.com/questions/9344159/validate-numeric-input-to-uitextfield-as-the-user-enters-input
-- (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
-    NSString *type = [[self operationItemActionParameter] type];
-    if ([type isEqualToString:kNumericParameter]) {
-        NSString *newString = [textField.text stringByReplacingCharactersInRange:range withString:string];
-        NSString *expression = @"^([0-9]+)?$";
-        NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expression 
-                                                                               options:NSRegularExpressionCaseInsensitive 
-                                                                                 error:nil];
-        NSUInteger numberOfMatches = [regex numberOfMatchesInString:newString
-                                                            options:0
-                                                              range:NSMakeRange(0, [newString length])];        
-        if (numberOfMatches == 0)
-            return NO;        
+    
+    if (changed) {
+        [paramVal setContent:number];
+        [self valueChanged];            
     }
+    
+    [[self view] endEditing:YES];
+    //[[self navigationController] popViewControllerAnimated:YES];
     return YES;
 }
 
@@ -193,9 +176,7 @@
         UINib *nib = [UINib nibWithNibName:@"NumericSelectViewCell" bundle:nil];
         [[self tableView] registerNib:nib forCellReuseIdentifier:kNumericParameter];
         cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
-        UITextField *textField = [(NumericSelectViewCell *)cell numericTextField];
-        [textField setDelegate:self];
-        [textField becomeFirstResponder];
+        [(NumericSelectViewCell *)cell setDelegate:self];
     }
     
     return cell;
@@ -286,7 +267,7 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if ([[self operationItemActionParameter] type] == kNumericParameter) {
+    if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]) {
         return 1;
     }
     
@@ -294,7 +275,7 @@
     if (count == 0) {
         count = 1;
         _hasNoResults = YES;
-    }else {
+    } else {
         _hasNoResults = NO;
     }
     

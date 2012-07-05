@@ -8,6 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "TableViewWithInfoSectionViewController.h"
+#import "NumericSelectViewCell.h"
 
 @class OperationItemActionParameter;
 @class OperationItemActionParameterValuesViewController;
@@ -22,7 +23,7 @@
 
 
 @interface OperationItemActionParameterValuesViewController : TableViewWithInfoSectionViewController 
-<UITextFieldDelegate, UISearchBarDelegate> {
+<NumericCellDelegate, UISearchBarDelegate> {
 
     BOOL _isSearching;
     NSMutableArray *_filteredItems;

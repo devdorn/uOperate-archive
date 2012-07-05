@@ -93,6 +93,12 @@
                         <key>Description</key>
                         <string></string>
                     </dict>
+                    <dict>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Name</key>
+                        <string>NUMBer</string>
+                    </dict>
 				</array> 
 			</dict>
 		</array>
