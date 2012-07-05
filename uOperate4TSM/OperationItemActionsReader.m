@@ -26,13 +26,21 @@
 
 - (NSArray *)operationItemActionsForSoftwareVersion:(NSString *)version {
     NSArray *actions = [self operationItemActionsForOperationItemType:_type];
+    
     // we want to remove stuff, so make a copy!
     NSMutableArray *copyActions = [[NSMutableArray alloc] initWithArray:actions copyItems:YES];
     
     // Filter actions
     NSPredicate *actionPredicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
         OperationItemAction *action = evaluatedObject;
-        return ([SoftwareVersionRange isVersion:version inSoftwareVersionRange:action.availableVersionRange]);
+        
+        BOOL result = [SoftwareVersionRange isVersion:version inSoftwareVersionRange:action.availableVersionRange];
+
+        if ((action.needOperationItem && [action.operationItems count] == 0)) {
+            result = false;
+        } 
+        
+        return result;
     }];
 
     // filter parameterGroup

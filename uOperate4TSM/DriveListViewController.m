@@ -27,7 +27,6 @@
         [self setTitle:@"Drives"];
         _sortItems = [Drive entitySortColumnTitles];
         [[self sortView] setSortItems:_sortItems];
-        [[self sortView] triggerSortWithCurrentValues];
     }
     return self;
 }
@@ -35,6 +34,11 @@
 - (void)refreshData:(id)sender {
 //    XLog(@"%@", NSStringFromSelector(_cmd));  
     [self setSourceItems:[[OperationsStore sharedStore]fetchDrivesForServer:[self currentServer]]];
+
+    if (self.sourceItems.count == 0) {
+        [self enableAllButtons:NO];
+    }
+    
     // test if sortview is ready (isn't the case on load of view (see init))
     if ([self sortView]) {
         [[self sortView] triggerSortWithCurrentValues];        

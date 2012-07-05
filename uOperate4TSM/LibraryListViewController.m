@@ -27,13 +27,17 @@
         [self setTitle:@"Libraries"];
         _sortItems = [Library entitySortColumnTitles];
         [[self sortView] setSortItems:_sortItems];
-        [[self sortView] triggerSortWithCurrentValues];
     }
     return self;
 }
 
 - (void)refreshData:(id)sender {
     [self setSourceItems:[[OperationsStore sharedStore]fetchLibrariesForServer:[self currentServer]]];
+
+    if (self.sourceItems.count == 0) {
+        [self enableAllButtons:NO];
+    }
+
     //trigger sort!
     if ([self sortView]) {
         [[self sortView] triggerSortWithCurrentValues];        

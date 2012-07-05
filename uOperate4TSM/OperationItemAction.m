@@ -18,7 +18,7 @@
 @synthesize operationItems = _operationItems;
 @synthesize availableVersionRange = availableVersionRange;
 @synthesize hidden = _hidden;
-
+@synthesize needOperationItem = _needOperationItem;
 
 - (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems andIdentifier:(NSInteger)indentifier {
     self = [super init];
@@ -28,6 +28,7 @@
         _operationItems = operationItems;
         _identifier = indentifier;
         _hidden = NO;
+        _needOperationItem = YES; //!!
     }
     
     return self;
@@ -48,6 +49,7 @@
         [copy setTitle:self.title];
         [copy setAvailableVersionRange:self.availableVersionRange];
         [copy setHidden:self.hidden];
+        [copy setNeedOperationItem:self.needOperationItem];
 //        XLog(@"copy : %@", [copy title]);        
     }
     return copy;

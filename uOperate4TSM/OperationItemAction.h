@@ -19,7 +19,7 @@
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, strong) NSMutableArray *parameterGroups;
 @property (nonatomic, getter = isHidden) BOOL hidden;
-
+@property (nonatomic) BOOL needOperationItem;
 @property (nonatomic, strong) NSArray *operationItems;
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 

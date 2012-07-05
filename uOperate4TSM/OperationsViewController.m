@@ -49,16 +49,16 @@
 
 - (void)initNavigationBar {
     [self setRefreshButton:[[UIBarButtonItem alloc] 
-                            initWithTitle:@"Refresh" style:UIBarButtonItemStyleBordered
+                            initWithTitle:@"Refresh" style:UIBarButtonItemStylePlain
                             target:self
                             action:@selector(refreshData:)]];    
     [self setActionLogButton:[[UIBarButtonItem alloc] 
-                            initWithTitle:@"Log" style:UIBarButtonItemStyleBordered
+                            initWithTitle:@"Log" style:UIBarButtonItemStylePlain
                             target:self
                             action:@selector(showActionLog:event:)]];    
     
     [self setSortButton : [[UIBarButtonItem alloc] 
-                           initWithTitle:@"Sort" style:UIBarButtonItemStyleBordered
+                           initWithTitle:@"Sort" style:UIBarButtonItemStylePlain
                            target:self
                            action:@selector(toggleSortBar:)]];        
     
@@ -102,8 +102,27 @@
     [self setToolbarItems:[NSArray arrayWithObjects:view, spacer, [self actionButton], nil] animated:YES];
 }
 
+- (void)enableAllButtons:(BOOL)enable {
+    [self enableActionButton:enable];
+    [self enableActionLogButton:enable];
+    [self enableRefreshButton:enable];
+    [self enableSortButton:enable];
+}
+
 - (void)enableActionButton:(BOOL)enable {
     [[self actionButton] setEnabled:enable];
+}
+
+- (void)enableRefreshButton:(BOOL)enable {
+    [[self refreshButton] setEnabled:enable];    
+}
+
+- (void)enableActionLogButton:(BOOL)enable {
+    [[self actionLogButton] setEnabled:enable];
+}
+
+- (void)enableSortButton:(BOOL)enable {
+    [[self sortButton] setEnabled:enable];
 }
 
 - (void)refreshData:(id)sender { 
@@ -133,10 +152,14 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
     [[self navigationController] setToolbarHidden:NO];
+
+    [self refreshData:nil];
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
     [[self navigationController] setToolbarHidden:YES];
 }
 
@@ -170,7 +193,6 @@
     self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
     
     [[self view] addSubview:self.tableView];
-    [self refreshData:nil];
 }
 
 - (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender  {

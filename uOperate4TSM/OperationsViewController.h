@@ -35,6 +35,11 @@
 @property (nonatomic, strong) OperationItemAction *currentOperationItemAction;
 
 - (void)enableActionButton:(BOOL)enable;
+- (void)enableRefreshButton:(BOOL)enable;
+- (void)enableActionLogButton:(BOOL)enable;
+- (void)enableSortButton:(BOOL)enable;
+- (void)enableAllButtons:(BOOL)enable;
+
 - (void)setToolbarMessage:(NSString *)message;
 - (void)dialogOKCancelWithTitle:(NSString *)title;
 - (NSArray *)operationItemActionsForSelectedOperationItems;

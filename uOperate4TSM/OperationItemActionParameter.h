@@ -39,7 +39,6 @@
 @property (nonatomic, strong) NSMutableArray *parameterValues;
 @property (nonatomic, copy) NSString * dataSourceKey;
 
-
 - (NSString *)keyForCurrentParameter;
 - (void)setParameterValue:(OperationItemActionParameterValue *)selectedItem; 
 - (OperationItemActionParameterValue *)parameterValue;
