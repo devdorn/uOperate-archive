@@ -44,6 +44,11 @@
     return self;
 }
 
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    [self validateParameters];
+}
+
 -(void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     
@@ -73,10 +78,7 @@
     }
 }
 
-#pragma mark - OperationItemActionParameterValuesViewControllerDelegate
-- (void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {    
-//    XLog(@"%@", NSStringFromSelector(_cmd));
-    
+- (void)validateParameters {
     BOOL isValid = NO;
     
     //   XLog(@"changed value, current value count = %d", [[operationItemActionParameter parameterValues] count]);
@@ -90,6 +92,13 @@
     } else {
         [_doneButton setEnabled:NO];
     }
+}
+
+#pragma mark - OperationItemActionParameterValuesViewControllerDelegate
+- (void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {    
+//    XLog(@"%@", NSStringFromSelector(_cmd));
+    
+    [self validateParameters];
 }
 
 

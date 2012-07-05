@@ -94,12 +94,19 @@
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
     
+    BOOL result = NO;
+    
+    // DUMMY!!
     for (OperationItemActionParameterGroup *group in operationItemAction.parameterGroups) {
         for (OperationItemActionParameter *param in group.parameters) {
 //            XLog(@"Validate Values of: %@", [param name]);
+            if ([param.parameterValues count] > 0) {
+                result = YES;
+            }
         }
     }
-    return YES;
+    
+    return result;
 }
 
 #pragma mark - TableView
