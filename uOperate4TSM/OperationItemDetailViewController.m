@@ -32,10 +32,8 @@
                                  initWithLabelAndValueCollection:[_detailObject lableValueListFromObject] 
                                  andFrame:self.view.frame];
     
-    // we know the height from label creation process, use it to the nessesary height for ScrollView?!!
     _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)];
-    _scrollView.contentSize =  CGSizeMake([lableView bottomRightCorner].x, [lableView bottomRightCorner].y);
-    //        _scrollView.delegate = self;
+    _scrollView.contentSize =  lableView.contentSize;
     _scrollView.backgroundColor = [UIColor whiteColor];
     _scrollView.contentInset = UIEdgeInsetsMake(0, 0, DEFAULT_MARGIN_BOTTOM, 0);
     [_scrollView addSubview:lableView];

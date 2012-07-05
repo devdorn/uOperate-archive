@@ -23,7 +23,8 @@
         CGFloat verticalSpace = 5.0;
 
         CGFloat currentX = DEFAULT_MARGIN_RIGHT;
-        CGFloat currentY = DEFAULT_MARGIN_TOP;
+        // for whatever Reason, iPhone has 20.0 pixel more space on top!
+        CGFloat currentY = ((Common.isIPad) ? DEFAULT_MARGIN_TOP : 0.0f);
         
         CGFloat maxWidth = 0.0;
 
@@ -73,8 +74,8 @@
     return self;
 }
 
-- (CGPoint)bottomRightCorner {
-    return _bottomRightCorner;
+- (CGSize)contentSize {
+    return CGSizeMake(_bottomRightCorner.x, _bottomRightCorner.y);
 }
 
 - (void)leftAlignValueLabelsFromStart:(CGFloat)start ignoreXPosition:(CGFloat)ignorePosition{

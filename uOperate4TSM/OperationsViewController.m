@@ -259,7 +259,7 @@
     // get the item for the index path
     OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
     
-    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 400) 
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 420) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item

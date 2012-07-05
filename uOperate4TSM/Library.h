@@ -26,6 +26,7 @@
 @property (nonatomic, copy) NSString *librarySerial;
 @property (nonatomic, copy) NSString *autolabel;
 @property (nonatomic, getter = isRelabelScratch) BOOL relabelScratch;
+@property (nonatomic, getter = isResetDrives) BOOL resetDrives;
 @property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic, strong) NSDate *lastUpdate;
 

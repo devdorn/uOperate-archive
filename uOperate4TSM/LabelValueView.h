@@ -14,5 +14,6 @@
 }
 
 - (id)initWithLabelAndValueCollection:(NSArray *)labelAndValues andFrame:(CGRect)frame;
-- (CGPoint)bottomRightCorner;
+- (CGSize)contentSize;
+
 @end

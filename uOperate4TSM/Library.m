@@ -33,6 +33,7 @@
 @synthesize shared = _shared;
 @synthesize wormscratchCat = _wormscratchCat;
 @synthesize WWNNumber = _WWNNumber;
+@synthesize resetDrives = _resetDrives;
 
 - (OperationItemType)operationItemType {
     return OperationItemTypeLibrary;
@@ -62,11 +63,11 @@
                               [[KeyLabelValue alloc]initWithLabel:@"WWN" andValue:self.WWNNumber],
                               [[KeyLabelValue alloc]initWithLabel:@"Serial Number" andValue:self.librarySerial],
                               [[KeyLabelValue alloc]initWithLabel:@"AutoLabel" andValue:self.autolabel],
+                              [[KeyLabelValue alloc]initWithLabel:@"Reset Drives" andValue:[Common localizedBoolean:self.isResetDrives]],
                               [[KeyLabelValue alloc]initWithLabel:@"Relabel Scratch" andValue:[Common localizedBoolean:self.isRelabelScratch]],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],                                                            
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
                               nil];    
-
     return result;
 }
 
