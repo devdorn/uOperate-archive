@@ -9,7 +9,6 @@
 #import "ViewWithInfoSectionViewController.h"
 #import "RoundedRectView.h"
 
-#define VIEW_BACKGROUND_COLOR [UIColor colorWithRed: 208.0/255.0 green: 210.0/255.0 blue: 216.0/255.0 alpha:1.0];
 #define INFO_SECTION_BACKGROUND_COLOR [UIColor colorWithRed: 224.0/255.0 green: 227.0/255.0 blue: 232.0/255.0 alpha:1.0];
 
 @implementation ViewWithInfoSectionViewController
@@ -41,7 +40,7 @@
     //    XLog(@"tableFrame: %@ ", NSStringFromCGRect(tableFrame));
     
     self.contentView = [[UIView alloc] initWithFrame:contentFrame];
-    self.contentView.backgroundColor = VIEW_BACKGROUND_COLOR;
+    self.contentView.backgroundColor = DEFAULT_VIEW_BACKGROUND_COLOR;
     
     [[self view] addSubview:self.contentView];
     
@@ -52,7 +51,7 @@
     //    XLog(@"sectionFrame: %@ ", NSStringFromCGRect(sectionFrame));
     
     self.sectionView = [[UIView alloc] initWithFrame:sectionFrame];
-    self.sectionView.backgroundColor = VIEW_BACKGROUND_COLOR;
+    self.sectionView.backgroundColor = DEFAULT_VIEW_BACKGROUND_COLOR;
     [[self view] addSubview:self.sectionView];
     
     CGFloat labelSpace = 10.0;

@@ -12,7 +12,6 @@
 #import "OperationsStore.h"
 #import "Server.h"
 
-#define kLightBlueColor [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
 #define kEmptyResult @"EmptyResult"
 #define kFormFieldTableViewIdentifier @"FormFieldTableViewCell"
 
@@ -27,6 +26,7 @@
     self.tableView = [[UITableView alloc] initWithFrame:self.contentView.frame style:UITableViewStyleGrouped];
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
+    self.tableView.backgroundColor = [UIColor clearColor];
     
     [[self contentView] addSubview:self.tableView];
 }
@@ -156,7 +156,7 @@
 
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:kLightBlueColor];
+	[[cell textLabel] setTextColor:SELECTED_CELL_LABEL_COLOR];
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
@@ -287,7 +287,12 @@
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    return [[self operationItemActionParameter] description]; 
+    NSString *description = [[self operationItemActionParameter] description];
+    if (!description.length && !self.operationItemActionParameter.isRequired) {
+        description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
+    }
+    
+    return description; 
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
