@@ -7,7 +7,6 @@
 //
 
 #import "TableViewWithInfoSectionViewController.h"
-#import "RoundedRectView.h"
 
 @implementation TableViewWithInfoSectionViewController
 

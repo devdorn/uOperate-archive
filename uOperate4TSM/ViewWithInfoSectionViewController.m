@@ -36,7 +36,7 @@
     
     CGRect maxFrame = self.view.frame;
     // we need some odd calculation because we need to show the last cell half as indication for the user, that there is more data
-    CGRect contentFrame = CGRectMake(0, 0, maxFrame.size.width, (maxFrame.size.height * 0.65f) - 30.0f);
+    CGRect contentFrame = CGRectMake(0, 0, maxFrame.size.width, (maxFrame.size.height * 0.75f) - 30.0f);
     
     //    XLog(@"tableFrame: %@ ", NSStringFromCGRect(tableFrame));
     

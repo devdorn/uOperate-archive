@@ -22,7 +22,6 @@
     if (self) {
         [self setOperationItemAction:operationItemAction];
         [self setTitle:[[self operationItemAction] title]];
-        self.sectionInfoTitleLabel.text = NSLocalizedString(@"Command to be executed", @"Header Infosection in ActionParameter Dialog");   
     }
     return self;
 }
@@ -61,6 +60,7 @@
         [[self tableView] reloadData];
     }
     
+    self.sectionInfoTitleLabel.text = NSLocalizedString(@"Command to be executed", @"Header Infosection in ActionParameter Dialog");   
     self.sectionInfoContent = self.operationItemAction.executionCommand;
 }
 
