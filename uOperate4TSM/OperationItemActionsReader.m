@@ -228,7 +228,7 @@
         }
         
         parameter.description = [actionParamDict objectForKey:@"Description"];    
-        parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];    
+        parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];  
         parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue];    
         parameter.hidden = [[actionParamDict objectForKey:@"Hidden"] boolValue];    
         
@@ -275,7 +275,7 @@
         }
         
         // is our calculated position equal the defaultindex, then we are the default value
-        if (param.defaultValueIndex == [actionParamValues count] + 1) {
+        if (param.defaultValueIndex == [actionParamValues count]) {
             paramValue.defaultValue = YES;
         }
 

@@ -318,13 +318,11 @@
 
     if ([cellType isEqualToString:kStaticParameterList]) {
         cell.textLabel.text = [possibleValue content];
-        if ([possibleValue isDefaultValue]) {
+        if ([possibleValue isDefaultValue] && [possibleValue isRequired]) {
             // TBD Underline!
             // it's not easy!!
             cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
-        } else {
-            // reset underline
-        }
+        } 
         // cell has current value?
         if ([possibleValue isEqual:[[self operationItemActionParameter] parameterValue]]) {
             [self setSelectedItem:possibleValue];    
