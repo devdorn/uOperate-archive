@@ -103,7 +103,7 @@
 
 #pragma mark - NumericCellDelegate
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text {
-    XLog();
+//    XLog();
     
     OperationItemActionParameterValue *paramVal = self.operationItemActionParameter.parameterValue;
 
@@ -400,6 +400,7 @@
     
    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
+
 
 - (void)dealloc {
     self.delegate = nil;

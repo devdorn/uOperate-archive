@@ -28,6 +28,16 @@
     [[self textField] setText:value];
 }
 
+- (void)tapOut:(NSNotification *)notification {
+    UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
+    CGPoint point = [gestureRecognizer locationInView:self.textField];
+    
+    if (!CGRectContainsPoint([self.textField frame], point)) {
+        [self textFieldShouldReturn:self.textField];
+    }
+}
+
+
 #pragma mark - UITextFieldDelegate Functions
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
@@ -68,6 +78,17 @@
     [self.textField becomeFirstResponder];
     self.backgroundColor = [UIColor clearColor];
     self.backgroundView = nil;
+    
+    // we need to knwo when taped outside
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(tapOut:) 
+                                                 name:NOTIFICATION_GLOBAL_TAP
+                                               object:self.window];
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+    self.delegate = nil;
 }
 
 @end

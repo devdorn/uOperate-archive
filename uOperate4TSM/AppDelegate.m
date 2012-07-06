@@ -12,7 +12,6 @@
 #import "EmptyViewController.h"
 #import "UIView+FindAndResignFirstResponder.h"
 #import "SortView.h"
-#import "SettingsListViewController.h"
 
 #define ShowDummyView 0
 
@@ -36,13 +35,6 @@
     [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
 #endif
     
-//    SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
-//    UINavigationController *settingsNavigationController =  [[UINavigationController alloc] initWithRootViewController:settingsController];
-    
-//    UITabBarController *tabBarController = [[UITabBarController alloc] init];
-//    [tabBarController setViewControllers:[NSArray arrayWithObjects:serverNavigationController, settingsNavigationController, nil]];
-//    [tabBarController setDelegate:self];
-
     // Splitview Handling for iPad
     if (Common.isIPad) {
         [self setDetailNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
