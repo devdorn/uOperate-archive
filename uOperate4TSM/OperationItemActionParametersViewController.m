@@ -156,20 +156,12 @@
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
     cell.textLabel.text = [param name];
 
-    if ([cellType isEqualToString:kStaticParameterList]
-        || [cellType isEqualToString:kStringParameter])  {
-        cell.detailTextLabel.text = [[param parameterValue] content] ?: NOTSET_STRING;
-    }
-
-    if ([cellType isEqualToString:kNumericParameter]) {
-        // todo: numerci format?
-        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", ([[param parameterValue] content] ?: NOTSET_STRING)];
-    }
-        
     if ([cellType isEqualToString:kDynamicParameterList]) {
         cell.detailTextLabel.text = [[param parameterValues] count] > 0 
         ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[param parameterValues] objectAtIndex:0] content]]
         : NOTSET_STRING; 
+    } else {
+        cell.detailTextLabel.text = [[param parameterValue] content] ?: NOTSET_STRING;
     }
     
     if ([param isDisabled]) {
@@ -187,7 +179,17 @@
         return;
     }
     
-    OperationItemActionParameterValuesViewController *valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
+    BaseOperationItemActionParameterValuesViewController *valuesController;
+    
+    if ([param.type isEqualToString:kCustomControlParameter]) {
+
+        Class myClass = NSClassFromString(param.customValuesControllerName);
+        valuesController = [(BaseOperationItemActionParameterValuesViewController *) [myClass alloc] initWithOperationItemActionParameter:param];
+    } else {
+        valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
+    }
+    
+
     
     [valuesController setDelegate:self];
     [[self navigationController] pushViewController:valuesController animated:YES];

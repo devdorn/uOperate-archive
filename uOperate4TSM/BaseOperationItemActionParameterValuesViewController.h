@@ -10,11 +10,11 @@
 #import "ViewWithInfoSectionViewController.h"
 
 @class OperationItemActionParameter;
-@class OperationItemActionParameterValuesViewController;
+@class BaseOperationItemActionParameterValuesViewController;
 
 @protocol OperationItemActionParameterValuesViewControllerDelegate <NSObject> 
 
--(void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController 
+-(void)operationItemActionParameterValuesViewController:(BaseOperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController 
                   didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
 @end
 
@@ -25,5 +25,8 @@
 @property (nonatomic, weak) id<OperationItemActionParameterValuesViewControllerDelegate> delegate;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
+- (void)setInfoContent;
+- (void)valueChanged;
+- (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list;
 
 @end

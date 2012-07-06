@@ -21,7 +21,6 @@
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, getter = isDefaultValue) BOOL defaultValue;
 @property (nonatomic, getter = isHidden) BOOL hidden;
-@property (nonatomic, copy) NSString *customControllerName;
 
 - (id)initWithType:(NSString *)type content:(id)content andOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
 

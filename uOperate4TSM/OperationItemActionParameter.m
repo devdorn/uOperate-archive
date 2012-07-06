@@ -33,6 +33,7 @@
 @synthesize parameterValues = _parameterValues;
 @synthesize dataSourceKey = _dataSourceKey;
 @synthesize validationExpression = _validationExpression;
+@synthesize customValuesControllerName = _customValuesControllerName;
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
     self = [super init];
@@ -71,6 +72,7 @@
         [copy setSaveParameterValuesForOperationItems:self.shouldSaveParameterValuesForOperationItems];
         [copy setDataSourceKey:self.dataSourceKey];
         [copy setValidationExpression:self.validationExpression];
+        [copy setCustomValuesControllerName:self.customValuesControllerName];
 //        XLog(@"copy : %@", [copy name]);        
     }
     

@@ -36,14 +36,15 @@
 				<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 			</object>
 			<object class="IBUIView" id="127700770">
-				<nil key="NSNextResponder"/>
+				<reference key="NSNextResponder"/>
 				<int key="NSvFlags">274</int>
 				<array class="NSMutableArray" key="NSSubviews">
 					<object class="IBUILabel" id="391798230">
 						<reference key="NSNextResponder" ref="127700770"/>
 						<int key="NSvFlags">290</int>
-						<string key="NSFrame">{{20, 20}, {285, 21}}</string>
+						<string key="NSFrame">{{20, 20}, {280, 21}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
+						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="673121016"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -77,8 +78,9 @@
 					<object class="IBUISegmentedControl" id="673121016">
 						<reference key="NSNextResponder" ref="127700770"/>
 						<int key="NSvFlags">295</int>
-						<string key="NSFrame">{{59, 49}, {207, 30}}</string>
+						<string key="NSFrame">{{59, 49}, {203, 30}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
+						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="914417408"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -110,8 +112,9 @@
 					<object class="IBUITextField" id="914417408">
 						<reference key="NSNextResponder" ref="127700770"/>
 						<int key="NSvFlags">290</int>
-						<string key="NSFrame">{{20, 91}, {249, 31}}</string>
+						<string key="NSFrame">{{20, 91}, {244, 31}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
+						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="224284155"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -145,9 +148,10 @@
 					</object>
 					<object class="IBUIButton" id="224284155">
 						<reference key="NSNextResponder" ref="127700770"/>
-						<int key="NSvFlags">297</int>
+						<int key="NSvFlags">289</int>
 						<string key="NSFrame">{{274, 91}, {29, 31}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
+						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="183600754"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -176,13 +180,14 @@
 					</object>
 					<object class="IBUITextView" id="183600754">
 						<reference key="NSNextResponder" ref="127700770"/>
-						<int key="NSvFlags">266</int>
-						<string key="NSFrame">{{20, 130}, {285, 93}}</string>
+						<int key="NSvFlags">290</int>
+						<string key="NSFrame">{{20, 130}, {280, 93}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
+						<reference key="NSWindow"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
-						<object class="NSColor" key="IBUIBackgroundColor">
-							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MSAxIDEAA</bytes>
+						<object class="NSColor" key="IBUIBackgroundColor" id="144310190">
+							<int key="NSColorSpace">3</int>
+							<bytes key="NSWhite">MCAwAA</bytes>
 						</object>
 						<bool key="IBUIClipsSubviews">YES</bool>
 						<bool key="IBUIMultipleTouchEnabled">YES</bool>
@@ -203,13 +208,12 @@
 						<reference key="IBUIFont" ref="1042852319"/>
 					</object>
 				</array>
-				<string key="NSFrameSize">{325, 243}</string>
+				<string key="NSFrameSize">{320, 243}</string>
+				<reference key="NSSuperview"/>
+				<reference key="NSWindow"/>
 				<reference key="NSNextKeyView" ref="391798230"/>
 				<string key="NSReuseIdentifierKey">_NS:9</string>
-				<object class="NSColor" key="IBUIBackgroundColor">
-					<int key="NSColorSpace">3</int>
-					<bytes key="NSWhite">MCAwAA</bytes>
-				</object>
+				<reference key="IBUIBackgroundColor" ref="144310190"/>
 				<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 			</object>
 		</array>
@@ -289,17 +293,17 @@
 						<int key="objectID">4</int>
 						<reference key="object" ref="127700770"/>
 						<array class="NSMutableArray" key="children">
-							<reference ref="391798230"/>
-							<reference ref="673121016"/>
-							<reference ref="914417408"/>
 							<reference ref="224284155"/>
+							<reference ref="673121016"/>
+							<reference ref="391798230"/>
+							<reference ref="914417408"/>
 							<reference ref="183600754"/>
 						</array>
 						<reference key="parent" ref="0"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">5</int>
-						<reference key="object" ref="391798230"/>
+						<int key="objectID">8</int>
+						<reference key="object" ref="224284155"/>
 						<reference key="parent" ref="127700770"/>
 					</object>
 					<object class="IBObjectRecord">
@@ -308,13 +312,13 @@
 						<reference key="parent" ref="127700770"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">7</int>
-						<reference key="object" ref="914417408"/>
+						<int key="objectID">5</int>
+						<reference key="object" ref="391798230"/>
 						<reference key="parent" ref="127700770"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">8</int>
-						<reference key="object" ref="224284155"/>
+						<int key="objectID">7</int>
+						<reference key="object" ref="914417408"/>
 						<reference key="parent" ref="127700770"/>
 					</object>
 					<object class="IBObjectRecord">
@@ -341,7 +345,7 @@
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">19</int>
+			<int key="maxID">30</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
@@ -363,23 +367,28 @@
 						</object>
 					</dictionary>
 					<dictionary class="NSMutableDictionary" key="outlets">
-						<string key="InfoTextView">UITextView</string>
-						<string key="TitleLabel">UILabel</string>
+						<string key="infoTextView">UITextView</string>
 						<string key="segmentedControl">UISegmentedControl</string>
+						<string key="titleLabel">UILabel</string>
+						<string key="toplevelSubView">UIView</string>
 						<string key="volumesTextField">UITextField</string>
 					</dictionary>
 					<dictionary class="NSMutableDictionary" key="toOneOutletInfosByName">
-						<object class="IBToOneOutletInfo" key="InfoTextView">
-							<string key="name">InfoTextView</string>
+						<object class="IBToOneOutletInfo" key="infoTextView">
+							<string key="name">infoTextView</string>
 							<string key="candidateClassName">UITextView</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="TitleLabel">
-							<string key="name">TitleLabel</string>
-							<string key="candidateClassName">UILabel</string>
 						</object>
 						<object class="IBToOneOutletInfo" key="segmentedControl">
 							<string key="name">segmentedControl</string>
 							<string key="candidateClassName">UISegmentedControl</string>
+						</object>
+						<object class="IBToOneOutletInfo" key="titleLabel">
+							<string key="name">titleLabel</string>
+							<string key="candidateClassName">UILabel</string>
+						</object>
+						<object class="IBToOneOutletInfo" key="toplevelSubView">
+							<string key="name">toplevelSubView</string>
+							<string key="candidateClassName">UIView</string>
 						</object>
 						<object class="IBToOneOutletInfo" key="volumesTextField">
 							<string key="name">volumesTextField</string>

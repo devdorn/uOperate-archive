@@ -8,6 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "ViewWithInfoSectionViewController.h"
+#import "BaseOperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameterValuesViewController.h"
 
 @class OperationItemAction;

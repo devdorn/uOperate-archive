@@ -16,6 +16,7 @@
 #define kDynamicParameterList @"DynamicParameterList"
 #define kNumericParameter @"NumericParameter"
 #define kStringParameter @"StringParameter"
+#define kCustomControlParameter @"CustomControlParameter"
 
 #define kDataSourceKeyServerList @"ServerList"
 
@@ -38,6 +39,7 @@
 @property (nonatomic, strong) NSMutableArray *parameterValues;
 @property (nonatomic, copy) NSString * dataSourceKey;
 @property (nonatomic, copy) NSString *validationExpression;
+@property (nonatomic, copy) NSString *customValuesControllerName;
 
 - (NSString *)keyForCurrentParameter;
 - (void)setParameterValue:(OperationItemActionParameterValue *)selectedItem; 

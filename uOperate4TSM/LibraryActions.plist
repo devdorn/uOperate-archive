@@ -90,14 +90,10 @@
                             <dict>
                                 <key>Value</key>
                                 <string>Yes</string>
-                                <key>CustomControllerName</key>
-                                <string>VolumeInputViewController</string>
                             </dict>
                             <dict>
                                 <key>Value</key>
                                 <string>Bulk</string>
-                                <key>CustomControllerName</key>
-                                <string>VolumeInputViewController</string>
                             </dict>
                             <dict>
                                 <key>Value</key>
@@ -306,6 +302,25 @@
                         <string>volume_name</string>
                        <!-- <key>SaveParameterValuesForOperationItems</key>
                          <true/>-->
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>CustomControllTest</string>
+                        <key>Type</key>
+                        <string>CustomControlParameter</string>
+                        <key>CustomValuesControllerName</key>
+                        <string>CheckInLibVolumeSearchViewController</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                        </array>
                     </dict>
                 </array> 
 			</dict>

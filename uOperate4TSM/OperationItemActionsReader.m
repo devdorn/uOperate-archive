@@ -229,6 +229,10 @@
             parameter.dataSourceKey = [actionParamDict objectForKey:@"DataSourceKey"];     
         }
         
+        if ([parameter.type isEqualToString:kCustomControlParameter]) {
+            parameter.customValuesControllerName = [actionParamDict objectForKey:@"CustomValuesControllerName"];            
+        }
+
         parameter.description = NSLocalizedString([actionParamDict objectForKey:@"Description"], @"");
         parameter.validationExpression = NSLocalizedString([actionParamDict objectForKey:@"ValidationExpression"], @"");
 
@@ -269,7 +273,6 @@
         
         paramValue.required = param.required;
         paramValue.hidden = [[actionParamValueDict objectForKey:@"Hidden"] boolValue];   
-        paramValue.customControllerName = [actionParamValueDict objectForKey:@"CustomControllerName"];
 
         if ([actionParamValueDict objectForKey:@"VersionRange"]) {
             paramValue.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionParamValueDict objectForKey:@"VersionRange"]];

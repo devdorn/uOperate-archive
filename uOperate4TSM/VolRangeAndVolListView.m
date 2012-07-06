@@ -13,22 +13,37 @@
 @synthesize segmentedControl;
 @synthesize volumesTextField;
 @synthesize infoTextView;
+@synthesize toplevelSubView;
 
-- (id)initWithFrame:(CGRect)frame
-{
-    self = [super initWithFrame:frame];
-    if (self) {
-        // Initialization code
-        self.titleLabel.text = NSLocalizedString(@"VOLRange and VOLList", @"Title for VolRangeAndVolListView");
-        self.volumesTextField.placeholder = NSLocalizedString(@"volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
-        self.infoTextView.text = NSLocalizedString(@"VOLRange or VOLList TBD!!!!", @"Info for VolRangeAndVolListView");
+- (id)initWithFrame:(CGRect)frame {
+    NSArray *arrayOfViews = [[NSBundle mainBundle] loadNibNamed:@"VolRangeAndVolListView"
+                                                          owner:nil
+                                                        options:nil];
+    if ([arrayOfViews count] < 1){
+        return nil;
     }
+    
+    VolRangeAndVolListView *newView = [arrayOfViews objectAtIndex:0];
+    [newView setFrame:frame];
+    
+    self = newView;
     return self;
 }
 
+
 - (IBAction)changeVolumesRepresentationMode:(id)sender {
+    XLog();
 }
 
 - (IBAction)showVolumesList:(id)sender {
+    XLog();
+}
+
+- (void)dealloc {
+    self.titleLabel = nil;
+    self.segmentedControl = nil;
+    self.volumesTextField = nil;
+    self.infoTextView = nil;
+    self.toplevelSubView = nil;
 }
 @end

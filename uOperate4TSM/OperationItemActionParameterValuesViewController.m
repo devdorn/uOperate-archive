@@ -47,60 +47,6 @@
     }
 }
 
-- (void)viewWillAppear:(BOOL)animated {
-    [super viewWillAppear:animated]; 
-    
-    OperationItemActionParameter *param = [self operationItemActionParameter];
-
-    self.sectionInfoTitleLabel.text = [NSString stringWithFormat:
-                                       NSLocalizedString(@"Parameter %@ as used", @"Header Infosection in ActionParameterValues Dialog"), 
-                                       [param name]];
-
-    [self setInfoContent];
-}
-
-- (void)viewDidDisappear:(BOOL)animated {
-	[super viewDidDisappear:animated];
-    [[self view] endEditing:YES];
-}
-
-- (void)setInfoContent {
-    OperationItemActionParameter *param = [self operationItemActionParameter];
-
-    NSString *text;
-    if (param.executionCommand) {
-        text = param.executionCommand;
-    }else {
-        if (param.isRequired) {
-            text = NSLocalizedString(@"required parameter, please specify the value.", @"Infosection in ActionParameterValues Dialog");
-        } else {
-            text = NSLocalizedString(@"not used (see documentation for default value).", @"Infosection in ActionParameterValues Dialog");
-        }
-    }
-    
-    self.sectionInfoContent = text;
-}
-
-- (void)valueChanged {
-    if ([self delegate]
-        && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
-        [[self delegate] operationItemActionParameterValuesViewController:self 
-                                    didChangeOperationItemActionParameter:[self operationItemActionParameter]];
-        [self setInfoContent];
-    }
-}
-
-- (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list {
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-    
-    for (id<BaseUOperateModel> item in list) {
-        OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:[item title] andOperationItemActionParameter:self.operationItemActionParameter];
-        
-        [result addObject:value];
-    }
-    return result;
-}
-
 #pragma mark - NumericCellDelegate
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text {
 //    XLog();
@@ -288,10 +234,9 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
     NSString *description = [[self operationItemActionParameter] description];
-    if (!description.length && !self.operationItemActionParameter.isRequired) {
+    if (!description.length && !self.operationItemActionParameter.isRequired && kStaticParameterList) {
         description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
     }
-    
     return description; 
 }
 
@@ -404,11 +349,6 @@
     }
     
    [tableView deselectRowAtIndexPath:indexPath animated:YES];
-}
-
-
-- (void)dealloc {
-    self.delegate = nil;
 }
 
 @end
