@@ -71,6 +71,7 @@
     self.numericTextField.delegate = self;
     [self.numericTextField becomeFirstResponder];
     self.backgroundColor = [UIColor clearColor];
+    self.backgroundView = nil;
 }
 
 @end

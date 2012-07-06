@@ -106,7 +106,6 @@
 		01D899031594B82200D3C775 /* GlobalCategories.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D899021594B82200D3C775 /* GlobalCategories.m */; };
 		01D8990D15984E1200D3C775 /* RoundedRectView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D8990C15984E1200D3C775 /* RoundedRectView.m */; };
 		01E40BFD15A6CE8200ADD71B /* ViewWithInfoSectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E40BFC15A6CE8100ADD71B /* ViewWithInfoSectionViewController.m */; };
-		01E40C0115A6DCCA00ADD71B /* OperationItemActionParameterValueViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E40C0015A6DCC900ADD71B /* OperationItemActionParameterValueViewController.m */; };
 		01E40C0415A6E1B600ADD71B /* BaseOperationItemActionParameterValuesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E40C0315A6E1B500ADD71B /* BaseOperationItemActionParameterValuesViewController.m */; };
 		01EB557315A2E2FE00B08532 /* SoftwareVersionRange.m in Sources */ = {isa = PBXBuildFile; fileRef = 01EB557215A2E2FE00B08532 /* SoftwareVersionRange.m */; };
 		01ED0B1C156E35D40066214D /* BaseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B1B156E35D40066214D /* BaseViewController.m */; };
@@ -270,9 +269,7 @@
 		01D8990C15984E1200D3C775 /* RoundedRectView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RoundedRectView.m; sourceTree = "<group>"; };
 		01E40BFB15A6CE8100ADD71B /* ViewWithInfoSectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ViewWithInfoSectionViewController.h; sourceTree = "<group>"; };
 		01E40BFC15A6CE8100ADD71B /* ViewWithInfoSectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ViewWithInfoSectionViewController.m; sourceTree = "<group>"; };
-		01E40BFF15A6DCC900ADD71B /* OperationItemActionParameterValueViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParameterValueViewController.h; sourceTree = "<group>"; };
-		01E40C0015A6DCC900ADD71B /* OperationItemActionParameterValueViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterValueViewController.m; sourceTree = "<group>"; };
-		01E40C0215A6E1B400ADD71B /* BaseOperationItemActionParameterValuesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; path = BaseOperationItemActionParameterValuesViewController.h; sourceTree = "<group>"; };
+		01E40C0215A6E1B400ADD71B /* BaseOperationItemActionParameterValuesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseOperationItemActionParameterValuesViewController.h; sourceTree = "<group>"; };
 		01E40C0315A6E1B500ADD71B /* BaseOperationItemActionParameterValuesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseOperationItemActionParameterValuesViewController.m; sourceTree = "<group>"; };
 		01EB557115A2E2FE00B08532 /* SoftwareVersionRange.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SoftwareVersionRange.h; sourceTree = "<group>"; };
 		01EB557215A2E2FE00B08532 /* SoftwareVersionRange.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SoftwareVersionRange.m; sourceTree = "<group>"; };
@@ -340,8 +337,6 @@
 				01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */,
 				01B0EBAC159203DC001836C9 /* OperationItemActionParameterValuesViewController.h */,
 				01B0EBAD159203DD001836C9 /* OperationItemActionParameterValuesViewController.m */,
-				01E40BFF15A6DCC900ADD71B /* OperationItemActionParameterValueViewController.h */,
-				01E40C0015A6DCC900ADD71B /* OperationItemActionParameterValueViewController.m */,
 				01E40C0215A6E1B400ADD71B /* BaseOperationItemActionParameterValuesViewController.h */,
 				01E40C0315A6E1B500ADD71B /* BaseOperationItemActionParameterValuesViewController.m */,
 				017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */,
@@ -860,7 +855,6 @@
 				0119243815A188820007F253 /* SettingsStoreUserDefaults.m in Sources */,
 				01EB557315A2E2FE00B08532 /* SoftwareVersionRange.m in Sources */,
 				01E40BFD15A6CE8200ADD71B /* ViewWithInfoSectionViewController.m in Sources */,
-				01E40C0115A6DCCA00ADD71B /* OperationItemActionParameterValueViewController.m in Sources */,
 				01E40C0415A6E1B600ADD71B /* BaseOperationItemActionParameterValuesViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
