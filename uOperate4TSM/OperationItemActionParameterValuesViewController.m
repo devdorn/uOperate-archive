@@ -17,17 +17,17 @@
 
 @implementation OperationItemActionParameterValuesViewController
 
-@synthesize operationItemActionParameter = _operationItemActionParameter;
-@synthesize delegate = _delegate;
+@synthesize tableView = _tableView;
 @synthesize selectedItems = _selectedItems;
 
-- (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
-    self = [super initWithStyle:UITableViewStyleGrouped];
-    if (self) {
-        [self setOperationItemActionParameter:operationItemActionParameter];
-        [self setTitle:[[self operationItemActionParameter] name]];
-    }
-    return self;
+- (void)loadView {
+    [super loadView];
+    
+    self.tableView = [[UITableView alloc] initWithFrame:self.contentView.frame style:UITableViewStyleGrouped];
+    self.tableView.delegate = self;
+    self.tableView.dataSource = self;
+    
+    [[self contentView] addSubview:self.tableView];
 }
 
 - (void)viewDidLoad {

@@ -7,7 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "TableViewWithInfoSectionViewController.h"
+#import "ViewWithInfoSectionViewController.h"
 #import "OperationItemActionParameterValuesViewController.h"
 
 @class OperationItemAction;
@@ -26,11 +26,12 @@ canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemA
 
 @end
 
-@interface OperationItemActionParametersViewController : TableViewWithInfoSectionViewController<OperationItemActionParameterValuesViewControllerDelegate> {
+@interface OperationItemActionParametersViewController : ViewWithInfoSectionViewController<UITableViewDataSource, UITableViewDelegate, OperationItemActionParameterValuesViewControllerDelegate> {
     UIBarButtonItem *_cancelButton;
     UIBarButtonItem *_doneButton;
 }
 
+@property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, weak) id<OperationItemActionParametersViewControllerDelegate> delegate;
 @property (nonatomic, strong) OperationItemAction *operationItemAction;
 

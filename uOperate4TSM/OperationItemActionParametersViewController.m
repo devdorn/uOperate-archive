@@ -14,20 +14,13 @@
 #define NOTSET_STRING NSLocalizedString(@"not set", @"Default value if not required")
 
 @implementation OperationItemActionParametersViewController
+
+@synthesize tableView = _tableView;
 @synthesize delegate = _delegate;
 @synthesize operationItemAction = _operationItemAction;
 
 - (id)initWithOperationItemAction:(OperationItemAction *)operationItemAction {
-    self = [self initWithStyle:UITableViewStyleGrouped];
-    if (self) {
-        [self setOperationItemAction:operationItemAction];
-        [self setTitle:[[self operationItemAction] title]];
-    }
-    return self;
-}
-
-- (id)initWithStyle:(UITableViewStyle)style {
-    self = [super initWithStyle:style];
+    self = [self init];
     if (self) {
         _cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel 
                                                                       target:self 
@@ -39,8 +32,21 @@
                                                                     action:@selector(done:)];
         [_doneButton setEnabled:NO];
         [[self navigationItem] setRightBarButtonItem:_doneButton];
+
+        [self setOperationItemAction:operationItemAction];
+        [self setTitle:[[self operationItemAction] title]];
     }
     return self;
+}
+
+- (void)loadView {
+    [super loadView];
+    
+    self.tableView = [[UITableView alloc] initWithFrame:self.contentView.frame style:UITableViewStyleGrouped];
+    self.tableView.delegate = self;
+    self.tableView.dataSource = self;
+    
+    [[self contentView] addSubview:self.tableView];
 }
 
 - (void)viewDidLoad {
