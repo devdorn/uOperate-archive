@@ -75,50 +75,50 @@
                 <key>Parameters</key>
                 <array>
                     <dict>
-                    <key>Type</key>
-                    <string>StaticParameterList</string>
-                    <key>Name</key>
-                    <string>Search</string>
-                    <key>SaveParameterValuesForOperationItems</key>
-                    <true/>
-                    <key>PossibleValues</key>
-                    <array>
-                        <dict>
-                            <key>Value</key>
-                            <string>No</string>
-                        </dict>
-                        <dict>
-                            <key>Value</key>
-                            <string>Yes</string>
-                            <key>CustomControllerName</key>
-                            <string>VolumeInputViewController</string>
-                        </dict>
-                        <dict>
-                            <key>Value</key>
-                            <string>Bulk</string>
-                            <key>CustomControllerName</key>
-                            <string>VolumeInputViewController</string>
-                        </dict>
-                        <dict>
-                            <key>Value</key>
-                            <string>VOLRange</string>
-                            <key>Hidden</key>
-                            <true/>
-                        </dict>
-                        <dict>
-                            <key>Value</key>
-                            <string>VOLList</string>
-                            <key>Hidden</key>
-                            <true/>
-                        </dict> 
-                    </array>
-                </dict>
+                        <key>Type</key>
+                        <string>StaticParameterList</string>
+                        <key>Name</key>
+                        <string>Search</string>
+                        <key>SaveParameterValuesForOperationItems</key>
+                        <true/>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                                <key>CustomControllerName</key>
+                                <string>VolumeInputViewController</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>Bulk</string>
+                                <key>CustomControllerName</key>
+                                <string>VolumeInputViewController</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>VOLRange</string>
+                                <key>Hidden</key>
+                                <true/>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>VOLList</string>
+                                <key>Hidden</key>
+                                <true/>
+                            </dict> 
+                        </array>
+                    </dict>
                     <dict>
-                    <key>Type</key>
-                    <string>StringParameter</string>
-                    <key>Name</key>
-                    <string>volume_name</string>
-                </dict>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Name</key>
+                        <string>volume_name</string>
+                    </dict>
                 </array>
             </dict>
             <dict>
@@ -239,6 +239,10 @@
                         <string>WAITTime</string>
                         <key>SaveParameterValuesForOperationItems</key>
 						<true/>
+                        <key>Description</key>
+                        <string>0-9999</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^\d{0,4}$]]></string>
                     </dict>
                     <dict>
                         <key>Type</key>
@@ -247,8 +251,11 @@
                         <string>CLEanings</string>
                         <key>SaveParameterValuesForOperationItems</key>
 						<true/>
+                        <key>Description</key>
+                        <string>0-9999</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^\d{0,4}$]]></string>
                     </dict>
-                    
                 </array>
             </dict>
         </array>
@@ -287,8 +294,18 @@
                         <string>NumericParameter</string>
                         <key>Name</key>
                         <string>NUMBer</string>
-                        <key>SaveParameterValuesForOperationItems</key>
-						<true/>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^([0-9]+)?$]]></string>
+                     <!--  <key>SaveParameterValuesForOperationItems</key>
+						<true/>-->
+                    </dict>
+                    <dict>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Name</key>
+                        <string>volume_name</string>
+                       <!-- <key>SaveParameterValuesForOperationItems</key>
+                         <true/>-->
                     </dict>
                 </array> 
 			</dict>

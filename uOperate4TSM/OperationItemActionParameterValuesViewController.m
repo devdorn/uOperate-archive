@@ -14,6 +14,7 @@
 
 #define kLightBlueColor [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
 #define kEmptyResult @"EmptyResult"
+#define kFormFieldTableViewIdentifier @"FormFieldTableViewCell"
 
 @implementation OperationItemActionParameterValuesViewController
 
@@ -54,12 +55,8 @@
     self.sectionInfoTitleLabel.text = [NSString stringWithFormat:
                                        NSLocalizedString(@"Parameter %@ as used", @"Header Infosection in ActionParameterValues Dialog"), 
                                        [param name]];
-    
-    NSString *text = (param && param.executionCommand) 
-    ?  param.executionCommand
-    :  NSLocalizedString(@"not used (see documentation for default value)", @"Infosection in ActionParameterValues Dialog");
-    
-    self.sectionInfoContent = text;
+
+    [self setInfoContent];
 }
 
 - (void)viewDidDisappear:(BOOL)animated {
@@ -67,13 +64,29 @@
     [[self view] endEditing:YES];
 }
 
+- (void)setInfoContent {
+    OperationItemActionParameter *param = [self operationItemActionParameter];
+
+    NSString *text;
+    if (param.executionCommand) {
+        text = param.executionCommand;
+    }else {
+        if (param.isRequired) {
+            text = NSLocalizedString(@"required parameter, please specify the value.", @"Infosection in ActionParameterValues Dialog");
+        } else {
+            text = NSLocalizedString(@"not used (see documentation for default value).", @"Infosection in ActionParameterValues Dialog");
+        }
+    }
+    
+    self.sectionInfoContent = text;
+}
+
 - (void)valueChanged {
     if ([self delegate]
         && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
         [[self delegate] operationItemActionParameterValuesViewController:self 
                                     didChangeOperationItemActionParameter:[self operationItemActionParameter]];
-        OperationItemActionParameter *param = [self operationItemActionParameter];
-        self.sectionInfoContent = param.executionCommand;
+        [self setInfoContent];
     }
 }
 
@@ -89,31 +102,26 @@
 }
 
 #pragma mark - NumericCellDelegate
-- (BOOL)formFieldShouldReturnWithText:(NSNumber *)number {
-    BOOL changed = NO;
+- (BOOL)formFieldShouldReturnWithText:(NSString *)text {
+    XLog();
     
     OperationItemActionParameterValue *paramVal = self.operationItemActionParameter.parameterValue;
 
     if (!paramVal) { 
-        if (number) {
-            changed = YES;
-            paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:number andOperationItemActionParameter:self.operationItemActionParameter];
-            self.operationItemActionParameter.parameterValue = paramVal;
-        }
-    } else {
-        NSNumber *oldVal = [paramVal content]; 
-        
-        if ((oldVal && number) && ![number isEqualToNumber:oldVal]) {
-            changed = YES;
-            // can't compare nil
-        } else if ((!oldVal && number) || (oldVal && !number)) {
-            changed = YES;
-        }
-    }
-    
-    if (changed) {
-        [paramVal setContent:number];
+        paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:text andOperationItemActionParameter:self.operationItemActionParameter];
+        self.operationItemActionParameter.parameterValue = paramVal;
         [self valueChanged];            
+    } else {
+        NSString *oldVal = [paramVal content]; 
+        if (!text.length) {
+            [paramVal setContent:nil];
+            [self valueChanged];            
+        } else {
+            if (![oldVal isEqualToString:text]) {
+                [paramVal setContent:text];
+                [self valueChanged];            
+            }
+        }
     }
     
     [[self view] endEditing:YES];
@@ -165,9 +173,27 @@
     [self setSelectedItem:[self dataSourceItemAtIndexPath:indexPath]];
 }
 
-- (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString*)identifier {
-    UITableViewCell *cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
+- (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString *)identifier {
+    UITableViewCell *cell; 
     
+    if ([identifier isEqualToString:kNumericParameter]
+        || [identifier isEqualToString:kStringParameter]) {
+        cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldTableViewIdentifier];
+        if (!cell) {
+            UINib *nib = [UINib nibWithNibName:@"FormFieldTableViewCell" bundle:nil];
+            [[self tableView] registerNib:nib forCellReuseIdentifier:kFormFieldTableViewIdentifier];
+            cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldTableViewIdentifier];
+        }
+        FormFieldTableViewCell *ffCell = (FormFieldTableViewCell *)cell;
+        ffCell.delegate = self;
+        ffCell.validationExpression = self.operationItemActionParameter.validationExpression;
+        if ([identifier isEqualToString:kNumericParameter]) {
+            ffCell.textField.keyboardType = UIKeyboardTypeNumberPad;
+        }
+    } else {
+        cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
+    }
+
     if (cell) {
         return cell;
     }
@@ -175,23 +201,8 @@
     if ([identifier isEqualToString:kEmptyResult]) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
         cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
-    }
-    
-    if ([identifier isEqualToString:kStaticParameterList]
-        || [identifier isEqualToString:kDynamicParameterList]) {
-		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
-	}
-    
-    if ([identifier isEqualToString:kNumericParameter]) {
-        UINib *nib = [UINib nibWithNibName:@"FormFieldTableViewCell" bundle:nil];
-        [[self tableView] registerNib:nib forCellReuseIdentifier:kNumericParameter];
-        cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
-        [(FormFieldTableViewCell *)cell setDelegate:self];
-    }
-    
-    if ([identifier isEqualToString:kStringParameter]) {
+    } else {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
-        cell.textLabel.text = @"TODO StringParameter";
     }
     
     return cell;
@@ -264,7 +275,9 @@
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *headerText = nil;
 
-    if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]) {
+    if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]
+        ||
+        [[[self operationItemActionParameter] type] isEqualToString:kStringParameter] ) {
         headerText = NSLocalizedString(@"Value", @"Value (eg. in TableHeader)");    
     } else {
         headerText = NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
@@ -307,13 +320,13 @@
     
     NSString *cellType = [[self operationItemActionParameter] type];
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
-
-    // Parameter
+    
     OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
 
-    if ([cellType isEqualToString:kNumericParameter]) {
-        FormFieldTableViewCell *numCell = (FormFieldTableViewCell *)cell;
-       [numCell setValue:[[[self operationItemActionParameter] parameterValue] content]];
+    if ([cellType isEqualToString:kNumericParameter]
+        || [cellType isEqualToString:kStringParameter]) {
+        FormFieldTableViewCell *ffCell = (FormFieldTableViewCell *)cell;
+       [ffCell setValue:[[[self operationItemActionParameter] parameterValue] content]];
     }
 
     if ([cellType isEqualToString:kStaticParameterList]) {

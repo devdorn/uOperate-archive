@@ -11,6 +11,7 @@
 @implementation FormFieldTableViewCell
 @synthesize textField;
 @synthesize delegate = _delegate;
+@synthesize validationExpression = _validationExpression;
 
 - (id)initWithCoder:(NSCoder *)coder {
     self = [super initWithCoder:coder];
@@ -36,25 +37,24 @@
     return YES;
 }
 
+// Sample for Number Validation : 
 // http://stackoverflow.com/questions/9344159/validate-numeric-input-to-uitextfield-as-the-user-enters-input
+
 - (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
+
+    if (!self.validationExpression.length) {
+        return YES;
+    }
+    
     NSString *newString = [self.textField.text stringByReplacingCharactersInRange:range withString:string];
-    NSString *expression = @"^([0-9]+)?$";
-    NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expression 
+    NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:self.validationExpression 
                                                                            options:NSRegularExpressionCaseInsensitive 
                                                                              error:nil];
     NSUInteger numberOfMatches = [regex numberOfMatchesInString:newString
                                                         options:0
                                                           range:NSMakeRange(0, [newString length])];        
     return (numberOfMatches > 0);
- }
-
-
-+ (NSNumber *)numberWithString:(NSString *)string {
-    NSNumberFormatter * f = [[NSNumberFormatter alloc] init];
-    return [f numberFromString:string];
 }
-
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {
     [super setSelected:selected animated:animated];

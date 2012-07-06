@@ -25,6 +25,7 @@ typedef enum {
 + (UIImage *)convertImageToGrayScale:(UIImage *)image;
 + (NSString *)convertToString:(id)object;
 + (NSString *)localizedBoolean:(BOOL)value;
++ (NSNumber *)numberWithString:(NSString *)string;
 
 + (BOOL)string:(NSString *)firstString isEqualToString:(NSString *)secondString;
 

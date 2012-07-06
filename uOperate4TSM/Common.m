@@ -114,6 +114,11 @@
     }
 }
 
++ (NSNumber *)numberWithString:(NSString *)string {
+    NSNumberFormatter * f = [[NSNumberFormatter alloc] init];
+    return [f numberFromString:string];
+}
+
 + (BOOL)isIPad {
     return ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad);
 }

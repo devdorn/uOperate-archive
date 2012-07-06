@@ -197,8 +197,10 @@
     
     for (NSDictionary *actionParamGroupDict in plistContent) {
         OperationItemActionParameterGroup *group = [[OperationItemActionParameterGroup alloc] 
-                                                    initWithTitle:[actionParamGroupDict objectForKey:@"Title"] 
-                                                    description:[actionParamGroupDict objectForKey:@"Description"] andOperationItemAction:action];
+                                                    initWithTitle:
+                                                    NSLocalizedString([actionParamGroupDict objectForKey:@"Title"], @"")
+                                                    description:                                                      NSLocalizedString([actionParamGroupDict objectForKey:@"Description"], @"")
+                                                    andOperationItemAction:action];
         
         group.parameters = [self operationItemActionParametersFromPlistArray:
                             [actionParamGroupDict objectForKey:@"Parameters"]
@@ -227,7 +229,9 @@
             parameter.dataSourceKey = [actionParamDict objectForKey:@"DataSourceKey"];     
         }
         
-        parameter.description = [actionParamDict objectForKey:@"Description"];    
+        parameter.description = NSLocalizedString([actionParamDict objectForKey:@"Description"], @"");
+        parameter.validationExpression = NSLocalizedString([actionParamDict objectForKey:@"ValidationExpression"], @"");
+
         parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];  
         parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue];    
         parameter.hidden = [[actionParamDict objectForKey:@"Hidden"] boolValue];    
@@ -266,7 +270,7 @@
         paramValue.required = param.required;
         paramValue.hidden = [[actionParamValueDict objectForKey:@"Hidden"] boolValue];   
         paramValue.customControllerName = [actionParamValueDict objectForKey:@"CustomControllerName"];
-        
+
         if ([actionParamValueDict objectForKey:@"VersionRange"]) {
             paramValue.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionParamValueDict objectForKey:@"VersionRange"]];
         } else {

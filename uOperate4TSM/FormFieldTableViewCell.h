@@ -16,10 +16,9 @@
 
 @property (nonatomic, weak) IBOutlet UITextField *textField;
 @property (nonatomic, weak) id<FormFieldTableViewCellDelegate> delegate;
+@property (nonatomic, copy) NSString *validationExpression;
 
 - (NSString *)value;
 - (void)setValue:(NSString *)value;
-
-+ (NSNumber *)numberWithString:(NSString *)string;
 
 @end

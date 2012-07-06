@@ -37,6 +37,7 @@
 @property (nonatomic, getter = shouldSaveParameterValuesForOperationItems) BOOL saveParameterValuesForOperationItems;
 @property (nonatomic, strong) NSMutableArray *parameterValues;
 @property (nonatomic, copy) NSString * dataSourceKey;
+@property (nonatomic, copy) NSString *validationExpression;
 
 - (NSString *)keyForCurrentParameter;
 - (void)setParameterValue:(OperationItemActionParameterValue *)selectedItem; 

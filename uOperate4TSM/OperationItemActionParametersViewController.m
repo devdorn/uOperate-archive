@@ -159,9 +159,9 @@
         || [cellType isEqualToString:kStringParameter])  {
         cell.detailTextLabel.text = [[param parameterValue] content] ?: NOTSET_STRING;
     }
-    
+
     if ([cellType isEqualToString:kNumericParameter]) {
-        // todo: numerci format
+        // todo: numerci format?
         cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", ([[param parameterValue] content] ?: NOTSET_STRING)];
     }
         
