@@ -21,8 +21,6 @@
 						<string>CHECKLabel</string>
                         <key>SaveParameterValuesForOperationItems</key>
 						<true/>
-						<key>Description</key>
-						<string>testdescription</string>
 						<key>PossibleValues</key>
 						<array>
 							<dict>
