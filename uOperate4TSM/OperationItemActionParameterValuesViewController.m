@@ -89,7 +89,7 @@
 }
 
 #pragma mark - NumericCellDelegate
-- (BOOL)numericFieldShouldReturnWithNumber:(NSNumber *)number {
+- (BOOL)formFieldShouldReturnWithText:(NSNumber *)number {
     BOOL changed = NO;
     
     OperationItemActionParameterValue *paramVal = self.operationItemActionParameter.parameterValue;
@@ -183,10 +183,10 @@
 	}
     
     if ([identifier isEqualToString:kNumericParameter]) {
-        UINib *nib = [UINib nibWithNibName:@"NumericSelectViewCell" bundle:nil];
+        UINib *nib = [UINib nibWithNibName:@"FormFieldTableViewCell" bundle:nil];
         [[self tableView] registerNib:nib forCellReuseIdentifier:kNumericParameter];
         cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
-        [(NumericSelectViewCell *)cell setDelegate:self];
+        [(FormFieldTableViewCell *)cell setDelegate:self];
     }
     
     if ([identifier isEqualToString:kStringParameter]) {
@@ -312,7 +312,7 @@
     OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
 
     if ([cellType isEqualToString:kNumericParameter]) {
-        NumericSelectViewCell *numCell = (NumericSelectViewCell *)cell;
+        FormFieldTableViewCell *numCell = (FormFieldTableViewCell *)cell;
        [numCell setValue:[[[self operationItemActionParameter] parameterValue] content]];
     }
 

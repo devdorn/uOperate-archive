@@ -8,7 +8,6 @@
 
 #import <UIKit/UIKit.h>
 #import "OperationsViewController.h"
-#import "SortView.h"
 
 @interface LibraryListViewController : OperationsViewController<SortViewDelegate> {
     NSArray *_sortItems;

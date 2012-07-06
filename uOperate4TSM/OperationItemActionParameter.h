@@ -19,9 +19,7 @@
 
 #define kDataSourceKeyServerList @"ServerList"
 
-@interface OperationItemActionParameter : NSObject <NSCopying> {
-//    NSMutableArray *_parameterValues;
-}
+@interface OperationItemActionParameter : NSObject <NSCopying> 
 
 @property (nonatomic, weak) OperationItemActionParameterGroup *operationItemActionParameterGroup;
 

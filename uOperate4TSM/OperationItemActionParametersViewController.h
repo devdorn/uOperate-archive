@@ -13,7 +13,6 @@
 @class OperationItemAction;
 @class OperationItemActionParametersViewController;
 
-
 @protocol OperationItemActionParametersViewControllerDelegate <NSObject>
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController

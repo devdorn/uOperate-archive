@@ -9,7 +9,6 @@
 #import <Foundation/Foundation.h>
 #import "OperationItemActionParameter.h"
 
-@class OperationItem;
 @class SoftwareVersionRange;
 
 @interface OperationItemAction : NSObject <NSCopying> 

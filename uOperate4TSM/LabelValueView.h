@@ -8,8 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface LabelValueView : UIView
-{
+@interface LabelValueView : UIView {
     CGPoint _bottomRightCorner;
 }
 
