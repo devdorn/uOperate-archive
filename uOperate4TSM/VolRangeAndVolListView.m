@@ -27,16 +27,23 @@
     [newView setFrame:frame];
     
     self = newView;
+    
     return self;
 }
 
 
+- (void) awakeFromNib {
+    [super awakeFromNib];
+    self.titleLabel.text = NSLocalizedString(@"VOLRange and VOLList", @"Title for VolRangeAndVolListView");
+    self.volumesTextField.placeholder = NSLocalizedString(@"volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
+    self.infoTextView.text = NSLocalizedString(@"VOLRange or VOLList TBD!!!!", @"Info for VolRangeAndVolListView");
+}
+
+
 - (IBAction)changeVolumesRepresentationMode:(id)sender {
-    XLog();
 }
 
 - (IBAction)showVolumesList:(id)sender {
-    XLog();
 }
 
 - (void)dealloc {
