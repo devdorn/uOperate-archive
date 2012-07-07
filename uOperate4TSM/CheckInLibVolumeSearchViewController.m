@@ -34,12 +34,13 @@
         margin = 30.0f;
     }
 
-    CGFloat sizeRatio = 0.56;
+    CGFloat sizeRatio = 0.55f;
     if (!Common.isIPad) {
-        sizeRatio = 0.60;
+        sizeRatio = 0.60f;
     }
-    
-    CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, self.contentView.frame.size.height * sizeRatio);
+
+    CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, roundf(self.contentView.frame.size.height * sizeRatio));
+    XLog(@"tableFrame :%@", NSStringFromCGRect(tableFrame));
     CGRect volumesFrame = CGRectMake(margin, tableFrame.size.height, 
                                      self.contentView.frame.size.width - margin * 2, 
                                      self.contentView.frame.size.height - tableFrame.size.height);
