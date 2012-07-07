@@ -7,8 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "RoundedRectView.h"
 
-@interface VolRangeAndVolListView : UIView
+@interface VolRangeAndVolListView : RoundedRectView
 
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
 @property (weak, nonatomic) IBOutlet UISegmentedControl *segmentedControl;

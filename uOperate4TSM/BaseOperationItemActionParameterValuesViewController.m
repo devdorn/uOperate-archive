@@ -58,22 +58,37 @@
 - (void)setInfoContent {
     OperationItemActionParameter *param = [self operationItemActionParameter];
     
-    NSString *text;
+    NSString *infoText;
     if (param.executionCommand) {
-        text = param.executionCommand;
+        infoText = param.executionCommand;
     }else {
         if (param.isRequired) {
-            text = NSLocalizedString(@"required parameter, please specify the value.", @"Infosection in ActionParameterValues Dialog");
+            infoText = NSLocalizedString(@"required parameter, please specify the value.", @"Infosection in ActionParameterValues Dialog");
         } else {
-            text = NSLocalizedString(@"not used (see documentation for default value).", @"Infosection in ActionParameterValues Dialog");
+            infoText = NSLocalizedString(@"not used (see documentation for default value).", @"Infosection in ActionParameterValues Dialog");
         }
     }
     
-    self.sectionInfoContent = text;
-    
+    self.sectionInfoContent = infoText;
     self.sectionInfoTitleLabel.text = [NSString stringWithFormat:
                                        NSLocalizedString(@"Parameter %@ as used", @"Header Infosection in ActionParameterValues Dialog"), 
                                        [param name]];
+}
+
+#pragma mark - TableViewHelper
+
+- (NSString *)titleForSectionHeader {
+    return NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
+}
+
+- (NSString *)titleForSectionFooter {
+    NSString *description = [[self operationItemActionParameter] description];
+    if (!description.length 
+        && !self.operationItemActionParameter.isRequired 
+        && [[[self operationItemActionParameter] validPossibleValues] count] > 1) {
+        description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
+    }
+    return description; 
 }
 
 - (void)dealloc {

@@ -314,12 +314,28 @@
                         <array>
                             <dict>
                                 <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
                                 <string>No</string>
                             </dict>
                             <dict>
                                 <key>Value</key>
-                                <string>Yes</string>
+                                <string>Bulk</string>
                             </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>VOLRange</string>
+                                <key>Hidden</key>
+                                <true/>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>VOLList</string>
+                                <key>Hidden</key>
+                                <true/>
+                            </dict> 
                         </array>
                     </dict>
                 </array> 

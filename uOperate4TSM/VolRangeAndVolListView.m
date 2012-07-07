@@ -32,7 +32,7 @@
 }
 
 
-- (void) awakeFromNib {
+- (void)awakeFromNib {
     [super awakeFromNib];
     self.titleLabel.text = NSLocalizedString(@"VOLRange and VOLList", @"Title for VolRangeAndVolListView");
     self.volumesTextField.placeholder = NSLocalizedString(@"volume list or volume range", @"Placeholdertext VolRangeAndVolListView");

@@ -97,7 +97,7 @@
     if (![self selectedItems] || [[self selectedItems] count] == 0) {
         return nil;
     }
-    return [[self selectedItems]objectAtIndex:0];
+    return [[self selectedItems] objectAtIndex:0];
 }
 
 - (void)selectCell:(UITableViewCell *)cell {
@@ -226,22 +226,14 @@
         [[[self operationItemActionParameter] type] isEqualToString:kStringParameter] ) {
         headerText = NSLocalizedString(@"Value", @"Value (eg. in TableHeader)");    
     } else {
-        headerText = NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
+        headerText = [self titleForSectionHeader];
     }
 
     return headerText;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    NSString *description = [[self operationItemActionParameter] description];
-    if (!description.length && !self.operationItemActionParameter.isRequired && kStaticParameterList) {
-        description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
-    }
-    return description; 
-}
-
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 1;
+    return [self titleForSectionFooter];
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {

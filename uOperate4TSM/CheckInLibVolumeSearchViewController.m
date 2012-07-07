@@ -7,9 +7,13 @@
 //
 
 #import "CheckInLibVolumeSearchViewController.h"
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
 #import "VolRangeAndVolListView.h"
 
 @implementation CheckInLibVolumeSearchViewController
+@synthesize tableView = _tableView;
+@synthesize volumesView = _volumesView;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super initWithOperationItemActionParameter:operationItemActionParameter];
@@ -21,9 +25,59 @@
 - (void)loadView {
     [super loadView];
     
-    VolRangeAndVolListView *volumesView = [[VolRangeAndVolListView alloc] initWithFrame:self.contentView.frame];
-    [self.contentView addSubview:volumesView];
-    XLog(@"Title = %@", volumesView.titleLabel.text);
+    BOOL isModalInFormSheet = self.navigationController.modalPresentationStyle == UIModalPresentationFormSheet;
+    CGFloat margin = 10.0f;
+    
+    if (isModalInFormSheet) {
+        margin = 30.0f;
+    }
+
+    CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, self.contentView.frame.size.height * 0.60);
+    CGRect volumesFrame = CGRectMake(margin, tableFrame.size.height, 
+                                     self.contentView.frame.size.width - margin * 2, 
+                                     self.contentView.frame.size.height * 0.40);
+    
+    self.tableView = [[UITableView alloc] initWithFrame:tableFrame style:UITableViewStyleGrouped];
+    self.tableView.delegate = self;
+    self.tableView.dataSource = self;
+    self.tableView.backgroundColor = [UIColor clearColor];
+    
+   [[self contentView] addSubview:self.tableView];
+
+    
+    self.volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
+//    self.volumesView.backgroundColor = [UIColor redColor];
+    [self.contentView addSubview:self.volumesView];
+    
+}
+
+#pragma mark - TableView
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+     return [self titleForSectionHeader];
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
+    return [self titleForSectionFooter];
+}
+
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+   return [self.operationItemActionParameter.validPossibleValues count];
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    NSString *identifier = @"cell";
+    UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
+    
+    if (!cell) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+    }
+    
+    OperationItemActionParameterValue *value = [self.operationItemActionParameter.validPossibleValues objectAtIndex:indexPath.row];
+    cell.textLabel.text = value.content;
+    
+    return cell;
 }
 
 @end

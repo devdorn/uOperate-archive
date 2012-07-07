@@ -42,7 +42,7 @@
 					<object class="IBUILabel" id="391798230">
 						<reference key="NSNextResponder" ref="127700770"/>
 						<int key="NSvFlags">290</int>
-						<string key="NSFrame">{{20, 20}, {280, 21}}</string>
+						<string key="NSFrame">{{10, 10}, {300, 21}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="673121016"/>
@@ -78,7 +78,7 @@
 					<object class="IBUISegmentedControl" id="673121016">
 						<reference key="NSNextResponder" ref="127700770"/>
 						<int key="NSvFlags">295</int>
-						<string key="NSFrame">{{59, 49}, {203, 30}}</string>
+						<string key="NSFrame">{{59, 41}, {203, 30}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="914417408"/>
@@ -112,7 +112,7 @@
 					<object class="IBUITextField" id="914417408">
 						<reference key="NSNextResponder" ref="127700770"/>
 						<int key="NSvFlags">290</int>
-						<string key="NSFrame">{{20, 91}, {244, 31}}</string>
+						<string key="NSFrame">{{10, 77}, {262, 31}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="224284155"/>
@@ -148,7 +148,7 @@
 					<object class="IBUIButton" id="224284155">
 						<reference key="NSNextResponder" ref="127700770"/>
 						<int key="NSvFlags">289</int>
-						<string key="NSFrame">{{274, 91}, {29, 31}}</string>
+						<string key="NSFrame">{{284, 77}, {29, 31}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="183600754"/>
@@ -180,7 +180,7 @@
 					<object class="IBUITextView" id="183600754">
 						<reference key="NSNextResponder" ref="127700770"/>
 						<int key="NSvFlags">290</int>
-						<string key="NSFrame">{{20, 130}, {280, 93}}</string>
+						<string key="NSFrame">{{10, 115}, {300, 62}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView"/>
@@ -208,7 +208,7 @@
 						<reference key="IBUIFont" ref="1042852319"/>
 					</object>
 				</array>
-				<string key="NSFrameSize">{320, 243}</string>
+				<string key="NSFrameSize">{320, 187}</string>
 				<reference key="NSSuperview"/>
 				<reference key="NSWindow"/>
 				<reference key="NSNextKeyView" ref="391798230"/>
@@ -293,11 +293,11 @@
 						<int key="objectID">4</int>
 						<reference key="object" ref="127700770"/>
 						<array class="NSMutableArray" key="children">
-							<reference ref="224284155"/>
-							<reference ref="673121016"/>
 							<reference ref="391798230"/>
 							<reference ref="914417408"/>
 							<reference ref="183600754"/>
+							<reference ref="224284155"/>
+							<reference ref="673121016"/>
 						</array>
 						<reference key="parent" ref="0"/>
 					</object>
@@ -350,8 +350,16 @@
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
 				<object class="IBPartialClassDescription">
-					<string key="className">VolRangeAndVolListView</string>
+					<string key="className">RoundedRectView</string>
 					<string key="superclassName">UIView</string>
+					<object class="IBClassDescriptionSource" key="sourceIdentifier">
+						<string key="majorKey">IBProjectSource</string>
+						<string key="minorKey">./Classes/RoundedRectView.h</string>
+					</object>
+				</object>
+				<object class="IBPartialClassDescription">
+					<string key="className">VolRangeAndVolListView</string>
+					<string key="superclassName">RoundedRectView</string>
 					<dictionary class="NSMutableDictionary" key="actions">
 						<string key="changeVolumesRepresentationMode:">id</string>
 						<string key="showVolumesList:">id</string>

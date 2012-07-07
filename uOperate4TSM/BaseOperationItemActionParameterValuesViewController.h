@@ -28,5 +28,7 @@
 - (void)setInfoContent;
 - (void)valueChanged;
 - (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list;
+- (NSString *)titleForSectionHeader;
+- (NSString *)titleForSectionFooter;
 
 @end
