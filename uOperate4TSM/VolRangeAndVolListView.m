@@ -13,7 +13,7 @@
 @synthesize segmentedControl;
 @synthesize volumesTextField;
 @synthesize infoTextView;
-@synthesize toplevelSubView;
+@synthesize volumesListButton;
 
 - (id)initWithFrame:(CGRect)frame {
     NSArray *arrayOfViews = [[NSBundle mainBundle] loadNibNamed:@"VolRangeAndVolListView"
@@ -31,14 +31,23 @@
     return self;
 }
 
-
 - (void)awakeFromNib {
     [super awakeFromNib];
     self.titleLabel.text = NSLocalizedString(@"VOLRange and VOLList", @"Title for VolRangeAndVolListView");
     self.volumesTextField.placeholder = NSLocalizedString(@"volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
-    self.infoTextView.text = NSLocalizedString(@"VOLRange or VOLList TBD!!!!", @"Info for VolRangeAndVolListView");
+    self.infoTextView.text = NSLocalizedString(@"VOLRange or VOLList are only available for SEARCH=YES and mutually exclusive.\nFormat for VOLRange: first-vol, lastvol\nFormat for VOLList: vol-1,vol2...", @"Info for VolRangeAndVolListView");
+    
+    [self hideVolumesListButton];
 }
 
+- (void)hideVolumesListButton {
+    self.volumesTextField.frame = CGRectMake(self.volumesTextField.frame.origin.x, 
+                                             self.volumesTextField.frame.origin.y, 
+                                             self.titleLabel.frame.size.width,
+                                             self.volumesTextField.frame.size.height);
+    self.volumesListButton.hidden = YES;
+    
+}
 
 - (IBAction)changeVolumesRepresentationMode:(id)sender {
 }
@@ -51,6 +60,6 @@
     self.segmentedControl = nil;
     self.volumesTextField = nil;
     self.infoTextView = nil;
-    self.toplevelSubView = nil;
+    self.volumesListButton = nil;
 }
 @end

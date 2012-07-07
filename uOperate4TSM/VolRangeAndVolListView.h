@@ -15,10 +15,11 @@
 @property (weak, nonatomic) IBOutlet UISegmentedControl *segmentedControl;
 @property (weak, nonatomic) IBOutlet UITextField *volumesTextField;
 @property (weak, nonatomic) IBOutlet UITextView *infoTextView;
-@property (weak, nonatomic) IBOutlet UIView *toplevelSubView;
+@property (weak, nonatomic) IBOutlet UIButton *volumesListButton;
 
 
 - (IBAction)changeVolumesRepresentationMode:(id)sender;
 - (IBAction)showVolumesList:(id)sender;
+- (void)hideVolumesListButton;
 
 @end

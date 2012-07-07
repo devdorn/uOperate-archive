@@ -15,6 +15,8 @@
 @synthesize tableView = _tableView;
 @synthesize volumesView = _volumesView;
 
+// TODO: Tastatur überdeckt Eingabe Feld beim iPhone!!
+
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super initWithOperationItemActionParameter:operationItemActionParameter];
     if (self) {
@@ -32,10 +34,15 @@
         margin = 30.0f;
     }
 
-    CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, self.contentView.frame.size.height * 0.60);
+    CGFloat sizeRatio = 0.56;
+    if (!Common.isIPad) {
+        sizeRatio = 0.60;
+    }
+    
+    CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, self.contentView.frame.size.height * sizeRatio);
     CGRect volumesFrame = CGRectMake(margin, tableFrame.size.height, 
                                      self.contentView.frame.size.width - margin * 2, 
-                                     self.contentView.frame.size.height * 0.40);
+                                     self.contentView.frame.size.height - tableFrame.size.height);
     
     self.tableView = [[UITableView alloc] initWithFrame:tableFrame style:UITableViewStyleGrouped];
     self.tableView.delegate = self;
@@ -44,11 +51,8 @@
     
    [[self contentView] addSubview:self.tableView];
 
-    
     self.volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
-//    self.volumesView.backgroundColor = [UIColor redColor];
     [self.contentView addSubview:self.volumesView];
-    
 }
 
 #pragma mark - TableView
