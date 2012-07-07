@@ -12,8 +12,8 @@
 @class OperationItemActionParameterGroup;
 @class SoftwareVersionRange;
 
-#define kStaticParameterList @"StaticParameterList"
-#define kDynamicParameterList @"DynamicParameterList"
+#define kStaticListParameter @"StaticListParameter"
+#define kDynamicListParameter @"DynamicListParameter"
 #define kNumericParameter @"NumericParameter"
 #define kStringParameter @"StringParameter"
 #define kCustomControlParameter @"CustomControlParameter"

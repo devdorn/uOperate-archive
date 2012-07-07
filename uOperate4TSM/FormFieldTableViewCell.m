@@ -16,6 +16,7 @@
 - (id)initWithCoder:(NSCoder *)coder {
     self = [super initWithCoder:coder];
     if (self) {
+        _cellBackgroundColor = self.backgroundColor;
     }
     return self;
 }
@@ -36,7 +37,6 @@
         [self textFieldShouldReturn:self.textField];
     }
 }
-
 
 #pragma mark - UITextFieldDelegate Functions
 
@@ -63,7 +63,14 @@
     NSUInteger numberOfMatches = [regex numberOfMatchesInString:newString
                                                         options:0
                                                           range:NSMakeRange(0, [newString length])];        
-    return (numberOfMatches > 0);
+    
+    if (numberOfMatches > 0) {
+        self.backgroundColor = _cellBackgroundColor;  
+    } else {
+        self.backgroundColor = [UIColor redColor];
+    }
+    
+    return YES;
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {
@@ -76,10 +83,15 @@
     [super layoutSubviews];
     self.textField.delegate = self;
     [self.textField becomeFirstResponder];
-    self.backgroundColor = [UIColor clearColor];
-    self.backgroundView = nil;
     
-    // we need to knwo when taped outside
+    // save color and Backgroundview for later use (validation)
+    self.backgroundColor = [UIColor clearColor];
+    _cellBackgroundColor = self.backgroundColor;
+
+    // can't restore backgroundview, we need it for coloring the cell
+//    self.backgroundView = nil;
+    
+    // we need to know when taped outside
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(tapOut:) 
                                                  name:NOTIFICATION_GLOBAL_TAP

@@ -156,7 +156,7 @@
     UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
     cell.textLabel.text = [param name];
 
-    if ([cellType isEqualToString:kDynamicParameterList]) {
+    if ([cellType isEqualToString:kDynamicListParameter]) {
         cell.detailTextLabel.text = [[param parameterValues] count] > 0 
         ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[param parameterValues] objectAtIndex:0] content]]
         : NOTSET_STRING; 

@@ -105,6 +105,9 @@
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems 
                                         andVersion:(NSString *)version {
 //    XLog();  
+    if (!([operationItems count] > 0)) {
+        return nil;
+    }
     
     // libray Actions can only be performed on one library at the time
     Library *currentItem = (Library *) [operationItems objectAtIndex:0];

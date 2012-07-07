@@ -31,6 +31,7 @@
     return self;
 }
 
+
 - (NSMutableArray *)fetchOperationItems {
     return [[OperationsStore sharedStore]fetchLibrariesForServer:[self currentServer]];
 }
@@ -80,10 +81,10 @@
         [operationItemAction saveChoosenParameterValuesAsUserDefault];
         // DO something
         XLog(@"Done with operationItemAction %@", [operationItemAction name]);
-    }else {
+    } else {
         XLog(@"Cancel");
     }
-    
+
     [self dismissModalViewControllerAnimated:YES];
 }
 

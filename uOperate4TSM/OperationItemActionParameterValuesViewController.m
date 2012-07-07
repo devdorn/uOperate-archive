@@ -35,7 +35,7 @@
     [super viewDidLoad];
     
     // dynamic value handling
-    if ([self.operationItemActionParameter.type isEqualToString:kDynamicParameterList]) {
+    if ([self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
         if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
             NSArray *serverList = [[OperationsStore sharedStore] fetchServerList];
             self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:serverList];
@@ -50,6 +50,18 @@
 #pragma mark - NumericCellDelegate
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text {
 //    XLog();
+    
+    if (self.operationItemActionParameter.validationExpression.length) {
+        NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:self.operationItemActionParameter.validationExpression
+                                                                               options:NSRegularExpressionCaseInsensitive 
+                                                                                 error:nil];
+        NSUInteger numberOfMatches = [regex numberOfMatchesInString:text
+                                                            options:0
+                                                              range:NSMakeRange(0, [text length])];  
+        if (numberOfMatches == 0) {
+            return NO;
+        }
+    }
     
     OperationItemActionParameterValue *paramVal = self.operationItemActionParameter.parameterValue;
 
@@ -271,7 +283,7 @@
        [ffCell setValue:[[[self operationItemActionParameter] parameterValue] content]];
     }
 
-    if ([cellType isEqualToString:kStaticParameterList]) {
+    if ([cellType isEqualToString:kStaticListParameter]) {
         cell.textLabel.text = [possibleValue content];
         if ([possibleValue isDefaultValue] && [possibleValue isRequired]) {
             // TBD Underline!
@@ -284,7 +296,7 @@
         }
     }
     
-    if ([cellType isEqualToString:kDynamicParameterList]) {
+    if ([cellType isEqualToString:kDynamicListParameter]) {
         cell.textLabel.text = [possibleValue content];
         // cell has current value?
         if ([[[self operationItemActionParameter] parameterValues] indexOfObject:possibleValue] 
@@ -328,12 +340,12 @@
     }
     
     // check handling
-    if ([type isEqualToString:kStaticParameterList]) {
+    if ([type isEqualToString:kStaticListParameter]) {
         // single select
         [self selectCellAtIndexPath:indexPath];
         [[self operationItemActionParameter] setParameterValue:paramValue];
         [self valueChanged];
-    } else if ([type isEqualToString:kDynamicParameterList]) {
+    } else if ([type isEqualToString:kDynamicListParameter]) {
         [[self selectedItems] addObject:paramValue];
         [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
         [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];

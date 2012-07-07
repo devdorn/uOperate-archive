@@ -134,9 +134,8 @@
 }
 
 - (void)refreshData:(id)sender {
-    [self setSourceItems:[self fetchOperationItems]];
+    [self setSourceItems:[self fetchOperationItems]];    
     
-    [self.selectedItems removeAllObjects];
     if (self.sourceItems.count == 0) {
         [self enableAllButtons:NO];
         return;
@@ -147,6 +146,11 @@
     //trigger sort!
     if ([self sortView]) {
         [[self sortView] triggerSortWithCurrentValues];        
+    }
+    
+    // only delete selcted items if refresh button was tapped
+    if ([sender isEqual:self.refreshButton]) {
+        [self.selectedItems removeAllObjects];
     }
 }
 

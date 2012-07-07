@@ -12,7 +12,9 @@
 - (BOOL)formFieldShouldReturnWithText:(NSString *)number;
 @end
 
-@interface FormFieldTableViewCell : UITableViewCell<UITextFieldDelegate>
+@interface FormFieldTableViewCell : UITableViewCell<UITextFieldDelegate> {
+    UIColor *_cellBackgroundColor;
+}
 
 @property (nonatomic, weak) IBOutlet UITextField *textField;
 @property (nonatomic, weak) id<FormFieldTableViewCellDelegate> delegate;
