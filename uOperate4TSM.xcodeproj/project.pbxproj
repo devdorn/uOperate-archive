@@ -220,9 +220,10 @@
 		01A27795159A0C4400A3E0F6 /* User.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = User.m; sourceTree = "<group>"; };
 		01A3B39015AB09F8005735C5 /* BaseCustomTableCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseCustomTableCell.h; sourceTree = "<group>"; };
 		01A3B39115AB09F8005735C5 /* BaseCustomTableCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseCustomTableCell.m; sourceTree = "<group>"; };
-		01A3B3A015AB294C005735C5 /* VolListTextFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; path = VolListTextFieldCell.h; sourceTree = "<group>"; };
+		01A3B3A015AB294C005735C5 /* VolListTextFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VolListTextFieldCell.h; sourceTree = "<group>"; };
 		01A3B3A115AB294C005735C5 /* VolListTextFieldCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VolListTextFieldCell.m; sourceTree = "<group>"; };
 		01A3B3A215AB294D005735C5 /* VolListTextFieldCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VolListTextFieldCell.xib; sourceTree = "<group>"; };
+		01A3B3A515AB3264005735C5 /* FormFieldTableViewCellDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FormFieldTableViewCellDelegate.h; sourceTree = "<group>"; };
 		01A6E5A815889678002FB79B /* OperationItemActionParametersViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParametersViewController.h; sourceTree = "<group>"; };
 		01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParametersViewController.m; sourceTree = "<group>"; };
 		01A6E5B11588F0D5002FB79B /* OperationItemCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemCell.h; sourceTree = "<group>"; };
@@ -454,6 +455,7 @@
 				01B0EBAF15935B17001836C9 /* FormFieldTableViewCell.h */,
 				01B0EBB015935B17001836C9 /* FormFieldTableViewCell.m */,
 				01B0EBB215935B8A001836C9 /* FormFieldTableViewCell.xib */,
+				01A3B3A515AB3264005735C5 /* FormFieldTableViewCellDelegate.h */,
 				01A3B39015AB09F8005735C5 /* BaseCustomTableCell.h */,
 				01A3B39115AB09F8005735C5 /* BaseCustomTableCell.m */,
 				01A6E5B11588F0D5002FB79B /* OperationItemCell.h */,

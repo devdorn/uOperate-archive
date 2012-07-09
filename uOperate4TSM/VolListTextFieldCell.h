@@ -7,12 +7,17 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "FormFieldTableViewCell.h"
+#import "BaseCustomTableCell.h"
+#import "FormFieldTableViewCellDelegate.h"
+
 
 //#define vollistTextFieldCellHeight 56.0f
 
-@interface VolListTextFieldCell : FormFieldTableViewCell 
+@interface VolListTextFieldCell : BaseCustomTableCell<UITextFieldDelegate> 
 
 @property (nonatomic) NSInteger cellHeight;
-@property (weak, nonatomic) IBOutlet UILabel *vollistLabel;
+@property (nonatomic, weak) IBOutlet UILabel *vollistLabel;
+@property (nonatomic, weak) IBOutlet UITextField *textField;
+@property (nonatomic, weak) id<FormFieldTableViewCellDelegate> delegate;
+
 @end

@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseOperationItemActionParameterValuesViewController.h"
-#import "FormFieldTableViewCell.h"
+#import "FormFieldTableViewCellDelegate.h"
 
 @class OperationItemActionParameterValue;
 

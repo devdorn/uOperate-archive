@@ -9,6 +9,7 @@
 #import "OperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameter.h"
+#import "FormFieldTableViewCell.h"
 #import "BaseCustomTableCell.h"
 #import "OperationsStore.h"
 #import "Server.h"
@@ -213,9 +214,10 @@
         UINib *nib = [UINib nibWithNibName:customCellName bundle:nil];
         [[self tableView] registerNib:nib forCellReuseIdentifier:customCellName];
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
-        if ([cell isKindOfClass:[FormFieldTableViewCell class]]) {
-            ((FormFieldTableViewCell *) cell).delegate = self;
-        }
+        
+//        if ([cell isKindOfClass:[FormFieldTableViewCell class]]) {
+//            <FormFieldTableViewCellDelegate> cell.delegate = self;
+//        }
     } else {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
     }

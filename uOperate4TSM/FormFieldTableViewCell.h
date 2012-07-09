@@ -8,10 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseCustomTableCell.h"
-
-@protocol FormFieldTableViewCellDelegate <NSObject>
-- (BOOL)formFieldShouldReturnWithText:(NSString *)number;
-@end
+#import "FormFieldTableViewCellDelegate.h"
 
 @interface FormFieldTableViewCell : BaseCustomTableCell<UITextFieldDelegate> {
     UIColor *_cellBackgroundColor;
