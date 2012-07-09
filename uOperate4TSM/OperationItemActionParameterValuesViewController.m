@@ -297,10 +297,9 @@
         cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:possibleValue.customCellName];
         [(BaseCustomTableCell *)cell setRawValue:[[[self operationItemActionParameter] parameterValue] content]];
         return cell;
-    } else {
-        cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:nil];        
     }
-
+    
+    cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:nil];        
     
     if ([cellType isEqualToString:kNumericParameter]
         || [cellType isEqualToString:kStringParameter]) {
