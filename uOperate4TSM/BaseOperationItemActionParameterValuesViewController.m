@@ -35,6 +35,7 @@
 }
 
 - (void)valueChanged {
+    XLog();
     if ([self delegate]
         && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
         [[self delegate] operationItemActionParameterValuesViewController:self 

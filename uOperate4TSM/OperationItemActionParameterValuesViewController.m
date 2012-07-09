@@ -351,13 +351,13 @@
     NSString *type = [[self operationItemActionParameter] type];
     
     // Custom cell!!
-    if (paramValue.customCellName.length) {
-        [tableView deselectRowAtIndexPath:indexPath animated:NO];
-        [self deSelectCellAtIndexPath:indexPath];
-        [[[self operationItemActionParameter] parameterValues] removeAllObjects];
-        [self valueChanged];
-        return;
-    }
+//    if (paramValue.customCellName.length) {
+//        [tableView deselectRowAtIndexPath:indexPath animated:NO];
+//        [self deSelectCellAtIndexPath:indexPath];
+//        [[[self operationItemActionParameter] parameterValues] removeAllObjects];
+//        [self valueChanged];
+//        return;
+//    }
     
     // uncheck handling
     if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {

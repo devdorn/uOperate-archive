@@ -103,7 +103,12 @@
 
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate
 - (void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {    
-//    XLog(@"%@", NSStringFromSelector(_cmd));
+//    XLog();
+    
+    for (OperationItemActionParameterValue *val in operationItemActionParameter.validPossibleValues) {
+//        XLog(@"possible Value content= %@", val.content);
+    }
+
     
     [self validateParameters];
 }
@@ -188,9 +193,7 @@
     } else {
         valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
     }
-    
 
-    
     [valuesController setDelegate:self];
     [[self navigationController] pushViewController:valuesController animated:YES];
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
