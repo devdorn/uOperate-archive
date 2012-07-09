@@ -38,7 +38,7 @@
     
     //    XLog(@"tableFrame: %@ ", NSStringFromCGRect(tableFrame));
     
-    self.contentView = [[UIView alloc] initWithFrame:contentFrame];
+    self.contentView = [[UIScrollView alloc] initWithFrame:contentFrame];
     self.contentView.backgroundColor = DEFAULT_VIEW_BACKGROUND_COLOR;
     
     [[self view] addSubview:self.contentView];

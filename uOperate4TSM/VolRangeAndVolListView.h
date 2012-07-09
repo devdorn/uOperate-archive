@@ -9,6 +9,8 @@
 #import <UIKit/UIKit.h>
 #import "RoundedRectView.h"
 
+#define volRangeAndVolListViewHeight 187.0f
+
 @interface VolRangeAndVolListView : RoundedRectView
 
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;

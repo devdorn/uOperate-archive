@@ -35,15 +35,24 @@
     }
 
     CGFloat sizeRatio = 0.55f;
+    CGFloat tableHeight = 240.0f;
     if (!Common.isIPad) {
         sizeRatio = 0.60f;
+        tableHeight = 250.0f;
     }
 
-    CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, roundf(self.contentView.frame.size.height * sizeRatio));
+    //CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, roundf(self.contentView.frame.size.height * sizeRatio));
+    CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, tableHeight);
     XLog(@"tableFrame :%@", NSStringFromCGRect(tableFrame));
+    
+//    CGRect volumesFrame = CGRectMake(margin, tableFrame.size.height, 
+//                                     self.contentView.frame.size.width - margin * 2, 
+//                                     self.contentView.frame.size.height - tableFrame.size.height);
+
     CGRect volumesFrame = CGRectMake(margin, tableFrame.size.height, 
                                      self.contentView.frame.size.width - margin * 2, 
-                                     self.contentView.frame.size.height - tableFrame.size.height);
+                                     volRangeAndVolListViewHeight);
+
     
     self.tableView = [[UITableView alloc] initWithFrame:tableFrame style:UITableViewStyleGrouped];
     self.tableView.delegate = self;
@@ -53,7 +62,13 @@
    [[self contentView] addSubview:self.tableView];
 
     self.volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
+    
+//    self.volumesView.backgroundColor = [UIColor greenColor];
+//    self.sectionView.backgroundColor = [UIColor yellowColor];
+//    self.contentView.backgroundColor = [UIColor blueColor];
+    
     [self.contentView addSubview:self.volumesView];
+    self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
 }
 
 #pragma mark - TableView

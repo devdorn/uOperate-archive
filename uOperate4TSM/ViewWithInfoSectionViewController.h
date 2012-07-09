@@ -13,7 +13,7 @@
 
 @interface ViewWithInfoSectionViewController : BaseViewController
 
-@property (nonatomic, strong) UIView *contentView;
+@property (nonatomic, strong) UIScrollView *contentView;
 @property (nonatomic, strong) UIView *sectionView;
 @property (nonatomic, strong) RoundedRectView *sectionInfoView;
 @property (nonatomic, strong) UILabel *sectionInfoTitleLabel;
