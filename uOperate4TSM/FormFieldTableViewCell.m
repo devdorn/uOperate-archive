@@ -21,11 +21,19 @@
     return self;
 }
 
-- (id)value {
+- (NSString *)rawValue {
+    return self.value;
+}
+
+- (void)setRawValue:(NSString *)rawValue {
+    self.value = rawValue;
+}
+
+- (NSString *)value {
     return self.textField.text;
 }
 
-- (void)setValue:(id)value {
+- (void)setValue:(NSString *)value {
     [[self textField] setText:value];
 }
 
@@ -82,7 +90,7 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.textField.delegate = self;
-    [self.textField becomeFirstResponder];
+//    [self.textField becomeFirstResponder];
     
     // save color and Backgroundview for later use (validation)
     self.backgroundColor = [UIColor clearColor];

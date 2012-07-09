@@ -444,7 +444,7 @@
                             </dict> 
                         </array>
                     </dict>
-                    <dict>
+                   <!-- <dict>
                         <key>Name</key>
                         <string>CustomControlTest search [label LIBSource]</string>
                         <key>Type</key>
@@ -474,7 +474,7 @@
                                 <true/>
                             </dict> 
                         </array>
-                    </dict>
+                    </dict>-->
                     
                     <dict>
                         <key>Name</key>
@@ -493,11 +493,9 @@
                             </dict>
                             <dict>
                                 <key>Value</key>
-                                <string>VOLList</string>
-                                <key>Type</key>
-                                <string>TextParameterValue</string>
+                                <string>VOLList1</string>
                                 <key>CustomCellName</key>
-                                <string>VollistTextFieldCell</string>
+                                <string>VolListTextFieldCell</string>
                             </dict>
                         </array>
                     </dict>

@@ -111,7 +111,7 @@
             // BAD!
             param.operationItemActionParameterGroup = group;
 //            XLog(@"Group = %@", param.operationItemActionParameterGroup.title);
-            [param saveChoosenParameterValuesAsUserDefault];
+            [param saveValuesAsUserDefault];
         }
     }
 }

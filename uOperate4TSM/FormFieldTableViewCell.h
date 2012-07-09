@@ -7,20 +7,18 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "BaseCustomTableCell.h"
 
 @protocol FormFieldTableViewCellDelegate <NSObject>
 - (BOOL)formFieldShouldReturnWithText:(NSString *)number;
 @end
 
-@interface FormFieldTableViewCell : UITableViewCell<UITextFieldDelegate> {
+@interface FormFieldTableViewCell : BaseCustomTableCell<UITextFieldDelegate> {
     UIColor *_cellBackgroundColor;
 }
 
 @property (nonatomic, weak) IBOutlet UITextField *textField;
 @property (nonatomic, weak) id<FormFieldTableViewCellDelegate> delegate;
 @property (nonatomic, copy) NSString *validationExpression;
-
-- (NSString *)value;
-- (void)setValue:(NSString *)value;
 
 @end

@@ -7,8 +7,9 @@
 //
 
 #import "OperationItemActionParameterValuesViewController.h"
-#import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameter.h"
+#import "BaseCustomTableCell.h"
 #import "OperationsStore.h"
 #import "Server.h"
 
@@ -47,7 +48,7 @@
     }
 }
 
-#pragma mark - NumericCellDelegate
+#pragma mark - FormFieldTableViewCellDelegate
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text {
 //    XLog();
     
@@ -87,6 +88,48 @@
     return YES;
 }
 
+- (void)filterItemsWithSearchText:(NSString *)searchText {
+    if (!searchText || searchText.length == 0) {
+        _isSearching = NO;
+        [self.tableView reloadData];
+        return;
+    }
+    
+    _isSearching = YES;
+    
+    NSArray *searchResult; 
+    if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
+        searchResult = [[OperationsStore sharedStore] searchForServerWithServerName:searchText];
+    }
+    
+    _filteredItems = [self operationItemActionParameterValuesForList:searchResult];
+    [self.tableView reloadData];
+}
+
+#pragma mark - SearchBarDelegate
+
+- (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar {
+    [searchBar setShowsCancelButton:YES animated:YES];
+}
+
+- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText {
+    // TODO: Check performance of this!!
+    [self filterItemsWithSearchText:searchText];
+}
+
+- (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar {
+    [self filterItemsWithSearchText:searchBar.text];
+    [searchBar resignFirstResponder];
+}
+
+- (void)searchBarCancelButtonClicked:(UISearchBar *)searchBar {
+    [searchBar setShowsCancelButton:NO animated:YES];
+    [searchBar resignFirstResponder];
+    searchBar.text = @"";
+    _isSearching = NO;
+    [self.tableView reloadData];
+}
+
 #pragma mark - Table Helper
 
 - (NSMutableArray *)selectedItems {
@@ -122,6 +165,11 @@
 	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
 }
 
+- (void)deSelectCellAtIndexPath:(NSIndexPath *)indexPath { 
+    [self selectCellAtIndexPath:indexPath];
+    [self deselectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
+}
+
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
     NSIndexPath *oldPath = [NSIndexPath indexPathForRow:
                             [[self dataSourceItems] indexOfObject:[self selectedItem]] inSection:0];
@@ -131,7 +179,7 @@
     [self setSelectedItem:[self dataSourceItemAtIndexPath:indexPath]];
 }
 
-- (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString *)identifier {
+- (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString *)identifier andCustomCellName:(NSString *)customCellName {
     UITableViewCell *cell; 
     
     if ([identifier isEqualToString:kNumericParameter]
@@ -148,6 +196,8 @@
         if ([identifier isEqualToString:kNumericParameter]) {
             ffCell.textField.keyboardType = UIKeyboardTypeNumberPad;
         }
+    } else if (customCellName.length) {
+        cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
     } else {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
     }
@@ -159,53 +209,18 @@
     if ([identifier isEqualToString:kEmptyResult]) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
         cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
+    } else if (customCellName.length) {
+        UINib *nib = [UINib nibWithNibName:customCellName bundle:nil];
+        [[self tableView] registerNib:nib forCellReuseIdentifier:customCellName];
+        cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
+        if ([cell isKindOfClass:[FormFieldTableViewCell class]]) {
+            ((FormFieldTableViewCell *) cell).delegate = self;
+        }
     } else {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
     }
     
     return cell;
-}
-
-- (void)filterItemsWithSearchText:(NSString *)searchText {
-    if (!searchText || searchText.length == 0) {
-        _isSearching = NO;
-        [self.tableView reloadData];
-        return;
-    }
-
-    _isSearching = YES;
-    
-    NSArray *searchResult; 
-    if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-        searchResult = [[OperationsStore sharedStore] searchForServerWithServerName:searchText];
-    }
-    
-    _filteredItems = [self operationItemActionParameterValuesForList:searchResult];
-    [self.tableView reloadData];
-}
-
-#pragma mark - SearchBarDelegate
-
-- (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar {
-    [searchBar setShowsCancelButton:YES animated:YES];
-}
-
-- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText {
-    // TODO: Check performance of this!!
-    [self filterItemsWithSearchText:searchText];
-}
-
-- (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar {
-    [self filterItemsWithSearchText:searchBar.text];
-    [searchBar resignFirstResponder];
-}
-
-- (void)searchBarCancelButtonClicked:(UISearchBar *)searchBar {
-    [searchBar setShowsCancelButton:NO animated:YES];
-    [searchBar resignFirstResponder];
-    searchBar.text = @"";
-    _isSearching = NO;
-    [self.tableView reloadData];
 }
 
 - (NSArray *)dataSourceItems {
@@ -269,27 +284,28 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
     if (_hasNoResults) {
-        return [self dequeueReusableCellWithIdentifier:kEmptyResult];
+        return [self dequeueReusableCellWithIdentifier:kEmptyResult andCustomCellName:nil];
     }
     
     NSString *cellType = [[self operationItemActionParameter] type];
-    UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
+    UITableViewCell *cell;
     
     OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
 
-    if (![cellType isEqualToString:possibleValue.type]) {
-        // Custom cell!!
-        if (possibleValue.customCellName.length) {
-         //TBD!!!!
-//        } else {
-            return [self dequeueReusableCellWithIdentifier:kEmptyResult];
-        }
+    // Custom cell!!
+    if (possibleValue.customCellName.length) {
+        cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:possibleValue.customCellName];
+        [(BaseCustomTableCell *)cell setRawValue:[[[self operationItemActionParameter] parameterValue] content]];
+        return cell;
+    } else {
+        cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:nil];        
     }
+
     
     if ([cellType isEqualToString:kNumericParameter]
         || [cellType isEqualToString:kStringParameter]) {
         FormFieldTableViewCell *ffCell = (FormFieldTableViewCell *)cell;
-       [ffCell setValue:[[[self operationItemActionParameter] parameterValue] content]];
+       [ffCell setRawValue:[[[self operationItemActionParameter] parameterValue] content]];
     }
 
     if ([cellType isEqualToString:kStaticListParameter]) {
@@ -334,6 +350,15 @@
     
     BOOL isRequired = [[self operationItemActionParameter] isRequired];
     NSString *type = [[self operationItemActionParameter] type];
+    
+    // Custom cell!!
+    if (paramValue.customCellName.length) {
+        [tableView deselectRowAtIndexPath:indexPath animated:NO];
+        [self deSelectCellAtIndexPath:indexPath];
+        [[[self operationItemActionParameter] parameterValues] removeAllObjects];
+        [self valueChanged];
+        return;
+    }
     
     // uncheck handling
     if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {

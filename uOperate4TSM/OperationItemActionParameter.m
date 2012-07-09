@@ -153,7 +153,7 @@
     return _parameterValues;
 }
 
--(void)saveChoosenParameterValuesAsUserDefault {
+-(void)saveValuesAsUserDefault {
 //    XLog(@"%@ saveParameterValuesForOperationItemInstance %@",
 //         self.name, [NSNumber numberWithBool:self.saveParameterValuesForOperationItems]);
 
