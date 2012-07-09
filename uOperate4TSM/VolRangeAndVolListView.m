@@ -50,9 +50,11 @@
 }
 
 - (IBAction)changeVolumesRepresentationMode:(id)sender {
+    XLog();
 }
 
 - (IBAction)showVolumesList:(id)sender {
+    XLog();
 }
 
 - (void)dealloc {

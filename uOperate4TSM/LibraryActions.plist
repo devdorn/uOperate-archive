@@ -411,7 +411,7 @@
                     </dict>
                     <dict>
                         <key>Name</key>
-                        <string>CustomControlTest</string>
+                        <string>CustomControlTest CheckinLVSearch</string>
                         <key>Type</key>
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
