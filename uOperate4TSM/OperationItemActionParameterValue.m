@@ -20,6 +20,7 @@
 @synthesize required = _required;
 @synthesize defaultValue = _defaultValue;
 @synthesize hidden = _hidden;
+@synthesize customCellName = _customCellName;
 
 - (id)initWithType:(NSString *)type content:(id)content andOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super init];
@@ -52,6 +53,7 @@
         [copy setHidden:self.hidden];
         // we don't want a copy of the pointer
         [copy setOperationItemActionParameter:self.operationItemActionParameter];
+        [copy setCustomCellName:self.customCellName];
         
 //        XLog(@"copy : %@", [copy content]);
    }

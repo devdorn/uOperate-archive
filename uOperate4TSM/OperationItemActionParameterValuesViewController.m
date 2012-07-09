@@ -277,6 +277,15 @@
     
     OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
 
+    if (![cellType isEqualToString:possibleValue.type]) {
+        // Custom cell!!
+        if (possibleValue.customCellName.length) {
+         //TBD!!!!
+//        } else {
+            return [self dequeueReusableCellWithIdentifier:kEmptyResult];
+        }
+    }
+    
     if ([cellType isEqualToString:kNumericParameter]
         || [cellType isEqualToString:kStringParameter]) {
         FormFieldTableViewCell *ffCell = (FormFieldTableViewCell *)cell;

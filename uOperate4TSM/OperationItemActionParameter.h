@@ -13,6 +13,7 @@
 @class SoftwareVersionRange;
 
 #define kStaticListParameter @"StaticListParameter"
+#define kStaticListCustomCellParameter @"StaticListCustomCellParameter"
 #define kDynamicListParameter @"DynamicListParameter"
 #define kNumericParameter @"NumericParameter"
 #define kStringParameter @"StringParameter"

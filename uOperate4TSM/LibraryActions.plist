@@ -444,17 +444,16 @@
                             </dict> 
                         </array>
                     </dict>
-                    
                     <dict>
                         <key>Name</key>
-                        <string>CustomControlTest search [label LIBVolume]</string>
+                        <string>CustomControlTest search [label LIBSource]</string>
                         <key>Type</key>
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
                         <string>LabelLibVolumeSearchViewController</string>
                         <key>PossibleValues</key>
                         <array>
-                            <dict>
+                             <dict>
                                 <key>Value</key>
                                 <string>Yes</string>
                             </dict>
@@ -474,12 +473,32 @@
                                 <key>Hidden</key>
                                 <true/>
                             </dict> 
+                        </array>
+                    </dict>
+                    
+                    <dict>
+                        <key>Name</key>
+                        <string>LABELSource</string>
+                        <key>Type</key>
+                        <string>StaticListParameter</string>
+                        <key>PossibleValues</key>
+                        <array>
                             <dict>
                                 <key>Value</key>
-                                <string>LABELSource</string>
-                                <key>Hidden</key>
-                                <true/>
-                            </dict> 
+                                <string>Barcode</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>Prompt</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>VOLList</string>
+                                <key>Type</key>
+                                <string>TextParameterValue</string>
+                                <key>CustomCellName</key>
+                                <string>VollistTextFieldCell</string>
+                            </dict>
                         </array>
                     </dict>
                 </array> 

@@ -9,13 +9,11 @@
 #import <Foundation/Foundation.h>
 #import "BaseOperationItemActionParameterValuesViewController.h"
 
-@class LibVolLabelSourceView;
 @class VolRangeAndVolListView;
 
 @interface LabelLibVolumeSearchViewController : BaseOperationItemActionParameterValuesViewController <UITableViewDataSource, UITableViewDelegate>
 
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) VolRangeAndVolListView *volumesView;
-@property (nonatomic, strong) LibVolLabelSourceView *libVolLabelSourceView;
 
 @end

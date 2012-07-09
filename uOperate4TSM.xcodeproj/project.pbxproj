@@ -98,8 +98,8 @@
 		01BBAACB15665CA1007C0154 /* OperationsPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAACA15665CA1007C0154 /* OperationsPanelViewController.m */; };
 		01BBAAF0156A4379007C0154 /* MenuOperation.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAEF156A4379007C0154 /* MenuOperation.m */; };
 		01BE59C615AABF3300B20B9A /* LabelLibVolumeSearchViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BE59C415AABF2C00B20B9A /* LabelLibVolumeSearchViewController.m */; };
-		01BE59C915AAC61600B20B9A /* LibVolLabelSourceView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BE59C815AAC61600B20B9A /* LibVolLabelSourceView.m */; };
-		01BE59CB15AAC69100B20B9A /* LibVolLabelSourceView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01BE59CA15AAC69100B20B9A /* LibVolLabelSourceView.xib */; };
+		01BE59C915AAC61600B20B9A /* VollistTextFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BE59C815AAC61600B20B9A /* VollistTextFieldCell.m */; };
+		01BE59CB15AAC69100B20B9A /* VollistTextFieldCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01BE59CA15AAC69100B20B9A /* VollistTextFieldCell.xib */; };
 		01C3CA6C15790BA200100222 /* SortView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA6B15790BA200100222 /* SortView.m */; };
 		01C3CA7715790CB700100222 /* UIColor+Hex.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7015790CB700100222 /* UIColor+Hex.m */; };
 		01C3CA7815790CB700100222 /* UIView+InnerShadow.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7215790CB700100222 /* UIView+InnerShadow.m */; };
@@ -258,9 +258,9 @@
 		01BBAAEE156A4379007C0154 /* MenuOperation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MenuOperation.h; sourceTree = "<group>"; };
 		01BBAAEF156A4379007C0154 /* MenuOperation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuOperation.m; sourceTree = "<group>"; };
 		01BE59C415AABF2C00B20B9A /* LabelLibVolumeSearchViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LabelLibVolumeSearchViewController.m; sourceTree = "<group>"; };
-		01BE59C715AAC61600B20B9A /* LibVolLabelSourceView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LibVolLabelSourceView.h; sourceTree = "<group>"; };
-		01BE59C815AAC61600B20B9A /* LibVolLabelSourceView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LibVolLabelSourceView.m; sourceTree = "<group>"; };
-		01BE59CA15AAC69100B20B9A /* LibVolLabelSourceView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LibVolLabelSourceView.xib; sourceTree = "<group>"; };
+		01BE59C715AAC61600B20B9A /* VollistTextFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VollistTextFieldCell.h; sourceTree = "<group>"; };
+		01BE59C815AAC61600B20B9A /* VollistTextFieldCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VollistTextFieldCell.m; sourceTree = "<group>"; };
+		01BE59CA15AAC69100B20B9A /* VollistTextFieldCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VollistTextFieldCell.xib; sourceTree = "<group>"; };
 		01BE59CC15AACCF100B20B9A /* LabelLibVolumeSearchViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LabelLibVolumeSearchViewController.h; sourceTree = "<group>"; };
 		01C3CA6A15790BA200100222 /* SortView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SortView.h; sourceTree = "<group>"; };
 		01C3CA6B15790BA200100222 /* SortView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SortView.m; sourceTree = "<group>"; };
@@ -438,9 +438,6 @@
 				01E40C0715A74F1E00ADD71B /* VolRangeAndVolListView.h */,
 				01E40C0815A74F1F00ADD71B /* VolRangeAndVolListView.m */,
 				01E40C0515A74ED100ADD71B /* VolRangeAndVolListView.xib */,
-				01BE59C715AAC61600B20B9A /* LibVolLabelSourceView.h */,
-				01BE59C815AAC61600B20B9A /* LibVolLabelSourceView.m */,
-				01BE59CA15AAC69100B20B9A /* LibVolLabelSourceView.xib */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -448,6 +445,9 @@
 		0136C89F156D1BC80085118A /* TableViewCells */ = {
 			isa = PBXGroup;
 			children = (
+				01BE59C715AAC61600B20B9A /* VollistTextFieldCell.h */,
+				01BE59C815AAC61600B20B9A /* VollistTextFieldCell.m */,
+				01BE59CA15AAC69100B20B9A /* VollistTextFieldCell.xib */,
 				01A6E5B11588F0D5002FB79B /* OperationItemCell.h */,
 				01A6E5B21588F0D5002FB79B /* OperationItemCell.m */,
 				01A6E5B31588F0D5002FB79B /* OperationItemCell.xib */,
@@ -825,7 +825,7 @@
 				0119242C159C55D20007F253 /* LibraryActions.plist in Resources */,
 				0119242E159DE9330007F253 /* DriveActions.plist in Resources */,
 				01E40C0615A74ED200ADD71B /* VolRangeAndVolListView.xib in Resources */,
-				01BE59CB15AAC69100B20B9A /* LibVolLabelSourceView.xib in Resources */,
+				01BE59CB15AAC69100B20B9A /* VollistTextFieldCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -895,7 +895,7 @@
 				01E40C0915A74F2000ADD71B /* VolRangeAndVolListView.m in Sources */,
 				01E40C0D15A765A800ADD71B /* CheckInLibVolumeSearchViewController.m in Sources */,
 				01BE59C615AABF3300B20B9A /* LabelLibVolumeSearchViewController.m in Sources */,
-				01BE59C915AAC61600B20B9A /* LibVolLabelSourceView.m in Sources */,
+				01BE59C915AAC61600B20B9A /* VollistTextFieldCell.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

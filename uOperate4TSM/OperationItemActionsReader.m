@@ -281,6 +281,8 @@
             paramValue.availableVersionRange = param.availableVersionRange;
         }
         
+        paramValue.customCellName = [actionParamValueDict objectForKey:@"CustomCellName"];
+        
         // is our calculated position equal the defaultindex, then we are the default value
         if (param.defaultValueIndex == [actionParamValues count]) {
             paramValue.defaultValue = YES;

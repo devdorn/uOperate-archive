@@ -9,12 +9,10 @@
 #import "LabelLibVolumeSearchViewController.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
-#import "LibVolLabelSourceView.h"
 #import "VolRangeAndVolListView.h"
 
 @implementation LabelLibVolumeSearchViewController
 
-@synthesize libVolLabelSourceView = _libVolLabelSourceView;
 @synthesize volumesView = _volumesView;
 @synthesize tableView = _tableView;
 
@@ -78,7 +76,7 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     NSString *identifier = @"cell";
-    UITableViewCell *cell = [self.libVolLabelSourceView.tableView dequeueReusableCellWithIdentifier:identifier];
+    UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
     
     if (!cell) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
