@@ -83,7 +83,7 @@
 }
 
 - (NSString *)titleForSectionFooter {
-    NSString *description = [[self operationItemActionParameter] description];
+    NSString *description = [[self operationItemActionParameter] information];
     if (!description.length 
         && !self.operationItemActionParameter.isRequired 
         && [[[self operationItemActionParameter] validPossibleValues] count] > 1) {

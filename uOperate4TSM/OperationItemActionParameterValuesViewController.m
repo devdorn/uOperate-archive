@@ -14,6 +14,8 @@
 #import "OperationsStore.h"
 #import "Server.h"
 
+#import "OperationItemActionParametersViewController.h"
+
 #define kEmptyResult @"EmptyResult"
 #define kFormFieldTableViewIdentifier @"FormFieldTableViewCell"
 
@@ -214,7 +216,7 @@
         UINib *nib = [UINib nibWithNibName:customCellName bundle:nil];
         [[self tableView] registerNib:nib forCellReuseIdentifier:customCellName];
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
-        
+// TBD!!!        
 //        if ([cell isKindOfClass:[FormFieldTableViewCell class]]) {
 //            <FormFieldTableViewCellDelegate> cell.delegate = self;
 //        }
@@ -233,15 +235,33 @@
     }
 }
 
+- (NSMutableArray *)sectionAwareActionParameterValues {
+    NSMutableArray *sectionAwareValues = [[NSMutableArray alloc] init];
+    NSMutableArray *section0 = [[NSMutableArray alloc] init];
+    [sectionAwareValues addObject:section0];
+    
+    for (OperationItemActionParameterValue *val in [self dataSourceItems]) {
+        if (![val.content isKindOfClass:[NSDictionary class]]) {
+            [section0 addObject:val];
+        } else {
+            NSMutableArray *section = [[NSMutableArray alloc] initWithObjects:val.content, nil];
+            [sectionAwareValues addObject:section];
+        }
+    }
+
+    return sectionAwareValues;
+}
+
 - (OperationItemActionParameterValue *)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionParameterValue *paramValue;
 
     if (_isSearching) {
         paramValue = [[self dataSourceItems] objectAtIndex:indexPath.row];
     } else {
-        paramValue = [[self operationItemActionParameter] operationItemActionParameterValidValueAtIndex:indexPath.row];        
+        paramValue = [[[self sectionAwareActionParameterValues] objectAtIndex:indexPath.section] objectAtIndex:indexPath.row];
+//        paramValue = [[self operationItemActionParameter] operationItemActionParameterValidValueAtIndex:indexPath.row];        
     }
-    
+
     return paramValue;
 }
 
@@ -250,29 +270,39 @@
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *headerText = nil;
 
-    if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]
-        ||
-        [[[self operationItemActionParameter] type] isEqualToString:kStringParameter] ) {
-        headerText = NSLocalizedString(@"Value", @"Value (eg. in TableHeader)");    
-    } else {
-        headerText = [self titleForSectionHeader];
+    if (section == 0) {
+        if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]
+            ||
+            [[[self operationItemActionParameter] type] isEqualToString:kStringParameter] ) {
+            headerText = NSLocalizedString(@"Value", @"Value (eg. in TableHeader)");    
+        } else {
+            headerText = [self titleForSectionHeader];
+        }
     }
 
     return headerText;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    return [self titleForSectionFooter];
+    return (section == 0) ? [self titleForSectionFooter] : nil;
+}
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+   NSInteger tmpSect = [[self sectionAwareActionParameterValues] count];
+   return tmpSect;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    NSInteger count = 0;
+    
     if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]
         || 
         [[[self operationItemActionParameter] type] isEqualToString:kStringParameter]) {
         return 1;
     }
     
-    NSInteger count = [[self dataSourceItems] count];
+    count = [[[self sectionAwareActionParameterValues] objectAtIndex:section] count];
+
     if (count == 0) {
         count = 1;
         _hasNoResults = YES;
@@ -293,6 +323,13 @@
     UITableViewCell *cell;
     
     OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
+    if ([possibleValue.content isKindOfClass:[NSDictionary class]]) {
+        OperationItemActionParameter *param = possibleValue.content;
+        return [OperationItemActionParametersViewController tableView:tableView cellForOperationItemActionParameter:param andIndexPath:indexPath];
+    }
+
+   
+//    XLog(@"indexPath %@" , indexPath);
 
     // Custom cell!!
     if (possibleValue.customCellName.length) {

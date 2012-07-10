@@ -15,7 +15,7 @@
 @property (nonatomic, weak) OperationItemAction *operationItemAction;
 
 @property (nonatomic, copy) NSString *title;
-@property (nonatomic, copy) NSString *description;
+@property (nonatomic, copy) NSString *information;
 @property (nonatomic, strong) NSMutableArray *parameters;
 
 - (id)initWithTitle:(NSString *)title description:(NSString *)description andOperationItemAction:(OperationItemAction *)operationItemAction;

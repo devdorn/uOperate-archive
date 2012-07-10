@@ -14,7 +14,7 @@
 @synthesize operationItemAction = _operationItemAction;
 
 @synthesize title = _title;
-@synthesize description = _description;
+@synthesize information = _description;
 @synthesize parameters = _parameters;
 
 - (id)initWithTitle:(NSString *)title description:(NSString *)description andOperationItemAction:(OperationItemAction *)operationItemAction {
@@ -36,7 +36,7 @@
         
         // Set primitives
         [copy setTitle:self.title];
-        [copy setDescription:self.description];
+        [copy setInformation:self.information];
         // we don't want a copy of the pointer
         [copy setOperationItemAction:self.operationItemAction];
         

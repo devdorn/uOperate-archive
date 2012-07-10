@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <array>
-	<dict>
+<!--	<dict>
         <key>Identifier</key>
 		<integer>010101</integer>
         <key>Name</key>
@@ -178,10 +178,9 @@
                     </dict>
                 </array>
             </dict>
-            
             <dict>
                 <key>Title</key>
-				<string>rarely used</string>
+				<string></string>
                 <key>Parameters</key>
                 <array>
                     <dict>
@@ -256,7 +255,6 @@
             </dict>
         </array>
     </dict>
-    
     <dict>
         <key>Identifier</key>
 		<integer>010102</integer>
@@ -360,7 +358,7 @@
                 </array>
             </dict>
         </array>
-    </dict>
+    </dict> -->
     
 <!-- ///////////////////// T E S T S //////////////////////////// -->        
     <dict>
@@ -381,11 +379,28 @@
 				<array>
                     <dict>
                         <key>Type</key>
+                        <string>StaticListParameter</string>
+                        <key>Name</key>
+                        <string>StaticListParameter</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>Name</key>
                         <string>DynamicListParameter</string>
                         <key>DataSourceKey</key>
                         <string>ServerList</string>
-                        <key>Name</key>
-                        <string>DynamicTable</string>
                         <key>DefaultValueIndex</key>
                         <integer>0</integer>
                         <key>Description</key>
@@ -468,7 +483,7 @@
                         </array>
                     </dict>
                     
-<!--                    <dict>
+                    <dict>
                         <key>Name</key>
                         <string>RECursiv</string>
                         <key>Type</key>
@@ -483,36 +498,44 @@
                                 <key>Value</key>
                                 <string>Value2</string>
                             </dict>
-                             <dict>
+                            <dict>
                                  <key>Value</key>
-                                 <array>
-                                     <dict>
-                                         <key>Title</key>
-                                         <string>Recursion Tests</string>
-                                         <key>Description</key>
-                                         <string>some recursion explanation</string>
-                                         <key>Parameters</key>
+                                <!-- <array>-->
+                                      <dict>
+                                         <key>Name</key>
+                                         <string>RECursiv 1</string>
+                                         <key>Type</key>
+                                         <string>StaticListParameter</string>
+                                         <key>PossibleValues</key>
                                          <array>
                                              <dict>
-                                                 <key>Name</key>
-                                                 <string>RECursiv 2</string>
-                                                 <key>Type</key>
-                                                 <string>StaticListParameter</string>
-                                                 <key>PossibleValues</key>
-                                                 <array>
-                                                     <dict>
-                                                         <key>Value</key>
-                                                         <string>Value112</string>
-                                                     </dict>
-                                                     <dict>
-                                                         <key>Value</key>
-                                                         <string>Value222</string>
-                                                     </dict>
-                                                 </array>
+                                                 <key>Value</key>
+                                                 <string>Value11</string>
                                              </dict>
-                                        </array>
+                                             <dict>
+                                                 <key>Value</key>
+                                                 <string>Value22</string>
+                                             </dict>
+                                         </array>
                                      </dict>
-                                 </array>
+                                 <!--   <dict>
+                                         <key>Name</key>
+                                         <string>RECursiv 2</string>
+                                         <key>Type</key>
+                                         <string>StaticListParameter</string>
+                                         <key>PossibleValues</key>
+                                         <array>
+                                             <dict>
+                                                 <key>Value</key>
+                                                 <string>Value112</string>
+                                             </dict>
+                                             <dict>
+                                                 <key>Value</key>
+                                                 <string>Value222</string>
+                                             </dict>
+                                         </array>
+                                     </dict> -->
+                                <!-- </array> -->
                              </dict>
                             <dict>
                                 <key>Value</key>
@@ -521,7 +544,7 @@
                                 <string>VolListTextFieldCell</string>
                             </dict>
                         </array>
-                    </dict>-->
+                    </dict>
                 </array> 
 			</dict>
 		</array>

@@ -28,7 +28,7 @@
 @synthesize required = _required;
 @synthesize disabled = _disabled;
 @synthesize hidden = _hidden;
-@synthesize description = _description;
+@synthesize information = _description;
 @synthesize saveParameterValuesForOperationItems = _saveParameterValuesForOperationItems;
 @synthesize parameterValues = _parameterValues;
 @synthesize dataSourceKey = _dataSourceKey;
@@ -68,7 +68,7 @@
         [copy setRequired:self.required];
         [copy setDisabled:self.disabled];
         [copy setHidden:self.hidden];
-        [copy setDescription:self.description];
+        [copy setInformation:self.information];
         [copy setSaveParameterValuesForOperationItems:self.shouldSaveParameterValuesForOperationItems];
         [copy setDataSourceKey:self.dataSourceKey];
         [copy setValidationExpression:self.validationExpression];
@@ -236,6 +236,9 @@
 }
 
 - (BOOL)isDisabled {
+//    XLog(@"self.possibleValues.count > 0 = %d / self.validPossibleValues.count == 0 = %d", 
+//         self.possibleValues.count, self.validPossibleValues.count);
+    
     if (self.possibleValues.count > 0 && self.validPossibleValues.count == 0) {
         _disabled = YES;
     }
@@ -254,13 +257,28 @@
 }
 
 - (NSArray *)validPossibleValues {
-    for (id obj in self.possibleValues) {
-        XLog(@"obj =  %@", obj);
+    NSMutableArray *valid = [[NSMutableArray alloc] init];
+    for (OperationItemActionParameterValue *opVal in self.possibleValues) {
+        if ([opVal.content isKindOfClass:[NSArray class]]) {
+//            for (OperationItemActionParameterGroup *group in opVal.content) {
+//                for (OperationItemActionParameter *param in group.parameters) {
+//                    XLog(@"recursiv inner param.name = %@", param.name);
+////                        [valid arrayByAddingObjectsFromArray:<#(NSArray *)#>]
+//                    return [param validPossibleValues];
+//                }    
+//            }
+            [valid addObject:opVal];
+        } else {
+            if (!opVal.isHidden) {
+                [valid addObject:opVal];
+            }    
+        }
     }
     
-    NSArray *valid =  [[self possibleValues] 
-                       filteredArrayUsingPredicate:[NSPredicate 
-                                                    predicateWithFormat:@"isHidden == NO"]];
+//    NSArray *valid =  [[self possibleValues] 
+//                       filteredArrayUsingPredicate:[NSPredicate 
+//                                                    predicateWithFormat:@"isHidden == NO"]];
+    
     return valid;
 }
 

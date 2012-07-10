@@ -220,42 +220,7 @@
     NSMutableArray *actionParams = [[NSMutableArray alloc] init];
     
     for (NSDictionary *actionParamDict in plistContent) {
-        OperationItemActionParameter *parameter = [[OperationItemActionParameter alloc] 
-                                                   initWithName:[actionParamDict objectForKey:@"Name"] 
-                                                   type:[actionParamDict objectForKey:@"Type"] 
-                                                   andOperationItemActionParameterGroup:paramGroup];
-        
-        if ([parameter.type isEqualToString:kDynamicListParameter]) {
-            parameter.dataSourceKey = [actionParamDict objectForKey:@"DataSourceKey"];     
-        }
-        
-        if ([parameter.type isEqualToString:kCustomControlParameter]) {
-            parameter.customValuesControllerName = [actionParamDict objectForKey:@"CustomValuesControllerName"];            
-        }
-
-        parameter.description = NSLocalizedString([actionParamDict objectForKey:@"Description"], @"");
-        parameter.validationExpression = NSLocalizedString([actionParamDict objectForKey:@"ValidationExpression"], @"");
-
-        parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];  
-        parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue];    
-        parameter.hidden = [[actionParamDict objectForKey:@"Hidden"] boolValue];    
-        
-        parameter.saveParameterValuesForOperationItems = [[actionParamDict objectForKey:@"SaveParameterValuesForOperationItems"] boolValue];    
-
-        if ([actionParamDict objectForKey:@"VersionRange"]) {
-            parameter.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionParamDict objectForKey:@"VersionRange"]];
-        } else {
-            // use given versionRange (from Action)
-            parameter.availableVersionRange = versionRange;
-        }
-    
-        parameter.possibleValues = [self operationItemActionParameterValuesFromPlistArray:[actionParamDict objectForKey:@"PossibleValues"] operationItemActionParameter:parameter andValues:nil];
-        
-//        for (OperationItemActionParameterValue *val in parameter.possibleValues) {
-//            
-//            [self printPossibleValues:val];
-//        }
-        
+        OperationItemActionParameter *parameter = [self operationItemActionParameterFromDict:actionParamDict forOperationItemActionParameterGroup:paramGroup andVersionRange:versionRange];        
         [actionParams addObject:parameter];
     }
     
@@ -263,21 +228,59 @@
 }
 
 
-- (void)printPossibleValues:(id)value {
+- (OperationItemActionParameter *)operationItemActionParameterFromDict:(NSDictionary *)actionParamDict forOperationItemActionParameterGroup:(OperationItemActionParameterGroup *) paramGroup andVersionRange:(SoftwareVersionRange *)versionRange {
     
-    if (![value isKindOfClass:[OperationItemActionParameterValue class]]) {
-       XLog(@"----subvalues");
+    OperationItemActionParameter *parameter = [[OperationItemActionParameter alloc] 
+                                               initWithName:[actionParamDict objectForKey:@"Name"] 
+                                               type:[actionParamDict objectForKey:@"Type"] 
+                                               andOperationItemActionParameterGroup:paramGroup];
+    
+    if ([parameter.type isEqualToString:kDynamicListParameter]) {
+        parameter.dataSourceKey = [actionParamDict objectForKey:@"DataSourceKey"];     
+    }
+    
+    if ([parameter.type isEqualToString:kCustomControlParameter]) {
+        parameter.customValuesControllerName = [actionParamDict objectForKey:@"CustomValuesControllerName"];            
+    }
+    
+    parameter.information = NSLocalizedString([actionParamDict objectForKey:@"Description"], @"");
+    parameter.validationExpression = NSLocalizedString([actionParamDict objectForKey:@"ValidationExpression"], @"");
+    
+    parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];  
+    parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue];    
+    parameter.hidden = [[actionParamDict objectForKey:@"Hidden"] boolValue];    
+    
+    parameter.saveParameterValuesForOperationItems = [[actionParamDict objectForKey:@"SaveParameterValuesForOperationItems"] boolValue];    
+    
+    if ([actionParamDict objectForKey:@"VersionRange"]) {
+        parameter.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionParamDict objectForKey:@"VersionRange"]];
     } else {
-        XLog(@"possible Value = %@", value);    
+        // use given versionRange (from Action)
+        parameter.availableVersionRange = versionRange;
+    }
+    
+    parameter.possibleValues = [self operationItemActionParameterValuesFromPlistArray:[actionParamDict objectForKey:@"PossibleValues"] andOperationItemActionParameter:parameter];
+    
+    //        for (OperationItemActionParameterValue *val in parameter.possibleValues) {
+    //            [self printPossibleValues:val];
+    //        }
+
+    return parameter;
+}
+
+- (void)printPossibleValues:(OperationItemActionParameterValue *)value {
+    
+    if (![value.content isKindOfClass:[OperationItemActionParameterValue class]]) {
+       XLog(@"----subvalues %@", value);
+    } else {
+        XLog(@"possible Value = %@", value.content);    
     }
 }
 
 - (NSMutableArray *)operationItemActionParameterValuesFromPlistArray:(NSArray *)plistContent
-                           operationItemActionParameter:(OperationItemActionParameter *)param
-                                                           andValues:(NSMutableArray *)actionParamValues {
-    if (!actionParamValues) {
-        actionParamValues = [[NSMutableArray alloc] init];
-    }
+                           andOperationItemActionParameter:(OperationItemActionParameter *)param {
+
+    NSMutableArray *actionParamValues = [[NSMutableArray alloc] init];
 
     for (NSDictionary *actionParamValueDict in plistContent) {
         NSString *type = [actionParamValueDict objectForKey:@"Type"];
@@ -289,13 +292,15 @@
         OperationItemActionParameterValue *paramValue;
         
         id value = [actionParamValueDict objectForKey:@"Value"];
-        if ([value isKindOfClass:[NSArray class]]) {
-            paramValue = [[OperationItemActionParameterValue alloc] initWithType:type content:value andOperationItemActionParameter:param];
+        if ([value isKindOfClass:[NSDictionary class]]) {
+            OperationItemActionParameter *tmpParam = [self operationItemActionParameterFromDict:value forOperationItemActionParameterGroup:param.operationItemActionParameterGroup andVersionRange:param.availableVersionRange];
+            
+//            NSArray *newValues = [self operationItemActionParametersFromPlistArray:value versionRange:param.availableVersionRange andOperationItemActionParameterGroup:param.operationItemActionParameterGroup];
+            
+            paramValue = [[OperationItemActionParameterValue alloc] initWithType:type content:tmpParam andOperationItemActionParameter:param];
             [actionParamValues addObject:paramValue];
             
-            return [self operationItemActionParameterGroupsFromPlistArray:value andOperationItemAction:param.operationItemActionParameterGroup.operationItemAction];
-            
-//            return [self operationItemActionParameterValuesFromPlistArray:value operationItemActionParameter:param andValues:actionParamValues];
+            return actionParamValues;
         }
 
        // XLog(@"[actionParamValueDict objectForKey:Value] = %@", [actionParamValueDict objectForKey:@"Value"]);

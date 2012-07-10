@@ -116,8 +116,8 @@
 
 #pragma mark -
 
-- (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString*)identifier {
-    UITableViewCell *cell = [[self tableView] dequeueReusableCellWithIdentifier:identifier];
++ (UITableViewCell*)tableView:(UITableView *)tableView dequeueReusableCellWithIdentifier:(NSString*)identifier {
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:identifier];
     
     if (cell) {
         return cell;
@@ -143,7 +143,7 @@
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-   return [[[[self operationItemAction] parameterGroups] objectAtIndex:section] description]; 
+   return [[[[self operationItemAction] parameterGroups] objectAtIndex:section] information]; 
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -154,26 +154,32 @@
     return [self.operationItemAction numberOfParametersInGroupAtIndex:section];
 }
 
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemActionParameter *param = [[self operationItemAction] operationItemActionParameterAtIndexPath:indexPath];
++ (UITableViewCell *)tableView:(UITableView *)tableView cellForOperationItemActionParameter:(OperationItemActionParameter *) parameter andIndexPath:(NSIndexPath *)indexPath {
     
-    NSString *cellType = [param type];
-    UITableViewCell *cell = [self dequeueReusableCellWithIdentifier:cellType];
-    cell.textLabel.text = [param name];
-
+    NSString *cellType = [parameter type];
+    UITableViewCell *cell = [OperationItemActionParametersViewController tableView:tableView dequeueReusableCellWithIdentifier:cellType];
+    cell.textLabel.text = [parameter name];
+    
     if ([cellType isEqualToString:kDynamicListParameter]) {
-        cell.detailTextLabel.text = [[param parameterValues] count] > 0 
-        ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[param parameterValues] objectAtIndex:0] content]]
+        cell.detailTextLabel.text = [[parameter parameterValues] count] > 0 
+        ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[parameter parameterValues] objectAtIndex:0] content]]
         : NOTSET_STRING; 
     } else {
-        cell.detailTextLabel.text = [[param parameterValue] content] ?: NOTSET_STRING;
+        cell.detailTextLabel.text = [[parameter parameterValue] content] ?: NOTSET_STRING;
     }
     
-    if ([param isDisabled]) {
+    if ([parameter isDisabled]) {
         [cell setAccessoryType:UITableViewCellAccessoryNone];
     }
     
     return cell;
+    
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    OperationItemActionParameter *param = [[self operationItemAction] operationItemActionParameterAtIndexPath:indexPath];
+    
+    return [OperationItemActionParametersViewController tableView:tableView cellForOperationItemActionParameter:param andIndexPath:indexPath];
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {

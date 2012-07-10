@@ -35,6 +35,9 @@ canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemA
 @property (nonatomic, weak) id<OperationItemActionParametersViewControllerDelegate> delegate;
 @property (nonatomic, strong) OperationItemAction *operationItemAction;
 
+
++ (UITableViewCell *)tableView:(UITableView *)tableView cellForOperationItemActionParameter:(OperationItemActionParameter *) parameter andIndexPath:(NSIndexPath *)indexPath;
+
 - (id)initWithOperationItemAction:(OperationItemAction *)operationItemAction;
 
 @end
