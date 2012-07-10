@@ -286,6 +286,10 @@
         // is our calculated position equal the defaultindex, then we are the default value
         if (param.defaultValueIndex == [actionParamValues count]) {
             paramValue.defaultValue = YES;
+            // Default is set if reqired param
+            if (param.isRequired) {
+                param.parameterValue = paramValue;    
+            }
         }
 
         [actionParamValues addObject:paramValue];
