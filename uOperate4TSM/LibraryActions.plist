@@ -76,6 +76,12 @@
                 <array>
                     <dict>
                         <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Name</key>
+                        <string>volume_name</string>
+                    </dict>
+                    <dict>
+                        <key>Type</key>
                         <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>Search</string>
@@ -108,12 +114,6 @@
                                 <true/>
                             </dict> 
                         </array>
-                    </dict>
-                    <dict>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>Name</key>
-                        <string>volume_name</string>
                     </dict>
                 </array>
             </dict>
