@@ -398,20 +398,20 @@
                         <string>NUMBer</string>
                         <key>ValidationExpression</key>
                         <string><![CDATA[^([0-9]+)?$]]></string>
-                     <!--  <key>SaveParameterValuesForOperationItems</key>
-						<true/>-->
+                        <key>SaveParameterValuesForOperationItems</key>
+						<true/>
                     </dict>
                     <dict>
                         <key>Type</key>
                         <string>StringParameter</string>
                         <key>Name</key>
                         <string>volume_name</string>
-                       <!-- <key>SaveParameterValuesForOperationItems</key>
-                         <true/>-->
+                        <key>SaveParameterValuesForOperationItems</key>
+                         <true/>
                     </dict>
                     <dict>
                         <key>Name</key>
-                        <string>CustomControlTest CheckinLVSearch</string>
+                        <string>Test CheckinLVSearch</string>
                         <key>Type</key>
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
@@ -444,38 +444,6 @@
                             </dict> 
                         </array>
                     </dict>
-                   <!-- <dict>
-                        <key>Name</key>
-                        <string>CustomControlTest search [label LIBSource]</string>
-                        <key>Type</key>
-                        <string>CustomControlParameter</string>
-                        <key>CustomValuesControllerName</key>
-                        <string>LabelLibVolumeSearchViewController</string>
-                        <key>PossibleValues</key>
-                        <array>
-                             <dict>
-                                <key>Value</key>
-                                <string>Yes</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>Bulk</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>VOLRange</string>
-                                <key>Hidden</key>
-                                <true/>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>VOLList</string>
-                                <key>Hidden</key>
-                                <true/>
-                            </dict> 
-                        </array>
-                    </dict>-->
-                    
                     <dict>
                         <key>Name</key>
                         <string>LABELSource</string>
