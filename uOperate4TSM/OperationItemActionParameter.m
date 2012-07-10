@@ -254,6 +254,10 @@
 }
 
 - (NSArray *)validPossibleValues {
+    for (id obj in self.possibleValues) {
+        XLog(@"obj =  %@", obj);
+    }
+    
     NSArray *valid =  [[self possibleValues] 
                        filteredArrayUsingPredicate:[NSPredicate 
                                                     predicateWithFormat:@"isHidden == NO"]];

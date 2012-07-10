@@ -74,4 +74,17 @@
     return result;
 }
 
+
+- (NSString *)description {
+    return [NSString stringWithFormat:
+            @"\ntype = %@\ncontent = %@\n \
+            availableVersionRange = %@\nisRequired = %d\n \
+            isDefaultValue = %d\n \
+            isHidden = %d\ncustomCellName = %@\n",
+            self.type, self.content, 
+            self.availableVersionRange, 
+            self.isRequired, self.isDefaultValue,
+            self.isHidden, self.customCellName];
+}
+
 @end

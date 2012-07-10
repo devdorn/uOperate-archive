@@ -110,4 +110,8 @@
     return result;
 }
 
+- (NSString *)description {
+    return [NSString stringWithFormat: @"minVersion = %@\nmaxVersion = %@", self.minVersion, self.maxVersion];
+}
+
 @end

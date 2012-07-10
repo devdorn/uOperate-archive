@@ -249,7 +249,12 @@
             parameter.availableVersionRange = versionRange;
         }
     
-        parameter.possibleValues = [self operationItemActionParameterValuesFromPlistArray:[actionParamDict objectForKey:@"PossibleValues"] andOperationItemActionParameter:parameter];
+        parameter.possibleValues = [self operationItemActionParameterValuesFromPlistArray:[actionParamDict objectForKey:@"PossibleValues"] operationItemActionParameter:parameter andValues:nil];
+        
+//        for (OperationItemActionParameterValue *val in parameter.possibleValues) {
+//            
+//            [self printPossibleValues:val];
+//        }
         
         [actionParams addObject:parameter];
     }
@@ -258,9 +263,21 @@
 }
 
 
+- (void)printPossibleValues:(id)value {
+    
+    if (![value isKindOfClass:[OperationItemActionParameterValue class]]) {
+       XLog(@"----subvalues");
+    } else {
+        XLog(@"possible Value = %@", value);    
+    }
+}
+
 - (NSMutableArray *)operationItemActionParameterValuesFromPlistArray:(NSArray *)plistContent
-                           andOperationItemActionParameter:(OperationItemActionParameter *)param {
-    NSMutableArray *actionParamValues = [[NSMutableArray alloc] init];
+                           operationItemActionParameter:(OperationItemActionParameter *)param
+                                                           andValues:(NSMutableArray *)actionParamValues {
+    if (!actionParamValues) {
+        actionParamValues = [[NSMutableArray alloc] init];
+    }
 
     for (NSDictionary *actionParamValueDict in plistContent) {
         NSString *type = [actionParamValueDict objectForKey:@"Type"];
@@ -269,7 +286,21 @@
             type = param.type;
         }
         
-        OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:type content:[actionParamValueDict objectForKey:@"Value"] andOperationItemActionParameter:param];
+        OperationItemActionParameterValue *paramValue;
+        
+        id value = [actionParamValueDict objectForKey:@"Value"];
+        if ([value isKindOfClass:[NSArray class]]) {
+            paramValue = [[OperationItemActionParameterValue alloc] initWithType:type content:value andOperationItemActionParameter:param];
+            [actionParamValues addObject:paramValue];
+            
+            return [self operationItemActionParameterGroupsFromPlistArray:value andOperationItemAction:param.operationItemActionParameterGroup.operationItemAction];
+            
+//            return [self operationItemActionParameterValuesFromPlistArray:value operationItemActionParameter:param andValues:actionParamValues];
+        }
+
+       // XLog(@"[actionParamValueDict objectForKey:Value] = %@", [actionParamValueDict objectForKey:@"Value"]);
+        
+        paramValue = [[OperationItemActionParameterValue alloc] initWithType:type content:[actionParamValueDict objectForKey:@"Value"] andOperationItemActionParameter:param];
         
         paramValue.required = param.required;
         paramValue.hidden = [[actionParamValueDict objectForKey:@"Hidden"] boolValue];   

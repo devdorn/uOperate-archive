@@ -461,12 +461,67 @@
                             </dict>
                             <dict>
                                 <key>Value</key>
-                                <string>VOLList1</string>
+                                <string>VOLList</string>
                                 <key>CustomCellName</key>
                                 <string>VolListTextFieldCell</string>
                             </dict>
                         </array>
                     </dict>
+                    
+<!--                    <dict>
+                        <key>Name</key>
+                        <string>RECursiv</string>
+                        <key>Type</key>
+                        <string>StaticListParameter</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Value1</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>Value2</string>
+                            </dict>
+                             <dict>
+                                 <key>Value</key>
+                                 <array>
+                                     <dict>
+                                         <key>Title</key>
+                                         <string>Recursion Tests</string>
+                                         <key>Description</key>
+                                         <string>some recursion explanation</string>
+                                         <key>Parameters</key>
+                                         <array>
+                                             <dict>
+                                                 <key>Name</key>
+                                                 <string>RECursiv 2</string>
+                                                 <key>Type</key>
+                                                 <string>StaticListParameter</string>
+                                                 <key>PossibleValues</key>
+                                                 <array>
+                                                     <dict>
+                                                         <key>Value</key>
+                                                         <string>Value112</string>
+                                                     </dict>
+                                                     <dict>
+                                                         <key>Value</key>
+                                                         <string>Value222</string>
+                                                     </dict>
+                                                 </array>
+                                             </dict>
+                                        </array>
+                                     </dict>
+                                 </array>
+                             </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>VOLList1</string>
+                                <key>CustomCellName</key>
+                                <string>VolListTextFieldCell</string>
+                            </dict>
+                        </array>
+                    </dict>-->
                 </array> 
 			</dict>
 		</array>
