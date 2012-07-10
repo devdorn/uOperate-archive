@@ -53,7 +53,7 @@
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text {
 //    XLog();
     
-    if (self.operationItemActionParameter.validationExpression.length) {
+    if (self.operationItemActionParameter.validationExpression.length && text.length) {
         NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:self.operationItemActionParameter.validationExpression
                                                                                options:NSRegularExpressionCaseInsensitive 
                                                                                  error:nil];
