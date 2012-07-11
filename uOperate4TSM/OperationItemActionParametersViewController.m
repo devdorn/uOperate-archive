@@ -184,8 +184,15 @@
         // TBD!!
 //        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@ - %d", parameter.parameterValue.operationItemActionParameterValue.content, [parameter.parameterValue.operationItemActionParameters count]];
 
-        cell.detailTextLabel.text = [NSString stringWithFormat:@"Parameter filled =  %d", [parameter.parameterValue.operationItemActionParameters count]];
+        NSString *value = @"";
+        for (OperationItemActionParameter *param in parameter.parameterValue.operationItemActionParameters) {
+            value = [value stringByAppendingFormat:@"%@", parameter.name];
+        }
+        
+//        value = [NSString stringWithFormat:@"Parameter filled =  %d", [parameter.parameterValue.operationItemActionParameters count]];
 
+        cell.detailTextLabel.text = value;
+        
         //[parameter executionCommand];
     } else {
         cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValue] content] ?: NOTSET_STRING;
