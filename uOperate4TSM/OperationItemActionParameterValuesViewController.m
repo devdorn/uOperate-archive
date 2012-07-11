@@ -244,7 +244,7 @@
 
     for (OperationItemActionParameterValue *val in [self dataSourceItems]) {
         if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
-            [section0 addObject:val.content];
+            [section1 addObject:val.content];
         } else {
             [section0 addObject:val];
         }
