@@ -499,44 +499,46 @@
                                 <string>Value2</string>
                             </dict>
                             <dict>
-                                 <key>Value</key>
-                                <!-- <array>-->
-                                      <dict>
-                                         <key>Name</key>
-                                         <string>RECursiv 1</string>
-                                         <key>Type</key>
-                                         <string>StaticListParameter</string>
-                                         <key>PossibleValues</key>
-                                         <array>
-                                             <dict>
-                                                 <key>Value</key>
-                                                 <string>Value11</string>
-                                             </dict>
-                                             <dict>
-                                                 <key>Value</key>
-                                                 <string>Value22</string>
-                                             </dict>
-                                         </array>
-                                     </dict>
-                                 <!--   <dict>
-                                         <key>Name</key>
-                                         <string>RECursiv 2</string>
-                                         <key>Type</key>
-                                         <string>StaticListParameter</string>
-                                         <key>PossibleValues</key>
-                                         <array>
-                                             <dict>
-                                                 <key>Value</key>
-                                                 <string>Value112</string>
-                                             </dict>
-                                             <dict>
-                                                 <key>Value</key>
-                                                 <string>Value222</string>
-                                             </dict>
-                                         </array>
-                                     </dict> -->
-                                <!-- </array> -->
-                             </dict>
+                                <key>Value</key>
+                                    <dict>
+                                        <key>Name</key>
+                                        <string>RECursiv 1</string>
+                                        <key>Type</key>
+                                        <string>StaticListParameter</string>
+                                        <key>PossibleValues</key>
+                                        <array>
+                                            <dict>
+                                                <key>Value</key>
+                                                <string>Value11</string>
+                                            </dict>
+                                            <dict>
+                                                <key>Value</key>
+                                                <string>Value22</string>
+                                            </dict>
+                                            <dict>
+                                                <key>Value</key>
+                                                <dict>
+                                                    <key>Name</key>
+                                                    <string>RECursiv 1.2</string>
+                                                    <key>Type</key>
+                                                    <string>StaticListParameter</string>
+                                                    <key>PossibleValues</key>
+                                                    <array>
+                                                        <dict>
+                                                            <key>Value</key>
+                                                            <string>Value11.2</string>
+                                                        </dict>
+                                                        <dict>
+                                                            <key>Value</key>
+                                                            <string>Value22.2</string>
+                                                        </dict>
+                                                    </array>
+                                                </dict>
+
+                                            </dict>
+                                        </array>
+                                    </dict>
+                            </dict>
                             <dict>
                                 <key>Value</key>
                                 <string>VOLList1</string>

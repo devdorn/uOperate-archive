@@ -34,10 +34,10 @@
         margin = 30.0f;
     }
 
-    CGFloat sizeRatio = 0.55f;
+//    CGFloat sizeRatio = 0.55f;
     CGFloat tableHeight = 240.0f;
     if (!Common.isIPad) {
-        sizeRatio = 0.60f;
+//        sizeRatio = 0.60f;
         tableHeight = 250.0f;
     }
 

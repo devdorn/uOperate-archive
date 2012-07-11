@@ -12,17 +12,10 @@
 @class OperationItemActionParameter;
 @class BaseOperationItemActionParameterValuesViewController;
 
-@protocol OperationItemActionParameterValuesViewControllerDelegate <NSObject> 
-
--(void)operationItemActionParameterValuesViewController:(BaseOperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController 
-                  didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
-@end
-
 
 @interface BaseOperationItemActionParameterValuesViewController : ViewWithInfoSectionViewController
 
 @property (nonatomic, strong) OperationItemActionParameter *operationItemActionParameter;
-@property (nonatomic, weak) id<OperationItemActionParameterValuesViewControllerDelegate> delegate;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
 - (void)setInfoContent;

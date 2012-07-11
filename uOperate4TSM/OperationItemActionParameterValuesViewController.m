@@ -241,7 +241,7 @@
     [sectionAwareValues addObject:section0];
     
     for (OperationItemActionParameterValue *val in [self dataSourceItems]) {
-        if (![val.content isKindOfClass:[NSDictionary class]]) {
+        if (![val.content isKindOfClass:[OperationItemActionParameter class]]) {
             [section0 addObject:val];
         } else {
             NSMutableArray *section = [[NSMutableArray alloc] initWithObjects:val.content, nil];
@@ -288,7 +288,10 @@
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-   return [[self sectionAwareActionParameterValues] count];
+    NSInteger sections = [[self sectionAwareActionParameterValues] count];
+    XLog(@"sections = %d", sections);
+    
+    return sections;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -321,13 +324,14 @@
     NSString *cellType = [[self operationItemActionParameter] type];
     UITableViewCell *cell;
     
-    OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
-    if ([possibleValue.content isKindOfClass:[OperationItemActionParameter class]]) {
-        OperationItemActionParameter *param = possibleValue.content;
+    id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
+    if ([currentItem isKindOfClass:[OperationItemActionParameter class]]) {
+        OperationItemActionParameter *param = currentItem;
         return [OperationItemActionParametersViewController tableView:tableView cellForOperationItemActionParameter:param andIndexPath:indexPath];
     }
 
-   
+    OperationItemActionParameterValue *possibleValue = currentItem;
+    
 //    XLog(@"indexPath %@" , indexPath);
 
     // Custom cell!!
@@ -383,10 +387,11 @@
         return;
     }
     
-    OperationItemActionParameterValue *paramValue = [self dataSourceItemAtIndexPath:indexPath]; 
-    
-    if ([paramValue.content isKindOfClass:[OperationItemActionParameter class]]) {
-        OperationItemActionParameter *param = paramValue.content;
+    id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
+    // "Recursion"
+    if ([currentItem isKindOfClass:[OperationItemActionParameter class]]) {
+
+        OperationItemActionParameter *param = currentItem;
         
         if (param.isDisabled) {
             [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
@@ -403,14 +408,14 @@
             valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
         }
         
-        // TBD: DELEGATION OR MESSAGE???
-        // [valuesController setDelegate:self.delegate];
-        
         [[self navigationController] pushViewController:valuesController animated:YES];
         [tableView deselectRowAtIndexPath:indexPath animated:YES];
         
         return;
     }
+
+    // default behavior
+    OperationItemActionParameterValue *paramValue = currentItem;
 
     
     BOOL isRequired = [[self operationItemActionParameter] isRequired];

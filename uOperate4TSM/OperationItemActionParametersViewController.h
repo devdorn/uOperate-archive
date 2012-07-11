@@ -8,10 +8,9 @@
 
 #import <UIKit/UIKit.h>
 #import "ViewWithInfoSectionViewController.h"
-#import "BaseOperationItemActionParameterValuesViewController.h"
-#import "OperationItemActionParameterValuesViewController.h"
 
 @class OperationItemAction;
+@class OperationItemActionParameter;
 @class OperationItemActionParametersViewController;
 
 @protocol OperationItemActionParametersViewControllerDelegate <NSObject>
@@ -26,7 +25,7 @@ canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemA
 
 @end
 
-@interface OperationItemActionParametersViewController : ViewWithInfoSectionViewController<UITableViewDataSource, UITableViewDelegate, OperationItemActionParameterValuesViewControllerDelegate> {
+@interface OperationItemActionParametersViewController : ViewWithInfoSectionViewController<UITableViewDataSource, UITableViewDelegate> {
     UIBarButtonItem *_cancelButton;
     UIBarButtonItem *_doneButton;
 }

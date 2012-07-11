@@ -10,6 +10,8 @@
 #import "OperationItemAction.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
+#import "BaseOperationItemActionParameterValuesViewController.h"
+#import "OperationItemActionParameterValuesViewController.h"
 
 #define NOTSET_STRING NSLocalizedString(@"not set", @"Default value if not required")
 
@@ -52,7 +54,19 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    
+    // we need to knwo when taped outside
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(parameterValueChanged:) 
+                                                 name:NOTIFICATION_OP_IAPV_CHANGED
+                                               object:nil];
+
     [self validateParameters];
+}
+
+- (void)viewWillUnload {
+    [super viewWillUnload];
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 -(void)viewWillAppear:(BOOL)animated {
@@ -101,18 +115,15 @@
     }
 }
 
-#pragma mark - OperationItemActionParameterValuesViewControllerDelegate
-- (void)operationItemActionParameterValuesViewController:(OperationItemActionParameterValuesViewController *)operationItemActionParameterValuesViewController didChangeOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {    
-//    XLog();
+- (void)parameterValueChanged:(NSNotification *)notification {
+    OperationItemActionParameter *parameter =  [[notification userInfo] objectForKey:kOperationItemActionParameter];
+    XLog();
     
-    for (OperationItemActionParameterValue *val in operationItemActionParameter.validPossibleValues) {
-//        XLog(@"possible Value content= %@", val.content);
+    for (OperationItemActionParameterValue *val in parameter.validPossibleValues) {
+        XLog(@"possible Value content= %@", val.content);
     }
-
-    
     [self validateParameters];
 }
-
 
 #pragma mark -
 
@@ -200,7 +211,6 @@
         valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
     }
 
-    [valuesController setDelegate:self];
     [[self navigationController] pushViewController:valuesController animated:YES];
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }

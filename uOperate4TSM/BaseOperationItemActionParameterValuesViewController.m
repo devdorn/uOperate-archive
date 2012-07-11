@@ -12,7 +12,6 @@
 #import "BaseUOperateModel.h"
 
 @implementation BaseOperationItemActionParameterValuesViewController
-@synthesize delegate = _delegate;
 @synthesize operationItemActionParameter = _operationItemActionParameter;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
@@ -36,12 +35,11 @@
 
 - (void)valueChanged {
     XLog();
-    if ([self delegate]
-        && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
-        [[self delegate] operationItemActionParameterValuesViewController:self 
-                                    didChangeOperationItemActionParameter:[self operationItemActionParameter]];
-        [self setInfoContent];
-    }
+    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_OP_IAPV_CHANGED 
+                                                        object:self 
+                                                      userInfo:[NSDictionary dictionaryWithObject:[self operationItemActionParameter]
+                                                      forKey:kOperationItemActionParameter]];
+    [self setInfoContent];
 }
 
 - (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list {
@@ -90,10 +88,6 @@
         description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
     }
     return description; 
-}
-
-- (void)dealloc {
-    self.delegate = nil;
 }
 
 @end

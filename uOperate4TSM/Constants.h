@@ -30,6 +30,9 @@
 
 // Notification names
 #define NOTIFICATION_GLOBAL_TAP @"GlobalTap"
+#define NOTIFICATION_OP_IAPV_CHANGED @"OperationItemActionParameterValueChanged"
 
 #define kShowTabbar @"ShowTabbarKey"
 #define kGlobalGestureRecognizer @"GlobalGestureRecognizer"
+#define kOperationItemActionParameter @"OperationItemActionParameter"
+
