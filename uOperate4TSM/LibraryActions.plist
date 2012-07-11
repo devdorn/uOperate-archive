@@ -500,49 +500,91 @@
                             </dict>
                             <dict>
                                 <key>Value</key>
-                                <dict>
-                                        <key>Name</key>
-                                        <string>RECursiv 1</string>
-                                        <key>Type</key>
-                                        <string>StaticListParameter</string>
-                                        <key>PossibleValues</key>
-                                        <array>
-                                            <dict>
-                                                <key>Value</key>
-                                                <string>Value11</string>
-                                            </dict>
-                                            <dict>
-                                                <key>Value</key>
-                                                <string>Value22</string>
-                                            </dict>
-                                            <dict>
-                                                <key>Value</key>
-                                                <dict>
-                                                    <key>Name</key>
-                                                    <string>RECursiv 1.2</string>
-                                                    <key>Type</key>
-                                                    <string>StaticListParameter</string>
-                                                    <key>PossibleValues</key>
-                                                    <array>
-                                                        <dict>
-                                                            <key>Value</key>
-                                                            <string>Value11.2</string>
-                                                        </dict>
-                                                        <dict>
-                                                            <key>Value</key>
-                                                            <string>Value22.2</string>
-                                                        </dict>
-                                                    </array>
-                                                </dict>
-                                            </dict>
-                                        </array>
-                                    </dict>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
                                 <string>VOLList1</string>
                                 <key>CustomCellName</key>
                                 <string>VolListTextFieldCell</string>
+                            </dict>
+                            <!-- recursive call -->
+                            <dict>
+                                <key>Value</key>
+                                <dict>
+                                    <key>Name</key>
+                                    <string>RECursiv 1</string>
+                                    <key>Type</key>
+                                    <string>StaticListParameter</string>
+                                    <key>PossibleValues</key>
+                                    <array>
+                                        <dict>
+                                            <key>Value</key>
+                                            <string>Value11</string>
+                                        </dict>
+                                        <dict>
+                                            <key>Value</key>
+                                            <string>Value12</string>
+                                        </dict>
+                                        <dict>
+                                            <key>Value</key>
+                                            <dict>
+                                                <key>Name</key>
+                                                <string>RECursiv 1.2</string>
+                                                <key>Type</key>
+                                                <string>StaticListParameter</string>
+                                                <key>PossibleValues</key>
+                                                <array>
+                                                    <dict>
+                                                        <key>Value</key>
+                                                        <string>Value11.2</string>
+                                                    </dict>
+                                                    <dict>
+                                                        <key>Value</key>
+                                                        <string>Value12.2</string>
+                                                    </dict>
+                                                </array>
+                                            </dict>
+                                        </dict>
+                                    </array>
+                                </dict>
+                            </dict>
+                            <!-- another recursiv call -->
+                            <dict>
+                                <key>Value</key>
+                                <dict>
+                                    <key>Name</key>
+                                    <string>RECursiv 2</string>
+                                    <key>Type</key>
+                                    <string>StaticListParameter</string>
+                                    <key>PossibleValues</key>
+                                    <array>
+                                        <dict>
+                                            <key>Value</key>
+                                            <string>Value21</string>
+                                        </dict>
+                                        <dict>
+                                            <key>Value</key>
+                                            <string>Value22</string>
+                                        </dict>
+                                       <dict>
+                                            <key>Value</key>
+                                            <dict>
+                                                <key>Name</key>
+                                                <string>RECursiv 2.2</string>
+                                                <key>Type</key>
+                                                <string>StaticListParameter</string>
+                                                <key>PossibleValues</key>
+                                                <array>
+                                                    <dict>
+                                                        <key>Value</key>
+                                                        <string>Value21.2</string>
+                                                    </dict>
+                                                    <dict>
+                                                        <key>Value</key>
+                                                        <string>Value22.2</string>
+                                                    </dict>
+                                                </array>
+                                            </dict>
+                                        </dict>
+                                    </array>
+                                </dict>
                             </dict>
                         </array>
                     </dict>

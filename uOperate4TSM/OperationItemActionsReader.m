@@ -294,13 +294,9 @@
         id value = [actionParamValueDict objectForKey:@"Value"];
         if ([value isKindOfClass:[NSDictionary class]]) {
             OperationItemActionParameter *tmpParam = [self operationItemActionParameterFromDict:value forOperationItemActionParameterGroup:param.operationItemActionParameterGroup andVersionRange:param.availableVersionRange];
-            
-//            NSArray *newValues = [self operationItemActionParametersFromPlistArray:value versionRange:param.availableVersionRange andOperationItemActionParameterGroup:param.operationItemActionParameterGroup];
-            
             paramValue = [[OperationItemActionParameterValue alloc] initWithType:type content:tmpParam andOperationItemActionParameter:param];
             [actionParamValues addObject:paramValue];
-            
-            return actionParamValues;
+            continue;
         }
 
        // XLog(@"[actionParamValueDict objectForKey:Value] = %@", [actionParamValueDict objectForKey:@"Value"]);

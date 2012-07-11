@@ -87,7 +87,7 @@
     }
     
     [[self view] endEditing:YES];
-    //[[self navigationController] popViewControllerAnimated:YES];
+    [[self navigationController] popViewControllerAnimated:YES];
     return YES;
 }
 
@@ -238,12 +238,16 @@
 - (NSMutableArray *)sectionAwareActionParameterValues {
     NSMutableArray *sectionAwareValues = [[NSMutableArray alloc] init];
     NSMutableArray *section0 = [[NSMutableArray alloc] init];
-    NSMutableArray *section1 = [[NSMutableArray alloc] init];
     [sectionAwareValues addObject:section0];
-    [sectionAwareValues addObject:section1];
 
+    NSMutableArray *section1;
     for (OperationItemActionParameterValue *val in [self dataSourceItems]) {
+        XLog(@"[val content] = %@", [val content]);
         if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
+            if (!section1) {
+                section1 = [[NSMutableArray alloc] init];
+                [sectionAwareValues addObject:section1];
+            }
             [section1 addObject:val.content];
         } else {
             [section0 addObject:val];
