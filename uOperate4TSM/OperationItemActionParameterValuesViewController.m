@@ -51,6 +51,11 @@
     }
 }
 
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [self.tableView reloadData];
+}
+
 #pragma mark - FormFieldTableViewCellDelegate
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text {
 //    XLog();
@@ -242,7 +247,6 @@
 
     NSMutableArray *section1;
     for (OperationItemActionParameterValue *val in [self dataSourceItems]) {
-        XLog(@"[val content] = %@", [val content]);
         if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
             if (!section1) {
                 section1 = [[NSMutableArray alloc] init];

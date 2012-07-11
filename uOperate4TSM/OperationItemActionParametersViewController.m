@@ -122,6 +122,11 @@
     for (OperationItemActionParameterValue *val in parameter.validPossibleValues) {
         XLog(@"possible Value content= %@", val.content);
     }
+    
+    for (OperationItemActionParameterValue *val in parameter.parameterValues) {
+        XLog(@"parameter.parameterValues content= %@", val.content);
+    }
+    
     [self validateParameters];
 }
 

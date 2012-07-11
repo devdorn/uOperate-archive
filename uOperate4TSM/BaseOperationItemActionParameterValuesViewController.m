@@ -34,7 +34,7 @@
 }
 
 - (void)valueChanged {
-    XLog();
+//    XLog();
     [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_OP_IAPV_CHANGED 
                                                         object:self 
                                                       userInfo:[NSDictionary dictionaryWithObject:[self operationItemActionParameter]
