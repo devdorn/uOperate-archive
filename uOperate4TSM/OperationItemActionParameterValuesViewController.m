@@ -8,6 +8,7 @@
 
 #import "OperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameterComplexValue.h"
 #import "OperationItemActionParameter.h"
 #import "FormFieldTableViewCell.h"
 #import "BaseCustomTableCell.h"
@@ -20,7 +21,6 @@
 #define kFormFieldTableViewIdentifier @"FormFieldTableViewCell"
 
 @implementation OperationItemActionParameterValuesViewController
-
 @synthesize tableView = _tableView;
 @synthesize selectedItems = _selectedItems;
 
@@ -72,11 +72,11 @@
         }
     }
     
-    OperationItemActionParameterValue *paramVal = self.operationItemActionParameter.parameterValue;
+    OperationItemActionParameterValue *paramVal = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue;
 
     if (!paramVal) { 
         paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:text andOperationItemActionParameter:self.operationItemActionParameter];
-        self.operationItemActionParameter.parameterValue = paramVal;
+        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramVal;
         [self valueChanged];            
     } else {
         NSString *oldVal = [paramVal content]; 
@@ -267,7 +267,9 @@
     if (_isSearching) {
         paramValue = [[self dataSourceItems] objectAtIndex:indexPath.row];
     } else {
-        paramValue = [[[self sectionAwareActionParameterValues] objectAtIndex:indexPath.section] objectAtIndex:indexPath.row];
+        if (![[self operationItemActionParameter] isManualParameterType]) {
+            paramValue = [[[self sectionAwareActionParameterValues] objectAtIndex:indexPath.section] objectAtIndex:indexPath.row];
+        }
     }
 
     return paramValue;
@@ -279,9 +281,7 @@
     NSString *headerText = nil;
 
     if (section == 0) {
-        if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]
-            ||
-            [[[self operationItemActionParameter] type] isEqualToString:kStringParameter] ) {
+        if ([[self operationItemActionParameter] isManualParameterType]) {
             headerText = NSLocalizedString(@"Value", @"Value (eg. in TableHeader)");    
         } else {
             headerText = [self titleForSectionHeader];
@@ -298,20 +298,16 @@
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     NSInteger sections = [[self sectionAwareActionParameterValues] count];
 //    XLog(@"sections = %d", sections);
-    
     return sections;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSInteger count = 0;
-    
-    if ([[[self operationItemActionParameter] type] isEqualToString:kNumericParameter]
-        || 
-        [[[self operationItemActionParameter] type] isEqualToString:kStringParameter]) {
-        return 1;
+    NSInteger count = [[[self sectionAwareActionParameterValues] objectAtIndex:section] count];
+   
+    // in case we have complex value manual input with(!) aditional Parameter
+    if ([[self operationItemActionParameter] isManualParameterType]) {
+        count++;
     }
-    
-    count = [[[self sectionAwareActionParameterValues] objectAtIndex:section] count];
 
     if (count == 0) {
         count = 1;
@@ -331,60 +327,68 @@
     
     NSString *cellType = [[self operationItemActionParameter] type];
     UITableViewCell *cell;
+    OperationItemActionParameterValue *possibleValue;
     
     id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
-    if ([currentItem isKindOfClass:[OperationItemActionParameter class]]) {
-        OperationItemActionParameter *param = currentItem;
-        return [OperationItemActionParametersViewController tableView:tableView cellForOperationItemActionParameter:param andIndexPath:indexPath];
-    }
-
-    OperationItemActionParameterValue *possibleValue = currentItem;
     
-//    XLog(@"indexPath %@" , indexPath);
+    if (currentItem) {
+        // parameter in value
+        if ([currentItem isKindOfClass:[OperationItemActionParameter class]]) {
+            OperationItemActionParameter *param = currentItem;
+            return [OperationItemActionParametersViewController tableView:tableView cellForOperationItemActionParameter:param andIndexPath:indexPath];
+        } 
+        
+        possibleValue = currentItem;
 
-    // Custom cell!!
-    if (possibleValue.customCellName.length) {
-        cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:possibleValue.customCellName];
-        [(BaseCustomTableCell *)cell setRawValue:[[[self operationItemActionParameter] parameterValue] content]];
-        return cell;
+        // Custom cell!!
+        if (possibleValue.customCellName.length) {
+            cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:possibleValue.customCellName];
+            [(BaseCustomTableCell *)cell setRawValue:[[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content]];
+            return cell;
+        }
     }
     
+    // default cell behavior
     cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:nil];        
     
-    if ([cellType isEqualToString:kNumericParameter]
-        || [cellType isEqualToString:kStringParameter]) {
-        FormFieldTableViewCell *ffCell = (FormFieldTableViewCell *)cell;
-       [ffCell setRawValue:[[[self operationItemActionParameter] parameterValue] content]];
-    }
-
-    if ([cellType isEqualToString:kStaticListParameter]) {
-        cell.textLabel.text = [possibleValue content];
-        if ([possibleValue isDefaultValue] && [possibleValue isRequired]) {
-            // TBD Underline!
-            // it's not easy!!
-            cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
-        } 
-        // cell has current value?
-        if ([possibleValue isEqual:[[self operationItemActionParameter] parameterValue]]) {
-            [self setSelectedItem:possibleValue];    
+    if (possibleValue) {
+        // we have values to select
+        if ([cellType isEqualToString:kStaticListParameter]) {
+            cell.textLabel.text = [possibleValue content];
+            if ([possibleValue isDefaultValue] && [possibleValue isRequired]) {
+                // TBD underline!
+                // it's not easy!!
+                cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
+            } 
+            // cell has current value?
+            if ([possibleValue isEqual:[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue]]) {
+                [self setSelectedItem:possibleValue];    
+            }
         }
-    }
-    
-    if ([cellType isEqualToString:kDynamicListParameter]) {
-        cell.textLabel.text = [possibleValue content];
-        // cell has current value?
-        if ([[[self operationItemActionParameter] parameterValues] indexOfObject:possibleValue] 
-            < [[[self operationItemActionParameter] parameterValues] count]) {
-            [[self selectedItems] addObject:possibleValue];    
-        }
-    }
-    
-    if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
-        [self selectCell:cell];
-    } else {
-        [self deselectCell:cell];
-    }
         
+        if ([cellType isEqualToString:kDynamicListParameter]) {
+            cell.textLabel.text = [possibleValue content];
+            // cell has current value?
+            if ([[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] indexOfObject:possibleValue] 
+                < [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] count]) {
+                [[self selectedItems] addObject:possibleValue];    
+            }
+        }
+        
+        if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
+            [self selectCell:cell];
+        } else {
+            [self deselectCell:cell];
+        }
+    } else {
+        // we have to typ value manual
+        if ([cellType isEqualToString:kNumericParameter]
+            || [cellType isEqualToString:kStringParameter]) {
+            FormFieldTableViewCell *ffCell = (FormFieldTableViewCell *)cell;
+            [ffCell setRawValue:[[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content]];
+        }
+    }
+            
     return cell;
 }
 
@@ -396,6 +400,7 @@
     }
     
     id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
+    
     // "Recursion"
     if ([currentItem isKindOfClass:[OperationItemActionParameter class]]) {
 
@@ -416,6 +421,8 @@
             valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
         }
         
+        valuesController.delegate = self;
+        
         [[self navigationController] pushViewController:valuesController animated:YES];
         [tableView deselectRowAtIndexPath:indexPath animated:YES];
         
@@ -433,7 +440,7 @@
         // is already selected, don't deselect to 0
         if (!(isRequired && [[self selectedItems] count] < 2)) {
             [[self selectedItems] removeObject:paramValue];
-            [[[self operationItemActionParameter] parameterValues] removeObject:paramValue];
+            [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] removeObject:paramValue];
             [self deselectCell:[tableView cellForRowAtIndexPath:indexPath]];
             [self valueChanged];
         }
@@ -443,13 +450,14 @@
     
     // check handling
     if ([type isEqualToString:kStaticListParameter]) {
-        // single select
+        // single select static list
         [self selectCellAtIndexPath:indexPath];
-        [[self operationItemActionParameter] setParameterValue:paramValue];
+        [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
         [self valueChanged];
     } else if ([type isEqualToString:kDynamicListParameter]) {
+        // multi select dynam. list
         [[self selectedItems] addObject:paramValue];
-        [[[self operationItemActionParameter] parameterValues] addObject:paramValue];
+        [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
         [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
         [self valueChanged];
     }

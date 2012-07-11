@@ -542,6 +542,26 @@
                                                 </array>
                                             </dict>
                                         </dict>
+                                        <dict>
+                                            <key>Value</key>
+                                            <dict>
+                                                <key>Name</key>
+                                                <string>B - RECursiv 1.2</string>
+                                                <key>Type</key>
+                                                <string>StaticListParameter</string>
+                                                <key>PossibleValues</key>
+                                                <array>
+                                                    <dict>
+                                                        <key>Value</key>
+                                                        <string>Value11.2</string>
+                                                    </dict>
+                                                    <dict>
+                                                        <key>Value</key>
+                                                        <string>Value12.2</string>
+                                                    </dict>
+                                                </array>
+                                            </dict>
+                                        </dict>
                                     </array>
                                 </dict>
                             </dict>

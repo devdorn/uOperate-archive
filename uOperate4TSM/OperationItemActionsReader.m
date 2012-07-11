@@ -11,7 +11,9 @@
 #import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameterComplexValue.h"
 #import "SoftwareVersionRange.h"
+#import "OperationItemActionParameterComplexValue.h"
 
 @implementation OperationItemActionsReader
 
@@ -67,7 +69,7 @@
       for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
           [paramGroup.parameters filterUsingPredicate:parameterPredicate];
           for (OperationItemActionParameter *param in paramGroup.parameters) {
-              [param.parameterValues filterUsingPredicate:parameterValuePredicate];
+              [param.possibleValues filterUsingPredicate:parameterValuePredicate];
           }
       }
         [action.parameterGroups filterUsingPredicate:parameterGroupPredicate];
@@ -320,7 +322,7 @@
             paramValue.defaultValue = YES;
             // Default is set if reqired param
             if (param.isRequired) {
-                param.parameterValue = paramValue;    
+                param.parameterValue.operationItemActionParameterValue = paramValue;    
             }
         }
 

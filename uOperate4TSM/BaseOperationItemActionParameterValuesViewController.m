@@ -10,9 +10,11 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 #import "BaseUOperateModel.h"
+#import "OperationItemActionParameterComplexValue.h"
 
 @implementation BaseOperationItemActionParameterValuesViewController
 @synthesize operationItemActionParameter = _operationItemActionParameter;
+@synthesize delegate;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super init];
@@ -39,6 +41,12 @@
                                                         object:self 
                                                       userInfo:[NSDictionary dictionaryWithObject:[self operationItemActionParameter]
                                                       forKey:kOperationItemActionParameter]];
+
+    if (self.delegate 
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
+        [self.delegate valueChangedForOperationItemActionParameter: self.operationItemActionParameter]; 
+    }
+    
     [self setInfoContent];
 }
 
@@ -74,6 +82,23 @@
                                        [param name]];
 }
 
+#pragma mark - OperationItemActionParameterValuesViewControllerDelegate 
+
+- (void)valueChangedForOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
+    XLog();
+    if (operationItemActionParameter.parameterValue.operationItemActionParameterValue) {
+        if (!operationItemActionParameter.parameterValue.operationItemActionParameters) {
+            operationItemActionParameter.parameterValue.operationItemActionParameters = [[NSMutableArray alloc] initWithObjects:operationItemActionParameter, nil];
+        } else {
+            [operationItemActionParameter.parameterValue.operationItemActionParameters addObject:operationItemActionParameter];
+        }
+    } else {
+        if (operationItemActionParameter.parameterValue.operationItemActionParameters) {
+            [operationItemActionParameter.parameterValue.operationItemActionParameters removeObject:operationItemActionParameter];
+        }
+    }
+}
+
 #pragma mark - TableViewHelper
 
 - (NSString *)titleForSectionHeader {
@@ -88,6 +113,10 @@
         description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
     }
     return description; 
+}
+
+-(void)dealloc {
+    self.delegate = nil;
 }
 
 @end

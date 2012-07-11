@@ -18,6 +18,7 @@
 #import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameterComplexValue.h"
 
 @implementation LibraryListViewController
 
@@ -96,7 +97,7 @@
     for (OperationItemActionParameterGroup *group in operationItemAction.parameterGroups) {
         for (OperationItemActionParameter *param in group.parameters) {
 //            XLog(@"Validate Values of: %@", [param name]);
-            if ([param.parameterValues count] > 0) {
+            if ([param.parameterValue.operationItemActionParameterValues count] > 0) {
                 result = YES;
             }
         }

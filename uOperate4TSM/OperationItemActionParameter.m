@@ -13,6 +13,7 @@
 #import "SettingsStoreUserDefaults.h"
 #import "OperationItem.h"
 #import "OperationItemAction.h"
+#import "OperationItemActionParameterComplexValue.h"
 
 #define kKVOPath @"parameterValues"
 
@@ -30,10 +31,10 @@
 @synthesize hidden = _hidden;
 @synthesize information = _description;
 @synthesize saveParameterValuesForOperationItems = _saveParameterValuesForOperationItems;
-@synthesize parameterValues = _parameterValues;
 @synthesize dataSourceKey = _dataSourceKey;
 @synthesize validationExpression = _validationExpression;
 @synthesize customValuesControllerName = _customValuesControllerName;
+@synthesize parameterValue = _parameterValue;
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
     self = [super init];
@@ -46,6 +47,7 @@
         _disabled = NO;
         _hidden = NO;
         _saveParameterValuesForOperationItems = NO;
+        _parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
     }
     return self;
 }
@@ -56,9 +58,10 @@
     
     if (copy) {
         [copy setPossibleValues:[[NSMutableArray alloc] initWithArray:self.possibleValues copyItems:YES]];
-        [copy setParameterValues:[[NSMutableArray alloc] initWithArray:self.parameterValues copyItems:YES]];
+      //  [copy setParameterValues:[[NSMutableArray alloc] initWithArray:self.parameterValues copyItems:YES]];
          // we don't want a copy of the pointer
         [copy setOperationItemActionParameterGroup:self.operationItemActionParameterGroup];
+        [copy setParameterValue:[self.parameterValue copyWithZone:zone]];
         
         // Set primitives
         [copy setName:self.name];
@@ -97,112 +100,117 @@
     return result;
 }
 
-- (NSMutableArray *)parameterValues {
-    // only if "savable" and no current parameter values
-    if (self.saveParameterValuesForOperationItems && !_parameterValues) {
-        // get the saved value for the current parameter value
-        id savedContent = [[SettingsStoreUserDefaults sharedStore] 
-                           objectForKey:[self keyForCurrentParameter]];            
-        if (savedContent) {
-            if ([savedContent isKindOfClass:[NSString class]]) {
-                NSArray *savedContents = [savedContent componentsSeparatedByString:@","];
-                // check all saved contents (note, if multiple selection, values must be saved comma sep.
-                for (NSString *content in savedContents) {
-                    // handle multiple values
-                    if ([self.possibleValues count] > 0) {
-                        _parameterValues = [[NSMutableArray alloc] init];
-                        
-                        // find value in possibleParameterList
-                        NSUInteger foundIdx = [self.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-                            if ([obj class] == [OperationItemActionParameterValue class]) {
-                                if ([[(OperationItemActionParameterValue *)obj content] isEqual:content]) {
-                                    *stop = YES;
-                                    return YES;
-                                }
-                            }
-                            return NO;
-                        }];
-                        
-                        if (foundIdx < self.possibleValues.count) {
-                            OperationItemActionParameterValue *value = [self.possibleValues objectAtIndex:foundIdx];                        
-                            // add value
-                            [_parameterValues addObject:value];
-                            //                        XLog(@"found content %@ for key %@", value.content, [self keyForCurrentParameter]);
-                        }
-                    } else {
-                        // generate and set saved single value
-                        OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.type content:content andOperationItemActionParameter:self]; 
-                        value.required = self.required;
-                        if (!_parameterValues) {
-                            _parameterValues = [[NSMutableArray alloc] init];
-                        }
-                        [_parameterValues addObject:value];
-                        //                    XLog(@"found content %@ for key %@", self.parameterValue.content, [self keyForCurrentParameter]);
-                    }
-                }
-            } else { // no string representation
-                OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.type content:savedContent andOperationItemActionParameter:self]; 
-                value.required = self.required;
-                if (!_parameterValues) {
-                    _parameterValues = [[NSMutableArray alloc] init];
-                }
-                [_parameterValues addObject:value];
-            }
-        }
-    }
-    return _parameterValues;
-}
+//- (NSMutableArray *)parameterValues {
+//    // TBD > do Archiving!!
+//    
+//    // only if "savable" and no current parameter values
+//    if (self.saveParameterValuesForOperationItems && !_parameterValues) {
+//        // get the saved value for the current parameter value
+//        id savedContent = [[SettingsStoreUserDefaults sharedStore] 
+//                           objectForKey:[self keyForCurrentParameter]];            
+//        if (savedContent) {
+//            if ([savedContent isKindOfClass:[NSString class]]) {
+//                NSArray *savedContents = [savedContent componentsSeparatedByString:@","];
+//                // check all saved contents (note, if multiple selection, values must be saved comma sep.
+//                for (NSString *content in savedContents) {
+//                    // handle multiple values
+//                    if ([self.possibleValues count] > 0) {
+//                        _parameterValues = [[NSMutableArray alloc] init];
+//                        
+//                        // find value in possibleParameterList
+//                        NSUInteger foundIdx = [self.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+//                            if ([obj class] == [OperationItemActionParameterValue class]) {
+//                                if ([[(OperationItemActionParameterValue *)obj content] isEqual:content]) {
+//                                    *stop = YES;
+//                                    return YES;
+//                                }
+//                            }
+//                            return NO;
+//                        }];
+//                        
+//                        if (foundIdx < self.possibleValues.count) {
+//                            OperationItemActionParameterValue *value = [self.possibleValues objectAtIndex:foundIdx];                        
+//                            // add value
+//                            [_parameterValues addObject:value];
+//                            //                        XLog(@"found content %@ for key %@", value.content, [self keyForCurrentParameter]);
+//                        }
+//                    } else {
+//                        // generate and set saved single value
+//                        OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.type content:content andOperationItemActionParameter:self]; 
+//                        value.required = self.required;
+//                        if (!_parameterValues) {
+//                            _parameterValues = [[NSMutableArray alloc] init];
+//                        }
+//                        [_parameterValues addObject:value];
+//                        //                    XLog(@"found content %@ for key %@", self.parameterValue.content, [self keyForCurrentParameter]);
+//                    }
+//                }
+//            } else { // no string representation
+//                OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.type content:savedContent andOperationItemActionParameter:self]; 
+//                value.required = self.required;
+//                if (!_parameterValues) {
+//                    _parameterValues = [[NSMutableArray alloc] init];
+//                }
+//                [_parameterValues addObject:value];
+//            }
+//        }
+//    }
+//    return _parameterValues;
+//}
 
+
+// TBD! Do Archiving !
 -(void)saveValuesAsUserDefault {
 //    XLog(@"%@ saveParameterValuesForOperationItemInstance %@",
 //         self.name, [NSNumber numberWithBool:self.saveParameterValuesForOperationItems]);
 
-    NSString *content;
-    
-    if (self.parameterValues.count > 1) {
-        NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
-        BOOL doCSV = YES;
-        for (OperationItemActionParameterValue *value in self.parameterValues) {
-            if ([value.content isKindOfClass:[NSString class]]) {
-                [tmpArray addObject:value.content];    
-            } else {
-                doCSV = NO;
-            }
-        }
-        // save content (multible contents are csv)
-        if (doCSV) {
-            content = [tmpArray componentsJoinedByString:@","];
-        }
-    } else {
-        // single value could always be accessed via convenience property
-        content = self.parameterValue.content;  
-    }
-
-    [[SettingsStoreUserDefaults sharedStore] setObject:content forKey:[self keyForCurrentParameter]];
-    [[SettingsStoreUserDefaults sharedStore] synchronize];
+//    NSString *content;
+//    
+//    if (self.parameterValues.count > 1) {
+//        NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+//        BOOL doCSV = YES;
+//        for (OperationItemActionParameterValue *value in self.parameterValues) {
+//            if ([value.content isKindOfClass:[NSString class]]) {
+//                [tmpArray addObject:value.content];    
+//            } else {
+//                doCSV = NO;
+//            }
+//        }
+//        // save content (multible contents are csv)
+//        if (doCSV) {
+//            content = [tmpArray componentsJoinedByString:@","];
+//        }
+//    } else {
+//        // single value could always be accessed via convenience property
+//        content = self.parameterValue.content;  
+//    }
+//
+//    [[SettingsStoreUserDefaults sharedStore] setObject:content forKey:[self keyForCurrentParameter]];
+//    [[SettingsStoreUserDefaults sharedStore] synchronize];
     
 //    XLog(@"saved content %@ for key %@", content, [self keyForCurrentParameter]);
 }
 
-- (void)setParameterValue:(OperationItemActionParameterValue *)parameterValue {
-    if (!parameterValue) {
-        [[self parameterValues] removeAllObjects];        
-        return;
-    }
-    
-    if (![self parameterValues]) {
-        [self setParameterValues:[NSMutableArray arrayWithObject:parameterValue]];
-    } else {
-        [[self parameterValues] removeAllObjects];
-        [[self parameterValues] addObject:parameterValue];
-    }
+
+
+- (BOOL)hasParameterTypParameterValues {
+    return ([[self parameterTypParameterValues] count] > 0);
 }
 
-- (OperationItemActionParameterValue *)parameterValue {
-    if ([self parameterValues] && [[self parameterValues] count] > 0) {
-        return [[self parameterValues] objectAtIndex:0];
-    }
-    return nil;
+- (NSMutableArray *)parameterTypParameterValues {
+//    NSMutableArray *result = [[NSMutableArray alloc] init];
+//    for (OperationItemActionParameterValue *val in self.parameterValues) {
+//        if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
+//            [result addObject:val];
+//        }
+//    }
+    return self.parameterValue.operationItemActionParameterValues;
+}
+
+- (BOOL)isManualParameterType {
+    return ([[self type] isEqualToString:kNumericParameter]
+            ||
+            [[self type] isEqualToString:kStringParameter]);
 }
 
 #pragma mark -
@@ -210,7 +218,7 @@
 - (NSString *)executionCommand {
     NSString *result;
     NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
-    for (OperationItemActionParameterValue *value in self.parameterValues) {
+    for (OperationItemActionParameterValue *value in self.parameterValue.operationItemActionParameterValues) {
         NSString *content;
         
         if ([value.content isKindOfClass:[OperationItemActionParameter class]]) {
@@ -246,7 +254,8 @@
 }
 
 - (void)clearValues {
-    self.parameterValues = nil;
+    self.parameterValue.operationItemActionParameterValues = nil;
+    self.parameterValue.operationItemActionParameters = nil;
 }
 
 - (void)setDisabled:(BOOL)disabled {
@@ -267,11 +276,6 @@
             }    
         }
     }
-    
-//    NSArray *valid =  [[self possibleValues] 
-//                       filteredArrayUsingPredicate:[NSPredicate 
-//                                                    predicateWithFormat:@"isHidden == NO"]];
-    
     return valid;
 }
 

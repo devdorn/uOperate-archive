@@ -12,6 +12,7 @@
 #import "OperationItemActionParameterValue.h"
 #import "BaseOperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameterValuesViewController.h"
+#import "OperationItemActionParameterComplexValue.h"
 
 #define NOTSET_STRING NSLocalizedString(@"not set", @"Default value if not required")
 
@@ -66,7 +67,6 @@
 
 - (void)viewWillUnload {
     [super viewWillUnload];
-    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 -(void)viewWillAppear:(BOOL)animated {
@@ -120,11 +120,11 @@
     XLog();
     
     for (OperationItemActionParameterValue *val in parameter.validPossibleValues) {
-        XLog(@"possible Value content= %@", val.content);
+//        XLog(@"possible Value content= %@", val.content);
     }
     
-    for (OperationItemActionParameterValue *val in parameter.parameterValues) {
-        XLog(@"parameter.parameterValues content= %@", val.content);
+    for (OperationItemActionParameterValue *val in parameter.parameterValue.operationItemActionParameterValues) {
+//        XLog(@"parameter.parameterValues content= %@", val.content);
     }
     
     [self validateParameters];
@@ -177,11 +177,18 @@
     cell.textLabel.text = [parameter name];
     
     if ([cellType isEqualToString:kDynamicListParameter]) {
-        cell.detailTextLabel.text = [[parameter parameterValues] count] > 0 
-        ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[parameter parameterValues] objectAtIndex:0] content]]
+        cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValues] count] > 0 
+        ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[[parameter parameterValue] operationItemActionParameterValues] objectAtIndex:0] content]]
         : NOTSET_STRING; 
+    } else if ([[[parameter parameterValue] operationItemActionParameters] count] > 0) {
+        // TBD!!
+//        cell.detailTextLabel.text = [NSString stringWithFormat:@"%@ - %d", parameter.parameterValue.operationItemActionParameterValue.content, [parameter.parameterValue.operationItemActionParameters count]];
+
+        cell.detailTextLabel.text = [NSString stringWithFormat:@"Parameter filled =  %d", [parameter.parameterValue.operationItemActionParameters count]];
+
+        //[parameter executionCommand];
     } else {
-        cell.detailTextLabel.text = [[parameter parameterValue] content] ?: NOTSET_STRING;
+        cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValue] content] ?: NOTSET_STRING;
     }
     
     if ([parameter isDisabled]) {
@@ -189,7 +196,6 @@
     }
     
     return cell;
-    
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -220,9 +226,9 @@
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
 
-
 -(void)dealloc {
-    _delegate = nil;
+    self.delegate = nil;
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 @end

@@ -11,6 +11,7 @@
 @class OperationItemActionParameterValue;
 @class OperationItemActionParameterGroup;
 @class SoftwareVersionRange;
+@class OperationItemActionParameterComplexValue;
 
 #define kStaticListParameter @"StaticListParameter"
 #define kStaticListCustomCellParameter @"StaticListCustomCellParameter"
@@ -34,26 +35,27 @@
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, strong) NSMutableArray *possibleValues;
 @property (nonatomic, strong, readonly) NSArray *validPossibleValues;
+@property (nonatomic, strong) OperationItemActionParameterComplexValue *parameterValue;
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, getter = isDisabled) BOOL disabled;
 @property (nonatomic, getter = isHidden) BOOL hidden;
 @property (nonatomic, getter = shouldSaveParameterValuesForOperationItems) BOOL saveParameterValuesForOperationItems;
-@property (nonatomic, strong) NSMutableArray *parameterValues;
 @property (nonatomic, copy) NSString * dataSourceKey;
 @property (nonatomic, copy) NSString *validationExpression;
 @property (nonatomic, copy) NSString *customValuesControllerName;
 
 - (NSString *)keyForCurrentParameter;
-- (void)setParameterValue:(OperationItemActionParameterValue *)selectedItem; 
-- (OperationItemActionParameterValue *)parameterValue;
+
 - (void)clearValues;
 - (NSString *)executionCommand;
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
 
--(void)saveValuesAsUserDefault;
+- (BOOL)hasParameterTypParameterValues;
+- (NSMutableArray *)parameterTypParameterValues;
+- (void)saveValuesAsUserDefault;
+- (BOOL)isManualParameterType;
 
-//- (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
 
