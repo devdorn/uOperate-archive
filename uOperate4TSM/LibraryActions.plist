@@ -500,7 +500,7 @@
                             </dict>
                             <dict>
                                 <key>Value</key>
-                                    <dict>
+                                <dict>
                                         <key>Name</key>
                                         <string>RECursiv 1</string>
                                         <key>Type</key>
@@ -534,7 +534,6 @@
                                                         </dict>
                                                     </array>
                                                 </dict>
-
                                             </dict>
                                         </array>
                                     </dict>

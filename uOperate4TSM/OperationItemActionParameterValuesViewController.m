@@ -238,14 +238,15 @@
 - (NSMutableArray *)sectionAwareActionParameterValues {
     NSMutableArray *sectionAwareValues = [[NSMutableArray alloc] init];
     NSMutableArray *section0 = [[NSMutableArray alloc] init];
+    NSMutableArray *section1 = [[NSMutableArray alloc] init];
     [sectionAwareValues addObject:section0];
-    
+    [sectionAwareValues addObject:section1];
+
     for (OperationItemActionParameterValue *val in [self dataSourceItems]) {
-        if (![val.content isKindOfClass:[OperationItemActionParameter class]]) {
-            [section0 addObject:val];
+        if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
+            [section0 addObject:val.content];
         } else {
-            NSMutableArray *section = [[NSMutableArray alloc] initWithObjects:val.content, nil];
-            [sectionAwareValues addObject:section];
+            [section0 addObject:val];
         }
     }
 
@@ -259,7 +260,6 @@
         paramValue = [[self dataSourceItems] objectAtIndex:indexPath.row];
     } else {
         paramValue = [[[self sectionAwareActionParameterValues] objectAtIndex:indexPath.section] objectAtIndex:indexPath.row];
-//        paramValue = [[self operationItemActionParameter] operationItemActionParameterValidValueAtIndex:indexPath.row];        
     }
 
     return paramValue;
@@ -289,7 +289,7 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     NSInteger sections = [[self sectionAwareActionParameterValues] count];
-    XLog(@"sections = %d", sections);
+//    XLog(@"sections = %d", sections);
     
     return sections;
 }
@@ -417,18 +417,8 @@
     // default behavior
     OperationItemActionParameterValue *paramValue = currentItem;
 
-    
     BOOL isRequired = [[self operationItemActionParameter] isRequired];
     NSString *type = [[self operationItemActionParameter] type];
-    
-    // Custom cell!!
-//    if (paramValue.customCellName.length) {
-//        [tableView deselectRowAtIndexPath:indexPath animated:NO];
-//        [self deSelectCellAtIndexPath:indexPath];
-//        [[[self operationItemActionParameter] parameterValues] removeAllObjects];
-//        [self valueChanged];
-//        return;
-//    }
     
     // uncheck handling
     if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {
