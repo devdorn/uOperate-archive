@@ -174,7 +174,7 @@
             content = [tmpArray componentsJoinedByString:@","];
         }
     } else {
-        // single value could always be accesed via convenience property
+        // single value could always be accessed via convenience property
         content = self.parameterValue.content;  
     }
 
@@ -213,10 +213,10 @@
     for (OperationItemActionParameterValue *value in self.parameterValues) {
         NSString *content;
         
-        if ([value.content isKindOfClass:[NSString class]]) {
-            content = value.content;
+        if ([value.content isKindOfClass:[OperationItemActionParameter class]]) {
+            content = [NSString stringWithFormat:@" %@", ((OperationItemActionParameter *) value.content).executionCommand];
         } else {
-            content = [value.content stringValue];
+            content = value.content;
         }
             
         if (content) {
@@ -259,14 +259,7 @@
 - (NSArray *)validPossibleValues {
     NSMutableArray *valid = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterValue *opVal in self.possibleValues) {
-        if ([opVal.content isKindOfClass:[NSArray class]]) {
-//            for (OperationItemActionParameterGroup *group in opVal.content) {
-//                for (OperationItemActionParameter *param in group.parameters) {
-//                    XLog(@"recursiv inner param.name = %@", param.name);
-////                        [valid arrayByAddingObjectsFromArray:<#(NSArray *)#>]
-//                    return [param validPossibleValues];
-//                }    
-//            }
+        if ([opVal.content isKindOfClass:[OperationItemActionParameter class]]) {
             [valid addObject:opVal];
         } else {
             if (!opVal.isHidden) {

@@ -288,8 +288,7 @@
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-   NSInteger tmpSect = [[self sectionAwareActionParameterValues] count];
-   return tmpSect;
+   return [[self sectionAwareActionParameterValues] count];
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -323,7 +322,7 @@
     UITableViewCell *cell;
     
     OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
-    if ([possibleValue.content isKindOfClass:[NSDictionary class]]) {
+    if ([possibleValue.content isKindOfClass:[OperationItemActionParameter class]]) {
         OperationItemActionParameter *param = possibleValue.content;
         return [OperationItemActionParametersViewController tableView:tableView cellForOperationItemActionParameter:param andIndexPath:indexPath];
     }
@@ -385,6 +384,34 @@
     }
     
     OperationItemActionParameterValue *paramValue = [self dataSourceItemAtIndexPath:indexPath]; 
+    
+    if ([paramValue.content isKindOfClass:[OperationItemActionParameter class]]) {
+        OperationItemActionParameter *param = paramValue.content;
+        
+        if (param.isDisabled) {
+            [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+            return;
+        }
+        
+        BaseOperationItemActionParameterValuesViewController *valuesController;
+        
+        if ([param.type isEqualToString:kCustomControlParameter]) {
+            
+            Class myClass = NSClassFromString(param.customValuesControllerName);
+            valuesController = [(BaseOperationItemActionParameterValuesViewController *) [myClass alloc] initWithOperationItemActionParameter:param];
+        } else {
+            valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
+        }
+        
+        // TBD: DELEGATION OR MESSAGE???
+        // [valuesController setDelegate:self.delegate];
+        
+        [[self navigationController] pushViewController:valuesController animated:YES];
+        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        
+        return;
+    }
+
     
     BOOL isRequired = [[self operationItemActionParameter] isRequired];
     NSString *type = [[self operationItemActionParameter] type];
