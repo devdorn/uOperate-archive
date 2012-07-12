@@ -152,28 +152,35 @@
             OperationItemActionParameter *savedParam = [self loadFromUserDefault];
 //            XLog(@"\n\nsavedParam.parameterValue.operationItemActionParameterValue = %@\n\n", savedParam.parameterValue.operationItemActionParameterValue);
 
-            if (!self.isManualParameterType) {
-                for (OperationItemActionParameterValue *value in savedParam.parameterValue.operationItemActionParameterValues) {
-                    // check if saved paramValue is still in the possible values collection
-                    
-                    // find value in possibleParameterList
+            for (OperationItemActionParameterValue *value in savedParam.parameterValue.operationItemActionParameterValues) {
+                // we have configured list of possible values and have to make sure, that the frozen object is still in that list
+                if (self.possibleValues.count > 0) {
+                    // find value in possibleValuesList
                     NSUInteger foundIdx = [self.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-                        if ([obj isKindOfClass:[OperationItemActionParameterValue class]]) {
-                            if ([[(OperationItemActionParameterValue *)obj content] isEqual:value]) {
-                                *stop = YES;
-                                return YES;
-                            }
+                        if ([value  isEqual:obj]) {
+                            *stop = YES;
+                            return YES;
                         }
                         return NO;
                     }];
                     
                     if (foundIdx < self.possibleValues.count) {
-                        // add value
-                        [_parameterValue.operationItemActionParameterValues addObject:value];
+                        // add value from possible values list. we need the current state of the valueObject (don't trust frozen objects)
+                        if (!_parameterValue.operationItemActionParameterValues) {
+                            _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
+                        }
+                        [_parameterValue.operationItemActionParameterValues addObject:[self.possibleValues objectAtIndex:foundIdx]];
                     }
+                } else {
+                    // we are manualy typed, let's build a stabil object (don't trust frozen objects)
+                    OperationItemActionParameterValue *newVal = [[OperationItemActionParameterValue alloc] initWithType:self.type content:value.content andOperationItemActionParameter:self]; 
+                    // we need one aditional setting from parameter. Everything else should be calculated at runtime ;)
+                    newVal.required = self.required;
+                    if (!_parameterValue.operationItemActionParameterValues) {
+                        _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
+                    }
+                    [_parameterValue.operationItemActionParameterValues addObject:newVal];
                 }
-                
-                
             }
         }
     
