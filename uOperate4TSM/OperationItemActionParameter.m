@@ -177,10 +177,10 @@
     OperationItemActionParameter *result;
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore] 
                                objectForKey:[self keyForCurrentParameter]];
-    if (myEncodedObject && [myEncodedObject class] == [NSData class]) {
+    if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
         id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
         if ([unarchived isKindOfClass:[OperationItemActionParameter class]]) {
-            result = (OperationItemActionParameter *) result;
+            result = (OperationItemActionParameter *) unarchived;
         }
     }
     return result;
