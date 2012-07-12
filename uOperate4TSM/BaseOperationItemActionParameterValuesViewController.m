@@ -85,18 +85,23 @@
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate 
 
 - (void)valueChangedForOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
-    XLog();
+//    XLog();
+//    XLog(@"Current Parameter = %@ SubParameter = %@ ", self.operationItemActionParameter.name, operationItemActionParameter.name);
+
     if (operationItemActionParameter.parameterValue.operationItemActionParameterValue) {
-        if (!operationItemActionParameter.parameterValue.operationItemActionParameters) {
-            operationItemActionParameter.parameterValue.operationItemActionParameters = [[NSMutableArray alloc] initWithObjects:operationItemActionParameter, nil];
+        if (!self.operationItemActionParameter.parameterValue.operationItemActionParameters) {
+            self.operationItemActionParameter.parameterValue.operationItemActionParameters = [[NSMutableArray alloc] initWithObjects:operationItemActionParameter, nil];
         } else {
-            [operationItemActionParameter.parameterValue.operationItemActionParameters addObject:operationItemActionParameter];
+            [self.operationItemActionParameter.parameterValue.operationItemActionParameters addObject:operationItemActionParameter];
         }
+//        XLog(@"added new Parameter=%@", operationItemActionParameter.name);
     } else {
-        if (operationItemActionParameter.parameterValue.operationItemActionParameters) {
-            [operationItemActionParameter.parameterValue.operationItemActionParameters removeObject:operationItemActionParameter];
+        if (self.operationItemActionParameter.parameterValue.operationItemActionParameters) {
+            [self.operationItemActionParameter.parameterValue.operationItemActionParameters removeObject:operationItemActionParameter];
+//         XLog(@"removed new Parameter=%@", operationItemActionParameter.name);
         }
     }
+    
 }
 
 #pragma mark - TableViewHelper

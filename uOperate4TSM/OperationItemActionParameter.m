@@ -192,21 +192,6 @@
 }
 
 
-
-- (BOOL)hasParameterTypParameterValues {
-    return ([[self parameterTypParameterValues] count] > 0);
-}
-
-- (NSMutableArray *)parameterTypParameterValues {
-//    NSMutableArray *result = [[NSMutableArray alloc] init];
-//    for (OperationItemActionParameterValue *val in self.parameterValues) {
-//        if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
-//            [result addObject:val];
-//        }
-//    }
-    return self.parameterValue.operationItemActionParameterValues;
-}
-
 - (BOOL)isManualParameterType {
     return ([[self type] isEqualToString:kNumericParameter]
             ||
@@ -215,18 +200,16 @@
 
 #pragma mark -
 
-- (NSString *)executionCommand {
+- (NSString *)executionCommandWithString:(NSString *)string {
+    XLog();
+    
     NSString *result;
+
     NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+
     for (OperationItemActionParameterValue *value in self.parameterValue.operationItemActionParameterValues) {
-        NSString *content;
+        NSString *content = value.content;
         
-        if ([value.content isKindOfClass:[OperationItemActionParameter class]]) {
-            content = [NSString stringWithFormat:@" %@", ((OperationItemActionParameter *) value.content).executionCommand];
-        } else {
-            content = value.content;
-        }
-            
         if (content) {
             // word with spaces > use ""
             if ([content componentsSeparatedByString:@" "].count > 1) {
@@ -240,7 +223,20 @@
         result = [NSString stringWithFormat:@"%@=%@", self.name, [tmpArray componentsJoinedByString:@","]];
     }
     
+    for (OperationItemActionParameter *param in self.parameterValue.operationItemActionParameters) {
+        result = [param executionCommandWithString:result];
+    }
+    
+    if (string) {
+        result = [string stringByAppendingFormat:@" %@", result];
+    }
+    
     return result;
+}
+
+- (NSString *)executionCommand {
+    XLog();
+    return [self executionCommandWithString:nil];
 }
 
 - (BOOL)isDisabled {

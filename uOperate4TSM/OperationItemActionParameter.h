@@ -51,8 +51,6 @@
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
 
-- (BOOL)hasParameterTypParameterValues;
-- (NSMutableArray *)parameterTypParameterValues;
 - (void)saveValuesAsUserDefault;
 - (BOOL)isManualParameterType;
 
