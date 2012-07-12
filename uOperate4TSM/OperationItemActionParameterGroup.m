@@ -27,7 +27,8 @@
     return self;
 }
 
-#pragma mark NSCopying protocoll
+#pragma mark NSCopying 
+
 - (id)copyWithZone:(NSZone *)zone {
     id copy = [[[self class] alloc] init];
     

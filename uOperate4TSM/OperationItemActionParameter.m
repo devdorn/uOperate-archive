@@ -29,7 +29,7 @@
 @synthesize required = _required;
 @synthesize disabled = _disabled;
 @synthesize hidden = _hidden;
-@synthesize information = _description;
+@synthesize information = _information;
 @synthesize saveParameterValuesForOperationItems = _saveParameterValuesForOperationItems;
 @synthesize dataSourceKey = _dataSourceKey;
 @synthesize validationExpression = _validationExpression;
@@ -46,13 +46,14 @@
         _required = NO;
         _disabled = NO;
         _hidden = NO;
-        _saveParameterValuesForOperationItems = NO;
+        _saveParameterValuesForOperationItems = YES;
         _parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
     }
     return self;
 }
 
-#pragma mark NSCopying protocoll
+#pragma mark NSCopying 
+
 - (id)copyWithZone:(NSZone *)zone {
     id copy = [[[self class] alloc] init];
     
@@ -98,6 +99,18 @@
 
 //    XLog(@"Key = %@", result);
     return result;
+}
+
+- (OperationItemActionParameterComplexValue *)parameterValue {
+    // only if "savable" and no current parameter values
+    if (self.saveParameterValuesForOperationItems 
+        && !(_parameterValue.operationItemActionParameters 
+             && _parameterValue.operationItemActionParameterValues)) {
+        OperationItemActionParameter *savedParam = [self loadFromUserDefault];
+        XLog(@"\n\nsavedParam = %@\n\n", savedParam);
+    }
+    
+    return _parameterValue;
 }
 
 //- (NSMutableArray *)parameterValues {
@@ -159,8 +172,71 @@
 //}
 
 
+- (OperationItemActionParameter *)loadFromUserDefault {
+    XLog();
+    OperationItemActionParameter *result;
+    NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore] 
+                               objectForKey:[self keyForCurrentParameter]];
+    if (myEncodedObject && [myEncodedObject class] == [NSData class]) {
+        id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
+        if ([unarchived isKindOfClass:[OperationItemActionParameter class]]) {
+            result = (OperationItemActionParameter *) result;
+        }
+    }
+    return result;
+}
+
+- (void)saveAsUserDefault {
+    XLog();
+    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
+    [[SettingsStoreUserDefaults sharedStore] 
+     setObject:myEncodedObject forKey:[self keyForCurrentParameter]];
+}
+
+
+#pragma mark - NSCoding
+
+- (void)encodeWithCoder:(NSCoder *)encoder {
+    [encoder encodeInt:self.defaultValueIndex forKey:@"defaultValueIndex"];
+    [encoder encodeObject:self.name forKey:@"name"];
+    [encoder encodeObject:self.possibleValues forKey:@"possibleValues"];
+    [encoder encodeObject:self.availableVersionRange forKey:@"availableVersionRange"];
+    [encoder encodeObject:self.type forKey:@"type"];    
+    [encoder encodeBool:self.required forKey:@"required"];    
+    [encoder encodeBool:self.disabled forKey:@"disabled"]; 
+    [encoder encodeBool:self.hidden forKey:@"hidden"];     
+    [encoder encodeObject:self.information forKey:@"information"];        
+    [encoder encodeBool:self.saveParameterValuesForOperationItems forKey:@"saveParameterValuesForOperationItems"];            
+    [encoder encodeObject:self.dataSourceKey forKey:@"dataSourceKey"];                
+    [encoder encodeObject:self.validationExpression forKey:@"validationExpression"];                    
+    [encoder encodeObject:self.customValuesControllerName forKey:@"customValuesControllerName"];
+    [encoder encodeObject:self.parameterValue forKey:@"parameterValue"];    
+}
+
+- (id)initWithCoder:(NSCoder *)decoder {
+    if((self = [super init])) {
+        self.defaultValueIndex = [decoder decodeIntForKey:@"defaultValueIndex"];
+        self.name = [decoder decodeObjectForKey:@"name"];
+        self.possibleValues = [decoder decodeObjectForKey:@"possibleValues"];
+        self.availableVersionRange = [decoder decodeObjectForKey:@"availableVersionRange"];
+        self.type = [decoder decodeObjectForKey:@"type"];
+        self.required = [decoder decodeBoolForKey:@"required"];
+        self.disabled = [decoder decodeBoolForKey:@"disabled"];   
+        self.hidden = [decoder decodeBoolForKey:@"hidden"];           
+        self.information = [decoder decodeObjectForKey:@"information"];              
+        self.saveParameterValuesForOperationItems = [decoder decodeBoolForKey:@"saveParameterValuesForOperationItems"];                   
+        self.dataSourceKey = [decoder decodeObjectForKey:@"dataSourceKey"];                      
+        self.validationExpression = [decoder decodeObjectForKey:@"validationExpression"];  
+        self.customValuesControllerName = [decoder decodeObjectForKey:@"customValuesControllerName"];          
+        self.parameterValue = [decoder decodeObjectForKey:@"parameterValue"];               
+    }
+    return self;
+}
+
+
+
 // TBD! Do Archiving !
--(void)saveValuesAsUserDefault {
+//-(void)saveValuesAsUserDefault {
 //    XLog(@"%@ saveParameterValuesForOperationItemInstance %@",
 //         self.name, [NSNumber numberWithBool:self.saveParameterValuesForOperationItems]);
 
@@ -189,8 +265,11 @@
 //    [[SettingsStoreUserDefaults sharedStore] synchronize];
     
 //    XLog(@"saved content %@ for key %@", content, [self keyForCurrentParameter]);
-}
+//}
 
+
+
+#pragma mark -
 
 - (BOOL)isManualParameterType {
     return ([[self type] isEqualToString:kNumericParameter]
@@ -198,11 +277,7 @@
             [[self type] isEqualToString:kStringParameter]);
 }
 
-#pragma mark -
-
 - (NSString *)executionCommandWithString:(NSString *)string {
-    XLog();
-    
     NSString *result;
 
     NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
@@ -235,7 +310,6 @@
 }
 
 - (NSString *)executionCommand {
-    XLog();
     return [self executionCommandWithString:nil];
 }
 
@@ -299,6 +373,11 @@
         return value;
     }
     return nil;
+}
+
+
+- (NSString *)description {
+    return [NSString stringWithFormat:@"\nName:%@\nValues:%d\nSubParameterValues:%d\n", self.name, [self.parameterValue.operationItemActionParameterValues count], [self.parameterValue.operationItemActionParameters count]];
 }
 
 

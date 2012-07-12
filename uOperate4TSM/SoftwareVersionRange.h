@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface SoftwareVersionRange : NSObject
+@interface SoftwareVersionRange : NSObject <NSCopying, NSCoding>
 
 @property (nonatomic, copy) NSString *minVersion;
 @property (nonatomic, copy) NSString *maxVersion;

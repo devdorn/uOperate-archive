@@ -39,7 +39,8 @@
     return [self initWithType:@"" content:nil andOperationItemActionParameter:nil];
 }
 
-#pragma mark - NSCopying protocoll
+#pragma mark - NSCopying 
+
 - (id)copyWithZone:(NSZone *)zone {
     id copy = [[[self class] alloc] init];
     
@@ -58,6 +59,31 @@
 //        XLog(@"copy : %@", [copy content]);
    }
     return copy;
+}
+
+#pragma mark - NSCoding
+
+- (void)encodeWithCoder:(NSCoder *)encoder {
+    [encoder encodeObject:self.type forKey:@"type"];
+    [encoder encodeObject:self.content forKey:@"content"];       
+    [encoder encodeObject:self.availableVersionRange forKey:@"availableVersionRange"];    
+    [encoder encodeBool:self.required forKey:@"required"];    
+    [encoder encodeBool:self.defaultValue forKey:@"defaultValue"];    
+    [encoder encodeBool:self.hidden forKey:@"hidden"];        
+    [encoder encodeObject:self.customCellName forKey:@"customCellName"];       
+}
+
+- (id)initWithCoder:(NSCoder *)decoder {
+    if((self = [super init])) {
+        self.type = [decoder decodeObjectForKey:@"type"];
+        self.content = [decoder decodeObjectForKey:@"content"];        
+        self.availableVersionRange = [decoder decodeObjectForKey:@"availableVersionRange"];       
+        self.required = [decoder decodeBoolForKey:@"required"];       
+        self.defaultValue = [decoder decodeBoolForKey:@"defaultValue"];       
+        self.hidden = [decoder decodeBoolForKey:@"hidden"];               
+        self.customCellName = [decoder decodeObjectForKey:@"customCellName"];               
+    }
+    return self;
 }
 
 #pragma mark -

@@ -22,7 +22,7 @@
 
 #define kDataSourceKeyServerList @"ServerList"
 
-@interface OperationItemActionParameter : NSObject <NSCopying> 
+@interface OperationItemActionParameter : NSObject <NSCopying, NSCoding> 
 
 @property (nonatomic, weak) OperationItemActionParameterGroup *operationItemActionParameterGroup;
 
@@ -51,7 +51,7 @@
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
 
-- (void)saveValuesAsUserDefault;
+- (void)saveAsUserDefault;
 - (BOOL)isManualParameterType;
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;

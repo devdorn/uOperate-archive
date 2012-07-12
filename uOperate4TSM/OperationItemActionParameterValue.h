@@ -11,7 +11,7 @@
 @class OperationItemActionParameter;
 @class SoftwareVersionRange;
 
-@interface OperationItemActionParameterValue : NSObject<NSCopying>
+@interface OperationItemActionParameterValue : NSObject<NSCopying, NSCoding>
 
 @property (nonatomic, weak) OperationItemActionParameter *operationItemActionParameter;
 // to indicate custom controls?

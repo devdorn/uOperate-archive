@@ -10,7 +10,7 @@
 
 @class OperationItemActionParameterValue;
 
-@interface OperationItemActionParameterComplexValue : NSObject <NSCopying>
+@interface OperationItemActionParameterComplexValue : NSObject <NSCopying, NSCoding>
 
 @property (nonatomic, strong) NSMutableArray *operationItemActionParameterValues;
 @property (nonatomic, strong) NSMutableArray *operationItemActionParameters;

@@ -32,6 +32,36 @@
     return [self initWithMinVersion:@"00"];
 }
 
+#pragma mark - NSCoding
+
+- (void)encodeWithCoder:(NSCoder *)encoder {
+    [encoder encodeObject:self.minVersion forKey:@"minVersion"];
+    [encoder encodeObject:self.maxVersion forKey:@"maxVersion"];
+}
+
+- (id)initWithCoder:(NSCoder *)decoder {
+    if((self = [super init])) {
+        self.minVersion = [decoder decodeObjectForKey:@"minVersion"];
+        self.maxVersion = [decoder decodeObjectForKey:@"maxVersion"];
+    }
+    return self;
+}
+
+#pragma mark - NSCopying
+
+- (id)copyWithZone:(NSZone *)zone {
+    id copy = [[[self class] alloc] init];
+    
+    if (copy) {
+        // Set primitives
+        [copy setMinVersion:self.minVersion];
+        [copy setMaxVersion:self.maxVersion];
+    }
+    return copy;
+}
+
+#pragma mark -
+
 + (NSString *)adjustVersionString:(NSString*)input {
     NSString *result = @"";
 

@@ -14,7 +14,8 @@
 @synthesize operationItemActionParameters = _operationItemActionParameters;
 @synthesize operationItemActionParameterValues = _operationItemActionParameterValues;
 
-#pragma mark NSCopying protocoll
+#pragma mark NSCopying 
+
 - (id)copyWithZone:(NSZone *)zone {
     id copy = [[[self class] alloc] init];
     
@@ -23,6 +24,21 @@
         [copy setOperationItemActionParameterValues:[[NSMutableArray alloc] initWithArray:self.operationItemActionParameterValues copyItems:YES]];
     }
     return copy;
+}
+
+#pragma mark - NSCoding
+
+- (void)encodeWithCoder:(NSCoder *)encoder {
+    [encoder encodeObject:self.operationItemActionParameters forKey:@"operationItemActionParameters"];
+    [encoder encodeObject:self.operationItemActionParameterValues forKey:@"operationItemActionParameterValues"];
+}
+
+- (id)initWithCoder:(NSCoder *)decoder {
+    if((self = [super init])) {
+        self.operationItemActionParameters = [decoder decodeObjectForKey:@"operationItemActionParameters"];
+        self.operationItemActionParameterValues = [decoder decodeObjectForKey:@"operationItemActionParameterValues"];
+    }
+    return self;
 }
 
 // only for convenients
