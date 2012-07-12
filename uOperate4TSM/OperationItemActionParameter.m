@@ -152,34 +152,41 @@
             OperationItemActionParameter *savedParam = [self loadFromUserDefault];
 //            XLog(@"\n\nsavedParam.parameterValue.operationItemActionParameterValue = %@\n\n", savedParam.parameterValue.operationItemActionParameterValue);
 
+            // first check "normal" values
             for (OperationItemActionParameterValue *value in savedParam.parameterValue.operationItemActionParameterValues) {
-                // we have configured list of possible values and have to make sure, that the frozen object is still in that list
-                if (self.possibleValues.count > 0) {
-                    // find value in possibleValuesList
-                    NSUInteger foundIdx = [self.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-                        if ([value  isEqual:obj]) {
-                            *stop = YES;
-                            return YES;
-                        }
-                        return NO;
-                    }];
-                    
-                    if (foundIdx < self.possibleValues.count) {
-                        // add value from possible values list. we need the current state of the valueObject (don't trust frozen objects)
-                        if (!_parameterValue.operationItemActionParameterValues) {
-                            _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
-                        }
-                        [_parameterValue.operationItemActionParameterValues addObject:[self.possibleValues objectAtIndex:foundIdx]];
-                    }
-                } else {
-                    // we are manualy typed, let's build a stabil object (don't trust frozen objects)
-                    OperationItemActionParameterValue *newVal = [[OperationItemActionParameterValue alloc] initWithType:self.type content:value.content andOperationItemActionParameter:self]; 
-                    // we need one aditional setting from parameter. Everything else should be calculated at runtime ;)
-                    newVal.required = self.required;
+                OperationItemActionParameterValue *newValue = [self operationItemActionParameterValueFromFrozenValue:value andOperationItemActionParameter:self];
+
+                if (newValue) {
                     if (!_parameterValue.operationItemActionParameterValues) {
                         _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
                     }
-                    [_parameterValue.operationItemActionParameterValues addObject:newVal];
+                    [_parameterValue.operationItemActionParameterValues addObject:newValue];
+                }
+            }
+            
+            // now check subParameterValues
+            for (OperationItemActionParameter *subParam in savedParam.parameterValue.operationItemActionParameters) {
+            
+                NSUInteger foundIdx = [self.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                    if ([subParam  isEqual: ((OperationItemActionParameterValue *) obj).content]) {
+                        *stop = YES;
+                        return YES;
+                    }
+                    return NO;
+                }];
+                
+                if (foundIdx < self.possibleValues.count) {
+//                    // first level (we have to go recursiv?)
+                    OperationItemActionParameter *newParam = [self operationItemActionParameterFromFrozenParam:
+                                                              ((OperationItemActionParameterValue *) [self.possibleValues objectAtIndex:foundIdx]).content];
+                    
+                    if (!_parameterValue.operationItemActionParameters) {
+                        _parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
+                    }
+                    
+                    XLog(@"about to add parameter:%@", newParam.name);
+                    
+                    [_parameterValue.operationItemActionParameters addObject:newParam];
                 }
             }
         }
@@ -187,63 +194,55 @@
     return _parameterValue;
 }
 
-//- (NSMutableArray *)parameterValues {
-//    // TBD > do Archiving!!
-//    
-//    // only if "savable" and no current parameter values
-//    if (self.saveParameterValuesForOperationItems && !_parameterValues) {
-//        // get the saved value for the current parameter value
-//        id savedContent = [[SettingsStoreUserDefaults sharedStore] 
-//                           objectForKey:[self keyForCurrentParameter]];            
-//        if (savedContent) {
-//            if ([savedContent isKindOfClass:[NSString class]]) {
-//                NSArray *savedContents = [savedContent componentsSeparatedByString:@","];
-//                // check all saved contents (note, if multiple selection, values must be saved comma sep.
-//                for (NSString *content in savedContents) {
-//                    // handle multiple values
-//                    if ([self.possibleValues count] > 0) {
-//                        _parameterValues = [[NSMutableArray alloc] init];
-//                        
-//                        // find value in possibleParameterList
-//                        NSUInteger foundIdx = [self.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-//                            if ([obj class] == [OperationItemActionParameterValue class]) {
-//                                if ([[(OperationItemActionParameterValue *)obj content] isEqual:content]) {
-//                                    *stop = YES;
-//                                    return YES;
-//                                }
-//                            }
-//                            return NO;
-//                        }];
-//                        
-//                        if (foundIdx < self.possibleValues.count) {
-//                            OperationItemActionParameterValue *value = [self.possibleValues objectAtIndex:foundIdx];                        
-//                            // add value
-//                            [_parameterValues addObject:value];
-//                            //                        XLog(@"found content %@ for key %@", value.content, [self keyForCurrentParameter]);
-//                        }
-//                    } else {
-//                        // generate and set saved single value
-//                        OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.type content:content andOperationItemActionParameter:self]; 
-//                        value.required = self.required;
-//                        if (!_parameterValues) {
-//                            _parameterValues = [[NSMutableArray alloc] init];
-//                        }
-//                        [_parameterValues addObject:value];
-//                        //                    XLog(@"found content %@ for key %@", self.parameterValue.content, [self keyForCurrentParameter]);
-//                    }
-//                }
-//            } else { // no string representation
-//                OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.type content:savedContent andOperationItemActionParameter:self]; 
-//                value.required = self.required;
-//                if (!_parameterValues) {
-//                    _parameterValues = [[NSMutableArray alloc] init];
-//                }
-//                [_parameterValues addObject:value];
-//            }
-//        }
+- (OperationItemActionParameter *)operationItemActionParameterFromFrozenParam:(OperationItemActionParameter *)frozenParameter {
+    
+// TBD!!!!
+    
+//    for (OperationItemActionParameterValue *val in frozenParameter.parameterValue.operationItemActionParameterValues) {
+//        [frozenParameter.parameterValue.operationItemActionParameterValues 
+//         addObject:[self operationItemActionParameterValueFromFrozenValue:val andOperationItemActionParameter:frozenParameter]];
 //    }
-//    return _parameterValues;
-//}
+//    
+//    for (OperationItemActionParameter *param in frozenParameter.parameterValue.operationItemActionParameters) {
+//        // recursion!
+//    }
+    
+    
+    return frozenParameter;
+}
+
+
+- (OperationItemActionParameterValue *)operationItemActionParameterValueFromFrozenValue:(OperationItemActionParameterValue *)frozenValue andOperationItemActionParameter:(OperationItemActionParameter *)parameter {
+    
+    OperationItemActionParameterValue *result;
+    
+    // we have configured list of possible values and have to make sure, that the frozen object is still in that list
+    if (parameter.possibleValues.count > 0) {
+        // find value in possibleValuesList
+        NSUInteger foundIdx = [parameter.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            if ([frozenValue  isEqual:obj]) {
+                *stop = YES;
+                return YES;
+            }
+            return NO;
+        }];
+        
+        if (foundIdx < parameter.possibleValues.count) {
+            // add value from possible values list. we need the current state of the valueObject (don't trust frozen objects)
+            if (!_parameterValue.operationItemActionParameterValues) {
+                _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
+            }
+            result = [parameter.possibleValues objectAtIndex:foundIdx];
+        }
+    } else {
+        // we are manualy typed, let's build a stabil object (don't trust frozen objects)
+        result = [[OperationItemActionParameterValue alloc] initWithType:self.type content:frozenValue.content andOperationItemActionParameter:self]; 
+        // we need one aditional setting from parameter. Everything else should be calculated at runtime ;)
+        result.required = self.required;
+    }
+
+    return result;
+}
 
 
 - (OperationItemActionParameter *)loadFromUserDefault {
@@ -377,21 +376,20 @@
 }
 
 
-//#pragma mark -
-//
-//- (BOOL)isEqual:(id)object {
-//    if (![object isKindOfClass:[OperationItemActionParameter class]]) {
-//        return NO;
-//    }
-//    // TODO!!!
-//    return YES;
-//    
-////    BOOL result = [self.type isEqualToString:val.type];
-////    result &= [self.name isEqual:val.name];
-////    
-////    return result;
-//    
-//}
+#pragma mark -
+
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[OperationItemActionParameter class]]) {
+        return NO;
+    }
+
+    OperationItemActionParameter *param = object;
+    
+    BOOL result = [self.type isEqualToString:param.type];
+    result &= [self.name isEqual:param.name];
+    
+    return result;
+}
 
 
 @end

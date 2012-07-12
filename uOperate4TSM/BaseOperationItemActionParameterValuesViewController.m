@@ -92,7 +92,9 @@
         if (!self.operationItemActionParameter.parameterValue.operationItemActionParameters) {
             self.operationItemActionParameter.parameterValue.operationItemActionParameters = [[NSMutableArray alloc] initWithObjects:operationItemActionParameter, nil];
         } else {
-            [self.operationItemActionParameter.parameterValue.operationItemActionParameters addObject:operationItemActionParameter];
+            if (![self.operationItemActionParameter.parameterValue.operationItemActionParameters containsObject:operationItemActionParameter]) {
+                [self.operationItemActionParameter.parameterValue.operationItemActionParameters addObject:operationItemActionParameter];               
+            }
         }
 //        XLog(@"added new Parameter=%@", operationItemActionParameter.name);
     } else {
