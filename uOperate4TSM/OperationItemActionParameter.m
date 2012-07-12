@@ -107,7 +107,7 @@
         && !(_parameterValue.operationItemActionParameters 
              && _parameterValue.operationItemActionParameterValues)) {
         OperationItemActionParameter *savedParam = [self loadFromUserDefault];
-        XLog(@"\n\nsavedParam = %@\n\n", savedParam);
+        XLog(@"\n\nsavedParam.parameterValue.operationItemActionParameterValue = %@\n\n", savedParam.parameterValue.operationItemActionParameterValue);
     }
     
     return _parameterValue;
@@ -173,7 +173,6 @@
 
 
 - (OperationItemActionParameter *)loadFromUserDefault {
-    XLog();
     OperationItemActionParameter *result;
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore] 
                                objectForKey:[self keyForCurrentParameter]];
@@ -183,11 +182,12 @@
             result = (OperationItemActionParameter *) unarchived;
         }
     }
+//    XLog(@"ParameterName : %@ with key %@", result.name, [self keyForCurrentParameter]);
     return result;
 }
 
 - (void)saveAsUserDefault {
-    XLog();
+//    XLog(@"ParameterName : %@ with key %@", self.name, [self keyForCurrentParameter]);
     NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
     [[SettingsStoreUserDefaults sharedStore] 
      setObject:myEncodedObject forKey:[self keyForCurrentParameter]];

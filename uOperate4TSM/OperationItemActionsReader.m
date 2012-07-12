@@ -182,7 +182,10 @@
                                        operationItems:_operationItems
                                        andIdentifier:[[actionDict objectForKey:@"Identifier"] intValue]];
         action.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionDict objectForKey:@"VersionRange"]];
-        action.hidden = [[actionDict objectForKey:@"Hidden"] boolValue];    
+
+        if ([actionDict objectForKey:@"Hidden"]) {
+            action.hidden = [[actionDict objectForKey:@"Hidden"] boolValue];                
+        }
         
         action.parameterGroups = [self operationItemActionParameterGroupsFromPlistArray:[actionDict objectForKey:@"ParameterGroups"] andOperationItemAction:action];
         
@@ -249,10 +252,17 @@
     parameter.validationExpression = NSLocalizedString([actionParamDict objectForKey:@"ValidationExpression"], @"");
     
     parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];  
-    parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue];    
-    parameter.hidden = [[actionParamDict objectForKey:@"Hidden"] boolValue];    
+
+    if ([actionParamDict objectForKey:@"Required"]) {
+        parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue]; 
+    }
+    if ([actionParamDict objectForKey:@"Hidden"]) {
+        parameter.hidden = [[actionParamDict objectForKey:@"Hidden"] boolValue];    
+    }
     
-    parameter.saveParameterValuesForOperationItems = [[actionParamDict objectForKey:@"SaveParameterValuesForOperationItems"] boolValue];    
+    if ([actionParamDict objectForKey:@"SaveParameterValuesForOperationItems"]) {
+        parameter.saveParameterValuesForOperationItems = [[actionParamDict objectForKey:@"SaveParameterValuesForOperationItems"] boolValue];    
+    }
     
     if ([actionParamDict objectForKey:@"VersionRange"]) {
         parameter.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionParamDict objectForKey:@"VersionRange"]];
@@ -306,7 +316,10 @@
         paramValue = [[OperationItemActionParameterValue alloc] initWithType:type content:[actionParamValueDict objectForKey:@"Value"] andOperationItemActionParameter:param];
         
         paramValue.required = param.required;
-        paramValue.hidden = [[actionParamValueDict objectForKey:@"Hidden"] boolValue];   
+
+        if ([actionParamValueDict objectForKey:@"Hidden"]) {
+            paramValue.hidden = [[actionParamValueDict objectForKey:@"Hidden"] boolValue];               
+        }
 
         if ([actionParamValueDict objectForKey:@"VersionRange"]) {
             paramValue.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionParamValueDict objectForKey:@"VersionRange"]];
