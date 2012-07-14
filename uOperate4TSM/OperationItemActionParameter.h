@@ -54,6 +54,7 @@
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;
 
 - (void)saveAsUserDefault;
+- (void)deleteUserDefaultData;
 - (BOOL)isManualParameterType;
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;

@@ -185,7 +185,6 @@
 }
 
 - (OperationItemActionParameterComplexValue *)parameterValueWithDefrostedParameter:(OperationItemActionParameter *)defrostedParam {
-       
         // first check "normal" values
         for (OperationItemActionParameterValue *value in defrostedParam.parameterValue.operationItemActionParameterValues) {
             OperationItemActionParameterValue *newValue = [self operationItemActionParameterValueFromFrozenValue:value];
@@ -193,7 +192,7 @@
                 if (!_parameterValue.operationItemActionParameterValues) {
                     _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
                 }
-                [_parameterValue.operationItemActionParameterValues addObject:newValue];
+                [_parameterValue.operationItemActionParameterValues addObject:newValue];                    
             }
         }
         
@@ -213,7 +212,7 @@
                 // clean param, don't trust frosted objects, make a "clean" copy
                 OperationItemActionParameter *newParam = [foundPossibleParameter copy];
                 newParam.parameterValue =  [newParam parameterValueWithDefrostedParameter:defrostedSubParam];
-                XLog(@"**** about to add parameter:%@ with value from:%@", newParam.name, defrostedParam.name);
+//                XLog(@"**** about to add parameter:%@ with value from:%@", newParam.name, defrostedParam.name);
                 
                 if (!_parameterValue.operationItemActionParameters) {
                     _parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
@@ -242,10 +241,6 @@
         }];
         
         if (foundIdx < self.possibleValues.count) {
-            // add value from possible values list. we need the current state of the valueObject (don't trust frozen objects)
-            if (!_parameterValue.operationItemActionParameterValues) {
-                _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
-            }
             result = [self.possibleValues objectAtIndex:foundIdx];
         }
     } else {
@@ -254,7 +249,6 @@
         // we need one aditional setting from parameter. Everything else should be calculated at runtime ;)
         result.required = self.required;
     }
-
     return result;
 }
 
@@ -272,8 +266,28 @@
     return result;
 }
 
+- (void)cleanNilValuesWithParameter:(OperationItemActionParameter *)parameter {
+    for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
+        if (!value.content) {
+            [parameter.parameterValue.operationItemActionParameterValues removeObject:value];
+        }
+    }
+    for (OperationItemActionParameter *param in parameter.parameterValue.operationItemActionParameters) {
+        [parameter cleanNilValuesWithParameter:param];
+        if (!param.parameterValue.operationItemActionParameterValue) {
+            [parameter.parameterValue.operationItemActionParameters removeObject:param];
+        }
+    }
+}
+
+- (void)deleteUserDefaultData {
+    [[SettingsStoreUserDefaults sharedStore] 
+     setObject:nil forKey:[self keyForCurrentParameter]];
+}
+
 - (void)saveAsUserDefault {
     //    XLog(@"ParameterName : %@ with key %@", self.name, [self keyForCurrentParameter]);
+    [self cleanNilValuesWithParameter:self];
     NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
     [[SettingsStoreUserDefaults sharedStore] 
      setObject:myEncodedObject forKey:[self keyForCurrentParameter]];
