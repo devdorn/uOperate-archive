@@ -257,7 +257,6 @@
             [section0 addObject:val];
         }
     }
-
     return sectionAwareValues;
 }
 
@@ -334,20 +333,20 @@
     if (currentItem) {
         // parameter in value
         if ([currentItem isKindOfClass:[OperationItemActionParameter class]]) {
-            OperationItemActionParameter *param = currentItem;
+            OperationItemActionParameter *param = [self.operationItemActionParameter operationItemActionParameterWithValue:(OperationItemActionParameter *) currentItem];
             return [OperationItemActionParametersViewController tableView:tableView cellForOperationItemActionParameter:param andIndexPath:indexPath];
         } 
-        
-        possibleValue = currentItem;
-
-        // Custom cell!!
-        if (possibleValue.customCellName.length) {
-            cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:possibleValue.customCellName];
-            [(BaseCustomTableCell *)cell setRawValue:[[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content]];
-            return cell;
-        }
     }
     
+    possibleValue = currentItem;
+    
+    // Custom cell!!
+    if (possibleValue.customCellName.length) {
+        cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:possibleValue.customCellName];
+        [(BaseCustomTableCell *)cell setRawValue:[[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content]];
+        return cell;
+    }
+
     // default cell behavior
     cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:nil];        
     
@@ -401,12 +400,13 @@
     
     id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
     
-    // "Recursion"
+    // "Param as value?"
     if ([currentItem isKindOfClass:[OperationItemActionParameter class]]) {
-
-        OperationItemActionParameter *param = currentItem;
+        OperationItemActionParameter *param = [self.operationItemActionParameter operationItemActionParameterWithValue:(OperationItemActionParameter *) currentItem];
+        // DUMMY!!
+//        param.possibleValues = ((OperationItemActionParameter *) currentItem).possibleValues;
         
-        if (param.isDisabled) {
+        if (!param || param.isDisabled) {
             [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
             return;
         }
@@ -414,7 +414,6 @@
         BaseOperationItemActionParameterValuesViewController *valuesController;
         
         if ([param.type isEqualToString:kCustomControlParameter]) {
-            
             Class myClass = NSClassFromString(param.customValuesControllerName);
             valuesController = [(BaseOperationItemActionParameterValuesViewController *) [myClass alloc] initWithOperationItemActionParameter:param];
         } else {

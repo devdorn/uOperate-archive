@@ -143,32 +143,52 @@
     return result;
 }
 
+- (OperationItemActionParameter *)operationItemActionParameterWithValue:(OperationItemActionParameter *)param {
+    OperationItemActionParameter *result;
+    
+    // if we find the parameter in the saved values, chosse this one
+    NSUInteger foundIdx = [_parameterValue.operationItemActionParameters 
+                           indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+        if ([param  isEqual:obj]) {
+            *stop = YES;
+            return YES;
+        }
+        return NO;
+    }];
+    
+    if (foundIdx < self.parameterValue.operationItemActionParameters.count) {
+        result = [self.parameterValue.operationItemActionParameters objectAtIndex:foundIdx];
+    } else {
+        result = param;
+    }
+    
+    return result;
+}
+
 - (OperationItemActionParameterComplexValue *)parameterValue {
-    if (self.saveParameterValuesForOperationItems && !(_parameterValue.operationItemActionParameters && _parameterValue.operationItemActionParameterValues)) {
+//    if (isDefrosted) {
+//        return _parameterValue;
+//    }
+//    XLog();
+//    
+    if (self.saveParameterValuesForOperationItems 
+        && !(_parameterValue.operationItemActionParameters && _parameterValue.operationItemActionParameterValues)) {
         OperationItemActionParameter *defrostedParam = [self loadFromUserDefault];
         if (defrostedParam) {
-            return [self parameterValueWithDefrostedParam:defrostedParam];    
+            isDefrosted = YES;
+            defrostedParam.possibleValues = self.possibleValues;
+            return [self parameterValueWithDefrostedParameter:defrostedParam];    
         }
     }
     
     return _parameterValue;
 }
 
-- (OperationItemActionParameterComplexValue *)parameterValueWithDefrostedParam:(OperationItemActionParameter *)defrostedParam {
-    XLog(@"%@", self.name);
-  
-        // if we are not the root, we are already in the "defrosting loop". 
-        // loadFromDefault (loadFromDefault must be done only once for the rootParam)
-        NSMutableArray *possibleValues = [[NSMutableArray alloc] init];
-        possibleValues = defrostedParam.possibleValues;
+- (OperationItemActionParameterComplexValue *)parameterValueWithDefrostedParameter:(OperationItemActionParameter *)defrostedParam {
        
-        
         // first check "normal" values
         for (OperationItemActionParameterValue *value in defrostedParam.parameterValue.operationItemActionParameterValues) {
             OperationItemActionParameterValue *newValue = [self operationItemActionParameterValueFromFrozenValue:value];
-            
-            XLog(@"newValue = %@", newValue.content);
-            
             if (newValue) {
                 if (!_parameterValue.operationItemActionParameterValues) {
                     _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
@@ -179,7 +199,7 @@
         
         // now check subParameterValues
         for (OperationItemActionParameter *defrostedSubParam in defrostedParam.parameterValue.operationItemActionParameters) {
-            NSUInteger foundIdx = [possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            NSUInteger foundIdx = [defrostedParam.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
                 if ([defrostedSubParam  isEqual: ((OperationItemActionParameterValue *) obj).content]) {
                     *stop = YES;
                     return YES;
@@ -187,14 +207,13 @@
                 return NO;
             }];
             
-            if (foundIdx < possibleValues.count) {
-                OperationItemActionParameter *foundPossibleParameter =  ((OperationItemActionParameterValue *)[possibleValues objectAtIndex:foundIdx]).content;
+            if (foundIdx < defrostedParam.possibleValues.count) {
+                OperationItemActionParameter *foundPossibleParameter =  ((OperationItemActionParameterValue *)[defrostedParam.possibleValues objectAtIndex:foundIdx]).content;
                 
-                // clean param, don't trust frosted objects
-                OperationItemActionParameter *newParam = [[OperationItemActionParameter alloc] initWithName:foundPossibleParameter.name type:foundPossibleParameter.type andOperationItemActionParameterGroup:foundPossibleParameter.operationItemActionParameterGroup];
-                
-                XLog(@"**** about to add parameter:%@", newParam.name);
-                newParam.parameterValue =  [newParam parameterValueWithDefrostedParam:foundPossibleParameter];
+                // clean param, don't trust frosted objects, make a "clean" copy
+                OperationItemActionParameter *newParam = [foundPossibleParameter copy];
+                newParam.parameterValue =  [newParam parameterValueWithDefrostedParameter:defrostedSubParam];
+                XLog(@"**** about to add parameter:%@ with value from:%@", newParam.name, defrostedParam.name);
                 
                 if (!_parameterValue.operationItemActionParameters) {
                     _parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
@@ -238,7 +257,6 @@
 
     return result;
 }
-
 
 - (OperationItemActionParameter *)loadFromUserDefault {
     OperationItemActionParameter *result;
@@ -353,17 +371,17 @@
     return nil;
 }
 
-- (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue {
-    if (self.defaultValueIndex >= 0 
-        && (self.defaultValueIndex < self.possibleValues.count)) {
-        OperationItemActionParameterValue *value =  [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
-        if (value.isHidden) {
-            return nil;
-        }
-        return value;
-    }
-    return nil;
-}
+//- (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue {
+//    if (self.defaultValueIndex >= 0 
+//        && (self.defaultValueIndex < self.possibleValues.count)) {
+//        OperationItemActionParameterValue *value =  [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
+//        if (value.isHidden) {
+//            return nil;
+//        }
+//        return value;
+//    }
+//    return nil;
+//}
 
 
 - (NSString *)description {
