@@ -403,8 +403,6 @@
     // "Param as value?"
     if ([currentItem isKindOfClass:[OperationItemActionParameter class]]) {
         OperationItemActionParameter *param = [self.operationItemActionParameter operationItemActionParameterWithValue:(OperationItemActionParameter *) currentItem];
-        // DUMMY!!
-//        param.possibleValues = ((OperationItemActionParameter *) currentItem).possibleValues;
         
         if (!param || param.isDisabled) {
             [tableView deselectRowAtIndexPath:indexPath animated:YES]; 

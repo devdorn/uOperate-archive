@@ -43,7 +43,7 @@
 
 // only for convenients
 - (void)setOperationItemActionParameterValue:(OperationItemActionParameterValue *)parameterValue {
-    if (!parameterValue) {
+    if (!parameterValue || !parameterValue.content) {
         [[self operationItemActionParameterValues] removeAllObjects];        
         return;
     }

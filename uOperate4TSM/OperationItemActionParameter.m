@@ -299,6 +299,19 @@
             [[self type] isEqualToString:kStringParameter]);
 }
 
+
+
+- (NSString *)executionCommandWithString1:(NSString *)string {
+    NSString *result;
+    
+    for (OperationItemActionParameterValue *value in self.possibleValues) {
+        // TBD!!!
+    }
+    
+    return result;
+}
+
+
 - (NSString *)executionCommandWithString:(NSString *)string {
     NSString *result;
 
