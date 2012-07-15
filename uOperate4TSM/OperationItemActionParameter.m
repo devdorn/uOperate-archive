@@ -166,16 +166,10 @@
 }
 
 - (OperationItemActionParameterComplexValue *)parameterValue {
-//    if (isDefrosted) {
-//        return _parameterValue;
-//    }
-//    XLog();
-//    
     if (self.saveParameterValuesForOperationItems 
         && !(_parameterValue.operationItemActionParameters && _parameterValue.operationItemActionParameterValues)) {
         OperationItemActionParameter *defrostedParam = [self loadFromUserDefault];
         if (defrostedParam) {
-            isDefrosted = YES;
             defrostedParam.possibleValues = self.possibleValues;
             return [self parameterValueWithDefrostedParameter:defrostedParam];    
         }
@@ -186,7 +180,9 @@
 
 - (OperationItemActionParameterComplexValue *)parameterValueWithDefrostedParameter:(OperationItemActionParameter *)defrostedParam {
         // first check "normal" values
+    
         for (OperationItemActionParameterValue *value in defrostedParam.parameterValue.operationItemActionParameterValues) {
+           // XLog(@"defrosted value = %@", value.content);
             OperationItemActionParameterValue *newValue = [self operationItemActionParameterValueFromFrozenValue:value];
             if (newValue) {
                 if (!_parameterValue.operationItemActionParameterValues) {
@@ -195,7 +191,7 @@
                 [_parameterValue.operationItemActionParameterValues addObject:newValue];                    
             }
         }
-        
+
         // now check subParameterValues
         for (OperationItemActionParameter *defrostedSubParam in defrostedParam.parameterValue.operationItemActionParameters) {
             NSUInteger foundIdx = [defrostedParam.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
@@ -211,6 +207,8 @@
                 
                 // clean param, don't trust frosted objects, make a "clean" copy
                 OperationItemActionParameter *newParam = [foundPossibleParameter copy];
+                newParam.parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
+                
                 newParam.parameterValue =  [newParam parameterValueWithDefrostedParameter:defrostedSubParam];
 //                XLog(@"**** about to add parameter:%@ with value from:%@", newParam.name, defrostedParam.name);
                 
@@ -299,8 +297,6 @@
             [[self type] isEqualToString:kStringParameter]);
 }
 
-
-
 - (NSString *)executionCommandWithString1:(NSString *)string {
     NSString *result;
     
@@ -319,6 +315,7 @@
 
     for (OperationItemActionParameterValue *value in self.parameterValue.operationItemActionParameterValues) {
         NSString *content = value.content;
+//        XLog(@"adding content :%@", content);
         
         if (content) {
             // word with spaces > use ""
@@ -398,17 +395,17 @@
     return nil;
 }
 
-//- (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue {
-//    if (self.defaultValueIndex >= 0 
-//        && (self.defaultValueIndex < self.possibleValues.count)) {
-//        OperationItemActionParameterValue *value =  [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
-//        if (value.isHidden) {
-//            return nil;
-//        }
-//        return value;
-//    }
-//    return nil;
-//}
+- (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue {
+    if (self.defaultValueIndex >= 0 
+        && (self.defaultValueIndex < self.possibleValues.count)) {
+        OperationItemActionParameterValue *value =  [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
+        if (value.isHidden) {
+            return nil;
+        }
+        return value;
+    }
+    return nil;
+}
 
 
 - (NSString *)description {

@@ -22,9 +22,7 @@
 
 #define kDataSourceKeyServerList @"ServerList"
 
-@interface OperationItemActionParameter : NSObject <NSCopying, NSCoding> {
-    BOOL isDefrosted;
-}
+@interface OperationItemActionParameter : NSObject <NSCopying, NSCoding> 
 
 @property (nonatomic, weak) OperationItemActionParameterGroup *operationItemActionParameterGroup;
 
@@ -58,7 +56,7 @@
 - (BOOL)isManualParameterType;
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;
-//- (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
+- (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
 - (OperationItemActionParameter *)operationItemActionParameterWithValue:(OperationItemActionParameter *)param;
 
 @end
