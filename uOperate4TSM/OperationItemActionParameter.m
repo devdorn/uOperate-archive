@@ -371,42 +371,7 @@
     return result;
 }
 
-
-- (NSString *)executionCommandWithString_old:(NSString *)string {
-    NSString *result;
-
-    NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
-
-    for (OperationItemActionParameterValue *value in self.parameterValue.operationItemActionParameterValues) {
-        NSString *content = value.content;
-//        XLog(@"adding content :%@", content);
-        
-        if (content) {
-            // word with spaces > use ""
-            if ([content componentsSeparatedByString:@" "].count > 1) {
-                content = [NSString stringWithFormat:@"\"%@\"", content];
-            }
-            [tmpArray addObject:content];
-        }
-    }
-    
-    if ([tmpArray count] > 0) {
-        result = [NSString stringWithFormat:@"%@=%@", self.name, [tmpArray componentsJoinedByString:@","]];
-    }
-    
-    for (OperationItemActionParameter *param in self.parameterValue.operationItemActionParameters) {
-        result = [param executionCommandWithString_old:result];
-    }
-    
-    if (string) {
-        result = [string stringByAppendingFormat:@" %@", result];
-    }
-    
-    return result;
-}
-
 - (NSString *)executionCommand {
-//    return [self executionCommandWithString_old:nil];
     return [self executionCommandWithString:nil andParameter:self];
 }
 
