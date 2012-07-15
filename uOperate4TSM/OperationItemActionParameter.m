@@ -297,18 +297,72 @@
             [[self type] isEqualToString:kStringParameter]);
 }
 
-- (NSString *)executionCommandWithString1:(NSString *)string {
-    NSString *result;
+- (NSString *)executionCommandWithString:(NSString *)string andParameter:(OperationItemActionParameter *)parameter{
+    NSString *result = string;
     
-    for (OperationItemActionParameterValue *value in self.possibleValues) {
-        // TBD!!!
+    NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+    
+    for (OperationItemActionParameterValue *value in parameter.possibleValues) {
+        
+        // if possible Value contains param, proceed with parameter 
+        if ([value.content isKindOfClass:[OperationItemActionParameter class]]) {
+            OperationItemActionParameter *possibleParam = value.content;
+            
+            NSUInteger foundIdx = [parameter.parameterValue.operationItemActionParameters indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                if ([possibleParam  isEqual:obj]) {
+                    *stop = YES;
+                    return YES;
+                }
+                return NO;
+            }];
+            
+            if (foundIdx < parameter.parameterValue.operationItemActionParameters.count) {
+                OperationItemActionParameter *param =[parameter.parameterValue.operationItemActionParameters objectAtIndex:foundIdx];
+                result = [param executionCommandWithString:result andParameter:param];
+            }
+        } else {
+            OperationItemActionParameterValue *valueWithContent;
+            
+            // first find "normal" values with content
+            NSUInteger foundIdx = [parameter.parameterValue.operationItemActionParameterValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                if ([value  isEqual:obj]) {
+                    *stop = YES;
+                    return YES;
+                }
+                return NO;
+            }];
+            
+            if (foundIdx < parameter.parameterValue.operationItemActionParameterValues.count) {
+                valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
+                
+                // we should have a "normal" Value (string!)
+                NSString *content = valueWithContent.content;
+                //        XLog(@"adding content :%@", content);
+                
+                if (content) {
+                    // word with spaces > use ""
+                    if ([content componentsSeparatedByString:@" "].count > 1) {
+                        content = [NSString stringWithFormat:@"\"%@\"", content];
+                    }
+                    [tmpArray addObject:content];
+                }
+            }
+        }
+    }
+    
+    if ([tmpArray count] > 0) {
+        result = [NSString stringWithFormat:@"%@=%@", self.name, [tmpArray componentsJoinedByString:@","]];
+    }
+    
+    if (string) {
+        result = [string stringByAppendingFormat:@" %@", result];
     }
     
     return result;
 }
 
 
-- (NSString *)executionCommandWithString:(NSString *)string {
+- (NSString *)executionCommandWithString_old:(NSString *)string {
     NSString *result;
 
     NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
@@ -331,7 +385,7 @@
     }
     
     for (OperationItemActionParameter *param in self.parameterValue.operationItemActionParameters) {
-        result = [param executionCommandWithString:result];
+        result = [param executionCommandWithString_old:result];
     }
     
     if (string) {
@@ -342,7 +396,7 @@
 }
 
 - (NSString *)executionCommand {
-    return [self executionCommandWithString:nil];
+    return [self executionCommandWithString:nil andParameter:self];
 }
 
 - (BOOL)isDisabled {
