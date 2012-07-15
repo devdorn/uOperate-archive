@@ -299,59 +299,69 @@
 
 - (NSString *)executionCommandWithString:(NSString *)string andParameter:(OperationItemActionParameter *)parameter{
     NSString *result = string;
-    
-    NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
-    
-    for (OperationItemActionParameterValue *value in parameter.possibleValues) {
-        
-        // if possible Value contains param, proceed with parameter 
-        if ([value.content isKindOfClass:[OperationItemActionParameter class]]) {
-            OperationItemActionParameter *possibleParam = value.content;
+
+    // if parameter is static list , then we have to check if values still valid.
+    if ([parameter.type isEqualToString:kStaticListParameter]) {
+        for (OperationItemActionParameterValue *value in parameter.possibleValues) {
             
-            NSUInteger foundIdx = [parameter.parameterValue.operationItemActionParameters indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-                if ([possibleParam  isEqual:obj]) {
-                    *stop = YES;
-                    return YES;
-                }
-                return NO;
-            }];
-            
-            if (foundIdx < parameter.parameterValue.operationItemActionParameters.count) {
-                OperationItemActionParameter *param =[parameter.parameterValue.operationItemActionParameters objectAtIndex:foundIdx];
-                result = [param executionCommandWithString:result andParameter:param];
-            }
-        } else {
-            OperationItemActionParameterValue *valueWithContent;
-            
-            // first find "normal" values with content
-            NSUInteger foundIdx = [parameter.parameterValue.operationItemActionParameterValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-                if ([value  isEqual:obj]) {
-                    *stop = YES;
-                    return YES;
-                }
-                return NO;
-            }];
-            
-            if (foundIdx < parameter.parameterValue.operationItemActionParameterValues.count) {
-                valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
+            // if possible Value contains param, proceed with parameter 
+            if ([value.content isKindOfClass:[OperationItemActionParameter class]]) {
+                OperationItemActionParameter *possibleParam = value.content;
                 
-                // we should have a "normal" Value (string!)
-                NSString *content = valueWithContent.content;
-                //        XLog(@"adding content :%@", content);
-                
-                if (content) {
-                    // word with spaces > use ""
-                    if ([content componentsSeparatedByString:@" "].count > 1) {
-                        content = [NSString stringWithFormat:@"\"%@\"", content];
+                NSUInteger foundIdx = [parameter.parameterValue.operationItemActionParameters indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                    if ([possibleParam  isEqual:obj]) {
+                        *stop = YES;
+                        return YES;
                     }
-                    [tmpArray addObject:content];
+                    return NO;
+                }];
+                
+                if (foundIdx < parameter.parameterValue.operationItemActionParameters.count) {
+                    OperationItemActionParameter *param =[parameter.parameterValue.operationItemActionParameters objectAtIndex:foundIdx];
+                    XLog(@"Entering loop with param: %@", param.name);
+                    result = [param executionCommandWithString:result andParameter:param];
+                    XLog(@"with result: %@", result);
+                }
+            } else {
+                OperationItemActionParameterValue *valueWithContent;
+                
+                // first find "normal" values with content
+                NSUInteger foundIdx = [parameter.parameterValue.operationItemActionParameterValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                    if ([value  isEqual:obj]) {
+                        *stop = YES;
+                        return YES;
+                    }
+                    return NO;
+                }];
+                
+                if (foundIdx < parameter.parameterValue.operationItemActionParameterValues.count) {
+                    valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
+                    
+                    // we should have a "normal" Value (string!)
+                    NSString *content = valueWithContent.content;
+
+                    if (content) {
+                        content = [Common stringWithSpacesQuoted:content];
+                        result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
+                    }
                 }
             }
         }
-    }
-    
-    if ([tmpArray count] > 0) {
-        result = [NSString stringWithFormat:@"%@=%@", self.name, [tmpArray componentsJoinedByString:@","]];
+    } else {
+        // Parameter Values are not pre-defined and so, we don't need to check if they are in the list of possible values
+        NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+        for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
+            NSString *content = value.content;
+            if (content) {
+                // word with spaces > use ""
+                content = [Common stringWithSpacesQuoted:content];
+                [tmpArray addObject:content];
+            }
+        }
+        
+        if ([tmpArray count] > 0) {
+            result = [NSString stringWithFormat:@"%@=%@", self.name, [tmpArray componentsJoinedByString:@","]];
+        }
     }
     
     if (string) {
@@ -396,6 +406,7 @@
 }
 
 - (NSString *)executionCommand {
+//    return [self executionCommandWithString_old:nil];
     return [self executionCommandWithString:nil andParameter:self];
 }
 

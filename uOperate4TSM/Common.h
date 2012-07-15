@@ -28,6 +28,7 @@ typedef enum {
 + (NSNumber *)numberWithString:(NSString *)string;
 
 + (BOOL)string:(NSString *)firstString isEqualToString:(NSString *)secondString;
++ (NSString *)stringWithSpacesQuoted:(NSString *)string;
 
 + (BOOL)isIPad;
 

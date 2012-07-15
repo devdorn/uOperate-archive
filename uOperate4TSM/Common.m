@@ -127,6 +127,17 @@
     return ([[firstString lowercaseString] isEqualToString:[secondString lowercaseString]]);
 }
 
++ (NSString *)stringWithSpacesQuoted:(NSString *)string {
+    if (!string) {
+        return nil;
+    }
+    
+    if ([string componentsSeparatedByString:@" "].count > 1) {
+        string = [NSString stringWithFormat:@"\"%@\"", string];
+    }
+    return string;
+}
+
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor) {
     CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();
