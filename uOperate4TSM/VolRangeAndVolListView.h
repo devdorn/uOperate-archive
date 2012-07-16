@@ -11,14 +11,19 @@
 
 #define volRangeAndVolListViewHeight 187.0f
 
-@interface VolRangeAndVolListView : RoundedRectView
+@interface VolRangeAndVolListView : RoundedRectView <UITextFieldDelegate>
 
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
 @property (weak, nonatomic) IBOutlet UISegmentedControl *segmentedControl;
 @property (weak, nonatomic) IBOutlet UITextField *volumesTextField;
 @property (weak, nonatomic) IBOutlet UITextView *infoTextView;
 @property (weak, nonatomic) IBOutlet UIButton *volumesListButton;
-
+@property (nonatomic) BOOL showVolumeSelection;
+@property (nonatomic) BOOL showVolumesListButton;
+@property (nonatomic, copy) NSString *value;
+@property (nonatomic, copy) NSString *volume;
+@property (nonatomic, copy) NSString *volRange;
+@property (nonatomic, copy) NSString *volList;
 
 - (IBAction)changeVolumesRepresentationMode:(id)sender;
 - (IBAction)showVolumesList:(id)sender;

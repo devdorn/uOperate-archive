@@ -27,12 +27,10 @@
     return result;
 }
 
-
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     [self.tableView reloadData];
 }
-
 
 - (void)loadView {
     [super loadView];
@@ -46,6 +44,38 @@
 }
 
 #pragma mark - TableViewHelper
+
+- (void)setCellValueForTableViewCell:(UITableViewCell *)cell withOpertionItemActionParameterValue:(OperationItemActionParameterValue *)possibleValue forParameterType:(NSString *)parameterType{
+    
+    // we have values to select
+    if ([parameterType isEqualToString:kStaticListParameter]) {
+        cell.textLabel.text = [possibleValue content];
+        if ([possibleValue isDefaultValue] && [possibleValue isRequired]) {
+            // TBD underline!
+            // it's not easy!!
+            cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
+        } 
+        // cell has current value?
+        if ([possibleValue isEqual:[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue]]) {
+            [self setSelectedItem:possibleValue];    
+        }
+    }
+    
+    if ([parameterType isEqualToString:kDynamicListParameter]) {
+        cell.textLabel.text = [possibleValue content];
+        // cell has current value?
+        if ([[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] indexOfObject:possibleValue] 
+            < [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] count]) {
+            [[self selectedItems] addObject:possibleValue];    
+        }
+    }
+    
+    if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
+        [self selectCell:cell];
+    } else {
+        [self deselectCell:cell];
+    }
+}
 
 - (BOOL)didUncheckTableViewCellForOperationItemActionParameterValue:(OperationItemActionParameterValue *)paramValue atIndexPath:(NSIndexPath *)indexPath{
     
@@ -77,13 +107,18 @@
     [sectionAwareValues addObject:section0];
     
     NSMutableArray *section1;
-    for (OperationItemActionParameterValue *val in [self dataSourceItems]) {
-        if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
-            if (!section1) {
-                section1 = [[NSMutableArray alloc] init];
-                [sectionAwareValues addObject:section1];
+    for (id val in [self dataSourceItems]) {
+        if ([val isKindOfClass:[OperationItemActionParameterValue class]]) {
+            OperationItemActionParameterValue *paramVal = (OperationItemActionParameterValue *) val;
+            if ([paramVal.content isKindOfClass:[OperationItemActionParameter class]]) {
+                if (!section1) {
+                    section1 = [[NSMutableArray alloc] init];
+                    [sectionAwareValues addObject:section1];
+                }
+                [section1 addObject:paramVal.content];
+            } else {
+                [section0 addObject:paramVal];
             }
-            [section1 addObject:val.content];
         } else {
             [section0 addObject:val];
         }
@@ -91,15 +126,13 @@
     return sectionAwareValues;
 }
 
-
-- (OperationItemActionParameterValue *)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
+- (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionParameterValue *paramValue;
     if (![[self operationItemActionParameter] isManualParameterType]) {
         paramValue = [[[self sectionAwareActionParameterValues] objectAtIndex:indexPath.section] objectAtIndex:indexPath.row];
     }
     return paramValue;
 }
-
 
 - (NSMutableArray *)selectedItems {
     if (!_selectedItems) {
@@ -163,6 +196,14 @@
 }
 
 #pragma mark - TableView Delegates
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    return [self titleForSectionHeader];
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
+    return (section == 0) ? [self titleForSectionFooter] : nil;
+}
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     NSInteger count = [[[self sectionAwareActionParameterValues] objectAtIndex:section] count];

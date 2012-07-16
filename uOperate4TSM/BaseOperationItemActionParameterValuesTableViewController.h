@@ -25,9 +25,10 @@
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (BOOL)didUncheckTableViewCellForOperationItemActionParameterValue:(OperationItemActionParameterValue *)paramValue atIndexPath:(NSIndexPath *)indexPath;
+- (void)setCellValueForTableViewCell:(UITableViewCell *)cell withOpertionItemActionParameterValue:(OperationItemActionParameterValue *)possibleValue forParameterType:(NSString *)parameterType;
 
 - (NSArray *)dataSourceItems; 
-- (OperationItemActionParameterValue *)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath;
+- (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath;
 - (NSMutableArray *)sectionAwareActionParameterValues;
 
 - (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list;

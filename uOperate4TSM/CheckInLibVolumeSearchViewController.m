@@ -13,6 +13,10 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterComplexValue.h"
 
+#define kYes @"Yes"
+#define kNo @"No"
+#define kBulk @"Bulk"
+
 @implementation CheckInLibVolumeSearchViewController
 @synthesize volumesView = _volumesView;
 
@@ -53,19 +57,23 @@
     self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
 }
 
+
+- (NSArray *)dataSourceItems {
+    return [NSArray arrayWithObjects:kYes, kNo, kBulk, nil];
+}
+
 #pragma mark - TableView
 
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-     return [self titleForSectionHeader];
+- (NSString *)titleForSectionFooter {
+    NSString *description = [[self operationItemActionParameter] information];
+    if (!description.length) {
+        description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
+    }
+    return description; 
 }
-
-- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    return [self titleForSectionFooter];
-}
-
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-   return [self.operationItemActionParameter.validPossibleValues count];
+   return [self.dataSourceItems count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -76,14 +84,43 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
     }
     
-    OperationItemActionParameterValue *value = [self.operationItemActionParameter.validPossibleValues objectAtIndex:indexPath.row];
-    cell.textLabel.text = value.content;
+    NSString *possibleValueString  = [self dataSourceItemAtIndexPath:indexPath];
+    NSString *currentValueString = @"";
+    if ([possibleValueString isEqualToString:kYes] || [possibleValueString isEqualToString:kNo]) {
+     
+        // get current Value
+        NSString *content = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
+
+        // Yes VOLRange=100,200
+        if (content) {
+            NSArray *parameterParts = [content componentsSeparatedByString:(@" ")];
+            if (parameterParts.count == 2) {
+                currentValueString = [parameterParts objectAtIndex:0];
+                self.volumesView.value = [parameterParts objectAtIndex:1];
+            }
+        }
+    }
     
+    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:currentValueString andOperationItemActionParameter:self.operationItemActionParameter];
+    
+    // fist get the selcetion
+    // cell has current value?
+    if ([paramValue isEqual:[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue]]) {
+        [self setSelectedItem:paramValue];    
+    }
+
+    cell.textLabel.text = possibleValueString;
+    
+    // YES or BULK?
+    // Now get the values for VOLRange / VOLList
+        
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemActionParameterValue *paramValue = [self.operationItemActionParameter.validPossibleValues objectAtIndex:indexPath.row];
+    NSString *valueString = [self.dataSourceItems objectAtIndex:indexPath.row];
+    
+    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:valueString andOperationItemActionParameter:self.operationItemActionParameter];
 
     // uncheck handling
     if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
@@ -92,7 +129,9 @@
     
     // check handling
     [self selectCellAtIndexPath:indexPath];
+    
     [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
+    
     [self valueChanged];
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES];

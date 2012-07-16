@@ -180,7 +180,7 @@
     }
 }
 
-- (OperationItemActionParameterValue *)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
+- (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
     if (_isSearching) {
         return [[self dataSourceItems] objectAtIndex:indexPath.row];
     } else {
@@ -202,10 +202,6 @@
     }
 
     return headerText;
-}
-
-- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    return (section == 0) ? [self titleForSectionFooter] : nil;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -254,36 +250,9 @@
     cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:nil];        
     
     if (possibleValue) {
-        // we have values to select
-        if ([cellType isEqualToString:kStaticListParameter]) {
-            cell.textLabel.text = [possibleValue content];
-            if ([possibleValue isDefaultValue] && [possibleValue isRequired]) {
-                // TBD underline!
-                // it's not easy!!
-                cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
-            } 
-            // cell has current value?
-            if ([possibleValue isEqual:[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue]]) {
-                [self setSelectedItem:possibleValue];    
-            }
-        }
-        
-        if ([cellType isEqualToString:kDynamicListParameter]) {
-            cell.textLabel.text = [possibleValue content];
-            // cell has current value?
-            if ([[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] indexOfObject:possibleValue] 
-                < [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] count]) {
-                [[self selectedItems] addObject:possibleValue];    
-            }
-        }
-        
-        if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
-            [self selectCell:cell];
-        } else {
-            [self deselectCell:cell];
-        }
+        [self setCellValueForTableViewCell:cell withOpertionItemActionParameterValue:possibleValue forParameterType:self.operationItemActionParameter.type];
     } else {
-        // we have to typ value manual
+        // we have manual typed value
         if ([cellType isEqualToString:kNumericParameter]
             || [cellType isEqualToString:kStringParameter]) {
             FormFieldCell *ffCell = (FormFieldCell *)cell;

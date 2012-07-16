@@ -8,14 +8,24 @@
 
 #import "VolRangeAndVolListView.h"
 
+#define kVolume @"Volume"
+#define kVOLRange @"VOLRange"
+#define kVOLList @"VOLList"
+
 @implementation VolRangeAndVolListView
 @synthesize titleLabel;
 @synthesize segmentedControl;
 @synthesize volumesTextField;
 @synthesize infoTextView;
 @synthesize volumesListButton;
+@synthesize showVolumeSelection = _showVolumeSelection;
+@synthesize showVolumesListButton = _showVolumesListButton;
+@synthesize volume = _volume;
+@synthesize volRange = _volRange;
+@synthesize volList = _volList;
 
 - (id)initWithFrame:(CGRect)frame {
+    // manual nib loading
     NSArray *arrayOfViews = [[NSBundle mainBundle] loadNibNamed:@"VolRangeAndVolListView"
                                                           owner:nil
                                                         options:nil];
@@ -27,17 +37,59 @@
     [newView setFrame:frame];
     
     self = newView;
-    
     return self;
 }
 
-- (void)awakeFromNib {
-    [super awakeFromNib];
-    self.titleLabel.text = NSLocalizedString(@"VOLRange and VOLList", @"Title for VolRangeAndVolListView");
-    self.volumesTextField.placeholder = NSLocalizedString(@"volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
-    self.infoTextView.text = NSLocalizedString(@"VOLRange or VOLList are only available for SEARCH=YES and mutually exclusive.\nFormat for VOLRange: first-vol, lastvol\nFormat for VOLList: vol-1,vol2...", @"Info for VolRangeAndVolListView");
-    
-    [self hideVolumesListButton];
+- (void)setValue:(NSString *)value {
+    // split text
+    // VOLRange=100,200
+    NSArray *parts = [value componentsSeparatedByString:@"="];
+    if (parts.count == 2) {
+       NSString *volumeMode = [parts objectAtIndex:0];
+       self.volumesTextField.text = [parts objectAtIndex:1];
+        NSUInteger selectedIndex = 0;        
+        // can't get the segments arg!!
+        if ([volumeMode isEqualToString:kVolume]) {
+            selectedIndex = (self.showVolumeSelection) ? 0 : UISegmentedControlNoSegment;
+        } else if ([volumeMode isEqualToString:kVOLRange]) {
+            selectedIndex = (self.showVolumeSelection) ? 1 : 0;
+        } else if ([volumeMode isEqualToString:kVOLRange]) {
+            selectedIndex = (self.showVolumeSelection) ? 2 : 1;
+        } else {
+            selectedIndex = UISegmentedControlNoSegment;
+        }
+        
+        self.segmentedControl.selectedSegmentIndex = selectedIndex;
+    }
+}
+
+- (NSString *)value {
+    NSString *result;
+    if (self.volumesTextField.text.length) {
+        result = [NSString stringWithFormat:@"%@=%@", [self volumeModeForSelectedSegment], self.volumesTextField.text];
+    }
+    return result;
+}
+
+- (NSString *)volumeModeForSelectedSegment {
+    NSString *result;
+    switch (self.segmentedControl.selectedSegmentIndex) {
+        case 0: {
+            result = (self.showVolumeSelection) ? kVolume : kVOLRange;
+            break;
+        }
+        case 1: {
+            result = (self.showVolumeSelection) ? kVOLRange : kVOLList;            
+            break;
+        }
+        case 2: {
+            result = kVOLList;
+            break;
+        }
+        default:
+            break;
+    }
+    return result;
 }
 
 - (void)hideVolumesListButton {
@@ -49,12 +101,76 @@
     
 }
 
+- (void)clearValues {
+    self.volume = nil;
+    self.volRange = nil;
+    self.volList = nil;
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    XLog();
+    
+    // TBD > delegate to parent control!
+    
+    NSString *volumeMode = [self volumeModeForSelectedSegment];
+    NSString *value = textField.text;
+    [self clearValues];
+    
+    if ([volumeMode isEqualToString:kVolume]) {
+        self.volume = value;
+    } else if ([volumeMode isEqualToString:kVOLRange]) {
+        self.volRange = value;
+    } else if ([volumeMode isEqualToString:kVOLList]) {
+        self.volList = value;
+    }
+    
+    [self endEditing:YES];
+    
+    return YES;
+}
+
 - (IBAction)changeVolumesRepresentationMode:(id)sender {
     XLog();
+    
+    NSString *volumeMode = [self volumeModeForSelectedSegment];
+    NSString *value;
+    if ([volumeMode isEqualToString:kVolume]) {
+        value = self.volume;
+    } else if ([volumeMode isEqualToString:kVOLRange]) {
+        value = self.volRange;
+    } else if ([volumeMode isEqualToString:kVOLList]) {
+        value = self.volList;
+    }
+    
+    self.volumesTextField.text = value;
 }
 
 - (IBAction)showVolumesList:(id)sender {
     XLog();
+}
+
+- (void)awakeFromNib {
+    [super awakeFromNib];
+    self.titleLabel.text = NSLocalizedString(@"VOLRange and VOLList", @"Title for VolRangeAndVolListView");
+    self.volumesTextField.placeholder = NSLocalizedString(@"volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
+    self.infoTextView.text = NSLocalizedString(@"VOLRange or VOLList are only available for SEARCH=YES and mutually exclusive.\nFormat for VOLRange: first-vol, lastvol\nFormat for VOLList: vol-1,vol2...", @"Info for VolRangeAndVolListView");
+    self.volumesTextField.delegate = self;
+
+    // extended version with listbutton (tbd!)
+    if (!self.showVolumesListButton) {
+        [self hideVolumesListButton];
+    }
+
+    // manual segment handling!!
+    [self.segmentedControl removeAllSegments];
+    NSUInteger index = -1;
+    if (self.showVolumeSelection) {
+        [self.segmentedControl insertSegmentWithTitle:kVolume atIndex:++index animated:NO]; 
+        self.volumesTextField.placeholder = NSLocalizedString(@"volume, volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
+    }
+    [self.segmentedControl insertSegmentWithTitle:kVOLRange atIndex:++index animated:NO];
+    [self.segmentedControl insertSegmentWithTitle:kVOLList atIndex:++index animated:NO];
+    [self.segmentedControl setSelectedSegmentIndex:0];
 }
 
 - (void)dealloc {

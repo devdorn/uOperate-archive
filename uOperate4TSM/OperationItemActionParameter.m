@@ -264,14 +264,14 @@
     return result;
 }
 
-- (void)cleanNilValuesWithParameter:(OperationItemActionParameter *)parameter {
+- (void)cleanNilValuesForParameter:(OperationItemActionParameter *)parameter {
     for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
         if (!value.content) {
             [parameter.parameterValue.operationItemActionParameterValues removeObject:value];
         }
     }
     for (OperationItemActionParameter *param in parameter.parameterValue.operationItemActionParameters) {
-        [parameter cleanNilValuesWithParameter:param];
+        [parameter cleanNilValuesForParameter:param];
         if (!param.parameterValue.operationItemActionParameterValue) {
             [parameter.parameterValue.operationItemActionParameters removeObject:param];
         }
@@ -285,7 +285,7 @@
 
 - (void)saveAsUserDefault {
     //    XLog(@"ParameterName : %@ with key %@", self.name, [self keyForCurrentParameter]);
-    [self cleanNilValuesWithParameter:self];
+    [self cleanNilValuesForParameter:self];
     NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
     [[SettingsStoreUserDefaults sharedStore] 
      setObject:myEncodedObject forKey:[self keyForCurrentParameter]];
@@ -318,9 +318,9 @@
                 
                 if (foundIdx < parameter.parameterValue.operationItemActionParameters.count) {
                     OperationItemActionParameter *param =[parameter.parameterValue.operationItemActionParameters objectAtIndex:foundIdx];
-                    XLog(@"Entering loop with param: %@", param.name);
+//                    XLog(@"Entering loop with param: %@", param.name);
                     result = [param executionCommandWithString:result andParameter:param];
-                    XLog(@"with result: %@", result);
+//                    XLog(@"with result: %@", result);
                 }
             } else {
                 OperationItemActionParameterValue *valueWithContent;

@@ -67,16 +67,16 @@
                     </dict> -->
                     <dict>
                         <key>Name</key>
-                        <string>Test CheckinLVSearch</string>
+                        <string>SEARCH (Test CheckinLVSearch)</string>
                         <key>Type</key>
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
                         <string>CheckInLibVolumeSearchViewController</string>
-                        <key>PossibleValues</key>
+                       <!--  <key>PossibleValues</key>
                         <array>
                             <dict>
                                 <key>Value</key>
-                                <string>Yes</string>
+                                <string>Yes | VOLRange=100-200</string>
                             </dict>
                             <dict>
                                 <key>Value</key>
@@ -89,16 +89,12 @@
                             <dict>
                                 <key>Value</key>
                                 <string>VOLRange</string>
-                                <key>Hidden</key>
-                                <true/>
                             </dict>
                             <dict>
                                 <key>Value</key>
                                 <string>VOLList</string>
-                                <key>Hidden</key>
-                                <true/>
-                            </dict> 
-                        </array>
+                            </dict>
+                        </array>-->
                     </dict>
                    <!-- <dict>
                         <key>Name</key>
