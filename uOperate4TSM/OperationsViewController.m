@@ -31,6 +31,7 @@
 @synthesize actionLogButton = _actionLogButton;
 @synthesize sortButton = _sortButton;
 @synthesize currentOperationItemAction = _currentOperationItemAction;
+@synthesize currentActions;
 
 - (id)init {
     self = [super init];

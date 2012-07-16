@@ -38,9 +38,12 @@
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
-    NSArray *result = [Library operationItemActionsForOperationItems:[self selectedItems] 
-                                                          andVersion:[[self currentServer] version]];
-    return result;
+    if (!self.currentActions) {
+        self.currentActions = [[NSArray alloc] init];
+        self.currentActions = [Library operationItemActionsForOperationItems:[self selectedItems] 
+                                                                andVersion:[[self currentServer] version]];
+    }
+    return self.currentActions;
 } 
 
 #pragma mark - SortViewDelegate
@@ -139,11 +142,13 @@
     [[self selectedItems] removeAllObjects];
     [[self selectedItems] addObject:selectedLibrary];
     
-    NSArray *actions = [self operationItemActionsForSelectedOperationItems];
-    [self enableActionButton:([actions count] > 0)];
-    
     // Update status bar
     [self updateStatusBarItemStatistic];
+
+    // TODO: Async!
+    self.currentActions = nil;
+    self.currentActions = [self operationItemActionsForSelectedOperationItems];
+    [self enableActionButton:([self.currentActions count] > 0)];
 }
 
 @end

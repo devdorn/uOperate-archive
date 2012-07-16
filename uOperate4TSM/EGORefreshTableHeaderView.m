@@ -121,9 +121,9 @@
 
         NSString *lastUpdateText = NSLocalizedString(@"Last Updated:", @"Last Updated label");
 		_lastUpdatedLabel.text = [NSString stringWithFormat: [lastUpdateText stringByAppendingString:@" %@"], [dateFormatter stringFromDate:date]];
-//      BDO 23.05.2012
-//		[[NSUserDefaults standardUserDefaults] setObject:_lastUpdatedLabel.text forKey:@"EGORefreshTableView_LastRefresh"];
-//		[[NSUserDefaults standardUserDefaults] synchronize];
+
+		[[NSUserDefaults standardUserDefaults] setObject:_lastUpdatedLabel.text forKey:@"EGORefreshTableView_LastRefresh"];
+		[[NSUserDefaults standardUserDefaults] synchronize];
 		
 	} else {
 		

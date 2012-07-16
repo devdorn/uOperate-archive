@@ -36,8 +36,12 @@
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
-    return [Drive operationItemActionsForOperationItems:[self selectedItems] 
-                                             andVersion:[[self currentServer] version]];
+    if (!self.currentActions) {
+        self.currentActions = [[NSArray alloc] init];
+        self.currentActions = [Drive operationItemActionsForOperationItems:[self selectedItems] 
+                                                     andVersion:[[self currentServer] version]];
+    }
+    return self.currentActions;
 } 
 
 #pragma mark - SortViewDelegate
@@ -140,9 +144,11 @@
     
     // Update status bar
     [self updateStatusBarItemStatistic];
-    
-    NSArray *actions = [self operationItemActionsForSelectedOperationItems];
-    [self enableActionButton:([actions count] > 0)];
+
+    // TODO: Async!
+    self.currentActions = nil;
+    self.currentActions = [self operationItemActionsForSelectedOperationItems];
+    [self enableActionButton:([self.currentActions count] > 0)];
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
