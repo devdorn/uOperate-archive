@@ -45,7 +45,7 @@
 #pragma mark - UITextFieldDelegate Functions
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldTableViewCellDelegate)]) {
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]) {
         return [self.delegate formFieldShouldReturnWithText:self.value];
     }
     return YES;

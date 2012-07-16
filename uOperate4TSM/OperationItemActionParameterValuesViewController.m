@@ -10,15 +10,15 @@
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
 #import "OperationItemActionParameter.h"
-#import "FormFieldTableViewCell.h"
-#import "BaseCustomTableCell.h"
+#import "FormFieldCell.h"
+#import "BaseCustomCell.h"
 #import "OperationsStore.h"
 #import "Server.h"
 
 #import "OperationItemActionParametersViewController.h"
 
 #define kEmptyResult @"EmptyResult"
-#define kFormFieldTableViewIdentifier @"FormFieldTableViewCell"
+#define kFormFieldTableViewIdentifier @"FormFieldCell"
 
 @implementation OperationItemActionParameterValuesViewController
 @synthesize tableView = _tableView;
@@ -56,7 +56,7 @@
     [self.tableView reloadData];
 }
 
-#pragma mark - FormFieldTableViewCellDelegate
+#pragma mark - FormFieldCellDelegate
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text {
 //    XLog();
     
@@ -92,7 +92,12 @@
     }
     
     [[self view] endEditing:YES];
-    [[self navigationController] popViewControllerAnimated:YES];
+    
+    // only for number cell go back after input(?)
+    if ([self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
+        [[self navigationController] popViewControllerAnimated:YES];
+    }
+
     return YES;
 }
 
@@ -194,11 +199,11 @@
         || [identifier isEqualToString:kStringParameter]) {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldTableViewIdentifier];
         if (!cell) {
-            UINib *nib = [UINib nibWithNibName:@"FormFieldTableViewCell" bundle:nil];
+            UINib *nib = [UINib nibWithNibName:@"FormFieldCell" bundle:nil];
             [[self tableView] registerNib:nib forCellReuseIdentifier:kFormFieldTableViewIdentifier];
             cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldTableViewIdentifier];
         }
-        FormFieldTableViewCell *ffCell = (FormFieldTableViewCell *)cell;
+        FormFieldCell *ffCell = (FormFieldCell *)cell;
         ffCell.delegate = self;
         ffCell.validationExpression = self.operationItemActionParameter.validationExpression;
         if ([identifier isEqualToString:kNumericParameter]) {
@@ -221,10 +226,10 @@
         UINib *nib = [UINib nibWithNibName:customCellName bundle:nil];
         [[self tableView] registerNib:nib forCellReuseIdentifier:customCellName];
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
-// TBD!!!        
-//        if ([cell isKindOfClass:[FormFieldTableViewCell class]]) {
-//            <FormFieldTableViewCellDelegate> cell.delegate = self;
-//        }
+        if ([cell isKindOfClass:[BaseFormFieldCell class]]) {
+            ((BaseFormFieldCell *) cell).delegate = self;
+            ((BaseFormFieldCell *) cell).validationExpression = self.operationItemActionParameter.validationExpression;
+        }
     } else {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
     }
@@ -343,7 +348,7 @@
     // Custom cell!!
     if (possibleValue.customCellName.length) {
         cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:possibleValue.customCellName];
-        [(BaseCustomTableCell *)cell setRawValue:[[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content]];
+        [(BaseCustomCell *)cell setRawValue:[[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content]];
         return cell;
     }
 
@@ -383,7 +388,7 @@
         // we have to typ value manual
         if ([cellType isEqualToString:kNumericParameter]
             || [cellType isEqualToString:kStringParameter]) {
-            FormFieldTableViewCell *ffCell = (FormFieldTableViewCell *)cell;
+            FormFieldCell *ffCell = (FormFieldCell *)cell;
             [ffCell setRawValue:[[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content]];
         }
     }

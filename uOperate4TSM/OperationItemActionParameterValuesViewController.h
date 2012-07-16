@@ -8,11 +8,11 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseOperationItemActionParameterValuesViewController.h"
-#import "FormFieldTableViewCellDelegate.h"
+#import "FormFieldCellDelegate.h"
 
 @class OperationItemActionParameterValue;
 
-@interface OperationItemActionParameterValuesViewController : BaseOperationItemActionParameterValuesViewController <UITableViewDataSource, UITableViewDelegate, FormFieldTableViewCellDelegate, UISearchBarDelegate> {
+@interface OperationItemActionParameterValuesViewController : BaseOperationItemActionParameterValuesViewController <UITableViewDataSource, UITableViewDelegate, FormFieldCellDelegate, UISearchBarDelegate> {
 
     BOOL _isSearching;
     NSMutableArray *_filteredItems;
