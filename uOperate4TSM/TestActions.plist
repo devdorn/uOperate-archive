@@ -96,7 +96,7 @@
                             </dict>
                         </array>-->
                     </dict>
-                   <!-- <dict>
+                    <dict>
                         <key>Name</key>
                         <string>LABELSource</string>
                         <key>Type</key>
@@ -111,14 +111,14 @@
                                 <key>Value</key>
                                 <string>Prompt</string>
                             </dict>
-                            <dict>
+                           <!-- <dict>
                                 <key>Value</key>
                                 <string>VOLList</string>
                                 <key>CustomCellName</key>
                                 <string>VolListTextFieldCell</string>
-                            </dict>
+                            </dict>-->
                         </array>
-                    </dict>-->
+                    </dict>
                     
                     <!--<dict>
                         <key>Name</key>

@@ -85,9 +85,12 @@
     }
     
     NSString *possibleValueString  = [self dataSourceItemAtIndexPath:indexPath];
-    NSString *currentValueString = @"";
+
+    NSString *currentValueString = possibleValueString;
     if ([possibleValueString isEqualToString:kYes] || [possibleValueString isEqualToString:kNo]) {
-     
+        // YES or BULK?
+        // get the values for VOLRange / VOLList
+
         // get current Value
         NSString *content = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
 
@@ -103,16 +106,18 @@
     
     OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:currentValueString andOperationItemActionParameter:self.operationItemActionParameter];
     
-    // fist get the selcetion
+    // fist get the selection
     // cell has current value?
     if ([paramValue isEqual:[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue]]) {
-        [self setSelectedItem:paramValue];    
+        [self setSelectedItem:paramValue];  
+        if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {
+            [self selectCell:cell];
+        } else {
+            [self deselectCell:cell];
+        }
     }
 
     cell.textLabel.text = possibleValueString;
-    
-    // YES or BULK?
-    // Now get the values for VOLRange / VOLList
         
     return cell;
 }
@@ -126,12 +131,10 @@
     if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
         return;
     }    
-    
+
     // check handling
     [self selectCellAtIndexPath:indexPath];
-    
     [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
-    
     [self valueChanged];
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES];

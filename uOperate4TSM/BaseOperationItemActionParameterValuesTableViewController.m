@@ -142,12 +142,8 @@
 }
 
 - (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem {
-    if (![self selectedItems]) {
-        [self setSelectedItems:[NSMutableArray arrayWithObject:selectedItem]];
-    } else {
-        [[self selectedItems] removeAllObjects];
-        [[self selectedItems] addObject:selectedItem];
-    }
+     [[self selectedItems] removeAllObjects];
+     [[self selectedItems] addObject:selectedItem];
 }
 
 - (OperationItemActionParameterValue *)selectedItem {
