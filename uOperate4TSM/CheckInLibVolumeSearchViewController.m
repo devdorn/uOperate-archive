@@ -132,9 +132,18 @@
         return;
     }    
 
-    // check handling
+    // add value
     [self selectCellAtIndexPath:indexPath];
+    
+    // TODO: format string!
+    if (([paramValue.content isEqualToString:kYes] || [paramValue.content isEqualToString:kNo])
+        && self.volumesView.value.length > 0) {
+        paramValue.content = [NSString stringWithFormat:@"%@ %@", valueString, self.volumesView.value];
+    }
+    
     [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
+    
+    [[self selectedItems] addObject:paramValue];    
     [self valueChanged];
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES];

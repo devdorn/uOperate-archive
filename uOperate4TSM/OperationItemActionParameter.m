@@ -341,7 +341,7 @@
                     NSString *content = valueWithContent.content;
 
                     if (content) {
-                        content = [Common stringWithSpacesQuoted:content];
+                        content = content;
                         result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
                     }
                 }
@@ -353,8 +353,7 @@
         for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
             NSString *content = value.content;
             if (content) {
-                // word with spaces > use ""
-                content = [Common stringWithSpacesQuoted:content];
+                content = content;
                 [tmpArray addObject:content];
             }
         }
