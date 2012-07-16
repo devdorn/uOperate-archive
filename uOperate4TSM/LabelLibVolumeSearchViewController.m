@@ -12,9 +12,7 @@
 #import "VolRangeAndVolListView.h"
 
 @implementation LabelLibVolumeSearchViewController
-
 @synthesize volumesView = _volumesView;
-@synthesize tableView = _tableView;
 
 // TODO: Tastatur überdeckt Eingabe Feld beim iPhone!!
 

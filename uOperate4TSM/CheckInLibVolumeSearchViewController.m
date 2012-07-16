@@ -10,9 +10,10 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 #import "VolRangeAndVolListView.h"
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterComplexValue.h"
 
 @implementation CheckInLibVolumeSearchViewController
-@synthesize tableView = _tableView;
 @synthesize volumesView = _volumesView;
 
 // TODO: Tastatur überdeckt Eingabe Feld beim iPhone!!
@@ -34,38 +35,19 @@
         margin = 30.0f;
     }
 
-//    CGFloat sizeRatio = 0.55f;
     CGFloat tableHeight = 240.0f;
     if (!Common.isIPad) {
-//        sizeRatio = 0.60f;
         tableHeight = 250.0f;
     }
 
-    //CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, roundf(self.contentView.frame.size.height * sizeRatio));
     CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, tableHeight);
-    XLog(@"tableFrame :%@", NSStringFromCGRect(tableFrame));
-    
-//    CGRect volumesFrame = CGRectMake(margin, tableFrame.size.height, 
-//                                     self.contentView.frame.size.width - margin * 2, 
-//                                     self.contentView.frame.size.height - tableFrame.size.height);
+    self.tableView.frame = tableFrame;
 
     CGRect volumesFrame = CGRectMake(margin, tableFrame.size.height, 
                                      self.contentView.frame.size.width - margin * 2, 
                                      volRangeAndVolListViewHeight);
 
-    
-    self.tableView = [[UITableView alloc] initWithFrame:tableFrame style:UITableViewStyleGrouped];
-    self.tableView.delegate = self;
-    self.tableView.dataSource = self;
-    self.tableView.backgroundColor = [UIColor clearColor];
-    
-   [[self contentView] addSubview:self.tableView];
-
     self.volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
-    
-//    self.volumesView.backgroundColor = [UIColor greenColor];
-//    self.sectionView.backgroundColor = [UIColor yellowColor];
-//    self.contentView.backgroundColor = [UIColor blueColor];
     
     [self.contentView addSubview:self.volumesView];
     self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
@@ -100,4 +82,19 @@
     return cell;
 }
 
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    OperationItemActionParameterValue *paramValue = [self.operationItemActionParameter.validPossibleValues objectAtIndex:indexPath.row];
+
+    // uncheck handling
+    if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
+        return;
+    }    
+    
+    // check handling
+    [self selectCellAtIndexPath:indexPath];
+    [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
+    [self valueChanged];
+    
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+}
 @end

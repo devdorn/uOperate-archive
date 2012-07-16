@@ -1,0 +1,185 @@
+//
+//  BaseOperationItemActionParameterValuesTableViewController.m
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 16.07.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import "BaseOperationItemActionParameterValuesTableViewController.h"
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameterComplexValue.h"
+#import "BaseUOperateModel.h"
+
+@implementation BaseOperationItemActionParameterValuesTableViewController
+@synthesize selectedItems = _selectedItems;
+@synthesize tableView = _tableView;
+
+- (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list {
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    
+    for (id<BaseUOperateModel> item in list) {
+        OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:[item title] andOperationItemActionParameter:self.operationItemActionParameter];
+        
+        [result addObject:value];
+    }
+    return result;
+}
+
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [self.tableView reloadData];
+}
+
+
+- (void)loadView {
+    [super loadView];
+    
+    self.tableView = [[UITableView alloc] initWithFrame:self.contentView.frame style:UITableViewStyleGrouped];
+    self.tableView.delegate = self;
+    self.tableView.dataSource = self;
+    self.tableView.backgroundColor = [UIColor clearColor];
+    
+    [[self contentView] addSubview:self.tableView];
+}
+
+#pragma mark - TableViewHelper
+
+- (BOOL)didUncheckTableViewCellForOperationItemActionParameterValue:(OperationItemActionParameterValue *)paramValue atIndexPath:(NSIndexPath *)indexPath{
+    
+    BOOL isRequired = [[self operationItemActionParameter] isRequired];
+
+    // uncheck handling
+    if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {
+        // is already selected, don't deselect to 0
+        if (!(isRequired && [[self selectedItems] count] < 2)) {
+            [[self selectedItems] removeObject:paramValue];
+            [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] removeObject:paramValue];
+            [self deselectCell:[self.tableView cellForRowAtIndexPath:indexPath]];
+            [self valueChanged];
+        }
+        [self.tableView deselectRowAtIndexPath:indexPath animated:YES];
+        return YES;
+    }
+
+    return NO;
+}
+
+- (NSArray *)dataSourceItems {
+    return [[self operationItemActionParameter] validPossibleValues];
+}
+
+- (NSMutableArray *)sectionAwareActionParameterValues {
+    NSMutableArray *sectionAwareValues = [[NSMutableArray alloc] init];
+    NSMutableArray *section0 = [[NSMutableArray alloc] init];
+    [sectionAwareValues addObject:section0];
+    
+    NSMutableArray *section1;
+    for (OperationItemActionParameterValue *val in [self dataSourceItems]) {
+        if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
+            if (!section1) {
+                section1 = [[NSMutableArray alloc] init];
+                [sectionAwareValues addObject:section1];
+            }
+            [section1 addObject:val.content];
+        } else {
+            [section0 addObject:val];
+        }
+    }
+    return sectionAwareValues;
+}
+
+
+- (OperationItemActionParameterValue *)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
+    OperationItemActionParameterValue *paramValue;
+    if (![[self operationItemActionParameter] isManualParameterType]) {
+        paramValue = [[[self sectionAwareActionParameterValues] objectAtIndex:indexPath.section] objectAtIndex:indexPath.row];
+    }
+    return paramValue;
+}
+
+
+- (NSMutableArray *)selectedItems {
+    if (!_selectedItems) {
+        _selectedItems = [[NSMutableArray alloc] init];
+    }
+    return _selectedItems;
+}
+
+- (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem {
+    if (![self selectedItems]) {
+        [self setSelectedItems:[NSMutableArray arrayWithObject:selectedItem]];
+    } else {
+        [[self selectedItems] removeAllObjects];
+        [[self selectedItems] addObject:selectedItem];
+    }
+}
+
+- (OperationItemActionParameterValue *)selectedItem {
+    if (![self selectedItems] || [[self selectedItems] count] == 0) {
+        return nil;
+    }
+    return [[self selectedItems] objectAtIndex:0];
+}
+
+- (void)selectCell:(UITableViewCell *)cell {
+	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
+	[[cell textLabel] setTextColor:SELECTED_CELL_LABEL_COLOR];
+}
+
+- (void)deselectCell:(UITableViewCell *)cell {
+	[cell setAccessoryType:UITableViewCellAccessoryNone];
+	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
+}
+
+- (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
+    [self selectCellAtIndexPath:indexPath];
+    [self deselectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
+}
+
+- (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
+    NSIndexPath *oldPath = [NSIndexPath indexPathForRow:
+                            [[self dataSourceItems] indexOfObject:[self selectedItem]] inSection:0];
+    
+    [self deselectCell:[[self tableView] cellForRowAtIndexPath:oldPath]];
+    [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
+    [self setSelectedItem:[self dataSourceItemAtIndexPath:indexPath]];
+}
+
+- (NSString *)titleForSectionHeader {
+    return NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
+}
+
+- (NSString *)titleForSectionFooter {
+    NSString *description = [[self operationItemActionParameter] information];
+    if (!description.length 
+        && !self.operationItemActionParameter.isRequired 
+        && [[[self operationItemActionParameter] validPossibleValues] count] > 1) {
+        description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
+    }
+    return description; 
+}
+
+#pragma mark - TableView Delegates
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    NSInteger count = [[[self sectionAwareActionParameterValues] objectAtIndex:section] count];
+    
+    // in case we have complex value manual input with(!) aditional Parameter
+    if ([[self operationItemActionParameter] isManualParameterType]) {
+        count++;
+    }
+    return count;
+}
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    return [[self sectionAwareActionParameterValues] count];
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return nil;
+}
+
+@end

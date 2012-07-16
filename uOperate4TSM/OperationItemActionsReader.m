@@ -357,8 +357,8 @@
         }
         case OperationItemTypeLibrary: {
            // DEBUG!!!!
-            plistName = @"TestActions";
-            //plistName = @"LibraryActions";
+            //plistName = @"TestActions";
+            plistName = @"LibraryActions";
             break;
         }
         default:

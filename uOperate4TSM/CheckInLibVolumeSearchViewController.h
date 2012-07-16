@@ -7,13 +7,12 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "BaseOperationItemActionParameterValuesViewController.h"
+#import "BaseOperationItemActionParameterValuesTableViewController.h"
 
 @class VolRangeAndVolListView;
 
-@interface CheckInLibVolumeSearchViewController : BaseOperationItemActionParameterValuesViewController <UITableViewDataSource, UITableViewDelegate>
+@interface CheckInLibVolumeSearchViewController : BaseOperationItemActionParameterValuesTableViewController
 
-@property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) VolRangeAndVolListView *volumesView;
 
 @end

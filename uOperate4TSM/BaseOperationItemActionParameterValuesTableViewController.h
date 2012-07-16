@@ -1,0 +1,37 @@
+//
+//  BaseOperationItemActionParameterValuesTableViewController.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 16.07.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+#import "BaseOperationItemActionParameterValuesViewController.h"
+
+@class OperationItemActionParameterValue;
+
+@interface BaseOperationItemActionParameterValuesTableViewController : BaseOperationItemActionParameterValuesViewController<UITableViewDataSource, UITableViewDelegate>
+
+@property (nonatomic, strong) NSMutableArray *selectedItems;
+@property (nonatomic, strong) UITableView *tableView;
+
+- (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem; 
+- (NSIndexPath *)selectedItem;
+
+- (NSMutableArray *)selectedItems;
+- (void)selectCell:(UITableViewCell *)cell;
+- (void)deselectCell:(UITableViewCell *)cell;
+- (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
+- (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
+- (BOOL)didUncheckTableViewCellForOperationItemActionParameterValue:(OperationItemActionParameterValue *)paramValue atIndexPath:(NSIndexPath *)indexPath;
+
+- (NSArray *)dataSourceItems; 
+- (OperationItemActionParameterValue *)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath;
+- (NSMutableArray *)sectionAwareActionParameterValues;
+
+- (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list;
+- (NSString *)titleForSectionHeader;
+- (NSString *)titleForSectionFooter;
+
+@end

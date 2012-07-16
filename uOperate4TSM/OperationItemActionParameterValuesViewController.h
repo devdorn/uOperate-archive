@@ -7,22 +7,16 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BaseOperationItemActionParameterValuesViewController.h"
+#import "BaseOperationItemActionParameterValuesTableViewController.h"
 #import "FormFieldCellDelegate.h"
 
 @class OperationItemActionParameterValue;
 
-@interface OperationItemActionParameterValuesViewController : BaseOperationItemActionParameterValuesViewController <UITableViewDataSource, UITableViewDelegate, FormFieldCellDelegate, UISearchBarDelegate> {
+@interface OperationItemActionParameterValuesViewController : BaseOperationItemActionParameterValuesTableViewController < FormFieldCellDelegate, UISearchBarDelegate> {
 
     BOOL _isSearching;
     NSMutableArray *_filteredItems;
     BOOL _hasNoResults;
 }
-
-@property (nonatomic, strong) NSMutableArray *selectedItems;
-@property (nonatomic, strong) UITableView *tableView;
-
-- (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem; 
-- (NSIndexPath *)selectedItem;
 
 @end

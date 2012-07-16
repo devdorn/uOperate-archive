@@ -120,6 +120,7 @@
 		01ED0B24156E36CD0066214D /* SettingsListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B23156E36CD0066214D /* SettingsListViewController.m */; };
 		01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01FF5A1815B2F32F00D6C318 /* TestActions.plist */; };
 		01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */; };
+		01FF5A2015B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1F15B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -305,6 +306,8 @@
 		01FF5A1815B2F32F00D6C318 /* TestActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TestActions.plist; sourceTree = "<group>"; };
 		01FF5A1B15B401BF00D6C318 /* BaseFormFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseFormFieldCell.h; sourceTree = "<group>"; };
 		01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseFormFieldCell.m; sourceTree = "<group>"; };
+		01FF5A1E15B4141300D6C318 /* BaseOperationItemActionParameterValuesTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseOperationItemActionParameterValuesTableViewController.h; sourceTree = "<group>"; };
+		01FF5A1F15B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseOperationItemActionParameterValuesTableViewController.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -717,6 +720,8 @@
 				01E40C0C15A765A800ADD71B /* CheckInLibVolumeSearchViewController.m */,
 				01BE59CC15AACCF100B20B9A /* LabelLibVolumeSearchViewController.h */,
 				01BE59C415AABF2C00B20B9A /* LabelLibVolumeSearchViewController.m */,
+				01FF5A1E15B4141300D6C318 /* BaseOperationItemActionParameterValuesTableViewController.h */,
+				01FF5A1F15B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m */,
 				01E40C0215A6E1B400ADD71B /* BaseOperationItemActionParameterValuesViewController.h */,
 				01E40C0315A6E1B500ADD71B /* BaseOperationItemActionParameterValuesViewController.m */,
 			);
@@ -920,6 +925,7 @@
 				01A3B3A315AB294D005735C5 /* VolListTextFieldCell.m in Sources */,
 				01B8611615ADB2810016A101 /* OperationItemActionParameterComplexValue.m in Sources */,
 				01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */,
+				01FF5A2015B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

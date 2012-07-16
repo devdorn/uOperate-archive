@@ -18,7 +18,7 @@
 				<string>some explanation</string>
 				<key>Parameters</key>
 				<array>
-                    <dict>
+<!--                    <dict>
                         <key>Type</key>
                         <string>StaticListParameter</string>
                         <key>Name</key>
@@ -64,7 +64,7 @@
                         <string>volume_name</string>
                         <key>SaveParameterValuesForOperationItems</key>
                          <true/>
-                    </dict>
+                    </dict> -->
                     <dict>
                         <key>Name</key>
                         <string>Test CheckinLVSearch</string>
@@ -100,7 +100,7 @@
                             </dict> 
                         </array>
                     </dict>
-                    <dict>
+                   <!-- <dict>
                         <key>Name</key>
                         <string>LABELSource</string>
                         <key>Type</key>
@@ -122,9 +122,9 @@
                                 <string>VolListTextFieldCell</string>
                             </dict>
                         </array>
-                    </dict>
+                    </dict>-->
                     
-                    <dict>
+                    <!--<dict>
                         <key>Name</key>
                         <string>RECursiv</string>
                         <key>Type</key>
@@ -141,11 +141,10 @@
                             </dict>
                             <dict>
                                 <key>Value</key>
-                                <string>VOLList1</string>
+                                <string></string>
                                 <key>CustomCellName</key>
                                 <string>VolListTextFieldCell</string>
                             </dict>
-                            <!-- recursive call -->
                             <dict>
                                 <key>Value</key>
                                 <dict>
@@ -206,7 +205,6 @@
                                     </array>
                                 </dict>
                             </dict>
-                            <!-- another recursiv call -->
                             <dict>
                                 <key>Value</key>
                                 <dict>
@@ -248,7 +246,7 @@
                                 </dict>
                             </dict>
                         </array>
-                    </dict>
+                    </dict>-->
                 </array> 
 			</dict>
 		</array>

@@ -8,8 +8,6 @@
 
 #import "BaseOperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameter.h"
-#import "OperationItemActionParameterValue.h"
-#import "BaseUOperateModel.h"
 #import "OperationItemActionParameterComplexValue.h"
 
 @implementation BaseOperationItemActionParameterValuesViewController
@@ -49,18 +47,6 @@
     
     [self setInfoContent];
 }
-
-- (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list {
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-    
-    for (id<BaseUOperateModel> item in list) {
-        OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:[item title] andOperationItemActionParameter:self.operationItemActionParameter];
-        
-        [result addObject:value];
-    }
-    return result;
-}
-
 
 - (void)setInfoContent {
     OperationItemActionParameter *param = [self operationItemActionParameter];
@@ -105,21 +91,6 @@
     }
 }
 
-#pragma mark - TableViewHelper
-
-- (NSString *)titleForSectionHeader {
-    return NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
-}
-
-- (NSString *)titleForSectionFooter {
-    NSString *description = [[self operationItemActionParameter] information];
-    if (!description.length 
-        && !self.operationItemActionParameter.isRequired 
-        && [[[self operationItemActionParameter] validPossibleValues] count] > 1) {
-        description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
-    }
-    return description; 
-}
 
 -(void)dealloc {
     self.delegate = nil;

@@ -21,19 +21,6 @@
 #define kFormFieldTableViewIdentifier @"FormFieldCell"
 
 @implementation OperationItemActionParameterValuesViewController
-@synthesize tableView = _tableView;
-@synthesize selectedItems = _selectedItems;
-
-- (void)loadView {
-    [super loadView];
-    
-    self.tableView = [[UITableView alloc] initWithFrame:self.contentView.frame style:UITableViewStyleGrouped];
-    self.tableView.delegate = self;
-    self.tableView.dataSource = self;
-    self.tableView.backgroundColor = [UIColor clearColor];
-    
-    [[self contentView] addSubview:self.tableView];
-}
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -49,11 +36,6 @@
         searchBar.delegate = self;
         self.tableView.tableHeaderView = searchBar;
     }
-}
-
-- (void)viewWillAppear:(BOOL)animated {
-    [super viewWillAppear:animated];
-    [self.tableView reloadData];
 }
 
 #pragma mark - FormFieldCellDelegate
@@ -145,53 +127,6 @@
 
 #pragma mark - Table Helper
 
-- (NSMutableArray *)selectedItems {
-    if (!_selectedItems) {
-        _selectedItems = [[NSMutableArray alloc] init];
-    }
-    return _selectedItems;
-}
-
-- (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem {
-    if (![self selectedItems]) {
-        [self setSelectedItems:[NSMutableArray arrayWithObject:selectedItem]];
-    } else {
-        [[self selectedItems] removeAllObjects];
-        [[self selectedItems] addObject:selectedItem];
-    }
-}
-
-- (OperationItemActionParameterValue *)selectedItem {
-    if (![self selectedItems] || [[self selectedItems] count] == 0) {
-        return nil;
-    }
-    return [[self selectedItems] objectAtIndex:0];
-}
-
-- (void)selectCell:(UITableViewCell *)cell {
-	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:SELECTED_CELL_LABEL_COLOR];
-}
-
-- (void)deselectCell:(UITableViewCell *)cell {
-	[cell setAccessoryType:UITableViewCellAccessoryNone];
-	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
-}
-
-- (void)deSelectCellAtIndexPath:(NSIndexPath *)indexPath { 
-    [self selectCellAtIndexPath:indexPath];
-    [self deselectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
-}
-
-- (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
-    NSIndexPath *oldPath = [NSIndexPath indexPathForRow:
-                            [[self dataSourceItems] indexOfObject:[self selectedItem]] inSection:0];
-    
-    [self deselectCell:[[self tableView] cellForRowAtIndexPath:oldPath]];
-    [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
-    [self setSelectedItem:[self dataSourceItemAtIndexPath:indexPath]];
-}
-
 - (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString *)identifier andCustomCellName:(NSString *)customCellName {
     UITableViewCell *cell; 
     
@@ -241,42 +176,16 @@
     if (_isSearching) {
         return _filteredItems;
     } else {
-        return [[self operationItemActionParameter] validPossibleValues];
+        return [super dataSourceItems];
     }
-}
-
-- (NSMutableArray *)sectionAwareActionParameterValues {
-    NSMutableArray *sectionAwareValues = [[NSMutableArray alloc] init];
-    NSMutableArray *section0 = [[NSMutableArray alloc] init];
-    [sectionAwareValues addObject:section0];
-
-    NSMutableArray *section1;
-    for (OperationItemActionParameterValue *val in [self dataSourceItems]) {
-        if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
-            if (!section1) {
-                section1 = [[NSMutableArray alloc] init];
-                [sectionAwareValues addObject:section1];
-            }
-            [section1 addObject:val.content];
-        } else {
-            [section0 addObject:val];
-        }
-    }
-    return sectionAwareValues;
 }
 
 - (OperationItemActionParameterValue *)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemActionParameterValue *paramValue;
-
     if (_isSearching) {
-        paramValue = [[self dataSourceItems] objectAtIndex:indexPath.row];
+        return [[self dataSourceItems] objectAtIndex:indexPath.row];
     } else {
-        if (![[self operationItemActionParameter] isManualParameterType]) {
-            paramValue = [[[self sectionAwareActionParameterValues] objectAtIndex:indexPath.section] objectAtIndex:indexPath.row];
-        }
+        return [super dataSourceItemAtIndexPath:indexPath];
     }
-
-    return paramValue;
 }
 
 #pragma mark - TableViewDelegate
@@ -299,19 +208,8 @@
     return (section == 0) ? [self titleForSectionFooter] : nil;
 }
 
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    NSInteger sections = [[self sectionAwareActionParameterValues] count];
-//    XLog(@"sections = %d", sections);
-    return sections;
-}
-
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSInteger count = [[[self sectionAwareActionParameterValues] objectAtIndex:section] count];
-   
-    // in case we have complex value manual input with(!) aditional Parameter
-    if ([[self operationItemActionParameter] isManualParameterType]) {
-        count++;
-    }
+    NSInteger count = [super tableView:tableView numberOfRowsInSection:section];
 
     if (count == 0) {
         count = 1;
@@ -433,24 +331,14 @@
 
     // default behavior
     OperationItemActionParameterValue *paramValue = currentItem;
-
-    BOOL isRequired = [[self operationItemActionParameter] isRequired];
-    NSString *type = [[self operationItemActionParameter] type];
     
     // uncheck handling
-    if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {
-        // is already selected, don't deselect to 0
-        if (!(isRequired && [[self selectedItems] count] < 2)) {
-            [[self selectedItems] removeObject:paramValue];
-            [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] removeObject:paramValue];
-            [self deselectCell:[tableView cellForRowAtIndexPath:indexPath]];
-            [self valueChanged];
-        }
-        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
         return;
-    }
+    }    
     
     // check handling
+    NSString *type = [[self operationItemActionParameter] type];
     if ([type isEqualToString:kStaticListParameter]) {
         // single select static list
         [self selectCellAtIndexPath:indexPath];
