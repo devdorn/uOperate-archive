@@ -170,8 +170,10 @@
 
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
     NSIndexPath *oldPath = [NSIndexPath indexPathForRow:
-                            [[self sectionAwareActionParameterValues] indexOfObject:[self selectedItem]] inSection:0];
-    
+                            [[[self sectionAwareActionParameterValues] objectAtIndex:0] 
+                             indexOfObject:[self selectedItem]] 
+                                              inSection:0];
+
     [self deselectCell:[[self tableView] cellForRowAtIndexPath:oldPath]];
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
     [self setSelectedItem:[self dataSourceItemAtIndexPath:indexPath]];
