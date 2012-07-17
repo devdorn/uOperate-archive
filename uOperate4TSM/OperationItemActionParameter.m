@@ -47,10 +47,10 @@
         _disabled = NO;
         _hidden = NO;
         _saveParameterValuesForOperationItems = YES;
-        _parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
     }
     return self;
 }
+
 
 #pragma mark NSCopying 
 
@@ -136,8 +136,7 @@
     }
     
     //no space lowercase
-    result = [[[result stringByAppendingFormat:@"%@%@",action.name, self.name] lowercaseString] 
-              stringByReplacingOccurrencesOfString:@" " withString:@""];
+    result = [Common stringWithOutSpaces : [[result stringByAppendingFormat:@"%@%@", action.name, self.name] lowercaseString]];
     
     //    XLog(@"Key = %@", result);
     return result;
@@ -166,6 +165,10 @@
 }
 
 - (OperationItemActionParameterComplexValue *)parameterValue {
+    if (!_parameterValue) {
+        _parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
+    }
+    
     if (self.saveParameterValuesForOperationItems 
         && !(_parameterValue.operationItemActionParameters && _parameterValue.operationItemActionParameterValues)) {
         OperationItemActionParameter *defrostedParam = [self loadFromUserDefault];

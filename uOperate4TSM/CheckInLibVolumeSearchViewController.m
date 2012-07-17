@@ -57,6 +57,19 @@
     self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
 }
 
+-(void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    //last cleaning stuff
+
+    NSArray *parameterParts = [self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content componentsSeparatedByString:(@" ")];
+    // if only one part, it must be NO, otherwhise we have no valid value and can delete ist
+    if (parameterParts.count == 1 
+        && [parameterParts objectAtIndex:0] != kNo) {
+        self.operationItemActionParameter.parameterValue = nil;
+        [self valueChanged];
+    }
+}
+
 - (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView 
           shouldReturnWithText:(NSString *)text {
     
@@ -86,13 +99,15 @@
 - (void)setCurrentValueWithPossibleValue:(OperationItemActionParameterValue *)possibleValue {
     // create a new container for our formatted value
     OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:possibleValue.operationItemActionParameter];
-    
+
     // format string to special format. We need to save more then one value here
     if (([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk])
         && self.volumesView.value.length > 0) {
-        
+        self.volumesView.enabled = YES;
         // set new formatted content!
         paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
+    } else {    
+        self.volumesView.enabled = NO;
     }
     
     [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
@@ -120,28 +135,36 @@
     
     OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
 
-    NSString *currentValueString;
+    NSString *comparableValue;
     
-    if ([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk]) {
-        // YES or BULK? 
-        // get the values for VOLRange / VOLList out of the special formatted value string
+    // get current Value
+    NSString *content = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
 
-        // get current Value
-        NSString *content = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
+    if (content) {
+        if ([content isEqualToString:kNo]) {
+            comparableValue = kNo;
+        } else if ([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk]) {
+            // YES or BULK? 
+            // get the values for VOLRange / VOLList out of the special formatted value string
 
-        // check and seperate value with special formatted string
-        // eg. "Yes VOLRange=100,200"
-        if (content) {
+            // check and seperate value with special formatted string
+            // eg. "Yes VOLRange=100,200"
             NSArray *parameterParts = [content componentsSeparatedByString:(@" ")];
             if (parameterParts.count == 2) {
-                currentValueString = [parameterParts objectAtIndex:0];
+                comparableValue = [parameterParts objectAtIndex:0];
                 self.volumesView.value = [parameterParts objectAtIndex:1];
             }
         }
     }
     
+    if (comparableValue == kNo) {
+        self.volumesView.enabled = NO;
+    } else {
+        self.volumesView.enabled = YES;
+    }
+    
     // cell has current value?
-    if ([possibleValue.content isEqualToString:currentValueString]) {
+    if ([possibleValue.content isEqualToString:comparableValue]) {
         [self setSelectedItem:possibleValue];  
         if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
             [self selectCell:cell];
@@ -159,8 +182,11 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionParameterValue *possibleValue = [self.dataSourceItems objectAtIndex:indexPath.row];
 
+     self.volumesView.enabled = YES;
+
     // uncheck handling
     if ([self didUncheckTableViewCellForOperationItemActionParameterValue:possibleValue atIndexPath:indexPath]) {
+        [self setCurrentValueWithPossibleValue:nil];        
         return;
     }    
 

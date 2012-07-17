@@ -24,6 +24,7 @@
 @synthesize volRange = _volRange;
 @synthesize volList = _volList;
 @synthesize delegate = _delegate;
+@synthesize enabled = _enabled;
 
 - (id)initWithFrame:(CGRect)frame {
     // manual nib loading
@@ -41,13 +42,26 @@
     return self;
 }
 
+- (void)setEnabled:(BOOL)enabled {
+    self.titleLabel.enabled = enabled;
+    self.segmentedControl.enabled = enabled;
+    self.volumesTextField.enabled = enabled;
+    self.volumesListButton.enabled = enabled;
+}
+
 - (void)setValue:(NSString *)value {
+    if (!value) {
+        self.segmentedControl.selectedSegmentIndex = 0;
+        self.volumesTextField.text = nil;
+        return;
+    }
+
     // split text
-    // VOLRange=100,200
+    // e.g. VOLRange=100,200
     NSArray *parts = [value componentsSeparatedByString:@"="];
     if (parts.count == 2) {
        NSString *volumeMode = [parts objectAtIndex:0];
-       self.volumesTextField.text = [parts objectAtIndex:1];
+        self.volumesTextField.text = [Common stringWithOutSpaces:[parts objectAtIndex:1]];
         NSUInteger selectedIndex = 0;        
         // can't get the segments arg!!
         if ([volumeMode isEqualToString:kVolume]) {
@@ -69,7 +83,7 @@
     if (self.volumesTextField.text.length) {
         result = [NSString stringWithFormat:@"%@=%@", [self volumeModeForSelectedSegment], self.volumesTextField.text];
     }
-    return result;
+    return [Common stringWithOutSpaces:result];
 }
 
 - (NSString *)volumeModeForSelectedSegment {

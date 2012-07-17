@@ -31,6 +31,8 @@
 @property (nonatomic, copy) NSString *volRange;
 @property (nonatomic, copy) NSString *volList;
 @property (nonatomic, weak) id <VolRangeAndVolListViewDelegate> delegate;
+@property (nonatomic, getter = isEnabled) BOOL enabled;
+
 
 - (IBAction)changeVolumesRepresentationMode:(id)sender;
 - (IBAction)showVolumesList:(id)sender;

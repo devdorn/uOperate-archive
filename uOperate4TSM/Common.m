@@ -60,8 +60,7 @@
 }
 
 
-+ (UIImage *)convertImageToGrayScale:(UIImage *)image
-{
++ (UIImage *)convertImageToGrayScale:(UIImage *)image {
     // Create image rectangle with current image width/height
     CGRect imageRect = CGRectMake(0, 0, image.size.width, image.size.height);
     
@@ -136,6 +135,12 @@
         string = [NSString stringWithFormat:@"\"%@\"", string];
     }
     return string;
+}
+
++ (NSString *)stringWithOutSpaces:(NSString *)string {
+    NSString *trimmedString = [string
+                           stringByReplacingOccurrencesOfString:@" " withString:@""];
+    return trimmedString;
 }
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
