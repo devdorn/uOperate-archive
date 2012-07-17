@@ -17,7 +17,9 @@
 - (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *) volRangeAndVolListView shouldReturnWithText:(NSString *)text;
 @end
 
-@interface VolRangeAndVolListView : RoundedRectView <UITextFieldDelegate>
+@interface VolRangeAndVolListView : RoundedRectView <UITextFieldDelegate> {
+    UIColor *_cellBackgroundColor;
+}
 
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
 @property (weak, nonatomic) IBOutlet UISegmentedControl *segmentedControl;

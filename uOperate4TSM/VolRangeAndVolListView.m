@@ -144,6 +144,45 @@
     return YES;
 }
 
+
+- (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
+    BOOL valid;
+
+    // TBD > NO characters
+    
+    if (string.length == 0) {
+        valid = NO;
+    } else {
+        
+// TBD : Regex for "string,string" and "string, string,..."
+        
+//        NSString *mode = [self volumeModeForSelectedSegment];
+//        NSString *newString = [self.volumesTextField.text stringByReplacingCharactersInRange:range withString:string];
+//        
+//        if ([mode isEqualToString:kVOLRange]) {
+//            valid =  ([newString componentsSeparatedByString:@","].count == 2);
+//        } else if ([mode isEqualToString:kVOLList]) {
+//            valid =  ([newString componentsSeparatedByString:@","].count >= 2);            
+//        } else {
+//            // ?? must be volume
+//            valid =  YES;
+//        }
+        
+    }
+    
+    // TBD: better validation error display
+    
+    if (valid) {
+        self.backgroundColor = _cellBackgroundColor;  
+    } else {
+        self.backgroundColor = [UIColor redColor];
+    }
+    
+    return YES;
+}
+
+
+
 - (IBAction)changeVolumesRepresentationMode:(id)sender {
     XLog();
     
@@ -166,11 +205,14 @@
 
 - (void)awakeFromNib {
     [super awakeFromNib];
+    
+     _cellBackgroundColor = self.backgroundColor;
+    
     self.titleLabel.text = NSLocalizedString(@"VOLRange and VOLList", @"Title for VolRangeAndVolListView");
     self.volumesTextField.placeholder = NSLocalizedString(@"volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
     self.infoTextView.text = NSLocalizedString(@"VOLRange or VOLList are only available for SEARCH=YES and mutually exclusive.\nFormat for VOLRange: first-vol, lastvol\nFormat for VOLList: vol-1,vol2...", @"Info for VolRangeAndVolListView");
     self.volumesTextField.delegate = self;
-
+    
     // extended version with listbutton (tbd!)
     if (!self.showVolumesListButton) {
         [self hideVolumesListButton];

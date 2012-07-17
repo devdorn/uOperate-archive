@@ -65,14 +65,13 @@
     // if only one part, it must be NO, otherwhise we have no valid value and can delete ist
     if (parameterParts.count == 1 
         && [parameterParts objectAtIndex:0] != kNo) {
-        self.operationItemActionParameter.parameterValue = nil;
+        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
         [self valueChanged];
     }
 }
 
 - (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView 
           shouldReturnWithText:(NSString *)text {
-    
     if (self.selectedItem) {
         [self setCurrentValueWithPossibleValue:self.selectedItem];
         [self.view endEditing:YES];
@@ -80,7 +79,6 @@
     }
     
     // validation?
-
     return NO;
 }
 
@@ -103,12 +101,11 @@
     // format string to special format. We need to save more then one value here
     if (([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk])
         && self.volumesView.value.length > 0) {
-        self.volumesView.enabled = YES;
         // set new formatted content!
         paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
-    } else {    
-        self.volumesView.enabled = NO;
-    }
+    } 
+
+    self.volumesView.enabled = ![possibleValue.content isEqualToString:kNo];
     
     [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
     [self valueChanged];
@@ -157,11 +154,7 @@
         }
     }
     
-    if (comparableValue == kNo) {
-        self.volumesView.enabled = NO;
-    } else {
-        self.volumesView.enabled = YES;
-    }
+    self.volumesView.enabled = ![comparableValue isEqualToString:kNo];
     
     // cell has current value?
     if ([possibleValue.content isEqualToString:comparableValue]) {
