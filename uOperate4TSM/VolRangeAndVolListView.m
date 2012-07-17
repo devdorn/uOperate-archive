@@ -23,6 +23,7 @@
 @synthesize volume = _volume;
 @synthesize volRange = _volRange;
 @synthesize volList = _volList;
+@synthesize delegate = _delegate;
 
 - (id)initWithFrame:(CGRect)frame {
     // manual nib loading
@@ -108,9 +109,7 @@
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    XLog();
-    
-    // TBD > delegate to parent control!
+//    XLog();
     
     NSString *volumeMode = [self volumeModeForSelectedSegment];
     NSString *value = textField.text;
@@ -124,7 +123,9 @@
         self.volList = value;
     }
     
-    [self endEditing:YES];
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(VolRangeAndVolListViewDelegate) ]) {
+       return [self.delegate VolRangeAndVolListView:self shouldReturnWithText:value];
+    }
     
     return YES;
 }
@@ -179,5 +180,6 @@
     self.volumesTextField = nil;
     self.infoTextView = nil;
     self.volumesListButton = nil;
+    self.delegate = nil;
 }
 @end

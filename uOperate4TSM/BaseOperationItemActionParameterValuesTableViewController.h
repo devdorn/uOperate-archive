@@ -17,7 +17,7 @@
 @property (nonatomic, strong) UITableView *tableView;
 
 - (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem; 
-- (NSIndexPath *)selectedItem;
+- (OperationItemActionParameterValue *)selectedItem;
 
 - (NSMutableArray *)selectedItems;
 - (void)selectCell:(UITableViewCell *)cell;

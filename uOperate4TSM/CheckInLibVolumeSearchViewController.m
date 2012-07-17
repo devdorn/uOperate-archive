@@ -9,7 +9,6 @@
 #import "CheckInLibVolumeSearchViewController.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
-#import "VolRangeAndVolListView.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterComplexValue.h"
 
@@ -52,9 +51,24 @@
                                      volRangeAndVolListViewHeight);
 
     self.volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
+    self.volumesView.delegate = self;
     
     [self.contentView addSubview:self.volumesView];
     self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
+}
+
+- (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView 
+          shouldReturnWithText:(NSString *)text {
+    
+    if (self.selectedItem) {
+        [self setCurrentValueWithPossibleValue:self.selectedItem];
+        [self.view endEditing:YES];
+        return YES;
+    }
+    
+    // validation?
+
+    return NO;
 }
 
 - (OperationItemActionParameterValue *)preparedOperationItemActionValueWithContent:(NSString *)content {
@@ -68,6 +82,23 @@
             [self preparedOperationItemActionValueWithContent:kBulk],
             nil];
 }
+
+- (void)setCurrentValueWithPossibleValue:(OperationItemActionParameterValue *)possibleValue {
+    // create a new container for our formatted value
+    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:possibleValue.operationItemActionParameter];
+    
+    // format string to special format. We need to save more then one value here
+    if (([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk])
+        && self.volumesView.value.length > 0) {
+        
+        // set new formatted content!
+        paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
+    }
+    
+    [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
+    [self valueChanged];
+}
+
 
 #pragma mark - TableView
 
@@ -124,6 +155,7 @@
     return cell;
 }
 
+
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionParameterValue *possibleValue = [self.dataSourceItems objectAtIndex:indexPath.row];
 
@@ -132,20 +164,8 @@
         return;
     }    
 
-    // create a new container for our formatted value
-    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:possibleValue.operationItemActionParameter];
-    
-    // format string to special format. We need to save more then one value here
-    if (([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk])
-        && self.volumesView.value.length > 0) {
-        
-        // set new formatted content!
-        paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
-    }
-    
     [self selectCellAtIndexPath:indexPath];
-    [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
-    [self valueChanged];
+    [self setCurrentValueWithPossibleValue:possibleValue];
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }

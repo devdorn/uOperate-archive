@@ -11,6 +11,12 @@
 
 #define volRangeAndVolListViewHeight 187.0f
 
+@class VolRangeAndVolListView;
+
+@protocol VolRangeAndVolListViewDelegate <NSObject>
+- (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *) volRangeAndVolListView shouldReturnWithText:(NSString *)text;
+@end
+
 @interface VolRangeAndVolListView : RoundedRectView <UITextFieldDelegate>
 
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
@@ -24,6 +30,7 @@
 @property (nonatomic, copy) NSString *volume;
 @property (nonatomic, copy) NSString *volRange;
 @property (nonatomic, copy) NSString *volList;
+@property (nonatomic, weak) id <VolRangeAndVolListViewDelegate> delegate;
 
 - (IBAction)changeVolumesRepresentationMode:(id)sender;
 - (IBAction)showVolumesList:(id)sender;

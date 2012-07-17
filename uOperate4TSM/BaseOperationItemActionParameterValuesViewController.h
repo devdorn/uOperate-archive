@@ -13,11 +13,8 @@
 @class BaseOperationItemActionParameterValuesViewController;
 
 @protocol OperationItemActionParameterValuesViewControllerDelegate <NSObject>
-
 - (void)valueChangedForOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
-
 @end
-
 
 @interface BaseOperationItemActionParameterValuesViewController : ViewWithInfoSectionViewController<OperationItemActionParameterValuesViewControllerDelegate>
 
