@@ -71,7 +71,7 @@
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate 
 
 - (void)valueChangedForOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
-    XLog();
+//    XLog();
 //    XLog(@"Current Parameter = %@ SubParameter = %@ ", self.operationItemActionParameter.name, operationItemActionParameter.name);
 
     if (operationItemActionParameter.parameterValue.operationItemActionParameterValue) {

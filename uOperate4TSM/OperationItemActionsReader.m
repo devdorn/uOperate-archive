@@ -352,13 +352,13 @@
     
     switch (type) {
         case OperationItemTypeDrive:{
-            plistName = @"DriveActions";
+            // DEBUG!!!!
+            plistName = @"TestActions";
+//            plistName = @"DriveActions";
             break;
         }
         case OperationItemTypeLibrary: {
-           // DEBUG!!!!
-            plistName = @"TestActions";
-            //plistName = @"LibraryActions";
+            plistName = @"LibraryActions";
             break;
         }
         default:

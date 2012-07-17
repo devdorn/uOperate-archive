@@ -18,7 +18,7 @@
 				<string>some explanation</string>
 				<key>Parameters</key>
 				<array>
-<!--                    <dict>
+                    <dict>
                         <key>Type</key>
                         <string>StaticListParameter</string>
                         <key>Name</key>
@@ -64,7 +64,7 @@
                         <string>volume_name</string>
                         <key>SaveParameterValuesForOperationItems</key>
                          <true/>
-                    </dict> -->
+                    </dict>
                     <dict>
                         <key>Name</key>
                         <string>SEARCH (Test CheckinLVSearch)</string>
@@ -72,29 +72,6 @@
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
                         <string>CheckInLibVolumeSearchViewController</string>
-                       <!--  <key>PossibleValues</key>
-                        <array>
-                            <dict>
-                                <key>Value</key>
-                                <string>Yes | VOLRange=100-200</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>No</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>Bulk</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>VOLRange</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>VOLList</string>
-                            </dict>
-                        </array>-->
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -111,16 +88,16 @@
                                 <key>Value</key>
                                 <string>Prompt</string>
                             </dict>
-                           <!-- <dict>
+                            <dict>
                                 <key>Value</key>
                                 <string>VOLList</string>
                                 <key>CustomCellName</key>
                                 <string>VolListTextFieldCell</string>
-                            </dict>-->
+                            </dict>
                         </array>
                     </dict>
                     
-                    <!--<dict>
+                    <dict>
                         <key>Name</key>
                         <string>RECursiv</string>
                         <key>Type</key>
@@ -242,7 +219,7 @@
                                 </dict>
                             </dict>
                         </array>
-                    </dict>-->
+                    </dict>
                 </array> 
 			</dict>
 		</array>

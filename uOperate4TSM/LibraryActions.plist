@@ -19,8 +19,6 @@
 						<string>StaticListParameter</string>
 						<key>Name</key>
 						<string>CHECKLabel</string>
-                        <key>SaveParameterValuesForOperationItems</key>
-						<true/>
 						<key>PossibleValues</key>
 						<array>
 							<dict>
@@ -38,8 +36,6 @@
 						<string>StaticListParameter</string>
 						<key>Name</key>
 						<string>REFRESHstate</string>
-                        <key>SaveParameterValuesForOperationItems</key>
-						<true/>
                         <key>VersionRange</key>
 						<array>
 							<string>6.3</string>
@@ -81,39 +77,12 @@
                         <string>volume_name</string>
                     </dict>
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
-                        <string>Search</string>
-                        <key>SaveParameterValuesForOperationItems</key>
-                        <true/>
-                        <key>PossibleValues</key>
-                        <array>
-                            <dict>
-                                <key>Value</key>
-                                <string>No</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>Yes</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>Bulk</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>VOLRange</string>
-                                <key>Hidden</key>
-                                <true/>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>VOLList</string>
-                                <key>Hidden</key>
-                                <true/>
-                            </dict> 
-                        </array>
+                        <string>SEARCH</string>
+                        <key>Type</key>
+                        <string>CustomControlParameter</string>
+                        <key>CustomValuesControllerName</key>
+                        <string>CheckInLibVolumeSearchViewController</string>
                     </dict>
                 </array>
             </dict>
@@ -125,8 +94,6 @@
                         <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>STATus</string>
-                        <key>SaveParameterValuesForOperationItems</key>
-                        <true/>
                         <key>Required</key>
                         <true/>
                         <key>PossibleValues</key>
@@ -158,8 +125,6 @@
                         <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>CHECKLabel</string>
-                        <key>SaveParameterValuesForOperationItems</key>
-                        <true/>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
@@ -188,8 +153,6 @@
                         <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>DEVType</string>
-                        <key>SaveParameterValuesForOperationItems</key>
-                        <true/>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
@@ -212,8 +175,6 @@
                         <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>SWAP</string>
-                        <key>SaveParameterValuesForOperationItems</key>
-                        <true/>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
@@ -232,8 +193,6 @@
                         <string>NumericParameter</string>
                         <key>Name</key>
                         <string>WAITTime</string>
-                        <key>SaveParameterValuesForOperationItems</key>
-						<true/>
                         <key>Description</key>
                         <string>0-9999</string>
                         <key>ValidationExpression</key>
@@ -244,8 +203,6 @@
                         <string>NumericParameter</string>
                         <key>Name</key>
                         <string>CLEanings</string>
-                        <key>SaveParameterValuesForOperationItems</key>
-						<true/>
                         <key>Description</key>
                         <string>0-9999</string>
                         <key>ValidationExpression</key>
