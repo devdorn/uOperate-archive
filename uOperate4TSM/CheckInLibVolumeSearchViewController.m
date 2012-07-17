@@ -57,9 +57,16 @@
     self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
 }
 
+- (OperationItemActionParameterValue *)preparedOperationItemActionValueWithContent:(NSString *)content {
+    return [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:content andOperationItemActionParameter:self.operationItemActionParameter];
+}
 
 - (NSArray *)dataSourceItems {
-    return [NSArray arrayWithObjects:kYes, kNo, kBulk, nil];
+    return [NSArray arrayWithObjects:
+            [self preparedOperationItemActionValueWithContent:kYes],
+            [self preparedOperationItemActionValueWithContent:kNo],
+            [self preparedOperationItemActionValueWithContent:kBulk],
+            nil];
 }
 
 #pragma mark - TableView
@@ -72,10 +79,6 @@
     return description; 
 }
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-   return [self.dataSourceItems count];
-}
-
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     NSString *identifier = @"cell";
     UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
@@ -84,17 +87,19 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
     }
     
-    NSString *possibleValueString  = [self dataSourceItemAtIndexPath:indexPath];
+    OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
 
-    NSString *currentValueString = possibleValueString;
-    if ([possibleValueString isEqualToString:kYes] || [possibleValueString isEqualToString:kNo]) {
-        // YES or BULK?
-        // get the values for VOLRange / VOLList
+    NSString *currentValueString;
+    
+    if ([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk]) {
+        // YES or BULK? 
+        // get the values for VOLRange / VOLList out of the special formatted value string
 
         // get current Value
         NSString *content = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
 
-        // Yes VOLRange=100,200
+        // check and seperate value with special formatted string
+        // eg. "Yes VOLRange=100,200"
         if (content) {
             NSArray *parameterParts = [content componentsSeparatedByString:(@" ")];
             if (parameterParts.count == 2) {
@@ -104,46 +109,42 @@
         }
     }
     
-    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:currentValueString andOperationItemActionParameter:self.operationItemActionParameter];
-    
-    // fist get the selection
     // cell has current value?
-    if ([paramValue isEqual:[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue]]) {
-        [self setSelectedItem:paramValue];  
-        if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {
+    if ([possibleValue.content isEqualToString:currentValueString]) {
+        [self setSelectedItem:possibleValue];  
+        if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
             [self selectCell:cell];
         } else {
             [self deselectCell:cell];
         }
     }
 
-    cell.textLabel.text = possibleValueString;
+    cell.textLabel.text = possibleValue.content;
         
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    NSString *valueString = [self.dataSourceItems objectAtIndex:indexPath.row];
-    
-    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:valueString andOperationItemActionParameter:self.operationItemActionParameter];
+    OperationItemActionParameterValue *possibleValue = [self.dataSourceItems objectAtIndex:indexPath.row];
 
     // uncheck handling
-    if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
+    if ([self didUncheckTableViewCellForOperationItemActionParameterValue:possibleValue atIndexPath:indexPath]) {
         return;
     }    
 
-    // add value
-    [self selectCellAtIndexPath:indexPath];
+    // create a new container for our formatted value
+    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:possibleValue.operationItemActionParameter];
     
-    // TODO: format string!
-    if (([paramValue.content isEqualToString:kYes] || [paramValue.content isEqualToString:kNo])
+    // format string to special format. We need to save more then one value here
+    if (([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk])
         && self.volumesView.value.length > 0) {
-        paramValue.content = [NSString stringWithFormat:@"%@ %@", valueString, self.volumesView.value];
+        
+        // set new formatted content!
+        paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
     }
     
+    [self selectCellAtIndexPath:indexPath];
     [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
-    
-    [[self selectedItems] addObject:paramValue];    
     [self valueChanged];
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES];

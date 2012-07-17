@@ -81,9 +81,6 @@
     
     BOOL isRequired = [[self operationItemActionParameter] isRequired];
 
-    XLog(@"[self selectedItems] count = %d", [[self selectedItems] count]);
-    XLog(@"[[self selectedItems] indexOfObject:paramValue] = %d", [[self selectedItems] indexOfObject:paramValue]);
-    
     // uncheck handling
     if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {
         // is already selected, don't deselect to 0
@@ -173,7 +170,7 @@
 
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
     NSIndexPath *oldPath = [NSIndexPath indexPathForRow:
-                            [[self dataSourceItems] indexOfObject:[self selectedItem]] inSection:0];
+                            [[self sectionAwareActionParameterValues] indexOfObject:[self selectedItem]] inSection:0];
     
     [self deselectCell:[[self tableView] cellForRowAtIndexPath:oldPath]];
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
