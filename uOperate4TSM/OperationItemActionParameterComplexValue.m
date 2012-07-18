@@ -63,6 +63,18 @@
     return nil;
 }
 
+- (NSString *)description {
+    NSString *result = @"\nValues = ";
+    
+    for (OperationItemActionParameterValue *val in self.operationItemActionParameterValues) {
+        result = [result stringByAppendingFormat:@"\nOperationItemActionParameterValue = %@\n", val];
+    }
 
+    for (OperationItemActionParameter *param in self.operationItemActionParameters) {
+        result = [result stringByAppendingFormat:@"\nOperationItemActionParameter = %@\n", param];
+    }
+    
+    return result;
+}
 
 @end

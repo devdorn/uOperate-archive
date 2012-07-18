@@ -28,8 +28,18 @@
     [self setInfoContent];
 }
 
-- (void)viewDidDisappear:(BOOL)animated {
-	[super viewDidDisappear:animated];
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    //last cleaning stuff
+  
+//    XLog(@"current parameter : %@", self.operationItemActionParameter.name);
+//    
+    // if we don't have a value, than we can't have values for sub parameters also!
+    if (!self.operationItemActionParameter.parameterValue.operationItemActionParameterValue) {
+        XLog(@"cleaning %d parameters, because, we don't have a current value for %@", self.operationItemActionParameter.parameterValue.operationItemActionParameters.count, self.operationItemActionParameter.name);
+        [self valueChanged];
+    }
+    
     [[self view] endEditing:YES];
 }
 
@@ -42,7 +52,7 @@
 
     if (self.delegate 
         && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
-        [self.delegate valueChangedForOperationItemActionParameter: self.operationItemActionParameter]; 
+        [self.delegate valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter: self.operationItemActionParameter]; 
     }
     
     [self setInfoContent];
@@ -70,10 +80,9 @@
 
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate 
 
-- (void)valueChangedForOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
-//    XLog();
-//    XLog(@"Current Parameter = %@ SubParameter = %@ ", self.operationItemActionParameter.name, operationItemActionParameter.name);
-
+- (void)valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
+//    XLog(@"parent parameter = %@ current sub parameter = %@ ", self.operationItemActionParameter.name, operationItemActionParameter.name);
+    
     if (operationItemActionParameter.parameterValue.operationItemActionParameterValue) {
         if (!self.operationItemActionParameter.parameterValue.operationItemActionParameters) {
             self.operationItemActionParameter.parameterValue.operationItemActionParameters = [[NSMutableArray alloc] initWithObjects:operationItemActionParameter, nil];
@@ -82,15 +91,12 @@
                 [self.operationItemActionParameter.parameterValue.operationItemActionParameters addObject:operationItemActionParameter];               
             }
         }
-//        XLog(@"added new Parameter=%@", operationItemActionParameter.name);
     } else {
         if (self.operationItemActionParameter.parameterValue.operationItemActionParameters) {
-            [self.operationItemActionParameter.parameterValue.operationItemActionParameters removeObject:operationItemActionParameter];
-//         XLog(@"removed new Parameter=%@", operationItemActionParameter.name);
+            self.operationItemActionParameter.parameterValue.operationItemActionParameters = nil;
         }
     }
 }
-
 
 -(void)dealloc {
     self.delegate = nil;

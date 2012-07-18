@@ -57,16 +57,18 @@
     self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
 }
 
--(void)viewWillDisappear:(BOOL)animated {
+- (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
     //last cleaning stuff
 
-    NSArray *parameterParts = [self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content componentsSeparatedByString:(@" ")];
-    // if only one part, it must be NO, otherwhise we have no valid value and can delete ist
-    if (parameterParts.count == 1 
-        && [parameterParts objectAtIndex:0] != kNo) {
-        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
-        [self valueChanged];
+    if (self.operationItemActionParameter.parameterValue.operationItemActionParameterValue) {
+        NSArray *parameterParts = [self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content componentsSeparatedByString:(@" ")];
+        // if only one part, it must be NO, otherwhise we have no valid value and can delete ist
+        if (parameterParts.count == 1 
+            && [parameterParts objectAtIndex:0] != kNo) {
+            self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
+            [self valueChanged];
+        }
     }
 }
 
@@ -95,6 +97,11 @@
 }
 
 - (void)setCurrentValueWithPossibleValue:(OperationItemActionParameterValue *)possibleValue {
+    if (!possibleValue) {
+        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
+        return;
+    }
+    
     // create a new container for our formatted value
     OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:possibleValue.operationItemActionParameter];
 
@@ -106,8 +113,8 @@
     } 
 
     self.volumesView.enabled = ![possibleValue.content isEqualToString:kNo];
-    
-    [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
+
+    self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramValue;
     [self valueChanged];
 }
 
@@ -171,9 +178,8 @@
     return cell;
 }
 
-
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemActionParameterValue *possibleValue = [self.dataSourceItems objectAtIndex:indexPath.row];
+    OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
 
      self.volumesView.enabled = YES;
 

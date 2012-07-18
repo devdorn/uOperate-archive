@@ -117,14 +117,13 @@
 
 - (void)parameterValueChanged:(NSNotification *)notification {
     OperationItemActionParameter *parameter =  [[notification userInfo] objectForKey:kOperationItemActionParameter];
-    XLog();
     
-    for (OperationItemActionParameterValue *val in parameter.validPossibleValues) {
-//        XLog(@"possible Value content= %@", val.content);
+    for (OperationItemActionParameter *param in parameter.parameterValue.operationItemActionParameters) {
+//        XLog(@"parameter = %@", parameter.name);
     }
     
     for (OperationItemActionParameterValue *val in parameter.parameterValue.operationItemActionParameterValues) {
-//        XLog(@"parameter.parameterValues content= %@", val.content);
+//        XLog(@"parameterValues content= %@", val.content);
     }
     
     [self validateParameters];
@@ -180,7 +179,9 @@
         cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValues] count] > 0 
         ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[[parameter parameterValue] operationItemActionParameterValues] objectAtIndex:0] content]]
         : NOTSET_STRING; 
-    } else if ([[[parameter parameterValue] operationItemActionParameters] count] > 0) {
+    // Parameter with values and "sub parameters"
+    } else if ([[[parameter parameterValue] operationItemActionParameterValue] content]
+               && [[[parameter parameterValue] operationItemActionParameters] count] > 0) {
         cell.detailTextLabel.text = @"...";
     } else {
         cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValue] content] ?: NOTSET_STRING;

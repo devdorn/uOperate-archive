@@ -145,8 +145,8 @@
 - (OperationItemActionParameter *)operationItemActionParameterWithValue:(OperationItemActionParameter *)param {
     OperationItemActionParameter *result;
     
-    // if we find the parameter in the saved values, chosse this one
-    NSUInteger foundIdx = [_parameterValue.operationItemActionParameters 
+    // if we find the parameter in the saved values, choose this one
+    NSUInteger foundIdx = [self.parameterValue.operationItemActionParameters 
                            indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
         if ([param  isEqual:obj]) {
             *stop = YES;
@@ -160,7 +160,7 @@
     } else {
         result = param;
     }
-    
+
     return result;
 }
 
