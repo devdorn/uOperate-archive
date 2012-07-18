@@ -116,6 +116,8 @@
 }
 
 - (void)parameterValueChanged:(NSNotification *)notification {
+//    XLog();
+    
     OperationItemActionParameter *parameter =  [[notification userInfo] objectForKey:kOperationItemActionParameter];
     
     for (OperationItemActionParameter *param in parameter.parameterValue.operationItemActionParameters) {

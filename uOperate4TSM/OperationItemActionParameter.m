@@ -144,6 +144,11 @@
 
 - (OperationItemActionParameter *)operationItemActionParameterWithValue:(OperationItemActionParameter *)param {
     OperationItemActionParameter *result;
+  
+    // no value, no cookies
+    if (!param.parameterValue) {
+        return param;
+    }
     
     // if we find the parameter in the saved values, choose this one
     NSUInteger foundIdx = [self.parameterValue.operationItemActionParameters 
@@ -158,6 +163,7 @@
     if (foundIdx < self.parameterValue.operationItemActionParameters.count) {
         result = [self.parameterValue.operationItemActionParameters objectAtIndex:foundIdx];
     } else {
+        param.parameterValue = nil;
         result = param;
     }
 
@@ -167,17 +173,17 @@
 - (OperationItemActionParameterComplexValue *)parameterValue {
     if (!_parameterValue) {
         _parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
-    }
-    
-    if (self.saveParameterValuesForOperationItems 
-        && !(_parameterValue.operationItemActionParameters && _parameterValue.operationItemActionParameterValues)) {
-        OperationItemActionParameter *defrostedParam = [self loadFromUserDefault];
-        if (defrostedParam) {
-            defrostedParam.possibleValues = self.possibleValues;
-            return [self parameterValueWithDefrostedParameter:defrostedParam];    
+        
+        if (self.saveParameterValuesForOperationItems 
+            && !(_parameterValue.operationItemActionParameters && _parameterValue.operationItemActionParameterValues)) {
+            OperationItemActionParameter *defrostedParam = [self loadFromUserDefault];
+            if (defrostedParam) {
+                defrostedParam.possibleValues = self.possibleValues;
+                return [self parameterValueWithDefrostedParameter:defrostedParam];    
+            }
         }
     }
-    
+        
     return _parameterValue;
 }
 
@@ -268,16 +274,8 @@
 }
 
 - (void)cleanNilValuesForParameter:(OperationItemActionParameter *)parameter {
-    for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
-        if (!value.content) {
-            [parameter.parameterValue.operationItemActionParameterValues removeObject:value];
-        }
-    }
-    for (OperationItemActionParameter *param in parameter.parameterValue.operationItemActionParameters) {
-        [parameter cleanNilValuesForParameter:param];
-        if (!param.parameterValue.operationItemActionParameterValue) {
-            [parameter.parameterValue.operationItemActionParameters removeObject:param];
-        }
+    if (!parameter.parameterValue.operationItemActionParameterValue) {
+        parameter.parameterValue.operationItemActionParameters = nil;
     }
 }
 
@@ -440,11 +438,6 @@
 }
 
 
-- (NSString *)description {
-    return [NSString stringWithFormat:@"\nName:%@\nValues:%d\nSubParameterValues:%d\n", self.name, [self.parameterValue.operationItemActionParameterValues count], [self.parameterValue.operationItemActionParameters count]];
-}
-
-
 #pragma mark -
 
 - (BOOL)isEqual:(id)object {
@@ -460,5 +453,8 @@
     return result;
 }
 
+- (NSString *)description {
+    return [NSString stringWithFormat:@"\nName:%@\nValues:%d\nSubParameterValues:%d\n", self.name, [_parameterValue.operationItemActionParameterValues count], [_parameterValue.operationItemActionParameters count]];
+}
 
 @end

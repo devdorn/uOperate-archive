@@ -67,6 +67,7 @@
 
     if (operationItemAction) {
         // DO something
+        [operationItemAction saveChoosenParameterValuesAsUserDefault];
         XLog(@"Done with operationItemAction %@", [operationItemAction name]);
     }else {
         XLog(@"Cancel");
@@ -152,6 +153,5 @@
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
-
 
 @end

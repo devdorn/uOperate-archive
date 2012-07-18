@@ -58,5 +58,6 @@
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
 - (OperationItemActionParameter *)operationItemActionParameterWithValue:(OperationItemActionParameter *)param;
+- (void)cleanNilValuesForParameter:(OperationItemActionParameter *)parameter;
 
 @end

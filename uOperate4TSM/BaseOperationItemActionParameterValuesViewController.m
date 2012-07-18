@@ -30,29 +30,22 @@
 
 - (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
-    //last cleaning stuff
-  
-//    XLog(@"current parameter : %@", self.operationItemActionParameter.name);
-//    
-    // if we don't have a value, than we can't have values for sub parameters also!
-    if (!self.operationItemActionParameter.parameterValue.operationItemActionParameterValue) {
-        XLog(@"cleaning %d parameters, because, we don't have a current value for %@", self.operationItemActionParameter.parameterValue.operationItemActionParameters.count, self.operationItemActionParameter.name);
-        [self valueChanged];
-    }
+    
+    [self.operationItemActionParameter cleanNilValuesForParameter:self.operationItemActionParameter];
     
     [[self view] endEditing:YES];
 }
 
 - (void)valueChanged {
-//    XLog();
     [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_OP_IAPV_CHANGED 
                                                         object:self 
                                                       userInfo:[NSDictionary dictionaryWithObject:[self operationItemActionParameter]
                                                       forKey:kOperationItemActionParameter]];
 
+    // here we have to put the current parameter to the "parent" Parameter. The Controller which loads us is the delegae and therefore our parent controller
     if (self.delegate 
         && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
-        [self.delegate valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter: self.operationItemActionParameter]; 
+        [self.delegate valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:self.operationItemActionParameter]; 
     }
     
     [self setInfoContent];
@@ -92,8 +85,9 @@
             }
         }
     } else {
-        if (self.operationItemActionParameter.parameterValue.operationItemActionParameters) {
-            self.operationItemActionParameter.parameterValue.operationItemActionParameters = nil;
+        if ([self.operationItemActionParameter.parameterValue.operationItemActionParameters containsObject:operationItemActionParameter]) {
+            [self.operationItemActionParameter.parameterValue.operationItemActionParameters removeObject:operationItemActionParameter];
+//             XLog(@"removed new Parameter=%@", operationItemActionParameter.name);
         }
     }
 }
