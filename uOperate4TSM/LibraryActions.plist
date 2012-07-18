@@ -62,7 +62,7 @@
         <key>Name</key>
 		<string>CHECKIn LIBVolume</string>
 		<key>Title</key>
-		<string>checkin libvol</string>
+		<string>checkin libvolume</string>
 		<key>ParameterGroups</key>
         <array>
             <dict>
@@ -214,11 +214,11 @@
     </dict>
     <dict>
         <key>Identifier</key>
-		<integer>010102</integer>
+		<integer>010103</integer>
         <key>Name</key>
 		<string>CHECKOut LIBVolume</string>
 		<key>Title</key>
-		<string>checkout libvol</string>
+		<string>checkout libvolume</string>
 		<key>ParameterGroups</key>
         <array>
             <dict>
@@ -311,6 +311,98 @@
                         <string><![CDATA[^(\d{1,3}),(\d{1,2}),(\d{1,2})$]]></string>
                         <key>Description</key>
                         <string>x=0-126, y=0-23, z=0-11</string>
+                    </dict>
+                </array>
+            </dict>
+        </array>
+    </dict>
+    <dict>
+        <key>Identifier</key>
+		<integer>010104</integer>
+        <key>Name</key>
+		<string>LABEL LIBVolume</string>
+		<key>Title</key>
+		<string>label libvolume</string>
+		<key>ParameterGroups</key>
+        <array> 
+            <dict>
+                <key>Title</key>
+				<string>Volumes</string>
+                <key>Parameters</key>
+                <array>
+                    <!-- TBD!!! -->
+                 <!--   <dict>
+                        <key>Name</key>
+                        <string>SEARCH</string>
+                        <key>Type</key>
+                        <string>CustomControlParameter</string>
+                        <key>CustomValuesControllerName</key>
+                        <string>CheckInLibVolumeSearchViewController</string>
+                    </dict>-->
+                    <dict>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Name</key>
+                        <string>volume_name</string>
+                    </dict>
+                </array>
+            </dict>
+            <dict>
+                <key>Title</key>
+				<string></string>
+                <key>Parameters</key>
+                <array>
+                    <dict>
+                        <key>Type</key>
+                        <string>StaticListParameter</string>
+                        <key>Name</key>
+                        <string>CHECKIN</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>SCRatch</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>PRIvate</string>
+                            </dict>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Type</key>
+                        <string>StaticListParameter</string>
+                        <key>Name</key>
+                        <string>OVERWRITE</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                        </array>
+                    </dict>
+
+                </array>
+            </dict>
+            <dict>
+                <key>Title</key>
+				<string></string>
+                <key>Parameters</key>
+                <array>
+                    <dict>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Name</key>
+                        <string>WAITTime</string>
+                        <key>Description</key>
+                        <string>0-9999</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^\d{0,4}$]]></string>
                     </dict>
                 </array>
             </dict>
