@@ -181,12 +181,7 @@
         ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[[parameter parameterValue] operationItemActionParameterValues] objectAtIndex:0] content]]
         : NOTSET_STRING; 
     } else if ([[[parameter parameterValue] operationItemActionParameters] count] > 0) {
-        // TBD!!
-        NSString *value = @"";
-        for (OperationItemActionParameter *param in parameter.parameterValue.operationItemActionParameters) {
-            value = [value stringByAppendingFormat:@"%@ ", parameter.name];
-        }
-        cell.detailTextLabel.text = value;
+        cell.detailTextLabel.text = @"...";
     } else {
         cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValue] content] ?: NOTSET_STRING;
     }
