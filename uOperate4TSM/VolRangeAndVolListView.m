@@ -65,10 +65,13 @@
         NSUInteger selectedIndex = 0;        
         // can't get the segments arg!!
         if ([volumeMode isEqualToString:kVolume]) {
+            self.volume = self.volumesTextField.text;
             selectedIndex = (self.showVolumeSelection) ? 0 : UISegmentedControlNoSegment;
         } else if ([volumeMode isEqualToString:kVOLRange]) {
+            self.volRange = self.volumesTextField.text;
             selectedIndex = (self.showVolumeSelection) ? 1 : 0;
-        } else if ([volumeMode isEqualToString:kVOLRange]) {
+        } else if ([volumeMode isEqualToString:kVOLList]) {
+            self.volList = self.volumesTextField.text;
             selectedIndex = (self.showVolumeSelection) ? 2 : 1;
         } else {
             selectedIndex = UISegmentedControlNoSegment;
@@ -183,10 +186,8 @@
     return YES;
 }
 
-
-
 - (IBAction)changeVolumesRepresentationMode:(id)sender {
-    XLog();
+//    XLog();
     
     NSString *volumeMode = [self volumeModeForSelectedSegment];
     NSString *value;

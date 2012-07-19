@@ -390,14 +390,14 @@
                     if (foundIdx < parameter.parameterValue.operationItemActionParameterValues.count) {
                         valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
                         // we should have a string!
-                        content = valueWithContent.content;
+                        content = [Common stringWithSpacesQuoted:valueWithContent.content];
                     }    
                 } else { // custom cells are responsable for there content. they are not pre-defined
                     content = parameter.parameterValue.operationItemActionParameterValue.content;
                 }
                 
                 if (content) {
-                    result = [NSString stringWithFormat:@"%@=%@", parameter.name, [Common stringWithSpacesQuoted:content]];
+                    result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
                 }
             }
         }
@@ -407,7 +407,7 @@
         for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
             NSString *content = value.content;
             if (content) {
-                content = [Common stringWithSpacesQuoted:content];
+                //content = [Common stringWithSpacesQuoted:content];
                 [tmpArray addObject:content];
             }
         }

@@ -27,8 +27,9 @@
 @property (nonatomic, weak) id <OperationItemActionParameterValuesViewControllerDelegate> delegate;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
-- (void)setInfoContent;
 - (void)valueChanged;
+
+- (void)setInfoContent;
 - (void)cancel:(id)sender;
 - (void)done:(id)sender;
 

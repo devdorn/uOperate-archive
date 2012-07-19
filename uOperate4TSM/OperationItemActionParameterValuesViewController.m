@@ -40,7 +40,6 @@
 
 #pragma mark - FormFieldCellDelegate
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text {
-    XLog();
     BOOL changed = NO;
     
     if (self.operationItemActionParameter.validationExpression.length && text.length) {
@@ -333,7 +332,6 @@
         [self selectCellAtIndexPath:indexPath];
         [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
         [self valueChanged];
-        XLog(@"paramValue %@", paramValue);
     } else if ([type isEqualToString:kDynamicListParameter]) {
         // multi select dynam. list
         [[self selectedItems] addObject:paramValue];

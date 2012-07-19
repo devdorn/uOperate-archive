@@ -44,13 +44,7 @@
     [self setInfoContent];
 }
 
-- (void)viewWillDisappear:(BOOL)animated {
-    [super viewWillDisappear:animated];
-//    [[self view] endEditing:YES];
-}
-
 - (void)valueChanged {
-    XLog();
     [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_OP_IAPV_CHANGED 
                                                         object:self 
                                                       userInfo:[NSDictionary dictionaryWithObject:[self operationItemActionParameter]
@@ -66,7 +60,6 @@
 }
 
 - (void)setInfoContent {
-    XLog();
     OperationItemActionParameter *param = [self operationItemActionParameter];
     
     NSString *infoText;
@@ -103,7 +96,6 @@
 }
 
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate 
-
 - (void)valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
 //    XLog(@"parent parameter = %@ current sub parameter = %@ ", self.operationItemActionParameter.name, operationItemActionParameter.name);
     
@@ -118,12 +110,11 @@
     } else {
         if ([self.operationItemActionParameter.parameterValue.operationItemActionParameters containsObject:operationItemActionParameter]) {
             [self.operationItemActionParameter.parameterValue.operationItemActionParameters removeObject:operationItemActionParameter];
-//             XLog(@"removed new Parameter=%@", operationItemActionParameter.name);
         }
     }
 }
 
--(void)dealloc {
+- (void)dealloc {
     self.delegate = nil;
 }
 
