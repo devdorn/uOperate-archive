@@ -92,7 +92,6 @@
 }
 
 - (void)done:(id)sender {
-    XLog();
     [self.operationItemActionParameter cleanNilValuesForParameter:self.operationItemActionParameter];
     [[self view] endEditing:YES];
     [[self navigationController] popViewControllerAnimated:YES];
