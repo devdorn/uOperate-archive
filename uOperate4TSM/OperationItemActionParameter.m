@@ -35,6 +35,8 @@
 @synthesize validationExpression = _validationExpression;
 @synthesize customValuesControllerName = _customValuesControllerName;
 @synthesize parameterValue = _parameterValue;
+@synthesize rootParameter = _rootParameter;
+@synthesize keyForUserDefaults = _keyForUserDefaults;
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
     self = [super init];
@@ -58,11 +60,8 @@
     id copy = [[[self class] alloc] init];
     
     if (copy) {
+        [copy setParameterValue: [self.parameterValue copyWithZone:zone]];
         [copy setPossibleValues:[[NSMutableArray alloc] initWithArray:self.possibleValues copyItems:YES]];
-      //  [copy setParameterValues:[[NSMutableArray alloc] initWithArray:self.parameterValues copyItems:YES]];
-         // we don't want a copy of the pointer
-        [copy setOperationItemActionParameterGroup:self.operationItemActionParameterGroup];
-        [copy setParameterValue:[self.parameterValue copyWithZone:zone]];
         
         // Set primitives
         [copy setName:self.name];
@@ -77,6 +76,19 @@
         [copy setDataSourceKey:self.dataSourceKey];
         [copy setValidationExpression:self.validationExpression];
         [copy setCustomValuesControllerName:self.customValuesControllerName];
+        [copy setKeyForUserDefaults:self.keyForUserDefaults];
+        [copy setRootParameter:self.rootParameter];
+        
+        // TBD: we don't want a copy of the pointer?
+        // we can't make a deep copy because we have an infinite loop
+        // pointer must be set from the parent (OperationItemActionParameterGroup in this case)
+        // [copy setOperationItemActionParameterGroup:self.operationItemActionParameterGroup];
+        
+        // re-set the Pointer for children
+        for (OperationItemActionParameterValue *value in ((OperationItemActionParameter *)copy).possibleValues) {
+            value.operationItemActionParameter = copy;
+        }
+        
 //        XLog(@"copy : %@", [copy name]);        
     }
     
@@ -99,7 +111,10 @@
     [encoder encodeObject:self.dataSourceKey forKey:@"dataSourceKey"];                
     [encoder encodeObject:self.validationExpression forKey:@"validationExpression"];                    
     [encoder encodeObject:self.customValuesControllerName forKey:@"customValuesControllerName"];
-    [encoder encodeObject:self.parameterValue forKey:@"parameterValue"];    
+    [encoder encodeObject:self.parameterValue forKey:@"parameterValue"]; 
+    [encoder encodeObject:self.keyForUserDefaults forKey:@"keyForUserDefaults"]; 
+    [encoder encodeBool:self.rootParameter forKey:@"rootParameter"];     
+    
 }
 
 - (id)initWithCoder:(NSCoder *)decoder {
@@ -117,24 +132,23 @@
         self.dataSourceKey = [decoder decodeObjectForKey:@"dataSourceKey"];                      
         self.validationExpression = [decoder decodeObjectForKey:@"validationExpression"];  
         self.customValuesControllerName = [decoder decodeObjectForKey:@"customValuesControllerName"];          
-        self.parameterValue = [decoder decodeObjectForKey:@"parameterValue"];               
+        self.parameterValue = [decoder decodeObjectForKey:@"parameterValue"];  
+        self.keyForUserDefaults = [decoder decodeObjectForKey:@"keyForUserDefaults"];  
+        self.rootParameter = [decoder decodeBoolForKey:@"rootParameter"];
     }
     return self;
 }
 
 
 #pragma mark -
-
-- (NSString *)keyForCurrentParameter {
-    OperationItemActionParameterGroup *group = self.operationItemActionParameterGroup;
-    OperationItemAction *action = group.operationItemAction;
+- (NSString *)generateKeyForCurrentParameterWithAction:(OperationItemAction *)action 
+                                      andOperationItem:(OperationItem *)operationItem {
     NSString *result = @"";
     
     // if single select, we remember the choices for this item
-    if ([action.operationItems count] == 1) {
-        result = [[action.operationItems objectAtIndex:0] title];            
+    if (operationItem) {
+        result = operationItem.title;            
     }
-    
     //no space lowercase
     result = [Common stringWithOutSpaces : [[result stringByAppendingFormat:@"%@%@", action.name, self.name] lowercaseString]];
     
@@ -174,8 +188,15 @@
     if (!_parameterValue) {
         _parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
         
+        // Default is set if required param
+        if (self.isRequired && (self.possibleValues.count > self.defaultValueIndex)) {
+            _parameterValue.operationItemActionParameterValue = [self.possibleValues objectAtIndex:self.defaultValueIndex];    
+        }
+
         if (self.saveParameterValuesForOperationItems 
-            && !(_parameterValue.operationItemActionParameters && _parameterValue.operationItemActionParameterValues)) {
+            && self.isRootParameter
+            && !(_parameterValue.operationItemActionParameters 
+                 && _parameterValue.operationItemActionParameterValues)) {
             OperationItemActionParameter *defrostedParam = [self loadFromUserDefault];
             if (defrostedParam) {
                 defrostedParam.possibleValues = self.possibleValues;
@@ -260,13 +281,21 @@
 }
 
 - (OperationItemActionParameter *)loadFromUserDefault {
+    if (!self.isRootParameter) {
+        return nil;
+    }
+    
+//    XLog(@"ParameterName : %@ with key %@", self.name, self.keyForUserDefaults);
+    
     OperationItemActionParameter *result;
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore] 
-                               objectForKey:[self keyForCurrentParameter]];
+                               objectForKey:[self keyForUserDefaults]];
     if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
         id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
         if ([unarchived isKindOfClass:[OperationItemActionParameter class]]) {
             result = (OperationItemActionParameter *) unarchived;
+            // TBD: do we need this pointer?
+            result.operationItemActionParameterGroup = self.operationItemActionParameterGroup;
         }
     }
     //    XLog(@"ParameterName : %@ with key %@", result.name, [self keyForCurrentParameter]);
@@ -281,15 +310,16 @@
 
 - (void)deleteUserDefaultData {
     [[SettingsStoreUserDefaults sharedStore] 
-     setObject:nil forKey:[self keyForCurrentParameter]];
+     setObject:nil forKey:[self keyForUserDefaults]];
 }
 
 - (void)saveAsUserDefault {
-    //    XLog(@"ParameterName : %@ with key %@", self.name, [self keyForCurrentParameter]);
+    XLog(@"ParameterName : %@ with key %@", self.name, self.keyForUserDefaults);
+    
     [self cleanNilValuesForParameter:self];
     NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
     [[SettingsStoreUserDefaults sharedStore] 
-     setObject:myEncodedObject forKey:[self keyForCurrentParameter]];
+     setObject:myEncodedObject forKey:[self keyForUserDefaults]];
 }
 
 - (BOOL)isManualParameterType {

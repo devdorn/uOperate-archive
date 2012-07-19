@@ -103,7 +103,7 @@
     }
     
     // create a new container for our formatted value
-    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:possibleValue.operationItemActionParameter];
+    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:nil];
 
     // format string to special format. We need to save more then one value here
     if (([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk])

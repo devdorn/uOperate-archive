@@ -52,9 +52,12 @@
         [copy setRequired:self.required];
         [copy setDefaultValue:self.defaultValue];
         [copy setHidden:self.hidden];
-        // we don't want a copy of the pointer
-        [copy setOperationItemActionParameter:self.operationItemActionParameter];
         [copy setCustomCellName:self.customCellName];
+        
+        // TBD: we don't want a copy of the pointer?
+        // we can't make a deep copy because we have an infinite loop
+        // pointer must be set from the parent (OperationItemActionParameter in this case)
+        // [copy setOperationItemActionParameter:self.operationItemActionParameter];
         
 //        XLog(@"copy : %@", [copy content]);
    }
@@ -99,7 +102,6 @@
     
     return result;
 }
-
 
 - (NSString *)description {
     return [NSString stringWithFormat:

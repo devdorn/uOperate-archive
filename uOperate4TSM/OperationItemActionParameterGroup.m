@@ -38,8 +38,15 @@
         // Set primitives
         [copy setTitle:self.title];
         [copy setInformation:self.information];
-        // we don't want a copy of the pointer
-        [copy setOperationItemAction:self.operationItemAction];
+        // TBD: we don't want a copy of the pointer?
+        // we can't make a deep copy because we have an infinite loop
+        // pointer must be set from the parent (OperationItemAction in this case)
+        // [copy setOperationItemAction:self.operationItemAction];
+        
+        // re-set the Pointer for children
+        for (OperationItemActionParameter *param in ((OperationItemActionParameterGroup *)copy).parameters) {
+            param.operationItemActionParameterGroup = copy;
+        }
         
 //        XLog(@"copy : %@", [copy title]);        
     }

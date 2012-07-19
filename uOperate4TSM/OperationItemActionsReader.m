@@ -202,9 +202,8 @@
     
     for (NSDictionary *actionParamGroupDict in plistContent) {
         OperationItemActionParameterGroup *group = [[OperationItemActionParameterGroup alloc] 
-                                                    initWithTitle:
-                                                    NSLocalizedString([actionParamGroupDict objectForKey:@"Title"], @"")
-                                                    description:                                                      NSLocalizedString([actionParamGroupDict objectForKey:@"Description"], @"")
+                                                    initWithTitle:NSLocalizedString([actionParamGroupDict objectForKey:@"Title"], @"")
+                                                    description:NSLocalizedString([actionParamGroupDict objectForKey:@"Description"], @"")
                                                     andOperationItemAction:action];
         
         group.parameters = [self operationItemActionParametersFromPlistArray:
@@ -225,13 +224,24 @@
     NSMutableArray *actionParams = [[NSMutableArray alloc] init];
     
     for (NSDictionary *actionParamDict in plistContent) {
-        OperationItemActionParameter *parameter = [self operationItemActionParameterFromDict:actionParamDict forOperationItemActionParameterGroup:paramGroup andVersionRange:versionRange];        
+        OperationItemActionParameter *parameter = [self operationItemActionParameterFromDict:actionParamDict forOperationItemActionParameterGroup:paramGroup andVersionRange:versionRange]; 
+        
+        // set the the parameter key
+        OperationItem *operationItem;
+        
+            // if single select, we remember the choices for this item
+        if (paramGroup.operationItemAction.operationItems.count == 1) {
+            operationItem = [paramGroup.operationItemAction.operationItems objectAtIndex:0];
+        }
+        
+        // key with (operationItem) action and parameter specific data, to identify in userDefaults
+        parameter.keyForUserDefaults = [parameter generateKeyForCurrentParameterWithAction:paramGroup.operationItemAction andOperationItem:operationItem];
+        
         [actionParams addObject:parameter];
     }
     
     return actionParams;
 }
-
 
 - (OperationItemActionParameter *)operationItemActionParameterFromDict:(NSDictionary *)actionParamDict forOperationItemActionParameterGroup:(OperationItemActionParameterGroup *) paramGroup andVersionRange:(SoftwareVersionRange *)versionRange {
     
@@ -239,6 +249,8 @@
                                                initWithName:[actionParamDict objectForKey:@"Name"] 
                                                type:[actionParamDict objectForKey:@"Type"] 
                                                andOperationItemActionParameterGroup:paramGroup];
+    
+    parameter.rootParameter = YES; // default
     
     if ([parameter.type isEqualToString:kDynamicListParameter]) {
         parameter.dataSourceKey = [actionParamDict objectForKey:@"DataSourceKey"];     
@@ -306,6 +318,7 @@
         id value = [actionParamValueDict objectForKey:@"Value"];
         if ([value isKindOfClass:[NSDictionary class]]) {
             OperationItemActionParameter *tmpParam = [self operationItemActionParameterFromDict:value forOperationItemActionParameterGroup:param.operationItemActionParameterGroup andVersionRange:param.availableVersionRange];
+            tmpParam.rootParameter = NO;
             paramValue = [[OperationItemActionParameterValue alloc] initWithType:type content:tmpParam andOperationItemActionParameter:param];
             [actionParamValues addObject:paramValue];
             continue;
@@ -333,10 +346,6 @@
         // is our calculated position equal the defaultindex, then we are the default value
         if (param.defaultValueIndex == [actionParamValues count]) {
             paramValue.defaultValue = YES;
-            // Default is set if reqired param
-            if (param.isRequired) {
-                param.parameterValue.operationItemActionParameterValue = paramValue;    
-            }
         }
 
         [actionParamValues addObject:paramValue];

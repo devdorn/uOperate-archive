@@ -12,6 +12,8 @@
 @class OperationItemActionParameterGroup;
 @class SoftwareVersionRange;
 @class OperationItemActionParameterComplexValue;
+@class OperationItemAction;
+@class OperationItem;
 
 #define kStaticListParameter @"StaticListParameter"
 #define kStaticListCustomCellParameter @"StaticListCustomCellParameter"
@@ -43,8 +45,10 @@
 @property (nonatomic, copy) NSString * dataSourceKey;
 @property (nonatomic, copy) NSString *validationExpression;
 @property (nonatomic, copy) NSString *customValuesControllerName;
+@property (nonatomic, getter = isRootParameter) BOOL rootParameter;
+@property (nonatomic, copy) NSString *keyForUserDefaults;
 
-- (NSString *)keyForCurrentParameter;
+//- (NSString *)keyForCurrentParameter;
 
 - (void)clearValues;
 - (NSString *)executionCommand;
@@ -55,6 +59,8 @@
 - (void)deleteUserDefaultData;
 - (BOOL)isManualParameterType;
 
+- (NSString *)generateKeyForCurrentParameterWithAction:(OperationItemAction *)action 
+                                      andOperationItem:(OperationItem *)operationItem;
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
 - (OperationItemActionParameter *)operationItemActionParameterWithValue:(OperationItemActionParameter *)param;

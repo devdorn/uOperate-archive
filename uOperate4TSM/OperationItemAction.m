@@ -28,7 +28,7 @@
         _operationItems = operationItems;
         _identifier = indentifier;
         _hidden = NO;
-        _needOperationItem = YES; //!!
+        _needOperationItem = YES; //default!
     }
     
     return self;
@@ -40,7 +40,7 @@
     
     if (copy) {
         [copy setParameterGroups:[[NSMutableArray alloc] initWithArray:self.parameterGroups copyItems:YES]];
-        // No deep copy, we only need the reference!
+        // No deep copy, we only need the reference?
         [copy setOperationItems:self.operationItems];
         
         // Set primitives
@@ -50,7 +50,12 @@
         [copy setAvailableVersionRange:self.availableVersionRange];
         [copy setHidden:self.hidden];
         [copy setNeedOperationItem:self.needOperationItem];
-//        XLog(@"copy : %@", [copy title]);        
+//        XLog(@"copy : %@", [copy title]);  
+        
+        // re-set the Pointer for children
+        for (OperationItemActionParameterGroup *group in ((OperationItemAction*)copy).parameterGroups) {
+            group.operationItemAction = copy;
+        }
     }
     return copy;
 }
@@ -100,23 +105,15 @@
 }
 
 - (void)saveChoosenParameterValuesAsUserDefault {
-  // !!!!!
-  // TODO: we've lost the pointers (parameterGroup -> action, param -> parameterGroup)
-  // !!!!!    
     for (OperationItemActionParameterGroup *group in self.parameterGroups) {
-        // BAD!        
-        group.operationItemAction = self;
 //        XLog(@"Action = %@", group.operationItemAction.title);
         for (OperationItemActionParameter *param in group.parameters) {
-            // BAD!
-            param.operationItemActionParameterGroup = group;
 //            XLog(@"Group = %@", param.operationItemActionParameterGroup.title);
             [param saveAsUserDefault];
         }
     }
+//    XLog(@"Pointer Test self.operationItems.count = %d", self.operationItems.count);
 }
-
-
 
 //#pragma mark -
 //
