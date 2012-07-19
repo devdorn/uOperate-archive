@@ -8,6 +8,7 @@
 
 #import "OperationItemAction.h"
 #import "OperationItemActionParameterGroup.h"
+#import "OperationItem.h"
 
 @implementation OperationItemAction
 
@@ -70,14 +71,12 @@
         }
     }
     
-    NSString *operartionItemName = [[[self operationItems] lastObject] title];
-    
-    // word with spaces > use ""
-    if ([operartionItemName componentsSeparatedByString:@" "].count > 1) {
-        operartionItemName = [NSString stringWithFormat:@"\"%@\"", operartionItemName];
+    NSMutableArray *operationItemTitles = [[NSMutableArray alloc] init];
+    for (OperationItem *operationItem in self.operationItems) {
+        [operationItemTitles addObject:[Common stringWithSpacesQuoted:operationItem.title]];
     }
     
-    return [NSString stringWithFormat:@"%@ %@ %@", self.name, operartionItemName, [tmpArray componentsJoinedByString:@" "]];
+    return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [tmpArray componentsJoinedByString:@" "]];
 }
 
 - (BOOL)isParameterless {

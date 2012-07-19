@@ -7,6 +7,7 @@
 //
 
 #import "OperationItemActionParametersViewController.h"
+#import "OperationItem.h"
 #import "OperationItemAction.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
@@ -150,10 +151,15 @@
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *sectionTitle = [[[[self operationItemAction] parameterGroups] objectAtIndex:section] title];
     if (section == 0) {
+        NSMutableArray *multibleTitels = [[NSMutableArray alloc] init];
+        for (OperationItem *opItem in self.operationItemAction.operationItems) {
+            [multibleTitels addObject:opItem.title];
+        }
+        
         return [NSString stringWithFormat:@"%@%@", 
-                [[[[self operationItemAction] operationItems] objectAtIndex:0] title], 
+                [multibleTitels componentsJoinedByString:@", "], 
                 (sectionTitle.length > 0)
-                ? [NSString stringWithFormat:@"\n\n%@", sectionTitle]  
+                ? [NSString stringWithFormat:@"\n%@", sectionTitle]  
                 : @""];
     }
    return sectionTitle;

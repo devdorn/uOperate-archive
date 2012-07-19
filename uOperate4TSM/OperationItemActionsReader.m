@@ -225,18 +225,6 @@
     
     for (NSDictionary *actionParamDict in plistContent) {
         OperationItemActionParameter *parameter = [self operationItemActionParameterFromDict:actionParamDict forOperationItemActionParameterGroup:paramGroup andVersionRange:versionRange]; 
-        
-        // set the the parameter key
-        OperationItem *operationItem;
-        
-            // if single select, we remember the choices for this item
-        if (paramGroup.operationItemAction.operationItems.count == 1) {
-            operationItem = [paramGroup.operationItemAction.operationItems objectAtIndex:0];
-        }
-        
-        // key with (operationItem) action and parameter specific data, to identify in userDefaults
-        parameter.keyForUserDefaults = [parameter generateKeyForCurrentParameterWithAction:paramGroup.operationItemAction andOperationItem:operationItem];
-        
         [actionParams addObject:parameter];
     }
     

@@ -140,6 +140,26 @@
 }
 
 
+- (NSString *)keyForUserDefaults {
+    if (!_keyForUserDefaults) {
+        OperationItemActionParameterGroup *paramGroup = self.operationItemActionParameterGroup;
+        OperationItemAction *action = paramGroup.operationItemAction;
+        
+        // set the the parameter key
+        OperationItem *operationItem;
+        
+        // if single select, we remember the choices for this item
+        if (action.operationItems.count == 1) {
+            operationItem = [paramGroup.operationItemAction.operationItems objectAtIndex:0];
+        }
+        
+        // key with (operationItem) action and parameter specific data, to identify in userDefaults
+        _keyForUserDefaults = [self generateKeyForCurrentParameterWithAction:paramGroup.operationItemAction andOperationItem:operationItem];
+    }
+
+    return _keyForUserDefaults;    
+}
+
 #pragma mark -
 - (NSString *)generateKeyForCurrentParameterWithAction:(OperationItemAction *)action 
                                       andOperationItem:(OperationItem *)operationItem {
