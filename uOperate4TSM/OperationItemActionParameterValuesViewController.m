@@ -41,6 +41,7 @@
 #pragma mark - FormFieldCellDelegate
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text {
     XLog();
+    BOOL changed = NO;
     
     if (self.operationItemActionParameter.validationExpression.length && text.length) {
         NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:self.operationItemActionParameter.validationExpression
@@ -57,20 +58,26 @@
     OperationItemActionParameterValue *paramVal = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue;
 
     if (!paramVal) { 
-        paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:text andOperationItemActionParameter:self.operationItemActionParameter];
-        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramVal;
-        [self valueChanged];            
+        if (text.length) {
+            paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:text andOperationItemActionParameter:self.operationItemActionParameter];
+            self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramVal;
+        }
+        changed = YES;
     } else {
         NSString *oldVal = [paramVal content]; 
         if (!text.length) {
-            [paramVal setContent:nil];
-            [self valueChanged];            
+            paramVal = nil;
+            changed = YES;
         } else {
             if (![oldVal isEqualToString:text]) {
                 [paramVal setContent:text];
-                [self valueChanged];            
+                changed = YES;
             }
         }
+    }
+    
+    if (changed) {
+        [self valueChanged];
     }
     
     [[self view] endEditing:YES];

@@ -53,10 +53,16 @@
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValue {
+    OperationItemActionParameterValue *result;
     if ([self operationItemActionParameterValues] && [self.operationItemActionParameterValues count] > 0) {
-        return [[self operationItemActionParameterValues] objectAtIndex:0];
+        result = [[self operationItemActionParameterValues] objectAtIndex:0];
+        // we should'n accept nil content!
+        if (!result.content) {
+            self.operationItemActionParameterValue = nil;
+            result = nil;
+        }
     }
-    return nil;
+    return result;
 }
 
 - (NSString *)description {

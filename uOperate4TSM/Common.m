@@ -131,10 +131,14 @@
         return nil;
     }
     
-    if ([string componentsSeparatedByString:@" "].count > 1) {
-        string = [NSString stringWithFormat:@"\"%@\"", string];
+    NSString *trimmedString = [string stringByTrimmingCharactersInSet:
+                               [NSCharacterSet whitespaceCharacterSet]];
+    
+    if ([trimmedString componentsSeparatedByString:@" "].count > 1) {
+        trimmedString = [NSString stringWithFormat:@"\"%@\"", trimmedString];
     }
-    return string;
+    
+    return trimmedString;
 }
 
 + (NSString *)stringWithOutSpaces:(NSString *)string {

@@ -397,7 +397,7 @@
                 }
                 
                 if (content) {
-                    result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
+                    result = [NSString stringWithFormat:@"%@=%@", parameter.name, [Common stringWithSpacesQuoted:content]];
                 }
             }
         }
@@ -407,7 +407,7 @@
         for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
             NSString *content = value.content;
             if (content) {
-                content = content;
+                content = [Common stringWithSpacesQuoted:content];
                 [tmpArray addObject:content];
             }
         }
