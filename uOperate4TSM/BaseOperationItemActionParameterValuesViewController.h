@@ -29,5 +29,7 @@
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
 - (void)setInfoContent;
 - (void)valueChanged;
+- (void)cancel:(id)sender;
+- (void)done:(id)sender;
 
 @end

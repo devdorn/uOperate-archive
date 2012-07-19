@@ -84,17 +84,20 @@
                                        [param name]];
 }
 
-- (void)cancel:(id)sender {
-    // get Backup
-    self.operationItemActionParameter.parameterValue = _previousParameterValue;
+- (void)endDialog {
     [[self view] endEditing:YES];
     [[self navigationController] popViewControllerAnimated:YES];
 }
 
+- (void)cancel:(id)sender {
+    // get Backup
+    self.operationItemActionParameter.parameterValue = _previousParameterValue;
+    [self endDialog];
+}
+
 - (void)done:(id)sender {
     [self.operationItemActionParameter cleanNilValuesForParameter:self.operationItemActionParameter];
-    [[self view] endEditing:YES];
-    [[self navigationController] popViewControllerAnimated:YES];
+    [self endDialog];
 }
 
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate 
