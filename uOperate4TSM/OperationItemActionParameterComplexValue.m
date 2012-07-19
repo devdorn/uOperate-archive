@@ -44,16 +44,12 @@
 // only for convenients
 - (void)setOperationItemActionParameterValue:(OperationItemActionParameterValue *)parameterValue {
     if (!parameterValue || !parameterValue.content) {
-        [[self operationItemActionParameterValues] removeAllObjects];        
+        self.operationItemActionParameterValues = [[NSMutableArray alloc] init];        
         return;
     }
-    
-    if (![self operationItemActionParameterValues]) {
-        [self setOperationItemActionParameterValues:[NSMutableArray arrayWithObject:parameterValue]];
-    } else {
-        [[self operationItemActionParameterValues] removeAllObjects];
-        [[self operationItemActionParameterValues] addObject:parameterValue];
-    }
+
+    // Always a fresh array
+   [self setOperationItemActionParameterValues:[NSMutableArray arrayWithObject:parameterValue]];
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValue {

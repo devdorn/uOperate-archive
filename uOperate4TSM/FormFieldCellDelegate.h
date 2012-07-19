@@ -10,5 +10,7 @@
 
 @protocol FormFieldCellDelegate <NSObject>
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text;
+- (void)formFieldIsEditing:(BOOL)isEditing;
+
 @end
 

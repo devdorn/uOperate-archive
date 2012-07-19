@@ -50,6 +50,7 @@
 }
 
 - (void)valueChanged {
+    XLog();
     [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_OP_IAPV_CHANGED 
                                                         object:self 
                                                       userInfo:[NSDictionary dictionaryWithObject:[self operationItemActionParameter]
@@ -65,12 +66,13 @@
 }
 
 - (void)setInfoContent {
+    XLog();
     OperationItemActionParameter *param = [self operationItemActionParameter];
     
     NSString *infoText;
     if (param.executionCommand) {
         infoText = param.executionCommand;
-    }else {
+    } else {
         if (param.isRequired) {
             infoText = NSLocalizedString(@"required parameter, please specify the value.", @"Infosection in ActionParameterValues Dialog");
         } else {

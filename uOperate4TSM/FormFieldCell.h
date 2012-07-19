@@ -15,7 +15,5 @@
 }
 
 @property (nonatomic, weak) IBOutlet UITextField *textField;
-@property (nonatomic, weak) id<FormFieldCellDelegate> delegate;
-@property (nonatomic, copy) NSString *validationExpression;
 
 @end

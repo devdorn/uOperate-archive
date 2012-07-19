@@ -40,7 +40,7 @@
 
 #pragma mark - FormFieldCellDelegate
 - (BOOL)formFieldShouldReturnWithText:(NSString *)text {
-//    XLog();
+    XLog();
     
     if (self.operationItemActionParameter.validationExpression.length && text.length) {
         NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:self.operationItemActionParameter.validationExpression
@@ -81,6 +81,14 @@
     }
 
     return YES;
+}
+
+- (void)formFieldIsEditing:(BOOL)isEditing {
+    if (isEditing) {
+        // deselect other cells
+        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
+        [self deselectCellAtIndexPath:[self.tableView indexPathForSelectedRow]];
+    } 
 }
 
 - (void)filterItemsWithSearchText:(NSString *)searchText {
@@ -239,8 +247,8 @@
     
     possibleValue = currentItem;
     
-    // Custom cell!!
-    if (possibleValue.customCellName.length) {
+    // custom cell
+    if (possibleValue && possibleValue.customCellName.length) {
         cell = [self dequeueReusableCellWithIdentifier:cellType andCustomCellName:possibleValue.customCellName];
         [(BaseCustomCell *)cell setRawValue:[[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content]];
         return cell;
@@ -291,7 +299,6 @@
         }
         
         valuesController.delegate = self;
-        
         [[self navigationController] pushViewController:valuesController animated:YES];
         [tableView deselectRowAtIndexPath:indexPath animated:YES];
         
@@ -306,6 +313,12 @@
         return;
     }    
     
+    // custom cell!
+    if (paramValue.customCellName.length) {
+        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        return;
+    }
+    
     // check handling
     NSString *type = [[self operationItemActionParameter] type];
     if ([type isEqualToString:kStaticListParameter]) {
@@ -313,6 +326,7 @@
         [self selectCellAtIndexPath:indexPath];
         [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
         [self valueChanged];
+        XLog(@"paramValue %@", paramValue);
     } else if ([type isEqualToString:kDynamicListParameter]) {
         // multi select dynam. list
         [[self selectedItems] addObject:paramValue];
@@ -320,8 +334,8 @@
         [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
         [self valueChanged];
     }
-    
-   [tableView deselectRowAtIndexPath:indexPath animated:YES];
+
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
 @end

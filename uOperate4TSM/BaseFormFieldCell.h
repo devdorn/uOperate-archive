@@ -14,5 +14,8 @@
 
 @property (nonatomic, weak) id<FormFieldCellDelegate> delegate;
 @property (nonatomic, copy) NSString *validationExpression;
+@property (nonatomic, strong) UIColor *originalBackgroundColor;
+
+- (void)tapOut:(NSNotification *)notification;
 
 @end

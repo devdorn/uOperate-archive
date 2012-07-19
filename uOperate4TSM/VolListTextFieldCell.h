@@ -18,6 +18,5 @@
 @property (nonatomic) NSInteger cellHeight;
 @property (nonatomic, weak) IBOutlet UILabel *vollistLabel;
 @property (nonatomic, weak) IBOutlet UITextField *textField;
-@property (nonatomic, weak) id<FormFieldCellDelegate> delegate;
 
 @end

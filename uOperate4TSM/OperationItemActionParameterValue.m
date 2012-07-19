@@ -39,6 +39,14 @@
     return [self initWithType:@"" content:nil andOperationItemActionParameter:nil];
 }
 
+//- (void)setContent:(id)content {
+//    if (!content) {
+//        XLog(@"NIL VALUE!!");
+//    }
+//    
+//    _content = content;
+//}
+
 #pragma mark - NSCopying 
 
 - (id)copyWithZone:(NSZone *)zone {

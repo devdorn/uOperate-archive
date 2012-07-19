@@ -209,8 +209,8 @@
         _parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
         
         // Default is set if required param
-        if (self.isRequired && (self.possibleValues.count > self.defaultValueIndex)) {
-            _parameterValue.operationItemActionParameterValue = [self.possibleValues objectAtIndex:self.defaultValueIndex];    
+        if (self.isRequired) {
+            _parameterValue.operationItemActionParameterValue = self.operationItemActionParameterDefaultValue;    
         }
 
         if (self.saveParameterValuesForOperationItems 
@@ -375,26 +375,29 @@
                 }
             } else {
                 OperationItemActionParameterValue *valueWithContent;
+                NSString *content;
                 
                 // first find "normal" values with content
-                NSUInteger foundIdx = [parameter.parameterValue.operationItemActionParameterValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-                    if ([value  isEqual:obj]) {
-                        *stop = YES;
-                        return YES;
-                    }
-                    return NO;
-                }];
-                
-                if (foundIdx < parameter.parameterValue.operationItemActionParameterValues.count) {
-                    valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
+                if (!value.customCellName) {
+                    NSUInteger foundIdx = [parameter.parameterValue.operationItemActionParameterValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                        if ([value  isEqual:obj]) {
+                            *stop = YES;
+                            return YES;
+                        }
+                        return NO;
+                    }];
                     
-                    // we should have a "normal" Value (string!)
-                    NSString *content = valueWithContent.content;
-
-                    if (content) {
-                        content = content;
-                        result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
-                    }
+                    if (foundIdx < parameter.parameterValue.operationItemActionParameterValues.count) {
+                        valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
+                        // we should have a string!
+                        content = valueWithContent.content;
+                    }    
+                } else { // custom cells are responsable for there content. they are not pre-defined
+                    content = parameter.parameterValue.operationItemActionParameterValue.content;
+                }
+                
+                if (content) {
+                    result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
                 }
             }
         }

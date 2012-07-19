@@ -10,8 +10,6 @@
 
 @implementation BaseCustomCell
 @synthesize value = _value;
-@synthesize rawValue = _rawValue;
-
 
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
@@ -19,6 +17,14 @@
         // Initialization code
     }
     return self;
+}
+
+- (NSString *)rawValue {
+    return self.value;
+}
+
+- (void)setRawValue:(NSString *)rawValue {
+    self.value = rawValue;
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

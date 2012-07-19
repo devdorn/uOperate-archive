@@ -12,7 +12,6 @@
 @synthesize vollistLabel;
 @synthesize cellHeight;
 @synthesize textField;
-@synthesize delegate = _delegate;
 
 - (void)setRawValue:(NSString *)rawValue {
     NSArray *components = [rawValue componentsSeparatedByString:(@"=")];
@@ -38,35 +37,22 @@
     CGPoint point = [gestureRecognizer locationInView:self.textField];
     
     if (!CGRectContainsPoint([self.textField frame], point)) {
-        [self textFieldShouldReturn:self.textField];
+        if (self.textField.isEditing) {
+            [self textFieldShouldReturn:self.textField];            
+        }
     }
 }
 
 #pragma mark - UITextFieldDelegate Functions
-
-- (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]) {
-        return [self.delegate formFieldShouldReturnWithText:self.value];
-    }
+- (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
+//    XLog();
     return YES;
 }
 
-
+#pragma mark -
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.textField.delegate = self;
-    //    [self.textField becomeFirstResponder];
-    
-    // we need to know when taped outside
-    [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(tapOut:) 
-                                                 name:NOTIFICATION_GLOBAL_TAP
-                                               object:self.window];
-}
-
-- (void)dealloc {
-    self.delegate = nil;
-    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 @end
