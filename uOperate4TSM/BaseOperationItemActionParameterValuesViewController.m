@@ -12,12 +12,28 @@
 
 @implementation BaseOperationItemActionParameterValuesViewController
 @synthesize operationItemActionParameter = _operationItemActionParameter;
-@synthesize delegate;
+@synthesize delegate = _delegate;
+@synthesize previousParameterValue = _previousParameterValue;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super init];
     if (self) {
         _operationItemActionParameter = operationItemActionParameter;
+        // save value in case of "cancel"
+        _previousParameterValue = [operationItemActionParameter.parameterValue copy];
+        
+        _cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel 
+                                                                      target:self 
+                                                                      action:@selector(cancel:)];
+        [[self navigationItem] setLeftBarButtonItem:_cancelButton];
+        
+        _doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone 
+                                                                    target:self 
+                                                                    action:@selector(done:)];
+        //[_doneButton setEnabled:NO];
+
+        [[self navigationItem] setRightBarButtonItem:_doneButton];
+        
         [self setTitle:[[self operationItemActionParameter] name]];
     }
     return self;
@@ -30,10 +46,7 @@
 
 - (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
-    
-    [self.operationItemActionParameter cleanNilValuesForParameter:self.operationItemActionParameter];
-    
-    [[self view] endEditing:YES];
+//    [[self view] endEditing:YES];
 }
 
 - (void)valueChanged {
@@ -69,6 +82,20 @@
     self.sectionInfoTitleLabel.text = [NSString stringWithFormat:
                                        NSLocalizedString(@"Parameter %@ as used", @"Header Infosection in ActionParameterValues Dialog"), 
                                        [param name]];
+}
+
+- (void)cancel:(id)sender {
+    // get Backup
+    self.operationItemActionParameter.parameterValue = _previousParameterValue;
+    [[self view] endEditing:YES];
+    [[self navigationController] popViewControllerAnimated:YES];
+}
+
+- (void)done:(id)sender {
+    XLog();
+    [self.operationItemActionParameter cleanNilValuesForParameter:self.operationItemActionParameter];
+    [[self view] endEditing:YES];
+    [[self navigationController] popViewControllerAnimated:YES];
 }
 
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate 

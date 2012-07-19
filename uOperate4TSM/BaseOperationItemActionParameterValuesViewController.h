@@ -11,14 +11,19 @@
 
 @class OperationItemActionParameter;
 @class BaseOperationItemActionParameterValuesViewController;
+@class OperationItemActionParameterComplexValue;
 
 @protocol OperationItemActionParameterValuesViewControllerDelegate <NSObject>
 - (void)valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
 @end
 
-@interface BaseOperationItemActionParameterValuesViewController : ViewWithInfoSectionViewController<OperationItemActionParameterValuesViewControllerDelegate>
+@interface BaseOperationItemActionParameterValuesViewController : ViewWithInfoSectionViewController<OperationItemActionParameterValuesViewControllerDelegate> {
+    UIBarButtonItem *_cancelButton;
+    UIBarButtonItem *_doneButton;
+}
 
 @property (nonatomic, strong) OperationItemActionParameter *operationItemActionParameter;
+@property (nonatomic, strong) OperationItemActionParameterComplexValue *previousParameterValue;
 @property (nonatomic, weak) id <OperationItemActionParameterValuesViewControllerDelegate> delegate;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;

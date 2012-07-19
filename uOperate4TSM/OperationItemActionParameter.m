@@ -334,7 +334,7 @@
 }
 
 - (void)saveAsUserDefault {
-    XLog(@"ParameterName : %@ with key %@", self.name, self.keyForUserDefaults);
+//    XLog(@"ParameterName : %@ with key %@", self.name, self.keyForUserDefaults);
     
     [self cleanNilValuesForParameter:self];
     NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
