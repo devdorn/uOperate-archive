@@ -364,7 +364,8 @@
 		01157E68157507F400253664 /* Operations */ = {
 			isa = PBXGroup;
 			children = (
-				01E40C0A15A7651D00ADD71B /* OperationActionParameterViewController */,
+				01E40C0A15A7651D00ADD71B /* OperationItemActionParameterViewController */,
+				01E7126615B986B100CFF9F0 /* OperationItemActionParameterValueViewController */,
 				01A27797159A132300A3E0F6 /* OperationItemViewController */,
 				01157E6D15751BB300253664 /* OperationItemDetailViewController.h */,
 				01157E6E15751BB300253664 /* OperationItemDetailViewController.m */,
@@ -712,11 +713,18 @@
 			name = Layer;
 			sourceTree = "<group>";
 		};
-		01E40C0A15A7651D00ADD71B /* OperationActionParameterViewController */ = {
+		01E40C0A15A7651D00ADD71B /* OperationItemActionParameterViewController */ = {
 			isa = PBXGroup;
 			children = (
 				01A6E5A815889678002FB79B /* OperationItemActionParametersViewController.h */,
 				01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */,
+			);
+			name = OperationItemActionParameterViewController;
+			sourceTree = "<group>";
+		};
+		01E7126615B986B100CFF9F0 /* OperationItemActionParameterValueViewController */ = {
+			isa = PBXGroup;
+			children = (
 				01B0EBAC159203DC001836C9 /* OperationItemActionParameterValuesViewController.h */,
 				01B0EBAD159203DD001836C9 /* OperationItemActionParameterValuesViewController.m */,
 				01E40C0B15A765A800ADD71B /* CheckInLibVolumeSearchViewController.h */,
@@ -730,7 +738,7 @@
 				01E40C0215A6E1B400ADD71B /* BaseOperationItemActionParameterValuesViewController.h */,
 				01E40C0315A6E1B500ADD71B /* BaseOperationItemActionParameterValuesViewController.m */,
 			);
-			name = OperationActionParameterViewController;
+			name = OperationItemActionParameterValueViewController;
 			sourceTree = "<group>";
 		};
 		01ED0B1D156E364E0066214D /* Operational Panel */ = {
