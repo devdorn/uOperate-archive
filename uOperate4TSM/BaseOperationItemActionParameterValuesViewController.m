@@ -42,6 +42,49 @@
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated]; 
     [self setInfoContent];
+
+    // register for keyboard notifications
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(keyboardWillShow:)
+                                                 name:UIKeyboardWillShowNotification
+                                               object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(keyboardWillHide:)
+                                                 name:UIKeyboardWillHideNotification
+                                               object:nil];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    
+    // unregister for keyboard notifications while not visible.
+    [[NSNotificationCenter defaultCenter] removeObserver:self
+                                                    name:UIKeyboardWillShowNotification
+                                                  object:nil];
+    
+    [[NSNotificationCenter defaultCenter] removeObserver:self
+                                                    name:UIKeyboardWillHideNotification
+                                                  object:nil];
+}
+
+
+- (void)keyboardWillShow:(NSNotification *)notification {
+    //TBD!
+    CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
+    CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
+    
+    XLog(@"frameBegin = %@", NSStringFromCGRect(frameBegin));
+    XLog(@"frameEnd = %@", NSStringFromCGRect(frameEnd)); 
+}
+
+- (void)keyboardWillHide:(NSNotification *)notification {
+    //TBD!
+    CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
+    CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
+    
+    XLog(@"frameBegin = %@", NSStringFromCGRect(frameBegin));
+    XLog(@"frameEnd = %@", NSStringFromCGRect(frameEnd));
 }
 
 - (void)valueChanged {
