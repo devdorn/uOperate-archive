@@ -11,12 +11,11 @@
 @implementation BaseFormFieldCell
 @synthesize delegate = _delegate;
 @synthesize validationExpression = _validationExpression;
-@synthesize originalBackgroundColor = _originalBackgroundColor;
+@synthesize textField = _textField;
 
 - (void)tapOut:(NSNotification *)notification {
 //    do something
 }
-
 
 #pragma mark - UITextFieldDelegate Functions
 
@@ -42,9 +41,8 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
 
-    // save color and Backgroundview for later use (validation)
-    self.originalBackgroundColor = self.backgroundColor;
-
+    self.textField.leftViewMode = UITextFieldViewModeAlways;
+    
     // we need to know when taped outside
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(tapOut:) 

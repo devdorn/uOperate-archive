@@ -7,11 +7,35 @@
 //
 
 #import "GlobalCategories.h"
+#import <QuartzCore/QuartzCore.h>
 
 @implementation UINavigationController (DelegateAutomaticDismissKeyboard)
 
 - (BOOL)disablesAutomaticKeyboardDismissal {
     return [self.topViewController disablesAutomaticKeyboardDismissal];
+}
+
+@end
+
+@implementation UITextField (InputValidationVisualisation) 
+
+- (void)showInputValidationVisualisationWithResult:(BOOL)validationResult {
+    if (!self.leftView) {
+        CGFloat halfSize = self.frame.size.height / 2;
+        CGRect frame = CGRectMake(0.0, 0.0, halfSize, halfSize);
+        self.leftView = [[UIView alloc] initWithFrame:frame];
+        self.leftView.layer.cornerRadius = halfSize;
+    }
+    
+    if (validationResult) {
+        self.leftView.backgroundColor = [UIColor greenColor];
+    } else {
+        self.leftView.backgroundColor = [UIColor redColor];       
+    }
+}
+
+- (void)hideInputValidationVisualisation {
+    self.leftView = nil;
 }
 
 @end

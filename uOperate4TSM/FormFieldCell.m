@@ -57,10 +57,12 @@
                                                         options:0
                                                           range:NSMakeRange(0, [newString length])];        
     
-    if (numberOfMatches > 0) {
-        self.backgroundColor = self.originalBackgroundColor;  
+    BOOL valid = numberOfMatches > 0;
+    
+    if (newString.length) {
+        [self.textField showInputValidationVisualisationWithResult:valid];    
     } else {
-        self.backgroundColor = [UIColor redColor];
+        [self.textField hideInputValidationVisualisation];
     }
     
     return YES;
@@ -76,10 +78,6 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.textField.delegate = self;
-    
-    // save color and Backgroundview for later use (validation)
-    self.backgroundColor = [UIColor clearColor];
-    self.originalBackgroundColor = self.backgroundColor;
 }
 
 @end

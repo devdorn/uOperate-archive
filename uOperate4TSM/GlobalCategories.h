@@ -10,3 +10,8 @@
 @interface UINavigationController (DelegateAutomaticDismissKeyboard)
 - (BOOL)disablesAutomaticKeyboardDismissal;
 @end
+
+@interface UITextField (InputValidationVisualisation) 
+- (void)showInputValidationVisualisationWithResult:(BOOL)validationResult;
+- (void)hideInputValidationVisualisation;
+@end

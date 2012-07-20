@@ -116,6 +116,8 @@
 		01E40C0615A74ED200ADD71B /* VolRangeAndVolListView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01E40C0515A74ED100ADD71B /* VolRangeAndVolListView.xib */; };
 		01E40C0915A74F2000ADD71B /* VolRangeAndVolListView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E40C0815A74F1F00ADD71B /* VolRangeAndVolListView.m */; };
 		01E40C0D15A765A800ADD71B /* CheckInLibVolumeSearchViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E40C0C15A765A800ADD71B /* CheckInLibVolumeSearchViewController.m */; };
+		01E7126B15B98ACA00CFF9F0 /* LibVolSearchBar~ipad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01E7126A15B98ACA00CFF9F0 /* LibVolSearchBar~ipad.xib */; };
+		01E7127315B9956C00CFF9F0 /* LibVolSearchBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E7127215B9956C00CFF9F0 /* LibVolSearchBar.m */; };
 		01EB557315A2E2FE00B08532 /* SoftwareVersionRange.m in Sources */ = {isa = PBXBuildFile; fileRef = 01EB557215A2E2FE00B08532 /* SoftwareVersionRange.m */; };
 		01ED0B1C156E35D40066214D /* BaseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B1B156E35D40066214D /* BaseViewController.m */; };
 		01ED0B24156E36CD0066214D /* SettingsListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B23156E36CD0066214D /* SettingsListViewController.m */; };
@@ -300,6 +302,9 @@
 		01E40C0815A74F1F00ADD71B /* VolRangeAndVolListView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VolRangeAndVolListView.m; sourceTree = "<group>"; };
 		01E40C0B15A765A800ADD71B /* CheckInLibVolumeSearchViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CheckInLibVolumeSearchViewController.h; sourceTree = "<group>"; };
 		01E40C0C15A765A800ADD71B /* CheckInLibVolumeSearchViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CheckInLibVolumeSearchViewController.m; sourceTree = "<group>"; };
+		01E7126A15B98ACA00CFF9F0 /* LibVolSearchBar~ipad.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "LibVolSearchBar~ipad.xib"; sourceTree = "<group>"; };
+		01E7127115B9956C00CFF9F0 /* LibVolSearchBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LibVolSearchBar.h; sourceTree = "<group>"; };
+		01E7127215B9956C00CFF9F0 /* LibVolSearchBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LibVolSearchBar.m; sourceTree = "<group>"; };
 		01EB557115A2E2FE00B08532 /* SoftwareVersionRange.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SoftwareVersionRange.h; sourceTree = "<group>"; };
 		01EB557215A2E2FE00B08532 /* SoftwareVersionRange.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SoftwareVersionRange.m; sourceTree = "<group>"; };
 		01ED0B1A156E35D40066214D /* BaseViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseViewController.h; sourceTree = "<group>"; };
@@ -458,6 +463,9 @@
 				01E40C0715A74F1E00ADD71B /* VolRangeAndVolListView.h */,
 				01E40C0815A74F1F00ADD71B /* VolRangeAndVolListView.m */,
 				01E40C0515A74ED100ADD71B /* VolRangeAndVolListView.xib */,
+				01E7127115B9956C00CFF9F0 /* LibVolSearchBar.h */,
+				01E7127215B9956C00CFF9F0 /* LibVolSearchBar.m */,
+				01E7126A15B98ACA00CFF9F0 /* LibVolSearchBar~ipad.xib */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -865,6 +873,7 @@
 				01E40C0615A74ED200ADD71B /* VolRangeAndVolListView.xib in Resources */,
 				01A3B3A415AB294D005735C5 /* VolListTextFieldCell.xib in Resources */,
 				01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */,
+				01E7126B15B98ACA00CFF9F0 /* LibVolSearchBar~ipad.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -940,6 +949,7 @@
 				01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */,
 				01FF5A2015B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m in Sources */,
 				0166BFCF15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m in Sources */,
+				01E7127315B9956C00CFF9F0 /* LibVolSearchBar.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
