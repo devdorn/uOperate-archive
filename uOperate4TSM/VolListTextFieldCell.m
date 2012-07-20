@@ -28,31 +28,11 @@
     return [NSString stringWithFormat:@"VOLList=%@", self.textField.text];
 }
 
-- (void)setValue:(NSString *)value {
-    [[self textField] setText:value];
-}
-
-- (void)tapOut:(NSNotification *)notification {
-    UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
-    CGPoint point = [gestureRecognizer locationInView:self.textField];
-    
-    if (!CGRectContainsPoint([self.textField frame], point)) {
-        if (self.textField.isEditing) {
-            [self textFieldShouldReturn:self.textField];            
-        }
-    }
-}
-
-#pragma mark - UITextFieldDelegate Functions
-- (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
-//    XLog();
-    return YES;
-}
-
-#pragma mark -
 - (void)layoutSubviews {
     [super layoutSubviews];
-    self.textField.delegate = self;
+    
+    self.backgroundColor = [UIColor whiteColor];
 }
+
 
 @end

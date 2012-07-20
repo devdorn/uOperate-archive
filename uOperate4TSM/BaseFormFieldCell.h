@@ -10,7 +10,7 @@
 #import "FormFieldCellDelegate.h"
 #import "BaseCustomCell.h"
 
-@interface BaseFormFieldCell : BaseCustomCell
+@interface BaseFormFieldCell : BaseCustomCell<UITextFieldDelegate>
 
 @property (nonatomic, weak) id<FormFieldCellDelegate> delegate;
 @property (nonatomic, copy) NSString *validationExpression;

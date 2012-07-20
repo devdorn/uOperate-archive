@@ -13,11 +13,54 @@
 @synthesize validationExpression = _validationExpression;
 @synthesize textField = _textField;
 
+- (NSString *)value {
+    return self.textField.text;
+}
+
+- (void)setValue:(NSString *)value {
+    [[self textField] setText:value];
+}
+
 - (void)tapOut:(NSNotification *)notification {
-//    do something
+    UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
+    CGPoint point = [gestureRecognizer locationInView:self.textField];
+    
+    if (!CGRectContainsPoint([self.textField frame], point)) {
+        if (self.textField.isEditing) {
+            [self textFieldShouldReturn:self.textField];            
+        }
+    }
 }
 
 #pragma mark - UITextFieldDelegate Functions
+// Sample for Number Validation : 
+// http://stackoverflow.com/questions/9344159/validate-numeric-input-to-uitextfield-as-the-user-enters-input
+
+- (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
+    
+    if (!self.validationExpression.length) {
+        return YES;
+    }
+    
+    NSString *newString = [self.textField.text stringByReplacingCharactersInRange:range withString:string];
+    NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:self.validationExpression 
+                                                                           options:NSRegularExpressionCaseInsensitive 
+                                                                             error:nil];
+    NSUInteger numberOfMatches = [regex numberOfMatchesInString:newString
+                                                        options:0
+                                                          range:NSMakeRange(0, [newString length])];        
+    
+    BOOL valid = numberOfMatches > 0;
+    
+    if (newString.length) {
+        [self.textField showInputValidationVisualisationWithResult:valid];    
+    } else {
+        [self.textField hideInputValidationVisualisation];
+    }
+    
+    return YES;
+}
+
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]) {
@@ -41,7 +84,9 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
 
+    self.textField.delegate = self;
     self.textField.leftViewMode = UITextFieldViewModeAlways;
+    self.backgroundColor = [UIColor clearColor];
     
     // we need to know when taped outside
     [[NSNotificationCenter defaultCenter] addObserver:self

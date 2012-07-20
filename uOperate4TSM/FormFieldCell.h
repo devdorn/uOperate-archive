@@ -10,9 +10,7 @@
 #import "BaseFormFieldCell.h"
 #import "FormFieldCellDelegate.h"
 
-@interface FormFieldCell : BaseFormFieldCell<UITextFieldDelegate> {
-    UIColor *_cellBackgroundColor;
-}
+@interface FormFieldCell : BaseFormFieldCell
 
 @property (nonatomic, weak) IBOutlet UITextField *textField;
 
