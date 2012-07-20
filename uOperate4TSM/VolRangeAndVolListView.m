@@ -42,6 +42,42 @@
     return self;
 }
 
+- (void)setShowVolumeSelection:(BOOL)showVolumeSelection {
+    _showVolumeSelection = showVolumeSelection;
+    
+    if (_showVolumeSelection) {
+        [self.segmentedControl insertSegmentWithTitle:kVolume atIndex:0 animated:NO]; 
+    } else {
+        if (self.segmentedControl.numberOfSegments == 3) {
+            [self.segmentedControl removeSegmentAtIndex:0 animated:NO];
+        }
+    }
+
+    [self setVolumeSelectionModeDependendText];
+    [self.segmentedControl setSelectedSegmentIndex:0];
+}
+
+- (void)setShowVolumesListButton:(BOOL)showVolumesListButton {
+    _showVolumesListButton = showVolumesListButton;
+    [self showVolumesListButton:showVolumesListButton];
+}
+
+- (void)showVolumesListButton:(BOOL)showVolumesListButton {
+    if (showVolumesListButton) {
+        self.volumesTextField.frame = CGRectMake(self.volumesTextField.frame.origin.x, 
+                                                 self.volumesTextField.frame.origin.y, 
+                                                 (self.volumesListButton.frame.origin.x - 15.0f),
+                                                 self.volumesTextField.frame.size.height);
+        self.volumesListButton.hidden = NO;
+    } else {
+        self.volumesTextField.frame = CGRectMake(self.volumesTextField.frame.origin.x, 
+                                                 self.volumesTextField.frame.origin.y, 
+                                                 self.titleLabel.frame.size.width,
+                                                 self.volumesTextField.frame.size.height);
+        self.volumesListButton.hidden = YES;
+    }
+}
+
 - (void)setEnabled:(BOOL)enabled {
     self.titleLabel.enabled = enabled;
     self.segmentedControl.enabled = enabled;
@@ -110,15 +146,6 @@
     return result;
 }
 
-- (void)hideVolumesListButton {
-    self.volumesTextField.frame = CGRectMake(self.volumesTextField.frame.origin.x, 
-                                             self.volumesTextField.frame.origin.y, 
-                                             self.titleLabel.frame.size.width,
-                                             self.volumesTextField.frame.size.height);
-    self.volumesListButton.hidden = YES;
-    
-}
-
 - (void)clearValues {
     self.volume = nil;
     self.volRange = nil;
@@ -146,7 +173,6 @@
     
     return YES;
 }
-
 
 - (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
     return YES;
@@ -178,7 +204,7 @@
     // TBD: better validation error display
     
     if (valid) {
-        self.backgroundColor = _cellBackgroundColor;  
+        self.backgroundColor = [UIColor whiteColor];  
     } else {
         self.backgroundColor = [UIColor redColor];
     }
@@ -204,33 +230,60 @@
 
 - (IBAction)showVolumesList:(id)sender {
     XLog();
+    [self endEditing:YES];
+}
+
+- (void)setVolumeSelectionModeDependendText {
+    if (self.segmentedControl.numberOfSegments == 3) {
+        self.volumesTextField.placeholder = NSLocalizedString(@"volume, volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
+        self.titleLabel.text = NSLocalizedString(@"VOLUME, VOLRange and VOLList", @"Title for VolRangeAndVolListView");        
+    } else {
+        self.volumesTextField.placeholder = NSLocalizedString(@"volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
+        self.titleLabel.text = NSLocalizedString(@"VOLRange and VOLList", @"Title for VolRangeAndVolListView");
+    }
+    
+    self.infoTextView.text = NSLocalizedString(@"VOLRange or VOLList are only available for SEARCH=YES and mutually exclusive.\nFormat for VOLRange: first-vol, lastvol\nFormat for VOLList: vol-1,vol2...", @"Info for VolRangeAndVolListView");
+}
+
+- (void)tapOut:(NSNotification *)notification {
+    UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
+    CGPoint point = [gestureRecognizer locationInView:self];
+    
+    if (!CGRectContainsPoint(self.volumesTextField.frame, point)
+        && !CGRectContainsPoint(self.segmentedControl.frame, point)
+        && !CGRectContainsPoint(self.volumesListButton.frame, point)
+        ) {
+        if (self.volumesTextField.isEditing) {
+            [self textFieldShouldReturn:self.volumesTextField];            
+        }
+    }
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    
+    // we need to know when taped outside
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(tapOut:) 
+                                                 name:NOTIFICATION_GLOBAL_TAP
+                                               object:self.window];
 }
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-    
-     _cellBackgroundColor = self.backgroundColor;
-    
-    self.titleLabel.text = NSLocalizedString(@"VOLRange and VOLList", @"Title for VolRangeAndVolListView");
-    self.volumesTextField.placeholder = NSLocalizedString(@"volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
-    self.infoTextView.text = NSLocalizedString(@"VOLRange or VOLList are only available for SEARCH=YES and mutually exclusive.\nFormat for VOLRange: first-vol, lastvol\nFormat for VOLList: vol-1,vol2...", @"Info for VolRangeAndVolListView");
+
     self.volumesTextField.delegate = self;
     
-    // extended version with listbutton (tbd!)
-    if (!self.showVolumesListButton) {
-        [self hideVolumesListButton];
-    }
-
     // manual segment handling!!
     [self.segmentedControl removeAllSegments];
-    NSUInteger index = -1;
-    if (self.showVolumeSelection) {
-        [self.segmentedControl insertSegmentWithTitle:kVolume atIndex:++index animated:NO]; 
-        self.volumesTextField.placeholder = NSLocalizedString(@"volume, volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
-    }
-    [self.segmentedControl insertSegmentWithTitle:kVOLRange atIndex:++index animated:NO];
-    [self.segmentedControl insertSegmentWithTitle:kVOLList atIndex:++index animated:NO];
+    [self.segmentedControl insertSegmentWithTitle:kVOLRange atIndex:0 animated:NO];
+    [self.segmentedControl insertSegmentWithTitle:kVOLList atIndex:1 animated:NO];
     [self.segmentedControl setSelectedSegmentIndex:0];
+    
+    self.showVolumesListButton = NO;
+    self.showVolumeSelection = NO;
+    
+   [self setVolumeSelectionModeDependendText];
 }
 
 - (void)dealloc {
@@ -240,5 +293,6 @@
     self.infoTextView = nil;
     self.volumesListButton = nil;
     self.delegate = nil;
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 @end

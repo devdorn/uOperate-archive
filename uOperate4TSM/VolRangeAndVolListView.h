@@ -17,9 +17,7 @@
 - (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *) volRangeAndVolListView shouldReturnWithText:(NSString *)text;
 @end
 
-@interface VolRangeAndVolListView : RoundedRectView <UITextFieldDelegate> {
-    UIColor *_cellBackgroundColor;
-}
+@interface VolRangeAndVolListView : RoundedRectView <UITextFieldDelegate> 
 
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
 @property (weak, nonatomic) IBOutlet UISegmentedControl *segmentedControl;
@@ -38,6 +36,7 @@
 
 - (IBAction)changeVolumesRepresentationMode:(id)sender;
 - (IBAction)showVolumesList:(id)sender;
-- (void)hideVolumesListButton;
+
+
 
 @end

@@ -65,6 +65,7 @@
 		013B927F158F649400F43568 /* OperationItemActionParameter.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B927E158F649400F43568 /* OperationItemActionParameter.m */; };
 		013B9283158F64E900F43568 /* OperationItemActionParameterValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */; };
 		013B9286158F68B000F43568 /* OperationItemActionLogEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */; };
+		0166BFCF15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */; };
 		0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */; };
 		017BD3D11599D7CC00846200 /* OperationItemActionsLogViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */; };
 		017BD3D51599D9B400846200 /* OperationItemActionsLogCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */; };
@@ -208,6 +209,8 @@
 		013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterValue.m; sourceTree = "<group>"; };
 		013B9284158F68B000F43568 /* OperationItemActionLogEntry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionLogEntry.h; sourceTree = "<group>"; };
 		013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionLogEntry.m; sourceTree = "<group>"; };
+		0166BFCD15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CheckOutLibVolumeVolumeNameViewController.h; sourceTree = "<group>"; };
+		0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CheckOutLibVolumeVolumeNameViewController.m; sourceTree = "<group>"; };
 		0179C96C159B403C00253105 /* OperationItemActionParameterGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParameterGroup.h; sourceTree = "<group>"; };
 		0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterGroup.m; sourceTree = "<group>"; };
 		017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionsLogViewController.h; sourceTree = "<group>"; };
@@ -718,6 +721,8 @@
 				01B0EBAD159203DD001836C9 /* OperationItemActionParameterValuesViewController.m */,
 				01E40C0B15A765A800ADD71B /* CheckInLibVolumeSearchViewController.h */,
 				01E40C0C15A765A800ADD71B /* CheckInLibVolumeSearchViewController.m */,
+				0166BFCD15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.h */,
+				0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */,
 				01BE59CC15AACCF100B20B9A /* LabelLibVolumeSearchViewController.h */,
 				01BE59C415AABF2C00B20B9A /* LabelLibVolumeSearchViewController.m */,
 				01FF5A1E15B4141300D6C318 /* BaseOperationItemActionParameterValuesTableViewController.h */,
@@ -926,6 +931,7 @@
 				01B8611615ADB2810016A101 /* OperationItemActionParameterComplexValue.m in Sources */,
 				01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */,
 				01FF5A2015B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m in Sources */,
+				0166BFCF15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

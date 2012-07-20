@@ -59,31 +59,25 @@
                         <key>Type</key>
                         <string>StringParameter</string>
                         <key>Name</key>
-                        <string>volume_name</string>
+                        <string>volume_name (CheckIn LV)</string>
                     </dict>
                     <dict>
                         <key>Name</key>
-                        <string>SEARCH (Test CheckinLVSearch)</string>
+                        <string>SEARCH</string>
                         <key>Type</key>
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
                         <string>CheckInLibVolumeSearchViewController</string>
-                        <!--<key>PossibleValues</key>
-                        <array>
-                            <dict>
-                                <key>Value</key>
-                                <string>Yes</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>No</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>Bulk</string>
-                            </dict>
-                        </array>-->
                     </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>volume_name (CheckOut LV)</string>
+                        <key>Type</key>
+                        <string>CustomControlParameter</string>
+                        <key>CustomValuesControllerName</key>
+                        <string>CheckOutLibVolumeVolumeNameViewController</string>
+                    </dict>
+                        
                     <dict>
                         <key>Name</key>
                         <string>LABELSource</string>
@@ -123,12 +117,12 @@
                                 <key>Value</key>
                                 <string>Value2</string>
                             </dict>
-                           <!--<dict>
+                            <dict>
                                 <key>Value</key>
                                 <string></string>
                                 <key>CustomCellName</key>
                                 <string>VolListTextFieldCell</string>
-                            </dict>-->
+                            </dict>
                             <dict>
                                 <key>Value</key>
                                 <dict>
