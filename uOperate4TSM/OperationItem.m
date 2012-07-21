@@ -11,6 +11,7 @@
 
 @implementation OperationItem
 @synthesize title = _title;
+@synthesize server = _server;
 
 + (NSArray *)entitySortColumnTitles {
     [NSException raise:@"Unimplemented"

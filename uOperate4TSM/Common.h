@@ -27,13 +27,14 @@ typedef enum {
 + (NSString *)localizedBoolean:(BOOL)value;
 + (NSNumber *)numberWithString:(NSString *)string;
 
++ (BOOL)isIPad;
+
 + (BOOL)string:(NSString *)firstString isEqualToString:(NSString *)secondString;
 + (NSString *)stringWithSpacesQuoted:(NSString *)string;
 + (NSString *)stringWithOutSpaces:(NSString *)string;
 
-+ (BOOL)isIPad;
++ (NSArray *)filterArray:(NSMutableArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value;
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor);
-
 @end

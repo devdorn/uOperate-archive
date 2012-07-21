@@ -51,6 +51,35 @@
     return [self fetchDummyServerData];
 }
 
+- (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    return result;
+}
+
+- (NSArray *)filterLibraryVolumes:(NSMutableArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName {
+    // regex
+    //predicate = [NSPredicate predicateWithFormat:@"dummy MATCHES '.*(iPhone|iPad).*'"];
+    
+    NSMutableArray *subpredicates = [[NSMutableArray alloc] init];
+    
+    if (status) {
+        [subpredicates addObject: [NSPredicate predicateWithFormat:@"volumeName CONTAINS[c] %@", volumeName]];
+    }
+
+    if (owner) {
+        [subpredicates addObject:[NSPredicate predicateWithFormat:@"owner CONTAINS[c] %@", owner]];
+    }
+    
+    if (volumeName) {
+       [subpredicates addObject:[NSPredicate predicateWithFormat:@"(volumeName CONTAINS[c] %@) OR volumeName MATCHES '%@'", owner]];
+    }
+    
+    NSPredicate *filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
+
+    return [libraryVolumes filteredArrayUsingPredicate:filter];
+}
+
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 200; i++) {
@@ -79,6 +108,8 @@
         }else {
             [drive setOnline:NO];        
         }
+        drive.server = server;
+        
         [result addObject:drive];
     }
     return result;
@@ -122,6 +153,8 @@
         [library setLastUpdateBy:[self stringWithString:@"Last Updated by" andCounter:120 *i]];
         [library setLastUpdate:[NSDate date]];        
 
+        library.server = server;
+        
         [result addObject:library];
     }
     
@@ -135,9 +168,8 @@
 - (NSArray *)searchForServerWithServerName:(NSString *)serverName {
     // decide, where to filter / search: Server or Client?
     NSMutableArray *serverList = [self fetchServerList];
-    return [serverList filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"serverName CONTAINS[c] %@", serverName]];
+    return [Common filterArray:serverList withKey:@"serverName" containsValue:serverName];
 }
-
 
 /*********** DUMMY DATA ************/
 - (NSMutableArray *)fetchDummyServerData {

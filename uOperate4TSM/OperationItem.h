@@ -9,6 +9,8 @@
 #import <Foundation/Foundation.h>
 #import "BaseUOperateModel.h"
 
+@class Server;
+
 typedef enum OperationItemType{
     OperationItemTypeUnknown,
     OperationItemTypeLibrary,
@@ -18,6 +20,7 @@ typedef enum OperationItemType{
 
 @protocol OperationItem <NSObject, BaseUOperateModel>
 
+@property (nonatomic, weak) Server *server;
 @property (nonatomic, copy) NSString *title;
 
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection;

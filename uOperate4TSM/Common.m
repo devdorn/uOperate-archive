@@ -147,6 +147,10 @@
     return trimmedString;
 }
 
++ (NSArray *)filterArray:(NSMutableArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value {
+    return [sourceArray filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"%K CONTAINS[cd] %@", key, value]];
+}
+
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor) {
     CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();
