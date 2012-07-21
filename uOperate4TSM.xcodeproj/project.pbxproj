@@ -119,6 +119,7 @@
 		01E7126B15B98ACA00CFF9F0 /* LibVolSearchBar~ipad.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01E7126A15B98ACA00CFF9F0 /* LibVolSearchBar~ipad.xib */; };
 		01E7127315B9956C00CFF9F0 /* LibVolSearchBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E7127215B9956C00CFF9F0 /* LibVolSearchBar.m */; };
 		01E7127615BAA22D00CFF9F0 /* LibraryVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E7127515BAA22D00CFF9F0 /* LibraryVolume.m */; };
+		01E7127915BAC0B500CFF9F0 /* LibraryVolumeListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E7127815BAC0B500CFF9F0 /* LibraryVolumeListViewController.m */; };
 		01EB557315A2E2FE00B08532 /* SoftwareVersionRange.m in Sources */ = {isa = PBXBuildFile; fileRef = 01EB557215A2E2FE00B08532 /* SoftwareVersionRange.m */; };
 		01ED0B1C156E35D40066214D /* BaseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B1B156E35D40066214D /* BaseViewController.m */; };
 		01ED0B24156E36CD0066214D /* SettingsListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B23156E36CD0066214D /* SettingsListViewController.m */; };
@@ -199,7 +200,7 @@
 		0136C88D156CE65F0085118A /* BaseUITableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseUITableViewController.m; sourceTree = "<group>"; };
 		0136C88F156CE8060085118A /* PullToRefreshUITableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PullToRefreshUITableViewController.h; sourceTree = "<group>"; };
 		0136C890156CE8060085118A /* PullToRefreshUITableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PullToRefreshUITableViewController.m; sourceTree = "<group>"; };
-		0136C892156CF0E80085118A /* BaseOperationItemListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; path = BaseOperationItemListViewController.h; sourceTree = "<group>"; };
+		0136C892156CF0E80085118A /* BaseOperationItemListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseOperationItemListViewController.h; sourceTree = "<group>"; };
 		0136C893156CF0E80085118A /* BaseOperationItemListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseOperationItemListViewController.m; sourceTree = "<group>"; };
 		0136C8A7156D1EA10085118A /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
 		0136C8BE156D3E6C0085118A /* Common.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Common.h; sourceTree = "<group>"; };
@@ -308,6 +309,8 @@
 		01E7127215B9956C00CFF9F0 /* LibVolSearchBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LibVolSearchBar.m; sourceTree = "<group>"; };
 		01E7127415BAA22D00CFF9F0 /* LibraryVolume.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LibraryVolume.h; sourceTree = "<group>"; };
 		01E7127515BAA22D00CFF9F0 /* LibraryVolume.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LibraryVolume.m; sourceTree = "<group>"; };
+		01E7127715BAC0B400CFF9F0 /* LibraryVolumeListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LibraryVolumeListViewController.h; sourceTree = "<group>"; };
+		01E7127815BAC0B500CFF9F0 /* LibraryVolumeListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LibraryVolumeListViewController.m; sourceTree = "<group>"; };
 		01EB557115A2E2FE00B08532 /* SoftwareVersionRange.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SoftwareVersionRange.h; sourceTree = "<group>"; };
 		01EB557215A2E2FE00B08532 /* SoftwareVersionRange.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SoftwareVersionRange.m; sourceTree = "<group>"; };
 		01ED0B1A156E35D40066214D /* BaseViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseViewController.h; sourceTree = "<group>"; };
@@ -541,6 +544,8 @@
 				0136C83E156A682D0085118A /* DriveListViewController.m */,
 				01B056FE158E1FD400837375 /* LibraryListViewController.h */,
 				01B056FF158E1FD400837375 /* LibraryListViewController.m */,
+				01E7127715BAC0B400CFF9F0 /* LibraryVolumeListViewController.h */,
+				01E7127815BAC0B500CFF9F0 /* LibraryVolumeListViewController.m */,
 				0136C892156CF0E80085118A /* BaseOperationItemListViewController.h */,
 				0136C893156CF0E80085118A /* BaseOperationItemListViewController.m */,
 			);
@@ -956,6 +961,7 @@
 				0166BFCF15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m in Sources */,
 				01E7127315B9956C00CFF9F0 /* LibVolSearchBar.m in Sources */,
 				01E7127615BAA22D00CFF9F0 /* LibraryVolume.m in Sources */,
+				01E7127915BAC0B500CFF9F0 /* LibraryVolumeListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

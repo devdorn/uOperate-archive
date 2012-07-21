@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 
 @class Server;
+@class Library;
 
 @interface OperationsStore : NSObject
 
@@ -19,6 +20,9 @@
 
 - (NSMutableArray *)fetchServerList;
 - (NSArray *)searchForServerWithServerName:(NSString *)serverName;
+
+- (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library;
+- (NSArray *)filterLibraryVolumes:(NSMutableArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName;
 
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server;
 - (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
