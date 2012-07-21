@@ -89,7 +89,7 @@
     }
     
     if (volumeName) {
-       [subpredicates addObject:[NSPredicate predicateWithFormat:@"(volumeName CONTAINS[c] %@) OR volumeName MATCHES '%@'", volumeName, volumeName]];
+       [subpredicates addObject:[NSPredicate predicateWithFormat:@"(volumeName CONTAINS[c] %@) OR (volumeName MATCHES '%@')", volumeName, volumeName]];
     }
     
     NSPredicate *filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
