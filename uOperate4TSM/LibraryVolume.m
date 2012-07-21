@@ -21,6 +21,7 @@
 @synthesize status = _status;
 @synthesize title = _title;
 @synthesize volumeName = _volumeName;
+@synthesize library = _library;
 
 - (OperationItemType)operationItemType {
     return OperationItemTypeLibraryVolume;

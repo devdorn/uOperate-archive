@@ -10,6 +10,7 @@
 #import "Server.h"
 #import "Drive.h"
 #import "Library.h"
+#import "LibraryVolume.h"
 
 @implementation OperationsStore
 @synthesize localServer = _localServer;
@@ -53,10 +54,26 @@
 
 - (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library {
     NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 100 ; i++) {
+        LibraryVolume *libVol = [[LibraryVolume alloc] init];
+        [libVol setCleaningsLeft:i];
+        [libVol setDevType:[self stringWithString:@"Device Type" andCounter:10 * i]];
+        [libVol setHomeElement:i];
+        [libVol setLastUse:[self stringWithString:@"Last Use" andCounter:10 * i]];
+        [libVol setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
+        [libVol setMediaType:[self stringWithString:@"Media Type" andCounter:10 * i]];        
+        [libVol setOwner:[self stringWithString:@"Owner" andCounter:10 * i]];                
+        [libVol setStatus:[self stringWithString:@"Status" andCounter:10 * i]];                
+        [libVol setVolumeName:[self stringWithString:@"Volume Name" andCounter:10 * i]];                
+        
+        libVol.library = library;
+        [result addObject:libVol];
+    }
     
     return result;
 }
 
+// TBD!!
 - (NSArray *)filterLibraryVolumes:(NSMutableArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName {
     // regex
     //predicate = [NSPredicate predicateWithFormat:@"dummy MATCHES '.*(iPhone|iPad).*'"];

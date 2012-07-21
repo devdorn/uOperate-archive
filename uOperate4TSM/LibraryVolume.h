@@ -9,6 +9,8 @@
 #import <UIKit/UIKit.h>
 #import "OperationItem.h"
 
+@class Library; 
+
 @interface LibraryVolume : OperationItem
 
 @property (nonatomic, copy) NSString *libraryName;
@@ -20,5 +22,7 @@
 @property (nonatomic) NSInteger cleaningsLeft;
 @property (nonatomic, copy) NSString *devType;
 @property (nonatomic, copy) NSString *mediaType;
+
+@property (nonatomic, weak) Library *library;
 
 @end
