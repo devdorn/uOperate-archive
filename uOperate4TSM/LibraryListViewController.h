@@ -7,9 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "OperationsViewController.h"
+#import "BaseOperationItemListViewController.h"
 
-@interface LibraryListViewController : OperationsViewController<SortViewDelegate> {
+@interface LibraryListViewController : BaseOperationItemListViewController {
     NSArray *_sortItems;
 }
     

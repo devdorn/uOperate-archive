@@ -1,0 +1,515 @@
+//
+//  BaseOperationsUITableViewController.m
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 23.05.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import "BaseOperationItemListViewController.h"
+#import "SortView.h"
+#import "OperationItemDetailViewController.h"
+#import "OperationItemActionsLogViewController.h"
+#import "OperationItemAction.h"
+#import "OperationsProcessStore.h"
+#import "User.h"
+
+#define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
+
+@implementation BaseOperationItemListViewController
+
+@synthesize tableView = _tableView;
+@synthesize currentServer = _currentServer;
+@synthesize refreshButton = _refreshButton;
+@synthesize actionButton = _actionButton;
+@synthesize toolbarView = _toolbarView;
+@synthesize toolbarViewLabel = _toolbarViewLabel;
+@synthesize infoPopover = _infoPopover;
+@synthesize selectedItems = _selectedItems;
+@synthesize sourceItems = _sourceItems;
+@synthesize sortView = _sortView;
+@synthesize actionLogButton = _actionLogButton;
+@synthesize sortButton = _sortButton;
+@synthesize currentOperationItemAction = _currentOperationItemAction;
+@synthesize currentActions;
+
+- (id)init {
+    self = [super init];
+    if (self) {
+         _selectedItems = [NSMutableArray array];
+        
+        [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0)]];
+        [[self sortView] setDelegate:self];
+        [[self view] addSubview:[self sortView]];
+        
+        [self initNavigationBar];
+        [self initToolBar];
+    }
+    return self;
+}
+
+- (void)initNavigationBar {
+    [self setRefreshButton:[[UIBarButtonItem alloc] 
+                            initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
+                            target:self
+                            action:@selector(refreshData:)]];    
+    
+    [self setActionLogButton:[[UIBarButtonItem alloc] 
+                            initWithTitle:@"Log" style:UIBarButtonItemStylePlain
+                            target:self
+                            action:@selector(showActionLog:event:)]];    
+    
+    [self setSortButton : [[UIBarButtonItem alloc] 
+                           initWithTitle:@"Sort" style:UIBarButtonItemStylePlain
+                           target:self
+                           action:@selector(toggleSortBar:)]];        
+    
+    [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
+                                                   [self refreshButton], 
+                                                   [self sortButton], 
+                                                   [self actionLogButton], nil] 
+                                         animated:YES];
+}
+
+- (void)initToolBar {
+    // action Button
+    [self setActionButton:[[UIBarButtonItem alloc]
+                           initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
+                           target:self 
+                           action:@selector(chooseAction:)]];
+    
+    [self enableActionButton:NO];
+    
+    // center View
+    [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
+    [[self toolbarView] setBackgroundColor:[UIColor clearColor]];
+    
+    // label for Center view
+    [self setToolbarViewLabel: [[UILabel alloc] initWithFrame:CGRectMake(0, 0,[self toolbarView].frame.size.width, 
+                                                                         [self toolbarView].frame.size.height)]];
+    [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
+    [[self toolbarViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
+    
+    // Different colors for different colored toolbars (iPad / iPhone)
+    [[self toolbarViewLabel] setTextColor: (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor]];
+    [[self toolbarView] addSubview:[self toolbarViewLabel]];
+    
+    UIBarButtonItem *spacer = [[UIBarButtonItem alloc] 
+                                initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
+                                target:nil 
+                                action:nil];
+    
+    UIBarItem *view = [[UIBarButtonItem alloc] initWithCustomView:[self toolbarView]];
+    
+    [self setToolbarItems:[NSArray arrayWithObjects:view, spacer, [self actionButton], nil] animated:YES];
+}
+
+- (void)enableAllButtons:(BOOL)enable {
+    [self enableActionButton:enable];
+    [self enableActionLogButton:enable];
+    [self enableRefreshButton:enable];
+    [self enableSortButton:enable];
+}
+
+- (void)enableActionButton:(BOOL)enable {
+    [[self actionButton] setEnabled:enable];
+}
+
+- (void)enableRefreshButton:(BOOL)enable {
+    [[self refreshButton] setEnabled:enable];    
+}
+
+- (void)enableActionLogButton:(BOOL)enable {
+    [[self actionLogButton] setEnabled:enable];
+}
+
+- (void)enableSortButton:(BOOL)enable {
+    [[self sortButton] setEnabled:enable];
+}
+
+- (NSMutableArray *)fetchOperationItems {
+    /*to override*/
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:ERROR_STRING, NSStringFromSelector(_cmd)]];
+    return nil;
+}
+
+- (void)refreshData:(id)sender {
+    [self setSourceItems:[self fetchOperationItems]];    
+    
+    if (self.sourceItems.count == 0) {
+        [self enableAllButtons:NO];
+        return;
+    }
+    
+    [self updateStatusBarItemStatistic];
+    
+    //trigger sort!
+    if ([self sortView]) {
+        [[self sortView] triggerSortWithCurrentValues];        
+    }
+    
+    // only delete selcted items if refresh button was tapped
+    if ([sender isEqual:self.refreshButton]) {
+        [self.selectedItems removeAllObjects];
+    }
+}
+
+- (void)showActionLog:(id)sender event:(UIEvent*)event { 
+    // workarround, because we need a sender with "bounds", which BarButton doesn't have
+    [self showItemProcessesInfoForCurrentOperationItemType:[[event.allTouches anyObject] view]];
+}
+
+- (void)toggleSortBar:(id)sender {
+    if (!_sortView) {
+        return;
+    }
+    if (_sortView.isHidden) {
+        [_sortView setHidden:NO animated:YES];
+    } else {
+        [_sortView setHidden:YES animated:YES];
+    }
+}
+
+- (void)updateStatusBarItemStatistic {
+    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]]];
+}
+
+- (void)setToolbarMessage:(NSString *)message {
+    [[self toolbarViewLabel] setText:message];
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [[self navigationController] setToolbarHidden:NO];
+
+    [self refreshData:nil];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    [[self navigationController] setToolbarHidden:YES];
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+
+    // Load the NIB files
+    UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
+    
+    // Register this NIB which contains the cell
+    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+}
+
+- (void)loadView {
+    [super loadView];
+    
+    // for whatever reason, on iPhone and iPad the view is missing 20px!!
+    // wrong original size iPhone {{0, 20}, {320, 460}}
+    // wrong original size iPad {{20, 0}, {748, 1024}}
+
+//    XLog(@"Framesize: %@", NSStringFromCGRect(self.view.frame));
+    [[self view] setFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)]; 
+    
+    [[self view] setBackgroundColor:[UIColor redColor]];
+    
+    self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:UITableViewStylePlain];
+    
+    [[self tableView] setDelegate:self];
+    [[self tableView] setDataSource:self];
+    [[self tableView] setRowHeight:OperationItemCellHeight];
+    self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
+    
+    [[self view] addSubview:self.tableView];
+}
+
+- (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender  {
+    
+    UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:viewController];
+    
+    if (Common.isIPad) {
+        // Make a rectangle that the frame of the button relative to 
+        // our table view
+        CGRect rect;
+        if ([sender respondsToSelector:@selector(bounds)]) {
+           rect = [[self view] convertRect:[sender bounds] fromView:sender];
+        } else {
+            return;
+        }
+
+        [self setInfoPopover:[[UIPopoverController alloc] initWithContentViewController:navController]];
+        [[self infoPopover] setDelegate:self];
+        [[self infoPopover] setPopoverContentSize:CGSizeMake(viewController.view.frame.size.width, 
+                                                             viewController.view.frame.size.height)];
+        [[self infoPopover] presentPopoverFromRect:rect 
+                                            inView:[self view] 
+                          permittedArrowDirections:UIPopoverArrowDirectionAny 
+                                          animated:YES];
+    } else {
+        [self presentViewController:navController animated:YES completion:nil];
+    }
+    
+}
+
+#pragma mark - OperationItemCellDelegate
+
+- (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell {
+//    XLog(@"%@", NSStringFromSelector(_cmd));  
+    return [[self tableView] indexPathForCell:cell];
+}
+
+- (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
+//    XLog(@"%@", NSStringFromSelector(_cmd));  
+    // get the item for the index path
+    OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
+    
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 420) 
+                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
+    
+    // Create a new DetailViewController and set its item
+    OperationItemDetailViewController *detailController = [[OperationItemDetailViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    
+    [detailController setTitle:[detail title]];
+    [self presentPopoverControllerWithViewController:detailController sender:sender];
+}
+
+- (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
+//     XLog(@"%@", NSStringFromSelector(_cmd));     
+    
+    OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
+    
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
+                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
+    
+    NSMutableArray *logEntries =  [[OperationsProcessStore sharedStore] fetchCurrentProcessesForOperationItem:detail];
+
+    // Create a new DetailViewController and set its item
+    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    
+    [detailController setTitle:[NSString stringWithFormat:NSLocalizedString(@"Current processes %@", @"Headline Actionlog"), [detail title]]];
+    [self presentPopoverControllerWithViewController:detailController sender:sender];
+}
+
+- (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
+//    XLog(@"%@", NSStringFromSelector(_cmd));     
+    
+    OperationItem *detail = [self operationItemForIndex:0];
+    
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
+                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
+    
+    NSMutableArray *logEntries =  [[OperationsProcessStore sharedStore] fetchCurrentProcessesForOperationItemType:detail.operationItemType startedByUser:[User currentUser]];
+    
+    // Create a new DetailViewController and set its item
+    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    
+    [detailController setTitle:NSLocalizedString(@"Triggered activities for all list entries", @"Headline Actionlog")];
+    [self presentPopoverControllerWithViewController:detailController sender:sender];
+}
+
+
+- (NSArray *)operationItemActionsForSelectedOperationItems {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
+    return [NSArray array];
+}
+
+#pragma mark - ActionSheetDelegate
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+//    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
+    
+    // Identifier the actions
+    if ([actionSheet tag] == ActionsDialogTagNumber) {
+        if ([actionSheet cancelButtonIndex] != buttonIndex) {
+            
+            NSArray *operationItemActions = [self operationItemActionsForSelectedOperationItems];
+            // TODO: make this call save!
+            self.currentOperationItemAction = [operationItemActions objectAtIndex:buttonIndex];
+            
+            if (!self.currentOperationItemAction.isParameterless) {
+                OperationItemActionParametersViewController *actionParametersController = [[OperationItemActionParametersViewController alloc] initWithOperationItemAction:self.currentOperationItemAction];
+                [actionParametersController setDelegate:self];
+                
+                UINavigationController *navigationController = [[UINavigationController alloc]
+                                                                initWithRootViewController:actionParametersController];
+                
+                [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
+                [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+                
+                [self presentViewController:navigationController animated:YES completion: nil];
+                
+            } else {
+                [self dialogOKCancelWithTitle:[NSString stringWithFormat:NSLocalizedString(@"Proceed with %@?", @"Headline for ActionSheet Alert"), 
+                                               self.currentOperationItemAction.title]];
+            }
+        }
+    } else if (buttonIndex == 0) { // OK!
+        if (self.currentOperationItemAction) {
+            XLog(@"Proceed Action %@ for %d OperationItems", 
+                 self.currentOperationItemAction.title, 
+                 [self.currentOperationItemAction.operationItems count]);
+        }
+        
+        if ([[self selectedItems] count] > 0) {
+            [[self tableView] reloadData];
+        }
+    }
+}
+
+- (void)chooseAction:(id)sender {
+    UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
+                                                             delegate:self
+                                                    cancelButtonTitle:nil
+                                               destructiveButtonTitle:nil
+                                                    otherButtonTitles:nil];
+    
+    [actionSheet setTag:ActionsDialogTagNumber];
+    [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+    NSArray *actions = [self operationItemActionsForSelectedOperationItems];
+    for (OperationItemAction *action in actions) {
+        if (![action isHidden]) {
+            [actionSheet addButtonWithTitle:[action title]];
+        }
+    }
+        
+    if ([actionSheet numberOfButtons] > 0) {
+        [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", "Cancel Button")];
+        [actionSheet setCancelButtonIndex:[actions count]];
+        [actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
+    }
+}
+
+- (void)dialogOKCancelWithTitle:(NSString *)title {
+    // TODO: not optimal!!
+    // Maybe we can build our own OK/Cancel Dialog View?
+    
+	// open a dialog with an OK and cancel button
+	UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:title
+                                                             delegate:self 
+                                                    cancelButtonTitle:nil 
+                                               destructiveButtonTitle:nil 
+                                                    otherButtonTitles:nil];
+    
+    // for use with iPad. Because normaly iPad didn't uses the cancel Button
+    [actionSheet addButtonWithTitle:NSLocalizedString(@"OK", @"OK Button")];
+    [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", @"Cancel Button")];
+    [actionSheet setDestructiveButtonIndex:0];
+    // Not for iPad because cancel button disapears!
+    if(!Common.isIPad){
+        [actionSheet setCancelButtonIndex:1];
+    }
+    
+    [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+    
+    // See: http://stackoverflow.com/questions/1197746/uiactionsheet-cancel-button-strange-behaviour
+    //[actionSheet showInView:self.parentViewController.tabBarController.view];
+    // THIS IS A BETTER SOLUTION: WORKS EVERYWHERE
+    [actionSheet showInView:[self.view.window.subviews objectAtIndex:0]];
+}
+
+
+- (OperationItem *)operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return [self operationItemForIndex:[indexPath row]];
+}
+
+- (OperationItem *)operationItemForIndex:(NSUInteger)index {
+    return ([self sourceItems]) ? [[self sourceItems] objectAtIndex:index] : nil;    
+}
+    
+
+#pragma mark - SortViewDelegate
+
+- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{}
+
+- (NSString *)keyPrefixForSavedSortParameters {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
+    
+    return @"";
+}
+
+- (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
+    //    XLog(@"%@", NSStringFromSelector(_cmd));  
+    CGRect tableFrame = self.tableView.frame;
+    [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
+                                         0, 
+                                         tableFrame.size.width, 
+                                         tableFrame.size.height)];
+}
+
+- (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect {
+    //    XLog(@"%@", NSStringFromSelector(_cmd)); 
+    //    XLog(@"frame with %f, height %f", rect.size.width, rect.size.height);
+    
+    CGRect tableFrame = self.tableView.frame;
+    [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
+                                         rect.size.height + rect.origin.y, 
+                                         tableFrame.size.width, 
+                                         tableFrame.size.height)];
+}
+
+
+#pragma mark - ActionPropertiesViewControllerDelegate
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
+}
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
+}
+
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
+    [NSException raise:@"Unimplemented"
+                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
+    
+    return YES;
+}
+
+#pragma mark - TableViewDelegate
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    return 0;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    return cell;
+}
+
+- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.row % 2 != 0) {
+        UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
+        [cell setBackgroundColor:altCellColor];
+    }
+}
+
+#pragma mark - Misc
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
+    // we don't want to show (and of course have to manually reposition!) the popover
+    if ([self infoPopover]) {
+        [[self infoPopover] dismissPopoverAnimated:YES];
+    }
+}
+
+
+//- (void)pushViewController:(UIViewController *)viewController withTransition:(UIViewAnimationTransition)transition {
+//    [UIView animateWithDuration:0.75
+//                     animations:^{
+//                         [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
+//                         [self.navigationController pushViewController:viewController animated:NO];
+//                         [UIView setAnimationTransition:transition forView:self.navigationController.view cache:NO];
+//                     }];
+//}
+
+//- (void)popViewController:(UIViewController *)viewController {
+//    [UIView animateWithDuration:0.75
+//                     animations:^{
+//                         [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
+//                         [UIView setAnimationTransition:UIViewAnimationTransitionFlipFromLeft forView:self.navigationController.view cache:NO];
+//                     }];
+//    [self.navigationController popViewControllerAnimated:NO];
+//}
+
+
+@end

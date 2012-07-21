@@ -7,9 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "OperationsViewController.h"
+#import "BaseOperationItemListViewController.h"
 
-@interface DriveListViewController : OperationsViewController {
+@interface DriveListViewController : BaseOperationItemListViewController {
     NSArray *_sortItems;
 }
 
