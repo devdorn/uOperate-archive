@@ -81,7 +81,7 @@
     NSMutableArray *subpredicates = [[NSMutableArray alloc] init];
     
     if (status) {
-        [subpredicates addObject: [NSPredicate predicateWithFormat:@"volumeName CONTAINS[c] %@", volumeName]];
+        [subpredicates addObject: [NSPredicate predicateWithFormat:@"status CONTAINS[c] %@", status]];
     }
 
     if (owner) {
@@ -89,7 +89,7 @@
     }
     
     if (volumeName) {
-       [subpredicates addObject:[NSPredicate predicateWithFormat:@"(volumeName CONTAINS[c] %@) OR volumeName MATCHES '%@'", owner]];
+       [subpredicates addObject:[NSPredicate predicateWithFormat:@"(volumeName CONTAINS[c] %@) OR volumeName MATCHES '%@'", volumeName, volumeName]];
     }
     
     NSPredicate *filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
