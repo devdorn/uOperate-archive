@@ -72,6 +72,11 @@
     }
 }
 
+#pragma mark - VolRangeAndVolListViewDelegate
+- (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(NSString *)presentationMode andSelectedLibraryVolumes:(NSArray *)selectedItems {
+    // do nothing
+}
+
 - (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView 
           shouldReturnWithText:(NSString *)text {
     if (self.selectedItem) {

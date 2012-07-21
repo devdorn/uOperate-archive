@@ -7,12 +7,43 @@
 //
 
 #import "CheckOutLibVolumeVolumeNameViewController.h"
+#import "OperationItemAction.h"
+#import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
+#import "LibraryVolumeListViewController.h"
+#import "Library.h"
 
 @implementation CheckOutLibVolumeVolumeNameViewController
 @synthesize volumesView = _volumesView;
+
+
+#pragma mark - VolRangeAndVolListViewDelegate
+- (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(NSString *)presentationMode andSelectedLibraryVolumes:(NSArray *)selectedItems {
+
+    // HOOOOO!!
+    Library *currentLibray = [self.operationItemActionParameter.operationItemActionParameterGroup.operationItemAction.operationItems objectAtIndex:0];
+    
+    LibraryVolumeListViewController *libvolController = [[LibraryVolumeListViewController alloc] initWithLibrary:currentLibray];
+    // TBD selected items!!
+    [self.navigationController pushViewController:libvolController animated:YES];
+}
+
+- (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView 
+          shouldReturnWithText:(NSString *)text {
+        [self.view endEditing:YES];
+    OperationItemActionParameterValue *value;
+    
+    if (self.volumesView.value) {
+        value = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:self.volumesView.value andOperationItemActionParameter:self.operationItemActionParameter];
+    }
+    
+    self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = value;
+    [self valueChanged];
+    
+    return YES;
+}
 
 - (void)loadView {
     [super loadView];
@@ -36,21 +67,6 @@
     
     [self.contentView addSubview:self.volumesView];
     self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
-}
-
-- (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView 
-          shouldReturnWithText:(NSString *)text {
-        [self.view endEditing:YES];
-    OperationItemActionParameterValue *value;
-    
-    if (self.volumesView.value) {
-        value = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:self.volumesView.value andOperationItemActionParameter:self.operationItemActionParameter];
-    }
-    
-    self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = value;
-    [self valueChanged];
-    
-    return YES;
 }
 
 @end

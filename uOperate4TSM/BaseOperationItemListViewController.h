@@ -34,6 +34,7 @@
 @property (nonatomic, strong) SortView *sortView;
 @property (nonatomic, strong) OperationItemAction *currentOperationItemAction;
 @property (nonatomic, strong) NSArray *currentActions;
+@property (nonatomic, strong) NSArray *sortItems;
 
 - (void)enableActionButton:(BOOL)enable;
 - (void)enableRefreshButton:(BOOL)enable;

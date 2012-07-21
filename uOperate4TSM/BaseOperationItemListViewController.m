@@ -31,12 +31,13 @@
 @synthesize actionLogButton = _actionLogButton;
 @synthesize sortButton = _sortButton;
 @synthesize currentOperationItemAction = _currentOperationItemAction;
-@synthesize currentActions;
+@synthesize currentActions = _currentActions;
+@synthesize sortItems = _sortItems;
 
 - (id)init {
     self = [super init];
     if (self) {
-         _selectedItems = [NSMutableArray array];
+         self.selectedItems = [NSMutableArray array];
         
         [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0)]];
         [[self sortView] setDelegate:self];
@@ -207,10 +208,8 @@
     // for whatever reason, on iPhone and iPad the view is missing 20px!!
     // wrong original size iPhone {{0, 20}, {320, 460}}
     // wrong original size iPad {{20, 0}, {748, 1024}}
-
-//    XLog(@"Framesize: %@", NSStringFromCGRect(self.view.frame));
     [[self view] setFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)]; 
-    
+    // to make sure we always see BUGS!
     [[self view] setBackgroundColor:[UIColor redColor]];
     
     self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:UITableViewStylePlain];

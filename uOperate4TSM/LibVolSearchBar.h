@@ -8,6 +8,8 @@
 
 #import <UIKit/UIKit.h>
 
+#define libVolSearachBarHeight 75.0f
+
 @interface LibVolSearchBar : UIView
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
 @property (weak, nonatomic) IBOutlet UIButton *statusButton;

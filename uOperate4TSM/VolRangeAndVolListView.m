@@ -7,6 +7,7 @@
 //
 
 #import "VolRangeAndVolListView.h"
+#import "LibraryVolumeListViewController.h"
 
 #define kVolume @"Volume"
 #define kVOLRange @"VOLRange"
@@ -25,6 +26,7 @@
 @synthesize volList = _volList;
 @synthesize delegate = _delegate;
 @synthesize enabled = _enabled;
+
 
 - (id)initWithFrame:(CGRect)frame {
     // manual nib loading
@@ -231,6 +233,10 @@
 - (IBAction)showVolumesList:(id)sender {
     XLog();
     [self endEditing:YES];
+    
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(VolRangeAndVolListViewDelegate) ]) {
+        [self.delegate showLibraryVolumesControllerWithVolumesRepresentationMode:[self volumeModeForSelectedSegment] andSelectedLibraryVolumes:[self.volumesTextField.text componentsSeparatedByString:@","]];
+    }
 }
 
 - (void)setVolumeSelectionModeDependendText {

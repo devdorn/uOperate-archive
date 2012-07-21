@@ -25,8 +25,8 @@
     self = [super init];
     if (self) {
         [self setTitle:@"Drives"];
-        _sortItems = [Drive entitySortColumnTitles];
-        [[self sortView] setSortItems:_sortItems];
+        self.sortItems = [Drive entitySortColumnTitles];
+        [[self sortView] setSortItems:self.sortItems];
     }
     return self;
 }
@@ -49,7 +49,7 @@
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
    // XLog(@"Sort witdh %d %@", index, sortDirection);
     
-    KeyLabelValue *item = [_sortItems objectAtIndex:index];
+    KeyLabelValue *item = [self.sortItems objectAtIndex:index];
     if (item) {
       //  XLog(@"Found: %@, sort by %@", [item label], [item key]);
         [[self sourceItems] sortUsingDescriptors:[Drive sortDescriptorsForKey:[item key] sortDirection:sortDirection]];

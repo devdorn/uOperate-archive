@@ -14,5 +14,4 @@
 
 @property (nonatomic, strong) VolRangeAndVolListView *volumesView;
 
-
 @end

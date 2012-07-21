@@ -9,8 +9,6 @@
 #import <UIKit/UIKit.h>
 #import "BaseOperationItemListViewController.h"
 
-@interface LibraryListViewController : BaseOperationItemListViewController {
-    NSArray *_sortItems;
-}
+@interface LibraryListViewController : BaseOperationItemListViewController 
     
 @end

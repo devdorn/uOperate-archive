@@ -14,7 +14,8 @@
 @class VolRangeAndVolListView;
 
 @protocol VolRangeAndVolListViewDelegate <NSObject>
-- (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *) volRangeAndVolListView shouldReturnWithText:(NSString *)text;
+- (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView shouldReturnWithText:(NSString *)text;
+- (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(NSString *)presentationMode andSelectedLibraryVolumes:(NSArray *)selectedItems;
 @end
 
 @interface VolRangeAndVolListView : RoundedRectView <UITextFieldDelegate> 
