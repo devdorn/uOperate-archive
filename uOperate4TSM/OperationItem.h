@@ -13,6 +13,7 @@ typedef enum OperationItemType{
     OperationItemTypeUnknown,
     OperationItemTypeLibrary,
     OperationItemTypeDrive,
+    OperationItemTypeLibraryVolume
 }OperationItemType;
 
 @protocol OperationItem <NSObject, BaseUOperateModel>

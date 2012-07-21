@@ -1,0 +1,24 @@
+//
+//  LibraryVolume.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 21.07.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+#import "OperationItem.h"
+
+@interface LibraryVolume : OperationItem
+
+@property (nonatomic, copy) NSString *libraryName;
+@property (nonatomic, copy) NSString *volumeName;
+@property (nonatomic, copy) NSString *status;
+@property (nonatomic, copy) NSString *owner;
+@property (nonatomic, copy) NSString *lastUse;
+@property (nonatomic) NSInteger homeElement;
+@property (nonatomic) NSInteger cleaningsLeft;
+@property (nonatomic, copy) NSString *devType;
+@property (nonatomic, copy) NSString *mediaType;
+
+@end

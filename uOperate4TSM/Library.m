@@ -92,7 +92,7 @@
                                                                       ascending: (sortDirection == SortDirectionAscending)];
     NSMutableArray *result = [NSMutableArray array];
 
-    // ignore basDisciptor in current sort request
+    // ignore baseDisciptor in current sort request
     if (key != @"libraryName") {
         [result addObject:currentDescriptor];
     }

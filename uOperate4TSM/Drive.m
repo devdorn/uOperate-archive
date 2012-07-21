@@ -83,7 +83,7 @@
                                                                   ascending:sortAscending];
     NSSortDescriptor *baseDescriptor2 = [[NSSortDescriptor alloc] initWithKey:@"driveName"
                                                                 ascending:sortAscending];
-    // litle hack, because of boolean meaning
+    // little hack, because of boolean meaning
     NSSortDescriptor *currentDescriptor = [[NSSortDescriptor alloc] initWithKey:key
                                            /* beware of the hack above, don't use sortAscending :(*/
                                                                       ascending:
@@ -107,7 +107,6 @@
     return result;
 }
 
-// TBD!!
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
 //    XLog();  
     
