@@ -34,17 +34,17 @@
     return self;
 }
 
-- (NSMutableArray *)localServer {
+- (NSArray *)localServer {
     return [self fetchLocalServerList];
 }
 
-- (NSMutableArray *)fetchLocalServerList {    
+- (NSArray *)fetchLocalServerList {    
     // Dummy!
     // TODO: get the User configured List
     return [self fetchServerList];
 }
 
-- (NSMutableArray *)fetchServerList {    
+- (NSArray *)fetchServerList {    
     // gets all available server from the webservice
    // NSMutableArray *server = [[NSMutableArray alloc]init];
 
@@ -74,7 +74,7 @@
 }
 
 // TBD!!
-- (NSArray *)filterLibraryVolumes:(NSMutableArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName {
+- (NSArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName {
     // regex
     //predicate = [NSPredicate predicateWithFormat:@"dummy MATCHES '.*(iPhone|iPad).*'"];
     
@@ -97,7 +97,7 @@
     return [libraryVolumes filteredArrayUsingPredicate:filter];
 }
 
-- (NSMutableArray *)fetchDrivesForServer:(Server *)server {
+- (NSArray *)fetchDrivesForServer:(Server *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
@@ -132,7 +132,7 @@
     return result;
 }
 
-- (NSMutableArray *)fetchLibrariesForServer:(Server *)server {
+- (NSArray *)fetchLibrariesForServer:(Server *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 50; i++) {
         Library *library = [[Library alloc] init];
@@ -184,12 +184,12 @@
 
 - (NSArray *)searchForServerWithServerName:(NSString *)serverName {
     // decide, where to filter / search: Server or Client?
-    NSMutableArray *serverList = [self fetchServerList];
+    NSArray *serverList = [self fetchServerList];
     return [Common filterArray:serverList withKey:@"serverName" containsValue:serverName];
 }
 
 /*********** DUMMY DATA ************/
-- (NSMutableArray *)fetchDummyServerData {
+- (NSArray *)fetchDummyServerData {
     // Dummy data
     // TODO: delete and get real Data!
     NSMutableArray *serverList = [[NSMutableArray alloc]init];

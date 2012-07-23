@@ -10,15 +10,28 @@
 
 #define libVolSearachBarHeight 75.0f
 
-@interface LibVolSearchBar : UIView
+@class LibVolSearchBar;
+
+@protocol LibVolSearchBarDelegate <NSObject>
+
+@optional
+- (void)libVolSearchBar:(LibVolSearchBar *)libvolSearchBar searchButtonClicked:(id)sender;
+- (void)libVolSearchBar:(LibVolSearchBar *)libvolSearchBar serverSelectionButtonClicked:(id)sender;
+- (void)libVolSearchBar:(LibVolSearchBar *)libvolSearchBar statusSelectionButtonClicked:(id)sender;
+- (void)libVolSearchBar:(LibVolSearchBar *)libvolSearchBar volumeSearchFieldDidEndEditing:(UITextField *)textField;
+@end
+
+@interface LibVolSearchBar : UIView <UITextFieldDelegate>
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
-@property (weak, nonatomic) IBOutlet UIButton *statusButton;
-@property (weak, nonatomic) IBOutlet UIButton *ownerButton;
+@property (weak, nonatomic) IBOutlet UIButton *statusSelectButton;
+@property (weak, nonatomic) IBOutlet UIButton *serverSelectButton;
 @property (weak, nonatomic) IBOutlet UITextField *searchTextField;
 @property (weak, nonatomic) IBOutlet UIButton *searchButton;
-- (IBAction)search:(id)sender;
-- (IBAction)showOwnerSelection:(id)sender;
-- (IBAction)showStatusSelection:(id)sender;
 
+@property (nonatomic, weak) id <LibVolSearchBarDelegate>delegate;
+
+- (IBAction)search:(id)sender;
+- (IBAction)showServerSelection:(id)sender;
+- (IBAction)showStatusSelection:(id)sender;
 
 @end

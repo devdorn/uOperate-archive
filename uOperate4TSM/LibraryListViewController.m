@@ -33,7 +33,7 @@
 }
 
 
-- (NSMutableArray *)fetchOperationItems {
+- (NSArray *)fetchOperationItems {
     return [[OperationsStore sharedStore]fetchLibrariesForServer:self.currentServer];
 }
 

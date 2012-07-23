@@ -10,10 +10,11 @@
 
 @implementation LibVolSearchBar
 @synthesize headlineLabel;
-@synthesize statusButton;
-@synthesize ownerButton;
+@synthesize statusSelectButton;
+@synthesize serverSelectButton;
 @synthesize searchTextField;
 @synthesize searchButton;
+@synthesize delegate = _delegate;
 
 - (id)initWithFrame:(CGRect)frame {
     // manual nib loading
@@ -32,32 +33,55 @@
 }
 
 - (IBAction)search:(id)sender {
-}
-
-- (IBAction)showOwnerSelection:(id)sender {
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(LibVolSearchBarDelegate)]) {
+        [self endEditing:YES];
+        [self.delegate libVolSearchBar:self searchButtonClicked:sender];
+    }
 }
 
 - (IBAction)showStatusSelection:(id)sender {
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(LibVolSearchBarDelegate)]) {
+        [self.delegate libVolSearchBar:self statusSelectionButtonClicked:sender];
+    }
 }
 
+- (IBAction)showServerSelection:(id)sender {
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(LibVolSearchBarDelegate)]) {
+        [self.delegate libVolSearchBar:self serverSelectionButtonClicked:sender];
+    }
+}
+
+#pragma mark - UITextFieldDelegate
+
+- (void)textFieldDidEndEditing:(UITextField *)textField {
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(LibVolSearchBarDelegate)]) {
+        [self.delegate libVolSearchBar:self volumeSearchFieldDidEndEditing:textField];
+    }
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    [self search:self.searchButton];
+    return YES;
+}
+
+#pragma mark - 
 
 - (void)layoutSubviews {
     [super layoutSubviews];
-    // add searchbar icon
-//    self.searchTextField.leftView
-
+    // TBD: add searchbar icon ?
+    self.searchTextField.delegate = self;
 }
 
 - (void)awakeFromNib {
     [super awakeFromNib];
 }
 
-
 - (void)dealloc {
     self.headlineLabel = nil;
-    self.statusButton = nil;
-    self.ownerButton = nil;
+    self.statusSelectButton = nil;
+    self.serverSelectButton = nil;
     self.searchTextField = nil;
     self.searchButton = nil;
+    self.delegate = nil;
 }
 @end

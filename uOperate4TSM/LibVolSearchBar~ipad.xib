@@ -99,7 +99,7 @@
 					<object class="IBUIButton" id="706687381">
 						<reference key="NSNextResponder" ref="191373211"/>
 						<int key="NSvFlags">295</int>
-						<string key="NSFrame">{{688, 33}, {70, 37}}</string>
+						<string key="NSFrame">{{678, 33}, {80, 37}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
@@ -213,22 +213,6 @@
 				</object>
 				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchOutletConnection" key="connection">
-						<string key="label">statusButton</string>
-						<reference key="source" ref="191373211"/>
-						<reference key="destination" ref="649963630"/>
-					</object>
-					<int key="connectionID">9</int>
-				</object>
-				<object class="IBConnectionRecord">
-					<object class="IBCocoaTouchOutletConnection" key="connection">
-						<string key="label">ownerButton</string>
-						<reference key="source" ref="191373211"/>
-						<reference key="destination" ref="25587229"/>
-					</object>
-					<int key="connectionID">10</int>
-				</object>
-				<object class="IBConnectionRecord">
-					<object class="IBCocoaTouchOutletConnection" key="connection">
 						<string key="label">searchButton</string>
 						<reference key="source" ref="191373211"/>
 						<reference key="destination" ref="706687381"/>
@@ -244,6 +228,22 @@
 					<int key="connectionID">18</int>
 				</object>
 				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">serverSelectButton</string>
+						<reference key="source" ref="191373211"/>
+						<reference key="destination" ref="25587229"/>
+					</object>
+					<int key="connectionID">20</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">statusSelectButton</string>
+						<reference key="source" ref="191373211"/>
+						<reference key="destination" ref="649963630"/>
+					</object>
+					<int key="connectionID">21</int>
+				</object>
+				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchEventConnection" key="connection">
 						<string key="label">showStatusSelection:</string>
 						<reference key="source" ref="649963630"/>
@@ -254,12 +254,12 @@
 				</object>
 				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchEventConnection" key="connection">
-						<string key="label">showOwnerSelection:</string>
+						<string key="label">showServerSelection:</string>
 						<reference key="source" ref="25587229"/>
 						<reference key="destination" ref="191373211"/>
 						<int key="IBEventType">7</int>
 					</object>
-					<int key="connectionID">14</int>
+					<int key="connectionID">19</int>
 				</object>
 				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchEventConnection" key="connection">
@@ -347,7 +347,7 @@
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">18</int>
+			<int key="maxID">21</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
@@ -356,7 +356,7 @@
 					<string key="superclassName">UIView</string>
 					<dictionary class="NSMutableDictionary" key="actions">
 						<string key="search:">id</string>
-						<string key="showOwnerSelection:">id</string>
+						<string key="showServerSelection:">id</string>
 						<string key="showStatusSelection:">id</string>
 					</dictionary>
 					<dictionary class="NSMutableDictionary" key="actionInfosByName">
@@ -364,8 +364,8 @@
 							<string key="name">search:</string>
 							<string key="candidateClassName">id</string>
 						</object>
-						<object class="IBActionInfo" key="showOwnerSelection:">
-							<string key="name">showOwnerSelection:</string>
+						<object class="IBActionInfo" key="showServerSelection:">
+							<string key="name">showServerSelection:</string>
 							<string key="candidateClassName">id</string>
 						</object>
 						<object class="IBActionInfo" key="showStatusSelection:">
@@ -375,19 +375,15 @@
 					</dictionary>
 					<dictionary class="NSMutableDictionary" key="outlets">
 						<string key="headlineLabel">UILabel</string>
-						<string key="ownerButton">UIButton</string>
 						<string key="searchButton">UIButton</string>
 						<string key="searchTextField">UITextField</string>
-						<string key="statusButton">UIButton</string>
+						<string key="serverSelectButton">UIButton</string>
+						<string key="statusSelectButton">UIButton</string>
 					</dictionary>
 					<dictionary class="NSMutableDictionary" key="toOneOutletInfosByName">
 						<object class="IBToOneOutletInfo" key="headlineLabel">
 							<string key="name">headlineLabel</string>
 							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="ownerButton">
-							<string key="name">ownerButton</string>
-							<string key="candidateClassName">UIButton</string>
 						</object>
 						<object class="IBToOneOutletInfo" key="searchButton">
 							<string key="name">searchButton</string>
@@ -397,8 +393,12 @@
 							<string key="name">searchTextField</string>
 							<string key="candidateClassName">UITextField</string>
 						</object>
-						<object class="IBToOneOutletInfo" key="statusButton">
-							<string key="name">statusButton</string>
+						<object class="IBToOneOutletInfo" key="serverSelectButton">
+							<string key="name">serverSelectButton</string>
+							<string key="candidateClassName">UIButton</string>
+						</object>
+						<object class="IBToOneOutletInfo" key="statusSelectButton">
+							<string key="name">statusSelectButton</string>
 							<string key="candidateClassName">UIButton</string>
 						</object>
 					</dictionary>

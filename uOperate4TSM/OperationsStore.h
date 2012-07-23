@@ -13,18 +13,18 @@
 
 @interface OperationsStore : NSObject
 
-@property (nonatomic, strong) NSMutableArray *localServer;
+@property (nonatomic, strong) NSArray *localServer;
 
 + (OperationsStore *)sharedStore;
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;
 
-- (NSMutableArray *)fetchServerList;
+- (NSArray *)fetchServerList;
 - (NSArray *)searchForServerWithServerName:(NSString *)serverName;
 
-- (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library;
-- (NSArray *)filterLibraryVolumes:(NSMutableArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName;
+- (NSArray *)fetchLibraryVolumesForLibrary:(Library *)library;
+- (NSArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName;
 
-- (NSMutableArray *)fetchDrivesForServer:(Server *)server;
-- (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
+- (NSArray *)fetchDrivesForServer:(Server *)server;
+- (NSArray *)fetchLibrariesForServer:(Server *)server;
 
 @end

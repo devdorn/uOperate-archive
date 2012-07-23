@@ -11,8 +11,7 @@
 
 @class Server;
 
-@interface ServerListViewController : PullToRefreshUITableViewController<UITabBarControllerDelegate>
-{
+@interface ServerListViewController : PullToRefreshUITableViewController<UITabBarControllerDelegate> {
     NSMutableArray *_serverList;
     UIViewController<UISplitViewControllerDelegate>  *_detailsViewController;
     UISegmentedControl *_segmentedControl;

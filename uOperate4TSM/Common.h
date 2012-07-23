@@ -33,7 +33,7 @@ typedef enum {
 + (NSString *)stringWithSpacesQuoted:(NSString *)string;
 + (NSString *)stringWithOutSpaces:(NSString *)string;
 
-+ (NSArray *)filterArray:(NSMutableArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value;
++ (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value;
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor);

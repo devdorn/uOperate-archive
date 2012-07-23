@@ -31,7 +31,7 @@
     return self;
 }
 
-- (NSMutableArray *)fetchOperationItems {
+- (NSArray *)fetchOperationItems {
     return [[OperationsStore sharedStore]fetchDrivesForServer:self.currentServer];
 }
 

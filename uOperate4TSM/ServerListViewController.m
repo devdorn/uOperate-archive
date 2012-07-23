@@ -169,7 +169,7 @@
     // Change button Text
     NSString *buttonText = [NSString stringWithFormat:@"%@ (%@)",
                             [self title],
-                            [[self currentServer] serverName]];
+                            [[self currentServer] title]];
     [[currentVCItem leftBarButtonItem] setTitle:buttonText];
     
     // Tell new view controller to use left bar button item of current nav item 
@@ -187,7 +187,7 @@
 }
 
 - (void)fetchEntries {
-    _serverList = [[OperationsStore sharedStore] localServer];
+    _serverList = [[[OperationsStore sharedStore] localServer] mutableCopy];
     [[self tableView] reloadData];
 }
 
@@ -278,7 +278,7 @@
     UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];
     [[cell rightImageView] setImage:statusImage];
     
-    [[cell headlineLabel] setText:[server serverName]];
+    [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
     
     NSMutableArray *roleTexts = [NSMutableArray array];

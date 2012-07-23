@@ -8,11 +8,24 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseOperationItemListViewController.h"
+#import "LibVolSearchBar.h"
 
 @class Library;
-@class LibVolSearchBar;
 
-@interface LibraryVolumeListViewController : BaseOperationItemListViewController
+@interface LibraryVolumeListViewController : BaseOperationItemListViewController<LibVolSearchBarDelegate, UIPickerViewDelegate, UIPickerViewDataSource> {
+    UIPickerView *_statusPicker;
+    UIPickerView *_serverPicker;
+    NSArray *_statusList;
+    NSArray *_serverSourceList;
+    NSMutableArray *_serverSelectionList;
+    
+    NSString *_selectedStatus;
+    Server *_selectedServer;
+    NSString *_volumeNameSearchText;
+    
+    NSArray *_libVolList;
+    NSArray *_filteredLibVolList;
+}
 
 @property (nonatomic, strong) Library *currentLibrary;
 @property (nonatomic, strong) LibVolSearchBar *libVolSearchBar;

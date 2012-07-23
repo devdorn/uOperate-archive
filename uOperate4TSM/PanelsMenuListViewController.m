@@ -23,7 +23,7 @@
     self = [super initWithStyle:style];
     if (self) {
         [self setCurrentServer:server];
-        [self setTitle:[NSString stringWithFormat:@"Panels for %@", [[self currentServer] serverName]]];
+        [self setTitle:[NSString stringWithFormat:@"Panels for %@", [[self currentServer] title]]];
         _panelNames = [[NSMutableArray alloc] initWithObjects:@"Operational Panel", @"Message Panel", @"Status Panel", nil];
     }
     return self;

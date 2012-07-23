@@ -33,7 +33,7 @@
 - (void)splitViewController:(UISplitViewController *)splitController willHideViewController:(UIViewController *)viewController withBarButtonItem:(UIBarButtonItem *)barButtonItem forPopoverController:(UIPopoverController *)popoverController {
     NSString *buttonText = [NSString stringWithFormat:@"%@ (%@)",
                             [viewController title],
-                            [[self currentServer] serverName]];
+                            [[self currentServer] title]];
     barButtonItem.title = buttonText;
     [self.navigationItem setLeftBarButtonItem:barButtonItem animated:YES];
 }

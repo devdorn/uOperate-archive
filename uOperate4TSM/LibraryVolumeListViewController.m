@@ -11,6 +11,10 @@
 #import "OperationsStore.h"
 #import "KeyLabelValue.h"
 #import "LibVolSearchBar.h"
+#import "Server.h"
+
+#define kAll NSLocalizedString(@"all", @"Filter key for eg. LibVol Search")
+#define kPickerRect CGRectMake(0, self.view.frame.size.height - 184.0f, self.view.frame.size.width, 184.0f)
 
 @implementation LibraryVolumeListViewController
 @synthesize currentLibrary = _currentLibrary;
@@ -23,6 +27,8 @@
         [self setTitle:@"Library Volumes"];
         self.sortItems = [LibraryVolume entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
+        
+        _filteredLibVolList = [[NSMutableArray alloc] init];
     }
     return self;    
 }
@@ -49,8 +55,128 @@
     return @"LibraryVolume";
 }
 
-- (NSMutableArray *)fetchOperationItems {
-    return [[OperationsStore sharedStore]fetchLibraryVolumesForLibrary:self.currentLibrary];
+- (NSArray *)fetchOperationItems {
+    return _filteredLibVolList;
+}
+
+#pragma mark - LibVolSearchBarDelegate
+
+- (void)libVolSearchBar:(LibVolSearchBar *)libvolSearchBar searchButtonClicked:(id)sender {
+
+    XLog(@"_selectedServer.serverName = %@", _selectedServer.serverName);
+    XLog(@"_selectedStatus = %@", _selectedStatus);
+    XLog(@"_volumeNameSearchText = %@", _volumeNameSearchText);
+    
+    if (!_libVolList) {
+        _libVolList = [[OperationsStore sharedStore]fetchLibraryVolumesForLibrary:self.currentLibrary];
+    }
+        
+    _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withStatus:_selectedStatus owner:_selectedServer.serverName andVolumeName:_volumeNameSearchText];
+
+    [self refreshData:nil];
+}
+
+- (void)libVolSearchBar:(LibVolSearchBar *)libvolSearchBar volumeSearchFieldDidEndEditing:(UITextField *)textField {
+    XLog();
+    _volumeNameSearchText = textField.text;
+}
+
+- (void)libVolSearchBar:(LibVolSearchBar *)libvolSearchBar statusSelectionButtonClicked:(id)sender {
+    XLog();    
+    if (!_statusPicker) {
+        _statusPicker = [[UIPickerView alloc] initWithFrame:kPickerRect];
+        _statusPicker.delegate = self;
+        _statusPicker.dataSource = self;
+        _statusPicker.showsSelectionIndicator = YES;
+        [self.view addSubview:_statusPicker];
+    }
+    
+    if (!_statusList) {
+       _statusList = [[NSArray alloc] initWithObjects:@"private",@"scratch", nil];
+    }
+    
+    _statusPicker.hidden = NO;
+    _serverPicker.hidden = YES;
+}
+
+
+- (void)libVolSearchBar:(LibVolSearchBar *)libvolSearchBar serverSelectionButtonClicked:(id)sender {
+    XLog();
+    if (!_serverPicker) {
+        _serverPicker = [[UIPickerView alloc] initWithFrame:kPickerRect];
+        _serverPicker.delegate = self;
+        _serverPicker.dataSource = self;
+        _serverPicker.showsSelectionIndicator = YES;
+        [self.view addSubview:_serverPicker];
+    }
+    
+    if (!_serverSelectionList) {
+        _serverSourceList = [[OperationsStore sharedStore] fetchServerList];
+        _serverSelectionList = [[NSMutableArray alloc] init];
+        for (Server *server in _serverSourceList) {
+            [_serverSelectionList addObject:server.title];
+        }
+    }
+    
+    _statusPicker.hidden = YES;
+    _serverPicker.hidden = NO;
+}
+
+#pragma mark - UIPickerViewDelegate
+
+- (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component {
+    XLog();
+    // attention = row 0 is "All"
+    if (pickerView == _statusPicker) {
+        if (row == 0) {
+            _selectedStatus = nil;
+        } else {
+            _selectedStatus = [_statusList objectAtIndex:row -1];           
+        }
+    } else if (pickerView == _serverPicker) {
+        if (row == 0) {
+            _selectedServer = nil;
+        } else {
+            _selectedServer = [_serverSourceList objectAtIndex:row -1];    
+        }
+    }
+   // pickerView.hidden = YES;
+}
+
+- (NSString *)pickerView:(UIPickerView *)pickerView titleForRow:(NSInteger)row forComponent:(NSInteger)component {
+    if (row == 0) {
+        return kAll;
+    }
+    
+    NSString *result;
+    if (pickerView == _statusPicker) {
+        result =  [_statusList objectAtIndex:row -1];
+    } else if (pickerView == _serverPicker) {
+        result =  [_serverSelectionList objectAtIndex:row -1];
+    }
+    
+    return result;
+}
+
+#pragma mark - UIPickerViewDataSource
+
+// returns the number of 'columns' to display.
+- (NSInteger)numberOfComponentsInPickerView:(UIPickerView *)pickerView {
+    return 1;
+}
+
+// returns the # of rows in each component..
+- (NSInteger)pickerView:(UIPickerView *)pickerView numberOfRowsInComponent:(NSInteger)component {
+    NSInteger result = 0;
+    
+    if (pickerView == _statusPicker) {
+        result = _statusList.count;
+    } else if (pickerView == _serverPicker) {
+        result =  _serverSelectionList.count;
+    }
+    
+    // first row is "all"!
+    return result + 1;
 }
 
 #pragma mark - TableView
@@ -108,7 +234,8 @@
     [super loadView];
     
     self.libVolSearchBar = [[LibVolSearchBar alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, libVolSearachBarHeight)];
-    self.libVolSearchBar.backgroundColor = [UIColor greenColor];
+    self.libVolSearchBar.backgroundColor = [UIColor lightGrayColor];
+    self.libVolSearchBar.delegate = self;
     
     [[self view] addSubview:self.libVolSearchBar];
     

@@ -30,7 +30,7 @@
     
     // shorter Headline for iPhone
     NSString *mainTitle = (Common.isIPad) ? @"Operational Panel" : @"OP";
-    NSString *serverName = [[self currentServer] serverName];        
+    NSString *serverName = [[self currentServer] title];        
     NSString *headline = [NSString stringWithFormat:@"%@ (%@)", serverName, mainTitle];
     
    [self setTitle:headline];

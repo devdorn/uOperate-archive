@@ -26,7 +26,7 @@
 //    [super viewWillAppear:animated];
 //    // shorter Headline for iPhone
 //    NSString *mainTitle = (Common.isIPad) ? @"Message Panel" : @"MP";
-//    NSString *headline = [NSString stringWithFormat:@"%@ (%@)", [[self currentServer] serverName], mainTitle];
+//    NSString *headline = [NSString stringWithFormat:@"%@ (%@)", [[self currentServer] title], mainTitle];
 //    
 //    // in case we live in a tabbar Controller ;)
 //    if (self.tabBarController) {

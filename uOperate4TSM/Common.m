@@ -147,7 +147,7 @@
     return trimmedString;
 }
 
-+ (NSArray *)filterArray:(NSMutableArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value {
++ (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value {
     return [sourceArray filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"%K CONTAINS[cd] %@", key, value]];
 }
 

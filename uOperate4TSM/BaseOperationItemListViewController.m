@@ -128,7 +128,7 @@
     [[self sortButton] setEnabled:enable];
 }
 
-- (NSMutableArray *)fetchOperationItems {
+- (NSArray *)fetchOperationItems {
     /*to override*/
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:ERROR_STRING, NSStringFromSelector(_cmd)]];
