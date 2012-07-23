@@ -18,13 +18,13 @@
 + (OperationsStore *)sharedStore;
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;
 
-- (NSArray *)fetchServerList;
-- (NSArray *)searchForServerWithServerName:(NSString *)serverName;
+- (NSMutableArray *)fetchServerList;
+- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName;
 
-- (NSArray *)fetchLibraryVolumesForLibrary:(Library *)library;
-- (NSArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName;
+- (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library;
+- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName;
 
-- (NSArray *)fetchDrivesForServer:(Server *)server;
-- (NSArray *)fetchLibrariesForServer:(Server *)server;
+- (NSMutableArray *)fetchDrivesForServer:(Server *)server;
+- (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
 
 @end

@@ -54,4 +54,10 @@
 - (void)initNavigationBar;
 - (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender;
 
+- (void)selectCell:(UITableViewCell *)cell;
+- (void)deselectCell:(UITableViewCell *)cell;
+- (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
+- (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
+
+
 @end

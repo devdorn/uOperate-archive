@@ -9,10 +9,6 @@
 #import "VolRangeAndVolListView.h"
 #import "LibraryVolumeListViewController.h"
 
-#define kVolume @"Volume"
-#define kVOLRange @"VOLRange"
-#define kVOLList @"VOLList"
-
 @implementation VolRangeAndVolListView
 @synthesize titleLabel;
 @synthesize segmentedControl;

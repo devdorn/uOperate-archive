@@ -11,6 +11,10 @@
 
 #define volRangeAndVolListViewHeight 187.0f
 
+#define kVolume @"Volume"
+#define kVOLRange @"VOLRange"
+#define kVOLList @"VOLList"
+
 @class VolRangeAndVolListView;
 
 @protocol VolRangeAndVolListViewDelegate <NSObject>

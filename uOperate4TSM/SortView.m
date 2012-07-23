@@ -104,14 +104,14 @@
             return NO;
         }];
         
-        if (_currenItemIndex > [_sortItems count] -1) {
-            _currenItemIndex = 0;
+        if (self.currenItemIndex > [_sortItems count] -1) {
+            self.currenItemIndex = 0;
         }
     }
     
     id lastSortDirection = [defaults objectForKey:[[self keyPrefix] stringByAppendingString:kLastSortDirection]];
     if (lastSortDirection) {
-        _currentSortDirection =  [lastSortDirection intValue];
+        self.currentSortDirection =  [lastSortDirection intValue];
     }
 }
 
@@ -119,8 +119,8 @@
 //    XLog(@"%d clicked",[sender selectedSegmentIndex]);
     if ([sender selectedSegmentIndex] == 1) {
         [self toggleSortDirection];
-        if ([self delegate]) {
-            [[self delegate] sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
+        if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
+            [self.delegate sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
         }
     } else {
         [self openSortPanel:sender];
@@ -131,10 +131,10 @@
 }
 
 - (void)toggleSortDirection {
-    if (_currentSortDirection == SortDirectionAscending) {
-        _currentSortDirection = SortDirectionDescending;
+    if (self.currentSortDirection == SortDirectionAscending) {
+        self.currentSortDirection = SortDirectionDescending;
     }else {
-        _currentSortDirection = SortDirectionAscending;
+        self.currentSortDirection = SortDirectionAscending;
     }
     [self setSortImageWithDirection:_currentSortDirection];
 }
@@ -186,9 +186,9 @@
 #pragma mark - ActionSheet Delegate
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
 //    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
-    if (buttonIndex <= [_sortItems count] -1) {
-        if (_currenItemIndex != buttonIndex) {
-            _currenItemIndex = buttonIndex;
+    if (buttonIndex <= [self.sortItems count] -1) {
+        if (self.currenItemIndex != buttonIndex) {
+            self.currenItemIndex = buttonIndex;
             [self saveSort];
             [self triggerSortWithCurrentValues];
         }
@@ -200,7 +200,7 @@
 
     [self restoreSavedSort];
     
-    KeyLabelValue *newItem = [_sortItems objectAtIndex:_currenItemIndex];
+    KeyLabelValue *newItem = [self.sortItems objectAtIndex:self.currenItemIndex];
     NSString *currentTitle = [_segmentedControl titleForSegmentAtIndex:0];
     
     // new sort, new Text
@@ -208,10 +208,10 @@
         [_segmentedControl setTitle:[newItem label] forSegmentAtIndex:0];
     }
     
-    if ([self delegate]) {
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
         [[self delegate] sortView:self 
-         didSelectSortItemAtIndex:_currenItemIndex 
-                    withDirection:_currentSortDirection];
+         didSelectSortItemAtIndex:self.currenItemIndex 
+                    withDirection:self.currentSortDirection];
     }
 }
 
@@ -254,8 +254,8 @@
                                 (self.frame.origin.y + self.frame.size.height) * -1, 
                                 self.frame.size.width, self.frame.size.height);
         [[NSNotificationCenter defaultCenter] removeObserver:self];
-        if ([self delegate]) {
-            [[self delegate] sortView:self didHide:YES];
+        if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
+            [self.delegate sortView:self didHide:YES];
         }
     } else {
         [super setHidden:NO];
@@ -267,8 +267,8 @@
                                                      name:NOTIFICATION_GLOBAL_TAP
                                                    object:self.window];
 
-        if ([self delegate]) {
-            [[self delegate] sortView:self didShowWithRect:self.frame];
+        if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
+            [self.delegate sortView:self didShowWithRect:self.frame];
         }
 //        XLog(@"frame with %f, height %f", self.frame.size.width, self.frame.size.height);
      }

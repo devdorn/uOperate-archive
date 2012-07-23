@@ -34,17 +34,17 @@
     return self;
 }
 
-- (NSArray *)localServer {
+- (NSMutableArray *)localServer {
     return [self fetchLocalServerList];
 }
 
-- (NSArray *)fetchLocalServerList {    
+- (NSMutableArray *)fetchLocalServerList {    
     // Dummy!
     // TODO: get the User configured List
     return [self fetchServerList];
 }
 
-- (NSArray *)fetchServerList {    
+- (NSMutableArray *)fetchServerList {    
     // gets all available server from the webservice
    // NSMutableArray *server = [[NSMutableArray alloc]init];
 
@@ -62,8 +62,18 @@
         [libVol setLastUse:[self stringWithString:@"Last Use" andCounter:10 * i]];
         [libVol setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
         [libVol setMediaType:[self stringWithString:@"Media Type" andCounter:10 * i]];        
-        [libVol setOwner:[self stringWithString:@"Owner" andCounter:10 * i]];                
-        [libVol setStatus:[self stringWithString:@"Status" andCounter:10 * i]];                
+        if (i % 2 == 0) {
+            [libVol setOwner:[self stringWithString:@"Server " andCounter:10 * i]];                
+        } else {
+            [libVol setOwner:[self stringWithString:@"Owner" andCounter:10 * i]];                
+        }
+
+        if (i % 2 == 0) {
+            [libVol setStatus:@"private"];                
+        } else {
+            [libVol setStatus:@"scratch"];                
+        }
+        
         [libVol setVolumeName:[self stringWithString:@"Volume Name" andCounter:10 * i]];                
         
         libVol.library = library;
@@ -74,7 +84,7 @@
 }
 
 // TBD!!
-- (NSArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName {
+- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName {
     // regex
     //predicate = [NSPredicate predicateWithFormat:@"dummy MATCHES '.*(iPhone|iPad).*'"];
     
@@ -92,12 +102,19 @@
        [subpredicates addObject:[NSPredicate predicateWithFormat:@"(volumeName CONTAINS[c] %@) OR (volumeName MATCHES '%@')", volumeName, volumeName]];
     }
     
-    NSPredicate *filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
-
-    return [libraryVolumes filteredArrayUsingPredicate:filter];
+    NSMutableArray *result;
+    
+    if (subpredicates.count) {
+        NSPredicate *filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
+        result =  [[libraryVolumes filteredArrayUsingPredicate:filter] mutableCopy];
+    } else {
+        result =  [libraryVolumes mutableCopy];
+    }
+    
+    return result;
 }
 
-- (NSArray *)fetchDrivesForServer:(Server *)server {
+- (NSMutableArray *)fetchDrivesForServer:(Server *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
@@ -132,7 +149,7 @@
     return result;
 }
 
-- (NSArray *)fetchLibrariesForServer:(Server *)server {
+- (NSMutableArray *)fetchLibrariesForServer:(Server *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 50; i++) {
         Library *library = [[Library alloc] init];
@@ -182,14 +199,14 @@
    return [NSString stringWithFormat:[string stringByAppendingString:@" %d"], counter];
 }
 
-- (NSArray *)searchForServerWithServerName:(NSString *)serverName {
+- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName {
     // decide, where to filter / search: Server or Client?
     NSArray *serverList = [self fetchServerList];
-    return [Common filterArray:serverList withKey:@"serverName" containsValue:serverName];
+    return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
 }
 
 /*********** DUMMY DATA ************/
-- (NSArray *)fetchDummyServerData {
+- (NSMutableArray *)fetchDummyServerData {
     // Dummy data
     // TODO: delete and get real Data!
     NSMutableArray *serverList = [[NSMutableArray alloc]init];

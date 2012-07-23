@@ -128,7 +128,7 @@
     [[self sortButton] setEnabled:enable];
 }
 
-- (NSArray *)fetchOperationItems {
+- (NSMutableArray *)fetchOperationItems {
     /*to override*/
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:ERROR_STRING, NSStringFromSelector(_cmd)]];
@@ -462,6 +462,57 @@
                 format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
     
     return YES;
+}
+
+#pragma mark - Table Helper
+- (NSMutableArray *)selectedItems {
+    if (!_selectedItems) {
+        _selectedItems = [[NSMutableArray alloc] init];
+    }
+    return _selectedItems;
+}
+
+- (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem {
+    if (!selectedItem) {
+        return;
+    }
+    
+    [[self selectedItems] removeAllObjects];
+    [[self selectedItems] addObject:selectedItem];
+}
+
+- (OperationItemActionParameterValue *)selectedItem {
+    if (![self selectedItems] || [[self selectedItems] count] == 0) {
+        return nil;
+    }
+    return [[self selectedItems] objectAtIndex:0];
+}
+
+
+- (void)selectCell:(UITableViewCell *)cell {
+	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
+	[[cell textLabel] setTextColor:SELECTED_CELL_LABEL_COLOR];
+}
+
+- (void)deselectCell:(UITableViewCell *)cell {
+	[cell setAccessoryType:UITableViewCellAccessoryNone];
+	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
+}
+
+- (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
+    [self selectCellAtIndexPath:indexPath];
+    [self deselectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
+}
+
+- (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
+    NSIndexPath *oldPath = [NSIndexPath indexPathForRow:
+                            [[[self sourceItems] objectAtIndex:0] 
+                             indexOfObject:[self selectedItem]] 
+                                              inSection:0];
+    
+    [self deselectCell:[[self tableView] cellForRowAtIndexPath:oldPath]];
+    [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
+    [self setSelectedItem:[self.sourceItems objectAtIndex:indexPath.row]];
 }
 
 #pragma mark - TableViewDelegate

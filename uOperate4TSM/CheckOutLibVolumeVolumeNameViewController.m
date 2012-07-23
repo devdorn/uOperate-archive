@@ -24,9 +24,22 @@
 
     // HOOOOO!!
     Library *currentLibray = [self.operationItemActionParameter.operationItemActionParameterGroup.operationItemAction.operationItems objectAtIndex:0];
-    
-    LibraryVolumeListViewController *libvolController = [[LibraryVolumeListViewController alloc] initWithLibrary:currentLibray];
-    // TBD selected items!!
+
+    // TBD!! Enum also in VolRangeAndVolListView?
+    LibraryVolumesSelectionMode selectionMode;
+
+    if (presentationMode == kVolume) {
+        selectionMode = LibraryVolumesSelectionModeVolumeName;
+    } else if (presentationMode == kVOLRange) {
+        selectionMode = LibraryVolumesSelectionModeVOLRange;
+    } else if (presentationMode == kVOLList) {
+        selectionMode = LibraryVolumesSelectionModeVOLList;
+    } else {
+        selectionMode = LibraryVolumesSelectionModeNone;
+    }
+        
+    LibraryVolumeListViewController *libvolController = [[LibraryVolumeListViewController alloc] initWithLibrary:currentLibray selectionMode:selectionMode andPreSelectedLibraryVolumes:selectedItems];
+
     [self.navigationController pushViewController:libvolController animated:YES];
 }
 

@@ -20,8 +20,9 @@
 @implementation LibraryVolumeListViewController
 @synthesize currentLibrary = _currentLibrary;
 @synthesize libVolSearchBar = _libVolSearchBar;
+@synthesize selectionMode = _selectionMode;
 
-- (id)initWithLibrary:(Library *)library {
+- (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumes {
     self = [super init];
     if (self) {
         self.currentLibrary = library;
@@ -30,25 +31,32 @@
         [[self sortView] setSortItems:self.sortItems];
         
         _filteredLibVolList = [[NSMutableArray alloc] init];
+        _selectionMode = selectionMode;
+        if (selectionMode != LibraryVolumesSelectionModeNone) {
+            // Preselection??
+        }
     }
     return self;    
 }
 
 // TBD!! Search, sort / filter??
-- (void)initNavigationBar {}
+//- (void)initNavigationBar {}
 
-- (void)initToolBar {}
+//- (void)initToolBar {}
 
 #pragma mark - SortViewDelegate
 
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
-    // XLog(@"Sort witdh %d %@", index, sortDirection);
+    XLog(@"Sort with %d %@", index, sortDirection);
+    if (!sortDirection) {
+        sortDirection = SortDirectionAscending;
+    }
     
     KeyLabelValue *item = [self.sortItems objectAtIndex:index];
     if (item) {
-        //  XLog(@"Found: %@, sort by %@", [item label], [item key]);
-        [[self sourceItems] sortUsingDescriptors:[LibraryVolume sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
-        [[self tableView] reloadData];
+        XLog(@"Found: %@, sort by %@", [item label], [item key]);
+        [self.sourceItems sortUsingDescriptors:[LibraryVolume sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
+        [self.tableView reloadData];
     }       
 }
 
@@ -56,8 +64,8 @@
     return @"LibraryVolume";
 }
 
-- (NSArray *)fetchOperationItems {
-    return _filteredLibVolList;
+- (NSMutableArray *)fetchOperationItems {
+    return [_filteredLibVolList mutableCopy];
 }
 
 #pragma mark - LibVolSearchBarDelegate
@@ -125,23 +133,30 @@
 
 #pragma mark - UIPickerViewDelegate
 
+// TBD!!!
 - (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component {
     XLog();
     // attention = row 0 is "All"
     if (pickerView == _statusPicker) {
+        NSString *btnText = @"Status";
         if (row == 0) {
             _selectedStatus = nil;
+            self.libVolSearchBar.statusSelectButton.titleLabel.text = [btnText stringByAppendingFormat:@" > %@", kAll];
         } else {
             _selectedStatus = [_statusList objectAtIndex:row -1];           
+           self.libVolSearchBar.statusSelectButton.titleLabel.text = [btnText stringByAppendingFormat:@" > %@", _selectedStatus];
         }
     } else if (pickerView == _serverPicker) {
+        NSString *btnText = @"Owner";
         if (row == 0) {
             _selectedServer = nil;
+            self.libVolSearchBar.serverSelectButton.titleLabel.text = [btnText stringByAppendingFormat:@" > %@", kAll];
         } else {
             _selectedServer = [_serverSourceList objectAtIndex:row -1];    
+            self.libVolSearchBar.serverSelectButton.titleLabel.text = [btnText stringByAppendingFormat:@" > %@", _selectedServer.title];
         }
     }
-   // pickerView.hidden = YES;
+    pickerView.hidden = YES;
 }
 
 - (NSString *)pickerView:(UIPickerView *)pickerView titleForRow:(NSInteger)row forComponent:(NSInteger)component {
@@ -231,16 +246,61 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (_hasNoResults) {
+        [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+        return;
+    }
+    
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
     
-    // TBD no Multi select (?)
+    NSInteger maxSelectedItems = 0;
+    switch (self.selectionMode) {
+        case LibraryVolumesSelectionModeVOLList:{
+            // 2-n
+            maxSelectedItems = self.sortItems.count;
+            break;
+        }
+        case LibraryVolumesSelectionModeVOLRange :{
+            // 1,2
+            maxSelectedItems = 2;
+            break;
+        }
+        case LibraryVolumesSelectionModeVolumeName :{
+            // 1
+            maxSelectedItems = 1;
+            break;
+        }
+        default:
+            maxSelectedItems = 0;
+            break;
+    }
+    
+    XLog(@"Selectionmode %d, maxselectedItems %d", self.selectionMode, maxSelectedItems);
+    
+    if (maxSelectedItems == 0) {
+        [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+        return;
+    }
     
     LibraryVolume *selectedLibraryVolume = [[self sourceItems] objectAtIndex:indexPath.row];
+    
+    // uncheck handling
+    if ([[self selectedItems] indexOfObject:selectedLibraryVolume] < [[self selectedItems] count]) {
+        [[self selectedItems] removeObject:selectedLibraryVolume];
+        [self deselectCell:[self.tableView cellForRowAtIndexPath:indexPath]];
+        [self.tableView deselectRowAtIndexPath:indexPath animated:YES];
+        return;
+    }
+    
+    if (maxSelectedItems == self.selectedItems.count) {
+        [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+        return;
+    }
     
     if ([cell accessoryType] == UITableViewCellAccessoryCheckmark) {
         [[self selectedItems] removeObject:selectedLibraryVolume];
         [cell setAccessoryType:UITableViewCellAccessoryNone];
-    }else {
+    } else {
         [[self selectedItems] addObject:selectedLibraryVolume];
         [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     }
