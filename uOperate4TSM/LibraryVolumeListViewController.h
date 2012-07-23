@@ -25,6 +25,8 @@
     
     NSArray *_libVolList;
     NSArray *_filteredLibVolList;
+    
+    BOOL _hasNoResults;
 }
 
 @property (nonatomic, strong) Library *currentLibrary;

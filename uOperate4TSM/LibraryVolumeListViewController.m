@@ -15,6 +15,7 @@
 
 #define kAll NSLocalizedString(@"all", @"Filter key for eg. LibVol Search")
 #define kPickerRect CGRectMake(0, self.view.frame.size.height - 184.0f, self.view.frame.size.width, 184.0f)
+#define kEmptyResult @"EmptyResult"
 
 @implementation LibraryVolumeListViewController
 @synthesize currentLibrary = _currentLibrary;
@@ -182,10 +183,28 @@
 #pragma mark - TableView
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [[self sourceItems] count];
+    NSInteger count = [[self sourceItems] count];
+    
+    if (count == 0) {
+        count = 1;
+        _hasNoResults = YES;
+    } else {
+        _hasNoResults = NO;
+    }
+
+    return count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (_hasNoResults) {
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:kEmptyResult];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:kEmptyResult];
+            cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
+        }
+        return cell;
+    }
+    
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     [cell setHideProcessIndicatorButton:YES]; 
     [cell setDelegate:self];
@@ -234,7 +253,7 @@
     [super loadView];
     
     self.libVolSearchBar = [[LibVolSearchBar alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, libVolSearachBarHeight)];
-    self.libVolSearchBar.backgroundColor = [UIColor lightGrayColor];
+    self.libVolSearchBar.backgroundColor = [UIColor whiteColor];
     self.libVolSearchBar.delegate = self;
     
     [[self view] addSubview:self.libVolSearchBar];
