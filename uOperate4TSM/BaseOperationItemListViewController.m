@@ -257,8 +257,6 @@
     // Create a new DetailViewController and set its item
     OperationItemDetailViewController *detailController = [[OperationItemDetailViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
-      XLog(@"AFTER2 : %@", NSStringFromCGRect(detailController.view.frame));
-    
     [detailController setTitle:[detail title]];
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }

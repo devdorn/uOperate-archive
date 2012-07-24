@@ -293,6 +293,8 @@
         [[self selectedItems] removeObject:selectedLibraryVolume];
         [self deselectCell:[self.tableView cellForRowAtIndexPath:indexPath]];
         [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
+        // Update status bar
+        [self updateStatusBarItemStatistic];
         return;
     }
     
