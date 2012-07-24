@@ -109,6 +109,7 @@
 		01C3CA7915790CB700100222 /* UIView+Positioning.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7415790CB700100222 /* UIView+Positioning.m */; };
 		01C3CA7A15790CB700100222 /* UIView+Size.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7615790CB700100222 /* UIView+Size.m */; };
 		01C3CA7E15790D9D00100222 /* BarBackgroundLayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7D15790D9D00100222 /* BarBackgroundLayer.m */; };
+		01CC6A7E15BEECA5000DA159 /* ListFilterProperty.m in Sources */ = {isa = PBXBuildFile; fileRef = 01CC6A7D15BEECA5000DA159 /* ListFilterProperty.m */; };
 		01D899031594B82200D3C775 /* GlobalCategories.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D899021594B82200D3C775 /* GlobalCategories.m */; };
 		01D8990D15984E1200D3C775 /* RoundedRectView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D8990C15984E1200D3C775 /* RoundedRectView.m */; };
 		01E40BFD15A6CE8200ADD71B /* ViewWithInfoSectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E40BFC15A6CE8100ADD71B /* ViewWithInfoSectionViewController.m */; };
@@ -289,6 +290,8 @@
 		01C3CA7615790CB700100222 /* UIView+Size.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIView+Size.m"; sourceTree = "<group>"; };
 		01C3CA7C15790D9D00100222 /* BarBackgroundLayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BarBackgroundLayer.h; sourceTree = "<group>"; };
 		01C3CA7D15790D9D00100222 /* BarBackgroundLayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BarBackgroundLayer.m; sourceTree = "<group>"; };
+		01CC6A7C15BEECA5000DA159 /* ListFilterProperty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListFilterProperty.h; sourceTree = "<group>"; };
+		01CC6A7D15BEECA5000DA159 /* ListFilterProperty.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListFilterProperty.m; sourceTree = "<group>"; };
 		01D898FE1594B5AA00D3C775 /* GlobalCategories.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GlobalCategories.h; sourceTree = "<group>"; };
 		01D899021594B82200D3C775 /* GlobalCategories.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GlobalCategories.m; sourceTree = "<group>"; };
 		01D8990B15984E1200D3C775 /* RoundedRectView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RoundedRectView.h; sourceTree = "<group>"; };
@@ -554,6 +557,8 @@
 				01EB557115A2E2FE00B08532 /* SoftwareVersionRange.h */,
 				01EB557215A2E2FE00B08532 /* SoftwareVersionRange.m */,
 				017E724215A493440004210D /* BaseUOperateModel.h */,
+				01CC6A7C15BEECA5000DA159 /* ListFilterProperty.h */,
+				01CC6A7D15BEECA5000DA159 /* ListFilterProperty.m */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -952,6 +957,7 @@
 				0166BFCF15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m in Sources */,
 				01E7127615BAA22D00CFF9F0 /* LibraryVolume.m in Sources */,
 				01E7127915BAC0B500CFF9F0 /* LibraryVolumeListViewController.m in Sources */,
+				01CC6A7E15BEECA5000DA159 /* ListFilterProperty.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
