@@ -454,6 +454,34 @@
 }
 
 #pragma mark - Table Helper
+
+- (void)selectTableViewCellForCurrentItem:(id)currentItem forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath{
+
+    // uncheck handling
+    if ([[self selectedItems] indexOfObject:currentItem] < [[self selectedItems] count]) {
+        [[self selectedItems] removeObject:currentItem];
+        [self deselectCell:[self.tableView cellForRowAtIndexPath:indexPath]];
+        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
+        return;
+    }
+    
+    if (maximumSelectionCount <= self.selectedItems.count) {
+        if (maximumSelectionCount == 1) {
+            // deselect the other cell and select this one
+            [self selectCellAtIndexPath:indexPath];
+        } else {
+            [self.tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+        }
+        
+        return;
+    }
+    
+    UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
+    [self selectCell:cell];
+    [[self selectedItems] addObject:currentItem];
+
+}
+
 - (NSMutableArray *)selectedItems {
     if (!_selectedItems) {
         _selectedItems = [[NSMutableArray alloc] init];
@@ -479,11 +507,13 @@
 
 
 - (void)selectCell:(UITableViewCell *)cell {
+    XLog(@"%@", ((OperationItemCell *) cell).headlineLabel.text);
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
 	[[cell textLabel] setTextColor:SELECTED_CELL_LABEL_COLOR];
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
+    XLog(@"%@", ((OperationItemCell *) cell).headlineLabel.text);
 	[cell setAccessoryType:UITableViewCellAccessoryNone];
 	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
 }
@@ -495,9 +525,8 @@
 
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
     NSIndexPath *oldPath = [NSIndexPath indexPathForRow:
-                            [[[self sourceItems] objectAtIndex:0] 
-                             indexOfObject:[self selectedItem]] 
-                                              inSection:0];
+                            [[self sourceItems] indexOfObject:[self selectedItem]] 
+                                              inSection:indexPath.section];
     
     [self deselectCell:[[self tableView] cellForRowAtIndexPath:oldPath]];
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];

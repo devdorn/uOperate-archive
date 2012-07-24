@@ -102,6 +102,10 @@
     }
 }
 
+- (UILabel *)textLabel {
+    return self.headlineLabel;
+}
+
 - (void)dealloc {
     self.delegate = nil;
 }

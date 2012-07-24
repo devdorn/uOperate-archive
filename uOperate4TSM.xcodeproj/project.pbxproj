@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0104CFEB15BEF497008B7C77 /* ListFilterListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0104CFEA15BEF497008B7C77 /* ListFilterListViewController.m */; };
 		010C1DE915874BAC00531DE2 /* operationalPanel.png in Resources */ = {isa = PBXBuildFile; fileRef = 010C1DE715874BAC00531DE2 /* operationalPanel.png */; };
 		010C1DEA15874BAC00531DE2 /* operationalPanel@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 010C1DE815874BAC00531DE2 /* operationalPanel@2x.png */; };
 		010C1DED15874CA500531DE2 /* messagePanel.png in Resources */ = {isa = PBXBuildFile; fileRef = 010C1DEB15874CA500531DE2 /* messagePanel.png */; };
@@ -128,6 +129,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0104CFE915BEF497008B7C77 /* ListFilterListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListFilterListViewController.h; sourceTree = "<group>"; };
+		0104CFEA15BEF497008B7C77 /* ListFilterListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListFilterListViewController.m; sourceTree = "<group>"; };
 		010C1DE715874BAC00531DE2 /* operationalPanel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = operationalPanel.png; sourceTree = "<group>"; };
 		010C1DE815874BAC00531DE2 /* operationalPanel@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "operationalPanel@2x.png"; sourceTree = "<group>"; };
 		010C1DEB15874CA500531DE2 /* messagePanel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = messagePanel.png; sourceTree = "<group>"; };
@@ -380,6 +383,8 @@
 				01157E6E15751BB300253664 /* OperationItemDetailViewController.m */,
 				017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */,
 				017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */,
+				0104CFE915BEF497008B7C77 /* ListFilterListViewController.h */,
+				0104CFEA15BEF497008B7C77 /* ListFilterListViewController.m */,
 			);
 			name = Operations;
 			sourceTree = "<group>";
@@ -958,6 +963,7 @@
 				01E7127615BAA22D00CFF9F0 /* LibraryVolume.m in Sources */,
 				01E7127915BAC0B500CFF9F0 /* LibraryVolumeListViewController.m in Sources */,
 				01CC6A7E15BEECA5000DA159 /* ListFilterProperty.m in Sources */,
+				0104CFEB15BEF497008B7C77 /* ListFilterListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

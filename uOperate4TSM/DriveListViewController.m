@@ -132,17 +132,11 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
     Drive *selectedDrive = [[self sourceItems] objectAtIndex:indexPath.row];
     
-    if ([cell accessoryType] == UITableViewCellAccessoryCheckmark) {
-        [[self selectedItems] removeObject:selectedDrive];
-        [cell setAccessoryType:UITableViewCellAccessoryNone];
-    }else {
-        [[self selectedItems] addObject:selectedDrive];
-        [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-    }
-    
+    [self selectTableViewCellForCurrentItem:selectedDrive 
+                    forMaxiumSelectionCount:[self.sourceItems count] 
+                                atIndexPath:indexPath];    
     // Update status bar
     [self updateStatusBarItemStatistic];
 
@@ -151,7 +145,7 @@
     self.currentActions = [self operationItemActionsForSelectedOperationItems];
     [self enableActionButton:([self.currentActions count] > 0)];
     
-    [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+    [self.tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
 
 @end

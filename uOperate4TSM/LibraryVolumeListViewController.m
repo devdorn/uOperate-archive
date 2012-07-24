@@ -12,6 +12,8 @@
 #import "KeyLabelValue.h"
 #import "Server.h"
 #import "Library.h"
+#import "ListFilterListViewController.h"
+#import "ListFilterProperty.h"
 
 #define kAll NSLocalizedString(@"all", @"Filter key for eg. LibVol Search")
 #define kEmptyResult @"EmptyResult"
@@ -204,7 +206,13 @@
         }
 
         cell.textLabel.text = NSLocalizedString(@"Filter", @"Filter text in tablecell");
-        cell.detailTextLabel.text = @"TBD > Values from FilterViewController";
+        NSString *filterSummary = @"";
+        for (ListFilterProperty *listFilterProperty in [self filterProperties]) {
+            if (listFilterProperty.filterValue) {
+                filterSummary = [filterSummary stringByAppendingFormat:@"%@=%@", listFilterProperty.name, listFilterProperty.filterValue];
+            }
+        }
+        cell.detailTextLabel.text = filterSummary;
 
         return cell;
     }
@@ -242,11 +250,36 @@
     return cell;
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
 
+- (NSMutableArray *)filterProperties {
+    
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    
+    // TBD VolumeName! Textfield
+    
+    // Status 
+    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"Status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
+    
+    [result addObject:statusFilter];
+
+    NSMutableArray *serverList = [[OperationsStore sharedStore] fetchServerList];
+    NSMutableArray *serverNames = [[NSMutableArray alloc] init];
+    for (Server *server in serverList) {
+        [serverNames addObject:server.serverName];
+    }
+    // Server
+    ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"Owner" filterValue:nil andPossibleFilterValues:serverNames];
+    [result addObject:serverFilter];
+
+    return result;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) {
-        // TBD open new FilterController!
-        [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+        ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:[self filterProperties] andStyle:UITableViewStyleGrouped];
+        
+        [[self navigationController] pushViewController:filterController animated:YES];
+        [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
         return;
     }
     
@@ -254,8 +287,6 @@
         [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
         return;
     }
-    
-    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
     
     NSInteger maxSelectedItems = 0;
     switch (self.selectionMode) {
@@ -287,34 +318,14 @@
     }
     
     LibraryVolume *selectedLibraryVolume = [[self sourceItems] objectAtIndex:indexPath.row];
-    
-    // uncheck handling
-    if ([[self selectedItems] indexOfObject:selectedLibraryVolume] < [[self selectedItems] count]) {
-        [[self selectedItems] removeObject:selectedLibraryVolume];
-        [self deselectCell:[self.tableView cellForRowAtIndexPath:indexPath]];
-        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
-        // Update status bar
-        [self updateStatusBarItemStatistic];
-        return;
-    }
-    
-    if (maxSelectedItems == self.selectedItems.count) {
-        [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
-        return;
-    }
-    
-    if ([cell accessoryType] == UITableViewCellAccessoryCheckmark) {
-        [[self selectedItems] removeObject:selectedLibraryVolume];
-        [cell setAccessoryType:UITableViewCellAccessoryNone];
-    } else {
-        [[self selectedItems] addObject:selectedLibraryVolume];
-        [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-    }
+    [self selectTableViewCellForCurrentItem:selectedLibraryVolume 
+                    forMaxiumSelectionCount:maxSelectedItems 
+                                atIndexPath:indexPath];
     
     // Update status bar
     [self updateStatusBarItemStatistic];
     
-    [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+    [self.tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
 
 @end

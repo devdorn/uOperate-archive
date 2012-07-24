@@ -139,8 +139,8 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     //    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
     Library *selectedLibrary = [[self sourceItems] objectAtIndex:indexPath.row];
-    [[self selectedItems] removeAllObjects];
-    [[self selectedItems] addObject:selectedLibrary];
+    
+    [self selectTableViewCellForCurrentItem:selectedLibrary forMaxiumSelectionCount:1 atIndexPath:indexPath];
     
     // Update status bar
     [self updateStatusBarItemStatistic];
@@ -149,6 +149,8 @@
     self.currentActions = nil;
     self.currentActions = [self operationItemActionsForSelectedOperationItems];
     [self enableActionButton:([self.currentActions count] > 0)];
+    
+    [self.tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
 
 @end

@@ -9,11 +9,13 @@
 #import "BaseUITableViewController.h"
 
 @implementation BaseUITableViewController
+@synthesize sourceItems = _sourceItems;
+@synthesize selectedItems = _selectedItems;
 
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
     if (self) {
-        // Custom initialization
+        XLog(@"%f",self.tableView.sectionFooterHeight);
     }
     return self;
 }
@@ -21,17 +23,89 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    // Uncomment the following line to preserve selection between presentations.
-    // self.clearsSelectionOnViewWillAppear = NO;
- 
-    // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-    // self.navigationItem.rightBarButtonItem = self.editButtonItem;
+    self.clearsSelectionOnViewWillAppear = NO;
 }
 
 - (void)viewDidUnload {
     [super viewDidUnload];
     // Release any retained subviews of the main view.
     // e.g. self.myOutlet = nil;
+}
+
+#pragma mark - TableViewHelper
+
+- (NSMutableArray *)selectedItems {
+    if (!_selectedItems) {
+        _selectedItems = [[NSMutableArray alloc] init];
+    }
+    return _selectedItems;
+}
+
+- (void)setSelectedItem:(id)selectedItem {
+    if (!selectedItem) {
+        return;
+    }
+    
+    [[self selectedItems] removeAllObjects];
+    [[self selectedItems] addObject:selectedItem];
+}
+
+- (id)selectedItem {
+    if (![self selectedItems] || [[self selectedItems] count] == 0) {
+        return nil;
+    }
+    return [[self selectedItems] objectAtIndex:0];
+}
+
+- (void)selectCell:(UITableViewCell *)cell {
+	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
+	[[cell textLabel] setTextColor:SELECTED_CELL_LABEL_COLOR];
+}
+
+- (void)deselectCell:(UITableViewCell *)cell {
+	[cell setAccessoryType:UITableViewCellAccessoryNone];
+	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
+}
+
+- (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
+    [self selectCellAtIndexPath:indexPath];
+    [self deselectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
+}
+
+- (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
+    NSIndexPath *oldPath = [NSIndexPath indexPathForRow:
+                            [[self sourceItems] indexOfObject:[self selectedItem]] 
+                                              inSection:indexPath.section];
+    
+    [self deselectCell:[[self tableView] cellForRowAtIndexPath:oldPath]];
+    [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
+    [self setSelectedItem:[self.sourceItems objectAtIndex:indexPath.row]];
+}
+
+- (void)selectTableViewCellForCurrentItem:(id)currentItem forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath{
+    
+    // uncheck handling
+    if ([[self selectedItems] indexOfObject:currentItem] < [[self selectedItems] count]) {
+        [[self selectedItems] removeObject:currentItem];
+        [self deselectCell:[self.tableView cellForRowAtIndexPath:indexPath]];
+        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
+        return;
+    }
+    
+    if (maximumSelectionCount <= self.selectedItems.count) {
+        if (maximumSelectionCount == 1) {
+            // deselect the other cell and select this one
+            [self selectCellAtIndexPath:indexPath];
+        } else {
+            [self.tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+        }
+        
+        return;
+    }
+    
+    UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
+    [self selectCell:cell];
+    [[self selectedItems] addObject:currentItem];
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
