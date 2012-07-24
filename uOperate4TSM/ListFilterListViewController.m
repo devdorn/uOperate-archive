@@ -71,11 +71,11 @@
         }
         
         ListFilterProperty *listFilterProperty = [self.listFilterProperties objectAtIndex:indexPath.row];
-        
+               
         cell.textLabel.text = listFilterProperty.name;
         cell.detailTextLabel.text = listFilterProperty.filterValue;
-    } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         
+    } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         NSString *filterPossibleValuesCellIdentifier = @"FilterPossibleValuesCell";
         cell = [tableView dequeueReusableCellWithIdentifier:filterPossibleValuesCellIdentifier];
         if (!cell) {

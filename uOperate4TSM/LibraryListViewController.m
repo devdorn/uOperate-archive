@@ -133,6 +133,13 @@
     
     [[cell subline2Label]setText:[library librarySerial]];
     
+    if ([[self selectedItems] containsObject:library]) {
+        [self selectCell:cell];
+    } else {
+        [cell setAccessoryType:UITableViewCellAccessoryNone];    
+        [self deselectCell:cell];
+    }
+    
     return cell;
 }
 

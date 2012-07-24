@@ -121,11 +121,11 @@
     NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:[drive driveSerial], [drive driveState], nil];
     [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
 
-    
     if ([[self selectedItems] containsObject:drive]) {
-        [cell setAccessoryType:UITableViewCellAccessoryCheckmark];    
+        [self selectCell:cell];
     } else {
         [cell setAccessoryType:UITableViewCellAccessoryNone];    
+        [self deselectCell:cell];
     }
     
     return cell;

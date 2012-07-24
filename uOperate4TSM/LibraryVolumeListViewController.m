@@ -23,6 +23,7 @@
 @synthesize selectionMode = _selectionMode;
 @synthesize cancelButton = _cancelButton;
 @synthesize doneButton = _doneButton;
+@synthesize filterProperties = _filterProperties;
 
 - (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumes {
     self = [super initWithStyle:UITableViewStyleGrouped];
@@ -144,6 +145,30 @@
     return _filteredLibVolList;
 }
 
+- (NSMutableArray *)filterProperties {
+    if (!_filterProperties) {
+        _filterProperties = [[NSMutableArray alloc] init];
+        
+        // TBD VolumeName! Textfield
+        
+        // Status 
+        ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"Status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
+        
+        [_filterProperties addObject:statusFilter];
+        
+        NSMutableArray *serverList = [[OperationsStore sharedStore] fetchServerList];
+        NSMutableArray *serverNames = [[NSMutableArray alloc] init];
+        for (Server *server in serverList) {
+            [serverNames addObject:server.serverName];
+        }
+        // Server
+        ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"Owner" filterValue:nil andPossibleFilterValues:serverNames];
+        [_filterProperties addObject:serverFilter];
+    }
+    
+    return _filterProperties;
+}
+
 #pragma mark - TableView
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -207,11 +232,13 @@
 
         cell.textLabel.text = NSLocalizedString(@"Filter", @"Filter text in tablecell");
         NSString *filterSummary = @"";
+        NSMutableArray *helperArray = [[NSMutableArray alloc] init];
         for (ListFilterProperty *listFilterProperty in [self filterProperties]) {
             if (listFilterProperty.filterValue) {
-                filterSummary = [filterSummary stringByAppendingFormat:@"%@=%@", listFilterProperty.name, listFilterProperty.filterValue];
+                [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.name, listFilterProperty.filterValue]];
             }
         }
+        filterSummary = [helperArray componentsJoinedByString:@", "];
         cell.detailTextLabel.text = filterSummary;
 
         return cell;
@@ -242,36 +269,13 @@
     [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
     
     if ([[self selectedItems] containsObject:libraryVolume]) {
-        [cell setAccessoryType:UITableViewCellAccessoryCheckmark];    
+        [self selectCell:cell];
     } else {
         [cell setAccessoryType:UITableViewCellAccessoryNone];    
+        [self deselectCell:cell];
     }
     
     return cell;
-}
-
-
-- (NSMutableArray *)filterProperties {
-    
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-    
-    // TBD VolumeName! Textfield
-    
-    // Status 
-    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"Status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
-    
-    [result addObject:statusFilter];
-
-    NSMutableArray *serverList = [[OperationsStore sharedStore] fetchServerList];
-    NSMutableArray *serverNames = [[NSMutableArray alloc] init];
-    for (Server *server in serverList) {
-        [serverNames addObject:server.serverName];
-    }
-    // Server
-    ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"Owner" filterValue:nil andPossibleFilterValues:serverNames];
-    [result addObject:serverFilter];
-
-    return result;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {

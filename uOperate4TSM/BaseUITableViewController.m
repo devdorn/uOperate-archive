@@ -32,6 +32,10 @@
     // e.g. self.myOutlet = nil;
 }
 
+- (void)viewWillAppear:(BOOL)animated {
+    [self.tableView reloadData];
+}
+
 #pragma mark - TableViewHelper
 
 - (NSMutableArray *)selectedItems {

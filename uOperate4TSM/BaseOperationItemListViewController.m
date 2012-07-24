@@ -163,6 +163,7 @@
     }
     
     [self updateStatusBarItemStatistic];
+//    [[self tableView] reloadData];
 }
 
 - (void)showActionLog:(id)sender event:(UIEvent*)event { 
@@ -507,13 +508,11 @@
 
 
 - (void)selectCell:(UITableViewCell *)cell {
-    XLog(@"%@", ((OperationItemCell *) cell).headlineLabel.text);
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
 	[[cell textLabel] setTextColor:SELECTED_CELL_LABEL_COLOR];
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
-    XLog(@"%@", ((OperationItemCell *) cell).headlineLabel.text);
 	[cell setAccessoryType:UITableViewCellAccessoryNone];
 	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
 }
