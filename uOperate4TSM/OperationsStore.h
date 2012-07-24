@@ -22,7 +22,7 @@
 - (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName;
 
 - (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library;
-- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName;
+- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters;
 
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server;
 - (NSMutableArray *)fetchLibrariesForServer:(Server *)server;

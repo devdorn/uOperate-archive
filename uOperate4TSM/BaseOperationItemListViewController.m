@@ -143,8 +143,6 @@
         return;
     }
     
-    [self updateStatusBarItemStatistic];
-    
     //trigger sort!
     if ([self sortView]) {
         [[self sortView] triggerSortWithCurrentValues];        
@@ -154,6 +152,8 @@
     if ([sender isEqual:self.refreshButton]) {
         [self.selectedItems removeAllObjects];
     }
+    
+    [self updateStatusBarItemStatistic];
 }
 
 - (void)showActionLog:(id)sender event:(UIEvent*)event { 

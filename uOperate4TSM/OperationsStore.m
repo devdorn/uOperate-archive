@@ -83,37 +83,6 @@
     return result;
 }
 
-// TBD!!
-- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withStatus:(NSString *)status owner:(NSString *)owner andVolumeName:(NSString *)volumeName {
-    // regex
-    //predicate = [NSPredicate predicateWithFormat:@"dummy MATCHES '.*(iPhone|iPad).*'"];
-    
-    NSMutableArray *subpredicates = [[NSMutableArray alloc] init];
-    
-    if (status) {
-        [subpredicates addObject: [NSPredicate predicateWithFormat:@"status CONTAINS[c] %@", status]];
-    }
-
-    if (owner) {
-        [subpredicates addObject:[NSPredicate predicateWithFormat:@"owner CONTAINS[c] %@", owner]];
-    }
-    
-    if (volumeName) {
-       [subpredicates addObject:[NSPredicate predicateWithFormat:@"(volumeName CONTAINS[c] %@) OR (volumeName MATCHES '%@')", volumeName, volumeName]];
-    }
-    
-    NSMutableArray *result;
-    
-    if (subpredicates.count) {
-        NSPredicate *filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
-        result =  [[libraryVolumes filteredArrayUsingPredicate:filter] mutableCopy];
-    } else {
-        result =  [libraryVolumes mutableCopy];
-    }
-    
-    return result;
-}
-
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 200; i++) {
@@ -195,12 +164,17 @@
     return result;
 }
 
+// TBD > this must be done on server side!
+- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters {
+    return [[Common filterArray:libraryVolumes withDictionary:filters] mutableCopy];
+}
+
 - (NSString *)stringWithString:(NSString *)string andCounter:(int)counter {
    return [NSString stringWithFormat:[string stringByAppendingString:@" %d"], counter];
 }
 
 - (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName {
-    // decide, where to filter / search: Server or Client?
+    // decide, where to filter / search: server or client?
     NSArray *serverList = [self fetchServerList];
     return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
 }

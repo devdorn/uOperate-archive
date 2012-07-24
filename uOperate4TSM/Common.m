@@ -148,8 +148,30 @@
 }
 
 + (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value {
-    return [sourceArray filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"%K CONTAINS[cd] %@", key, value]];
+    return [self filterArray:sourceArray withDictionary:[[NSDictionary alloc] initWithObjectsAndKeys:value, key, nil]];
 }
+
++ (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters {
+    NSMutableArray *subpredicates = [[NSMutableArray alloc] init];
+    
+    if (filters) {
+        for (NSString *key in filters.allKeys) {
+            [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K CONTAINS[cd] %@", key, [filters objectForKey:key]]];
+        }
+    }
+    
+    NSArray *result;
+    
+    if (subpredicates.count) {
+        NSPredicate *filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
+        result =  [array filteredArrayUsingPredicate:filter];
+    } else {
+        result =  array;
+    }
+    
+    return result;
+}
+
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor) {
