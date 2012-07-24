@@ -40,7 +40,7 @@
     [self setDriveName:titel];
 }
 
-- (NSArray *)lableValueListFromObject {
+- (NSArray *)labelValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                           [[KeyLabelValue alloc]initWithLabel:@"Library Name" andValue:self.libraryName],
                           [[KeyLabelValue alloc]initWithLabel:@"Drive Name" andValue:self.driveName],

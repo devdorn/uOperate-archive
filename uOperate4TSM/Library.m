@@ -47,7 +47,7 @@
     [self setLibraryName:titel];
 }
 
-- (NSArray *)lableValueListFromObject {
+- (NSArray *)labelValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc]initWithLabel:@"Library Name" andValue:self.libraryName],
                               [[KeyLabelValue alloc]initWithLabel:@"Library Type" andValue:self.libraryType],

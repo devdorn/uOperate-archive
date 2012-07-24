@@ -18,7 +18,10 @@
 
 @class Server;
 
-@interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate>
+@interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate> {
+    
+    UITableViewStyle _style;
+}
 
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) Server *currentServer;
@@ -36,6 +39,8 @@
 @property (nonatomic, strong) NSArray *currentActions;
 @property (nonatomic, strong) NSArray *sortItems;
 
+- (id)initWithStyle:(UITableViewStyle)style;
+
 - (void)enableActionButton:(BOOL)enable;
 - (void)enableRefreshButton:(BOOL)enable;
 - (void)enableActionLogButton:(BOOL)enable;
@@ -46,6 +51,7 @@
 - (void)dialogOKCancelWithTitle:(NSString *)title;
 - (NSArray *)operationItemActionsForSelectedOperationItems;
 - (void)refreshData:(id)sender;
+- (void)refreshData;
 - (NSMutableArray *)fetchOperationItems;
 - (void)chooseAction:(id)sender;
 - (void)updateStatusBarItemStatistic;

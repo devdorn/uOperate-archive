@@ -27,7 +27,7 @@ typedef enum OperationItemType{
 + (NSArray *)entitySortColumnTitles;
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version;
 
-- (NSArray *)lableValueListFromObject;
+- (NSArray *)labelValueListFromObject;
 - (OperationItemType)operationItemType;
 
 @end

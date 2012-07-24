@@ -11,6 +11,7 @@
 #import "OperationsStore.h"
 #import "KeyLabelValue.h"
 #import "Server.h"
+#import "Library.h"
 
 #define kAll NSLocalizedString(@"all", @"Filter key for eg. LibVol Search")
 #define kEmptyResult @"EmptyResult"
@@ -22,12 +23,13 @@
 @synthesize doneButton = _doneButton;
 
 - (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumes {
-    self = [super init];
+    self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
         self.currentLibrary = library;
         [self setTitle:@"Library Volumes"];
         self.sortItems = [LibraryVolume entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
+        
         
         _filteredLibVolList = [[NSMutableArray alloc] init];
         _selectionMode = selectionMode;
@@ -142,20 +144,71 @@
 
 #pragma mark - TableView
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSInteger count = [[self sourceItems] count];
-    
-    if (count == 0) {
-        count = 1;
-        _hasNoResults = YES;
-    } else {
-        _hasNoResults = NO;
+- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 1 && (indexPath.row % 2 != 0)) {
+        UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
+        [cell setBackgroundColor:altCellColor];
+    } else { 
+        [cell setBackgroundColor:DEFAULT_GROUPED_CELL_BACKGROUND_COLOR];
     }
+}
 
+-(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 0) {
+        return DEFAULT_TABLEVIEW_CELL_HEIGHT;
+    } else {
+        return OperationItemCellHeight;  
+    }
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    NSString *result = @"";
+    if (section == 0) {
+        result = NSLocalizedString(@"Filter Volumes", @"Filter text in tablecell");
+    } else {
+        result = self.currentLibrary.title;
+    }
+    return result;
+}
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    return 2;
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    NSInteger count = 0;
+    
+    if (section == 0) {
+        count = 1;
+    } else {
+        count = [[self sourceItems] count];
+        
+        if (count == 0) {
+            count = 1;
+            _hasNoResults = YES;
+        } else {
+            _hasNoResults = NO;
+        }
+    }
     return count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 0) {
+        // TBD set Values
+        NSString *filterCellIdentifier = @"FilterCell";
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        }
+
+        cell.textLabel.text = NSLocalizedString(@"Filter", @"Filter text in tablecell");
+        cell.detailTextLabel.text = @"TBD > Values from FilterViewController";
+
+        return cell;
+    }
+    
     if (_hasNoResults) {
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:kEmptyResult];
         if (!cell) {
@@ -190,6 +243,13 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+
+    if (indexPath.section == 0) {
+        // TBD open new FilterController!
+        [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+        return;
+    }
+    
     if (_hasNoResults) {
         [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
         return;
@@ -219,7 +279,7 @@
             break;
     }
     
-    XLog(@"Selectionmode %d, maxselectedItems %d", self.selectionMode, maxSelectedItems);
+//    XLog(@"Selectionmode %d, maxselectedItems %d", self.selectionMode, maxSelectedItems);
     
     if (maxSelectedItems == 0) {
         [tableView deselectRowAtIndexPath:indexPath animated:NO]; 

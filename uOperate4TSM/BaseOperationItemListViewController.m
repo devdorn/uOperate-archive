@@ -34,10 +34,11 @@
 @synthesize currentActions = _currentActions;
 @synthesize sortItems = _sortItems;
 
-- (id)init {
+- (id)initWithStyle:(UITableViewStyle)style {
     self = [super init];
     if (self) {
-         self.selectedItems = [NSMutableArray array];
+        _style = style;
+        self.selectedItems = [NSMutableArray array];
         
         [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 60.0)]];
         [[self sortView] setDelegate:self];
@@ -47,6 +48,10 @@
         [self initToolBar];
     }
     return self;
+}
+
+- (id)init {
+    return [self initWithStyle:UITableViewStylePlain];
 }
 
 - (void)initNavigationBar {
@@ -135,6 +140,10 @@
     return nil;
 }
 
+- (void)refreshData {
+    [self refreshData:nil];
+}
+
 - (void)refreshData:(id)sender {
     [self setSourceItems:[self fetchOperationItems]];    
     
@@ -184,7 +193,7 @@
     [super viewWillAppear:animated];
     [[self navigationController] setToolbarHidden:NO];
 
-    [self refreshData:nil];
+    [self refreshData];
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
@@ -200,26 +209,6 @@
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
-}
-
-- (void)loadView {
-    [super loadView];
-    
-    // for whatever reason, on iPhone and iPad the view is missing 20px!!
-    // wrong original size iPhone {{0, 20}, {320, 460}}
-    // wrong original size iPad {{20, 0}, {748, 1024}}
-    [[self view] setFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)]; 
-    // to make sure we always see BUGS!
-    [[self view] setBackgroundColor:[UIColor redColor]];
-    
-    self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:UITableViewStylePlain];
-    
-    [[self tableView] setDelegate:self];
-    [[self tableView] setDataSource:self];
-    [[self tableView] setRowHeight:OperationItemCellHeight];
-    self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
-    
-    [[self view] addSubview:self.tableView];
 }
 
 - (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender  {
@@ -267,6 +256,8 @@
     
     // Create a new DetailViewController and set its item
     OperationItemDetailViewController *detailController = [[OperationItemDetailViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    
+      XLog(@"AFTER2 : %@", NSStringFromCGRect(detailController.view.frame));
     
     [detailController setTitle:[detail title]];
     [self presentPopoverControllerWithViewController:detailController sender:sender];
@@ -529,7 +520,7 @@
     if (indexPath.row % 2 != 0) {
         UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
         [cell setBackgroundColor:altCellColor];
-    }
+    } 
 }
 
 #pragma mark - Misc
@@ -559,6 +550,28 @@
 //                     }];
 //    [self.navigationController popViewControllerAnimated:NO];
 //}
+
+
+- (void)loadView {
+    [super loadView];
+    
+    // for whatever reason, on iPhone and iPad the view is missing 20px!!
+    // wrong original size iPhone {{0, 20}, {320, 460}}
+    // wrong original size iPad {{20, 0}, {748, 1024}}
+    [[self view] setFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)]; 
+    // to make sure we always see BUGS!
+    [[self view] setBackgroundColor:[UIColor redColor]];
+    
+    self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:_style];
+    
+    [[self tableView] setDelegate:self];
+    [[self tableView] setDataSource:self];
+    [[self tableView] setRowHeight:OperationItemCellHeight];
+    self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
+    
+    [[self view] addSubview:self.tableView];
+}
+
 
 
 @end

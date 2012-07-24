@@ -18,12 +18,14 @@
 #define DEFAULT_TEXT_COLOR [UIColor blackColor]
 #define DEFAULT_LABEL_BOLD_FONT [UIFont boldSystemFontOfSize:[UIFont labelFontSize]]
 #define DEFAULT_LABEL_FONT [UIFont systemFontOfSize:[UIFont labelFontSize]]
-#define DEFAULT_VIEW_BACKGROUND_COLOR [UIColor colorWithRed: 208.0/255.0 green: 210.0/255.0 blue: 216.0/255.0 alpha:1.0];
+#define DEFAULT_VIEW_BACKGROUND_COLOR [UIColor colorWithRed: 208.0/255.0 green: 210.0/255.0 blue: 216.0/255.0 alpha:1.0]
+#define DEFAULT_GROUPED_CELL_BACKGROUND_COLOR [UIColor colorWithRed: 247.0/255.0 green: 247.0/255.0 blue: 247.0/255.0 alpha:1.0]
 
 #define DEFAULT_LABEL_FONT_HEIGHT 21.0f
 #define DEFAULT_TAB_BAR_HEIGHT 49.0f
 #define DEFAULT_NAVIGATION_BAR_HEIGHT 44.0f
 #define DEFAULT_STATUS_BAR_HEIGHT 20.0f
+#define DEFAULT_TABLEVIEW_CELL_HEIGHT 44.0f
 
 #define TABLE_SECTION_HEADER_TEXT_COLOR [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0]
 #define SELECTED_CELL_LABEL_COLOR [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]

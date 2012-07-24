@@ -23,7 +23,7 @@
                 format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
     return [NSArray array];
 }
-- (NSArray *)lableValueListFromObject {
+- (NSArray *)labelValueListFromObject {
     [NSException raise:@"Unimplemented"
                 format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
     return [NSArray array];
