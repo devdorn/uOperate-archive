@@ -30,9 +30,7 @@
 
 - (void)layoutSubviews {
     [super layoutSubviews];
-    
-    self.backgroundColor = [UIColor whiteColor];
+    self.backgroundColor = [UIColor colorWithRed: 247.0/255.0 green: 247.0/255.0 blue: 247.0/255.0 alpha:1.0];
 }
-
 
 @end
