@@ -23,16 +23,15 @@ typedef enum {
     NSMutableArray *_libVolList;
     NSMutableArray *_filteredLibVolList;
     
-    NSMutableArray *_filterProperties;
     BOOL _hasNoResults;
 }
 
 @property (nonatomic, strong) Library *currentLibrary;
 @property (nonatomic) LibraryVolumesSelectionMode selectionMode;
 
-@property (nonatomic, strong)  UIBarButtonItem *cancelButton;
-@property (nonatomic, strong)  UIBarButtonItem *doneButton;
-@property (nonatomic, readonly, strong) NSMutableArray * filterProperties;
+@property (nonatomic, strong) UIBarButtonItem *cancelButton;
+@property (nonatomic, strong) UIBarButtonItem *doneButton;
+@property (nonatomic, strong) NSMutableArray *filterProperties;
 
 - (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumes;
 

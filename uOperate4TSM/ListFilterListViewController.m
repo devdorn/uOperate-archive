@@ -75,7 +75,7 @@
 
 - (void)cancel:(id)sender {
     // set backup
-    self.listFilterProperties = _previousListFilterProperties;
+    self.listFilterProperties = [[NSMutableArray alloc] initWithArray:_previousListFilterProperties copyItems:YES];
     [self doneWithBool:NO];
 }
 
@@ -149,7 +149,7 @@
         NSString *selectedValue = [self.sourceItems objectAtIndex:indexPath.row];
         [self selectTableViewCellForCurrentItem:selectedValue forMaxiumSelectionCount:1 atIndexPath:indexPath];
         self.currentListFilterProperty.filterValue = self.selectedItem;
-       // [[self navigationController] popViewControllerAnimated:YES];
+        [[self navigationController] popViewControllerAnimated:YES];
     }
 }
 

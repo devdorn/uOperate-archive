@@ -146,7 +146,8 @@
 
 - (void)refreshData:(id)sender {
     [self setSourceItems:[self fetchOperationItems]];    
-    
+    [[self tableView] reloadData];
+
     if (self.sourceItems.count == 0) {
         [self enableAllButtons:NO];
         return;
@@ -163,7 +164,6 @@
     }
     
     [self updateStatusBarItemStatistic];
-//    [[self tableView] reloadData];
 }
 
 - (void)showActionLog:(id)sender event:(UIEvent*)event { 
@@ -341,7 +341,7 @@
         }
         
         if ([[self selectedItems] count] > 0) {
-            [[self tableView] reloadData];
+            [self refreshData];
         }
     }
 }

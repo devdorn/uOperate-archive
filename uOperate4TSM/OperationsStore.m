@@ -63,9 +63,9 @@
         [libVol setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
         [libVol setMediaType:[self stringWithString:@"Media Type" andCounter:10 * i]];        
         if (i % 2 == 0) {
-            [libVol setOwner:[self stringWithString:@"Server " andCounter:10 * i]];                
+            [libVol setOwner:[self stringWithString:@"Server" andCounter:0]];                
         } else {
-            [libVol setOwner:[self stringWithString:@"Owner" andCounter:10 * i]];                
+            [libVol setOwner:[self stringWithString:@"Server" andCounter:10]];                
         }
 
         if (i % 2 == 0) {
@@ -166,7 +166,7 @@
 
 // TBD > this must be done on server side!
 - (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters {
-    return [[Common filterArray:libraryVolumes withDictionary:filters] mutableCopy];
+    return [[Common filterArray:libraryVolumes withDictionary:filters withOR:NO andExactMatch:YES] mutableCopy];
 }
 
 - (NSString *)stringWithString:(NSString *)string andCounter:(int)counter {

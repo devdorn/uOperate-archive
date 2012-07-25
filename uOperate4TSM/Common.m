@@ -152,18 +152,37 @@
 }
 
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters {
+    // Default AND-ing
+    return [Common filterArray:array withDictionary:filters withOR:NO];
+}
+
++ (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR {
+    return [Common filterArray:array withDictionary:filters withOR:withOR andExactMatch:NO];
+}
+
++ (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR andExactMatch:(BOOL)exactMatch{
     NSMutableArray *subpredicates = [[NSMutableArray alloc] init];
     
     if (filters) {
         for (NSString *key in filters.allKeys) {
-            [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K CONTAINS[cd] %@", key, [filters objectForKey:key]]];
+            if (exactMatch) {
+                [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K ==[cd] %@", key, [filters objectForKey:key]]];
+            } else {
+                [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K CONTAINS[cd] %@", key, [filters objectForKey:key]]];
+            }
         }
     }
     
     NSArray *result;
     
     if (subpredicates.count) {
-        NSPredicate *filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
+        NSPredicate *filter;
+        if (withOR) {
+            filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];      
+        } else {
+            filter = [NSCompoundPredicate andPredicateWithSubpredicates:subpredicates];    
+        }
+        
         result =  [array filteredArrayUsingPredicate:filter];
     } else {
         result =  array;
@@ -171,6 +190,9 @@
     
     return result;
 }
+
+
+
 
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 

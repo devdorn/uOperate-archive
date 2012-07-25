@@ -116,7 +116,6 @@
 }
 
 - (NSMutableArray *)fetchOperationItems {
-    
     // DUMMY
     if (!_libVolList) {
         _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
@@ -159,7 +158,7 @@
 
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController doneFiltering:(BOOL)done {
     if (done) {
-        XLog();
+        XLog(@"done!");
         // save filter, run filter
     }
     
