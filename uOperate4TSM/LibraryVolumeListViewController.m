@@ -133,6 +133,9 @@
         _filterProperties = [[NSMutableArray alloc] init];
         
         // TBD VolumeName! Textfield
+        ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:nil andPossibleFilterValues:nil];
+        volumeFilter.title = @"Volume Name";
+        [_filterProperties addObject:volumeFilter];
         
         // Status 
         ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
@@ -238,7 +241,6 @@
         }
 
         cell.detailTextLabel.text = (filterSummary) ?: NOTSET_STRING;
-
         return cell;
     }
     

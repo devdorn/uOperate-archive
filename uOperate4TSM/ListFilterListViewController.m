@@ -109,13 +109,28 @@
         cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
         if (!cell) {
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         }
-        
+
         ListFilterProperty *listFilterProperty = [self.sourceItems objectAtIndex:indexPath.row];
-               
         cell.textLabel.text = listFilterProperty.title;
-        cell.detailTextLabel.text = (listFilterProperty.filterValue) ?: NOTSET_STRING;
+        
+        if (listFilterProperty.possibleFilterValues.count) {
+            cell.detailTextLabel.text = (listFilterProperty.filterValue) ?: NOTSET_STRING;    
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        } else {
+            cell.accessoryType = UITableViewCellAccessoryNone;
+            UITextField *textField = [[UITextField alloc]initWithFrame:
+                                      CGRectMake(cell.frame.size.width - 150.0, 10, 150.0, DEFAULT_TEXT_FIELD_HEIGHT)];
+            textField.borderStyle = UITextBorderStyleRoundedRect;
+            textField.clearsOnBeginEditing = NO;
+            textField.rightViewMode = UITextFieldViewModeWhileEditing;
+            textField.placeholder = listFilterProperty.title;
+            //textField.delegate = self;  
+            if (listFilterProperty.filterValue) {
+                textField.text = listFilterProperty.filterValue;
+            }
+            [cell.contentView addSubview:textField];
+        }
         
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         NSString *filterPossibleValuesCellIdentifier = @"FilterPossibleValuesCell";
@@ -140,10 +155,15 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (self.listFilterPresentationMode == ListFilterPresentationModeFilterList) {
-        ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperty:[self.sourceItems objectAtIndex:indexPath.row] andStyle:self.tableView.style];
-    
-        [[self navigationController] pushViewController:filterController animated:YES];
-        [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+        ListFilterProperty *listFilterProperty = [self.sourceItems objectAtIndex:indexPath.row];
+
+        if (listFilterProperty.possibleFilterValues.count) {
+            ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperty:listFilterProperty andStyle:self.tableView.style];
+            [[self navigationController] pushViewController:filterController animated:YES];
+        }
+        
+        [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+        
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         // single select!
         NSString *selectedValue = [self.sourceItems objectAtIndex:indexPath.row];
