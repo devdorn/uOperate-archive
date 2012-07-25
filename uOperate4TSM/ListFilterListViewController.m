@@ -13,6 +13,9 @@
 @synthesize listFilterPresentationMode = _listFilterPresentationMode;
 @synthesize listFilterProperties = _listFilterProperties;
 @synthesize currentListFilterProperty = _currentListFilterProperty;
+@synthesize doneButton = _doneButton;
+@synthesize cancelButton = _cancelButton;
+@synthesize delegate = _delegate;
 
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
@@ -24,8 +27,24 @@
 - (id)initWithListFilterProperties:(NSMutableArray *)listFilterProperties andStyle:(UITableViewStyle)style {
     self = [self initWithStyle:style];
     if (self) {
+        self.title = @"Filter";
+        
         self.listFilterProperties = listFilterProperties;
+        // backup for cancel 
+         _previousListFilterProperties = [[NSMutableArray alloc] initWithArray:listFilterProperties copyItems:YES];
         self.listFilterPresentationMode = ListFilterPresentationModeFilterList;
+
+        self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel 
+                                                                          target:self 
+                                                                          action:@selector(cancel:)];
+        [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
+        
+        self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone 
+                                                                        target:self 
+                                                                        action:@selector(done:)];
+        
+        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil] 
+                                             animated:YES];
     }
     return self;
 }
@@ -39,6 +58,7 @@
     if (self) {
         self.currentListFilterProperty = listFilterProperty;
         self.listFilterPresentationMode = ListFilterPresentationModeFilterPossibleValues;
+        self.title = listFilterProperty.title;
     }
     return self;
 }
@@ -47,16 +67,38 @@
     return [self initWithListFilterProperty:listFilterProperty andStyle:UITableViewStylePlain];
 }
 
+- (void)doneWithBool:(BOOL)done {
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(ListFilterListViewControllerDelegate)]) {
+        [self.delegate listFilterListViewController:self doneFiltering:done];
+    }
+}
+
+- (void)cancel:(id)sender {
+    // set backup
+    self.listFilterProperties = _previousListFilterProperties;
+    [self doneWithBool:NO];
+}
+
+- (void)done:(id)sender {
+    [self doneWithBool:YES];
+}
+
+- (NSMutableArray *)sourceItems {
+    NSMutableArray *result;
+
+    if (self.listFilterPresentationMode == ListFilterPresentationModeFilterList) {
+        result = self.listFilterProperties;
+    } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
+        result = self.currentListFilterProperty.possibleFilterValues;
+    }
+    
+    return  result;
+}
+
 #pragma mark - TableView
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSInteger count = 0;
-    if (self.listFilterPresentationMode == ListFilterPresentationModeFilterList) {
-        count = [self.listFilterProperties count];
-    } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
-        count = [self.currentListFilterProperty.possibleFilterValues count];
-    }
-    return count;
+    return self.sourceItems.count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -70,10 +112,10 @@
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         }
         
-        ListFilterProperty *listFilterProperty = [self.listFilterProperties objectAtIndex:indexPath.row];
+        ListFilterProperty *listFilterProperty = [self.sourceItems objectAtIndex:indexPath.row];
                
-        cell.textLabel.text = listFilterProperty.name;
-        cell.detailTextLabel.text = listFilterProperty.filterValue;
+        cell.textLabel.text = listFilterProperty.title;
+        cell.detailTextLabel.text = (listFilterProperty.filterValue) ?: NOTSET_STRING;
         
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         NSString *filterPossibleValuesCellIdentifier = @"FilterPossibleValuesCell";
@@ -82,8 +124,15 @@
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterPossibleValuesCellIdentifier];
         }
         
-        NSString *possibleValue = [self.currentListFilterProperty.possibleFilterValues objectAtIndex:indexPath.row];
+        NSString *possibleValue = [self.sourceItems objectAtIndex:indexPath.row];
         cell.textLabel.text = possibleValue;
+        if ([possibleValue isEqualToString:self.currentListFilterProperty.filterValue]) {
+            [self selectCell:cell];
+        } else {
+            [self deselectCell:cell];
+        }
+
+        self.selectedItem = self.currentListFilterProperty.filterValue;
     }
     
     return cell;
@@ -91,18 +140,21 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (self.listFilterPresentationMode == ListFilterPresentationModeFilterList) {
-        ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperty:[self.listFilterProperties objectAtIndex:indexPath.row] andStyle:self.tableView.style];
+        ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperty:[self.sourceItems objectAtIndex:indexPath.row] andStyle:self.tableView.style];
     
         [[self navigationController] pushViewController:filterController animated:YES];
         [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         // single select!
-        NSString *selectedValue = [self.currentListFilterProperty.possibleFilterValues objectAtIndex:indexPath.row];
+        NSString *selectedValue = [self.sourceItems objectAtIndex:indexPath.row];
         [self selectTableViewCellForCurrentItem:selectedValue forMaxiumSelectionCount:1 atIndexPath:indexPath];
-        self.currentListFilterProperty.filterValue = selectedValue;
-        [self.tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+        self.currentListFilterProperty.filterValue = self.selectedItem;
+       // [[self navigationController] popViewControllerAnimated:YES];
     }
 }
 
+- (void)dealloc {
+    self.delegate = nil;
+}
 
 @end

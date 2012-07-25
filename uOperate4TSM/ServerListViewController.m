@@ -103,7 +103,7 @@
 
 - (void)initNavigationBar {
     // Edit button
-    [[self navigationItem] setLeftBarButtonItem:[self editButtonItem]];
+    [[self navigationItem] setLeftBarButtonItem:[self editButtonItem] animated:YES];
     
     // Add Button
     UIBarButtonItem *addButton = [[UIBarButtonItem alloc] 
@@ -173,10 +173,10 @@
     [[currentVCItem leftBarButtonItem] setTitle:buttonText];
     
     // Tell new view controller to use left bar button item of current nav item 
-    [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem]];
+    [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem] animated:YES];
     
     // Remove the bar button item from the current view controller's nav item
-    [currentVCItem setLeftBarButtonItem:nil];
+    [currentVCItem setLeftBarButtonItem:nil animated:YES];
 }
 
 

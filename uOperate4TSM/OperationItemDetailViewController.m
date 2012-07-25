@@ -19,7 +19,7 @@
         // iPhones need "done" Button
         if (!Common.isIPad) {
             UIBarButtonItem *doneItem = [[UIBarButtonItem alloc]initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
-            [[self navigationItem] setLeftBarButtonItem:doneItem];
+            [[self navigationItem] setLeftBarButtonItem:doneItem animated:YES];
         }
         _detailObject = detailObject;
         _frame = frame;

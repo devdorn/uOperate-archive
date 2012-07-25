@@ -11,10 +11,11 @@
 @interface ListFilterProperty : NSObject <NSCopying, NSCoding> 
 
 @property (nonatomic, copy) NSString *name;
+@property (nonatomic, copy) NSString *title;
 @property (nonatomic, copy) NSString *filterValue;
 @property (nonatomic, strong) NSMutableArray *possibleFilterValues;
 
-+ (NSDictionary *)dictionaryForListFilterProperties:(NSArray *)listFilterProperties;
++ (NSDictionary *)dictionaryForListFilterPropertiesWithValues:(NSArray *)listFilterProperties;
 
 - (id)initWithName:(NSString *)name filterValue:(NSString *)filterValue andPossibleFilterValues:(NSMutableArray *)possibleFilterValues;
 

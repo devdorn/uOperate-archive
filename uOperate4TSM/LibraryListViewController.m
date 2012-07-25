@@ -156,8 +156,6 @@
     self.currentActions = nil;
     self.currentActions = [self operationItemActionsForSelectedOperationItems];
     [self enableActionButton:([self.currentActions count] > 0)];
-    
-    [self.tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
 
 @end

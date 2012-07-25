@@ -25,14 +25,14 @@
         _cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel 
                                                                       target:self 
                                                                       action:@selector(cancel:)];
-        [[self navigationItem] setLeftBarButtonItem:_cancelButton];
+        [[self navigationItem] setLeftBarButtonItem:_cancelButton animated:YES];
         
         _doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone 
                                                                     target:self 
                                                                     action:@selector(done:)];
         //[_doneButton setEnabled:NO];
 
-        [[self navigationItem] setRightBarButtonItem:_doneButton];
+        [[self navigationItem] setRightBarButtonItem:_doneButton animated:YES];
         
         [self setTitle:[[self operationItemActionParameter] name]];
     }

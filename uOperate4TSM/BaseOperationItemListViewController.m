@@ -456,10 +456,11 @@
 
 #pragma mark - Table Helper
 
-- (void)selectTableViewCellForCurrentItem:(id)currentItem forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath{
+- (void)selectTableViewCellForCurrentItem:(id)currentItem 
+                  forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath{
 
     // uncheck handling
-    if ([[self selectedItems] indexOfObject:currentItem] < [[self selectedItems] count]) {
+    if ([[self selectedItems] indexOfObject:currentItem] <= self.selectedItems.count) {
         [[self selectedItems] removeObject:currentItem];
         [self deselectCell:[self.tableView cellForRowAtIndexPath:indexPath]];
         [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
@@ -470,17 +471,15 @@
         if (maximumSelectionCount == 1) {
             // deselect the other cell and select this one
             [self selectCellAtIndexPath:indexPath];
-        } else {
-            [self.tableView deselectRowAtIndexPath:indexPath animated:NO]; 
         }
-        
+        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
         return;
     }
     
     UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
     [self selectCell:cell];
     [[self selectedItems] addObject:currentItem];
-
+    [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
 }
 
 - (NSMutableArray *)selectedItems {

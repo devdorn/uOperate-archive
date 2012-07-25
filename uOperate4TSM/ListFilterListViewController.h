@@ -16,11 +16,24 @@ typedef enum {
  ListFilterPresentationModeFilterPossibleValues
 }ListFilterPresentationMode;
 
-@interface ListFilterListViewController : BaseUITableViewController
+@class ListFilterListViewController;
+
+@protocol ListFilterListViewControllerDelegate <NSObject>
+- (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController doneFiltering:(BOOL)done;
+@end
+
+
+@interface ListFilterListViewController : BaseUITableViewController {
+    NSMutableArray *_previousListFilterProperties;
+}
 
 @property (nonatomic) ListFilterPresentationMode listFilterPresentationMode;
 @property (nonatomic, strong) NSMutableArray *listFilterProperties;
 @property (nonatomic, strong) ListFilterProperty *currentListFilterProperty;
+@property (nonatomic, strong)  UIBarButtonItem *cancelButton;
+@property (nonatomic, strong)  UIBarButtonItem *doneButton;
+@property (nonatomic, weak) id <ListFilterListViewControllerDelegate> delegate;
+
 
 - (id)initWithListFilterProperties:(NSMutableArray *)listFilterProperties andStyle:(UITableViewStyle)style;
 - (id)initWithListFilterProperties:(NSMutableArray *)listFilterProperties;

@@ -8,6 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseOperationItemListViewController.h"
+#import "ListFilterListViewController.h"
 
 typedef enum {
     LibraryVolumesSelectionModeNone = -1,
@@ -18,7 +19,7 @@ typedef enum {
 
 @class Library;
 
-@interface LibraryVolumeListViewController : BaseOperationItemListViewController {
+@interface LibraryVolumeListViewController : BaseOperationItemListViewController<ListFilterListViewControllerDelegate> {
     NSMutableArray *_libVolList;
     NSMutableArray *_filteredLibVolList;
     

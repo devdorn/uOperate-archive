@@ -12,7 +12,6 @@
 #import "KeyLabelValue.h"
 #import "Server.h"
 #import "Library.h"
-#import "ListFilterListViewController.h"
 #import "ListFilterProperty.h"
 
 #define kAll NSLocalizedString(@"all", @"Filter key for eg. LibVol Search")
@@ -48,7 +47,7 @@
     self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel 
                                                                   target:self 
                                                                   action:@selector(cancel:)];
-    [[self navigationItem] setLeftBarButtonItem:self.cancelButton];
+    [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
 
     // right
     self.refreshButton = [[UIBarButtonItem alloc] 
@@ -74,21 +73,8 @@
 }
 
 - (void)initToolBar {
-    
-    // center View
-    [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
-    [[self toolbarView] setBackgroundColor:[UIColor clearColor]];
-    
-    // label for Center view
-    [self setToolbarViewLabel: [[UILabel alloc] initWithFrame:CGRectMake(0, 0,[self toolbarView].frame.size.width, 
-                                                                         [self toolbarView].frame.size.height)]];
-    [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
-    [[self toolbarViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
-    
-    // Different colors for different colored toolbars (iPad / iPhone)
-    [[self toolbarViewLabel] setTextColor: (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor]];
-    [[self toolbarView] addSubview:[self toolbarViewLabel]];
-    
+    [super initToolBar];
+    // TBD! 
     UIBarButtonItem *spacer = [[UIBarButtonItem alloc] 
                                initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
                                target:nil 
@@ -111,9 +97,9 @@
 
 - (void)done:(id)sender {
     // TBD!
+    // Send selected volumes over
     [self endDialog];
 }
-
 
 #pragma mark - SortViewDelegate
 
@@ -137,9 +123,7 @@
     }
     
     // TBD get saved filters
-    NSDictionary *dict;
-    
-    
+    NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterProperties];
     _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
     
     return _filteredLibVolList;
@@ -152,7 +136,8 @@
         // TBD VolumeName! Textfield
         
         // Status 
-        ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"Status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
+        ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
+        statusFilter.title = @"Status";
         
         [_filterProperties addObject:statusFilter];
         
@@ -162,11 +147,23 @@
             [serverNames addObject:server.serverName];
         }
         // Server
-        ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"Owner" filterValue:nil andPossibleFilterValues:serverNames];
+        ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"owner" filterValue:nil andPossibleFilterValues:serverNames];
+        serverFilter.title = @"Owner";
         [_filterProperties addObject:serverFilter];
     }
     
     return _filterProperties;
+}
+
+#pragma mark - ListFilterListViewControllerDelegate
+
+- (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController doneFiltering:(BOOL)done {
+    if (done) {
+        XLog();
+        // save filter, run filter
+    }
+    
+    [self dismissModalViewControllerAnimated:YES];
 }
 
 #pragma mark - TableView
@@ -222,7 +219,6 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) {
-        // TBD set Values
         NSString *filterCellIdentifier = @"FilterCell";
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
         if (!cell) {
@@ -231,15 +227,18 @@
         }
 
         cell.textLabel.text = NSLocalizedString(@"Filter", @"Filter text in tablecell");
-        NSString *filterSummary = @"";
+        NSString *filterSummary;
         NSMutableArray *helperArray = [[NSMutableArray alloc] init];
         for (ListFilterProperty *listFilterProperty in [self filterProperties]) {
             if (listFilterProperty.filterValue) {
-                [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.name, listFilterProperty.filterValue]];
+                [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, listFilterProperty.filterValue]];
             }
         }
-        filterSummary = [helperArray componentsJoinedByString:@", "];
-        cell.detailTextLabel.text = filterSummary;
+        if ([helperArray count]) {
+            filterSummary = [helperArray componentsJoinedByString:@", "];            
+        }
+
+        cell.detailTextLabel.text = (filterSummary) ?: NOTSET_STRING;
 
         return cell;
     }
@@ -281,8 +280,16 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) {
         ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:[self filterProperties] andStyle:UITableViewStyleGrouped];
+        filterController.delegate = self;
         
-        [[self navigationController] pushViewController:filterController animated:YES];
+        UINavigationController *navigationController = [[UINavigationController alloc]
+                                                        initWithRootViewController:filterController];
+        
+        [navigationController setModalPresentationStyle:UIModalPresentationCurrentContext];
+        [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+        
+        [self presentViewController:navigationController animated:YES completion: nil];
+
         [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
         return;
     }
@@ -328,8 +335,6 @@
     
     // Update status bar
     [self updateStatusBarItemStatistic];
-    
-    [self.tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
 
 @end

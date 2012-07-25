@@ -38,3 +38,5 @@
 #define kGlobalGestureRecognizer @"GlobalGestureRecognizer"
 #define kOperationItemActionParameter @"OperationItemActionParameter"
 
+#define NOTSET_STRING NSLocalizedString(@"not set", @"Default value if not required")
+
