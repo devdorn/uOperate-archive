@@ -31,7 +31,7 @@
 - (void)loadView {
     [super loadView];
     
-    BOOL isModalInFormSheet = self.navigationController.modalPresentationStyle == UIModalPresentationFormSheet;
+    BOOL isModalInFormSheet = (self.navigationController.modalPresentationStyle == UIModalPresentationFormSheet);
     CGFloat margin = 10.0f;
     
     if (isModalInFormSheet) {

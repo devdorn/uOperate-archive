@@ -22,8 +22,7 @@ typedef enum {
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController doneFiltering:(BOOL)done;
 @end
 
-
-@interface ListFilterListViewController : BaseUITableViewController {
+@interface ListFilterListViewController : BaseUITableViewController<UITextFieldDelegate> {
     NSMutableArray *_previousListFilterProperties;
 }
 

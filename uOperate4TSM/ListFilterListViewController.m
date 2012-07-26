@@ -61,6 +61,36 @@
     return [self initWithListFilterProperty:listFilterProperty andStyle:UITableViewStylePlain];
 }
 
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    // we need to know when taped outside
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(tapOut:)
+                                                 name:NOTIFICATION_GLOBAL_TAP
+                                               object:self.view.window];
+}
+
+- (void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear:animated];
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+
+- (void)tapOut:(NSNotification *)notification {
+    UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
+    CGPoint point = [gestureRecognizer locationInView:self.view];
+    
+    UIView *hitView = [self.view hitTest:point withEvent:nil];
+    
+    if([hitView isKindOfClass:[UIResponder class]]
+       && [hitView canBecomeFirstResponder]) {
+        [hitView becomeFirstResponder];
+    } else {
+        [self.view endEditing:YES];
+    }
+}
+
 - (void)doneWithBool:(BOOL)done {
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(ListFilterListViewControllerDelegate)]) {
         [self.delegate listFilterListViewController:self doneFiltering:done];
@@ -87,6 +117,34 @@
     }
     
     return  result;
+}
+
+
+#pragma mark - TextField
+- (void)saveTextInputFormTextField:(UITextField *)textField {
+    ListFilterProperty *listFilterProperty;
+    for (ListFilterProperty *property in self.sourceItems) {
+        // TODO: find a better way to match TextField with FilterProperty!
+        if ([property.filterValueInputInformation isEqualToString:textField.placeholder]) {
+            listFilterProperty = property;
+            break;
+        }
+    }
+    
+    if (listFilterProperty) {
+        listFilterProperty.filterValue = textField.text;
+    }
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    [self saveTextInputFormTextField:textField];
+    [[self view] endEditing:YES];
+    return YES;
+}
+
+- (BOOL)textFieldShouldEndEditing:(UITextField *)textField {
+    [self saveTextInputFormTextField:textField];
+    return YES;
 }
 
 #pragma mark - TableView
@@ -123,20 +181,24 @@
                 cell.detailTextLabel.hidden = YES;
                 
                 textField = [[UITextField alloc]initWithFrame:
-                                          CGRectMake(10.0f, 8.0f, cell.frame.size.width - 20.0, DEFAULT_TEXT_FIELD_HEIGHT)];
+                                          CGRectMake(10.0f, 8.0f,
+                                                     cell.frame.size.width - 20.0,
+                                                     DEFAULT_TEXT_FIELD_HEIGHT)];
                 textField.borderStyle = UITextBorderStyleRoundedRect;
-                textField.clearsOnBeginEditing = NO;
-                textField.rightViewMode = UITextFieldViewModeWhileEditing;
+                textField.clearButtonMode = UITextFieldViewModeWhileEditing;
                 textField.placeholder = listFilterProperty.filterValueInputInformation;
-                textField.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleWidth;
+                textField.autoresizingMask = UIViewAutoresizingFlexibleWidth;
+                textField.autocapitalizationType = UITextAutocapitalizationTypeNone;
+                textField.autocorrectionType = UITextAutocorrectionTypeNo;
                 textField.tag = tag;
-                //textField.delegate = self;
                 [cell.contentView addSubview:textField];
 
             } else {
                 textField = (UITextField *)[cell viewWithTag:tag];
             }
 
+            textField.delegate = self;
+            
             if (listFilterProperty.filterValue) {
                 textField.text = listFilterProperty.filterValue;
             }

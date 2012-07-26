@@ -74,16 +74,22 @@
 
 - (void)initToolBar {
     [super initToolBar];
-    UIBarButtonItem *spacer = [[UIBarButtonItem alloc]
-                               initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
-                               target:nil 
-                               action:nil];
+    // TODO: How to get the maximum width for the toolbarview, if every reachable view has not the right
+    // frame rect at this point of time?
+    CGFloat toolBarWith = 300.0f;
     
-    UIBarItem *view = [[UIBarButtonItem alloc] initWithCustomView:[self toolbarView]];
+    if (Common.isIPad) {
+        toolBarWith = 500.0f;
+    }
     
-    [self setToolbarItems:[NSArray arrayWithObjects:view, spacer, nil] animated:YES];
-}
+    self.toolbarView.frame = CGRectMake(self.toolbarView.frame.origin.x,
+                                        self.toolbarView.frame.origin.y,
+                                        toolBarWith,
+                                        self.toolbarView.frame.size.height);
 
+    UIBarItem *view = [[UIBarButtonItem alloc] initWithCustomView:[self toolbarView]];
+    [self setToolbarItems:[NSArray arrayWithObjects:view, nil] animated:YES];
+}
 
 - (void)endDialog {
     [[self view] endEditing:YES];
@@ -97,6 +103,27 @@
 - (void)done:(id)sender {
     // TODO:Send selected volumes over
     [self endDialog];
+}
+
+- (NSMutableArray *)fetchOperationItems {
+    // TODO: DUMMY
+    if (!_libVolList) {
+        _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
+    }
+    
+    // TODO: get saved filters
+    NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterProperties];
+    _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
+    
+    return _filteredLibVolList;
+}
+
+- (void)updateStatusBarItemStatistic {
+    NSString *message = [NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]];
+    if ([self filterSummary]) {
+        message = [message stringByAppendingFormat:@" Filter:%@", [self filterSummary]];
+    }
+    [self setToolbarMessage:message];
 }
 
 #pragma mark - SortViewDelegate
@@ -113,18 +140,7 @@
     return @"LibraryVolume";
 }
 
-- (NSMutableArray *)fetchOperationItems {
-    // TODO: DUMMY
-    if (!_libVolList) {
-        _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
-    }
-    
-    // TODO: get saved filters
-    NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterProperties];
-    _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
-    
-    return _filteredLibVolList;
-}
+#pragma mark -
 
 - (NSMutableArray *)filterProperties {
     if (!_filterProperties) {
@@ -155,6 +171,22 @@
     
     return _filterProperties;
 }
+
+- (NSString *)filterSummary {
+    NSString *filterSummary;
+    NSMutableArray *helperArray = [[NSMutableArray alloc] init];
+    for (ListFilterProperty *listFilterProperty in [self filterProperties]) {
+        if (listFilterProperty.filterValue) {
+            [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, listFilterProperty.filterValue]];
+        }
+    }
+    if ([helperArray count]) {
+        filterSummary = [helperArray componentsJoinedByString:@", "];
+    }
+
+    return filterSummary;
+}
+
 
 #pragma mark - ListFilterListViewControllerDelegate
 
@@ -224,22 +256,10 @@
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
         if (!cell) {
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
-//            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         }
 
         cell.textLabel.text = NSLocalizedString(@"Filter", @"Filter text in tablecell");
-        NSString *filterSummary;
-        NSMutableArray *helperArray = [[NSMutableArray alloc] init];
-        for (ListFilterProperty *listFilterProperty in [self filterProperties]) {
-            if (listFilterProperty.filterValue) {
-                [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, listFilterProperty.filterValue]];
-            }
-        }
-        if ([helperArray count]) {
-            filterSummary = [helperArray componentsJoinedByString:@", "];            
-        }
-
-        cell.detailTextLabel.text = (filterSummary) ?: NOTSET_STRING;
+        cell.detailTextLabel.text = ([self filterSummary]) ?: NOTSET_STRING;
         return cell;
     }
     

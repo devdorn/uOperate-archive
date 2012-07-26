@@ -86,8 +86,8 @@
     
     [self enableActionButton:NO];
     
-    // center View
     [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
+    [[self toolbarView] setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
     [[self toolbarView] setBackgroundColor:[UIColor clearColor]];
     
     // label for Center view
@@ -95,6 +95,7 @@
                                                                          [self toolbarView].frame.size.height)]];
     [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
     [[self toolbarViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
+    [[self toolbarViewLabel] setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
     
     // Different colors for different colored toolbars (iPad / iPhone)
     [[self toolbarViewLabel] setTextColor: (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor]];
@@ -146,23 +147,22 @@
 
 - (void)refreshData:(id)sender {
     [self setSourceItems:[self fetchOperationItems]];    
-    [[self tableView] reloadData];
 
     if (self.sourceItems.count == 0) {
         [self enableAllButtons:NO];
-        return;
+    } else {
+        //trigger sort!
+        if ([self sortView]) {
+            [[self sortView] triggerSortWithCurrentValues];        
+        }
+        
+        // only delete selcted items if refresh button was tapped
+        if ([sender isEqual:self.refreshButton]) {
+            [self.selectedItems removeAllObjects];
+        }
     }
-    
-    //trigger sort!
-    if ([self sortView]) {
-        [[self sortView] triggerSortWithCurrentValues];        
-    }
-    
-    // only delete selcted items if refresh button was tapped
-    if ([sender isEqual:self.refreshButton]) {
-        [self.selectedItems removeAllObjects];
-    }
-    
+
+    [[self tableView] reloadData];
     [self updateStatusBarItemStatistic];
 }
 
