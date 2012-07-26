@@ -24,6 +24,7 @@
     NSArray *_preselectedLibraryVolumeNames;
     BOOL _hasNoResults;
     BOOL _canPreselect;
+    BOOL _allData;
 }
 
 @property (nonatomic, strong) Library *currentLibrary;

@@ -133,13 +133,21 @@
 
 - (NSMutableArray *)fetchOperationItems {
     NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
-    if (dict.count) {
-        // TODO: DUMMY
+    // TODO: DUMMY, must be filtered by server
+    
+    // only load all data, if the fiulter dictionary contains valus or we explicit request all data
+    if (dict.count || _allData) {
         if (!_libVolList) {
             _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
         }
     }
-    _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
+    
+    if (_allData) {
+        _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:nil];
+        _allData = NO;
+    } else {
+        _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
+    }
     
     [self preselectItems:_filteredLibVolList withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
     
@@ -337,8 +345,16 @@
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:kEmptyResult];
         if (!cell) {
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:kEmptyResult];
-            cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
+            cell.textLabel.textAlignment = UITextAlignmentCenter;
         }
+        
+        // no results and no filter. User has the option to tap for all data
+        if (![self filterSummary]) {
+            cell.textLabel.text = NSLocalizedString(@"nothing found. Tap to load all data.", @"in tablecell for library volumes");
+        } else {
+            cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");  
+        }
+
         return cell;
     }
     
@@ -385,7 +401,15 @@
     }
     
     if (_hasNoResults) {
-        [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+        // no results and no filter. User has the option to tap for all data
+        if (![self filterSummary]) {
+            _allData = YES;
+            [self refreshData];
+            [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        } else {
+            [tableView deselectRowAtIndexPath:indexPath animated:NO];
+        }
+        
         return;
     }
     
