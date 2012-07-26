@@ -136,7 +136,7 @@
 - (NSMutableArray *)fetchOperationItems {
     /*to override*/
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_STRING, NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return nil;
 }
 
@@ -299,7 +299,7 @@
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
 
@@ -413,7 +413,7 @@
 
 - (NSString *)keyPrefixForSavedSortParameters {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     
     return @"";
 }
@@ -449,7 +449,7 @@
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_STRING,  NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     
     return YES;
 }

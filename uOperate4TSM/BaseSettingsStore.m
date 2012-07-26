@@ -14,12 +14,12 @@
 
 - (void)setObject:(id)value forKey:(NSString*)key {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_STRING, NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
 }
 
 - (id)objectForKey:(NSString*)key {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_STRING, NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return nil;
 }
 

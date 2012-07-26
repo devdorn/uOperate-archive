@@ -7,7 +7,7 @@
 //
 
 #import "OperationItem.h"
-#define ERROR_TEXT @"'%@' must be implemented in subclasses of OperationItemDetail."
+#define ERROR_STRING @"'%@' must be implemented in subclasses of OperationItemDetail."
 
 @implementation OperationItem
 @synthesize title = _title;
@@ -15,29 +15,29 @@
 
 + (NSArray *)entitySortColumnTitles {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection{
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
 - (NSArray *)labelValueListFromObject {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSNumber *)version {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
 
 - (OperationItemType)operationItemType {
     [NSException raise:@"Unimplemented"
-                format:[NSString stringWithFormat:ERROR_TEXT,  NSStringFromSelector(_cmd)]];
+                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return OperationItemTypeUnknown;
 }
 
