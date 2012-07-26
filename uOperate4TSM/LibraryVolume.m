@@ -52,7 +52,7 @@
 
 #pragma mark - Sort > Do we need?
 
-// TBD: do we need sort? Where to put SortControl?
+// TODO: do we need sort? Where to put SortControl?
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc] initWithKey:@"volumeName" andLabel:@"Volume Name"],

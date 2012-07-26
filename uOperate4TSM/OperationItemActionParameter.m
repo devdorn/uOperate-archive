@@ -79,7 +79,6 @@
         [copy setKeyForUserDefaults:self.keyForUserDefaults];
         [copy setRootParameter:self.rootParameter];
         
-        // TBD: we don't want a copy of the pointer?
         // we can't make a deep copy because we have an infinite loop
         // pointer must be set from the parent (OperationItemActionParameterGroup in this case)
         // [copy setOperationItemActionParameterGroup:self.operationItemActionParameterGroup];
@@ -314,7 +313,6 @@
         id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
         if ([unarchived isKindOfClass:[OperationItemActionParameter class]]) {
             result = (OperationItemActionParameter *) unarchived;
-            // TBD: do we need this pointer?
             result.operationItemActionParameterGroup = self.operationItemActionParameterGroup;
         }
     }

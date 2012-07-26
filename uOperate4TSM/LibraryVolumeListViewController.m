@@ -74,8 +74,7 @@
 
 - (void)initToolBar {
     [super initToolBar];
-    // TBD! 
-    UIBarButtonItem *spacer = [[UIBarButtonItem alloc] 
+    UIBarButtonItem *spacer = [[UIBarButtonItem alloc]
                                initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
                                target:nil 
                                action:nil];
@@ -96,8 +95,7 @@
 }
 
 - (void)done:(id)sender {
-    // TBD!
-    // Send selected volumes over
+    // TODO:Send selected volumes over
     [self endDialog];
 }
 
@@ -116,12 +114,12 @@
 }
 
 - (NSMutableArray *)fetchOperationItems {
-    // DUMMY
+    // TODO: DUMMY
     if (!_libVolList) {
         _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
     }
     
-    // TBD get saved filters
+    // TODO: get saved filters
     NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterProperties];
     _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
     
@@ -132,7 +130,7 @@
     if (!_filterProperties) {
         _filterProperties = [[NSMutableArray alloc] init];
         
-        // TBD VolumeName! Textfield
+        // TODO: VolumeName! Textfield
         ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:nil andPossibleFilterValues:nil];
         volumeFilter.title = @"Volume Name";
         [_filterProperties addObject:volumeFilter];

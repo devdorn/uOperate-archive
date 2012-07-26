@@ -70,7 +70,7 @@
 
 
 - (void)keyboardWillShow:(NSNotification *)notification {
-    //TBD!
+    // TODO: implement
     CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
     CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
     
@@ -79,7 +79,7 @@
 }
 
 - (void)keyboardWillHide:(NSNotification *)notification {
-    //TBD!
+    // TODO: implement
     CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
     CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
     

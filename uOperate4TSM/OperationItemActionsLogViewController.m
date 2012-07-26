@@ -117,7 +117,6 @@
     // we use section in case of rows!
     OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.section];
     
-    // TBD!
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.processItemTitle, logEntry.processDescription];
     cell.contentTextView.text = logEntry.processStatusText;
     

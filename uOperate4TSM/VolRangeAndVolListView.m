@@ -177,13 +177,11 @@
     
     BOOL valid;
 
-    // TBD > NO characters
-    
     if (string.length == 0) {
         valid = NO;
     } else {
         
-// TBD : Regex for "string,string" and "string, string,..."
+// TODO : Regex for "string,string" and "string, string,..."
         
 //        NSString *mode = [self volumeModeForSelectedSegment];
 //        NSString *newString = [self.volumesTextField.text stringByReplacingCharactersInRange:range withString:string];
@@ -199,7 +197,7 @@
         
     }
     
-    // TBD: better validation error display
+    // TODO: better validation error display
     
     if (valid) {
         self.backgroundColor = [UIColor whiteColor];  

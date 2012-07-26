@@ -25,7 +25,7 @@
     // HOOOOO!!
     Library *currentLibray = [self.operationItemActionParameter.operationItemActionParameterGroup.operationItemAction.operationItems objectAtIndex:0];
 
-    // TBD!! Enum also in VolRangeAndVolListView?
+    // TODO: Enum also in VolRangeAndVolListView?
     LibraryVolumesSelectionMode selectionMode;
 
     if (presentationMode == kVolume) {

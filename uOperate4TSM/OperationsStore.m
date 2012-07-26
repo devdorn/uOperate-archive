@@ -164,7 +164,7 @@
     return result;
 }
 
-// TBD > this must be done on server side!
+// TODO: this must be done on server side!
 - (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters {
     return [[Common filterArray:libraryVolumes withDictionary:filters withOR:NO andExactMatch:YES] mutableCopy];
 }

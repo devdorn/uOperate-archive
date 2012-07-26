@@ -62,7 +62,6 @@
         [copy setHidden:self.hidden];
         [copy setCustomCellName:self.customCellName];
         
-        // TBD: we don't want a copy of the pointer?
         // we can't make a deep copy because we have an infinite loop
         // pointer must be set from the parent (OperationItemActionParameter in this case)
         // [copy setOperationItemActionParameter:self.operationItemActionParameter];

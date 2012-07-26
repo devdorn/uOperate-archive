@@ -38,7 +38,6 @@
         // Set primitives
         [copy setTitle:self.title];
         [copy setInformation:self.information];
-        // TBD: we don't want a copy of the pointer?
         // we can't make a deep copy because we have an infinite loop
         // pointer must be set from the parent (OperationItemAction in this case)
         // [copy setOperationItemAction:self.operationItemAction];

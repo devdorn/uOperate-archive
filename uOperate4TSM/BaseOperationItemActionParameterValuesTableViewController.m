@@ -51,7 +51,7 @@
     if ([parameterType isEqualToString:kStaticListParameter]) {
         cell.textLabel.text = [possibleValue content];
         if ([possibleValue isDefaultValue] && [possibleValue isRequired]) {
-            // TBD underline!
+            // TODO: underline!
             // it's not easy!!
             cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
         } 
