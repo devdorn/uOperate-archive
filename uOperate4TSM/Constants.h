@@ -28,8 +28,8 @@
 #define DEFAULT_TABLEVIEW_CELL_HEIGHT 44.0f
 #define DEFAULT_TEXT_FIELD_HEIGHT 31.0f 
 
-#define TABLE_SECTION_HEADER_TEXT_COLOR [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0]
-#define SELECTED_CELL_LABEL_COLOR [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
+#define DEFAULT_TABLE_SECTION_HEADER_TEXT_COLOR [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0]
+#define DEFAULT_SELECTED_CELL_LABEL_COLOR [UIColor colorWithRed:0.318 green:0.4 blue:0.569 alpha:1.0]
 
 // Notification names
 #define NOTIFICATION_GLOBAL_TAP @"GlobalTap"

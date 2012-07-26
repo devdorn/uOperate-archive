@@ -296,6 +296,82 @@
     }
 }
 
+- (void)deselectAll:(id)sender {
+    [self.selectedItems removeAllObjects];
+    _canPreselect = NO;
+    [self refreshData];
+}
+
+- (void)selectAll:(id)sender {
+    [self.selectedItems removeAllObjects];
+    [self.selectedItems addObjectsFromArray:self.sourceItems];
+    _canPreselect = NO;
+    [self refreshData];
+}
+
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    UIView *headerView;
+
+    if (section == 1) {
+        headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320.0f, 40.0f)];
+//        headerView.backgroundColor = [UIColor redColor];
+                      
+        NSString *headerText = [self tableView:tableView titleForHeaderInSection:section];
+        UIFont *labelFont = [UIFont boldSystemFontOfSize: 17];
+        
+        CGSize labelSize = [headerText sizeWithFont:labelFont];
+//        XLog(@"labelSize :%@", NSStringFromCGSize(labelSize));
+        
+        UILabel *headerLabel = [[UILabel alloc] initWithFrame:CGRectMake(40.0f, 5.0f, labelSize.width, labelSize.height)];
+        
+        headerLabel.font = labelFont;
+        headerLabel.textColor = DEFAULT_TABLE_SECTION_HEADER_TEXT_COLOR;
+        headerLabel.backgroundColor = [UIColor clearColor];
+        headerLabel.shadowColor = [UIColor whiteColor];
+        headerLabel.shadowOffset = CGSizeMake(0.0f, 1.0f);
+
+        headerLabel.text = headerText;
+        
+        [headerView addSubview:headerLabel];
+        
+        UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+        button.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
+        
+        SEL selector = nil;
+        
+        NSString *deselectText = NSLocalizedString(@"deselect all", nil);
+        NSString *selectText = NSLocalizedString(@"select all", nil);
+        
+        // select / deselect all
+        if (self.selectionMode == LibraryVolumesSelectionModeVOLList) {
+            if (self.selectedItems.count) {
+                selector = @selector(deselectAll:);
+                [button setTitle:deselectText forState:UIControlStateNormal];
+            } else if (self.sourceItems.count){
+                selector = @selector(selectAll:);
+                [button setTitle:selectText forState:UIControlStateNormal];
+            }
+        } else if (self.selectedItems.count){
+            // deselect all
+            [button setTitle:deselectText forState:UIControlStateNormal];
+            selector = @selector(deselectAll:);
+        }
+        
+        if (selector) {
+            // re-adjust size
+            [button sizeToFit];
+            CGFloat positionFromRight = (headerView.frame.size.width - 30.0f - button.frame.size.width);
+            button.frame = CGRectMake(positionFromRight, 0, button.frame.size.width, button.frame.size.height);
+            [button addTarget:self action:selector forControlEvents:UIControlEventTouchUpInside];
+            [headerView addSubview:button];
+        }
+    }
+    
+//    XLog(@"headerView.frame = %@", NSStringFromCGRect(headerView.frame));
+    
+    return headerView;
+}
+
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *result = @"";
     if (section == 0) {

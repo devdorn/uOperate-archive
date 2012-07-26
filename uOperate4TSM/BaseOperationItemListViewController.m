@@ -509,7 +509,7 @@
 
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:SELECTED_CELL_LABEL_COLOR];
+	[[cell textLabel] setTextColor:DEFAULT_SELECTED_CELL_LABEL_COLOR];
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
