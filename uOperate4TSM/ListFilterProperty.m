@@ -10,11 +10,6 @@
 
 @implementation ListFilterProperty
 
-@synthesize title = _title;
-@synthesize name = _name;
-@synthesize possibleFilterValues = _possibleFilterValues;
-@synthesize filterValue = _filterValue;
-
 - (id)initWithName:(NSString *)name filterValue:(NSString *)filterValue andPossibleFilterValues:(NSMutableArray *)possibleFilterValues {
 
     self = [super init];
@@ -22,6 +17,7 @@
         _name = name;
         _title = name;
         _filterValue = filterValue;
+        _filterValueInputInformation = name;
         _possibleFilterValues = possibleFilterValues;
     }
     return self;

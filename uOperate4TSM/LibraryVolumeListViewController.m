@@ -130,9 +130,10 @@
     if (!_filterProperties) {
         _filterProperties = [[NSMutableArray alloc] init];
         
-        // TODO: VolumeName! Textfield
+        // VolumeName
         ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:nil andPossibleFilterValues:nil];
         volumeFilter.title = @"Volume Name";
+        volumeFilter.filterValueInputInformation = volumeFilter.title;
         [_filterProperties addObject:volumeFilter];
         
         // Status 
@@ -170,7 +171,7 @@
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 1 && (indexPath.row % 2 != 0)) {
-        UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
+        UIColor *altCellColor = [UIColor colorWithWhite:1.0 alpha:1.0];
         [cell setBackgroundColor:altCellColor];
     } else { 
         [cell setBackgroundColor:DEFAULT_GROUPED_CELL_BACKGROUND_COLOR];
@@ -223,7 +224,7 @@
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
         if (!cell) {
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+//            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         }
 
         cell.textLabel.text = NSLocalizedString(@"Filter", @"Filter text in tablecell");

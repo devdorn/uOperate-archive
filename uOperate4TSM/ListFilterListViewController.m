@@ -10,12 +10,6 @@
 #import "ListFilterProperty.h"
 
 @implementation ListFilterListViewController
-@synthesize listFilterPresentationMode = _listFilterPresentationMode;
-@synthesize listFilterProperties = _listFilterProperties;
-@synthesize currentListFilterProperty = _currentListFilterProperty;
-@synthesize doneButton = _doneButton;
-@synthesize cancelButton = _cancelButton;
-@synthesize delegate = _delegate;
 
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
@@ -103,35 +97,50 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell;
-    
+        
     if (self.listFilterPresentationMode == ListFilterPresentationModeFilterList) {
         NSString *filterCellIdentifier = @"FilterCell";
-        cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
-        if (!cell) {
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
-        }
-
-        ListFilterProperty *listFilterProperty = [self.sourceItems objectAtIndex:indexPath.row];
-        cell.textLabel.text = listFilterProperty.title;
+        NSString *filterCellWithTextFieldIdentifier = @"FilterCellWithTextField";
         
+        ListFilterProperty *listFilterProperty = [self.sourceItems objectAtIndex:indexPath.row];
         if (listFilterProperty.possibleFilterValues.count) {
-            cell.detailTextLabel.text = (listFilterProperty.filterValue) ?: NOTSET_STRING;    
+            cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
+            if (!cell) {
+                cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
+            }
+            cell.detailTextLabel.text = (listFilterProperty.filterValue) ?: NOTSET_STRING;
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            cell.textLabel.text = listFilterProperty.title;
+            
         } else {
-            cell.accessoryType = UITableViewCellAccessoryNone;
-            UITextField *textField = [[UITextField alloc]initWithFrame:
-                                      CGRectMake(cell.frame.size.width - 150.0, 10, 150.0, DEFAULT_TEXT_FIELD_HEIGHT)];
-            textField.borderStyle = UITextBorderStyleRoundedRect;
-            textField.clearsOnBeginEditing = NO;
-            textField.rightViewMode = UITextFieldViewModeWhileEditing;
-            textField.placeholder = listFilterProperty.title;
-            //textField.delegate = self;  
+            UITextField *textField;
+            NSInteger tag = 150471;
+            cell = [tableView dequeueReusableCellWithIdentifier:filterCellWithTextFieldIdentifier];
+            if (!cell) {
+                cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellWithTextFieldIdentifier];
+                cell.accessoryType = UITableViewCellAccessoryNone;
+                cell.textLabel.hidden = YES;
+                cell.detailTextLabel.hidden = YES;
+                
+                textField = [[UITextField alloc]initWithFrame:
+                                          CGRectMake(10.0f, 8.0f, cell.frame.size.width - 20.0, DEFAULT_TEXT_FIELD_HEIGHT)];
+                textField.borderStyle = UITextBorderStyleRoundedRect;
+                textField.clearsOnBeginEditing = NO;
+                textField.rightViewMode = UITextFieldViewModeWhileEditing;
+                textField.placeholder = listFilterProperty.filterValueInputInformation;
+                textField.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleWidth;
+                textField.tag = tag;
+                //textField.delegate = self;
+                [cell.contentView addSubview:textField];
+
+            } else {
+                textField = (UITextField *)[cell viewWithTag:tag];
+            }
+
             if (listFilterProperty.filterValue) {
                 textField.text = listFilterProperty.filterValue;
             }
-            [cell.contentView addSubview:textField];
         }
-        
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         NSString *filterPossibleValuesCellIdentifier = @"FilterPossibleValuesCell";
         cell = [tableView dequeueReusableCellWithIdentifier:filterPossibleValuesCellIdentifier];
