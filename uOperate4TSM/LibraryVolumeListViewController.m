@@ -20,20 +20,21 @@
 
 @implementation LibraryVolumeListViewController
 
-- (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumes {
+- (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumeNames {
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
         self.currentLibrary = library;
         [self setTitle:@"Library Volumes"];
+        self.selectionMode = selectionMode;
+        if (preselectedLibraryVolumeNames.count) {
+            _preselectedLibraryVolumeNames = preselectedLibraryVolumeNames;
+            _canPreselect = YES;
+        }
+
         self.sortItems = [LibraryVolume entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
         
-        
         _filteredLibVolList = [[NSMutableArray alloc] init];
-        _selectionMode = selectionMode;
-        if (selectionMode != LibraryVolumesSelectionModeNone) {
-            // Preselection??
-        }
     }
     return self;    
 }
@@ -104,8 +105,33 @@
     [self endDialog];
 }
 
+- (void)preselectItems:(NSMutableArray *)sourceItems withPreselectedLibraryVolumeNames:(NSArray *)preselectedVolumeNames {
+    if (_canPreselect) {
+        NSInteger maxSelectedItems = [Common maxSelectedItemsForLibraryVolumesSelectionMode:self.selectionMode];
+        for (NSString *name in preselectedVolumeNames) {
+            // find name in sourceItems
+            NSUInteger foundIdx = [sourceItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                if ([name  isEqualToString:((LibraryVolume *)obj).volumeName]) {
+                    *stop = YES;
+                    return YES;
+                }
+                return NO;
+            }];
+            
+            if (foundIdx < [sourceItems count]) {
+                LibraryVolume *libraryVolume = [sourceItems objectAtIndex:foundIdx];
+                // check if count of selected item is ok
+                if (self.selectedItems.count < maxSelectedItems
+                    && ![self.selectedItems containsObject:libraryVolume]) {
+                    // insert in selected items
+                    [self.selectedItems addObject:libraryVolume];
+                }
+            }
+        }
+    }
+}
+
 - (NSMutableArray *)fetchOperationItems {
-    // TODO: get saved filters
     NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
     if (dict.count) {
         // TODO: DUMMY
@@ -114,6 +140,8 @@
         }
     }
     _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
+    
+    [self preselectItems:_filteredLibVolList withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
     
     return _filteredLibVolList;
 }
@@ -137,7 +165,7 @@
 }
 
 - (NSString *)keyPrefixForSavedSortParameters {
-    return [NSString stringWithFormat:@"%@%@",@"LibraryVolumesListSort",self.currentLibrary.title];
+    return [NSString stringWithFormat:@"%@%@",@"LibraryVolumesListSort", self.currentLibrary.title];
 }
 
 #pragma mark -
@@ -190,7 +218,7 @@
 }
 
 - (NSString *)keyForUserDefaults {
-    return [NSString stringWithFormat:@"%@%@",@"LibraryVolumesListListFilterProperties",self.currentLibrary.title];
+    return [NSString stringWithFormat:@"%@%@",@"LibraryVolumesListListFilterProperties", self.currentLibrary.title];
 }
 
 - (void)saveListFilterPropertiesAsUserDefault {
@@ -234,11 +262,10 @@
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
                        doneFiltering:(BOOL)done {
     if (done) {
-        XLog(@"done!");
+//        XLog(@"done!");
         // save filter
         [self saveListFilterPropertiesAsUserDefault];
     }
-    
     [self dismissModalViewControllerAnimated:YES];
 }
 
@@ -362,28 +389,7 @@
         return;
     }
     
-    NSInteger maxSelectedItems = 0;
-    switch (self.selectionMode) {
-        case LibraryVolumesSelectionModeVOLList:{
-            // 2-n
-            maxSelectedItems = self.sortItems.count;
-            break;
-        }
-        case LibraryVolumesSelectionModeVOLRange :{
-            // 1,2
-            maxSelectedItems = 2;
-            break;
-        }
-        case LibraryVolumesSelectionModeVolumeName :{
-            // 1
-            maxSelectedItems = 1;
-            break;
-        }
-        default:
-            maxSelectedItems = 0;
-            break;
-    }
-    
+    NSInteger maxSelectedItems = [Common maxSelectedItemsForLibraryVolumesSelectionMode:self.selectionMode];
     if (maxSelectedItems == 0) {
         [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
         return;
@@ -393,6 +399,9 @@
     [self selectTableViewCellForCurrentItem:selectedLibraryVolume 
                     forMaxiumSelectionCount:maxSelectedItems 
                                 atIndexPath:indexPath];
+    
+    // preselection ends
+    _canPreselect = NO;
     
     // Update status bar
     [self updateStatusBarItemStatistic];

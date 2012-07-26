@@ -74,7 +74,7 @@
             [libVol setStatus:@"scratch"];                
         }
         
-        [libVol setVolumeName:[self stringWithString:@"Volume Name" andCounter:10 * i]];                
+        [libVol setVolumeName:[self stringWithString:@"VolumeName" andCounter:10 * i]];                
         
         libVol.library = library;
         [result addObject:libVol];
@@ -170,7 +170,7 @@
 }
 
 - (NSString *)stringWithString:(NSString *)string andCounter:(int)counter {
-   return [NSString stringWithFormat:[string stringByAppendingString:@" %d"], counter];
+   return [NSString stringWithFormat:[string stringByAppendingString:@"_%d"], counter];
 }
 
 - (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName {

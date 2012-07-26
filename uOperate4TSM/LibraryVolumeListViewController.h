@@ -21,8 +21,9 @@
 @interface LibraryVolumeListViewController : BaseOperationItemListViewController<ListFilterListViewControllerDelegate> {
     NSMutableArray *_libVolList;
     NSMutableArray *_filteredLibVolList;
-    
+    NSArray *_preselectedLibraryVolumeNames;
     BOOL _hasNoResults;
+    BOOL _canPreselect;
 }
 
 @property (nonatomic, strong) Library *currentLibrary;
@@ -33,6 +34,6 @@
 @property (nonatomic, strong) NSMutableArray *listFilterProperties;
 @property (nonatomic, weak) id <LibraryVolumeListViewControllerDelegate> delegate;
 
-- (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumes;
+- (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumeNames;
 
 @end

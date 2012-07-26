@@ -230,6 +230,33 @@
     return result;
 }
 
++ (NSUInteger)maxSelectedItemsForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode {
+    NSUInteger maxSelectedItems;
+    
+    switch (libraryVolumesSelectionMode) {
+        case LibraryVolumesSelectionModeVOLList:{
+            // 2-n
+            maxSelectedItems = NSUIntegerMax;
+            break;
+        }
+        case LibraryVolumesSelectionModeVOLRange :{
+            // 1,2
+            maxSelectedItems = 2;
+            break;
+        }
+        case LibraryVolumesSelectionModeVolumeName :{
+            // 1
+            maxSelectedItems = 1;
+            break;
+        }
+        default:
+            maxSelectedItems = 0;
+            break;
+    }
+    
+    return maxSelectedItems;
+}
+
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
                         CGColorRef  endColor) {
