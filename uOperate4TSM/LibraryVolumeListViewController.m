@@ -97,7 +97,10 @@
 }
 
 - (void)done:(id)sender {
-    // TODO:Send selected volumes over
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(LibraryVolumeListViewControllerDelegate)]) {
+        [self.delegate libraryVolumeListViewController:self didFinishWithSelectedLibraryVolumes:self.selectedItems];
+    }
+
     [self endDialog];
 }
 
@@ -234,10 +237,6 @@
         XLog(@"done!");
         // save filter
         [self saveListFilterPropertiesAsUserDefault];
-        // get back to delegate
-        if (self.delegate && [self.delegate conformsToProtocol:@protocol(LibraryVolumeListViewControllerDelegate)]) {
-            [self.delegate libraryVolumeListViewController:self didFinishWithSelectedLibraryVolumes:self.selectedItems];
-        }
     }
     
     [self dismissModalViewControllerAnimated:YES];

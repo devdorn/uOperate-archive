@@ -31,7 +31,7 @@
     _showVolumeSelection = showVolumeSelection;
     
     if (_showVolumeSelection) {
-        [self.segmentedControl insertSegmentWithTitle:[Common textForLibraryVolumesSelectionMode:LibraryVolumesSelectionModeVolumeName] atIndex:0 animated:NO];
+        [self.segmentedControl insertSegmentWithTitle:@"Volume" atIndex:0 animated:NO];
     } else {
         if (self.segmentedControl.numberOfSegments == 3) {
             [self.segmentedControl removeSegmentAtIndex:0 animated:NO];
@@ -278,7 +278,6 @@
 
 - (void)layoutSubviews {
     [super layoutSubviews];
-    
     // we need to know when taped outside
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(tapOut:) 

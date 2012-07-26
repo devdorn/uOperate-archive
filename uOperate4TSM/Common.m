@@ -196,7 +196,7 @@
     
     switch (libraryVolumesSelectionMode) {
         case LibraryVolumesSelectionModeVolumeName: {
-            result = @"Volume";
+            result = @"volume_name";
             break;
         }
         case LibraryVolumesSelectionModeVOLRange: {

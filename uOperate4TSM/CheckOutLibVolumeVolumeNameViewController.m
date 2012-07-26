@@ -14,6 +14,7 @@
 #import "OperationItemActionParameterComplexValue.h"
 #import "LibraryVolumeListViewController.h"
 #import "Library.h"
+#import "LibraryVolume.h"
 
 @implementation CheckOutLibVolumeVolumeNameViewController
 
@@ -54,10 +55,19 @@
 
 #pragma mark - LibraryVolumeListViewControllerDelegate
 - (void)libraryVolumeListViewController:(LibraryVolumeListViewController *)libraryVolumeListViewController didFinishWithSelectedLibraryVolumes:(NSMutableArray *)selectedVolumes {
+    
+    NSMutableArray *volumeNames = [[NSMutableArray alloc] init];
+    for (LibraryVolume *libraryVolume in selectedVolumes) {
+        [volumeNames addObject:libraryVolume.volumeName];
+    }
+    
     // e.g. VOLRange=100,200
     NSString *selectionMode = [Common textForLibraryVolumesSelectionMode:self.libraryVolumesSelectionMode];
-    NSString *value = [NSString stringWithFormat:@"%@=%@", selectionMode,[selectedVolumes componentsJoinedByString:@","]];
+    NSString *value = [NSString stringWithFormat:@"%@=%@", selectionMode,[volumeNames componentsJoinedByString:@","]];
+        
     self.volumesView.value = value;
+    
+    [self setParameterValueWithVolumesViewValue];
 }
 
 #pragma mark -
