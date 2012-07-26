@@ -8,11 +8,6 @@
 
 #import <UIKit/UIKit.h>
 
-typedef enum {
-    SortDirectionAscending,
-    SortDirectionDescending
-} SortDirection;
-
 @interface Common : NSObject
 
 + (CGRect)frame:(CGRect)frame withNewX:(CGFloat)x;

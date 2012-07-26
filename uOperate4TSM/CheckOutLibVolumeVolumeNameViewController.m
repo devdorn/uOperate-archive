@@ -16,36 +16,46 @@
 #import "Library.h"
 
 @implementation CheckOutLibVolumeVolumeNameViewController
-@synthesize volumesView = _volumesView;
-
 
 #pragma mark - VolRangeAndVolListViewDelegate
-- (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(NSString *)presentationMode andSelectedLibraryVolumes:(NSArray *)selectedItems {
+- (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode andSelectedLibraryVolumes:(NSArray *)selectedItems {
 
+    self.selectedItems = selectedItems;
+    
     // HOOOOO!!
     Library *currentLibray = [self.operationItemActionParameter.operationItemActionParameterGroup.operationItemAction.operationItems objectAtIndex:0];
 
     // TODO: Enum also in VolRangeAndVolListView?
     LibraryVolumesSelectionMode selectionMode;
 
-    if (presentationMode == kVolume) {
-        selectionMode = LibraryVolumesSelectionModeVolumeName;
-    } else if (presentationMode == kVOLRange) {
-        selectionMode = LibraryVolumesSelectionModeVOLRange;
-    } else if (presentationMode == kVOLList) {
-        selectionMode = LibraryVolumesSelectionModeVOLList;
-    } else {
-        selectionMode = LibraryVolumesSelectionModeNone;
-    }
-        
-    LibraryVolumeListViewController *libvolController = [[LibraryVolumeListViewController alloc] initWithLibrary:currentLibray selectionMode:selectionMode andPreSelectedLibraryVolumes:selectedItems];
+//    if (presentationMode == kVolume) {
+//        selectionMode = LibraryVolumesSelectionModeVolumeName;
+//    } else if (presentationMode == kVOLRange) {
+//        selectionMode = LibraryVolumesSelectionModeVOLRange;
+//    } else if (presentationMode == kVOLList) {
+//        selectionMode = LibraryVolumesSelectionModeVOLList;
+//    } else {
+//        selectionMode = LibraryVolumesSelectionModeNone;
+//    }
 
+    selectionMode = libraryVolumesSelectionMode;
+    
+    LibraryVolumeListViewController *libvolController = [[LibraryVolumeListViewController alloc] initWithLibrary:currentLibray selectionMode:selectionMode andPreSelectedLibraryVolumes:self.selectedItems];
+
+    libvolController.delegate = self;
     [self.navigationController pushViewController:libvolController animated:YES];
 }
 
 - (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView 
           shouldReturnWithText:(NSString *)text {
-        [self.view endEditing:YES];
+    
+    [self.view endEditing:YES];
+    
+    [self setParameterValueWithVolumesViewValue];
+    return YES;
+}
+
+- (void)setParameterValueWithVolumesViewValue {
     OperationItemActionParameterValue *value;
     
     if (self.volumesView.value) {
@@ -54,10 +64,17 @@
     
     self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = value;
     [self valueChanged];
-    
-    return YES;
 }
 
+#pragma mark - LibraryVolumeListViewControllerDelegate
+- (void)libraryVolumeListViewController:(LibraryVolumeListViewController *)libraryVolumeListViewController didFinishWithSelectedLibraryVolumes:(NSMutableArray *)selectedVolumes {
+    // e.g. VOLRange=100,200
+    NSString *selectionMode = @"VOLRange";
+    NSString *value = [NSString stringWithFormat:@"%@=%@", selectionMode,[selectedVolumes componentsJoinedByString:@","]];
+    self.volumesView.value = value;
+}
+
+#pragma mark -
 - (void)loadView {
     [super loadView];
     

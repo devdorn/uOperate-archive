@@ -73,7 +73,7 @@
 }
 
 #pragma mark - VolRangeAndVolListViewDelegate
-- (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(NSString *)presentationMode andSelectedLibraryVolumes:(NSArray *)selectedItems {
+- (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode  andSelectedLibraryVolumes:(NSArray *)selectedItems {
     // do nothing
 }
 

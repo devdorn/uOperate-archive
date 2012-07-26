@@ -10,14 +10,13 @@
 #import "BaseOperationItemListViewController.h"
 #import "ListFilterListViewController.h"
 
-typedef enum {
-    LibraryVolumesSelectionModeNone = -1,
-    LibraryVolumesSelectionModeVolumeName = 0,
-    LibraryVolumesSelectionModeVOLRange = 1,
-    LibraryVolumesSelectionModeVOLList = 2
-}LibraryVolumesSelectionMode;
 
 @class Library;
+@class LibraryVolumeListViewController;
+
+@protocol LibraryVolumeListViewControllerDelegate <NSObject>
+- (void)libraryVolumeListViewController:(LibraryVolumeListViewController *)libraryVolumeListViewController didFinishWithSelectedLibraryVolumes:(NSMutableArray *)selectedVolumes;
+@end
 
 @interface LibraryVolumeListViewController : BaseOperationItemListViewController<ListFilterListViewControllerDelegate> {
     NSMutableArray *_libVolList;
@@ -31,7 +30,8 @@ typedef enum {
 
 @property (nonatomic, strong) UIBarButtonItem *cancelButton;
 @property (nonatomic, strong) UIBarButtonItem *doneButton;
-@property (nonatomic, strong) NSMutableArray *filterProperties;
+@property (nonatomic, strong) NSMutableArray *listFilterProperties;
+@property (nonatomic, weak) id <LibraryVolumeListViewControllerDelegate> delegate;
 
 - (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumes;
 

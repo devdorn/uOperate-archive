@@ -247,6 +247,7 @@
 		01A6E5B91588F250002FB79B /* status-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "status-2.png"; sourceTree = "<group>"; };
 		01A6E5C5158A0D7B002FB79B /* BasePanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasePanelViewController.h; sourceTree = "<group>"; };
 		01A6E5C6158A0D7C002FB79B /* BasePanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BasePanelViewController.m; sourceTree = "<group>"; };
+		01AB94CD15C17EF9001F7285 /* Enumerations.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Enumerations.h; sourceTree = "<group>"; };
 		01ABBFE01576586700FDD481 /* KeyLabelValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KeyLabelValue.h; sourceTree = "<group>"; };
 		01ABBFE11576586700FDD481 /* KeyLabelValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KeyLabelValue.m; sourceTree = "<group>"; };
 		01B056FA158E188C00837375 /* Library.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Library.h; sourceTree = "<group>"; };
@@ -682,6 +683,7 @@
 				01BBAAB2156646BD007C0154 /* AppDelegate.h */,
 				01BBAAB3156646BD007C0154 /* AppDelegate.m */,
 				0136C8A7156D1EA10085118A /* Constants.h */,
+				01AB94CD15C17EF9001F7285 /* Enumerations.h */,
 				01D898FE1594B5AA00D3C775 /* GlobalCategories.h */,
 				01D899021594B82200D3C775 /* GlobalCategories.m */,
 			);

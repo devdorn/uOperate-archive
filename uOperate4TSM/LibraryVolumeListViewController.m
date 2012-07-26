@@ -13,16 +13,12 @@
 #import "Server.h"
 #import "Library.h"
 #import "ListFilterProperty.h"
+#import "SettingsStoreUserDefaults.h"
 
 #define kAll NSLocalizedString(@"all", @"Filter key for eg. LibVol Search")
 #define kEmptyResult @"EmptyResult"
 
 @implementation LibraryVolumeListViewController
-@synthesize currentLibrary = _currentLibrary;
-@synthesize selectionMode = _selectionMode;
-@synthesize cancelButton = _cancelButton;
-@synthesize doneButton = _doneButton;
-@synthesize filterProperties = _filterProperties;
 
 - (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumes {
     self = [super initWithStyle:UITableViewStyleGrouped];
@@ -106,22 +102,23 @@
 }
 
 - (NSMutableArray *)fetchOperationItems {
-    // TODO: DUMMY
-    if (!_libVolList) {
-        _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
-    }
-    
     // TODO: get saved filters
-    NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterProperties];
+    NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
+    if (dict.count) {
+        // TODO: DUMMY
+        if (!_libVolList) {
+            _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
+        }
+    }
     _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
     
     return _filteredLibVolList;
 }
 
 - (void)updateStatusBarItemStatistic {
-    NSString *message = [NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]];
+    NSString *message = [NSString stringWithFormat:@"%d/%d", self.sourceItems.count, self.selectedItems.count];
     if ([self filterSummary]) {
-        message = [message stringByAppendingFormat:@" Filter:%@", [self filterSummary]];
+        message = [message stringByAppendingFormat:@" Filter: %@", [self filterSummary]];
     }
     [self setToolbarMessage:message];
 }
@@ -137,26 +134,26 @@
 }
 
 - (NSString *)keyPrefixForSavedSortParameters {
-    return @"LibraryVolume";
+    return [NSString stringWithFormat:@"%@%@",@"LibraryVolumesListSort",self.currentLibrary.title];
 }
 
 #pragma mark -
 
-- (NSMutableArray *)filterProperties {
-    if (!_filterProperties) {
-        _filterProperties = [[NSMutableArray alloc] init];
+- (NSMutableArray *)listFilterProperties {
+    if (!_listFilterProperties) {
+        _listFilterProperties = [[NSMutableArray alloc] init];
         
         // VolumeName
         ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:nil andPossibleFilterValues:nil];
         volumeFilter.title = @"Volume Name";
         volumeFilter.filterValueInputInformation = volumeFilter.title;
-        [_filterProperties addObject:volumeFilter];
+        [_listFilterProperties addObject:volumeFilter];
         
         // Status 
         ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
         statusFilter.title = @"Status";
         
-        [_filterProperties addObject:statusFilter];
+        [_listFilterProperties addObject:statusFilter];
         
         NSMutableArray *serverList = [[OperationsStore sharedStore] fetchServerList];
         NSMutableArray *serverNames = [[NSMutableArray alloc] init];
@@ -166,16 +163,18 @@
         // Server
         ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"owner" filterValue:nil andPossibleFilterValues:serverNames];
         serverFilter.title = @"Owner";
-        [_filterProperties addObject:serverFilter];
+        [_listFilterProperties addObject:serverFilter];
+        
+        [self refreshListFilterPropertyValuesForListFilterProperties:_listFilterProperties];
     }
     
-    return _filterProperties;
+    return _listFilterProperties;
 }
 
 - (NSString *)filterSummary {
     NSString *filterSummary;
     NSMutableArray *helperArray = [[NSMutableArray alloc] init];
-    for (ListFilterProperty *listFilterProperty in [self filterProperties]) {
+    for (ListFilterProperty *listFilterProperty in [self listFilterProperties]) {
         if (listFilterProperty.filterValue) {
             [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, listFilterProperty.filterValue]];
         }
@@ -187,13 +186,58 @@
     return filterSummary;
 }
 
+- (NSString *)keyForUserDefaults {
+    return [NSString stringWithFormat:@"%@%@",@"LibraryVolumesListListFilterProperties",self.currentLibrary.title];
+}
+
+- (void)saveListFilterPropertiesAsUserDefault {
+    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self.listFilterProperties];
+    [[SettingsStoreUserDefaults sharedStore]
+     setObject:myEncodedObject forKey:[self keyForUserDefaults]];
+}
+
+- (void)refreshListFilterPropertyValuesForListFilterProperties:(NSMutableArray *)listFilterProperties {
+    NSMutableArray *savedFilter = [[NSMutableArray alloc] init];
+    
+    NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
+                               objectForKey:[self keyForUserDefaults]];
+    if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
+        id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
+        if ([unarchived isKindOfClass:[NSMutableArray class]]) {
+            savedFilter = (NSMutableArray *) unarchived;
+        }
+    }
+
+    for (ListFilterProperty *savedFilterProperty in savedFilter) {
+        NSUInteger foundIdx = [listFilterProperties indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            if ([savedFilterProperty  isEqual:obj]) {
+                *stop = YES;
+                return YES;
+            }
+            return NO;
+        }];
+        
+        if (foundIdx < [listFilterProperties count]) {
+            ListFilterProperty *filterProperty = [listFilterProperties objectAtIndex:foundIdx];
+            if (!filterProperty.filterValue) {
+                filterProperty.filterValue = savedFilterProperty.filterValue;
+            }
+        }
+    }
+}
 
 #pragma mark - ListFilterListViewControllerDelegate
 
-- (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController doneFiltering:(BOOL)done {
+- (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
+                       doneFiltering:(BOOL)done {
     if (done) {
         XLog(@"done!");
-        // save filter, run filter
+        // save filter
+        [self saveListFilterPropertiesAsUserDefault];
+        // get back to delegate
+        if (self.delegate && [self.delegate conformsToProtocol:@protocol(LibraryVolumeListViewControllerDelegate)]) {
+            [self.delegate libraryVolumeListViewController:self didFinishWithSelectedLibraryVolumes:self.selectedItems];
+        }
     }
     
     [self dismissModalViewControllerAnimated:YES];
@@ -299,7 +343,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) {
-        ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:[self filterProperties] andStyle:UITableViewStyleGrouped];
+        ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:[self listFilterProperties] andStyle:UITableViewStyleGrouped];
         filterController.delegate = self;
         
         UINavigationController *navigationController = [[UINavigationController alloc]
@@ -341,8 +385,6 @@
             break;
     }
     
-//    XLog(@"Selectionmode %d, maxselectedItems %d", self.selectionMode, maxSelectedItems);
-    
     if (maxSelectedItems == 0) {
         [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
         return;
@@ -355,6 +397,10 @@
     
     // Update status bar
     [self updateStatusBarItemStatistic];
+}
+
+- (void)dealloc {
+    self.delegate = nil;
 }
 
 @end

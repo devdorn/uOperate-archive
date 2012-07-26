@@ -94,19 +94,18 @@
     // e.g. VOLRange=100,200
     NSArray *parts = [value componentsSeparatedByString:@"="];
     if (parts.count == 2) {
-       NSString *volumeMode = [parts objectAtIndex:0];
+       LibraryVolumesSelectionMode volumeSelectionMode = [self libraryVolumeSelectionModeForText:[parts objectAtIndex:0]];
         self.volumesTextField.text = [Common stringWithOutSpaces:[parts objectAtIndex:1]];
-        NSUInteger selectedIndex = 0;        
-        // can't get the segments arg!!
-        if ([volumeMode isEqualToString:kVolume]) {
-            self.volume = self.volumesTextField.text;
-            selectedIndex = (self.showVolumeSelection) ? 0 : UISegmentedControlNoSegment;
-        } else if ([volumeMode isEqualToString:kVOLRange]) {
-            self.volRange = self.volumesTextField.text;
-            selectedIndex = (self.showVolumeSelection) ? 1 : 0;
-        } else if ([volumeMode isEqualToString:kVOLList]) {
-            self.volList = self.volumesTextField.text;
-            selectedIndex = (self.showVolumeSelection) ? 2 : 1;
+        NSUInteger selectedIndex = 0;
+        
+        [self setValue:self.volumesTextField.text forLibrayVolumesSelectionMode:volumeSelectionMode];
+        
+        if (volumeSelectionMode != LibraryVolumesSelectionModeNone) {
+            if (self.showVolumeSelection) {
+                selectedIndex = volumeSelectionMode;
+            } else {
+                selectedIndex = volumeSelectionMode - 1;
+            }
         } else {
             selectedIndex = UISegmentedControlNoSegment;
         }
@@ -118,23 +117,39 @@
 - (NSString *)value {
     NSString *result;
     if (self.volumesTextField.text.length) {
-        result = [NSString stringWithFormat:@"%@=%@", [self volumeModeForSelectedSegment], self.volumesTextField.text];
+        result = [NSString stringWithFormat:@"%@=%@", [self textForSelectedSegment], self.volumesTextField.text];
     }
     return [Common stringWithOutSpaces:result];
 }
 
-- (NSString *)volumeModeForSelectedSegment {
+
+- (LibraryVolumesSelectionMode)libraryVolumeSelectionModeForText:(NSString *)selectionModeText {
+    LibraryVolumesSelectionMode result;
+    
+    if ([selectionModeText isEqualToString:kVolume]) {
+        result = LibraryVolumesSelectionModeVolumeName;
+    } else if ([selectionModeText isEqualToString:kVOLRange]) {
+        result = LibraryVolumesSelectionModeVOLRange;
+    } else if ([selectionModeText isEqualToString:kVOLList]) {
+        result = LibraryVolumesSelectionModeVOLList;
+    }
+    
+    return result;
+}
+
+- (NSString *)textForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode {
     NSString *result;
-    switch (self.segmentedControl.selectedSegmentIndex) {
-        case 0: {
-            result = (self.showVolumeSelection) ? kVolume : kVOLRange;
+
+    switch (libraryVolumesSelectionMode) {
+        case LibraryVolumesSelectionModeVolumeName: {
+            result = kVolume;
             break;
         }
-        case 1: {
-            result = (self.showVolumeSelection) ? kVOLRange : kVOLList;            
+        case LibraryVolumesSelectionModeVOLRange: {
+            result = kVOLRange;
             break;
         }
-        case 2: {
+        case LibraryVolumesSelectionModeVOLList: {
             result = kVOLList;
             break;
         }
@@ -144,27 +159,68 @@
     return result;
 }
 
+- (LibraryVolumesSelectionMode)volumeModeForSelectedSegment {
+    LibraryVolumesSelectionMode  result;
+    switch (self.segmentedControl.selectedSegmentIndex) {
+        case 0: {
+            result = (self.showVolumeSelection)
+            ? LibraryVolumesSelectionModeVolumeName
+            : LibraryVolumesSelectionModeVOLRange;
+            break;
+        }
+        case 1: {
+            result = (self.showVolumeSelection)
+            ? LibraryVolumesSelectionModeVOLRange
+            : LibraryVolumesSelectionModeVOLList;
+            break;
+        }
+        case 2: {
+            result = LibraryVolumesSelectionModeVOLList;
+            break;
+        }
+        default:
+            break;
+    }
+    return result;
+}
+
+- (NSString *)textForSelectedSegment {
+    return [self textForLibraryVolumesSelectionMode:[self volumeModeForSelectedSegment]];
+}
+    
 - (void)clearValues {
     self.volume = nil;
     self.volRange = nil;
     self.volList = nil;
 }
 
-- (BOOL)textFieldShouldReturn:(UITextField *)textField {
-//    XLog();
-    
-    NSString *volumeMode = [self volumeModeForSelectedSegment];
-    NSString *value = textField.text;
-    [self clearValues];
-    
-    if ([volumeMode isEqualToString:kVolume]) {
-        self.volume = value;
-    } else if ([volumeMode isEqualToString:kVOLRange]) {
-        self.volRange = value;
-    } else if ([volumeMode isEqualToString:kVOLList]) {
-        self.volList = value;
+- (void)setValue:(NSString *)value forLibrayVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode {
+    switch (libraryVolumesSelectionMode) {
+        case LibraryVolumesSelectionModeVolumeName: {
+            self.volume = value;
+            break;
+        }
+        case LibraryVolumesSelectionModeVOLRange: {
+            self.volRange = value;
+            break;
+        }
+        case LibraryVolumesSelectionModeVOLList: {
+            self.volList = value;
+            break;
+        }
+        default:
+            break;
     }
-    
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    LibraryVolumesSelectionMode volumeSelectionMode = [self volumeModeForSelectedSegment];
+    NSString *value = textField.text;
+    // first clear all values
+    [self clearValues];
+    // set value
+    [self setValue:value forLibrayVolumesSelectionMode:volumeSelectionMode];
+
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(VolRangeAndVolListViewDelegate) ]) {
        return [self.delegate VolRangeAndVolListView:self shouldReturnWithText:value];
     }
@@ -211,21 +267,33 @@
 - (IBAction)changeVolumesRepresentationMode:(id)sender {
 //    XLog();
     
-    NSString *volumeMode = [self volumeModeForSelectedSegment];
+    LibraryVolumesSelectionMode volumeMode = [self volumeModeForSelectedSegment];
+    
     NSString *value;
-    if ([volumeMode isEqualToString:kVolume]) {
-        value = self.volume;
-    } else if ([volumeMode isEqualToString:kVOLRange]) {
-        value = self.volRange;
-    } else if ([volumeMode isEqualToString:kVOLList]) {
-        value = self.volList;
+    
+    switch (volumeMode) {
+        case LibraryVolumesSelectionModeVolumeName: {
+            value = self.volume;
+            break;
+        }
+        case LibraryVolumesSelectionModeVOLRange: {
+            value = self.volRange;
+            break;
+        }
+        case LibraryVolumesSelectionModeVOLList: {
+            value = self.volList;
+            break;
+        }
+            
+        default:
+            break;
     }
     
     self.volumesTextField.text = value;
 }
 
 - (IBAction)showVolumesList:(id)sender {
-    XLog();
+//    XLog();
     [self endEditing:YES];
     
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(VolRangeAndVolListViewDelegate) ]) {

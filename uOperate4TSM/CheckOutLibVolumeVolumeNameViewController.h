@@ -9,9 +9,11 @@
 #import <UIKit/UIKit.h>
 #import "BaseOperationItemActionParameterValuesViewController.h"
 #import "VolRangeAndVolListView.h"
+#import "LibraryVolumeListViewController.h"
 
-@interface CheckOutLibVolumeVolumeNameViewController : BaseOperationItemActionParameterValuesViewController<VolRangeAndVolListViewDelegate>
+@interface CheckOutLibVolumeVolumeNameViewController : BaseOperationItemActionParameterValuesViewController<VolRangeAndVolListViewDelegate, LibraryVolumeListViewControllerDelegate>
 
 @property (nonatomic, strong) VolRangeAndVolListView *volumesView;
+@property (nonatomic, strong) NSArray *selectedItems;
 
 @end

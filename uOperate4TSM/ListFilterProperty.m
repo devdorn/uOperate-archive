@@ -44,6 +44,8 @@
         [copy setName:self.name];
         [copy setFilterValue:self.filterValue];
         [copy setPossibleFilterValues:self.possibleFilterValues];
+        [copy setValidationExpression:self.validationExpression];
+        [copy setFilterValueInputInformation:self.filterValueInputInformation];
     }
     
     return copy;
@@ -52,22 +54,33 @@
 #pragma mark - NSCoding
 
 - (void)encodeWithCoder:(NSCoder *)encoder {
-    [encoder encodeObject:self.title forKey:@"title"];
+    // we don't want to archive possible values here because it could be dynamic values
+    // and we don't want to archiv anything other than Name and Value
     [encoder encodeObject:self.name forKey:@"name"];
     [encoder encodeObject:self.filterValue forKey:@"filterValue"];
-    // we don't want to archive possible values here because it could be dynamic values
-    // [encoder encodeObject:self.possibleFilterValues forKey:@"possibleFilterValues"];
 }
 
 - (id)initWithCoder:(NSCoder *)decoder {
     if((self = [super init])) {
-        self.title = [decoder decodeObjectForKey:@"title"];
+        // we don't want to archive possible values here because it could be dynamic values
+        // and we don't want to archiv anything other than Name and Value
         self.name = [decoder decodeObjectForKey:@"name"];
         self.filterValue = [decoder decodeObjectForKey:@"filterValue"];    
-        // we don't want to archive possible values here because it could be dynamic values
-        // self.possibleFilterValues = [decoder decodeObjectForKey:@"possibleFilterValues"];
     }
     return self;
+}
+
+#pragma mark -
+
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[ListFilterProperty class]]) {
+        return NO;
+    }
+    
+    ListFilterProperty *prop = object;
+    BOOL result = [self.name isEqualToString:prop.name];
+    
+    return result;
 }
 
 @end
