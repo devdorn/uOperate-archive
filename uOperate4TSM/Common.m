@@ -191,11 +191,47 @@
     return result;
 }
 
++ (NSString *)textForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode {
+    NSString *result;
+    
+    switch (libraryVolumesSelectionMode) {
+        case LibraryVolumesSelectionModeVolumeName: {
+            result = @"Volume";
+            break;
+        }
+        case LibraryVolumesSelectionModeVOLRange: {
+            result = @"VOLRange";
+            break;
+        }
+        case LibraryVolumesSelectionModeVOLList: {
+            result = @"VOLList";
+            break;
+        }
+        default:
+            break;
+    }
+    return result;
+}
+
++ (LibraryVolumesSelectionMode)libraryVolumeSelectionModeForText:(NSString *)selectionModeText {
+    LibraryVolumesSelectionMode result;
+    
+    if ([selectionModeText isEqualToString:
+         [Common textForLibraryVolumesSelectionMode:LibraryVolumesSelectionModeVolumeName]]) {
+        result = LibraryVolumesSelectionModeVolumeName;
+    } else if ([selectionModeText isEqualToString:
+                [Common textForLibraryVolumesSelectionMode:LibraryVolumesSelectionModeVOLRange]]) {
+        result = LibraryVolumesSelectionModeVOLRange;
+    } else if ([selectionModeText isEqualToString:
+                [Common textForLibraryVolumesSelectionMode:LibraryVolumesSelectionModeVOLList]]) {
+        result = LibraryVolumesSelectionModeVOLList;
+    }
+    
+    return result;
+}
 
 
-
-
-void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
+void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
                         CGColorRef  endColor) {
     CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();
     CGFloat locations[] = { 0.0, 1.0 };

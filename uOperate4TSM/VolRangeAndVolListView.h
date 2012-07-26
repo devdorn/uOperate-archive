@@ -11,10 +11,6 @@
 
 #define volRangeAndVolListViewHeight 187.0f
 
-#define kVolume @"Volume"
-#define kVOLRange @"VOLRange"
-#define kVOLList @"VOLList"
-
 @class VolRangeAndVolListView;
 
 @protocol VolRangeAndVolListViewDelegate <NSObject>
@@ -38,10 +34,7 @@
 @property (nonatomic, weak) id <VolRangeAndVolListViewDelegate> delegate;
 @property (nonatomic, getter = isEnabled) BOOL enabled;
 
-
-- (IBAction)changeVolumesRepresentationMode:(id)sender;
+- (IBAction)changeVolumesSelectionMode:(id)sender;
 - (IBAction)showVolumesList:(id)sender;
-
-
 
 @end

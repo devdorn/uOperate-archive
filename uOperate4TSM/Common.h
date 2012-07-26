@@ -33,6 +33,9 @@
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR;
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR andExactMatch:(BOOL)exactMatch;
 
++ (NSString *)textForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode;
++ (LibraryVolumesSelectionMode)libraryVolumeSelectionModeForText:(NSString *)selectionModeText;
+
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor);
 @end

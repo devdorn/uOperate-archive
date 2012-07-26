@@ -151,6 +151,7 @@
     if (self.sourceItems.count == 0) {
         [self enableAllButtons:NO];
     } else {
+        [self enableAllButtons:YES];
         //trigger sort!
         if ([self sortView]) {
             [[self sortView] triggerSortWithCurrentValues];        

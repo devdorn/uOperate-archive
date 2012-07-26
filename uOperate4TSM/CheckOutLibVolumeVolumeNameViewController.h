@@ -15,5 +15,6 @@
 
 @property (nonatomic, strong) VolRangeAndVolListView *volumesView;
 @property (nonatomic, strong) NSArray *selectedItems;
+@property (nonatomic) LibraryVolumesSelectionMode libraryVolumesSelectionMode;
 
 @end

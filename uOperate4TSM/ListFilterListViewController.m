@@ -87,7 +87,10 @@
        && [hitView canBecomeFirstResponder]) {
         [hitView becomeFirstResponder];
     } else {
-        [self.view endEditing:YES];
+        // last chance (mybe we hit test left / or right view of Textviews
+        if (![hitView.superview isKindOfClass:[UITextField class]]) {
+            [self.view endEditing:YES];
+        }
     }
 }
 
@@ -121,7 +124,7 @@
 
 
 #pragma mark - TextField
-- (void)saveTextInputFormTextField:(UITextField *)textField {
+- (void)saveTextInputFromTextField:(UITextField *)textField {
     ListFilterProperty *listFilterProperty;
     for (ListFilterProperty *property in self.sourceItems) {
         // TODO: find a better way to match TextField with FilterProperty!
@@ -132,18 +135,22 @@
     }
     
     if (listFilterProperty) {
-        listFilterProperty.filterValue = textField.text;
+        if (textField.text.length) {
+            listFilterProperty.filterValue = textField.text;
+        } else {
+            listFilterProperty.filterValue = nil;
+        }
     }
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    [self saveTextInputFormTextField:textField];
+    [self saveTextInputFromTextField:textField];
     [[self view] endEditing:YES];
     return YES;
 }
 
 - (BOOL)textFieldShouldEndEditing:(UITextField *)textField {
-    [self saveTextInputFormTextField:textField];
+    [self saveTextInputFromTextField:textField];
     return YES;
 }
 

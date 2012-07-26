@@ -21,26 +21,12 @@
 - (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode andSelectedLibraryVolumes:(NSArray *)selectedItems {
 
     self.selectedItems = selectedItems;
+    self.libraryVolumesSelectionMode = libraryVolumesSelectionMode;
     
     // HOOOOO!!
     Library *currentLibray = [self.operationItemActionParameter.operationItemActionParameterGroup.operationItemAction.operationItems objectAtIndex:0];
 
-    // TODO: Enum also in VolRangeAndVolListView?
-    LibraryVolumesSelectionMode selectionMode;
-
-//    if (presentationMode == kVolume) {
-//        selectionMode = LibraryVolumesSelectionModeVolumeName;
-//    } else if (presentationMode == kVOLRange) {
-//        selectionMode = LibraryVolumesSelectionModeVOLRange;
-//    } else if (presentationMode == kVOLList) {
-//        selectionMode = LibraryVolumesSelectionModeVOLList;
-//    } else {
-//        selectionMode = LibraryVolumesSelectionModeNone;
-//    }
-
-    selectionMode = libraryVolumesSelectionMode;
-    
-    LibraryVolumeListViewController *libvolController = [[LibraryVolumeListViewController alloc] initWithLibrary:currentLibray selectionMode:selectionMode andPreSelectedLibraryVolumes:self.selectedItems];
+    LibraryVolumeListViewController *libvolController = [[LibraryVolumeListViewController alloc] initWithLibrary:currentLibray selectionMode:self.libraryVolumesSelectionMode andPreSelectedLibraryVolumes:self.selectedItems];
 
     libvolController.delegate = self;
     [self.navigationController pushViewController:libvolController animated:YES];
@@ -69,7 +55,7 @@
 #pragma mark - LibraryVolumeListViewControllerDelegate
 - (void)libraryVolumeListViewController:(LibraryVolumeListViewController *)libraryVolumeListViewController didFinishWithSelectedLibraryVolumes:(NSMutableArray *)selectedVolumes {
     // e.g. VOLRange=100,200
-    NSString *selectionMode = @"VOLRange";
+    NSString *selectionMode = [Common textForLibraryVolumesSelectionMode:self.libraryVolumesSelectionMode];
     NSString *value = [NSString stringWithFormat:@"%@=%@", selectionMode,[selectedVolumes componentsJoinedByString:@","]];
     self.volumesView.value = value;
 }
