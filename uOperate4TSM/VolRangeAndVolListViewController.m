@@ -33,12 +33,6 @@
     [self valueChanged];
 }
 
-- (void)viewDidLoad {
-    self.volumesView.showVolumeSelection = YES;
-    self.volumesView.showVolumesListButton = YES;
-    self.volumesView.value = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
-}
-
 #pragma mark -
 - (void)loadView {
     [super loadView];

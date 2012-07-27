@@ -18,6 +18,13 @@
 
 @implementation CheckOutLibVolumeVolumeNameViewController
 
+- (void)viewDidLoad {
+    self.volumesView.showVolumeSelection = YES;
+    self.volumesView.showVolumesListButton = YES;
+    // we must set the volumeSelection befor we set the value!
+    self.volumesView.value = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
+}
+
 #pragma mark - VolRangeAndVolListViewDelegate
 - (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode andSelectedLibraryVolumes:(NSArray *)selectedItems {
 
