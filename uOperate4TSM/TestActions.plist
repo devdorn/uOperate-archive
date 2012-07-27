@@ -19,8 +19,6 @@
 				<key>Parameters</key>
 				<array>
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>StaticListParameter</string>
                         <key>PossibleValues</key>
@@ -73,7 +71,7 @@
                         <key>Name</key>
                         <string>SEARCH</string>
                         <key>Type</key>
-                        <string>StaticListParameter</string>
+                        <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
                         <string>LabelLibVolumeSearchViewController</string>
                         <key>PossibleValues</key>
@@ -91,8 +89,6 @@
                                 <dict>
                                     <key>Name</key>
                                     <string>LABELSource</string>
-                                    <key>Type</key>
-                                    <string>StaticListParameter</string>
                                     <key>Required</key>
                                     <true/>
                                     <key>PossibleValues</key>
@@ -119,8 +115,6 @@
                     <!--<dict>
                         <key>Name</key>
                         <string>RECursiv</string>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
@@ -142,8 +136,6 @@
                                 <dict>
                                     <key>Name</key>
                                     <string>RECursiv 1</string>
-                                    <key>Type</key>
-                                    <string>StaticListParameter</string>
                                     <key>PossibleValues</key>
                                     <array>
                                         <dict>
@@ -159,8 +151,6 @@
                                             <dict>
                                                 <key>Name</key>
                                                 <string>RECursiv 1.2</string>
-                                                <key>Type</key>
-                                                <string>StaticListParameter</string>
                                                 <key>PossibleValues</key>
                                                 <array>
                                                     <dict>
@@ -179,8 +169,6 @@
                                             <dict>
                                                 <key>Name</key>
                                                 <string>B - RECursiv 1.2</string>
-                                                <key>Type</key>
-                                                <string>StaticListParameter</string>
                                                 <key>PossibleValues</key>
                                                 <array>
                                                     <dict>
@@ -202,8 +190,6 @@
                                 <dict>
                                     <key>Name</key>
                                     <string>RECursiv 2</string>
-                                    <key>Type</key>
-                                    <string>StaticListParameter</string>
                                     <key>PossibleValues</key>
                                     <array>
                                         <dict>
@@ -219,8 +205,6 @@
                                             <dict>
                                                 <key>Name</key>
                                                 <string>RECursiv 2.2</string>
-                                                <key>Type</key>
-                                                <string>StaticListParameter</string>
                                                 <key>PossibleValues</key>
                                                 <array>
                                                     <dict>

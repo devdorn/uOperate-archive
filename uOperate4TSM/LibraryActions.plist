@@ -15,8 +15,6 @@
 				<key>Parameters</key>
 				<array>
 					<dict>
-						<key>Type</key>
-						<string>StaticListParameter</string>
 						<key>Name</key>
 						<string>CHECKLabel</string>
 						<key>PossibleValues</key>
@@ -32,8 +30,6 @@
 						</array>
 					</dict>
 					<dict>
-						<key>Type</key>
-						<string>StaticListParameter</string>
 						<key>Name</key>
 						<string>REFRESHstate</string>
                         <key>VersionRange</key>
@@ -90,8 +86,6 @@
                 <key>Parameters</key>
                 <array>
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>STATus</string>
                         <key>Required</key>
@@ -121,8 +115,6 @@
                         <string>OWNer</string>
                     </dict>
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>CHECKLabel</string>
                         <key>PossibleValues</key>
@@ -149,8 +141,6 @@
                 <key>Parameters</key>
                 <array>
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>DEVType</string>
                         <key>PossibleValues</key>
@@ -169,10 +159,7 @@
                             </dict>
                         </array>
                     </dict>
-                    
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>SWAP</string>
                         <key>PossibleValues</key>
@@ -187,7 +174,6 @@
                             </dict>
                         </array>
                     </dict>
-                    
                     <dict>
                         <key>Type</key>
                         <string>NumericParameter</string>
@@ -240,8 +226,6 @@
                 <key>Parameters</key>
                 <array>
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>REMove</string>
                         <key>PossibleValues</key>
@@ -266,8 +250,6 @@
                 <key>Parameters</key>
                 <array>
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>CHECKLabel</string>
                         <key>PossibleValues</key>
@@ -283,8 +265,6 @@
                         </array>
                     </dict>
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>FORCE</string>
                         <key>PossibleValues</key>
@@ -355,8 +335,6 @@
                 <key>Parameters</key>
                 <array>
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>CHECKIN</string>
                         <key>PossibleValues</key>
@@ -372,8 +350,6 @@
                         </array>
                     </dict>
                     <dict>
-                        <key>Type</key>
-                        <string>StaticListParameter</string>
                         <key>Name</key>
                         <string>OVERWRITE</string>
                         <key>PossibleValues</key>
@@ -388,7 +364,6 @@
                             </dict>
                         </array>
                     </dict>
-
                 </array>
             </dict>
             <dict>

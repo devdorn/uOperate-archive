@@ -327,16 +327,16 @@
     
     // check handling
     NSString *type = [[self operationItemActionParameter] type];
-    if ([type isEqualToString:kStaticListParameter]) {
-        // single select static list
-        [self selectCellAtIndexPath:indexPath];
-        [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
-        [self valueChanged];
-    } else if ([type isEqualToString:kDynamicListParameter]) {
+    if ([type isEqualToString:kDynamicListParameter]) {
         // multi select dynam. list
         [[self selectedItems] addObject:paramValue];
         [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
         [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
+        [self valueChanged];
+    } else if (self.operationItemActionParameter.possibleValues.count) {
+        // single select static list (default)
+        [self selectCellAtIndexPath:indexPath];
+        [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
         [self valueChanged];
     }
 

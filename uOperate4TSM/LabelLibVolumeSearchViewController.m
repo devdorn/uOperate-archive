@@ -11,6 +11,9 @@
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
 
+#define kYes @"Yes"
+#define kBulk @"Bulk"
+
 @implementation LabelLibVolumeSearchViewController
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
@@ -38,7 +41,6 @@
     self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramValue;
     [self valueChanged];
 }
-
 
 #pragma mark - VolRangeAndVolListViewDelegate
 - (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView

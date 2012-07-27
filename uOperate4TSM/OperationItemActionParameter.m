@@ -42,7 +42,11 @@
     self = [super init];
     if (self) {
         _name = name;
-        _type = type;
+        if (!type) {
+            _type = kStaticListParameter; // default
+        } else {
+            _type = type;
+        }
         _operationItemActionParameterGroup = operationItemActionParameterGroup;
         _defaultValueIndex  = 0;
         _required = NO;
@@ -349,8 +353,8 @@
 - (NSString *)executionCommandWithString:(NSString *)string andParameter:(OperationItemActionParameter *)parameter{
     NSString *result = string;
 
-    // if parameter is static list , then we have to check if values still valid.
-    if ([parameter.type isEqualToString:kStaticListParameter]) {
+    // if parameter is static list (we have pre-defined values) , then we have to check if values still valid.
+    if (parameter.possibleValues.count && ![parameter.type isEqualToString:kDynamicListParameter]) {
         for (OperationItemActionParameterValue *value in parameter.possibleValues) {
             
             // if possible Value contains param, proceed with parameter 
