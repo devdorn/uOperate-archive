@@ -76,7 +76,7 @@
                         <string>LabelLibVolumeSearchViewController</string>
                         <key>PossibleValues</key>
                         <array>
-                            <dict>
+<!--                            <dict>
                                 <key>Value</key>
                                 <string>Yes</string>
                             </dict>
@@ -84,6 +84,7 @@
                                 <key>Value</key>
                                 <string>Bulk</string>
                             </dict>
+ -->
                             <dict>
                                 <key>Value</key>
                                 <dict>
@@ -112,7 +113,8 @@
                             </dict>
                         </array>
                     </dict>
-                    <!--<dict>
+                    
+                     <dict>
                         <key>Name</key>
                         <string>RECursiv</string>
                         <key>PossibleValues</key>
@@ -151,6 +153,8 @@
                                             <dict>
                                                 <key>Name</key>
                                                 <string>RECursiv 1.2</string>
+                                                <key>Required</key>
+                                                <true/>
                                                 <key>PossibleValues</key>
                                                 <array>
                                                     <dict>
@@ -222,7 +226,7 @@
                                 </dict>
                             </dict>
                         </array>
-                    </dict>-->
+                    </dict>
                 </array> 
 			</dict>
 		</array>

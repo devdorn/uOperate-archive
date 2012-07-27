@@ -462,6 +462,7 @@
                 [valid addObject:opVal];
             }    
         }
+        
     }
     return valid;
 }

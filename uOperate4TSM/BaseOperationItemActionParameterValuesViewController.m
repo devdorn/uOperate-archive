@@ -8,6 +8,7 @@
 
 #import "BaseOperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
 
 @implementation BaseOperationItemActionParameterValuesViewController
@@ -88,12 +89,32 @@
 }
 
 - (void)valueChanged {
+    // if we have a value and subparameters with required (and therfore default) values we have to add/remove these parameters
+    for (OperationItemActionParameterValue *val in self.operationItemActionParameter.possibleValues) {
+        if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
+            OperationItemActionParameter *subParam = (OperationItemActionParameter *)val.content;
+            OperationItemActionParameterComplexValue *parameterValue = self.operationItemActionParameter.parameterValue;
+            if (subParam.isRequired && subParam.parameterValue.operationItemActionParameterValue) {
+                if (!parameterValue.operationItemActionParameters) {
+                    parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
+                }
+                if (parameterValue.operationItemActionParameterValue) {
+                    [parameterValue.operationItemActionParameters addObject:subParam];
+                } else {
+                    if ([parameterValue.operationItemActionParameters containsObject:subParam]) {
+                        [parameterValue.operationItemActionParameters removeObject:subParam];
+                    }
+                }
+            }
+        }
+    }
+        
     [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_OP_IAPV_CHANGED 
                                                         object:self 
                                                       userInfo:[NSDictionary dictionaryWithObject:[self operationItemActionParameter]
                                                       forKey:kOperationItemActionParameter]];
 
-    // here we have to put the current parameter to the "parent" Parameter. The Controller which loads us is the delegae and therefore our parent controller
+    // here we have to put the current parameter to the "parent" Parameter. The Controller which loads us is the delegate and therefore our parent controller
     if (self.delegate 
         && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
         [self.delegate valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:self.operationItemActionParameter]; 

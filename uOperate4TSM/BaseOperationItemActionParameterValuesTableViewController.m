@@ -101,10 +101,13 @@
     return [[self operationItemActionParameter] validPossibleValues];
 }
 
+- (NSArray *)additionalDataSourceItems {
+    return nil;
+}
+
 - (NSMutableArray *)sectionAwareActionParameterValues {
     NSMutableArray *sectionAwareValues = [[NSMutableArray alloc] init];
     NSMutableArray *section0 = [[NSMutableArray alloc] init];
-    [sectionAwareValues addObject:section0];
     
     NSMutableArray *section1;
     for (id val in [self dataSourceItems]) {
@@ -123,6 +126,15 @@
             [section0 addObject:val];
         }
     }
+    
+    if (self.additionalDataSourceItems) {
+        [section0 addObjectsFromArray:self.additionalDataSourceItems];
+    }
+    
+    if (section0.count) {
+        [sectionAwareValues insertObject:section0 atIndex:0];
+    }
+    
     return sectionAwareValues;
 }
 

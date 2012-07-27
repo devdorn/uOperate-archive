@@ -55,6 +55,16 @@
     return NO;
 }
 
+- (OperationItemActionParameterValue *)preparedOperationItemActionValueWithContent:(NSString *)content {
+    return [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:content andOperationItemActionParameter:self.operationItemActionParameter];
+}
+
+- (NSArray *)additionalDataSourceItems {
+    return [NSArray arrayWithObjects:
+            [self preparedOperationItemActionValueWithContent:kYes],
+            [self preparedOperationItemActionValueWithContent:kBulk],
+            nil];
+}
 
 #pragma mark - TableView
 - (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
@@ -82,4 +92,30 @@
     }
     return containerView;
 }
+
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    // we only want to interfere for section 0
+    if (indexPath.section == 0) {
+        OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
+        
+        self.volumesView.enabled = YES;
+        
+        // uncheck handling
+        if ([self didUncheckTableViewCellForOperationItemActionParameterValue:possibleValue atIndexPath:indexPath]) {
+            [self setCurrentValueWithPossibleValue:nil];
+            return;
+        }
+        
+        [self selectCellAtIndexPath:indexPath];
+        [self setCurrentValueWithPossibleValue:possibleValue];
+        
+        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    } else {
+        [super tableView:tableView didSelectRowAtIndexPath:indexPath];
+    }
+}
+
+
+
 @end
