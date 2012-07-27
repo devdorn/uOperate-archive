@@ -22,23 +22,45 @@
     return self;
 }
 
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    //last cleaning stuff
+    
+    if (self.operationItemActionParameter.parameterValue.operationItemActionParameterValue) {
+        NSArray *parameterParts = [self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content componentsSeparatedByString:(@" ")];
+        // if only one part, otherwhise we have no valid value and can delete ist
+        if (parameterParts.count == 1) {
+            self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
+            // in case, we have sub Parameters (we inherit from OperationItemActionParameterValuesViewController!)
+            self.operationItemActionParameter.parameterValue.operationItemActionParameters = nil;
+            [self valueChanged];
+        }
+    }
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    // we have to first init the view, positioning takes place in tableViewFooter 
+    self.volumesView = [[VolRangeAndVolListView alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, volRangeAndVolListViewHeight)];
+    self.volumesView.delegate = self;
+}
+
 - (void)setCurrentValueWithPossibleValue:(OperationItemActionParameterValue *)possibleValue {
-    XLog();
     if (!possibleValue) {
         self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
-        return;
+    } else {
+        // create a new container for our formatted value
+        OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:nil];
+        
+        // format string to special format. We need to save more then one value here
+        if (self.volumesView.value.length > 0) {
+            // set new formatted content!
+            paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
+        } else {
+            paramValue.content = possibleValue.content;
+        }
+        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramValue;
     }
-    
-    // create a new container for our formatted value
-    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:nil];
-    
-    // format string to special format. We need to save more then one value here
-    if (self.volumesView.value.length > 0) {
-        // set new formatted content!
-        paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
-    }
-    
-    self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramValue;
     [self valueChanged];
 }
 
@@ -77,6 +99,8 @@
 - (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
     UIView *containerView;
     
+    // TODO: add footertext form parameter - info!!
+    
     if (section == 0) {
         containerView = [[UIView alloc] initWithFrame:CGRectMake(DEFAULT_MARGIN_TOP, 0, tableView.frame.size.width, volRangeAndVolListViewHeight + DEFAULT_MARGIN_TOP)];
         
@@ -86,13 +110,58 @@
         }
         
         CGRect volumesFrame = CGRectMake(leftMargin, 0, containerView.frame.size.width - 2 * leftMargin, volRangeAndVolListViewHeight);
-        _volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
-        _volumesView.delegate = self;
-        [containerView addSubview:_volumesView];
+        self.volumesView.frame = volumesFrame;
+        [containerView addSubview:self.volumesView];
     }
     return containerView;
 }
 
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+
+    // only section o is our playground. We need to get the sepcial value seperated
+    if (indexPath.section == 0) {
+        NSString *identifier = @"cell";
+        UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
+        
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        }
+        
+        OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
+        
+        NSString *comparableValue;
+        
+        // get current Value
+        NSString *content = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
+        
+        if (content) {
+            // check and seperate value with special formatted string
+            // eg. "Yes VOLRange=100,200"
+            NSArray *parameterParts = [content componentsSeparatedByString:(@" ")];
+            if (parameterParts.count == 2) {
+                comparableValue = [parameterParts objectAtIndex:0];
+                self.volumesView.value = [parameterParts objectAtIndex:1];
+            }
+        }
+        
+        // cell has current value?
+        if ([possibleValue.content isEqualToString:comparableValue]) {
+            [self setSelectedItem:possibleValue];
+            if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
+                [self selectCell:cell];
+            } else {
+                [self deselectCell:cell];
+            }
+        }
+        
+        cell.textLabel.text = possibleValue.content;
+        
+        return cell;
+        
+    } else {
+        return [super tableView:tableView cellForRowAtIndexPath:indexPath];
+    }
+}
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     // we only want to interfere for section 0
@@ -115,7 +184,5 @@
         [super tableView:tableView didSelectRowAtIndexPath:indexPath];
     }
 }
-
-
 
 @end

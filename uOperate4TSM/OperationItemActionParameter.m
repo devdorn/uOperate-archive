@@ -353,6 +353,19 @@
 - (NSString *)executionCommandWithString:(NSString *)string andParameter:(OperationItemActionParameter *)parameter{
     NSString *result = string;
 
+    // first all values for custom controls. 
+    if (parameter.customValuesControllerName) {
+        for (OperationItemActionParameterValue *customVal in parameter.parameterValue.operationItemActionParameterValues) {
+            // check if predefined
+            if (![parameter.possibleValues containsObject:customVal]) {
+                // if not, add it
+                if (customVal.content) {
+                    result = [NSString stringWithFormat:@"%@=%@", self.name, customVal.content];
+                }
+            }
+        }
+    }
+
     // if parameter is static list (we have pre-defined values) , then we have to check if values still valid.
     if (parameter.possibleValues.count && ![parameter.type isEqualToString:kDynamicListParameter]) {
         for (OperationItemActionParameterValue *value in parameter.possibleValues) {
@@ -397,7 +410,7 @@
                 } else { // custom cells are responsable for there content. they are not pre-defined
                     content = parameter.parameterValue.operationItemActionParameterValue.content;
                 }
-                
+
                 if (content) {
                     result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
                 }

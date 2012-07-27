@@ -131,7 +131,7 @@
         [section0 addObjectsFromArray:self.additionalDataSourceItems];
     }
     
-    if (section0.count) {
+    if (section0.count || self.operationItemActionParameter.isManualParameterType) {
         [sectionAwareValues insertObject:section0 atIndex:0];
     }
     
@@ -140,7 +140,7 @@
 
 - (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionParameterValue *paramValue;
-    if (![[self operationItemActionParameter] isManualParameterType]) {
+    if (!self.operationItemActionParameter.isManualParameterType) {
         paramValue = [[[self sectionAwareActionParameterValues] objectAtIndex:indexPath.section] objectAtIndex:indexPath.row];
     }
     return paramValue;

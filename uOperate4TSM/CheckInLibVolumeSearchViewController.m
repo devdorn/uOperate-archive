@@ -71,25 +71,23 @@
 - (void)setCurrentValueWithPossibleValue:(OperationItemActionParameterValue *)possibleValue {
     if (!possibleValue) {
         self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
-        return;
+    } else {
+        // create a new container for our formatted value
+        OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:nil];
+
+        // format string to special format. We need to save more then one value here
+        if (([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk])
+            && self.volumesView.value.length > 0) {
+            // set new formatted content!
+            paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
+        } 
+
+        self.volumesView.enabled = ![possibleValue.content isEqualToString:kNo];
+
+        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramValue;
     }
-    
-    // create a new container for our formatted value
-    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:nil];
-
-    // format string to special format. We need to save more then one value here
-    if (([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk])
-        && self.volumesView.value.length > 0) {
-        // set new formatted content!
-        paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
-    } 
-
-    self.volumesView.enabled = ![possibleValue.content isEqualToString:kNo];
-
-    self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramValue;
     [self valueChanged];
 }
-
 
 #pragma mark - TableView
 
