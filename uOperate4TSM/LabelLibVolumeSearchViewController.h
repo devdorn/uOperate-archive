@@ -12,4 +12,6 @@
 
 @interface LabelLibVolumeSearchViewController : OperationItemActionParameterValuesViewController<VolRangeAndVolListViewDelegate>
 
+@property (nonatomic, strong) VolRangeAndVolListView *volumesView;
+
 @end

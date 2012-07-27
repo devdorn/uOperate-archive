@@ -28,35 +28,6 @@
     return self;
 }
 
-- (void)loadView {
-    [super loadView];
-    
-    BOOL isModalInFormSheet = (self.navigationController.modalPresentationStyle == UIModalPresentationFormSheet);
-    CGFloat margin = 10.0f;
-    
-    if (isModalInFormSheet) {
-        margin = 30.0f;
-    }
-
-    CGFloat tableHeight = 240.0f;
-    if (!Common.isIPad) {
-        tableHeight = 250.0f;
-    }
-
-    CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, tableHeight);
-    self.tableView.frame = tableFrame;
-
-    CGRect volumesFrame = CGRectMake(margin, tableFrame.size.height, 
-                                     self.contentView.frame.size.width - margin * 2, 
-                                     volRangeAndVolListViewHeight);
-
-    self.volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
-    self.volumesView.delegate = self;
-    
-    [self.contentView addSubview:self.volumesView];
-    self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
-}
-
 - (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
     //last cleaning stuff
@@ -195,4 +166,36 @@
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
+
+#pragma mark - 
+
+- (void)loadView {
+    [super loadView];
+    
+    BOOL isModalInFormSheet = (self.navigationController.modalPresentationStyle == UIModalPresentationFormSheet);
+    CGFloat margin = 10.0f;
+    
+    if (isModalInFormSheet) {
+        margin = 30.0f;
+    }
+    
+    CGFloat tableHeight = 240.0f;
+    if (!Common.isIPad) {
+        tableHeight = 250.0f;
+    }
+    
+    CGRect tableFrame = CGRectMake(0, 0, self.contentView.frame.size.width, tableHeight);
+    self.tableView.frame = tableFrame;
+    
+    CGRect volumesFrame = CGRectMake(margin, tableFrame.size.height,
+                                     self.contentView.frame.size.width - margin * 2,
+                                     volRangeAndVolListViewHeight);
+    
+    self.volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
+    self.volumesView.delegate = self;
+    
+    [self.contentView addSubview:self.volumesView];
+    self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
+}
+
 @end

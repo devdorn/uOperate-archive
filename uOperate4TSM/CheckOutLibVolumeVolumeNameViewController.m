@@ -33,25 +33,6 @@
     [self.navigationController pushViewController:libvolController animated:YES];
 }
 
-- (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView 
-          shouldReturnWithText:(NSString *)text {
-    
-    [self.view endEditing:YES];
-    
-    [self setParameterValueWithVolumesViewValue];
-    return YES;
-}
-
-- (void)setParameterValueWithVolumesViewValue {
-    OperationItemActionParameterValue *value;
-    
-    if (self.volumesView.value) {
-        value = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:self.volumesView.value andOperationItemActionParameter:self.operationItemActionParameter];
-    }
-    
-    self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = value;
-    [self valueChanged];
-}
 
 #pragma mark - LibraryVolumeListViewControllerDelegate
 - (void)libraryVolumeListViewController:(LibraryVolumeListViewController *)libraryVolumeListViewController didFinishWithSelectedLibraryVolumes:(NSMutableArray *)selectedVolumes {
@@ -68,31 +49,6 @@
     self.volumesView.value = value;
     
     [self setParameterValueWithVolumesViewValue];
-}
-
-#pragma mark -
-- (void)loadView {
-    [super loadView];
-    
-    BOOL isModalInFormSheet = self.navigationController.modalPresentationStyle == UIModalPresentationFormSheet;
-    CGFloat margin = 10.0f;
-    
-    if (isModalInFormSheet) {
-        margin = 30.0f;
-    }
-    
-    CGRect volumesFrame = CGRectMake(margin, margin, 
-                                     self.contentView.frame.size.width - margin * 2, 
-                                     volRangeAndVolListViewHeight);
-    
-    self.volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
-    self.volumesView.delegate = self;
-    self.volumesView.showVolumeSelection = YES;
-    self.volumesView.showVolumesListButton = YES;
-    self.volumesView.value = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
-    
-    [self.contentView addSubview:self.volumesView];
-    self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width, self.volumesView.frame.origin.y + volumesFrame.size.height);
 }
 
 @end

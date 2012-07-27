@@ -7,14 +7,36 @@
 //
 
 #import "LabelLibVolumeSearchViewController.h"
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameterComplexValue.h"
 
 @implementation LabelLibVolumeSearchViewController
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super initWithOperationItemActionParameter:operationItemActionParameter];
-    if (self) {
-    }
+    if (self) {}
     return self;
+}
+
+- (void)setCurrentValueWithPossibleValue:(OperationItemActionParameterValue *)possibleValue {
+    XLog();
+    if (!possibleValue) {
+        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
+        return;
+    }
+    
+    // create a new container for our formatted value
+    OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:nil];
+    
+    // format string to special format. We need to save more then one value here
+    if (self.volumesView.value.length > 0) {
+        // set new formatted content!
+        paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
+    }
+    
+    self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramValue;
+    [self valueChanged];
 }
 
 
@@ -22,6 +44,7 @@
 - (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView
           shouldReturnWithText:(NSString *)text {
     if (self.selectedItem) {
+        [self setCurrentValueWithPossibleValue:self.selectedItem];
         [self.view endEditing:YES];
         return YES;
     }
@@ -51,8 +74,9 @@
         }
         
         CGRect volumesFrame = CGRectMake(leftMargin, 0, containerView.frame.size.width - 2 * leftMargin, volRangeAndVolListViewHeight);
-        VolRangeAndVolListView *volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
-        [containerView addSubview:volumesView];
+        _volumesView = [[VolRangeAndVolListView alloc] initWithFrame:volumesFrame];
+        _volumesView.delegate = self;
+        [containerView addSubview:_volumesView];
     }
     return containerView;
 }
