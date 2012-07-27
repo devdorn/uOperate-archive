@@ -227,10 +227,12 @@
                 <key>Parameters</key>
                 <array>
                     <dict>
-                        <key>Type</key>
-                        <string>StringParameter</string>
                         <key>Name</key>
                         <string>volume_name</string>
+                        <key>Type</key>
+                        <string>CustomControlParameter</string>
+                        <key>CustomValuesControllerName</key>
+                        <string>CheckOutLibVolumeVolumeNameViewController</string>
                     </dict>
                 </array>
             </dict>
