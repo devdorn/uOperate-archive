@@ -63,46 +63,60 @@
                     </dict>
                     <dict>
                         <key>Name</key>
-                        <string>SEARCH</string>
-                        <key>Type</key>
-                        <string>CustomControlParameter</string>
-                        <key>CustomValuesControllerName</key>
-                        <string>CheckInLibVolumeSearchViewController</string>
-                    </dict>
-                    <dict>
-                        <key>Name</key>
                         <string>volume_name (CheckOut LV)</string>
                         <key>Type</key>
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
                         <string>CheckOutLibVolumeVolumeNameViewController</string>
                     </dict>
-                        
                     <dict>
                         <key>Name</key>
-                        <string>LABELSource</string>
+                        <string>SEARCH</string>
                         <key>Type</key>
                         <string>StaticListParameter</string>
+                        <key>CustomValuesControllerName</key>
+                        <string>LabelLibVolumeSearchViewController</string>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
                                 <key>Value</key>
-                                <string>Barcode</string>
+                                <string>Yes</string>
                             </dict>
                             <dict>
                                 <key>Value</key>
-                                <string>Prompt</string>
+                                <string>Bulk</string>
                             </dict>
                             <dict>
                                 <key>Value</key>
-                                <string>VOLList</string>
-                                <key>CustomCellName</key>
-                                <string>VolListTextFieldCell</string>
+                                <dict>
+                                    <key>Name</key>
+                                    <string>LABELSource</string>
+                                    <key>Type</key>
+                                    <string>StaticListParameter</string>
+                                    <key>Required</key>
+                                    <true/>
+                                    <key>PossibleValues</key>
+                                    <array>
+                                        <dict>
+                                            <key>Value</key>
+                                            <string>Barcode</string>
+                                        </dict>
+                                        <dict>
+                                            <key>Value</key>
+                                            <string>Prompt</string>
+                                        </dict>
+                                        <dict>
+                                            <key>Value</key>
+                                            <string>VOLList</string>
+                                            <key>CustomCellName</key>
+                                            <string>VolListTextFieldCell</string>
+                                        </dict>
+                                    </array>
+                                </dict>
                             </dict>
                         </array>
                     </dict>
-                    
-                    <dict>
+                    <!--<dict>
                         <key>Name</key>
                         <string>RECursiv</string>
                         <key>Type</key>
@@ -224,7 +238,7 @@
                                 </dict>
                             </dict>
                         </array>
-                    </dict>
+                    </dict>-->
                 </array> 
 			</dict>
 		</array>

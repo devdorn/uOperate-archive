@@ -15,6 +15,8 @@
 
 @protocol VolRangeAndVolListViewDelegate <NSObject>
 - (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView shouldReturnWithText:(NSString *)text;
+
+@optional
 - (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode  andSelectedLibraryVolumes:(NSArray *)selectedItems;
 @end
 

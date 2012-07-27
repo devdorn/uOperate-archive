@@ -74,6 +74,7 @@
     if (!value) {
         self.segmentedControl.selectedSegmentIndex = 0;
         self.volumesTextField.text = nil;
+        [self clearValues];
         return;
     }
 
@@ -146,6 +147,8 @@
 }
 
 - (void)setValue:(NSString *)value forLibrayVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode {
+    [self clearValues];
+    
     switch (libraryVolumesSelectionMode) {
         case LibraryVolumesSelectionModeVolumeName: {
             self.volume = value;
@@ -167,8 +170,6 @@
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     LibraryVolumesSelectionMode volumeSelectionMode = [self libraryVolumesSelectionModeForSelectedSegment];
     NSString *value = textField.text;
-    // first clear all values
-    [self clearValues];
     // set value
     [self setValue:value forLibrayVolumesSelectionMode:volumeSelectionMode];
 

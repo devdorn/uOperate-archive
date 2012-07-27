@@ -297,7 +297,7 @@
         
         BaseOperationItemActionParameterValuesViewController *valuesController;
         
-        if ([param.type isEqualToString:kCustomControlParameter]) {
+        if (param.customValuesControllerName) {
             Class myClass = NSClassFromString(param.customValuesControllerName);
             valuesController = [(BaseOperationItemActionParameterValuesViewController *) [myClass alloc] initWithOperationItemActionParameter:param];
         } else {

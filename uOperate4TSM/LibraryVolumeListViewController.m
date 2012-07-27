@@ -313,8 +313,7 @@
     UIView *headerView;
 
     if (section == 1) {
-        headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320.0f, 40.0f)];
-//        headerView.backgroundColor = [UIColor redColor];
+        headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.frame.size.width, 40.0f)];
                       
         NSString *headerText = [self tableView:tableView titleForHeaderInSection:section];
         UIFont *labelFont = [UIFont boldSystemFontOfSize: 17];
@@ -322,7 +321,12 @@
         CGSize labelSize = [headerText sizeWithFont:labelFont];
 //        XLog(@"labelSize :%@", NSStringFromCGSize(labelSize));
         
-        UILabel *headerLabel = [[UILabel alloc] initWithFrame:CGRectMake(40.0f, 5.0f, labelSize.width, labelSize.height)];
+        CGFloat leftLabelmargin = 20.0f;
+        if (Common.isIPad) {
+            leftLabelmargin = 40.0f;
+        }
+
+        UILabel *headerLabel = [[UILabel alloc] initWithFrame:CGRectMake(leftLabelmargin, 5.0f, labelSize.width, labelSize.height)];
         
         headerLabel.font = labelFont;
         headerLabel.textColor = DEFAULT_TABLE_SECTION_HEADER_TEXT_COLOR;
@@ -360,7 +364,12 @@
         if (selector) {
             // re-adjust size
             [button sizeToFit];
-            CGFloat positionFromRight = (headerView.frame.size.width - 30.0f - button.frame.size.width);
+            CGFloat rightButtonMargin = 10.0f;
+            if (Common.isIPad) {
+                rightButtonMargin = 30.0f;
+            }
+
+            CGFloat positionFromRight = (headerView.frame.size.width - rightButtonMargin - button.frame.size.width);
             button.frame = CGRectMake(positionFromRight, 0, button.frame.size.width, button.frame.size.height);
             [button addTarget:self action:selector forControlEvents:UIControlEventTouchUpInside];
             [headerView addSubview:button];

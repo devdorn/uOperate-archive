@@ -244,10 +244,7 @@
         parameter.dataSourceKey = [actionParamDict objectForKey:@"DataSourceKey"];     
     }
     
-    if ([parameter.type isEqualToString:kCustomControlParameter]) {
-        parameter.customValuesControllerName = [actionParamDict objectForKey:@"CustomValuesControllerName"];            
-    }
-    
+    parameter.customValuesControllerName = [actionParamDict objectForKey:@"CustomValuesControllerName"];
     parameter.information = NSLocalizedString([actionParamDict objectForKey:@"Description"], @"");
     parameter.validationExpression = NSLocalizedString([actionParamDict objectForKey:@"ValidationExpression"], @"");
     

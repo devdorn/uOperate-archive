@@ -73,11 +73,7 @@
 }
 
 #pragma mark - VolRangeAndVolListViewDelegate
-- (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode  andSelectedLibraryVolumes:(NSArray *)selectedItems {
-    // do nothing
-}
-
-- (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView 
+- (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView
           shouldReturnWithText:(NSString *)text {
     if (self.selectedItem) {
         [self setCurrentValueWithPossibleValue:self.selectedItem];
