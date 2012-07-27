@@ -10,7 +10,7 @@
 #import "BaseOperationItemActionParameterValuesViewController.h"
 #import "VolRangeAndVolListView.h"
 
-@interface VolRangeAndVolListViewController : BaseOperationItemActionParameterValuesViewController<VolRangeAndVolListViewDelegate>
+@interface BaseVolRangeAndVolListViewController : BaseOperationItemActionParameterValuesViewController<VolRangeAndVolListViewDelegate>
 
 @property (nonatomic, strong) VolRangeAndVolListView *volumesView;
 

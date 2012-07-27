@@ -85,7 +85,7 @@
 		01A6E5BB1588F250002FB79B /* status-1.png in Resources */ = {isa = PBXBuildFile; fileRef = 01A6E5B81588F250002FB79B /* status-1.png */; };
 		01A6E5BC1588F250002FB79B /* status-2.png in Resources */ = {isa = PBXBuildFile; fileRef = 01A6E5B91588F250002FB79B /* status-2.png */; };
 		01A6E5C7158A0D7C002FB79B /* BasePanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5C6158A0D7C002FB79B /* BasePanelViewController.m */; };
-		01AB94D115C2C475001F7285 /* VolRangeAndVolListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB94D015C2C473001F7285 /* VolRangeAndVolListViewController.m */; };
+		01AB94D115C2C475001F7285 /* BaseVolRangeAndVolListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB94D015C2C473001F7285 /* BaseVolRangeAndVolListViewController.m */; };
 		01ABBFE21576586700FDD481 /* KeyLabelValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ABBFE11576586700FDD481 /* KeyLabelValue.m */; };
 		01B056FC158E188C00837375 /* Library.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FB158E188C00837375 /* Library.m */; };
 		01B05700158E1FD400837375 /* LibraryListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FF158E1FD400837375 /* LibraryListViewController.m */; };
@@ -249,8 +249,8 @@
 		01A6E5C5158A0D7B002FB79B /* BasePanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasePanelViewController.h; sourceTree = "<group>"; };
 		01A6E5C6158A0D7C002FB79B /* BasePanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BasePanelViewController.m; sourceTree = "<group>"; };
 		01AB94CD15C17EF9001F7285 /* Enumerations.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Enumerations.h; sourceTree = "<group>"; };
-		01AB94CF15C2C472001F7285 /* VolRangeAndVolListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VolRangeAndVolListViewController.h; sourceTree = "<group>"; };
-		01AB94D015C2C473001F7285 /* VolRangeAndVolListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VolRangeAndVolListViewController.m; sourceTree = "<group>"; };
+		01AB94CF15C2C472001F7285 /* BaseVolRangeAndVolListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseVolRangeAndVolListViewController.h; sourceTree = "<group>"; };
+		01AB94D015C2C473001F7285 /* BaseVolRangeAndVolListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseVolRangeAndVolListViewController.m; sourceTree = "<group>"; };
 		01ABBFE01576586700FDD481 /* KeyLabelValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KeyLabelValue.h; sourceTree = "<group>"; };
 		01ABBFE11576586700FDD481 /* KeyLabelValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KeyLabelValue.m; sourceTree = "<group>"; };
 		01B056FA158E188C00837375 /* Library.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Library.h; sourceTree = "<group>"; };
@@ -762,8 +762,8 @@
 				01FF5A1F15B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m */,
 				01E40C0215A6E1B400ADD71B /* BaseOperationItemActionParameterValuesViewController.h */,
 				01E40C0315A6E1B500ADD71B /* BaseOperationItemActionParameterValuesViewController.m */,
-				01AB94CF15C2C472001F7285 /* VolRangeAndVolListViewController.h */,
-				01AB94D015C2C473001F7285 /* VolRangeAndVolListViewController.m */,
+				01AB94CF15C2C472001F7285 /* BaseVolRangeAndVolListViewController.h */,
+				01AB94D015C2C473001F7285 /* BaseVolRangeAndVolListViewController.m */,
 			);
 			name = OperationItemActionParameterValueViewController;
 			sourceTree = "<group>";
@@ -971,7 +971,7 @@
 				01E7127915BAC0B500CFF9F0 /* LibraryVolumeListViewController.m in Sources */,
 				01CC6A7E15BEECA5000DA159 /* ListFilterProperty.m in Sources */,
 				0104CFEB15BEF497008B7C77 /* ListFilterListViewController.m in Sources */,
-				01AB94D115C2C475001F7285 /* VolRangeAndVolListViewController.m in Sources */,
+				01AB94D115C2C475001F7285 /* BaseVolRangeAndVolListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

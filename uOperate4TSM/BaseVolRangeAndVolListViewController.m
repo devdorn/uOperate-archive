@@ -6,12 +6,12 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "VolRangeAndVolListViewController.h"
+#import "BaseVolRangeAndVolListViewController.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
 
-@implementation VolRangeAndVolListViewController
+@implementation BaseVolRangeAndVolListViewController
 
 - (BOOL)VolRangeAndVolListView:(VolRangeAndVolListView *)volRangeAndVolListView
           shouldReturnWithText:(NSString *)text {
