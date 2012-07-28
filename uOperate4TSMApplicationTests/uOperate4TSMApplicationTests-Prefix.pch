@@ -1,0 +1,8 @@
+//
+// Prefix header for all source files of the 'uOperate4TSMApplicationTests' target in the 'uOperate4TSMApplicationTests' project
+//
+
+#ifdef __OBJC__
+    #import <UIKit/UIKit.h>
+    #import <Foundation/Foundation.h>
+#endif

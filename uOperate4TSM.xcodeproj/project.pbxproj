@@ -86,6 +86,16 @@
 		01A6E5BC1588F250002FB79B /* status-2.png in Resources */ = {isa = PBXBuildFile; fileRef = 01A6E5B91588F250002FB79B /* status-2.png */; };
 		01A6E5C7158A0D7C002FB79B /* BasePanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5C6158A0D7C002FB79B /* BasePanelViewController.m */; };
 		01AB94D115C2C475001F7285 /* BaseVolRangeAndVolListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB94D015C2C473001F7285 /* BaseVolRangeAndVolListViewController.m */; };
+		01AB94DC15C3FC71001F7285 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01AB94DB15C3FC71001F7285 /* SenTestingKit.framework */; };
+		01AB94DD15C3FC71001F7285 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
+		01AB94DE15C3FC71001F7285 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
+		01AB94E415C3FC72001F7285 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 01AB94E215C3FC72001F7285 /* InfoPlist.strings */; };
+		01AB94E715C3FC72001F7285 /* uOperate4TSMLogicTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB94E615C3FC72001F7285 /* uOperate4TSMLogicTests.m */; };
+		01AB94F215C3FFA5001F7285 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01AB94DB15C3FC71001F7285 /* SenTestingKit.framework */; };
+		01AB94F315C3FFA5001F7285 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
+		01AB94F415C3FFA5001F7285 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
+		01AB94FA15C3FFA6001F7285 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 01AB94F815C3FFA6001F7285 /* InfoPlist.strings */; };
+		01AB94FD15C3FFA6001F7285 /* uOperate4TSMApplicationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB94FC15C3FFA6001F7285 /* uOperate4TSMApplicationTests.m */; };
 		01ABBFE21576586700FDD481 /* KeyLabelValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ABBFE11576586700FDD481 /* KeyLabelValue.m */; };
 		01B056FC158E188C00837375 /* Library.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FB158E188C00837375 /* Library.m */; };
 		01B05700158E1FD400837375 /* LibraryListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FF158E1FD400837375 /* LibraryListViewController.m */; };
@@ -128,6 +138,16 @@
 		01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */; };
 		01FF5A2015B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1F15B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		01AB950215C4006D001F7285 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 01BBAA96156646BD007C0154 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 01BBAA9E156646BD007C0154;
+			remoteInfo = uOperate4TSM;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		0104CFE915BEF497008B7C77 /* ListFilterListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListFilterListViewController.h; sourceTree = "<group>"; };
@@ -251,6 +271,19 @@
 		01AB94CD15C17EF9001F7285 /* Enumerations.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Enumerations.h; sourceTree = "<group>"; };
 		01AB94CF15C2C472001F7285 /* BaseVolRangeAndVolListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseVolRangeAndVolListViewController.h; sourceTree = "<group>"; };
 		01AB94D015C2C473001F7285 /* BaseVolRangeAndVolListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseVolRangeAndVolListViewController.m; sourceTree = "<group>"; };
+		01AB94DA15C3FC71001F7285 /* uOperate4TSMLogicTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = uOperate4TSMLogicTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
+		01AB94DB15C3FC71001F7285 /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
+		01AB94E115C3FC72001F7285 /* uOperate4TSMLogicTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "uOperate4TSMLogicTests-Info.plist"; sourceTree = "<group>"; };
+		01AB94E315C3FC72001F7285 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		01AB94E515C3FC72001F7285 /* uOperate4TSMLogicTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = uOperate4TSMLogicTests.h; sourceTree = "<group>"; };
+		01AB94E615C3FC72001F7285 /* uOperate4TSMLogicTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = uOperate4TSMLogicTests.m; sourceTree = "<group>"; };
+		01AB94E815C3FC72001F7285 /* uOperate4TSMLogicTests-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "uOperate4TSMLogicTests-Prefix.pch"; sourceTree = "<group>"; };
+		01AB94F115C3FFA5001F7285 /* uOperate4TSMApplicationTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = uOperate4TSMApplicationTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
+		01AB94F715C3FFA6001F7285 /* uOperate4TSMApplicationTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "uOperate4TSMApplicationTests-Info.plist"; sourceTree = "<group>"; };
+		01AB94F915C3FFA6001F7285 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		01AB94FB15C3FFA6001F7285 /* uOperate4TSMApplicationTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = uOperate4TSMApplicationTests.h; sourceTree = "<group>"; };
+		01AB94FC15C3FFA6001F7285 /* uOperate4TSMApplicationTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = uOperate4TSMApplicationTests.m; sourceTree = "<group>"; };
+		01AB94FE15C3FFA6001F7285 /* uOperate4TSMApplicationTests-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "uOperate4TSMApplicationTests-Prefix.pch"; sourceTree = "<group>"; };
 		01ABBFE01576586700FDD481 /* KeyLabelValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KeyLabelValue.h; sourceTree = "<group>"; };
 		01ABBFE11576586700FDD481 /* KeyLabelValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KeyLabelValue.m; sourceTree = "<group>"; };
 		01B056FA158E188C00837375 /* Library.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Library.h; sourceTree = "<group>"; };
@@ -330,6 +363,26 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		01AB94D615C3FC70001F7285 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01AB94DC15C3FC71001F7285 /* SenTestingKit.framework in Frameworks */,
+				01AB94DD15C3FC71001F7285 /* UIKit.framework in Frameworks */,
+				01AB94DE15C3FC71001F7285 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		01AB94ED15C3FFA4001F7285 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01AB94F215C3FFA5001F7285 /* SenTestingKit.framework in Frameworks */,
+				01AB94F315C3FFA5001F7285 /* UIKit.framework in Frameworks */,
+				01AB94F415C3FFA5001F7285 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		01BBAA9C156646BD007C0154 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -556,6 +609,46 @@
 			name = OperationItemViewController;
 			sourceTree = "<group>";
 		};
+		01AB94DF15C3FC71001F7285 /* uOperate4TSMLogicTests */ = {
+			isa = PBXGroup;
+			children = (
+				01AB94E515C3FC72001F7285 /* uOperate4TSMLogicTests.h */,
+				01AB94E615C3FC72001F7285 /* uOperate4TSMLogicTests.m */,
+				01AB94E015C3FC72001F7285 /* Supporting Files */,
+			);
+			path = uOperate4TSMLogicTests;
+			sourceTree = "<group>";
+		};
+		01AB94E015C3FC72001F7285 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				01AB94E115C3FC72001F7285 /* uOperate4TSMLogicTests-Info.plist */,
+				01AB94E215C3FC72001F7285 /* InfoPlist.strings */,
+				01AB94E815C3FC72001F7285 /* uOperate4TSMLogicTests-Prefix.pch */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		01AB94F515C3FFA5001F7285 /* uOperate4TSMApplicationTests */ = {
+			isa = PBXGroup;
+			children = (
+				01AB94FB15C3FFA6001F7285 /* uOperate4TSMApplicationTests.h */,
+				01AB94FC15C3FFA6001F7285 /* uOperate4TSMApplicationTests.m */,
+				01AB94F615C3FFA6001F7285 /* Supporting Files */,
+			);
+			path = uOperate4TSMApplicationTests;
+			sourceTree = "<group>";
+		};
+		01AB94F615C3FFA6001F7285 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				01AB94F715C3FFA6001F7285 /* uOperate4TSMApplicationTests-Info.plist */,
+				01AB94F815C3FFA6001F7285 /* InfoPlist.strings */,
+				01AB94FE15C3FFA6001F7285 /* uOperate4TSMApplicationTests-Prefix.pch */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
 		01ABBFDF1576585500FDD481 /* Common */ = {
 			isa = PBXGroup;
 			children = (
@@ -576,6 +669,8 @@
 			isa = PBXGroup;
 			children = (
 				01BBAAA9156646BD007C0154 /* uOperate4TSM */,
+				01AB94DF15C3FC71001F7285 /* uOperate4TSMLogicTests */,
+				01AB94F515C3FFA5001F7285 /* uOperate4TSMApplicationTests */,
 				01BBAAA2156646BD007C0154 /* Frameworks */,
 				01BBAAA0156646BD007C0154 /* Products */,
 			);
@@ -585,6 +680,8 @@
 			isa = PBXGroup;
 			children = (
 				01BBAA9F156646BD007C0154 /* uOperate4TSM.app */,
+				01AB94DA15C3FC71001F7285 /* uOperate4TSMLogicTests.octest */,
+				01AB94F115C3FFA5001F7285 /* uOperate4TSMApplicationTests.octest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -596,6 +693,7 @@
 				01BBAAA3156646BD007C0154 /* UIKit.framework */,
 				01BBAAA5156646BD007C0154 /* Foundation.framework */,
 				01BBAAA7156646BD007C0154 /* CoreGraphics.framework */,
+				01AB94DB15C3FC71001F7285 /* SenTestingKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -798,6 +896,43 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		01AB94D915C3FC70001F7285 /* uOperate4TSMLogicTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01AB94E915C3FC72001F7285 /* Build configuration list for PBXNativeTarget "uOperate4TSMLogicTests" */;
+			buildPhases = (
+				01AB94D515C3FC70001F7285 /* Sources */,
+				01AB94D615C3FC70001F7285 /* Frameworks */,
+				01AB94D715C3FC70001F7285 /* Resources */,
+				01AB94D815C3FC70001F7285 /* ShellScript */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = uOperate4TSMLogicTests;
+			productName = uOperate4TSMLogicTests;
+			productReference = 01AB94DA15C3FC71001F7285 /* uOperate4TSMLogicTests.octest */;
+			productType = "com.apple.product-type.bundle";
+		};
+		01AB94F015C3FFA4001F7285 /* uOperate4TSMApplicationTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01AB94FF15C3FFA6001F7285 /* Build configuration list for PBXNativeTarget "uOperate4TSMApplicationTests" */;
+			buildPhases = (
+				01AB94EC15C3FFA4001F7285 /* Sources */,
+				01AB94ED15C3FFA4001F7285 /* Frameworks */,
+				01AB94EE15C3FFA4001F7285 /* Resources */,
+				01AB94EF15C3FFA4001F7285 /* ShellScript */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				01AB950315C4006D001F7285 /* PBXTargetDependency */,
+			);
+			name = uOperate4TSMApplicationTests;
+			productName = uOperate4TSMApplicationTests;
+			productReference = 01AB94F115C3FFA5001F7285 /* uOperate4TSMApplicationTests.octest */;
+			productType = "com.apple.product-type.bundle";
+		};
 		01BBAA9E156646BD007C0154 /* uOperate4TSM */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 01BBAAB7156646BD007C0154 /* Build configuration list for PBXNativeTarget "uOperate4TSM" */;
@@ -837,11 +972,29 @@
 			projectRoot = "";
 			targets = (
 				01BBAA9E156646BD007C0154 /* uOperate4TSM */,
+				01AB94D915C3FC70001F7285 /* uOperate4TSMLogicTests */,
+				01AB94F015C3FFA4001F7285 /* uOperate4TSMApplicationTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		01AB94D715C3FC70001F7285 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01AB94E415C3FC72001F7285 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		01AB94EE15C3FFA4001F7285 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01AB94FA15C3FFA6001F7285 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		01BBAA9D156646BD007C0154 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -897,7 +1050,52 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		01AB94D815C3FC70001F7285 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
+		};
+		01AB94EF15C3FFA4001F7285 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
+		01AB94D515C3FC70001F7285 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01AB94E715C3FC72001F7285 /* uOperate4TSMLogicTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		01AB94EC15C3FFA4001F7285 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01AB94FD15C3FFA6001F7285 /* uOperate4TSMApplicationTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		01BBAA9B156646BD007C0154 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -977,7 +1175,31 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		01AB950315C4006D001F7285 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 01BBAA9E156646BD007C0154 /* uOperate4TSM */;
+			targetProxy = 01AB950215C4006D001F7285 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin PBXVariantGroup section */
+		01AB94E215C3FC72001F7285 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				01AB94E315C3FC72001F7285 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		01AB94F815C3FFA6001F7285 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				01AB94F915C3FFA6001F7285 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
 		01BBAAAC156646BD007C0154 /* InfoPlist.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -989,6 +1211,82 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		01AB94EA15C3FC72001F7285 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
+					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "uOperate4TSMLogicTests/uOperate4TSMLogicTests-Prefix.pch";
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				INFOPLIST_FILE = "uOperate4TSMLogicTests/uOperate4TSMLogicTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Debug;
+		};
+		01AB94EB15C3FC72001F7285 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
+					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "uOperate4TSMLogicTests/uOperate4TSMLogicTests-Prefix.pch";
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				INFOPLIST_FILE = "uOperate4TSMLogicTests/uOperate4TSMLogicTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Release;
+		};
+		01AB950015C3FFA6001F7285 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/uOperate4TSM.app/uOperate4TSM";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
+					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "uOperate4TSMApplicationTests/uOperate4TSMApplicationTests-Prefix.pch";
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				INFOPLIST_FILE = "uOperate4TSMApplicationTests/uOperate4TSMApplicationTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Debug;
+		};
+		01AB950115C3FFA6001F7285 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/uOperate4TSM.app/uOperate4TSM";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
+					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "uOperate4TSMApplicationTests/uOperate4TSMApplicationTests-Prefix.pch";
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				INFOPLIST_FILE = "uOperate4TSMApplicationTests/uOperate4TSMApplicationTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Release;
+		};
 		01BBAAB5156646BD007C0154 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1063,6 +1361,22 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		01AB94E915C3FC72001F7285 /* Build configuration list for PBXNativeTarget "uOperate4TSMLogicTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01AB94EA15C3FC72001F7285 /* Debug */,
+				01AB94EB15C3FC72001F7285 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+		01AB94FF15C3FFA6001F7285 /* Build configuration list for PBXNativeTarget "uOperate4TSMApplicationTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01AB950015C3FFA6001F7285 /* Debug */,
+				01AB950115C3FFA6001F7285 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
 		01BBAA99156646BD007C0154 /* Build configuration list for PBXProject "uOperate4TSM" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
