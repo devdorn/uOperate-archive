@@ -186,7 +186,7 @@
     NSMutableArray *serverList = [[NSMutableArray alloc]init];
     for (int i = 0; i < 15; i++) {
         Server *newServer = [[Server alloc]init];
-        [newServer setServerName:[NSString stringWithFormat:@"Server %d", i]];
+        [newServer setServerName:[NSString stringWithFormat:@"Server_%d", i]];
         [newServer setHostName:[NSString stringWithFormat:@"Host_%d", i]];
         
         if(i % 2 == 0){

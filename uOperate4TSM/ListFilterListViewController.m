@@ -187,11 +187,13 @@
                 formFieldCell.delegate = self;
                 
                 textField = formFieldCell.textField;
-                textField.placeholder = listFilterProperty.filterValueInputInformation;
+                textField.placeholder = NOTSET_STRING;// listFilterProperty.filterValueInputInformation;
                 textField.tag = tag;
                 textField.key = listFilterProperty.name;
                 [cell.contentView addSubview:textField];
 
+                formFieldCell.label.text = listFilterProperty.title;
+                
             } else {
                 textField = (KeyedTextField *)[cell viewWithTag:tag];
             }

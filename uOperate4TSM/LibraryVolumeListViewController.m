@@ -346,21 +346,21 @@
         NSString *deselectText = NSLocalizedString(@"deselect all", nil);
         NSString *selectText = NSLocalizedString(@"select all", nil);
         
-        // select / deselect all
-        if (self.selectionMode == LibraryVolumesSelectionModeVOLList) {
-            if (self.selectedItems.count) {
-                selector = @selector(deselectAll:);
-                [button setTitle:deselectText forState:UIControlStateNormal];
-            } else if (self.sourceItems.count){
-                selector = @selector(selectAll:);
-                [button setTitle:selectText forState:UIControlStateNormal];
-            }
-        } else if (self.selectedItems.count){
-            // deselect all
-            [button setTitle:deselectText forState:UIControlStateNormal];
-            selector = @selector(deselectAll:);
-        }
+        // attention: we could (in this case) have selevted items AND no sourceItems (because of pr-selection mode!)
+        BOOL canDeselect =  self.selectedItems.count && self.sourceItems.count;
+        // only in "multi-select" mod VOLList we could "select all"
+        BOOL canSelect =  (self.selectionMode == LibraryVolumesSelectionModeVOLList)
+                            && self.sourceItems.count && !self.selectedItems.count;
         
+        // select / deselect all
+        if (canSelect) {
+            selector = @selector(selectAll:);
+            [button setTitle:selectText forState:UIControlStateNormal];
+        } else  if (canDeselect) {
+            selector = @selector(deselectAll:);
+            [button setTitle:deselectText forState:UIControlStateNormal];
+        }
+
         if (selector) {
             // re-adjust size
             [button sizeToFit];
