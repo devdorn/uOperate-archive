@@ -272,6 +272,8 @@
     if (done) {
 //        XLog(@"done!");
         // save filter
+        _canPreselect = NO;
+        [self.selectedItems removeAllObjects];
         [self saveListFilterPropertiesAsUserDefault];
     }
     [self dismissModalViewControllerAnimated:YES];
