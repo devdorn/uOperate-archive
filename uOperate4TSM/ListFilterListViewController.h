@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseUITableViewController.h"
+#import "FormFieldCellDelegate.h"
 
 @class ListFilterProperty; 
 
@@ -22,7 +23,7 @@ typedef enum {
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController doneFiltering:(BOOL)done;
 @end
 
-@interface ListFilterListViewController : BaseUITableViewController<UITextFieldDelegate> {
+@interface ListFilterListViewController : BaseUITableViewController<FormFieldCellDelegate> {
     NSMutableArray *_previousListFilterProperties;
 }
 

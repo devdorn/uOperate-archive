@@ -40,7 +40,8 @@
 }
 
 #pragma mark - FormFieldCellDelegate
-- (BOOL)formFieldShouldReturnWithText:(NSString *)text {
+- (BOOL)textFieldShouldReturn:(KeyedTextField *)textField {
+    NSString *text = textField.text;
     BOOL changed = NO;
     
     if (self.operationItemActionParameter.validationExpression.length && text.length) {

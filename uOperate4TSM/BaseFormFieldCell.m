@@ -62,19 +62,22 @@
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]) {
-        return [self.delegate formFieldShouldReturnWithText:self.value];
+        return [self.delegate textFieldShouldReturn:(KeyedTextField *)textField];
     }
     return YES;
 }
 
 - (void)textFieldDidBeginEditing:(UITextField *)textField {
-    if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]) {
+    if (self.delegate &&
+        [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]
+        && [self.delegate respondsToSelector:@selector(formFieldIsEditing:)]) {
         return [self.delegate formFieldIsEditing:YES];
     }
 }
 
 - (void)textFieldDidEndEditing:(UITextField *)textField {
-    if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]) {
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]
+        && [self.delegate respondsToSelector:@selector(formFieldIsEditing:)]) {
         return [self.delegate formFieldIsEditing:NO];
     }
 }
@@ -100,8 +103,7 @@
     
     self.textField.delegate = self;
     self.textField.leftViewMode = UITextFieldViewModeAlways;
-    self.backgroundColor = [UIColor clearColor];
-    
+   
     // we need to know when taped outside
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(tapOut:) 

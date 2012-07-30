@@ -8,6 +8,8 @@
 
 #import "ListFilterListViewController.h"
 #import "ListFilterProperty.h"
+#import "BaseFormFieldCell.h"
+#import "KeyedTextField.h"
 
 @implementation ListFilterListViewController
 
@@ -123,12 +125,11 @@
 }
 
 
-#pragma mark - TextField
-- (void)saveTextInputFromTextField:(UITextField *)textField {
+#pragma mark - FormField Delegate
+- (void)saveTextInputFromTextField:(KeyedTextField *)textField {
     ListFilterProperty *listFilterProperty;
     for (ListFilterProperty *property in self.sourceItems) {
-        // TODO: find a better way to match TextField with FilterProperty!
-        if ([property.filterValueInputInformation isEqualToString:textField.placeholder]) {
+        if ([property.name isEqualToString:textField.key]) {
             listFilterProperty = property;
             break;
         }
@@ -141,16 +142,13 @@
             listFilterProperty.filterValue = nil;
         }
     }
-}
-
-- (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    [self saveTextInputFromTextField:textField];
+    
     [[self view] endEditing:YES];
-    return YES;
 }
 
-- (BOOL)textFieldShouldEndEditing:(UITextField *)textField {
+- (BOOL)textFieldShouldReturn:(KeyedTextField *)textField {
     [self saveTextInputFromTextField:textField];
+    
     return YES;
 }
 
@@ -178,37 +176,31 @@
             cell.textLabel.text = listFilterProperty.title;
             
         } else {
-            UITextField *textField;
+            KeyedTextField *textField;
             NSInteger tag = 150471;
-            cell = [tableView dequeueReusableCellWithIdentifier:filterCellWithTextFieldIdentifier];
-            if (!cell) {
-                cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellWithTextFieldIdentifier];
-                cell.accessoryType = UITableViewCellAccessoryNone;
-                cell.textLabel.hidden = YES;
-                cell.detailTextLabel.hidden = YES;
+            BaseFormFieldCell *formFieldCell = [tableView dequeueReusableCellWithIdentifier:filterCellWithTextFieldIdentifier];
+            if (!formFieldCell) {
+                NSString *formFieldNibName = @"FormFieldCell";
+                UINib *nib = [UINib nibWithNibName:formFieldNibName bundle:nil];
+                [[self tableView] registerNib:nib forCellReuseIdentifier:formFieldNibName];
+                formFieldCell = [[self tableView] dequeueReusableCellWithIdentifier:formFieldNibName];
+                formFieldCell.delegate = self;
                 
-                textField = [[UITextField alloc]initWithFrame:
-                                          CGRectMake(10.0f, 8.0f,
-                                                     cell.frame.size.width - 20.0,
-                                                     DEFAULT_TEXT_FIELD_HEIGHT)];
-                textField.borderStyle = UITextBorderStyleRoundedRect;
-                textField.clearButtonMode = UITextFieldViewModeWhileEditing;
+                textField = formFieldCell.textField;
                 textField.placeholder = listFilterProperty.filterValueInputInformation;
-                textField.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-                textField.autocapitalizationType = UITextAutocapitalizationTypeNone;
-                textField.autocorrectionType = UITextAutocorrectionTypeNo;
                 textField.tag = tag;
+                textField.key = listFilterProperty.name;
                 [cell.contentView addSubview:textField];
 
             } else {
-                textField = (UITextField *)[cell viewWithTag:tag];
+                textField = (KeyedTextField *)[cell viewWithTag:tag];
             }
-
-            textField.delegate = self;
             
             if (listFilterProperty.filterValue) {
-                textField.text = listFilterProperty.filterValue;
+                formFieldCell.value = listFilterProperty.filterValue;
             }
+            
+            cell = formFieldCell;
         }
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         NSString *filterPossibleValuesCellIdentifier = @"FilterPossibleValuesCell";
