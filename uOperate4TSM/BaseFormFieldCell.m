@@ -30,6 +30,12 @@
     }
 }
 
+- (void)cellIsSelected:(NSNotification *)notification {
+//    NSIndexPath *indexPath =  [[notification userInfo] objectForKey:kSelectedCellIndexPath];
+//    UITableView *tableView =  [[notification userInfo] objectForKey:kSelectedCellTableView];
+}
+
+
 #pragma mark - UITextFieldDelegate Functions
 // Sample for Number Validation : 
 // http://stackoverflow.com/questions/9344159/validate-numeric-input-to-uitextfield-as-the-user-enters-input
@@ -109,6 +115,12 @@
                                              selector:@selector(tapOut:) 
                                                  name:NOTIFICATION_GLOBAL_TAP
                                                object:self.window];
+    
+    // we need to know when another cell is selected
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(cellIsSelected:)
+                                                 name:NOTIFICATION_CELL_SELECTED
+                                               object:nil];
 }
 
 - (void)dealloc {

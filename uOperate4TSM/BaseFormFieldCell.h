@@ -20,5 +20,6 @@
 @property (nonatomic, weak) UILabel *label;
 
 - (void)tapOut:(NSNotification *)notification;
+- (void)cellIsSelected:(NSNotification *)notification;
 
 @end

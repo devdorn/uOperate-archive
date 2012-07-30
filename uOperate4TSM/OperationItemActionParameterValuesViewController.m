@@ -306,6 +306,13 @@
         return;
     }
     
+    // we need to post this notification for e.g. custom cells with textfields
+    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_CELL_SELECTED
+                                                        object:tableView
+                                                      userInfo:[NSDictionary dictionaryWithObjectsAndKeys:
+                                                                indexPath, kSelectedCellIndexPath,
+                                                                tableView, kSelectedCellTableView, nil]];
+    
     id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
     
     // "Param as value?"
