@@ -9,7 +9,6 @@
 #import "FormFieldCell.h"
 
 @implementation FormFieldCell
-@synthesize textField;
 
 - (id)initWithCoder:(NSCoder *)coder {
     self = [super initWithCoder:coder];

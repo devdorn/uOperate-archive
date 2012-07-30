@@ -10,13 +10,12 @@
 #import "BaseFormFieldCell.h"
 #import "FormFieldCellDelegate.h"
 
-
-//#define vollistTextFieldCellHeight 56.0f
+@class KeyedTextField;
 
 @interface VolListTextFieldCell : BaseFormFieldCell <UITextFieldDelegate> 
 
-@property (nonatomic) NSInteger cellHeight;
-@property (nonatomic, weak) IBOutlet UILabel *vollistLabel;
-@property (nonatomic, weak) IBOutlet UITextField *textField;
+@property (nonatomic, weak) IBOutlet UILabel *label;
+@property (nonatomic, weak) IBOutlet KeyedTextField *textField;
+@property (nonatomic, weak) IBOutlet UILabel *formatDescription;
 
 @end

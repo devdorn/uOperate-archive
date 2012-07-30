@@ -14,6 +14,7 @@
 #import "BaseCustomCell.h"
 #import "OperationsStore.h"
 #import "Server.h"
+#import "KeyedTextField.h"
 
 #import "OperationItemActionParametersViewController.h"
 
@@ -203,6 +204,22 @@
 }
 
 #pragma mark - TableViewDelegate
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    CGFloat result = tableView.rowHeight;
+    
+    // little weired but sadly only the cell should know it's height for sure
+    id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
+    if ([currentItem isKindOfClass:[OperationItemActionParameterValue class]]) {
+        OperationItemActionParameterValue *paramValue = (OperationItemActionParameterValue *)currentItem;
+        if (paramValue.customCellName) {
+            Class customClass = NSClassFromString(paramValue.customCellName);
+            result = [[customClass performSelector:@selector(cellHeight)] floatValue];
+        }
+    }
+    
+    return result;
+}
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *headerText = nil;

@@ -9,7 +9,6 @@
 #import "BaseCustomCell.h"
 
 @implementation BaseCustomCell
-@synthesize value = _value;
 
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
@@ -17,6 +16,10 @@
         // Initialization code
     }
     return self;
+}
+
++ (NSNumber *)cellHeight {
+    return @DEFAULT_TABLEVIEW_CELL_HEIGHT;
 }
 
 - (NSString *)rawValue {
@@ -27,10 +30,12 @@
     self.value = rawValue;
 }
 
+
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {
     [super setSelected:selected animated:animated];
     
     // Configure the view for the selected state
 }
+
 
 @end

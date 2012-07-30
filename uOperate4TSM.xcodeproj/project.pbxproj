@@ -96,6 +96,7 @@
 		01AB94F415C3FFA5001F7285 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
 		01AB94FA15C3FFA6001F7285 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 01AB94F815C3FFA6001F7285 /* InfoPlist.strings */; };
 		01AB94FD15C3FFA6001F7285 /* uOperate4TSMApplicationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB94FC15C3FFA6001F7285 /* uOperate4TSMApplicationTests.m */; };
+		01AB950F15C67134001F7285 /* KeyedTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB950E15C67133001F7285 /* KeyedTextField.m */; };
 		01ABBFE21576586700FDD481 /* KeyLabelValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ABBFE11576586700FDD481 /* KeyLabelValue.m */; };
 		01B056FC158E188C00837375 /* Library.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FB158E188C00837375 /* Library.m */; };
 		01B05700158E1FD400837375 /* LibraryListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FF158E1FD400837375 /* LibraryListViewController.m */; };
@@ -284,6 +285,8 @@
 		01AB94FB15C3FFA6001F7285 /* uOperate4TSMApplicationTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = uOperate4TSMApplicationTests.h; sourceTree = "<group>"; };
 		01AB94FC15C3FFA6001F7285 /* uOperate4TSMApplicationTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = uOperate4TSMApplicationTests.m; sourceTree = "<group>"; };
 		01AB94FE15C3FFA6001F7285 /* uOperate4TSMApplicationTests-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "uOperate4TSMApplicationTests-Prefix.pch"; sourceTree = "<group>"; };
+		01AB950D15C67132001F7285 /* KeyedTextField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KeyedTextField.h; sourceTree = "<group>"; };
+		01AB950E15C67133001F7285 /* KeyedTextField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KeyedTextField.m; sourceTree = "<group>"; };
 		01ABBFE01576586700FDD481 /* KeyLabelValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KeyLabelValue.h; sourceTree = "<group>"; };
 		01ABBFE11576586700FDD481 /* KeyLabelValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KeyLabelValue.m; sourceTree = "<group>"; };
 		01B056FA158E188C00837375 /* Library.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Library.h; sourceTree = "<group>"; };
@@ -529,6 +532,8 @@
 				01E40C0715A74F1E00ADD71B /* VolRangeAndVolListView.h */,
 				01E40C0815A74F1F00ADD71B /* VolRangeAndVolListView.m */,
 				01E40C0515A74ED100ADD71B /* VolRangeAndVolListView.xib */,
+				01AB950D15C67132001F7285 /* KeyedTextField.h */,
+				01AB950E15C67133001F7285 /* KeyedTextField.m */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -649,6 +654,15 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
+		01AB950C15C6704A001F7285 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				01AB94F515C3FFA5001F7285 /* uOperate4TSMApplicationTests */,
+				01AB94DF15C3FC71001F7285 /* uOperate4TSMLogicTests */,
+			);
+			name = Tests;
+			sourceTree = "<group>";
+		};
 		01ABBFDF1576585500FDD481 /* Common */ = {
 			isa = PBXGroup;
 			children = (
@@ -669,8 +683,7 @@
 			isa = PBXGroup;
 			children = (
 				01BBAAA9156646BD007C0154 /* uOperate4TSM */,
-				01AB94DF15C3FC71001F7285 /* uOperate4TSMLogicTests */,
-				01AB94F515C3FFA5001F7285 /* uOperate4TSMApplicationTests */,
+				01AB950C15C6704A001F7285 /* Tests */,
 				01BBAAA2156646BD007C0154 /* Frameworks */,
 				01BBAAA0156646BD007C0154 /* Products */,
 			);
@@ -1170,6 +1183,7 @@
 				01CC6A7E15BEECA5000DA159 /* ListFilterProperty.m in Sources */,
 				0104CFEB15BEF497008B7C77 /* ListFilterListViewController.m in Sources */,
 				01AB94D115C2C475001F7285 /* BaseVolRangeAndVolListViewController.m in Sources */,
+				01AB950F15C67134001F7285 /* KeyedTextField.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

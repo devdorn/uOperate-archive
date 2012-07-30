@@ -7,11 +7,9 @@
 //
 
 #import "BaseFormFieldCell.h"
+#import "KeyedTextField.h"
 
 @implementation BaseFormFieldCell
-@synthesize delegate = _delegate;
-@synthesize validationExpression = _validationExpression;
-@synthesize textField = _textField;
 
 - (NSString *)value {
     return self.textField.text;
@@ -81,9 +79,25 @@
     }
 }
 
+- (BOOL)textFieldShouldClear:(UITextField *)textField {
+    [self.textField hideInputValidationVisualisation];
+    return YES;
+}
+
 - (void)layoutSubviews {
     [super layoutSubviews];
-
+    
+    CGSize labelSize = [_label sizeThatFits:CGSizeZero];
+	labelSize.width = MIN(labelSize.width, _label.bounds.size.width);
+    
+	CGRect textFieldFrame = _textField.frame;
+	textFieldFrame.origin.x = _label.frame.origin.x + MAX(97, labelSize.width) + 5;
+	if (!_label.text.length)
+		textFieldFrame.origin.x = _label.frame.origin.x;
+	textFieldFrame.size.width = _textField.superview.frame.size.width - textFieldFrame.origin.x - _label.frame.origin.x;
+	_textField.frame = textFieldFrame;
+    
+    
     self.textField.delegate = self;
     self.textField.leftViewMode = UITextFieldViewModeAlways;
     self.backgroundColor = [UIColor clearColor];

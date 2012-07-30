@@ -7,11 +7,10 @@
 //
 
 #import "VolListTextFieldCell.h"
+#import "KeyedTextField.h"
 
 @implementation VolListTextFieldCell
-@synthesize vollistLabel;
-@synthesize cellHeight;
-@synthesize textField;
+@synthesize formatDescription;
 
 - (void)setRawValue:(NSString *)rawValue {
     NSArray *components = [rawValue componentsSeparatedByString:(@"=")];
@@ -28,9 +27,16 @@
     return [NSString stringWithFormat:@"VOLList=%@", self.textField.text];
 }
 
+
++ (NSNumber *)cellHeight {
+    return @56.0f;
+}
+
+
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.backgroundColor = DEFAULT_GROUPED_CELL_BACKGROUND_COLOR;
+    self.formatDescription.text = NSLocalizedString(@"Format for VOLList: vol-1,vol-2...", nil);
 }
 
 @end

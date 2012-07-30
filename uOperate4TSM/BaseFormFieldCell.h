@@ -10,11 +10,14 @@
 #import "FormFieldCellDelegate.h"
 #import "BaseCustomCell.h"
 
+@class KeyedTextField;
+
 @interface BaseFormFieldCell : BaseCustomCell<UITextFieldDelegate>
 
 @property (nonatomic, weak) id<FormFieldCellDelegate> delegate;
 @property (nonatomic, copy) NSString *validationExpression;
-@property (nonatomic, weak) UITextField *textField;
+@property (nonatomic, weak) KeyedTextField *textField;
+@property (nonatomic, weak) UILabel *label;
 
 - (void)tapOut:(NSNotification *)notification;
 
