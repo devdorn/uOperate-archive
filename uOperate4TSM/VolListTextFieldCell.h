@@ -12,7 +12,7 @@
 
 @class KeyedTextField;
 
-@interface VolListTextFieldCell : BaseFormFieldCell <UITextFieldDelegate> 
+@interface VolListTextFieldCell : BaseFormFieldCell
 
 @property (nonatomic, weak) IBOutlet UILabel *label;
 @property (nonatomic, weak) IBOutlet KeyedTextField *textField;

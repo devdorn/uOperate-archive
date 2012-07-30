@@ -146,7 +146,8 @@
     [[self view] endEditing:YES];
 }
 
-- (BOOL)textFieldShouldReturn:(KeyedTextField *)textField {
+- (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
+    KeyedTextField *textField = baseFormFieldCell.textField;
     [self saveTextInputFromTextField:textField];
     
     return YES;

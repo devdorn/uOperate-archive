@@ -9,9 +9,10 @@
 #import <Foundation/Foundation.h>
 
 @class KeyedTextField;
+@class BaseFormFieldCell;
 
 @protocol FormFieldCellDelegate <NSObject>
-- (BOOL)textFieldShouldReturn:(KeyedTextField *)textField;
+- (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)formFieldCell;
 @optional
 - (void)formFieldIsEditing:(BOOL)isEditing;
 @end

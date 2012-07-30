@@ -62,7 +62,7 @@
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]) {
-        return [self.delegate textFieldShouldReturn:(KeyedTextField *)textField];
+        return [self.delegate textFieldShouldReturn:self];
     }
     return YES;
 }

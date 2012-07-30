@@ -40,8 +40,8 @@
 }
 
 #pragma mark - FormFieldCellDelegate
-- (BOOL)textFieldShouldReturn:(KeyedTextField *)textField {
-    NSString *text = textField.text;
+- (BOOL)textFieldShouldReturn:(BaseFormFieldCell*)baseFormFieldCell {
+    NSString *text = baseFormFieldCell.value;
     BOOL changed = NO;
     
     if (self.operationItemActionParameter.validationExpression.length && text.length) {
@@ -288,7 +288,11 @@
         if ([cellType isEqualToString:kNumericParameter]
             || [cellType isEqualToString:kStringParameter]) {
             FormFieldCell *ffCell = (FormFieldCell *)cell;
-            [ffCell setRawValue:[[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content]];
+            id content = [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content];
+            [ffCell setRawValue:content];
+            if (!content) {
+                ffCell.textField.placeholder = NOTSET_STRING; 
+            }
         }
     }
             

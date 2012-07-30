@@ -76,15 +76,6 @@
                         <string>LabelLibVolumeSearchViewController</string>
                         <key>PossibleValues</key>
                         <array>
-<!--                            <dict>
-                                <key>Value</key>
-                                <string>Yes</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>Bulk</string>
-                            </dict>
- -->
                             <dict>
                                 <key>Value</key>
                                 <dict>

@@ -60,7 +60,8 @@
     return [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:content andOperationItemActionParameter:self.operationItemActionParameter];
 }
 
-- (NSArray *)dataSourceItems {
+
+- (NSArray *)additionalDataSourceItems {
     return [NSArray arrayWithObjects:
             [self preparedOperationItemActionValueWithContent:kYes],
             [self preparedOperationItemActionValueWithContent:kNo],
