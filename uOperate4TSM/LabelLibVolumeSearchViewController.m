@@ -40,9 +40,50 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    // we have to first init the view, positioning takes place in tableViewFooter 
+    [self initFooterView];
+}
+
+- (void)initFooterView {
+    // we have to first init the view, positioning takes place in tableViewFooter
     self.volumesView = [[VolRangeAndVolListView alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, volRangeAndVolListViewHeight)];
     self.volumesView.delegate = self;
+    
+    CGFloat leftMargin = 10.0f;
+    if (Common.isIPad) {
+        leftMargin = 30.0f;
+    }
+    
+    CGFloat volListMarginTop = 10.0f;
+    
+    _footerView = [[UIView alloc] initWithFrame:CGRectMake(DEFAULT_MARGIN_TOP, 0, self.tableView.frame.size.width, volRangeAndVolListViewHeight + DEFAULT_MARGIN_TOP + DEFAULT_MARGIN_BOTTOM + volListMarginTop)];
+    
+    NSString *footerTitelText = [[self operationItemActionParameter] information];
+    
+    if (!footerTitelText.length) {
+        footerTitelText = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues");
+    }
+    
+    UIFont *labelFont = [UIFont systemFontOfSize:14.0f];
+    UILabel *footerLabel = [[UILabel alloc] initWithFrame:CGRectMake(leftMargin, 0, _footerView.frame.size.width - 2 * leftMargin, 50.0f)];
+    footerLabel.backgroundColor = [UIColor clearColor];
+    footerLabel.numberOfLines = 0;
+    footerLabel.lineBreakMode = UILineBreakModeWordWrap;
+    footerLabel.font = labelFont;
+    footerLabel.text = footerTitelText;
+    footerLabel.textAlignment = UITextAlignmentCenter;
+    footerLabel.textColor = [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0];
+    footerLabel.shadowColor = DEFAULT_TEXT_SHADOW_COLOR
+    footerLabel.shadowOffset = DEFAULT_TEXT_SHADOW_OFFSET
+    [footerLabel sizeToFit];
+    
+    [_footerView addSubview:footerLabel];
+    
+    CGRect volumesFrame = CGRectMake(leftMargin, footerLabel.frame.origin.y
+                                     + footerLabel.frame.size.height + volListMarginTop,
+                                     _footerView.frame.size.width - 2 * leftMargin, volRangeAndVolListViewHeight);
+    self.volumesView.frame = volumesFrame;
+    
+    [_footerView addSubview:self.volumesView];
 }
 
 - (void)setCurrentValueWithPossibleValue:(OperationItemActionParameterValue *)possibleValue {
@@ -91,7 +132,10 @@
 #pragma mark - TableView
 - (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
     if (section == 0) {
-        return volRangeAndVolListViewHeight + DEFAULT_MARGIN_BOTTOM;
+        if (!_footerView) {
+            [self initFooterView];
+        }
+        return _footerView.frame.size.height;
     }
     return 0;
 }
@@ -99,19 +143,11 @@
 - (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
     UIView *containerView;
     
-    // TODO: add footertext form parameter - info!!
-    
     if (section == 0) {
-        containerView = [[UIView alloc] initWithFrame:CGRectMake(DEFAULT_MARGIN_TOP, 0, tableView.frame.size.width, volRangeAndVolListViewHeight + DEFAULT_MARGIN_TOP)];
-        
-        CGFloat leftMargin = 10.0f;
-        if (Common.isIPad) {
-            leftMargin = 30.0f;
+        if (!_footerView) {
+            [self initFooterView];
         }
-        
-        CGRect volumesFrame = CGRectMake(leftMargin, 0, containerView.frame.size.width - 2 * leftMargin, volRangeAndVolListViewHeight);
-        self.volumesView.frame = volumesFrame;
-        [containerView addSubview:self.volumesView];
+        containerView = _footerView;
     }
     return containerView;
 }

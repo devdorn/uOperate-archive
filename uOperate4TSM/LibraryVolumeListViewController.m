@@ -331,8 +331,8 @@
         headerLabel.font = labelFont;
         headerLabel.textColor = DEFAULT_TABLE_SECTION_HEADER_TEXT_COLOR;
         headerLabel.backgroundColor = [UIColor clearColor];
-        headerLabel.shadowColor = [UIColor whiteColor];
-        headerLabel.shadowOffset = CGSizeMake(0.0f, 1.0f);
+        headerLabel.shadowColor = DEFAULT_TEXT_SHADOW_COLOR
+        headerLabel.shadowOffset = DEFAULT_TEXT_SHADOW_OFFSET;
 
         headerLabel.text = headerText;
         

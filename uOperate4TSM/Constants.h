@@ -16,10 +16,14 @@
 
 // UI
 #define DEFAULT_TEXT_COLOR [UIColor blackColor]
+#define DEFAULT_DESCRIPTION_TEXT_COLOR [UIColor lightGrayColor]
 #define DEFAULT_LABEL_BOLD_FONT [UIFont boldSystemFontOfSize:[UIFont labelFontSize]]
 #define DEFAULT_LABEL_FONT [UIFont systemFontOfSize:[UIFont labelFontSize]]
 #define DEFAULT_VIEW_BACKGROUND_COLOR [UIColor colorWithRed: 208.0/255.0 green: 210.0/255.0 blue: 216.0/255.0 alpha:1.0]
 #define DEFAULT_GROUPED_CELL_BACKGROUND_COLOR [UIColor colorWithRed: 247.0/255.0 green: 247.0/255.0 blue: 247.0/255.0 alpha:1.0]
+
+#define DEFAULT_TEXT_SHADOW_COLOR [UIColor colorWithWhite:0.9f alpha:1.0f];
+#define DEFAULT_TEXT_SHADOW_OFFSET CGSizeMake(0.0f, 1.0f);
 
 #define DEFAULT_LABEL_FONT_HEIGHT 21.0f
 #define DEFAULT_TAB_BAR_HEIGHT 49.0f

@@ -10,7 +10,9 @@
 #import "OperationItemActionParameterValuesViewController.h"
 #import "VolRangeAndVolListView.h"
 
-@interface LabelLibVolumeSearchViewController : OperationItemActionParameterValuesViewController<VolRangeAndVolListViewDelegate>
+@interface LabelLibVolumeSearchViewController : OperationItemActionParameterValuesViewController<VolRangeAndVolListViewDelegate> {
+    UIView *_footerView;
+}
 
 @property (nonatomic, strong) VolRangeAndVolListView *volumesView;
 
