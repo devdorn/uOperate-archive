@@ -87,6 +87,7 @@
 		01AB94FD15C3FFA6001F7285 /* uOperate4TSMApplicationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB94FC15C3FFA6001F7285 /* uOperate4TSMApplicationTests.m */; };
 		01AB950F15C67134001F7285 /* KeyedTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB950E15C67133001F7285 /* KeyedTextField.m */; };
 		01AB951115C84649001F7285 /* ServerMenuListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB951015C84649001F7285 /* ServerMenuListViewController.m */; };
+		01AB951415C846CA001F7285 /* ServerListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB951315C846C9001F7285 /* ServerListViewController.m */; };
 		01ABBFE21576586700FDD481 /* KeyLabelValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ABBFE11576586700FDD481 /* KeyLabelValue.m */; };
 		01B056FC158E188C00837375 /* Library.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FB158E188C00837375 /* Library.m */; };
 		01B05700158E1FD400837375 /* LibraryListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FF158E1FD400837375 /* LibraryListViewController.m */; };
@@ -267,6 +268,8 @@
 		01AB950D15C67132001F7285 /* KeyedTextField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KeyedTextField.h; sourceTree = "<group>"; };
 		01AB950E15C67133001F7285 /* KeyedTextField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KeyedTextField.m; sourceTree = "<group>"; };
 		01AB951015C84649001F7285 /* ServerMenuListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerMenuListViewController.m; sourceTree = "<group>"; };
+		01AB951215C846C8001F7285 /* ServerListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerListViewController.h; sourceTree = "<group>"; };
+		01AB951315C846C9001F7285 /* ServerListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerListViewController.m; sourceTree = "<group>"; };
 		01ABBFE01576586700FDD481 /* KeyLabelValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KeyLabelValue.h; sourceTree = "<group>"; };
 		01ABBFE11576586700FDD481 /* KeyLabelValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KeyLabelValue.m; sourceTree = "<group>"; };
 		01B056FA158E188C00837375 /* Library.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Library.h; sourceTree = "<group>"; };
@@ -864,8 +867,10 @@
 		01ED0B1E156E36650066214D /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				01AB951015C84649001F7285 /* ServerMenuListViewController.m */,
 				013328071581E14D000B9C36 /* ServerMenuListViewController.h */,
+				01AB951015C84649001F7285 /* ServerMenuListViewController.m */,
+				01AB951215C846C8001F7285 /* ServerListViewController.h */,
+				01AB951315C846C9001F7285 /* ServerListViewController.m */,
 				0136C840156A7BC00085118A /* EmptyViewController.h */,
 				0136C841156A7BC00085118A /* EmptyViewController.m */,
 				01ED0B22156E36CD0066214D /* SettingsListViewController.h */,
@@ -1144,6 +1149,7 @@
 				01AB94D115C2C475001F7285 /* BaseVolRangeAndVolListViewController.m in Sources */,
 				01AB950F15C67134001F7285 /* KeyedTextField.m in Sources */,
 				01AB951115C84649001F7285 /* ServerMenuListViewController.m in Sources */,
+				01AB951415C846CA001F7285 /* ServerListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -13,13 +13,11 @@
 #import "LibraryVolume.h"
 
 @implementation OperationsStore
-@synthesize localServer = _localServer;
 
 + (OperationsStore *)sharedStore {
     static OperationsStore *operationalStore = nil;
     if (!operationalStore) {
         operationalStore = [[super allocWithZone:NULL] init];
-        [operationalStore setLocalServer:[operationalStore fetchLocalServerList]];
     }
     return operationalStore;
 }
@@ -34,11 +32,7 @@
     return self;
 }
 
-- (NSMutableArray *)localServer {
-    return [self fetchLocalServerList];
-}
-
-- (NSMutableArray *)fetchLocalServerList {    
+- (NSMutableArray *)fetchLocalServerList {
     // Dummy!
     // TODO: get the User configured List
     return [self fetchServerList];

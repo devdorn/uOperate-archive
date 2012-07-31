@@ -1,0 +1,128 @@
+//
+//  ServerListViewController.m
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 31.07.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import "ServerListViewController.h"
+#import "OperationsStore.h"
+#import "OperationItemCell.h"
+#import "Server.h"
+
+#define CellIdentifier @"OperationItemCell"
+
+@implementation ServerListViewController
+
+- (id)initWithSelectedServers:(NSMutableArray *)selectedServers andStyle:(UITableViewCellStyle)style {
+    self = [super initWithStyle:style];
+    if (self) {
+        self.title = NSLocalizedString(@"Choose Server", nil);
+        self.tableView.rowHeight = OperationItemCellHeight;
+        
+        // fake, we use the "pointer" from ServerMenuList
+        self.selectedItems = selectedServers;
+        // we must make a copy as Backup in case of cancel
+        _previousSelectedServer = [[NSMutableArray alloc] initWithArray:selectedServers copyItems:YES];
+        
+        [self fetchEntries];
+    }
+    return self;
+}
+
+- (id)initWithStyle:(UITableViewStyle)style {
+    return [self initWithSelectedServers:nil andStyle:style];
+}
+
+- (void)fetchEntries {
+    self.sourceItems = [[OperationsStore sharedStore] fetchServerList];
+    [[self tableView] reloadData];
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    // We use the "OperationItemCell"
+    UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
+    
+    // Register this NIB which contains the cell
+    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+    
+    self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
+                                                                      target:self
+                                                                      action:@selector(cancel:)];
+    [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
+    
+    self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
+                                                                    target:self
+                                                                    action:@selector(done:)];
+    
+    [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
+                                         animated:YES];
+}
+
+- (void)endDialog {
+    [[self view] endEditing:YES];
+    [[self navigationController] popViewControllerAnimated:YES];
+    // TODO: call (delegate?) controller which presented us!
+    // [self.parentViewController dismissModalViewControllerAnimated:YES];
+}
+
+- (void)cancel:(id)sender {
+    // use Backup
+    // TODO: copy doesn't work. WHY!!
+    self.selectedItems = [[NSMutableArray alloc] initWithArray:_previousSelectedServer copyItems:YES];
+    [self endDialog];
+}
+
+- (void)done:(id)sender {
+    // TODO: save new Server Selection!
+    [self endDialog];
+}
+
+#pragma mark - Table view data source
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    return [self.sourceItems count];
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
+    [cell setHideInfoButton:YES];
+    [cell setHideProcessIndicatorButton:YES];
+    
+    Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
+    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];
+    [[cell rightImageView] setImage:statusImage];
+    
+    [[cell headlineLabel] setText:[server title]];
+    [[cell subline1Label] setText:[server hostName]];
+    
+    NSMutableArray *roleTexts = [NSMutableArray array];
+    for (id obj in [server roles]) {
+        ServerRole role = [obj intValue];
+        [roleTexts addObject:[Server serverRoleToString:role]];
+    }
+    
+    [[cell subline2Label] setText:[roleTexts componentsJoinedByString:@", "]];
+    
+    if ([[self selectedItems] containsObject:server]) {
+        [self selectCell:cell];
+    } else {
+        [cell setAccessoryType:UITableViewCellAccessoryNone];
+        [self deselectCell:cell];
+    }
+    
+    return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    Server *selectedServer = [[self sourceItems] objectAtIndex:indexPath.row];
+    
+    [self selectTableViewCellForCurrentItem:selectedServer
+                    forMaxiumSelectionCount:[self.sourceItems count]
+                                atIndexPath:indexPath];
+}
+
+@end

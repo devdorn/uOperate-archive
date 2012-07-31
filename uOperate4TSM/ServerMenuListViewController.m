@@ -19,9 +19,8 @@
 #import "SettingsListViewController.h"
 #import "PanelsMenuListViewController.h"
 
-//#import "SettingsListViewController.h"
-
 #import "SettingsStoreUserDefaults.h"
+#import "ServerListViewController.h"
 
 #define CellIdentifier @"OperationItemCell"
 #define kLastServerName @"LastServerName"
@@ -42,7 +41,6 @@
         [self initNavigationBar];
 
         [self initToolbar];
-        [self fetchEntries];
     }
     return self;
 }
@@ -56,6 +54,8 @@
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+    
+   [self fetchEntries];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -83,12 +83,10 @@
     [super viewWillAppear:animated];
 }
 
-
 - (void)viewWillDisappear:(BOOL)animated {
     [[self navigationController] setToolbarHidden:YES];
     [super viewWillDisappear:animated];
 }
-
 
 - (void)initToolbar {
     UIBarButtonItem *settingsButton = [[UIBarButtonItem alloc] 
@@ -121,6 +119,13 @@
     [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
     
     [self presentViewController:navController animated:YES completion:NULL];
+}
+
+- (void)showNewServerList:(id)sender {
+    ServerListViewController *serverController = [[ServerListViewController alloc] initWithSelectedServers:_serverList andStyle:UITableViewStylePlain];
+    // TODO: set delegate!
+    // TODO: if iPad present in PopOver!
+    [self.navigationController pushViewController:serverController animated:YES];
 }
 
 - (void)initSegmentedControl {
@@ -177,15 +182,10 @@
     [currentVCItem setLeftBarButtonItem:nil animated:YES];
 }
 
-
 #pragma mark - Actions
 
-- (void)showNewServerList:(id)sender {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
-}
-
 - (void)fetchEntries {
-    _serverList = [[[OperationsStore sharedStore] localServer] mutableCopy];
+    _serverList = [[OperationsStore sharedStore] fetchLocalServerList];
     [[self tableView] reloadData];
 }
 

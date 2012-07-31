@@ -10,12 +10,6 @@
 #import "SoftwareVersionRange.h"
 
 @implementation Server
-@synthesize serverName = _serverName;
-@synthesize hostName = _hostName;
-@synthesize roles = _roles;
-@synthesize status  = _status;
-@synthesize version = _version;
-@synthesize title = _title;
 
 + (NSString *)serverRoleToString:(ServerRole)serverRole {
     NSString *result = nil;
@@ -23,6 +17,9 @@
     switch(serverRole) {
         case ServerRoleConfigurationManager:
             result = @"CM"; // @"Configuration Manager";
+            break;
+        case ServerRoleLibraryClient:
+            result = @"LC"; // @"Library Client";
             break;
         case ServerRoleEventServer:
             result = @"ES"; //@"Event Server";
@@ -49,6 +46,32 @@
     _version = [SoftwareVersionRange adjustVersionString:version];
 }
 
+#pragma mark NSCopying protocoll
+- (id)copyWithZone:(NSZone *)zone {
+    id copy = [[[self class] alloc] init];
+    
+    if (copy) {
+        // Set primitives
+        [copy setServerName:self.serverName];
+        [copy setHostName:self.hostName];
+        [copy setRoles:[[NSMutableArray alloc] initWithArray:self.roles copyItems:YES]];
+        [copy setStatus:self.status];
+        [copy setVersion:self.version];
+        [copy setTitle:self.title];
+    }
+    return copy;
+}
 
+#pragma mark -
 
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[Server class]]) {
+        return NO;
+    }
+    
+    Server *server = object;
+    
+    BOOL result = [self.serverName isEqualToString:server.serverName];
+    return result;
+}
 @end

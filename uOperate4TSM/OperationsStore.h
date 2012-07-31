@@ -13,11 +13,11 @@
 
 @interface OperationsStore : NSObject
 
-@property (nonatomic, strong) NSArray *localServer;
 
 + (OperationsStore *)sharedStore;
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;
 
+- (NSMutableArray *)fetchLocalServerList;
 - (NSMutableArray *)fetchServerList;
 - (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName;
 

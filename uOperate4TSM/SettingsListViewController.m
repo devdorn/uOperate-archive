@@ -11,16 +11,15 @@
 @implementation SettingsListViewController
 
 - (id)initWithStyle:(UITableViewStyle)style {
-//    XLog(@"%@", NSStringFromSelector(_cmd));    
     self = [super initWithStyle:style];
     if (self) {
-        [self setTitle:@"Settings"];
+        self.title = NSLocalizedString(@"Settings", nil);
     }
     return self;
 }
 
--(void)viewWillAppear:(BOOL)animated {
-    [super viewWillAppear:animated];
+-(void)viewDidLoad {
+    [super viewDidLoad];
 
     self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
                                                                       target:self
