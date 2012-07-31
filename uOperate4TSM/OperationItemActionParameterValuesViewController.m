@@ -40,7 +40,7 @@
 }
 
 #pragma mark - FormFieldCellDelegate
-- (BOOL)textFieldShouldReturn:(BaseFormFieldCell*)baseFormFieldCell {
+- (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
     NSString *text = baseFormFieldCell.value;
     BOOL changed = NO;
     
@@ -84,7 +84,7 @@
     [[self view] endEditing:YES];
     
     // only for number cell go back after input(?)
-    if ([self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
+    if ([self.operationItemActionParameter.type isEqualToString:kNumericParameter]) {
         [[self navigationController] popViewControllerAnimated:YES];
     }
 
@@ -95,7 +95,7 @@
     if (isEditing) {
         // deselect other cells
         self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
-        [self deselectCellAtIndexPath:[self.tableView indexPathForSelectedRow]];
+        [self deselectCellAtIndexPath:[self indexPathForCurrentSelectedItem]];
     } 
 }
 
@@ -143,7 +143,7 @@
 
 #pragma mark - Table Helper
 
-- (UITableViewCell*)dequeueReusableCellWithIdentifier:(NSString *)identifier andCustomCellName:(NSString *)customCellName {
+- (UITableViewCell *)dequeueReusableCellWithIdentifier:(NSString *)identifier andCustomCellName:(NSString *)customCellName {
     UITableViewCell *cell; 
     
     if ([identifier isEqualToString:kNumericParameter]
@@ -343,6 +343,7 @@
     // default behavior
     OperationItemActionParameterValue *paramValue = currentItem;
     
+         
     // uncheck handling
     if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
         return;

@@ -72,20 +72,20 @@
 
 - (void)keyboardWillShow:(NSNotification *)notification {
     // TODO: implement
-    CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
-    CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
-    
-    XLog(@"frameBegin = %@", NSStringFromCGRect(frameBegin));
-    XLog(@"frameEnd = %@", NSStringFromCGRect(frameEnd)); 
+//    CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
+//    CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
+//    
+//    XLog(@"frameBegin = %@", NSStringFromCGRect(frameBegin));
+//    XLog(@"frameEnd = %@", NSStringFromCGRect(frameEnd)); 
 }
 
 - (void)keyboardWillHide:(NSNotification *)notification {
     // TODO: implement
-    CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
-    CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
-    
-    XLog(@"frameBegin = %@", NSStringFromCGRect(frameBegin));
-    XLog(@"frameEnd = %@", NSStringFromCGRect(frameEnd));
+//    CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
+//    CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
+//    
+//    XLog(@"frameBegin = %@", NSStringFromCGRect(frameBegin));
+//    XLog(@"frameEnd = %@", NSStringFromCGRect(frameEnd));
 }
 
 - (void)valueChanged {

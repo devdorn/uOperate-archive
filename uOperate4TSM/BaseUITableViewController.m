@@ -70,8 +70,8 @@
 }
 
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
-    [self selectCellAtIndexPath:indexPath];
     [self deselectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
+    [self setSelectedItem:nil];
 }
 
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
@@ -79,7 +79,8 @@
                             [[self sourceItems] indexOfObject:[self selectedItem]] 
                                               inSection:indexPath.section];
     
-    [self deselectCell:[[self tableView] cellForRowAtIndexPath:oldPath]];
+    [self deselectCellAtIndexPath:oldPath];
+    
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
     [self setSelectedItem:[self.sourceItems objectAtIndex:indexPath.row]];
 }

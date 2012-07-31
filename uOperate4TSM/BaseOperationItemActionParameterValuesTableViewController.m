@@ -155,6 +155,9 @@
 
 - (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem {
     if (!selectedItem) {
+        if ([[self selectedItems] count] == 1) {
+            [[self selectedItems] removeObjectAtIndex:0];
+        }
         return;
     }
 
@@ -180,19 +183,24 @@
 }
 
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
-    [self selectCellAtIndexPath:indexPath];
     [self deselectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
+    [self setSelectedItem:nil];
 }
 
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath {
-    NSIndexPath *oldPath = [NSIndexPath indexPathForRow:
-                            [[[self sectionAwareActionParameterValues] objectAtIndex:0] 
-                             indexOfObject:[self selectedItem]] 
-                                              inSection:0];
+    NSIndexPath *oldPath = [self indexPathForCurrentSelectedItem];
 
-    [self deselectCell:[[self tableView] cellForRowAtIndexPath:oldPath]];
+    [self deselectCellAtIndexPath:oldPath];
+
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
     [self setSelectedItem:[self dataSourceItemAtIndexPath:indexPath]];
+}
+
+- (NSIndexPath *)indexPathForCurrentSelectedItem {
+    return [NSIndexPath indexPathForRow:
+            [[[self sectionAwareActionParameterValues] objectAtIndex:0]
+             indexOfObject:[self selectedItem]]
+                              inSection:0];
 }
 
 - (NSString *)titleForSectionHeader {
