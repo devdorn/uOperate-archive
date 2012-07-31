@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "ServerListViewController.h"
+#import "ServerMenuListViewController.h"
 #import "AppDelegate.h"
 #import "OperationsStore.h"
 #import "Server.h"
@@ -27,7 +27,7 @@
 #define kLastServerName @"LastServerName"
 #define kLastPanelIndex @"LastPanelIndex"
 
-@implementation ServerListViewController
+@implementation ServerMenuListViewController
 @synthesize currentServer = _currentServer;
 
 #pragma mark - Initializer

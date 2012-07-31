@@ -8,7 +8,7 @@
 
 #import "AppDelegate.h"
 
-#import "ServerListViewController.h"
+#import "ServerMenuListViewController.h"
 #import "EmptyViewController.h"
 #import "UIView+FindAndResignFirstResponder.h"
 #import "SortView.h"
@@ -31,7 +31,7 @@
 #if ShowDummyView
     [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
 #else
-    ServerListViewController *serverListController = [[ServerListViewController alloc] init];
+    ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] init];
     [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
 #endif
     
