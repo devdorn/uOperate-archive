@@ -13,10 +13,14 @@
 @synthesize formatDescription;
 
 - (void)setRawValue:(NSString *)rawValue {
-    NSArray *components = [rawValue componentsSeparatedByString:(@"=")];
+    // VOLList VOLList=11,22,33,....
+    NSArray *components = [rawValue componentsSeparatedByString:(@" ")];
     
     if (components.count == 2) {
-        self.value = [components objectAtIndex:1];
+        NSArray *subComponents = [[components objectAtIndex:1] componentsSeparatedByString:(@"=")];
+        if (subComponents.count == 2) {
+            self.value = [subComponents objectAtIndex:1];    
+        }
     }
 }
 
@@ -24,7 +28,7 @@
     if (!self.textField.text.length) {
         return nil;
     }
-    return [NSString stringWithFormat:@"VOLList=%@", self.textField.text];
+    return [NSString stringWithFormat:@"VOLList VOLList=%@", self.textField.text];
 }
 
 
