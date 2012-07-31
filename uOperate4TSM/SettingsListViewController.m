@@ -15,10 +15,45 @@
     self = [super initWithStyle:style];
     if (self) {
         [self setTitle:@"Settings"];
-        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"Settings" image:[UIImage imageNamed:@"settings"] tag:10];
-        [self setTabBarItem:operationsItem];
     }
     return self;
+}
+
+-(void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+
+    UITabBarItem *settingsItem = [[UITabBarItem alloc] initWithTitle:@"Settings" image:[UIImage imageNamed:@"settings"] tag:10];
+    [self setTabBarItem:settingsItem];
+
+    self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
+                                                                      target:self
+                                                                      action:@selector(cancel:)];
+    [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
+    
+    self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
+                                                                    target:self
+                                                                    action:@selector(done:)];
+    
+    [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
+                                         animated:YES];
+}
+
+- (void)endDialog {
+    [[self view] endEditing:YES];
+    if (self.isSubController) {
+        [[self navigationController] popViewControllerAnimated:YES];
+    }else {
+        // TODO: call (delegate?) controller which presented us!
+        [self.parentViewController dismissModalViewControllerAnimated:YES];
+    }
+}
+
+- (void)cancel:(id)sender {
+    [self endDialog];
+}
+
+- (void)done:(id)sender {
+    [self endDialog];
 }
 
 #pragma mark - TableView Delegate
@@ -36,6 +71,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     SettingsListViewController *settings2 = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
+    settings2.subController = YES;
     [[self navigationController] pushViewController:settings2 animated:YES];
 }
 

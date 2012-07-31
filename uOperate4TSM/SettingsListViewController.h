@@ -10,4 +10,8 @@
 
 @interface SettingsListViewController : BaseUITableViewController
 
+@property (nonatomic, strong)  UIBarButtonItem *cancelButton;
+@property (nonatomic, strong)  UIBarButtonItem *doneButton;
+@property (nonatomic, getter = isSubController) BOOL subController;
+
 @end

@@ -37,13 +37,14 @@
     if (self) {
         [self setTitle:@"TSM Server"];
         [[self tableView] setRowHeight:OperationItemCellHeight];
-//        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
-//        [self setTabBarItem:operationsItem];
+        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
+        [self setTabBarItem:operationsItem];
          
         [self initSegmentedControl];
         [self initNavigationBar];
+
 //      Settings?
-//        [self initToolbar];
+        [self initToolbar];
         [self fetchEntries];
         
     }
@@ -81,16 +82,16 @@
     }
 }
 
-//- (void)viewWillAppear:(BOOL)animated {
-//    [[self navigationController] setToolbarHidden:NO];
-//    [super viewWillAppear:animated];
-//}
-//
+- (void)viewWillAppear:(BOOL)animated {
+    [[self navigationController] setToolbarHidden:NO];
+    [super viewWillAppear:animated];
+}
 
-//- (void)viewWillDisappear:(BOOL)animated {
-//    [[self navigationController] setToolbarHidden:YES];
-//    [super viewWillDisappear:animated];
-//}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [[self navigationController] setToolbarHidden:YES];
+    [super viewWillDisappear:animated];
+}
 
 
 - (void)initToolbar {
@@ -115,14 +116,15 @@
 
 
 #pragma mark -
-
-
 - (void)showSettings:(id)sender {
     SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
-    [settingsController setModalPresentationStyle:UIModalPresentationCurrentContext];
-    [settingsController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+
+    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:settingsController];
     
-    [self presentViewController:settingsController animated:YES completion:NULL];
+    [navController setModalPresentationStyle:UIModalPresentationPageSheet];
+    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+    
+    [self presentViewController:navController animated:YES completion:NULL];
 }
 
 - (void)initSegmentedControl {
@@ -271,6 +273,9 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    // TODO: use this, if we want to edit a Server!
+    //cell.accessoryType = UITableViewCellAccessoryDetailDisclosureButton;
+    
     [cell setHideInfoButton:YES];
     [cell setHideProcessIndicatorButton:YES];
     
