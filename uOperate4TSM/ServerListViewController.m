@@ -37,16 +37,12 @@
     if (self) {
         [self setTitle:@"TSM Server"];
         [[self tableView] setRowHeight:OperationItemCellHeight];
-        UITabBarItem *operationsItem = [[UITabBarItem alloc] initWithTitle:@"TSM Server" image:[UIImage imageNamed:@"server_black"] tag:10];
-        [self setTabBarItem:operationsItem];
-         
+
         [self initSegmentedControl];
         [self initNavigationBar];
 
-//      Settings?
         [self initToolbar];
         [self fetchEntries];
-        
     }
     return self;
 }

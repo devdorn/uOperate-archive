@@ -15,8 +15,6 @@
 - (id)initWithServer:(Server *)server {
     self = [super initWithServer:server andStyle:UITableViewStylePlain];
     if (self) {
-//        UITabBarItem *tabbarItem = [[UITabBarItem alloc] initWithTitle:@"Status" image:[UIImage imageNamed:@"statusPanel"]  tag:100];
-//        [self setTabBarItem:tabbarItem];
         [[self view] setBackgroundColor:[UIColor greenColor]];
     }
     return self;
