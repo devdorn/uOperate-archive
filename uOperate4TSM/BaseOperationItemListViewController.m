@@ -157,9 +157,12 @@
             [[self sortView] triggerSortWithCurrentValues];        
         }
         
-        // only delete selcted items if refresh button was tapped
+        // only delete selected items if refresh button was tapped
         if ([sender isEqual:self.refreshButton]) {
             [self.selectedItems removeAllObjects];
+        }
+        if (self.selectedItems.count == 0) {
+            [self enableActionButton:NO];
         }
     }
 

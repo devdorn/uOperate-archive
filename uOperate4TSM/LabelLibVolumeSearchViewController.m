@@ -154,7 +154,7 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
-    // only section o is our playground. We need to get the sepcial value seperated
+    // only section 0 is our playground. We need to get the sepcial value seperated
     if (indexPath.section == 0) {
         NSString *identifier = @"cell";
         UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
