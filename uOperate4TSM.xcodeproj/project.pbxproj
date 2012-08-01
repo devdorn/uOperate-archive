@@ -20,8 +20,6 @@
 		0119243815A188820007F253 /* SettingsStoreUserDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243715A188800007F253 /* SettingsStoreUserDefaults.m */; };
 		013327C8157E5B6D000B9C36 /* down.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327C6157E5B6D000B9C36 /* down.png */; };
 		013327C9157E5B6D000B9C36 /* down@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327C7157E5B6D000B9C36 /* down@2x.png */; };
-		013327D0157E5CB0000B9C36 /* settings_toolbar.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327CE157E5CB0000B9C36 /* settings_toolbar.png */; };
-		013327D1157E5CB0000B9C36 /* settings_toobar@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327CF157E5CB0000B9C36 /* settings_toobar@2x.png */; };
 		013327D4157E5D5A000B9C36 /* up.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327D2157E5D5A000B9C36 /* up.png */; };
 		013327D5157E5D5A000B9C36 /* up@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327D3157E5D5A000B9C36 /* up@2x.png */; };
 		013327E9157E65B7000B9C36 /* Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 013327E2157E65B7000B9C36 /* Icon-72.png */; };
@@ -88,6 +86,8 @@
 		01AB950F15C67134001F7285 /* KeyedTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB950E15C67133001F7285 /* KeyedTextField.m */; };
 		01AB951115C84649001F7285 /* ServerMenuListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB951015C84649001F7285 /* ServerMenuListViewController.m */; };
 		01AB951415C846CA001F7285 /* ServerListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB951315C846C9001F7285 /* ServerListViewController.m */; };
+		01AB951715C9188F001F7285 /* settings_toolbar.png in Resources */ = {isa = PBXBuildFile; fileRef = 01AB951515C91888001F7285 /* settings_toolbar.png */; };
+		01AB951815C9188F001F7285 /* settings_toolbar@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01AB951615C9188B001F7285 /* settings_toolbar@2x.png */; };
 		01ABBFE21576586700FDD481 /* KeyLabelValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ABBFE11576586700FDD481 /* KeyLabelValue.m */; };
 		01B056FC158E188C00837375 /* Library.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FB158E188C00837375 /* Library.m */; };
 		01B05700158E1FD400837375 /* LibraryListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FF158E1FD400837375 /* LibraryListViewController.m */; };
@@ -166,8 +166,6 @@
 		013327BB157BB736000B9C36 /* Dummy_iPad.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = Dummy_iPad.xib; sourceTree = "<group>"; };
 		013327C6157E5B6D000B9C36 /* down.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = down.png; sourceTree = "<group>"; };
 		013327C7157E5B6D000B9C36 /* down@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "down@2x.png"; sourceTree = "<group>"; };
-		013327CE157E5CB0000B9C36 /* settings_toolbar.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = settings_toolbar.png; sourceTree = "<group>"; };
-		013327CF157E5CB0000B9C36 /* settings_toobar@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "settings_toobar@2x.png"; sourceTree = "<group>"; };
 		013327D2157E5D5A000B9C36 /* up.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = up.png; sourceTree = "<group>"; };
 		013327D3157E5D5A000B9C36 /* up@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "up@2x.png"; sourceTree = "<group>"; };
 		013327E2157E65B7000B9C36 /* Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-72.png"; sourceTree = "<group>"; };
@@ -270,6 +268,8 @@
 		01AB951015C84649001F7285 /* ServerMenuListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerMenuListViewController.m; sourceTree = "<group>"; };
 		01AB951215C846C8001F7285 /* ServerListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerListViewController.h; sourceTree = "<group>"; };
 		01AB951315C846C9001F7285 /* ServerListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerListViewController.m; sourceTree = "<group>"; };
+		01AB951515C91888001F7285 /* settings_toolbar.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = settings_toolbar.png; sourceTree = "<group>"; };
+		01AB951615C9188B001F7285 /* settings_toolbar@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "settings_toolbar@2x.png"; sourceTree = "<group>"; };
 		01ABBFE01576586700FDD481 /* KeyLabelValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = KeyLabelValue.h; sourceTree = "<group>"; };
 		01ABBFE11576586700FDD481 /* KeyLabelValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = KeyLabelValue.m; sourceTree = "<group>"; };
 		01B056FA158E188C00837375 /* Library.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Library.h; sourceTree = "<group>"; };
@@ -748,8 +748,8 @@
 				013327D3157E5D5A000B9C36 /* up@2x.png */,
 				013327C6157E5B6D000B9C36 /* down.png */,
 				013327C7157E5B6D000B9C36 /* down@2x.png */,
-				013327CE157E5CB0000B9C36 /* settings_toolbar.png */,
-				013327CF157E5CB0000B9C36 /* settings_toobar@2x.png */,
+				01AB951515C91888001F7285 /* settings_toolbar.png */,
+				01AB951615C9188B001F7285 /* settings_toolbar@2x.png */,
 				0136C874156CD9C40085118A /* PullToRefresh */,
 			);
 			name = images;
@@ -999,8 +999,6 @@
 				0136C884156CD9FB0085118A /* whiteArrow@2x.png in Resources */,
 				013327C8157E5B6D000B9C36 /* down.png in Resources */,
 				013327C9157E5B6D000B9C36 /* down@2x.png in Resources */,
-				013327D0157E5CB0000B9C36 /* settings_toolbar.png in Resources */,
-				013327D1157E5CB0000B9C36 /* settings_toobar@2x.png in Resources */,
 				013327D4157E5D5A000B9C36 /* up.png in Resources */,
 				013327D5157E5D5A000B9C36 /* up@2x.png in Resources */,
 				013327E9157E65B7000B9C36 /* Icon-72.png in Resources */,
@@ -1023,6 +1021,8 @@
 				01E40C0615A74ED200ADD71B /* VolRangeAndVolListView.xib in Resources */,
 				01A3B3A415AB294D005735C5 /* VolListTextFieldCell.xib in Resources */,
 				01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */,
+				01AB951715C9188F001F7285 /* settings_toolbar.png in Resources */,
+				01AB951815C9188F001F7285 /* settings_toolbar@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
