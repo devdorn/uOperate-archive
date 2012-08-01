@@ -158,7 +158,7 @@
         ffCell.delegate = self;
         ffCell.validationExpression = self.operationItemActionParameter.validationExpression;
         if ([identifier isEqualToString:kNumericParameter]) {
-            ffCell.textField.keyboardType = UIKeyboardTypeNumberPad;
+            ffCell.textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
         }
     } else if (customCellName.length) {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
