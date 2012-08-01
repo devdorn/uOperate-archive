@@ -90,7 +90,7 @@
 
 - (void)initToolbar {
     UIBarButtonItem *settingsButton = [[UIBarButtonItem alloc] 
-                                       initWithImage:[UIImage imageNamed:@"gear"] style:UIBarButtonItemStylePlain
+                                       initWithImage:[UIImage imageNamed:@"settings_toolbar"] style:UIBarButtonItemStylePlain
                                        target:self 
                                        action:@selector(showSettings:)];
     [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
@@ -115,7 +115,7 @@
 
     UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:settingsController];
     
-    [navController setModalPresentationStyle:UIModalPresentationPageSheet];
+    [navController setModalPresentationStyle:UIModalPresentationFormSheet];
     [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
     
     [self presentViewController:navController animated:YES completion:NULL];
