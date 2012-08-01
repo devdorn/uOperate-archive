@@ -90,7 +90,7 @@
 
 - (void)initToolbar {
     UIBarButtonItem *settingsButton = [[UIBarButtonItem alloc] 
-                                       initWithImage:[UIImage imageNamed:@"settings_toolbar"] style:UIBarButtonItemStylePlain
+                                       initWithImage:[UIImage imageNamed:@"settings_toolbar.png"] style:UIBarButtonItemStylePlain
                                        target:self 
                                        action:@selector(showSettings:)];
     [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
