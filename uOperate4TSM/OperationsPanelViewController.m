@@ -17,7 +17,6 @@
 @synthesize operationsMenu = _operationsMenu;
 
 - (id)initWithOperationsMenu:(OperationsMenu *)operationsMenu andStyle:(UITableViewStyle)style {
-//    XLog(@"%@", NSStringFromSelector(_cmd));
     self = [super initWithServer:[operationsMenu currentServer] andStyle:style];
     if (self) {
         [self setOperationsMenu:operationsMenu];

@@ -10,7 +10,6 @@
 #import "Server.h"
 
 @implementation StatusPanelViewController
-@synthesize currentServer = _currentServer;
 
 - (id)initWithServer:(Server *)server {
     self = [super initWithServer:server andStyle:UITableViewStylePlain];

@@ -342,6 +342,7 @@
     NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
     [[SettingsStoreUserDefaults sharedStore] 
      setObject:myEncodedObject forKey:[self keyForUserDefaults]];
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
 - (BOOL)isManualParameterType {

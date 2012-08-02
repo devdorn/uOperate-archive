@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0104CFEB15BEF497008B7C77 /* ListFilterListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0104CFEA15BEF497008B7C77 /* ListFilterListViewController.m */; };
 		010C1E001587A5DC00531DE2 /* PanelsMenuListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 010C1DFF1587A5DC00531DE2 /* PanelsMenuListViewController.m */; };
+		010E71A115CA68F2003FD6A7 /* EmptyPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 010E71A015CA68F2003FD6A7 /* EmptyPanelViewController.m */; };
 		01157E641575072E00253664 /* MessagesPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E631575072E00253664 /* MessagesPanelViewController.m */; };
 		01157E671575078900253664 /* StatusPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E661575078900253664 /* StatusPanelViewController.m */; };
 		01157E6F15751BB300253664 /* OperationItemDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E6E15751BB300253664 /* OperationItemDetailViewController.m */; };
@@ -146,6 +147,8 @@
 		0104CFEA15BEF497008B7C77 /* ListFilterListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListFilterListViewController.m; sourceTree = "<group>"; };
 		010C1DFE1587A5DC00531DE2 /* PanelsMenuListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PanelsMenuListViewController.h; sourceTree = "<group>"; };
 		010C1DFF1587A5DC00531DE2 /* PanelsMenuListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PanelsMenuListViewController.m; sourceTree = "<group>"; };
+		010E719F15CA68F2003FD6A7 /* EmptyPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EmptyPanelViewController.h; sourceTree = "<group>"; };
+		010E71A015CA68F2003FD6A7 /* EmptyPanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EmptyPanelViewController.m; sourceTree = "<group>"; };
 		01157E621575072E00253664 /* MessagesPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MessagesPanelViewController.h; sourceTree = "<group>"; };
 		01157E631575072E00253664 /* MessagesPanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MessagesPanelViewController.m; sourceTree = "<group>"; };
 		01157E651575078900253664 /* StatusPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StatusPanelViewController.h; sourceTree = "<group>"; };
@@ -873,6 +876,8 @@
 				01AB951315C846C9001F7285 /* ServerListViewController.m */,
 				0136C840156A7BC00085118A /* EmptyViewController.h */,
 				0136C841156A7BC00085118A /* EmptyViewController.m */,
+				010E719F15CA68F2003FD6A7 /* EmptyPanelViewController.h */,
+				010E71A015CA68F2003FD6A7 /* EmptyPanelViewController.m */,
 				01ED0B22156E36CD0066214D /* SettingsListViewController.h */,
 				01ED0B23156E36CD0066214D /* SettingsListViewController.m */,
 				010C1DFE1587A5DC00531DE2 /* PanelsMenuListViewController.h */,
@@ -1150,6 +1155,7 @@
 				01AB950F15C67134001F7285 /* KeyedTextField.m in Sources */,
 				01AB951115C84649001F7285 /* ServerMenuListViewController.m in Sources */,
 				01AB951415C846CA001F7285 /* ServerListViewController.m in Sources */,
+				010E71A115CA68F2003FD6A7 /* EmptyPanelViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1348,6 +1354,7 @@
 				01AB94EB15C3FC72001F7285 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		01AB94FF15C3FFA6001F7285 /* Build configuration list for PBXNativeTarget "uOperate4TSMApplicationTests" */ = {
 			isa = XCConfigurationList;
@@ -1356,6 +1363,7 @@
 				01AB950115C3FFA6001F7285 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		01BBAA99156646BD007C0154 /* Build configuration list for PBXProject "uOperate4TSM" */ = {
 			isa = XCConfigurationList;

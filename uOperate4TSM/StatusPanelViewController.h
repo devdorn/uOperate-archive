@@ -13,8 +13,6 @@
 
 @interface StatusPanelViewController : BasePanelViewController
 
-@property (nonatomic, strong) Server *currentServer;
-
 - (id)initWithServer:(Server *)server;
 
 @end

@@ -10,10 +10,6 @@
 
 #import "ServerMenuListViewController.h"
 #import "EmptyViewController.h"
-#import "UIView+FindAndResignFirstResponder.h"
-#import "SortView.h"
-
-#define ShowDummyView 0
 
 @implementation AppDelegate
 
@@ -28,12 +24,8 @@
     // Dummy for tests
     EmptyViewController *emptyController = [[EmptyViewController alloc] init];
 
-#if ShowDummyView
-    [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
-#else
     ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] init];
     [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
-#endif
     
     // Splitview Handling for iPad
     if (Common.isIPad) {

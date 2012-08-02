@@ -11,6 +11,9 @@
 #import "Drive.h"
 #import "Library.h"
 #import "LibraryVolume.h"
+#import "SettingsStoreUserDefaults.h"
+
+#define klocalServerList @"LoacelServerList"
 
 @implementation OperationsStore
 
@@ -32,10 +35,27 @@
     return self;
 }
 
+- (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {
+    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:serverList];
+    [[SettingsStoreUserDefaults sharedStore]
+     setObject:myEncodedObject forKey:klocalServerList];
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
+}
+
 - (NSMutableArray *)fetchLocalServerList {
-    // Dummy!
-    // TODO: get the User configured List
-    return [self fetchServerList];
+    NSMutableArray *result;
+    NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
+                               objectForKey:klocalServerList];
+    if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
+        id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
+        if ([unarchived isKindOfClass:[NSMutableArray class]]) {
+            result = (NSMutableArray *) unarchived;
+        }
+    }
+
+    return result;
+   
+//    return [self fetchServerList];
 }
 
 - (NSMutableArray *)fetchServerList {    

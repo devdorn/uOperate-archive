@@ -18,6 +18,8 @@
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;
 
 - (NSMutableArray *)fetchLocalServerList;
+- (void)saveServerListAsUserDefault:(NSMutableArray *)serverList;
+    
 - (NSMutableArray *)fetchServerList;
 - (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName;
 

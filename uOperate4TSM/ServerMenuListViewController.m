@@ -21,6 +21,7 @@
 
 #import "SettingsStoreUserDefaults.h"
 #import "ServerListViewController.h"
+#import "EmptyPanelViewController.h"
 
 #define CellIdentifier @"OperationItemCell"
 #define kLastServerName @"LastServerName"
@@ -37,10 +38,6 @@
         [self setTitle:@"TSM Server"];
         [[self tableView] setRowHeight:OperationItemCellHeight];
 
-        [self initSegmentedControl];
-        [self initNavigationBar];
-
-        [self initToolbar];
     }
     return self;
 }
@@ -54,8 +51,12 @@
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+
+    [self initToolbar];
     
-   [self fetchEntries];
+    [self fetchEntries];
+    [self initSegmentedControl];
+    [self initNavigationBar];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -98,13 +99,16 @@
 
 - (void)initNavigationBar {
     // Edit button
-    [[self navigationItem] setLeftBarButtonItem:[self editButtonItem] animated:YES];
-    
+    if (self.sourceItems.count) {
+        [[self navigationItem] setLeftBarButtonItem:[self editButtonItem] animated:YES];
+    }
+
     // Add Button
     UIBarButtonItem *addButton = [[UIBarButtonItem alloc] 
                                   initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
                                   target:self
                                   action:@selector(showNewServerList:)];  
+
     [[self navigationItem] setRightBarButtonItem:addButton];
 }
 
@@ -123,24 +127,26 @@
 
 - (void)showNewServerList:(id)sender {
     ServerListViewController *serverController = [[ServerListViewController alloc] initWithSelectedServers:_serverList andStyle:UITableViewStylePlain];
-    // TODO: set delegate!
+    // TODO: set delegate (?)
     // TODO: if iPad present in PopOver!
     [self.navigationController pushViewController:serverController animated:YES];
 }
 
 - (void)initSegmentedControl {
-    _segmentedControl = [[UISegmentedControl alloc] 
-                         initWithItems:[NSArray arrayWithObjects:@"Operational Panel", @"Messages Panel", @"Status Panel", nil]];
-    [_segmentedControl setSegmentedControlStyle:UISegmentedControlStyleBar];
-    [_segmentedControl addTarget:self
-                          action:@selector(showPanel:)
-                forControlEvents:UIControlEventValueChanged];
-    
-    NSInteger lastPanelIndex = [[SettingsStoreUserDefaults sharedStore] integerForKey:kLastPanelIndex];
-    if (lastPanelIndex) {
-        [_segmentedControl setSelectedSegmentIndex:lastPanelIndex];
-    } else {
-        [_segmentedControl setSelectedSegmentIndex:0];
+    if (self.sourceItems.count) {
+        _segmentedControl = [[UISegmentedControl alloc] 
+                             initWithItems:[NSArray arrayWithObjects:@"Operational Panel", @"Messages Panel", @"Status Panel", nil]];
+        [_segmentedControl setSegmentedControlStyle:UISegmentedControlStyleBar];
+        [_segmentedControl addTarget:self
+                              action:@selector(showPanel:)
+                    forControlEvents:UIControlEventValueChanged];
+        
+        NSInteger lastPanelIndex = [[SettingsStoreUserDefaults sharedStore] integerForKey:kLastPanelIndex];
+        if (lastPanelIndex) {
+            [_segmentedControl setSelectedSegmentIndex:lastPanelIndex];
+        } else {
+            [_segmentedControl setSelectedSegmentIndex:0];
+        }
     }
 }
 
@@ -190,44 +196,47 @@
 }
 
 - (void)showPanel:(id)sender {
-//    XLog(@"%@", NSStringFromSelector(_cmd));    
-
-    NSInteger selectedIndex = [_segmentedControl selectedSegmentIndex];
-    if (sender) {
-//        XLog(@"%d selected", selectedIndex);    
-        [[SettingsStoreUserDefaults sharedStore] setInteger:selectedIndex forKey:kLastPanelIndex];
-        [[SettingsStoreUserDefaults sharedStore] synchronize];
-    }
-
-    [self initSegmentedControl];
+    if (!self.sourceItems.count) {
+        EmptyPanelViewController *emptyPanel = [[EmptyPanelViewController alloc] init];
+        _detailsViewController = emptyPanel;
+    } else {
     
-    switch (selectedIndex) {
-        case 0:{
-            OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: [self currentServer]];
-            OperationsPanelViewController *operationsViewController = [[OperationsPanelViewController alloc] 
-                                                                           initWithOperationsMenu:operationsMenu 
-                                                                           andStyle:UITableViewStyleGrouped];    
-            [[operationsViewController navigationItem] setTitleView:_segmentedControl];
-            [_segmentedControl setSelectedSegmentIndex:0];
-            _detailsViewController = operationsViewController;
-            break;
+        NSInteger selectedIndex = [_segmentedControl selectedSegmentIndex];
+        if (sender) {
+            [[SettingsStoreUserDefaults sharedStore] setInteger:selectedIndex forKey:kLastPanelIndex];
+            [[SettingsStoreUserDefaults sharedStore] synchronize];
         }
-        case 1: {
-            MessagesPanelViewController *messageViewController = [[MessagesPanelViewController alloc] initWithServer:[self currentServer]];
-            [[messageViewController navigationItem] setTitleView:_segmentedControl];
-            [_segmentedControl setSelectedSegmentIndex:1];
-            _detailsViewController = messageViewController;
-            break;
+
+        [self initSegmentedControl];
+        
+        switch (selectedIndex) {
+            case 0:{
+                OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: [self currentServer]];
+                OperationsPanelViewController *operationsViewController = [[OperationsPanelViewController alloc] 
+                                                                               initWithOperationsMenu:operationsMenu 
+                                                                               andStyle:UITableViewStyleGrouped];    
+                [[operationsViewController navigationItem] setTitleView:_segmentedControl];
+                [_segmentedControl setSelectedSegmentIndex:0];
+                _detailsViewController = operationsViewController;
+                break;
+            }
+            case 1: {
+                MessagesPanelViewController *messageViewController = [[MessagesPanelViewController alloc] initWithServer:[self currentServer]];
+                [[messageViewController navigationItem] setTitleView:_segmentedControl];
+                [_segmentedControl setSelectedSegmentIndex:1];
+                _detailsViewController = messageViewController;
+                break;
+            }
+            case 2: {
+                StatusPanelViewController *statusViewController = [[StatusPanelViewController alloc] initWithServer: [self currentServer]];
+                [[statusViewController navigationItem] setTitleView:_segmentedControl];
+                [_segmentedControl setSelectedSegmentIndex:2];
+                _detailsViewController = statusViewController;
+                break;
+            }
+            default:
+                break;
         }
-        case 2: {
-            StatusPanelViewController *statusViewController = [[StatusPanelViewController alloc] initWithServer: [self currentServer]];
-            [[statusViewController navigationItem] setTitleView:_segmentedControl];
-            [_segmentedControl setSelectedSegmentIndex:2];
-            _detailsViewController = statusViewController;
-            break;
-        }
-        default:
-            break;
     }
     
     if ([self splitViewController]){
@@ -294,9 +303,6 @@
 }
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
-//    XLog(@"%@", NSStringFromSelector(_cmd));    
-
-    // get server from index
     Server *currentServer = [_serverList objectAtIndex:[indexPath row]]; 
     [self setCurrentServer:currentServer];
 
@@ -306,7 +312,6 @@
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
         [[self navigationController] pushViewController:panelsMenuController animated:YES];
-        // keep, don't know what best here: [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
     } else {
         [self showPanel:nil];
     }
@@ -319,12 +324,11 @@
 #pragma mark -
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
-    // if there is no server choosen, than we don't want to see an empty Detail View
+    // if there is no server choosen, than we don't want to see an empty detail view in Landscape mode
     if (Common.isIPad && ![self currentServer]) {
         return UIInterfaceOrientationIsLandscape(interfaceOrientation);
     }
     return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];    
 }
-
 
 @end
