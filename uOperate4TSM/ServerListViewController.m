@@ -59,23 +59,20 @@
                                          animated:YES];
 }
 
-- (void)endDialog {
+- (void)endDialogWithBOOL:(BOOL)changed {
     [[self view] endEditing:YES];
-    if (self.parentViewController) {
-        [self.parentViewController dismissModalViewControllerAnimated:YES];
-    } else {
-        [[self navigationController] popViewControllerAnimated:YES];
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(ServerListViewControllerDelegate)]) {
+        [self.delegate serverlistViewController:self changedServerSelection:changed];
     }
 }
 
 - (void)cancel:(id)sender {
-    [self endDialog];
+    [self endDialogWithBOOL:NO];
 }
 
 - (void)done:(id)sender {
     [[OperationsStore sharedStore] saveServerListAsUserDefault:self.selectedItems];
-    // TODO: call (delegate?) controller which presented us!
-    [self endDialog];
+    [self endDialogWithBOOL:YES];
 }
 
 #pragma mark - Table view data source
@@ -120,6 +117,11 @@
     [self selectTableViewCellForCurrentItem:selectedServer
                     forMaxiumSelectionCount:[self.sourceItems count]
                                 atIndexPath:indexPath];
+}
+
+
+-(void)dealloc {
+    self.delegate = nil;
 }
 
 @end

@@ -46,11 +46,14 @@
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
 
     [self initToolbar];
+    [self refreshData];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    [self refreshData];
+    
+    // re-set selection
+    [self setSavedServer];
 }
 
 - (void)setSavedServer {
@@ -69,12 +72,16 @@
             }
         }
 
+        BOOL reopenPanels =  ![self.selectedItem isEqual:savedServer];
         self.selectedItem = savedServer;
 
         if (self.selectedItem) {
             [self selectCurrentServerTableViewCell];
         }
-        [self showPanel:nil];
+        
+        if (reopenPanels) {
+            [self showPanel:nil];
+        }
     }
 }
 
@@ -124,7 +131,7 @@
     UIBarButtonItem *addButton = [[UIBarButtonItem alloc] 
                                   initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
                                   target:self
-                                  action:@selector(showNewServerList:)];  
+                                  action:@selector(showAddServerDialog:)];
 
     [[self navigationItem] setRightBarButtonItem:addButton];
 }
@@ -142,10 +149,15 @@
 
 - (void)done:(id)sender {
     [self.tableView setEditing:NO animated:YES];
-    [self saveServerList];
-    
-    // some delay, because we have animated edit
-    [self performSelector:@selector(refreshData) withObject:nil afterDelay:0.2];
+    if (_dataChanged) {
+        [self saveServerList];
+        // some delay, because we have animated edit
+        [self performSelector:@selector(refreshData) withObject:nil afterDelay:0.2];
+    } else {
+        // re-select
+        [self setSavedServer];
+    }
+     [self.navigationItem setLeftBarButtonItem:self.editButton animated:NO];
 }
 
 - (void)showSettings:(id)sender {
@@ -159,9 +171,9 @@
     [self presentViewController:navController animated:YES completion:NULL];
 }
 
-- (void)showNewServerList:(id)sender {
+- (void)showAddServerDialog:(id)sender {
     ServerListViewController *serverController = [[ServerListViewController alloc] initWithSelectedServers:self.sourceItems andStyle:UITableViewStylePlain];
-    // TODO: set delegate (?)
+    serverController.delegate = self;
 
     UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
     
@@ -237,13 +249,13 @@
         _dataRefreshStarted = YES;
         [[UIApplication sharedApplication] pushNetworkActivity];
         self.sourceItems = [[OperationsStore sharedStore] fetchLocalServerList];
+        _dataChanged = NO;
         [self refreshView];
+        _dataRefreshStarted = NO;
     }
 }
 
 - (void)refreshView {
-    XLog();
-    
     // refresh view after get back from network call
     if (self.sourceItems.count) {
         self.tableView.scrollEnabled = YES;
@@ -260,7 +272,6 @@
     
     [self setSavedServer];
 
-    _dataRefreshStarted = NO;
     [[UIApplication sharedApplication] popNetworkActivity];
 }
 
@@ -319,6 +330,14 @@
     }
 }
 
+#pragma mark - ServerListViewControllerDelegate
+- (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
+    if (changed) {
+        [self refreshData];
+    }
+    [self dismissModalViewControllerAnimated:YES];
+}
+
 #pragma mark - Table view data source
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [self.sourceItems count];
@@ -329,6 +348,7 @@
         Server *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
         [self.sourceItems removeObject:selectedServer];
         [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationLeft];
+        _dataChanged = YES;
     }
 }
 
@@ -339,6 +359,7 @@
 - (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath {
     [self.sourceItems moveObjectFromIndex:[sourceIndexPath row]
                        toIndex:[destinationIndexPath row]];
+    _dataChanged = YES;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

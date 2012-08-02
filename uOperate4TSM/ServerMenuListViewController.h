@@ -8,13 +8,15 @@
 
 #import <UIKit/UIKit.h>
 #import "PullToRefreshUITableViewController.h"
+#import "ServerListViewController.h"
 
 @class Server;
 
-@interface ServerMenuListViewController : PullToRefreshUITableViewController {
+@interface ServerMenuListViewController : PullToRefreshUITableViewController<ServerListViewControllerDelegate> {
     UIViewController<UISplitViewControllerDelegate>  *_detailsViewController;
     UISegmentedControl *_segmentedControl;
     BOOL _dataRefreshStarted;
+    BOOL _dataChanged;
 }
 
 @property (nonatomic, strong) UIBarButtonItem *editButton;

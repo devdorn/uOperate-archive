@@ -8,10 +8,17 @@
 
 #import "BaseUITableViewController.h"
 
+@class ServerListViewController;
+
+@protocol ServerListViewControllerDelegate <NSObject>
+- (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed;
+@end
+
 @interface ServerListViewController : BaseUITableViewController
 
 @property (nonatomic, strong) UIBarButtonItem *cancelButton;
 @property (nonatomic, strong) UIBarButtonItem *doneButton;
+@property (nonatomic, weak) id <ServerListViewControllerDelegate>delegate;
 
 - (id)initWithSelectedServers:(NSMutableArray *)selectedServers andStyle:(UITableViewCellStyle)style;
 
