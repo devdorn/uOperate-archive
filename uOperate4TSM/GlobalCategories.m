@@ -9,6 +9,7 @@
 #import "GlobalCategories.h"
 #import <QuartzCore/QuartzCore.h>
 
+#pragma mark - UINavigationController (DelegateAutomaticDismissKeyboard)
 @implementation UINavigationController (DelegateAutomaticDismissKeyboard)
 
 - (BOOL)disablesAutomaticKeyboardDismissal {
@@ -17,7 +18,8 @@
 
 @end
 
-@implementation UITextField (InputValidationVisualisation) 
+#pragma mark - UITextField (InputValidationVisualisation) 
+@implementation UITextField (InputValidationVisualisation)
 
 - (void)showInputValidationVisualisationWithResult:(BOOL)validationResult {
     if (!self.leftView) {
@@ -36,6 +38,38 @@
 
 - (void)hideInputValidationVisualisation {
     self.leftView = nil;
+}
+
+@end
+
+#pragma mark - UIApplication (NetworkActivityIndicator)
+static NSInteger _networkActivityCount = 0;
+
+@implementation UIApplication (NetworkActivityIndicator)
+
+-(void)refreshNetworkActivityIndicator{
+    if (![NSThread isMainThread])  {
+        [self performSelectorOnMainThread:@selector(refreshNetworkActivityIndicator) withObject:nil waitUntilDone:NO];
+        return;
+    }
+    self.networkActivityIndicatorVisible = (_networkActivityCount > 0);
+}
+
+-(void)pushNetworkActivity{
+    @synchronized(self)    {
+        _networkActivityCount++;
+    }
+    [self refreshNetworkActivityIndicator];
+}
+
+-(void)popNetworkActivity {
+    @synchronized(self) {
+        if (_networkActivityCount > 0)
+            _networkActivityCount--;
+        else
+            _networkActivityCount = 0;
+        [self refreshNetworkActivityIndicator];
+    }
 }
 
 @end

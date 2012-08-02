@@ -15,3 +15,8 @@
 - (void)showInputValidationVisualisationWithResult:(BOOL)validationResult;
 - (void)hideInputValidationVisualisation;
 @end
+
+@interface UIApplication (NetworkActivityIndicator)
+- (void)pushNetworkActivity;
+- (void)popNetworkActivity;
+@end

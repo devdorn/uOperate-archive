@@ -9,20 +9,19 @@
 #import "AppDelegate.h"
 
 #import "ServerMenuListViewController.h"
-#import "EmptyViewController.h"
+#import "EmptyPanelViewController.h"
 
 @implementation AppDelegate
 
 @synthesize window = _window;
-@synthesize masterNavigationController =_masterNavigationController;
+@synthesize masterNavigationController = _masterNavigationController;
 @synthesize detailNavigationController = _detailNavigationController;
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 
-    // Dummy for tests
-    EmptyViewController *emptyController = [[EmptyViewController alloc] init];
+    EmptyPanelViewController *emptyController = [[EmptyPanelViewController alloc] init];
 
     ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] init];
     [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];

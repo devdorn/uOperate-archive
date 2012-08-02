@@ -54,25 +54,25 @@
 
 - (void)setSavedServer {
     // select the current saved server in the table
-    Server *savedServer;
-    
-    if(self.sourceItems.count) {
-        NSString *lastServerName = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerName];
-        if (lastServerName) {
-            savedServer = [OperationsStore serverWithName:lastServerName fromDataSource:self.sourceItems];
-        }
-        
-        if (!savedServer) {
-            savedServer = [self.sourceItems objectAtIndex:0];
-        }
-    }
-
-    self.selectedItem = savedServer;
-    if (self.selectedItem) {
-        [self selectCurrentServerTableViewCell];
-    }
-
     if (Common.isIPad) {
+        Server *savedServer;
+        
+        if(self.sourceItems.count) {
+            NSString *lastServerName = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerName];
+            if (lastServerName) {
+                savedServer = [OperationsStore serverWithName:lastServerName fromDataSource:self.sourceItems];
+            }
+            
+            if (!savedServer) {
+                savedServer = [self.sourceItems objectAtIndex:0];
+            }
+        }
+
+        self.selectedItem = savedServer;
+
+        if (self.selectedItem) {
+            [self selectCurrentServerTableViewCell];
+        }
         [self showPanel:nil];
     }
 }
@@ -96,14 +96,30 @@
 }
 
 - (void)initNavigationBar {
-    // Edit button
+    // Left side
+    if (!self.editButton) {
+        self.editButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(edit:)];
+    }
+    
+    if (!self.doneButton) {
+        self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
+    }
+    
+    // set Edit/done button
     if (self.sourceItems.count) {
-        self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(editDoneClicked:)];
+        if (self.tableView.isEditing) {
+            self.navigationItem.leftBarButtonItem = self.doneButton;
+        } else {
+            self.navigationItem.leftBarButtonItem = self.editButton;
+            // re-adjust selection
+            [self setSavedServer];
+        }
     } else {
         self.navigationItem.leftBarButtonItem = nil;
     }
 
-    // Add Button
+    // Right side
+    // set Add Button
     UIBarButtonItem *addButton = [[UIBarButtonItem alloc] 
                                   initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
                                   target:self
@@ -118,16 +134,17 @@
 
 #pragma mark -
 
-- (void)editDoneClicked:(id)sender {
-    [self setEditing:!self.tableView.isEditing animated:YES];
+- (void)edit:(id)sender {
+    [self.tableView setEditing:YES animated:YES];
+    [self.navigationItem setLeftBarButtonItem:self.doneButton animated:NO];
+}
+
+- (void)done:(id)sender {
+    [self.tableView setEditing:NO animated:YES];
+    [self saveServerList];
     
-    if (self.tableView.isEditing) {
-        self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(editDoneClicked:)];
-    } else {
-        self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(editDoneClicked:)];
-        // reajust selection
-        [self setSavedServer];
-    }
+    // some delay, because we have animated edit
+    [self performSelector:@selector(refreshData) withObject:nil afterDelay:0.2];
 }
 
 - (void)showSettings:(id)sender {
@@ -173,12 +190,12 @@
 
 - (void)selectCurrentServerTableViewCell {
     NSInteger idx = [self.sourceItems indexOfObject:self.selectedItem];
+    
     NSIndexPath *indexPath = [NSIndexPath indexPathForRow:idx inSection:0];
     // show the selection
     [[self tableView] selectRowAtIndexPath:indexPath animated:NO
                             scrollPosition:UITableViewScrollPositionNone];
-//    XLog(@"%@ > indexpath: %@", NSStringFromSelector(_cmd), indexPath);   
-    
+//    XLog(@"%@ > indexpath: %@", NSStringFromSelector(_cmd), indexPath);
 }
 
 - (void)transferBarButtonToViewController:(UIViewController *)viewController {
@@ -211,23 +228,39 @@
 #pragma mark - Actions
 
 - (void)refreshData {
+    // TODO: this is actual a server call (network!) : do indicators!
+    // start indicators
+    // call async data fetch
+    
+    if (!_dataRefreshStarted) {
+        _dataRefreshStarted = YES;
+        [[UIApplication sharedApplication] pushNetworkActivity];
+        self.sourceItems = [[OperationsStore sharedStore] fetchLocalServerList];
+        [self refreshView];
+    }
+}
+
+- (void)refreshView {
     XLog();
     
-    self.tableView.editing = NO;
-    
-    self.sourceItems = [[OperationsStore sharedStore] fetchLocalServerList];
+    // refresh view after get back from network call
     if (self.sourceItems.count) {
         self.tableView.scrollEnabled = YES;
     } else {
         self.tableView.scrollEnabled = NO;
+        [[SettingsStoreUserDefaults sharedStore] setObject:nil forKey:kLastServerName];
+        [[SettingsStoreUserDefaults sharedStore] synchronize];
     }
-
-    [[self tableView] reloadData];
     
+    [[self tableView] reloadData];
+
     [self initSegmentedControl];
     [self initNavigationBar];
     
     [self setSavedServer];
+
+    _dataRefreshStarted = NO;
+    [[UIApplication sharedApplication] popNetworkActivity];
 }
 
 - (void)showPanel:(id)sender {
@@ -295,8 +328,6 @@
         Server *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
         [self.sourceItems removeObject:selectedServer];
         [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationLeft];
-        [self saveServerList];
-        [self refreshData];
     }
 }
 
