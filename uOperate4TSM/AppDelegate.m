@@ -23,7 +23,7 @@
 
     EmptyPanelViewController *emptyController = [[EmptyPanelViewController alloc] init];
 
-    ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] init];
+    ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] initWithStyle:UITableViewStyleGrouped];
     [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
     
     // Splitview Handling for iPad

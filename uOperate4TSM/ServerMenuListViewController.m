@@ -29,11 +29,12 @@
 @implementation ServerMenuListViewController
 
 - (id)initWithStyle:(UITableViewStyle)style {
-    self = [super initWithStyle:UITableViewStylePlain];
+    self = [super initWithStyle:style];
     if (self) {
         self.title = @"uOperate 4TSM";
         self.navigationItem.title = @"TSM Server";
         [[self tableView] setRowHeight:OperationItemCellHeight];
+        
     }
     return self;
 }
@@ -344,6 +345,9 @@
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     // TODO: use this, if we want to edit a Server!
     //cell.accessoryType = UITableViewCellAccessoryDetailDisclosureButton;
+    if (![self splitViewController]) {
+        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+    }
     
     [cell setHideInfoButton:YES];
     [cell setHideProcessIndicatorButton:YES];
