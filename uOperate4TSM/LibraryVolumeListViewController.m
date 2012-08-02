@@ -348,11 +348,13 @@
         NSString *deselectText = NSLocalizedString(@"deselect all", nil);
         NSString *selectText = NSLocalizedString(@"select all", nil);
         
-        // attention: we could (in this case) have selevted items AND no sourceItems (because of pr-selection mode!)
-        BOOL canDeselect =  self.selectedItems.count && self.sourceItems.count;
-        // only in "multi-select" mod VOLList we could "select all"
-        BOOL canSelect =  (self.selectionMode == LibraryVolumesSelectionModeVOLList)
-                            && self.sourceItems.count && !self.selectedItems.count;
+        // only in "multi-select" mode VOLList we could "select all"
+        BOOL multiSelectionEnabled = (self.selectionMode == LibraryVolumesSelectionModeVOLList) && self.selectedItems.count;
+        
+        // attention: we could (in this case) have selected items AND no sourceItems (because of per-selection mode!),
+        // so we have to check both cases
+        BOOL canDeselect = multiSelectionEnabled && self.sourceItems.count;
+        BOOL canSelect = multiSelectionEnabled && !self.selectedItems.count;
         
         // select / deselect all
         if (canSelect) {
