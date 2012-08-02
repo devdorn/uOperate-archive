@@ -98,9 +98,9 @@
 - (void)initNavigationBar {
     // Edit button
     if (self.sourceItems.count) {
-        [[self navigationItem] setLeftBarButtonItem:[self editButtonItem] animated:YES];
+        self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(editDoneClicked:)];
     } else {
-        [[self navigationItem] setLeftBarButtonItem:nil];
+        self.navigationItem.leftBarButtonItem = nil;
     }
 
     // Add Button
@@ -117,6 +117,19 @@
 }
 
 #pragma mark -
+
+- (void)editDoneClicked:(id)sender {
+    [self setEditing:!self.tableView.isEditing animated:YES];
+    
+    if (self.tableView.isEditing) {
+        self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(editDoneClicked:)];
+    } else {
+        self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(editDoneClicked:)];
+        // reajust selection
+        [self setSavedServer];
+    }
+}
+
 - (void)showSettings:(id)sender {
     SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
 
@@ -200,7 +213,7 @@
 - (void)refreshData {
     XLog();
     
-//    self.tableView.editing = NO;
+    self.tableView.editing = NO;
     
     self.sourceItems = [[OperationsStore sharedStore] fetchLocalServerList];
     if (self.sourceItems.count) {
@@ -281,9 +294,8 @@
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         Server *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
         [self.sourceItems removeObject:selectedServer];
-        [self saveServerList];
         [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationLeft];
-
+        [self saveServerList];
         [self refreshData];
     }
 }
