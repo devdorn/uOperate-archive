@@ -336,7 +336,8 @@
 }  
 
 - (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath {
-    XLog();
+    [self.sourceItems moveObjectFromIndex:[sourceIndexPath row]
+                       toIndex:[destinationIndexPath row]];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
