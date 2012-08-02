@@ -8,9 +8,7 @@
 
 #import "BaseUITableViewController.h"
 
-@interface ServerListViewController : BaseUITableViewController {
-   NSMutableArray *_previousSelectedServer;
-}
+@interface ServerListViewController : BaseUITableViewController
 
 @property (nonatomic, strong) UIBarButtonItem *cancelButton;
 @property (nonatomic, strong) UIBarButtonItem *doneButton;

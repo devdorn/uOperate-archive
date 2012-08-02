@@ -10,14 +10,12 @@
 #import "BaseUITableViewController.h"
 #import "EGORefreshTableHeaderView.h"
 
-@interface PullToRefreshUITableViewController : BaseUITableViewController<EGORefreshTableHeaderDelegate>
-{
+@interface PullToRefreshUITableViewController : BaseUITableViewController<EGORefreshTableHeaderDelegate> {
     EGORefreshTableHeaderView *_refreshHeaderView;
 
     //  Reloading var should really be your tableviews datasource
 	//  Putting it here for demo purposes 
 	BOOL _reloading;
-
 }
 
 - (void)reloadTableViewDataSource;

@@ -20,11 +20,8 @@
     if (self) {
         self.title = NSLocalizedString(@"Choose Server", nil);
         self.tableView.rowHeight = OperationItemCellHeight;
-        
-        // fake, we use the "pointer" from ServerMenuList
-        self.selectedItems = selectedServers;
-        // we must make a copy as Backup in case of cancel
-        _previousSelectedServer = [[NSMutableArray alloc] initWithArray:selectedServers copyItems:YES];
+
+        self.selectedItems = [[NSMutableArray alloc] initWithArray:selectedServers copyItems:YES];
         
         [self fetchEntries];
     }
@@ -64,20 +61,20 @@
 
 - (void)endDialog {
     [[self view] endEditing:YES];
-    [[self navigationController] popViewControllerAnimated:YES];
-    // TODO: call (delegate?) controller which presented us!
-    // [self.parentViewController dismissModalViewControllerAnimated:YES];
+    if (self.parentViewController) {
+        [self.parentViewController dismissModalViewControllerAnimated:YES];
+    } else {
+        [[self navigationController] popViewControllerAnimated:YES];
+    }
 }
 
 - (void)cancel:(id)sender {
-    // use Backup
-    // TODO: copy doesn't work. WHY!!
-    self.selectedItems = [[NSMutableArray alloc] initWithArray:_previousSelectedServer copyItems:YES];
     [self endDialog];
 }
 
 - (void)done:(id)sender {
-    // TODO: save new Server Selection!
+    [[OperationsStore sharedStore] saveServerListAsUserDefault:self.selectedItems];
+    // TODO: call (delegate?) controller which presented us!
     [self endDialog];
 }
 

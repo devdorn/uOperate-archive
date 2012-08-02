@@ -12,11 +12,8 @@
 @class Server;
 
 @interface ServerMenuListViewController : PullToRefreshUITableViewController {
-    NSMutableArray *_serverList;
     UIViewController<UISplitViewControllerDelegate>  *_detailsViewController;
     UISegmentedControl *_segmentedControl;
 }
-
-@property (nonatomic, strong) Server *currentServer;
 
 @end

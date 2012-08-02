@@ -7,7 +7,6 @@
 //
 
 #import "ServerMenuListViewController.h"
-#import "AppDelegate.h"
 #import "OperationsStore.h"
 #import "Server.h"
 #import "OperationItemCell.h"
@@ -28,54 +27,54 @@
 #define kLastPanelIndex @"LastPanelIndex"
 
 @implementation ServerMenuListViewController
-@synthesize currentServer = _currentServer;
-
-#pragma mark - Initializer
 
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
-        [self setTitle:@"TSM Server"];
+        self.title = @"uOperate 4TSM";
+        self.navigationItem.title = @"TSM Server";
         [[self tableView] setRowHeight:OperationItemCellHeight];
-
     }
     return self;
 }
 
 - (void)viewDidLoad{
-//    XLog(@"%@", NSStringFromSelector(_cmd));   
     [super viewDidLoad];
     
-    // Load the NIB files
     UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
-    
-    // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
 
     [self initToolbar];
-    
-    [self fetchEntries];
-    [self initSegmentedControl];
-    [self initNavigationBar];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
-//    XLog(@"%@", NSStringFromSelector(_cmd));   
     [super viewDidAppear:animated];
+    [self refreshData];
+}
+
+- (void)setSavedServer {
     // select the current saved server in the table
-    if(Common.isIPad) {
-        if (![self currentServer]) {
+    Server *savedServer;
+    
+    if(self.sourceItems.count) {
+        if (!self.selectedItem) {
             NSString *lastServerName = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerName];
-            Server *savedServer;
             if (lastServerName) {
-                savedServer = [OperationsStore serverWithName:lastServerName fromDataSource:_serverList];    
-            } else {
-                savedServer = [_serverList objectAtIndex:0];
+                savedServer = [OperationsStore serverWithName:lastServerName fromDataSource:self.sourceItems];
             }
-            [self setCurrentServer:savedServer];
-            [self showPanel:nil];
-        } 
-        [self selectCurrentServerTableViewCell];
+            
+            if (!savedServer) {
+                savedServer = [self.sourceItems objectAtIndex:0];
+            }
+        }
+        self.selectedItem = savedServer;
+        if (self.selectedItem) {
+            [self selectCurrentServerTableViewCell];
+        }
+    }
+    
+    if (Common.isIPad) {
+        [self showPanel:nil];
     }
 }
 
@@ -101,6 +100,8 @@
     // Edit button
     if (self.sourceItems.count) {
         [[self navigationItem] setLeftBarButtonItem:[self editButtonItem] animated:YES];
+    } else {
+        [[self navigationItem] setLeftBarButtonItem:nil];
     }
 
     // Add Button
@@ -112,6 +113,9 @@
     [[self navigationItem] setRightBarButtonItem:addButton];
 }
 
+- (void)saveServerList{
+    [[OperationsStore sharedStore] saveServerListAsUserDefault:self.sourceItems];
+}
 
 #pragma mark -
 - (void)showSettings:(id)sender {
@@ -126,10 +130,15 @@
 }
 
 - (void)showNewServerList:(id)sender {
-    ServerListViewController *serverController = [[ServerListViewController alloc] initWithSelectedServers:_serverList andStyle:UITableViewStylePlain];
+    ServerListViewController *serverController = [[ServerListViewController alloc] initWithSelectedServers:self.sourceItems andStyle:UITableViewStylePlain];
     // TODO: set delegate (?)
-    // TODO: if iPad present in PopOver!
-    [self.navigationController pushViewController:serverController animated:YES];
+
+    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
+    
+    [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
+    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+    
+    [self presentViewController:navController animated:YES completion:NULL];
 }
 
 - (void)initSegmentedControl {
@@ -151,7 +160,7 @@
 }
 
 - (void)selectCurrentServerTableViewCell {
-    NSInteger idx = [_serverList indexOfObject:[self currentServer]];
+    NSInteger idx = [self.sourceItems indexOfObject:self.selectedItem];
     NSIndexPath *indexPath = [NSIndexPath indexPathForRow:idx inSection:0];
     // show the selection
     [[self tableView] selectRowAtIndexPath:indexPath animated:NO
@@ -177,8 +186,7 @@
     
     // Change button Text
     NSString *buttonText = [NSString stringWithFormat:@"%@ (%@)",
-                            [self title],
-                            [[self currentServer] title]];
+                            self.title, ((Server *)self.selectedItem).title];
     [[currentVCItem leftBarButtonItem] setTitle:buttonText];
     
     // Tell new view controller to use left bar button item of current nav item 
@@ -190,9 +198,21 @@
 
 #pragma mark - Actions
 
-- (void)fetchEntries {
-    _serverList = [[OperationsStore sharedStore] fetchLocalServerList];
-    [[self tableView] reloadData];
+- (void)refreshData {
+    self.sourceItems = [[OperationsStore sharedStore] fetchLocalServerList];
+    if (self.sourceItems.count) {
+        [[self tableView] reloadData];
+        //self.tableView.bounces = YES;
+        self.tableView.scrollEnabled = YES;
+    } else {
+        self.tableView.scrollEnabled = NO;
+    }
+    
+    
+    [self initSegmentedControl];
+    [self initNavigationBar];
+    
+    [self setSavedServer];
 }
 
 - (void)showPanel:(id)sender {
@@ -211,7 +231,7 @@
         
         switch (selectedIndex) {
             case 0:{
-                OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: [self currentServer]];
+                OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: self.selectedItem];
                 OperationsPanelViewController *operationsViewController = [[OperationsPanelViewController alloc] 
                                                                                initWithOperationsMenu:operationsMenu 
                                                                                andStyle:UITableViewStyleGrouped];    
@@ -221,14 +241,16 @@
                 break;
             }
             case 1: {
-                MessagesPanelViewController *messageViewController = [[MessagesPanelViewController alloc] initWithServer:[self currentServer]];
+                MessagesPanelViewController *messageViewController = [[MessagesPanelViewController alloc]
+                                                                      initWithServer:self.selectedItem];
                 [[messageViewController navigationItem] setTitleView:_segmentedControl];
                 [_segmentedControl setSelectedSegmentIndex:1];
                 _detailsViewController = messageViewController;
                 break;
             }
             case 2: {
-                StatusPanelViewController *statusViewController = [[StatusPanelViewController alloc] initWithServer: [self currentServer]];
+                StatusPanelViewController *statusViewController = [[StatusPanelViewController alloc]
+                                                                   initWithServer: self.selectedItem];
                 [[statusViewController navigationItem] setTitleView:_segmentedControl];
                 [_segmentedControl setSelectedSegmentIndex:2];
                 _detailsViewController = statusViewController;
@@ -250,30 +272,25 @@
 
 #pragma mark - Table view data source
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [_serverList count];
+    return [self.sourceItems count];
 }
 
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (editingStyle == UITableViewCellEditingStyleDelete) {
-        Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
-        if (selectedServer != [self currentServer]) {
-            [_serverList removeObject:selectedServer];
-            [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
-        }
+        Server *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
+        [self.sourceItems removeObject:selectedServer];
+        [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationLeft];
+        [self saveServerList];
+        [self refreshData];
     }
 }
 
-- (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath { 
-    // do not delete current selected Server!
-    Server *selectedServer = [_serverList objectAtIndex:[indexPath row]];
-    if (selectedServer == [self currentServer]) {
-        return UITableViewCellEditingStyleNone;
-    }
-    return UITableViewCellEditingStyleDelete; 
-}  
+//- (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath { 
+//    return UITableViewCellEditingStyleDelete;
+//}  
 
 - (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
+    XLog();
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -284,7 +301,7 @@
     [cell setHideInfoButton:YES];
     [cell setHideProcessIndicatorButton:YES];
     
-    Server *server = [_serverList objectAtIndex:[indexPath row]];
+    Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
     UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];
     [[cell rightImageView] setImage:statusImage];
     
@@ -303,8 +320,8 @@
 }
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
-    Server *currentServer = [_serverList objectAtIndex:[indexPath row]]; 
-    [self setCurrentServer:currentServer];
+    Server *currentServer = [self.sourceItems objectAtIndex:[indexPath row]]; 
+    self.selectedItem = currentServer;
 
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer serverName] forKey:kLastServerName];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
@@ -324,8 +341,8 @@
 #pragma mark -
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
-    // if there is no server choosen, than we don't want to see an empty detail view in Landscape mode
-    if (Common.isIPad && ![self currentServer]) {
+    // if there is no server choosen, than we don't want to see an empty detail view in Portrait mode
+    if (Common.isIPad && !self.selectedItem) {
         return UIInterfaceOrientationIsLandscape(interfaceOrientation);
     }
     return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];    

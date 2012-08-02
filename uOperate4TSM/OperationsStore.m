@@ -36,7 +36,14 @@
 }
 
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {
-    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:serverList];
+    // only save server names! We don't want to save status or anything else
+    NSMutableArray *serverNames = [[NSMutableArray alloc] init];
+    
+    for (Server *server in serverList) {
+        [serverNames addObject:server.serverName];
+    }
+    
+    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:serverNames];
     [[SettingsStoreUserDefaults sharedStore]
      setObject:myEncodedObject forKey:klocalServerList];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
@@ -46,16 +53,38 @@
     NSMutableArray *result;
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
                                objectForKey:klocalServerList];
+
+    NSMutableArray *serverNames;
     if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
         id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
         if ([unarchived isKindOfClass:[NSMutableArray class]]) {
-            result = (NSMutableArray *) unarchived;
+            serverNames = (NSMutableArray *) unarchived;
         }
+    }
+    
+    if (serverNames) {
+        // we have to get the real data from our server for these serverNames
+        result = [self fetchServerListForServerNames:serverNames];
     }
 
     return result;
-   
-//    return [self fetchServerList];
+}
+
+- (NSMutableArray *)fetchServerListForServerNames:(NSMutableArray *)serverNames {
+    // DUMMY, at this point we must call our data server!
+    NSMutableArray *serverList = [self fetchDummyServerData];
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+
+    // we have to go with servernames here, because we need the same order as before
+    for (NSString *serverName in serverNames) {
+        for (Server *server in serverList) {
+            if ([server.serverName isEqualToString:serverName]) {
+                [result addObject:server];
+            }
+        }
+    }
+    
+    return result;
 }
 
 - (NSMutableArray *)fetchServerList {    
