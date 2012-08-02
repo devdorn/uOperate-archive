@@ -57,22 +57,21 @@
     Server *savedServer;
     
     if(self.sourceItems.count) {
-        if (!self.selectedItem) {
-            NSString *lastServerName = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerName];
-            if (lastServerName) {
-                savedServer = [OperationsStore serverWithName:lastServerName fromDataSource:self.sourceItems];
-            }
-            
-            if (!savedServer) {
-                savedServer = [self.sourceItems objectAtIndex:0];
-            }
+        NSString *lastServerName = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerName];
+        if (lastServerName) {
+            savedServer = [OperationsStore serverWithName:lastServerName fromDataSource:self.sourceItems];
         }
-        self.selectedItem = savedServer;
-        if (self.selectedItem) {
-            [self selectCurrentServerTableViewCell];
+        
+        if (!savedServer) {
+            savedServer = [self.sourceItems objectAtIndex:0];
         }
     }
-    
+
+    self.selectedItem = savedServer;
+    if (self.selectedItem) {
+        [self selectCurrentServerTableViewCell];
+    }
+
     if (Common.isIPad) {
         [self showPanel:nil];
     }
@@ -199,15 +198,18 @@
 #pragma mark - Actions
 
 - (void)refreshData {
+    XLog();
+    
+//    self.tableView.editing = NO;
+    
     self.sourceItems = [[OperationsStore sharedStore] fetchLocalServerList];
     if (self.sourceItems.count) {
-        [[self tableView] reloadData];
-        //self.tableView.bounces = YES;
         self.tableView.scrollEnabled = YES;
     } else {
         self.tableView.scrollEnabled = NO;
     }
-    
+
+    [[self tableView] reloadData];
     
     [self initSegmentedControl];
     [self initNavigationBar];
@@ -279,15 +281,16 @@
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         Server *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
         [self.sourceItems removeObject:selectedServer];
-        [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationLeft];
         [self saveServerList];
+        [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationLeft];
+
         [self refreshData];
     }
 }
 
-//- (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath { 
-//    return UITableViewCellEditingStyleDelete;
-//}  
+- (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath { 
+    return UITableViewCellEditingStyleDelete;
+}  
 
 - (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath {
     XLog();
