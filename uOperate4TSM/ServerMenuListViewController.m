@@ -51,12 +51,10 @@
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    
-    // re-set selection
-    [self setSavedServer];
+    [self refreshView];
 }
 
-- (void)setSavedServer {
+- (void)setSavedServerAsSelectedItem {
     // select the current saved server in the table
     if (Common.isIPad) {
         Server *savedServer;
@@ -72,7 +70,9 @@
             }
         }
 
-        BOOL reopenPanels =  ![self.selectedItem isEqual:savedServer];
+        // TODO!!!
+        // reopen panels if the selection changed or we haven't init our segmented control yet
+        BOOL reopenPanels =  ![self.selectedItem isEqual:savedServer] || !_segmentedControl;
         self.selectedItem = savedServer;
 
         if (self.selectedItem) {
@@ -120,7 +120,7 @@
         } else {
             self.navigationItem.leftBarButtonItem = self.editButton;
             // re-adjust selection
-            [self setSavedServer];
+            [self setSavedServerAsSelectedItem];
         }
     } else {
         self.navigationItem.leftBarButtonItem = nil;
@@ -151,11 +151,13 @@
     [self.tableView setEditing:NO animated:YES];
     if (_dataChanged) {
         [self saveServerList];
-        // some delay, because we have animated edit
-        [self performSelector:@selector(refreshData) withObject:nil afterDelay:0.2];
+        // TODO: if we use real network access to get the data, this must be solved in a other way!
+        // little delay to get animations time to end .....
+        [self performSelector: @selector(refreshData) withObject:nil afterDelay: 0.3f];
+        [self performSelector: @selector(refreshView) withObject:nil afterDelay: 0.5f];
     } else {
         // re-select
-        [self setSavedServer];
+        [self setSavedServerAsSelectedItem];
     }
      [self.navigationItem setLeftBarButtonItem:self.editButton animated:NO];
 }
@@ -175,12 +177,16 @@
     ServerListViewController *serverController = [[ServerListViewController alloc] initWithSelectedServers:self.sourceItems andStyle:UITableViewStylePlain];
     serverController.delegate = self;
 
-    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
+    // for whatever reason it's not possible to show a modal controller with currentContext, if we are self modal presented
+        [self.navigationController pushViewController:serverController animated:YES];
+
+//        UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
+//        
+//        [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
+//        [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+//        
+//        [self presentViewController:navController animated:YES completion:NULL];
     
-    [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
-    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-    
-    [self presentViewController:navController animated:YES completion:NULL];
 }
 
 - (void)initSegmentedControl {
@@ -239,7 +245,6 @@
 }
 
 #pragma mark - Actions
-
 - (void)refreshData {
     // TODO: this is actual a server call (network!) : do indicators!
     // start indicators
@@ -249,9 +254,10 @@
         _dataRefreshStarted = YES;
         [[UIApplication sharedApplication] pushNetworkActivity];
         self.sourceItems = [[OperationsStore sharedStore] fetchLocalServerList];
+        [[self tableView] reloadData];
         _dataChanged = NO;
-        [self refreshView];
         _dataRefreshStarted = NO;
+        [[UIApplication sharedApplication] popNetworkActivity];
     }
 }
 
@@ -261,18 +267,23 @@
         self.tableView.scrollEnabled = YES;
     } else {
         self.tableView.scrollEnabled = NO;
-        [[SettingsStoreUserDefaults sharedStore] setObject:nil forKey:kLastServerName];
-        [[SettingsStoreUserDefaults sharedStore] synchronize];
     }
     
-    [[self tableView] reloadData];
+    
+//    if (!self.sourceItems.count) {
+//        UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 44.0f)];
+//        label.text = @"no data!";
+//        label.tag = 150471;
+//        [self.tableView addSubview:label];
+//    } else {
+//        id obj = [self.tableView viewWithTag:150471];
+//        [obj removeFromSuperview];
+//    }
 
     [self initSegmentedControl];
     [self initNavigationBar];
     
-    [self setSavedServer];
-
-    [[UIApplication sharedApplication] popNetworkActivity];
+    [self setSavedServerAsSelectedItem];
 }
 
 - (void)showPanel:(id)sender {
@@ -332,10 +343,16 @@
 
 #pragma mark - ServerListViewControllerDelegate
 - (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
+    if (self.modalViewController == serverListViewController) {
+        [self dismissModalViewControllerAnimated:YES];
+    } else {
+        [serverListViewController.navigationController popViewControllerAnimated:YES];
+    }
+    
     if (changed) {
         [self refreshData];
+        [self refreshView];
     }
-    [self dismissModalViewControllerAnimated:YES];
 }
 
 #pragma mark - Table view data source
@@ -346,6 +363,12 @@
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         Server *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
+        NSString *lastServerName = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerName];
+        if ([selectedServer.serverName isEqualToString:lastServerName]) {
+            [[SettingsStoreUserDefaults sharedStore] setObject:nil forKey:kLastServerName];
+            [[SettingsStoreUserDefaults sharedStore] synchronize];
+        }
+        
         [self.sourceItems removeObject:selectedServer];
         [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationLeft];
         _dataChanged = YES;

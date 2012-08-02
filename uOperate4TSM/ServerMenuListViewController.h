@@ -14,12 +14,12 @@
 
 @interface ServerMenuListViewController : PullToRefreshUITableViewController<ServerListViewControllerDelegate> {
     UIViewController<UISplitViewControllerDelegate>  *_detailsViewController;
-    UISegmentedControl *_segmentedControl;
     BOOL _dataRefreshStarted;
     BOOL _dataChanged;
 }
 
 @property (nonatomic, strong) UIBarButtonItem *editButton;
 @property (nonatomic, strong) UIBarButtonItem *doneButton;
+@property (nonatomic, strong) UISegmentedControl *segmentedControl;
 
 @end

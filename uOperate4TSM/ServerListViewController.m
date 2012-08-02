@@ -23,7 +23,7 @@
 
         self.selectedItems = [[NSMutableArray alloc] initWithArray:selectedServers copyItems:YES];
         
-        [self fetchEntries];
+        [self refreshData];
     }
     return self;
 }
@@ -32,7 +32,7 @@
     return [self initWithSelectedServers:nil andStyle:style];
 }
 
-- (void)fetchEntries {
+- (void)refreshData {
     self.sourceItems = [[OperationsStore sharedStore] fetchServerList];
     [[self tableView] reloadData];
 }
@@ -60,9 +60,14 @@
 }
 
 - (void)endDialogWithBOOL:(BOOL)changed {
-    [[self view] endEditing:YES];
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(ServerListViewControllerDelegate)]) {
         [self.delegate serverlistViewController:self changedServerSelection:changed];
+    } else {
+        if (self.parentViewController) {
+            [self.parentViewController dismissModalViewControllerAnimated:YES];
+        } else {
+            [[self navigationController] popViewControllerAnimated:YES];
+        }
     }
 }
 
@@ -119,8 +124,8 @@
                                 atIndexPath:indexPath];
 }
 
-
 -(void)dealloc {
+//    XLog();
     self.delegate = nil;
 }
 
