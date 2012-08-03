@@ -85,12 +85,12 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    [[self navigationController] setToolbarHidden:NO];
+    [[self navigationController] setToolbarHidden:NO animated:YES];
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
-    [[self navigationController] setToolbarHidden:YES];
+    [[self navigationController] setToolbarHidden:YES animated:YES];
 }
 
 - (void)initToolbar {
@@ -179,7 +179,7 @@
     
     // for whatever reason it's not possible to show a modal controller with currentContext,
     // if we are in the master view of a SplitViewController presented portrait
-    if (UIInterfaceOrientationIsPortrait(self.interfaceOrientation)) {
+    if (UIInterfaceOrientationIsPortrait(self.interfaceOrientation) && Common.isIPad) {
         [self.navigationController pushViewController:serverController animated:YES];
     } else {
        UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
@@ -423,6 +423,7 @@
     
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
+//        self.n
         [[self navigationController] pushViewController:panelsMenuController animated:YES];
     } else {
         [self showPanel:nil];

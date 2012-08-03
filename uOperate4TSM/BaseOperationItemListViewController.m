@@ -196,14 +196,14 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    [[self navigationController] setToolbarHidden:NO];
+    [[self navigationController] setToolbarHidden:NO animated:YES];
 
     [self refreshData];
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
-    [[self navigationController] setToolbarHidden:YES];
+    [[self navigationController] setToolbarHidden:YES animated:YES];
 }
 
 - (void)viewDidLoad {
