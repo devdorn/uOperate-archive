@@ -39,12 +39,9 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    [[self navigationController] setToolbarHidden:NO animated:YES];
-}
-
-- (void)viewWillDisappear:(BOOL)animated {
-    [super viewWillDisappear:animated];
-    [[self navigationController] setToolbarHidden:YES animated:YES];
+    if (Common.isIPad) {
+        [[self navigationController] setToolbarHidden:NO animated:YES];
+    }
 }
 
 - (void)viewDidLoad {

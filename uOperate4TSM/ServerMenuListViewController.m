@@ -49,6 +49,7 @@
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
+    [[self navigationController] setToolbarHidden:NO animated:YES];
     [self refreshView];
 }
 
@@ -81,16 +82,6 @@
             [self showPanel:nil];
         }
     }
-}
-
-- (void)viewWillAppear:(BOOL)animated {
-    [super viewWillAppear:animated];
-    [[self navigationController] setToolbarHidden:NO animated:YES];
-}
-
-- (void)viewWillDisappear:(BOOL)animated {
-    [super viewWillDisappear:animated];
-    [[self navigationController] setToolbarHidden:YES animated:YES];
 }
 
 - (void)initToolbar {

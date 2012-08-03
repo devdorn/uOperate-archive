@@ -19,7 +19,6 @@
 @synthesize currentServer = _currentServer;
 
 - (id)initWithServer:(Server *)server andStyle:(UITableViewStyle)style {
-    XLog(@"%@", NSStringFromSelector(_cmd));    
     self = [super initWithStyle:style];
     if (self) {
         [self setCurrentServer:server];
@@ -27,6 +26,11 @@
         _panelNames = [[NSMutableArray alloc] initWithObjects:@"Operational Panel", @"Message Panel", @"Status Panel", nil];
     }
     return self;
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [[self navigationController] setToolbarHidden:YES animated:YES];
+    [super viewDidAppear:animated];
 }
 
 #pragma mark - TableView Delegate
