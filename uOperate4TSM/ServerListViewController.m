@@ -64,7 +64,7 @@
         [self.delegate serverlistViewController:self changedServerSelection:changed];
     } else {
         if (self.parentViewController) {
-            [self.parentViewController dismissModalViewControllerAnimated:YES];
+            [self.parentViewController dismissViewControllerAnimated:YES completion:NULL];
         } else {
             [[self navigationController] popViewControllerAnimated:YES];
         }
