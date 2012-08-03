@@ -176,19 +176,17 @@
                                                   initWithSelectedServers:self.sourceItems
                                                   andStyle:UITableViewStylePlain];
     serverController.delegate = self;
-        
-    // TODO: for whatever reason it's not possible to show a modal controller with currentContext,
+    
+    // for whatever reason it's not possible to show a modal controller with currentContext,
     // if we are in the master view of a SplitViewController presented portrait
-//    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
-//    [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
-//    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-    
-    //serverController.providesPresentationContextTransitionStyle
-    //self.definesPresentationContext
-    
-    //[self presentViewController:navController animated:YES completion:NULL];
-    
-    [self.navigationController pushViewController:serverController animated:YES];
+    if (UIInterfaceOrientationIsPortrait(self.interfaceOrientation)) {
+        [self.navigationController pushViewController:serverController animated:YES];
+    } else {
+       UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
+       [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
+       [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+       [self presentViewController:navController animated:YES completion:NULL];
+    }
 }
 
 - (void)initSegmentedControl {
