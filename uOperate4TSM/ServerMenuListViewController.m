@@ -31,10 +31,8 @@
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
     if (self) {
-        self.title = @"uOperate 4TSM";
-        self.navigationItem.title = @"TSM Server";
+        self.title = @"TSM Server";
         [[self tableView] setRowHeight:OperationItemCellHeight];
-        
     }
     return self;
 }
@@ -128,12 +126,12 @@
     
     // Right side
     // set Add Button
-    UIBarButtonItem *addButton = [[UIBarButtonItem alloc]
+    self.addButton = [[UIBarButtonItem alloc]
                                   initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
                                   target:self
                                   action:@selector(showAddServerDialog:)];
     
-    [[self navigationItem] setRightBarButtonItem:addButton];
+    [[self navigationItem] setRightBarButtonItem:self.addButton];
 }
 
 - (void)saveServerList{
@@ -151,7 +149,7 @@
     [self.tableView setEditing:NO animated:YES];
     if (_dataChanged) {
         [self saveServerList];
-        // TODO: if we use real network access to get the data, this must be solved in a other way!
+        // TODO: if we use real network access to get the data, this must be solved in another way!
         // little delay to get animations time to end .....
         [self performSelector: @selector(refreshData) withObject:nil afterDelay: 0.3f];
         [self performSelector: @selector(refreshView) withObject:nil afterDelay: 0.5f];
@@ -164,7 +162,7 @@
 
 - (void)showSettings:(id)sender {
     SettingsListViewController *settingsController = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
-
+    
     UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:settingsController];
     
     [navController setModalPresentationStyle:UIModalPresentationFormSheet];
@@ -174,20 +172,23 @@
 }
 
 - (void)showAddServerDialog:(id)sender {
-    ServerListViewController *serverController = [[ServerListViewController alloc] initWithSelectedServers:self.sourceItems andStyle:UITableViewStylePlain];
+    ServerListViewController *serverController = [[ServerListViewController alloc]
+                                                  initWithSelectedServers:self.sourceItems
+                                                  andStyle:UITableViewStylePlain];
     serverController.delegate = self;
-
-    //    [self.navigationController pushViewController:serverController animated:YES];
-
+        
     // TODO: for whatever reason it's not possible to show a modal controller with currentContext,
     // if we are in the master view of a SplitViewController presented portrait
-    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
-        
-    [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
-    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-        
-    [self presentViewController:navController animated:YES completion:NULL];
+//    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
+//    [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
+//    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
     
+    //serverController.providesPresentationContextTransitionStyle
+    //self.definesPresentationContext
+    
+    //[self presentViewController:navController animated:YES completion:NULL];
+    
+    [self.navigationController pushViewController:serverController animated:YES];
 }
 
 - (void)initSegmentedControl {
@@ -345,7 +346,7 @@
 #pragma mark - ServerListViewControllerDelegate
 - (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
     if ([self.presentedViewController isEqual:serverListViewController.navigationController]) {
-        [self dismissModalViewControllerAnimated:YES];
+        [self dismissViewControllerAnimated:YES completion:NULL];
     } else {
         [serverListViewController.navigationController popViewControllerAnimated:YES];
     }

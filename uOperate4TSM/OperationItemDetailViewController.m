@@ -55,7 +55,7 @@
 
 - (void)done:(id)sender {
     [[self presentingViewController]dismissViewControllerAnimated:YES                                                       
-                                                       completion:nil];
+                                                       completion:NULL];
 }
 
 @end

@@ -239,7 +239,7 @@
                           permittedArrowDirections:UIPopoverArrowDirectionAny 
                                           animated:YES];
     } else {
-        [self presentViewController:navController animated:YES completion:nil];
+        [self presentViewController:navController animated:YES completion:NULL];
     }
     
 }
