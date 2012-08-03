@@ -16,6 +16,12 @@
 - (void)hideInputValidationVisualisation;
 @end
 
+@interface UITextField (KeyedUITextField)
+//- (void)setKey:(NSString *)key;
+//- (NSString *)key;
+@property (nonatomic, copy) NSString *key;
+@end
+
 @interface UIApplication (NetworkActivityIndicator)
 - (void)pushNetworkActivity;
 - (void)popNetworkActivity;

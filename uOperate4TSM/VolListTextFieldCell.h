@@ -10,12 +10,11 @@
 #import "BaseFormFieldCell.h"
 #import "FormFieldCellDelegate.h"
 
-@class KeyedTextField;
 
 @interface VolListTextFieldCell : BaseFormFieldCell
 
 @property (nonatomic, weak) IBOutlet UILabel *label;
-@property (nonatomic, weak) IBOutlet KeyedTextField *textField;
+@property (nonatomic, weak) IBOutlet UITextField *textField;
 @property (nonatomic, weak) IBOutlet UILabel *formatDescription;
 
 @end

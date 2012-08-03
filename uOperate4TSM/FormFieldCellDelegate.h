@@ -8,7 +8,6 @@
 
 #import <Foundation/Foundation.h>
 
-@class KeyedTextField;
 @class BaseFormFieldCell;
 
 @protocol FormFieldCellDelegate <NSObject>

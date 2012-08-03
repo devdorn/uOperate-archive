@@ -8,6 +8,7 @@
 
 #import "GlobalCategories.h"
 #import <QuartzCore/QuartzCore.h>
+#import <objc/runtime.h>
 
 #pragma mark - UINavigationController (DelegateAutomaticDismissKeyboard)
 @implementation UINavigationController (DelegateAutomaticDismissKeyboard)
@@ -40,6 +41,25 @@
     self.leftView = nil;
 }
 
+@end
+
+#pragma mark - UITextField (KeyedUITextField)
+
+//http://developer.apple.com/library/ios/#documentation/cocoa/conceptual/objectivec/Chapters/ocAssociativeReferences.html
+//http://inchoo.net/mobile-development/iphone-development/how-to-add-a-property-via-class-category/
+
+NSString * const kKeyedUITextFieldKey = @"KeyedUITextFieldKey";
+
+@implementation UITextField (KeyedUITextField)
+@dynamic key;
+
+- (void)setKey:(NSString *)key {
+    objc_setAssociatedObject(self, (__bridge const void *)(kKeyedUITextFieldKey), key, OBJC_ASSOCIATION_ASSIGN);
+}
+
+- (NSString *)key {
+    return objc_getAssociatedObject(self, (__bridge const void *)(kKeyedUITextFieldKey));
+}
 @end
 
 #pragma mark - UIApplication (NetworkActivityIndicator)

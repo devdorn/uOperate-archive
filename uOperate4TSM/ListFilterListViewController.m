@@ -9,7 +9,6 @@
 #import "ListFilterListViewController.h"
 #import "ListFilterProperty.h"
 #import "BaseFormFieldCell.h"
-#import "KeyedTextField.h"
 
 @implementation ListFilterListViewController
 
@@ -126,7 +125,7 @@
 
 
 #pragma mark - FormField Delegate
-- (void)saveTextInputFromTextField:(KeyedTextField *)textField {
+- (void)saveTextInputFromTextField:(UITextField *)textField {
     ListFilterProperty *listFilterProperty;
     for (ListFilterProperty *property in self.sourceItems) {
         if ([property.name isEqualToString:textField.key]) {
@@ -147,7 +146,7 @@
 }
 
 - (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
-    KeyedTextField *textField = baseFormFieldCell.textField;
+    UITextField *textField = baseFormFieldCell.textField;
     [self saveTextInputFromTextField:textField];
     
     return YES;
@@ -177,7 +176,7 @@
             cell.textLabel.text = listFilterProperty.title;
             
         } else {
-            KeyedTextField *textField;
+            UITextField *textField;
             NSInteger tag = 150471;
             BaseFormFieldCell *formFieldCell = [tableView dequeueReusableCellWithIdentifier:filterCellWithTextFieldIdentifier];
             if (!formFieldCell) {
@@ -196,7 +195,7 @@
                 formFieldCell.label.text = listFilterProperty.title;
                 
             } else {
-                textField = (KeyedTextField *)[cell viewWithTag:tag];
+                textField = (UITextField *)[cell viewWithTag:tag];
             }
             
             if (listFilterProperty.filterValue) {

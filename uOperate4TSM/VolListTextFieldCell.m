@@ -7,7 +7,6 @@
 //
 
 #import "VolListTextFieldCell.h"
-#import "KeyedTextField.h"
 
 @implementation VolListTextFieldCell
 @synthesize formatDescription;
