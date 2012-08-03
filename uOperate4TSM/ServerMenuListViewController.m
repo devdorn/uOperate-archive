@@ -44,7 +44,7 @@
     
     UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
-
+    
     [self initToolbar];
     [self refreshData];
 }
@@ -86,13 +86,13 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    [[self navigationController] setToolbarHidden:NO];
     [super viewWillAppear:animated];
+    [[self navigationController] setToolbarHidden:NO];
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
-    [[self navigationController] setToolbarHidden:YES];
     [super viewWillDisappear:animated];
+    [[self navigationController] setToolbarHidden:YES];
 }
 
 - (void)initToolbar {
@@ -125,14 +125,14 @@
     } else {
         self.navigationItem.leftBarButtonItem = nil;
     }
-
+    
     // Right side
     // set Add Button
-    UIBarButtonItem *addButton = [[UIBarButtonItem alloc] 
+    UIBarButtonItem *addButton = [[UIBarButtonItem alloc]
                                   initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
                                   target:self
                                   action:@selector(showAddServerDialog:)];
-
+    
     [[self navigationItem] setRightBarButtonItem:addButton];
 }
 
@@ -177,15 +177,16 @@
     ServerListViewController *serverController = [[ServerListViewController alloc] initWithSelectedServers:self.sourceItems andStyle:UITableViewStylePlain];
     serverController.delegate = self;
 
-    // for whatever reason it's not possible to show a modal controller with currentContext, if we are self modal presented
-        [self.navigationController pushViewController:serverController animated:YES];
+    //    [self.navigationController pushViewController:serverController animated:YES];
 
-//        UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
-//        
-//        [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
-//        [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-//        
-//        [self presentViewController:navController animated:YES completion:NULL];
+    // TODO: for whatever reason it's not possible to show a modal controller with currentContext,
+    // if we are in the master view of a SplitViewController presented portrait
+    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
+        
+    [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
+    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+        
+    [self presentViewController:navController animated:YES completion:NULL];
     
 }
 
@@ -343,7 +344,7 @@
 
 #pragma mark - ServerListViewControllerDelegate
 - (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
-    if (self.modalViewController == serverListViewController) {
+    if ([self.presentedViewController isEqual:serverListViewController.navigationController]) {
         [self dismissModalViewControllerAnimated:YES];
     } else {
         [serverListViewController.navigationController popViewControllerAnimated:YES];
