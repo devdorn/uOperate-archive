@@ -30,15 +30,15 @@
 -(void)loadView {
     [super loadView];
 
-    LabelValueView *lableView = [[LabelValueView alloc] 
+    LabelValueView *labelView = [[LabelValueView alloc]
                                  initWithLabelAndValueCollection:[_detailObject labelValueListFromObject] 
                                  andFrame:self.view.frame];
-    
+
     _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)];
-    _scrollView.contentSize =  lableView.contentSize;
+    _scrollView.contentSize =  labelView.contentSize;
     _scrollView.backgroundColor = [UIColor whiteColor];
     _scrollView.contentInset = UIEdgeInsetsMake(0, 0, DEFAULT_MARGIN_BOTTOM, 0);
-    [_scrollView addSubview:lableView];
+    [_scrollView addSubview:labelView];
     
     [self setView:_scrollView]; 
     

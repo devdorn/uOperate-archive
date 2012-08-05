@@ -23,8 +23,7 @@
         CGFloat verticalSpace = 5.0;
 
         CGFloat currentX = DEFAULT_MARGIN_RIGHT;
-        // for whatever Reason, iPhone has 20.0 pixel more space on top!
-        CGFloat currentY = ((Common.isIPad) ? DEFAULT_MARGIN_TOP : 0.0f);
+        CGFloat currentY = DEFAULT_MARGIN_TOP;
         
         CGFloat maxWidth = 0.0;
 
