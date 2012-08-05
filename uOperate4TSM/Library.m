@@ -35,6 +35,7 @@
 @synthesize WWNNumber = _WWNNumber;
 @synthesize resetDrives = _resetDrives;
 
+
 - (OperationItemType)operationItemType {
     return OperationItemTypeLibrary;
 }
@@ -130,6 +131,8 @@
         // NO Audit for these types
         [OperationItemActionsReader hideOperationItemActions:result withValues:[NSArray arrayWithObject:@"AUDIT LIBrary"] forKey:@"name"];
     }
+    
+    
     // TODO: check processes for current operationItem(s)
     
 

@@ -9,6 +9,8 @@
 #import <Foundation/Foundation.h>
 #import "OperationItem.h"
 
+@class OperationItemAction;
+
 @interface OperationItemActionsReader : NSObject {
     OperationItemType _type;
     NSArray *_operationItems;
@@ -24,5 +26,7 @@
 
 - (id)initWithOperationItemType:(OperationItemType)type andOperationItems:(NSArray *)operationItems;
 - (NSArray *)operationItemActionsForSoftwareVersion:(NSString *)version;
+
+- (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray;
 
 @end

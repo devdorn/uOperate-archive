@@ -11,6 +11,7 @@
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterComplexValue.h"
+#import "Library.h"
 
 #define kYes @"Yes"
 #define kNo @"No"
@@ -61,12 +62,21 @@
 }
 
 
+- (BOOL)shouldInsertBulk {
+    Library *currentLibray = [self.operationItemActionParameter.operationItems objectAtIndex:0];
+    return [currentLibray.libraryType isEqualToString:@"SCSI"];
+}
+
 - (NSArray *)additionalDataSourceItems {
-    return [NSArray arrayWithObjects:
+    NSMutableArray *result = [NSMutableArray arrayWithObjects:
             [self preparedOperationItemActionValueWithContent:kYes],
-            [self preparedOperationItemActionValueWithContent:kNo],
-            [self preparedOperationItemActionValueWithContent:kBulk],
-            nil];
+            [self preparedOperationItemActionValueWithContent:kNo], nil];
+    
+    if ([self shouldInsertBulk]) {
+        [result addObject:[self preparedOperationItemActionValueWithContent:kBulk]];
+    }
+    
+    return result;
 }
 
 - (void)setCurrentValueWithPossibleValue:(OperationItemActionParameterValue *)possibleValue {

@@ -118,9 +118,14 @@
                     section1 = [[NSMutableArray alloc] init];
                     [sectionAwareValues addObject:section1];
                 }
-                [section1 addObject:paramVal.content];
+                if (!paramVal.isHidden) {
+                    [section1 addObject:paramVal.content];
+                }
+                
             } else {
-                [section0 addObject:paramVal];
+                if (!paramVal.isHidden) {
+                    [section0 addObject:paramVal];
+                }
             }
         } else {
             [section0 addObject:val];

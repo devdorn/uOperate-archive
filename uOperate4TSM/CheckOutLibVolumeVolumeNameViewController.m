@@ -7,8 +7,6 @@
 //
 
 #import "CheckOutLibVolumeVolumeNameViewController.h"
-#import "OperationItemAction.h"
-#import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
@@ -31,8 +29,7 @@
     self.selectedItems = selectedItems;
     self.libraryVolumesSelectionMode = libraryVolumesSelectionMode;
     
-    // HOOOOO!!
-    Library *currentLibray = [self.operationItemActionParameter.operationItemActionParameterGroup.operationItemAction.operationItems objectAtIndex:0];
+    Library *currentLibray = [self.operationItemActionParameter.operationItems objectAtIndex:0];
 
     LibraryVolumeListViewController *libvolController = [[LibraryVolumeListViewController alloc] initWithLibrary:currentLibray selectionMode:self.libraryVolumesSelectionMode andPreSelectedLibraryVolumes:self.selectedItems];
 

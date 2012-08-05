@@ -507,6 +507,9 @@
     return nil;
 }
 
+- (NSArray *)operationItems {
+    return self.operationItemActionParameterGroup.operationItemAction.operationItems;
+}
 
 #pragma mark -
 

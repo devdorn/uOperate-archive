@@ -66,19 +66,19 @@
 				<string>Volumes</string>
                 <key>Parameters</key>
                 <array>
-                    <dict>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>Name</key>
-                        <string>volume_name</string>
-                    </dict>
-                    <dict>
+                     <dict>
                         <key>Name</key>
                         <string>SEARCH</string>
                         <key>Type</key>
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
                         <string>CheckInLibVolumeSearchViewController</string>
+                    </dict>
+                    <dict>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Name</key>
+                        <string>volume_name</string>
                     </dict>
                 </array>
             </dict>

@@ -53,6 +53,10 @@
 }
 
 
+- (NSMutableArray *)visibleParameters {
+   return [[self.parameters filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]] mutableCopy];
+}
+
 //#pragma mark -
 //
 //- (BOOL)isEqual:(id)object {

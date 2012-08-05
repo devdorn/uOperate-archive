@@ -85,11 +85,12 @@
 }
 
 - (OperationItemActionParameter *)operationItemActionParameterAtIndexPath:(NSIndexPath *)indexPath {
-    return [[[self.parameterGroups objectAtIndex:indexPath.section] parameters] objectAtIndex:indexPath.row];
+    return [[[self.parameterGroups objectAtIndex:indexPath.section] visibleParameters] objectAtIndex:indexPath.row];
 }
 
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index {
-    return [[[self.parameterGroups objectAtIndex:index] parameters] count];
+//    NSUInteger result = 0;
+    return [[[self.parameterGroups objectAtIndex:index] visibleParameters] count];
 }
 
 - (OperationItemActionParameter *)operationItemActionParameterForName:(NSString *)name {
@@ -106,28 +107,25 @@
 - (void)saveChoosenParameterValuesAsUserDefault {
     for (OperationItemActionParameterGroup *group in self.parameterGroups) {
 //        XLog(@"Action = %@", group.operationItemAction.title);
-        for (OperationItemActionParameter *param in group.parameters) {
+        for (OperationItemActionParameter *param in group.visibleParameters) {
 //            XLog(@"Group = %@", param.operationItemActionParameterGroup.title);
             [param saveAsUserDefault];
         }
     }
-//    XLog(@"Pointer Test self.operationItems.count = %d", self.operationItems.count);
 }
 
-//#pragma mark -
-//
-//- (BOOL)isEqual:(id)object {
-//    if (![object isKindOfClass:[OperationItemAction class]]) {
-//        return NO;
-//    }
-//    // TODO!!!
-//    return YES;
-//    
-//    //    BOOL result = [self.name isEqualToString:val.name];
-//    //    result &= [self.title isEqual:val.title];
-//    //    
-//    //    return result;
-//    
-//}
+- (NSMutableArray *)parameterGroups {
+// only groups with at least one visible parameter
+    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        OperationItemActionParameterGroup *group = evaluatedObject;
+        if (group.visibleParameters.count > 0) {
+            return YES;
+        }
+        
+        return NO;
+    }];
+    
+    return [[_parameterGroups filteredArrayUsingPredicate:predicate] mutableCopy];
+}
 
 @end

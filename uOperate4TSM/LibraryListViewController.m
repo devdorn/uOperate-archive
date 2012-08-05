@@ -65,17 +65,29 @@
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-//    XLog(@"%@", NSStringFromSelector(_cmd));    
+//    XLog();
+    
+    if (!operationItemAction) {
+        return;
+    }
 
-    if (operationItemAction) {
-//        XLog(@"Check, and maybe change Values of dependent Parameters from Action: %@", [operationItemAction name]);
+//     XLog(@"Check, and maybe change Values of dependent Parameters from Action: %@", [operationItemAction name]);
+
+    // ### checkin libvolume ###
+    if ([operationItemAction.name isEqualToString:@"CHECKIn LIBVolume"]) {
+        NSString *currentSearchValue = nil;
+        OperationItemActionParameter *searchParameter =  [operationItemAction operationItemActionParameterForName:@"SEARCH"];
+        currentSearchValue = searchParameter.parameterValue.operationItemActionParameterValue.content;
         
-        // DUMMY!
-//        OperationItemActionParameter *paramCheckLabel = [operationItemAction operationItemActionParameterForName:@"CHECKLabel"];
-//        if ([paramCheckLabel.parameterValue.content isEqual:@"Barcode"]) {
-//            OperationItemActionParameter *paramMAXProcess = [operationItemAction operationItemActionParameterForName:@"MAXProcess"];    
-//            paramMAXProcess.parameterValue.content = [NSNumber numberWithInt:150471];
-//        }
+        // ## volume_name only if SEARCH=No/not set
+        OperationItemActionParameter *volumeNameParameter =  [operationItemAction operationItemActionParameterForName:@"volume_name"];
+
+        if (currentSearchValue && ![currentSearchValue isEqualToString:@"No"]) {
+            volumeNameParameter.parameterValue = nil;
+            volumeNameParameter.hidden = YES;
+        } else {
+            volumeNameParameter.hidden = NO;
+        }
     }
 }
 
