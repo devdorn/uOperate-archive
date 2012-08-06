@@ -7,10 +7,6 @@
 //
 
 #import "BaseOperationItemTests.h"
-#import "OperationItemActionParametersViewController.h"
 
 @interface LibraryActionTests : BaseOperationItemTests
-
-@property (nonatomic, strong) OperationItemActionParametersViewController *operationItemActionParametersViewController;
-
 @end

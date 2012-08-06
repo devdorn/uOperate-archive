@@ -45,7 +45,9 @@
 #pragma mark - Tests
 
 - (void)testCheckInLibVolume_SEARCH_Bulk_LibraryType_SCSI {
-    [self setUpOperationItemsViewController];
+    if (!self.operationItemsViewController) {
+        [self setUpOperationItemsViewController];
+    }
     
     // SCSI Library
     NSMutableArray *operationItems = [[NSMutableArray alloc] init];
@@ -68,14 +70,13 @@
     OperationItemActionParameterValue *value = [searchParameter operationItemActionValueWithContent:@"Bulk"];
     searchParameter.parameterValue.operationItemActionParameterValue = value;
     
-    // create the parameter controller
-    self.operationItemActionParametersViewController = [[OperationItemActionParametersViewController alloc] initWithOperationItemAction:operationItemAction];
-
 
     // let the operation item controller process on the changes
-    [self.operationItemsViewController operationItemActionParametersViewController:self.operationItemActionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction];
-    
-    STAssertTrue ([value.content isEqualToString:@"Bulk"] , @"SEARCH value should be Bulk > '%@'", value.content);
+    [self.operationItemsViewController operationItemActionParametersViewController:nil
+                        evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction];
+
+    BOOL conditionToBeTrue = [value.content isEqualToString:@"Bulk"];
+    STAssertTrue (conditionToBeTrue , @"SEARCH value should be Bulk > '%@'", value.content);
     
     // ## BLACK
     // Get action
@@ -86,12 +87,56 @@
     
     // test condition library type
     library.libraryType = @"ACSLS";
-    [self.operationItemsViewController operationItemActionParametersViewController:self.operationItemActionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction];
+    [self.operationItemsViewController operationItemActionParametersViewController:nil
+                        evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction];
 
     searchParameter =  [operationItemAction operationItemActionParameterForName:@"SEARCH"];
     OperationItemActionParameterValue *value2 = searchParameter.parameterValue.operationItemActionParameterValue;
     
-    STAssertTrue((value2.content == nil), @"SEARCH value should be nil > '%@'", value2.content);
+    conditionToBeTrue = (value2.content == nil);
+    STAssertTrue(conditionToBeTrue, @"SEARCH value should be nil > '%@'", value2.content);
 }
+
+- (void)testCheckInLibVolume_Volume_Name_SEARCH_Dependency {
+    // parameter volumen_name shopuld only visible if SEARCH = NO / SEARCH = not set
+    if (!self.operationItemsViewController) {
+        [self setUpOperationItemsViewController];
+    }
+    self.operationItemsViewController.currentActions = [self setUpActionsWithOperationItems:[self setUpOperationItems]];
+    
+    // ## WHITE
+    
+    // Get action
+    OperationItemAction *operationItemAction = [self operationItemActionForName:@"CHECKIn LIBVolume"];
+    
+    // Get parameter
+    OperationItemActionParameter *searchParameter =  [operationItemAction operationItemActionParameterForName:@"SEARCH"];
+
+    // Set search parameter to value "No"
+    searchParameter.parameterValue.operationItemActionParameterValue = [searchParameter operationItemActionValueWithContent:@"No"];
+    
+    [self.operationItemsViewController operationItemActionParametersViewController:nil
+                        evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction];
+    
+    // volume_name should be visible
+    OperationItemActionParameter *volumeName = [operationItemAction operationItemActionParameterForName:@"volume_name"];
+    
+    BOOL conditionToBeTrue = !volumeName.isHidden;
+    STAssertTrue(conditionToBeTrue, @"volume_name should be visible > '%@'", [Common localizedBoolean:conditionToBeTrue]);
+    
+    // ## Black
+    // Set search parameter to value "Yes"
+    searchParameter.parameterValue.operationItemActionParameterValue = [searchParameter operationItemActionValueWithContent:@"Yes"];
+    
+    [self.operationItemsViewController operationItemActionParametersViewController:nil
+                        evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction];
+    
+    // volume_name should not be visible
+    volumeName = [operationItemAction operationItemActionParameterForName:@"volume_name"];
+    
+    conditionToBeTrue = volumeName.isHidden;
+    STAssertTrue(conditionToBeTrue, @"volume_name should not be visible > '%@'", [Common localizedBoolean:conditionToBeTrue]);
+}
+
 
 @end
