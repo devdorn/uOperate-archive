@@ -5,4 +5,8 @@
 #ifdef __OBJC__
     #import <UIKit/UIKit.h>
     #import <Foundation/Foundation.h>
+    #import "Enumerations.h"
+    #import "Common.h"
+    #import "Constants.h"
+    #import "GlobalCategories.h"
 #endif
