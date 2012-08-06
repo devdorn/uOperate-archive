@@ -27,7 +27,6 @@
 
 @property (nonatomic, weak) OperationItemActionParameterGroup *operationItemActionParameterGroup;
 
-// to indicate custom controls?
 @property (nonatomic) NSString *type;
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, copy) NSString *information;
@@ -48,8 +47,6 @@
 @property (nonatomic, copy) NSString *keyForUserDefaults;
 @property (nonatomic, readonly) NSArray *operationItems;
 
-//- (NSString *)keyForCurrentParameter;
-
 - (void)clearValues;
 - (NSString *)executionCommand;
 
@@ -61,8 +58,11 @@
 
 - (NSString *)generateKeyForCurrentParameterWithAction:(OperationItemAction *)action 
                                       andOperationItem:(OperationItem *)operationItem;
+
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;
+- (OperationItemActionParameterValue *)operationItemActionValueWithContent:(NSString *)content;
+
 - (OperationItemActionParameter *)operationItemActionParameterWithValue:(OperationItemActionParameter *)param;
 - (void)cleanNilValuesForParameter:(OperationItemActionParameter *)parameter;
 

@@ -57,11 +57,6 @@
     return NO;
 }
 
-- (OperationItemActionParameterValue *)preparedOperationItemActionValueWithContent:(NSString *)content {
-    return [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:content andOperationItemActionParameter:self.operationItemActionParameter];
-}
-
-
 - (BOOL)shouldInsertBulk {
     Library *currentLibray = [self.operationItemActionParameter.operationItems objectAtIndex:0];
     return [currentLibray.libraryType isEqualToString:@"SCSI"];
@@ -69,11 +64,12 @@
 
 - (NSArray *)additionalDataSourceItems {
     NSMutableArray *result = [NSMutableArray arrayWithObjects:
-            [self preparedOperationItemActionValueWithContent:kYes],
-            [self preparedOperationItemActionValueWithContent:kNo], nil];
+                              [self.operationItemActionParameter operationItemActionValueWithContent:kYes],
+                              [self.operationItemActionParameter operationItemActionValueWithContent:kNo],
+                              nil];
     
     if ([self shouldInsertBulk]) {
-        [result addObject:[self preparedOperationItemActionValueWithContent:kBulk]];
+        [result addObject:[self.operationItemActionParameter operationItemActionValueWithContent:kBulk]];
     }
     
     return result;

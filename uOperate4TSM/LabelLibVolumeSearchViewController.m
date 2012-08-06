@@ -118,14 +118,10 @@
     return NO;
 }
 
-- (OperationItemActionParameterValue *)preparedOperationItemActionValueWithContent:(NSString *)content {
-    return [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:content andOperationItemActionParameter:self.operationItemActionParameter];
-}
-
 - (NSArray *)additionalDataSourceItems {
     return [NSArray arrayWithObjects:
-            [self preparedOperationItemActionValueWithContent:kYes],
-            [self preparedOperationItemActionValueWithContent:kBulk],
+            [self.operationItemActionParameter operationItemActionValueWithContent:kYes],
+            [self.operationItemActionParameter operationItemActionValueWithContent:kBulk],
             nil];
 }
 

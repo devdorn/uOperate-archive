@@ -340,7 +340,7 @@
 }
 
 
-- (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray{
++ (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray{
     OperationItemAction *result;
     
     NSArray *foundArray = [sourceArray filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"name==[cd] %@", operationItemActionName]];

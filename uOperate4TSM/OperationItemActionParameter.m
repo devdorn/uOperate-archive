@@ -507,6 +507,23 @@
     return nil;
 }
 
+- (OperationItemActionParameterValue *)operationItemActionValueWithContent:(NSString *)content {
+    OperationItemActionParameterValue *result;
+    // if found in possible Values, use this, else create one
+    for (OperationItemActionParameterValue *val in self.possibleValues) {
+        if ([val.content isEqualToString:content]) {
+            result = val;
+        }
+    }
+    
+    if (!result) {
+        result = [[OperationItemActionParameterValue alloc] initWithType:self.type content:content andOperationItemActionParameter:self];
+    }
+
+    return result;
+}
+
+
 - (NSArray *)operationItems {
     return self.operationItemActionParameterGroup.operationItemAction.operationItems;
 }

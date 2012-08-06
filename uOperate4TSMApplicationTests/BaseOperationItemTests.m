@@ -7,8 +7,7 @@
 //
 
 #import "BaseOperationItemTests.h"
-#import "LibraryListViewController.h"
-#import "Library.h"
+#import "OperationItemActionsReader.h"
 
 @implementation BaseOperationItemTests
 
@@ -36,6 +35,12 @@
 - (BaseOperationItemListViewController *)setUpOperationItemsViewController {
     return nil;
 }
+
+- (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName {
+    return [OperationItemActionsReader operationItemActionForName:operationItemActionName
+                                                          inArray:self.operationItemsViewController.currentActions];
+}
+
 
 - (void)testAppDelegate {
     STAssertNotNil(_appDelegate, @"Cannot find the application delegate");

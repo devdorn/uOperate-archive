@@ -21,6 +21,7 @@
 - (Server *)setUpServerWithVersion:(NSString *)version;
 - (NSArray *)setUpActionsWithOperationItems:(NSArray *)operationItems;
 - (NSArray *)setUpOperationItems;
+- (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName;
 - (BaseOperationItemListViewController *)setUpOperationItemsViewController;
 
 @end

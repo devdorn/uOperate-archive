@@ -79,6 +79,13 @@
         OperationItemActionParameter *searchParameter =  [operationItemAction operationItemActionParameterForName:@"SEARCH"];
         currentSearchValue = searchParameter.parameterValue.operationItemActionParameterValue.content;
         
+        // Library type handling at this point only for better testability ("should" never be possible to get bulk for none SCSI Libraries)
+        if ([currentSearchValue isEqualToString:@"Bulk"]
+            && ![((Library *)[operationItemAction.operationItems objectAtIndex:0]).libraryType isEqualToString:@"SCSI"]) {
+            searchParameter.parameterValue = nil;
+            currentSearchValue = nil;
+        }
+        
         // ## volume_name only if SEARCH=No/not set
         OperationItemActionParameter *volumeNameParameter =  [operationItemAction operationItemActionParameterForName:@"volume_name"];
 

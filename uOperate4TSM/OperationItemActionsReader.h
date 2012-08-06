@@ -24,9 +24,11 @@
 
 + (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
 
++ (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray;
+
 - (id)initWithOperationItemType:(OperationItemType)type andOperationItems:(NSArray *)operationItems;
 - (NSArray *)operationItemActionsForSoftwareVersion:(NSString *)version;
 
-- (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray;
+
 
 @end
