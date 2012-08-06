@@ -26,6 +26,7 @@
     self.operationItems = [[NSMutableArray alloc] init];
     Library *library = [[Library alloc] init];
     library.libraryName = @"Test";
+    // default SCSI used for many tests. DON'T change!
     library.libraryType = @"SCSI";
     [self.operationItems addObject:library];
     
@@ -49,14 +50,7 @@
         [self setUpOperationItemsViewController];
     }
     
-    // SCSI Library
-    NSMutableArray *operationItems = [[NSMutableArray alloc] init];
-    Library *library = [[Library alloc] init];
-    library.libraryName = @"Test";
-    library.libraryType = @"SCSI";
-    [operationItems addObject:library];
-    
-    self.operationItemsViewController.currentActions = [self setUpActionsWithOperationItems:operationItems];
+    self.operationItemsViewController.currentActions = [self setUpActionsWithOperationItems:[self setUpOperationItems]];
     
     // ## WHITE
     
@@ -86,7 +80,7 @@
     searchParameter =  [operationItemAction operationItemActionParameterForName:@"SEARCH"];
     
     // test condition library type
-    library.libraryType = @"ACSLS";
+    self.library.libraryType = @"ACSLS";
     [self.operationItemsViewController operationItemActionParametersViewController:nil
                         evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction];
 
@@ -103,7 +97,7 @@
         [self setUpOperationItemsViewController];
     }
     self.operationItemsViewController.currentActions = [self setUpActionsWithOperationItems:[self setUpOperationItems]];
-    
+
     // ## WHITE
     
     // Get action
@@ -121,7 +115,7 @@
     // volume_name should be visible
     OperationItemActionParameter *volumeName = [operationItemAction operationItemActionParameterForName:@"volume_name"];
     
-    BOOL conditionToBeTrue = !volumeName.isHidden;
+    BOOL conditionToBeTrue = volumeName && !volumeName.isHidden;
     STAssertTrue(conditionToBeTrue, @"volume_name should be visible > '%@'", [Common localizedBoolean:conditionToBeTrue]);
     
     // ## Black
@@ -134,8 +128,46 @@
     // volume_name should not be visible
     volumeName = [operationItemAction operationItemActionParameterForName:@"volume_name"];
     
-    conditionToBeTrue = volumeName.isHidden;
+    conditionToBeTrue = volumeName && volumeName.isHidden;
     STAssertTrue(conditionToBeTrue, @"volume_name should not be visible > '%@'", [Common localizedBoolean:conditionToBeTrue]);
+}
+
+- (void)testCheckInLibVolume_Status_Cleaner_LibraryType_SCSI {
+    [self setUpOperationItems];
+    
+    // TODO: Action not found!!
+ 
+    // ## WHITE
+    self.operationItemsViewController.currentActions = [self setUpActionsWithOperationItems:self.operationItems];
+    
+    // Get action
+    OperationItemAction *operationItemAction = [self operationItemActionForName:@"CHECKIn LIBVolume"];
+    
+    // Get parameter
+    OperationItemActionParameter *statusParam = [operationItemAction operationItemActionParameterForName:@"STATus"];
+
+    // Get value
+    OperationItemActionParameterValue *value = [statusParam operationItemActionValueWithContent:@"CLEaner"];
+    
+    BOOL conditionToBeTrue = value && !value.isHidden;
+    STAssertTrue(conditionToBeTrue, @"CLEaner should be visible > '%@'", [Common localizedBoolean:conditionToBeTrue]);
+    
+    // ## BLACK
+    [self setUpOperationItems];
+    self.library.libraryType = @"ACSLS";
+    self.operationItemsViewController.currentActions = [self setUpActionsWithOperationItems:self.operationItems];
+    
+    // Get action
+    operationItemAction = [self operationItemActionForName:@"CHECKIn LIBVolume"];
+    
+    // Get parameter
+    statusParam = [operationItemAction operationItemActionParameterForName:@"STATus"];
+    
+    // Get value
+    value = [statusParam operationItemActionValueWithContent:@"CLEaner"];
+    
+    conditionToBeTrue = value && !value.isHidden;
+    STAssertTrue(conditionToBeTrue, @"CLEaner should not be visible > '%@'", [Common localizedBoolean:conditionToBeTrue]);
 }
 
 

@@ -128,14 +128,20 @@
         || [Common string:currentItem.libraryType isEqualToString:@"349X"]
         || [Common string:currentItem.libraryType isEqualToString:@"ACSLS"])) {
 
-        // NO Audit for these types
+        // NO Audit for types other than these
         [OperationItemActionsReader hideOperationItemActions:result withValues:[NSArray arrayWithObject:@"AUDIT LIBrary"] forKey:@"name"];
     }
-    
+
+    // ### CHECKIn LIBVolume ###
+    // remove parameters if library not type SCSI
+    if (![Common string:currentItem.libraryType isEqualToString:@"SCSI"]) {
+       OperationItemAction *checkinLibVolAction = [OperationItemActionsReader operationItemActionForName:@"CHECKIn LIBVolume" inArray:result];
+       OperationItemActionParameter *statusParam = [checkinLibVolAction operationItemActionParameterForName:@"STATus"];
+        [statusParam operationItemActionValueWithContent:@"CLEaner" isVisible:NO];
+    }
     
     // TODO: check processes for current operationItem(s)
     
-
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
     return result;

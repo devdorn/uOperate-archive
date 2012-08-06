@@ -80,6 +80,7 @@
         currentSearchValue = searchParameter.parameterValue.operationItemActionParameterValue.content;
         
         // Library type handling at this point only for better testability ("should" never be possible to get bulk for none SCSI Libraries)
+        // and in this case we don't have pre-defined values, so the type check isn't done on creation of the actions (operationItemActionsForOperationItems...)
         if ([currentSearchValue isEqualToString:@"Bulk"]
             && ![((Library *)[operationItemAction.operationItems objectAtIndex:0]).libraryType isEqualToString:@"SCSI"]) {
             searchParameter.parameterValue = nil;

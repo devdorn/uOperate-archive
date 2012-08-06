@@ -513,16 +513,23 @@
     for (OperationItemActionParameterValue *val in self.possibleValues) {
         if ([val.content isEqualToString:content]) {
             result = val;
+            break;
         }
     }
     
     if (!result) {
-        result = [[OperationItemActionParameterValue alloc] initWithType:self.type content:content andOperationItemActionParameter:self];
+        result = [[OperationItemActionParameterValue alloc] initWithType:self.type
+                                                                 content:content
+                                         andOperationItemActionParameter:self];
     }
 
     return result;
 }
 
+- (void)operationItemActionValueWithContent:(NSString *)content isVisible:(BOOL)isVisible {
+    OperationItemActionParameterValue *value = [self operationItemActionValueWithContent:content];
+    value.hidden = !isVisible;
+}
 
 - (NSArray *)operationItems {
     return self.operationItemActionParameterGroup.operationItemAction.operationItems;
