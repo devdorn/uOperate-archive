@@ -263,7 +263,7 @@
                 newParam.parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
                 
                 newParam.parameterValue =  [newParam parameterValueWithDefrostedParameter:defrostedSubParam];
-                XLog(@"**** about to add parameter:%@ with value from:%@", newParam.name, defrostedParam.name);
+//                XLog(@"**** about to add parameter:%@ with value from:%@", newParam.name, defrostedParam.name);
                 
                 if (!_parameterValue.operationItemActionParameters) {
                     _parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
