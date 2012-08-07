@@ -118,7 +118,8 @@
 
     // here we have to put the current parameter to the "parent" Parameter. The Controller which loads us is the delegate and therefore our parent controller
     if (self.delegate 
-        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]) {
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:)]) {
         [self.delegate valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:self.operationItemActionParameter]; 
     }
     

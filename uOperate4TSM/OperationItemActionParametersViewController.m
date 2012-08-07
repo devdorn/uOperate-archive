@@ -201,7 +201,7 @@
         [cell setAccessoryType:UITableViewCellAccessoryNone];
     }
     
-    if (!parameter.hasValidParameterValue) {
+    if (parameter.isRootParameter && !parameter.hasValidParameterValue) {
         cell.detailTextLabel.textColor = [UIColor redColor];
     } else {
         cell.detailTextLabel.textColor = DEFAULT_CELL_DETAIL_TEXT_COLOR;
