@@ -54,24 +54,7 @@
 
 
 - (NSMutableArray *)visibleParameters {
-   return [[self.parameters filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]] mutableCopy];
+    return [[self.parameters filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]] mutableCopy];
 }
-
-//#pragma mark -
-//
-//- (BOOL)isEqual:(id)object {
-//    if (![object isKindOfClass:[OperationItemActionParameterGroup class]]) {
-//        return NO;
-//    }
-//    // TODO!!!
-//    return YES;
-//    
-//    //    BOOL result = [self.type isEqualToString:val.type];
-//    //    result &= [self.title isEqual:val.title];
-//    //    
-//    //    return result;
-//    
-//}
-
 
 @end
