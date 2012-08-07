@@ -211,11 +211,6 @@
     if (!_parameterValue) {
         _parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
         
-        // Default is set if required param
-        if (self.isRequired) {
-            _parameterValue.operationItemActionParameterValue = self.operationItemActionParameterDefaultValue;    
-        }
-
         if (self.saveParameterValuesForOperationItems 
             && self.isRootParameter
             && !(_parameterValue.operationItemActionParameters 
@@ -223,11 +218,16 @@
             OperationItemActionParameter *defrostedParam = [self loadFromUserDefault];
             if (defrostedParam) {
                 defrostedParam.possibleValues = self.possibleValues;
-                return [self parameterValueWithDefrostedParameter:defrostedParam];    
+                _parameterValue = [self parameterValueWithDefrostedParameter:defrostedParam];
+//                XLog(@"_parameterValue.operationItemActionParameterValue.content = %@", _parameterValue.operationItemActionParameterValue.content);
             }
         }
-    }
         
+        // Default is set if required param and no value set
+        if (self.isRequired && !_parameterValue.operationItemActionParameterValue) {
+            _parameterValue.operationItemActionParameterValue = self.operationItemActionParameterDefaultValue;
+        }
+    }
     return _parameterValue;
 }
 
@@ -235,7 +235,7 @@
         // first check "normal" values
     
         for (OperationItemActionParameterValue *value in defrostedParam.parameterValue.operationItemActionParameterValues) {
-           // XLog(@"defrosted value = %@", value.content);
+//            XLog(@"defrosted value = %@", value.content);
             OperationItemActionParameterValue *newValue = [self operationItemActionParameterValueFromFrozenValue:value];
             if (newValue) {
                 if (!_parameterValue.operationItemActionParameterValues) {
@@ -263,7 +263,7 @@
                 newParam.parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
                 
                 newParam.parameterValue =  [newParam parameterValueWithDefrostedParameter:defrostedSubParam];
-//                XLog(@"**** about to add parameter:%@ with value from:%@", newParam.name, defrostedParam.name);
+                XLog(@"**** about to add parameter:%@ with value from:%@", newParam.name, defrostedParam.name);
                 
                 if (!_parameterValue.operationItemActionParameters) {
                     _parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
