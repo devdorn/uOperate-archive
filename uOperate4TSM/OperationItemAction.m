@@ -64,7 +64,7 @@
 - (NSString *)executionCommand {
     NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterGroup *group in self.parameterGroups) {
-        for (OperationItemActionParameter *parameter in group.parameters) {
+        for (OperationItemActionParameter *parameter in group.visibleParameters) {
             if (parameter.executionCommand) {
                 [tmpArray addObject:parameter.executionCommand];                
             }
@@ -124,7 +124,6 @@
         
         return NO;
     }];
-    
     return [[_parameterGroups filteredArrayUsingPredicate:predicate] mutableCopy];
 }
 
