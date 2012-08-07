@@ -98,7 +98,7 @@
 }
 
 - (NSArray *)dataSourceItems {
-    return [[self operationItemActionParameter] validPossibleValues];
+    return [[self operationItemActionParameter] visiblePossibleValues];
 }
 
 - (NSArray *)additionalDataSourceItems {
@@ -216,7 +216,7 @@
     NSString *description = [[self operationItemActionParameter] information];
     if (!description.length 
         && !self.operationItemActionParameter.isRequired 
-        && [[[self operationItemActionParameter] validPossibleValues] count] > 1) {
+        && [[[self operationItemActionParameter] visiblePossibleValues] count] > 1) {
         description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
     }
     return description; 
