@@ -218,7 +218,7 @@
             OperationItemActionParameter *defrostedParam = [self loadFromUserDefault];
             if (defrostedParam) {
                 defrostedParam.possibleValues = self.possibleValues;
-                _parameterValue = [self parameterValueWithDefrostedParameter:defrostedParam];
+                [self parameterValueWithDefrostedParameter:defrostedParam];
 //                XLog(@"_parameterValue.operationItemActionParameterValue.content = %@", _parameterValue.operationItemActionParameterValue.content);
             }
         }
@@ -233,10 +233,10 @@
 
 - (OperationItemActionParameterComplexValue *)parameterValueWithDefrostedParameter:(OperationItemActionParameter *)defrostedParam {
         // first check "normal" values
-    
         for (OperationItemActionParameterValue *value in defrostedParam.parameterValue.operationItemActionParameterValues) {
-            XLog(@"defrosted value = %@", value.content);
+//            XLog(@"defrosted value = %@", value.content);
             OperationItemActionParameterValue *newValue = [self operationItemActionParameterValueFromFrozenValue:value];
+//            XLog(@"newValue from defrosted value = %@", newValue.content);
             if (newValue) {
                 if (!_parameterValue.operationItemActionParameterValues) {
                     _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
@@ -244,7 +244,7 @@
                 [_parameterValue.operationItemActionParameterValues addObject:newValue];                    
             }
         }
-
+    
         // now check subParameterValues
         for (OperationItemActionParameter *defrostedSubParam in defrostedParam.parameterValue.operationItemActionParameters) {
             NSUInteger foundIdx = [defrostedParam.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
@@ -263,7 +263,7 @@
                 newParam.parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
                 
                 newParam.parameterValue =  [newParam parameterValueWithDefrostedParameter:defrostedSubParam];
-//                XLog(@"**** about to add parameter:%@ with value from:%@", newParam.name, defrostedParam.name);
+//                XLog(@"**** about to add parameter:%@ with value from defrosted:%@", newParam.name, defrostedSubParam.name);
                 
                 if (!_parameterValue.operationItemActionParameters) {
                     _parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
@@ -281,7 +281,9 @@
     OperationItemActionParameterValue *result;
     
     // we have configured list of possible values and have to make sure, that the frozen object is still in that list
-    if (self.possibleValues.count > 0) {
+    // if we are a customControl, we do not validate these values, because it's also possible, that the custom control use
+    // additional values which are not defined and therefore could not be validated
+    if (self.possibleValues.count > 0 && !self.customValuesControllerName) {
         // find value in possibleValuesList
         NSUInteger foundIdx = [self.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
             if ([frozenValue  isEqual:obj]) {
