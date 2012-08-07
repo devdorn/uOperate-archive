@@ -99,19 +99,6 @@
     }
 }
 
-- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-    
-    if (operationItemAction) {
-        [operationItemAction saveChoosenParameterValuesAsUserDefault];
-        // DO something
-//        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
-    } else {
-//        XLog(@"Cancel");
-    }
-
-    [self dismissModalViewControllerAnimated:YES];
-}
-
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
     
     BOOL result = NO;
@@ -120,6 +107,7 @@
     for (OperationItemActionParameterGroup *group in operationItemAction.parameterGroups) {
         for (OperationItemActionParameter *param in group.parameters) {
 //            XLog(@"Validate Values of: %@", [param name]);
+            param.validParameterValue = YES;
             if ([param.parameterValue.operationItemActionParameterValues count] > 0) {
                 result = YES;
             }
@@ -128,6 +116,20 @@
     
     return result;
 }
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
+    
+    if (operationItemAction) {
+        [operationItemAction saveChoosenParameterValuesAsUserDefault];
+        // DO something
+        //        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
+    } else {
+        //        XLog(@"Cancel");
+    }
+    
+    [self dismissModalViewControllerAnimated:YES];
+}
+
 
 #pragma mark - TableView
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {

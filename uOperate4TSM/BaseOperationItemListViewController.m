@@ -447,10 +447,6 @@
     // this method must be used to do context dependend stuff on Parameters, like hiding
 }
 
-- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-    // values are set, in this method we have to call the real process
-}
-
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
     // the parameters controller ask to validate all parameter values. At this time we enable/disable the "done" button.
     // Also it's necessary to set the validation flag (validParameterValue) to be able to visualising validation issues
@@ -459,6 +455,10 @@
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];
     
     return YES;
+}
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
+    // values are set, in this method we have to call the real process
 }
 
 #pragma mark - Table Helper
