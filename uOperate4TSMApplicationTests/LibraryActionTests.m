@@ -19,7 +19,9 @@
 #pragma mark - SetUp
 
 - (NSArray *)setUpActionsWithOperationItems:(NSArray *)operationItems {
-    return [Library operationItemActionsForOperationItems:operationItems andVersion:self.currentServer.version];
+    NSArray *result = [Library operationItemActionsForOperationItems:operationItems andVersion:self.currentServer.version];
+    XLog(@"result.count %d", result.count);
+    return result;
 }
 
 - (NSArray *)setUpOperationItems {
@@ -45,7 +47,7 @@
 
 #pragma mark - Tests
 
-- (void)testCheckInLibVolume_SEARCH_Bulk_LibraryType_SCSI {
+- (void)_testCheckInLibVolume_SEARCH_Bulk_LibraryType_SCSI {
     if (!self.operationItemsViewController) {
         [self setUpOperationItemsViewController];
     }
@@ -91,7 +93,7 @@
     STAssertTrue(conditionToBeTrue, @"SEARCH value should be nil > '%@'", value2.content);
 }
 
-- (void)testCheckInLibVolume_Volume_Name_SEARCH_Dependency {
+- (void)_testCheckInLibVolume_Volume_Name_SEARCH_Dependency {
     // parameter volumen_name shopuld only visible if SEARCH = NO / SEARCH = not set
     if (!self.operationItemsViewController) {
         [self setUpOperationItemsViewController];
@@ -133,12 +135,12 @@
 }
 
 - (void)testCheckInLibVolume_Status_Cleaner_LibraryType_SCSI {
-    [self setUpOperationItems];
+    if (!self.operationItemsViewController) {
+        [self setUpOperationItemsViewController];
+    }
     
-    // TODO: Action not found!!
- 
     // ## WHITE
-    self.operationItemsViewController.currentActions = [self setUpActionsWithOperationItems:self.operationItems];
+    self.operationItemsViewController.currentActions = [self setUpActionsWithOperationItems:[self setUpOperationItems]];
     
     // Get action
     OperationItemAction *operationItemAction = [self operationItemActionForName:@"CHECKIn LIBVolume"];
@@ -166,7 +168,7 @@
     // Get value
     value = [statusParam operationItemActionValueWithContent:@"CLEaner"];
     
-    conditionToBeTrue = value && !value.isHidden;
+    conditionToBeTrue = value && value.isHidden;
     STAssertTrue(conditionToBeTrue, @"CLEaner should not be visible > '%@'", [Common localizedBoolean:conditionToBeTrue]);
 }
 

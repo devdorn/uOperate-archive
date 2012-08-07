@@ -342,7 +342,7 @@
 
 + (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray{
     OperationItemAction *result;
-    
+    XLog(@"sourceArray.count %d", sourceArray.count);
     NSArray *foundArray = [sourceArray filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"name==[cd] %@", operationItemActionName]];
 
     if (foundArray.count == 1) {
