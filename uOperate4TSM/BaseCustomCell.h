@@ -10,9 +10,9 @@
 
 @interface BaseCustomCell : UITableViewCell
 
+@property (nonatomic, copy) NSString *type;
 @property (nonatomic, copy) NSString *value;
 @property (nonatomic, copy) NSString *rawValue;
-
 
 + (NSNumber *)cellHeight;
 

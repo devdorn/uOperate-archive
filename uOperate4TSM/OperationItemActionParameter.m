@@ -246,7 +246,7 @@
                 newParam.parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
                 
                 newParam.parameterValue =  [newParam parameterValueWithDefrostedParameter:defrostedSubParam];
-//                XLog(@"**** about to add parameter:%@ with value from defrosted:%@", newParam.name, defrostedSubParam.name);
+//                XLog(@"**** about to add parameter:%@ with value %@ from defrosted:%@", newParam.name, newParam.parameterValue.operationItemActionParameterValue.content, defrostedSubParam.name);
                 
                 if (!_parameterValue.operationItemActionParameters) {
                     _parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
@@ -259,14 +259,14 @@
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValueFromFrozenValue:(OperationItemActionParameterValue *)frozenValue {
-//    XLog();
-    
     OperationItemActionParameterValue *result;
     
     // we have configured list of possible values and have to make sure, that the frozen object is still in that list
     // if we are a customControl, we do not validate these values, because it's also possible, that the custom control use
-    // additional values which are not defined and therefore could not be validated
-    if (self.possibleValues.count > 0 && !self.customValuesControllerName) {
+    // additional values which are not defined and therefore could not be validated. Same for custom cell values.
+    if (self.possibleValues.count > 0
+        && !self.customValuesControllerName
+        && !frozenValue.customCellName) {
         // find value in possibleValuesList
         NSUInteger foundIdx = [self.possibleValues indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
             if ([frozenValue  isEqual:obj]) {

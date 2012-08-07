@@ -76,6 +76,9 @@
         }
     }
     
+    // for custom cells we need the customCell name for later use (like dertmine value at de-frost/frosting params)
+    paramVal.customCellName = baseFormFieldCell.type;
+
     if (changed) {
         [self valueChanged];
     }
@@ -179,6 +182,7 @@
         if ([cell isKindOfClass:[BaseFormFieldCell class]]) {
             ((BaseFormFieldCell *) cell).delegate = self;
             ((BaseFormFieldCell *) cell).validationExpression = self.operationItemActionParameter.validationExpression;
+            ((BaseFormFieldCell *) cell).type = customCellName;
         }
     } else {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];

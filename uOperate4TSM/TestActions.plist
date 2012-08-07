@@ -18,7 +18,7 @@
 				<string>some explanation</string>
 				<key>Parameters</key>
 				<array>
-                <!--    <dict>
+                    <dict>
                         <key>Name</key>
                         <string>StaticListParameter</string>
                         <key>PossibleValues</key>
@@ -66,7 +66,7 @@
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
                         <string>CheckOutLibVolumeVolumeNameViewController</string>
-                    </dict>-->
+                    </dict>
                     <dict>
                         <key>Name</key>
                         <string>SEARCH</string>
@@ -104,8 +104,7 @@
                             </dict>
                         </array>
                     </dict>
-                    
-<!--                     <dict>
+                    <dict>
                         <key>Name</key>
                         <string>RECursiv</string>
                         <key>PossibleValues</key>
@@ -217,7 +216,7 @@
                                 </dict>
                             </dict>
                         </array>
-                    </dict> -->
+                    </dict>
                 </array>
 			</dict>
 		</array>

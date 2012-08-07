@@ -12,16 +12,6 @@
 
 @implementation OperationItemActionParameterValue
 
-@synthesize operationItemActionParameter = _operationItemActionParameter;
-
-@synthesize type = _type;
-@synthesize content = _content;
-@synthesize availableVersionRange = _availableVersionRange;
-@synthesize required = _required;
-@synthesize defaultValue = _defaultValue;
-@synthesize hidden = _hidden;
-@synthesize customCellName = _customCellName;
-
 - (id)initWithType:(NSString *)type content:(id)content andOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super init];
     
@@ -38,14 +28,6 @@
 -(id)init {
     return [self initWithType:@"" content:nil andOperationItemActionParameter:nil];
 }
-
-//- (void)setContent:(id)content {
-//    if (!content) {
-//        XLog(@"NIL VALUE!!");
-//    }
-//    
-//    _content = content;
-//}
 
 #pragma mark - NSCopying 
 
