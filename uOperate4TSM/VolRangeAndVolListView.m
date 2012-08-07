@@ -7,7 +7,6 @@
 //
 
 #import "VolRangeAndVolListView.h"
-#import "LibraryVolumeListViewController.h"
 
 @implementation VolRangeAndVolListView
 
