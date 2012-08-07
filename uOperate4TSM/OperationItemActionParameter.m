@@ -30,15 +30,13 @@
         }
         _operationItemActionParameterGroup = operationItemActionParameterGroup;
         _defaultValueIndex  = 0;
-        _required = NO;
-        _disabled = NO;
-        
-        _hidden = NO;
         _saveParameterValuesForOperationItems = YES;
+        
+        // only used for validation purpose (and maybe "display" invalid parameterValues)
+        _validParameterValue = YES;
     }
     return self;
 }
-
 
 #pragma mark NSCopying 
 

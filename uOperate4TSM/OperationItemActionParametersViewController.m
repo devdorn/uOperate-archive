@@ -85,16 +85,18 @@
 }
 
 - (void)cancel:(id)sender {
-    if ([self delegate] 
-        && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]) {
-        [[self delegate] operationItemActionParametersViewController:self didChangeOperationItemActionParametersOfOperationItemAction:nil];
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(operationItemActionParametersViewController:didChangeOperationItemActionParametersOfOperationItemAction:)]) {
+        [self.delegate operationItemActionParametersViewController:self didChangeOperationItemActionParametersOfOperationItemAction:nil];
     }
 }
 
 - (void)done:(id)sender {
-    if ([self delegate]
-        && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]) {
-        [[self delegate] operationItemActionParametersViewController:self didChangeOperationItemActionParametersOfOperationItemAction:[self operationItemAction]];
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(operationItemActionParametersViewController:didChangeOperationItemActionParametersOfOperationItemAction:)]) {
+        [self.delegate operationItemActionParametersViewController:self didChangeOperationItemActionParametersOfOperationItemAction:self.operationItemAction];
     }
 }
 
@@ -102,9 +104,11 @@
     BOOL isValid = NO;
     
     //   XLog(@"changed value, current value count = %d", [[operationItemActionParameter parameterValues] count]);
-    if ([self delegate] && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]) {
-        isValid = [[self delegate] operationItemActionParametersViewController:self 
-              canAcceptOperationItemActionParameterValuesOfOperationItemAction:[self operationItemAction]];
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(operationItemActionParametersViewController:canAcceptOperationItemActionParameterValuesOfOperationItemAction:)] ) {
+        isValid = [self.delegate operationItemActionParametersViewController:self
+              canAcceptOperationItemActionParameterValuesOfOperationItemAction:self.operationItemAction];
     }
     
     if (isValid) {
@@ -193,10 +197,15 @@
         cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValue] content] ?: NOTSET_STRING;
     }
     
-    if ([parameter isDisabled]) {
+    if (parameter.isDisabled) {
         [cell setAccessoryType:UITableViewCellAccessoryNone];
     }
     
+    if (!parameter.hasValidParameterValue) {
+        cell.detailTextLabel.textColor = [UIColor redColor];
+    } else {
+        cell.detailTextLabel.textColor = DEFAULT_CELL_DETAIL_TEXT_COLOR;
+    }
     return cell;
 }
 

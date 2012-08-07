@@ -63,14 +63,21 @@
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 
-- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
+//    XLog();
+    // this method must be used to do context dependend stuff on Parameters, like hiding
+}
 
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
+//    XLog();
+    // values are set, in this method we have to call the real process
+    
     if (operationItemAction) {
         // DO something
         [operationItemAction saveChoosenParameterValuesAsUserDefault];
-        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
-    }else {
-        XLog(@"Cancel");
+//        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
+    } else {
+//        XLog(@"Cancel");
     }
     
     [self dismissModalViewControllerAnimated:YES];
@@ -78,10 +85,15 @@
 }
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
-   
+//    XLog();
+    // the parameters controller ask to validate all parameter values. At this time we enable/disable the "done" button.
+    // Also it's necessary to set the validation flag (validParameterValue) to be able to visualising validation issues
+    
     for (OperationItemActionParameterGroup *group in operationItemAction.parameterGroups) {
         for (OperationItemActionParameter *param in group.parameters) {
-//            XLog(@"Validate Values of: %@", [param name]);
+            // dummy, we sometimes use this controller for tests. Normally this method is not called because drives has
+            // no parameter dialog at this time....
+            param.validParameterValue = YES;
         }
     }
     return YES;

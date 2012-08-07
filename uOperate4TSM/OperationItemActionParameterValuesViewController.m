@@ -18,7 +18,7 @@
 #import "OperationItemActionParametersViewController.h"
 
 #define kEmptyResult @"EmptyResult"
-#define kFormFieldTableViewIdentifier @"FormFieldCell"
+#define kFormFieldCellIdentifier @"FormFieldCell"
 
 @implementation OperationItemActionParameterValuesViewController
 
@@ -150,11 +150,11 @@
     
     if ([identifier isEqualToString:kNumericParameter]
         || [identifier isEqualToString:kStringParameter]) {
-        cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldTableViewIdentifier];
+        cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldCellIdentifier];
         if (!cell) {
             UINib *nib = [UINib nibWithNibName:@"FormFieldCell" bundle:nil];
-            [[self tableView] registerNib:nib forCellReuseIdentifier:kFormFieldTableViewIdentifier];
-            cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldTableViewIdentifier];
+            [[self tableView] registerNib:nib forCellReuseIdentifier:kFormFieldCellIdentifier];
+            cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldCellIdentifier];
         }
         FormFieldCell *ffCell = (FormFieldCell *)cell;
         ffCell.delegate = self;

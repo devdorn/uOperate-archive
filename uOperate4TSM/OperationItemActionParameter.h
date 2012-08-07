@@ -47,6 +47,7 @@
 @property (nonatomic, getter = isRootParameter) BOOL rootParameter;
 @property (nonatomic, copy) NSString *keyForUserDefaults;
 @property (nonatomic, readonly) NSArray *operationItems;
+@property (nonatomic, getter = hasValidParameterValue) BOOL validParameterValue;
 
 - (void)clearValues;
 - (NSString *)executionCommand;
