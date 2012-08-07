@@ -99,7 +99,9 @@
                     parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
                 }
                 if (parameterValue.operationItemActionParameterValue) {
-                    [parameterValue.operationItemActionParameters addObject:subParam];
+                    if (![parameterValue.operationItemActionParameters containsObject:subParam]) {
+                        [parameterValue.operationItemActionParameters addObject:subParam];
+                    }
                 } else {
                     if ([parameterValue.operationItemActionParameters containsObject:subParam]) {
                         [parameterValue.operationItemActionParameters removeObject:subParam];
