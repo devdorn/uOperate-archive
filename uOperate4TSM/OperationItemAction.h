@@ -21,11 +21,12 @@
 @property (nonatomic) BOOL needOperationItem;
 @property (nonatomic, strong) NSArray *operationItems;
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
-
-- (NSString *)executionCommand;
-- (BOOL)isParameterless;
+@property (nonatomic, copy) NSString *executionCommand;
 
 - (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems andIdentifier:(NSInteger)indentifier;
+
+- (BOOL)isParameterless;
+- (NSMutableArray *)visibleParameterGroups;
 
 - (OperationItemActionParameter *)operationItemActionParameterAtIndexPath:(NSIndexPath *)indexPath;
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index;

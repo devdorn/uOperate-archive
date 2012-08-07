@@ -63,10 +63,11 @@
 
 - (NSString *)executionCommand {
     NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
-    for (OperationItemActionParameterGroup *group in self.parameterGroups) {
+    for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
         for (OperationItemActionParameter *parameter in group.visibleParameters) {
-            if (parameter.executionCommand) {
-                [tmpArray addObject:parameter.executionCommand];                
+            NSString *command = parameter.executionCommand;
+            if (command) {
+                [tmpArray addObject:command];                
             }
         }
     }
@@ -80,21 +81,21 @@
 }
 
 - (BOOL)isParameterless {
-    return ((![self parameterGroups]) 
-            || ([[self parameterGroups] count] == 0));
+    return ((![self visibleParameterGroups]) 
+            || ([[self visibleParameterGroups] count] == 0));
 }
 
 - (OperationItemActionParameter *)operationItemActionParameterAtIndexPath:(NSIndexPath *)indexPath {
-    return [[[self.parameterGroups objectAtIndex:indexPath.section] visibleParameters] objectAtIndex:indexPath.row];
+    return [[[self.visibleParameterGroups objectAtIndex:indexPath.section] visibleParameters] objectAtIndex:indexPath.row];
 }
 
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index {
 //    NSUInteger result = 0;
-    return [[[self.parameterGroups objectAtIndex:index] visibleParameters] count];
+    return [[[self.visibleParameterGroups objectAtIndex:index] visibleParameters] count];
 }
 
 - (OperationItemActionParameter *)operationItemActionParameterForName:(NSString *)name {
-    for (OperationItemActionParameterGroup *group in self.parameterGroups) {
+    for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
         for (OperationItemActionParameter *param in group.parameters) {
             if ([param.name isEqualToString:name]) {
                 return param;
@@ -105,7 +106,7 @@
 }
 
 - (void)saveChoosenParameterValuesAsUserDefault {
-    for (OperationItemActionParameterGroup *group in self.parameterGroups) {
+    for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
 //        XLog(@"Group > Action Pointer = %@ (%@)", group.operationItemAction.title, self.title);
         for (OperationItemActionParameter *param in group.visibleParameters) {
 //            XLog(@"Param > Group Pointer = %@ (%@)", param.operationItemActionParameterGroup.title, group.title);
@@ -114,7 +115,7 @@
     }
 }
 
-- (NSMutableArray *)parameterGroups {
+- (NSMutableArray *)visibleParameterGroups {
 // only groups with at least one visible parameter
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
         OperationItemActionParameterGroup *group = evaluatedObject;

@@ -104,9 +104,9 @@
     if (operationItemAction) {
         [operationItemAction saveChoosenParameterValuesAsUserDefault];
         // DO something
-        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
+//        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
     } else {
-        XLog(@"Cancel");
+//        XLog(@"Cancel");
     }
 
     [self dismissModalViewControllerAnimated:YES];

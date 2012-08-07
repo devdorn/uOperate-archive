@@ -23,7 +23,8 @@
 
 #define kDataSourceKeyServerList @"ServerList"
 
-@interface OperationItemActionParameter : NSObject <NSCopying, NSCoding> 
+@interface OperationItemActionParameter : NSObject <NSCopying, NSCoding>
+
 
 @property (nonatomic, weak) OperationItemActionParameterGroup *operationItemActionParameterGroup;
 

@@ -19,25 +19,6 @@
 
 @implementation OperationItemActionParameter
 
-@synthesize operationItemActionParameterGroup = _operationItemActionParameterGroup;
-
-@synthesize defaultValueIndex = _defaultValueIndex;
-@synthesize name = _name;
-@synthesize possibleValues = _possibleValues;
-@synthesize availableVersionRange = _availableVersionRange;
-@synthesize type = _type;
-@synthesize required = _required;
-@synthesize disabled = _disabled;
-@synthesize hidden = _hidden;
-@synthesize information = _information;
-@synthesize saveParameterValuesForOperationItems = _saveParameterValuesForOperationItems;
-@synthesize dataSourceKey = _dataSourceKey;
-@synthesize validationExpression = _validationExpression;
-@synthesize customValuesControllerName = _customValuesControllerName;
-@synthesize parameterValue = _parameterValue;
-@synthesize rootParameter = _rootParameter;
-@synthesize keyForUserDefaults = _keyForUserDefaults;
-
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
     self = [super init];
     if (self) {
@@ -51,6 +32,7 @@
         _defaultValueIndex  = 0;
         _required = NO;
         _disabled = NO;
+        
         _hidden = NO;
         _saveParameterValuesForOperationItems = YES;
     }
@@ -353,17 +335,16 @@
             [[self type] isEqualToString:kStringParameter]);
 }
 
-- (NSString *)executionCommandWithString:(NSString *)string andParameter:(OperationItemActionParameter *)parameter{
-    NSString *result = string;
+- (NSString *)executionCommandWithString:(NSString *)result andParameter:(OperationItemActionParameter *)parameter{
 
-    // first all values for custom controls. 
+    // first all undefined values for custom controls. 
     if (parameter.customValuesControllerName) {
         for (OperationItemActionParameterValue *customVal in parameter.parameterValue.operationItemActionParameterValues) {
             // check if predefined
             if (![parameter.visiblePossibleValues containsObject:customVal]) {
                 // if not, add it
                 if (customVal.content) {
-                    result = [NSString stringWithFormat:@"%@=%@", self.name, customVal.content];
+                    result = [NSString stringWithFormat:@"%@=%@", parameter.name, customVal.content];
                 }
             }
         }
@@ -371,7 +352,7 @@
 
     // if parameter is static list (we have pre-defined values) , then we have to check if values still valid.
     if (parameter.visiblePossibleValues.count && ![parameter.type isEqualToString:kDynamicListParameter]) {
-        for (OperationItemActionParameterValue *value in parameter.possibleValues) {
+        for (OperationItemActionParameterValue *value in parameter.visiblePossibleValues) {
             
             // if possible Value contains param, proceed with parameter 
             if ([value.content isKindOfClass:[OperationItemActionParameter class]]) {
@@ -388,8 +369,12 @@
                 if (foundIdx < parameter.parameterValue.operationItemActionParameters.count) {
                     OperationItemActionParameter *param =[parameter.parameterValue.operationItemActionParameters objectAtIndex:foundIdx];
 //                    XLog(@"Entering loop with param: %@", param.name);
-                    result = [param executionCommandWithString:result andParameter:param];
-//                    XLog(@"with result: %@", result);
+//                    XLog(@"result pre-loop: %@", result);
+                    NSString *loopResult = [param executionCommandWithString:nil andParameter:param];
+                    if (loopResult) {
+                        result = [result stringByAppendingFormat:@" %@", loopResult];
+                    }
+//                    XLog(@"with post-loop: %@", result);
                 }
             } else {
                 OperationItemActionParameterValue *valueWithContent;
@@ -435,10 +420,6 @@
         }
     }
     
-    if (string) {
-        result = [string stringByAppendingFormat:@" %@", result];
-    }
-    
     return result;
 }
 
@@ -446,7 +427,7 @@
     return [self executionCommandWithString:nil andParameter:self];
 }
 
-- (BOOL)isDisabled {
+- (BOOL)disabled {
     if (self.possibleValues.count > 0 && self.visiblePossibleValues.count == 0) {
         _disabled = YES;
     }
