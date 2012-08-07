@@ -19,9 +19,7 @@
 #pragma mark - SetUp
 
 - (NSArray *)setUpActionsWithOperationItems:(NSArray *)operationItems {
-    NSArray *result = [Library operationItemActionsForOperationItems:operationItems andVersion:self.currentServer.version];
-    XLog(@"result.count %d", result.count);
-    return result;
+    return [Library operationItemActionsForOperationItems:operationItems andVersion:self.currentServer.version];
 }
 
 - (NSArray *)setUpOperationItems {
