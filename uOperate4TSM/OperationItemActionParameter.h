@@ -34,7 +34,7 @@
 @property (nonatomic) NSInteger defaultValueIndex;
 @property (nonatomic, getter = isRequired) BOOL required;
 @property (nonatomic, strong) NSMutableArray *possibleValues;
-@property (nonatomic, strong, readonly) NSArray *validPossibleValues;
+@property (nonatomic, strong, readonly) NSArray *visiblePossibleValues;
 @property (nonatomic, strong) OperationItemActionParameterComplexValue *parameterValue;
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, getter = isDisabled) BOOL disabled;

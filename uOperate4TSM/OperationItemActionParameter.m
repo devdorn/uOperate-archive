@@ -445,10 +445,7 @@
 }
 
 - (BOOL)isDisabled {
-//    XLog(@"self.possibleValues.count > 0 = %d / self.validPossibleValues.count == 0 = %d", 
-//         self.possibleValues.count, self.validPossibleValues.count);
-    
-    if (self.possibleValues.count > 0 && self.validPossibleValues.count == 0) {
+    if (self.possibleValues.count > 0 && self.visiblePossibleValues.count == 0) {
         _disabled = YES;
     }
     return _disabled;
@@ -466,7 +463,7 @@
     }
 }
 
-- (NSArray *)validPossibleValues {
+- (NSArray *)visiblePossibleValues {
     NSMutableArray *valid = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterValue *opVal in self.possibleValues) {
         if ([opVal.content isKindOfClass:[OperationItemActionParameter class]]) {
@@ -489,8 +486,8 @@
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index {
-    if (self.validPossibleValues && (index < self.possibleValues.count)) {
-        return [[self validPossibleValues] objectAtIndex:index];
+    if (self.visiblePossibleValues && (index < self.possibleValues.count)) {
+        return [[self visiblePossibleValues] objectAtIndex:index];
     }
     return nil;
 }
