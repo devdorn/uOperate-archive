@@ -204,12 +204,13 @@
 //                XLog(@"_parameterValue.operationItemActionParameterValue.content = %@", _parameterValue.operationItemActionParameterValue.content);
             }
         }
-        
-        // Default is set if required param and no value set
-        if (self.isRequired && !_parameterValue.operationItemActionParameterValue) {
-            _parameterValue.operationItemActionParameterValue = self.operationItemActionParameterDefaultValue;
-        }
     }
+    
+    // Default is set if required param and no value set
+    if (self.isRequired && !_parameterValue.operationItemActionParameterValue) {
+        _parameterValue.operationItemActionParameterValue = self.operationItemActionParameterDefaultValue;
+    }
+    
     return _parameterValue;
 }
 
