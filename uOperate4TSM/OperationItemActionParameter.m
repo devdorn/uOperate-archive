@@ -508,7 +508,8 @@
     OperationItemActionParameterValue *result;
     // if found in possible Values, use this, else create one
     for (OperationItemActionParameterValue *val in self.possibleValues) {
-        if ([val.content isEqualToString:content]) {
+        if ([val.content isKindOfClass:[NSString class]]
+            && [val.content isEqualToString:content]) {
             result = val;
             break;
         }
