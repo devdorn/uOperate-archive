@@ -106,9 +106,9 @@
 
 - (void)saveChoosenParameterValuesAsUserDefault {
     for (OperationItemActionParameterGroup *group in self.parameterGroups) {
-//        XLog(@"Action = %@", group.operationItemAction.title);
+//        XLog(@"Group > Action Pointer = %@ (%@)", group.operationItemAction.title, self.title);
         for (OperationItemActionParameter *param in group.visibleParameters) {
-//            XLog(@"Group = %@", param.operationItemActionParameterGroup.title);
+//            XLog(@"Param > Group Pointer = %@ (%@)", param.operationItemActionParameterGroup.title, group.title);
             [param saveAsUserDefault];
         }
     }

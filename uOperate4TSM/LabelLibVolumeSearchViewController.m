@@ -22,22 +22,6 @@
     return self;
 }
 
-- (void)viewWillDisappear:(BOOL)animated {
-    [super viewWillDisappear:animated];
-    //last cleaning stuff
-    
-    if (self.operationItemActionParameter.parameterValue.operationItemActionParameterValue) {
-        NSArray *parameterParts = [self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content componentsSeparatedByString:(@" ")];
-        // if only one part, otherwhise we have no valid value and can delete ist
-        if (parameterParts.count == 1) {
-            self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
-            // in case, we have sub Parameters (we inherit from OperationItemActionParameterValuesViewController!)
-            self.operationItemActionParameter.parameterValue.operationItemActionParameters = nil;
-            [self valueChanged];
-        }
-    }
-}
-
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self initFooterView];
@@ -170,8 +154,8 @@
             // check and seperate value with special formatted string
             // eg. "Yes VOLRange=100,200"
             NSArray *parameterParts = [content componentsSeparatedByString:(@" ")];
+            comparableValue = [parameterParts objectAtIndex:0];
             if (parameterParts.count == 2) {
-                comparableValue = [parameterParts objectAtIndex:0];
                 self.volumesView.value = [parameterParts objectAtIndex:1];
             }
         }
