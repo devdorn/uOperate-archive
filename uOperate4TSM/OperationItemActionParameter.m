@@ -235,7 +235,7 @@
         // first check "normal" values
     
         for (OperationItemActionParameterValue *value in defrostedParam.parameterValue.operationItemActionParameterValues) {
-//            XLog(@"defrosted value = %@", value.content);
+            XLog(@"defrosted value = %@", value.content);
             OperationItemActionParameterValue *newValue = [self operationItemActionParameterValueFromFrozenValue:value];
             if (newValue) {
                 if (!_parameterValue.operationItemActionParameterValues) {
@@ -358,7 +358,7 @@
     if (parameter.customValuesControllerName) {
         for (OperationItemActionParameterValue *customVal in parameter.parameterValue.operationItemActionParameterValues) {
             // check if predefined
-            if (![parameter.possibleValues containsObject:customVal]) {
+            if (![parameter.visiblePossibleValues containsObject:customVal]) {
                 // if not, add it
                 if (customVal.content) {
                     result = [NSString stringWithFormat:@"%@=%@", self.name, customVal.content];
@@ -368,7 +368,7 @@
     }
 
     // if parameter is static list (we have pre-defined values) , then we have to check if values still valid.
-    if (parameter.possibleValues.count && ![parameter.type isEqualToString:kDynamicListParameter]) {
+    if (parameter.visiblePossibleValues.count && ![parameter.type isEqualToString:kDynamicListParameter]) {
         for (OperationItemActionParameterValue *value in parameter.possibleValues) {
             
             // if possible Value contains param, proceed with parameter 
@@ -464,18 +464,18 @@
 }
 
 - (NSArray *)visiblePossibleValues {
-    NSMutableArray *valid = [[NSMutableArray alloc] init];
+    NSMutableArray *visibleValues = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterValue *opVal in self.possibleValues) {
         if ([opVal.content isKindOfClass:[OperationItemActionParameter class]]) {
-            [valid addObject:opVal];
+            [visibleValues addObject:opVal];
         } else {
             if (!opVal.isHidden) {
-                [valid addObject:opVal];
+                [visibleValues addObject:opVal];
             }    
         }
         
     }
-    return valid;
+    return visibleValues;
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index {
