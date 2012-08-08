@@ -118,9 +118,20 @@
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
     // check item dependent actions
+    OperationItemAction *auditLibraryAction = [OperationItemActionsReader operationItemActionForName:@"AUDIT LIBrary"
+                                                                                             inArray:result];
+
+    OperationItemAction *checkinLibVolAction = [OperationItemActionsReader operationItemActionForName:@"CHECKIn LIBVolume"
+                                                                                              inArray:result];
     
-    // ### audit library ###
-    // -    Die ausgewählte Library ist vom Typ SCSI, 349X oder ACSLS.
+    OperationItemAction *checkOutLibVolAction = [OperationItemActionsReader operationItemActionForName:@"CHECKOut LIBVolume"
+                                                                                               inArray:result];
+
+    OperationItemAction *labelLibVolAction = [OperationItemActionsReader operationItemActionForName:@"LABEL LIBVolume"
+                                                                                            inArray:result];
+
+   
+    // library Typ SCSI, 349X oder ACSLS.
     // -    Es existieren keine aktiven Prozesse für die ausgewählte Library und es ist kein - der Library zugeordnetes - Laufwerk in Benutzung.
     // -    Es steht mindestens ein - der Library zugeordnetes - Laufwerk zur Verfügung.
     
@@ -129,17 +140,64 @@
         || [Common string:currentItem.libraryType isEqualToString:@"ACSLS"])) {
 
         // NO Audit for types other than these
-        [OperationItemActionsReader hideOperationItemActions:result withValues:[NSArray arrayWithObject:@"AUDIT LIBrary"] forKey:@"name"];
+        [OperationItemActionsReader hideOperationItemActions:result withValues:
+                        [NSArray arrayWithObjects:auditLibraryAction.name,
+                                                  checkinLibVolAction.name,
+                                                  checkOutLibVolAction.name,
+                                                  nil] forKey:@"name"];
+        
+        if (![Common string:currentItem.libraryType isEqualToString:@"MANUAL"]) {
+            labelLibVolAction.hidden = YES;
+        }
     }
 
-    // ### CHECKIn LIBVolume ###
-    // remove parameters if library not type SCSI
+    // Handle parameter
+    
+    OperationItemActionParameter *param;
+    
+    // only library of type SCSI
     if (![Common string:currentItem.libraryType isEqualToString:@"SCSI"]) {
-       OperationItemAction *checkinLibVolAction = [OperationItemActionsReader operationItemActionForName:@"CHECKIn LIBVolume" inArray:result];
-       OperationItemActionParameter *statusParam = [checkinLibVolAction operationItemActionParameterForName:@"STATus"];
-        [statusParam operationItemActionValueWithContent:@"CLEaner" isVisible:NO];
+        param = [checkinLibVolAction operationItemActionParameterForName:@"STATus"];
+        [param operationItemActionValueWithContent:@"CLEaner" isVisible:NO];
+        
+        param = [checkinLibVolAction operationItemActionParameterForName:@"CHECKLabel"];
+        [param operationItemActionValueWithContent:@"Barcode" isVisible:NO];
+        
+        param = [checkinLibVolAction operationItemActionParameterForName:@"CLEanings"];
+        param.hidden = YES;
+        
+        
+        param = [checkOutLibVolAction operationItemActionParameterForName:@"CHECKLabel"];
+        param.hidden = YES;
+        
+        param = [checkOutLibVolAction operationItemActionParameterForName:@"FORCE"];
+        param.hidden = YES;
+
+        // special control which parameter LABELSource as possible Value.
+        param = [labelLibVolAction operationItemActionParameterForName:@"SEARCH"];
+        param.possibleValues = nil;
+        
     }
     
+    // only library of type 349X
+    if (![Common string:currentItem.libraryType isEqualToString:@"349X"]) {
+        param = [checkinLibVolAction operationItemActionParameterForName:@"DEVType"];
+        param.hidden = YES;
+    }
+    
+    // only library of type ACSLS
+    if (![Common string:currentItem.libraryType isEqualToString:@"ACSLS"]) {
+        param = [checkOutLibVolAction operationItemActionParameterForName:@"CAP"];
+        param.hidden = YES;
+    }
+    
+    // not(!) for library of type MANUAL
+    if ([Common string:currentItem.libraryType isEqualToString:@"MANUAL"]) {
+        param = [labelLibVolAction operationItemActionParameterForName:@"CHECKIN"];
+        param.hidden = YES;
+    }
+    
+        
     // TODO: check processes for current operationItem(s)
     
     // only enabled actions

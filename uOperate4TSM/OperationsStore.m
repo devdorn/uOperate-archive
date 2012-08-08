@@ -167,11 +167,16 @@
         Library *library = [[Library alloc] init];
         // list
         [library setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
-        if (i % 2 == 0) {
-            [library setLibraryType:@"SCSI"];
-        } else {
+        if (i % 3 == 0) {
             [library setLibraryType:@"ACSLS"];
+        } else if (i % 4 == 0){
+            [library setLibraryType:@"MANUAL"];
+        } else if (i % 5 == 0){
+            [library setLibraryType:@"349X"];
+        } else {
+           [library setLibraryType:@"SCSI"];
         }
+        
         [library setPrimaryLibMgr:[self stringWithString:@"Primary Mgr" andCounter:40 * i]];
         [library setExternalMgr:[self stringWithString:@"External Mgr" andCounter:30 * i]];
         [library setLibrarySerial:[self stringWithString:@"Library Serial" andCounter:50 * i]];
