@@ -461,6 +461,11 @@
     // the parameters controller ask to validate all parameter values. At this time we enable/disable the "done" button.
     // also it's necessary to set the validation flag (validParameterValue) to be able to visualising validation issues
 
+    // Attention parameter value would be cleaned if !parameter.hasValidParameterValue
+    // and therefore the parameter has NO Value. But this happens after evaluating in this method.
+    // This means, that the current parameter value maybe only temporary, so always check
+    // hasValidParameterValue if you want to work with parameter values!
+    
     [NSException raise:@"Unimplemented"
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];
     

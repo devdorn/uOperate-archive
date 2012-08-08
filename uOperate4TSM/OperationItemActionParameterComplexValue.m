@@ -53,7 +53,7 @@
 }
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValue {
-    OperationItemActionParameterValue *result;
+    OperationItemActionParameterValue *result = nil;
     if ([self operationItemActionParameterValues] && [self.operationItemActionParameterValues count] > 0) {
         result = [[self operationItemActionParameterValues] objectAtIndex:0];
         // we should'n accept nil content!

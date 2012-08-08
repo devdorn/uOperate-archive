@@ -92,7 +92,6 @@
 }
 
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index {
-//    NSUInteger result = 0;
     return [[[self.visibleParameterGroups objectAtIndex:index] visibleParameters] count];
 }
 

@@ -64,8 +64,8 @@
 
 -(void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    
-    // let the responsable Controller (hopefully the guy we got the OperationItemAction in the first place) handle 
+
+    // let the responsable Controller (hopefully the guy we got the OperationItemAction in the first place) handle
     // connected parameter checks and let him disable parameters if necessary
     [self validateParametersWithChangedParameter:nil];
     // deletes nil values and set invalid values to nil
@@ -137,7 +137,7 @@
 
 #pragma mark - TableViewDelegate
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    NSString *sectionTitle = [[[[self operationItemAction] parameterGroups] objectAtIndex:section] title];
+    NSString *sectionTitle = [[[[self operationItemAction] visibleParameterGroups] objectAtIndex:section] title];
     if (section == 0) {
         NSMutableArray *multibleTitels = [[NSMutableArray alloc] init];
         for (OperationItem *opItem in self.operationItemAction.operationItems) {
@@ -154,11 +154,11 @@
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-   return [[[[self operationItemAction] parameterGroups] objectAtIndex:section] information]; 
+   return [[[[self operationItemAction] visibleParameterGroups] objectAtIndex:section] information];
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return [[[self operationItemAction] parameterGroups] count];
+    return [[[self operationItemAction] visibleParameterGroups] count];
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {

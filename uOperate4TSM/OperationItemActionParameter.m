@@ -311,7 +311,6 @@
 - (void)cleanValues {
     if (!self.hasValidParameterValue) {
         self.parameterValue.operationItemActionParameterValue = nil;
-        self.validParameterValue = YES;
     }
 
     if (!self.parameterValue.operationItemActionParameterValue) {
@@ -454,14 +453,9 @@
 - (NSArray *)visiblePossibleValues {
     NSMutableArray *visibleValues = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterValue *opVal in self.possibleValues) {
-        if ([opVal.content isKindOfClass:[OperationItemActionParameter class]]) {
+        if (!opVal.isHidden) {
             [visibleValues addObject:opVal];
-        } else {
-            if (!opVal.isHidden) {
-                [visibleValues addObject:opVal];
-            }    
         }
-        
     }
     return visibleValues;
 }
