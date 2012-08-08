@@ -13,28 +13,9 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionsReader.h"
+#import "OperationItemActionParameterValue.h"
 
 @implementation Library
-
-@synthesize acsId = _acsId;
-@synthesize autolabel = _autolabel;
-@synthesize externalMgr = _externalMgr;
-@synthesize lanFree = _lanFree;
-@synthesize lastUpdate = _lastUpdate;
-@synthesize lastUpdateBy = _lastUpdateBy;
-@synthesize libraryName = _libraryName;
-@synthesize librarySerial = _librarySerial;
-@synthesize libraryType = _libraryType;
-@synthesize obeyMountRetention = _obeyMountRetention;
-@synthesize primaryLibMgr = _primaryLibMgr;
-@synthesize privateCategory = _privateCategory;
-@synthesize relabelScratch = _relabelScratch;
-@synthesize scratchCategory = _scratchCategory;
-@synthesize shared = _shared;
-@synthesize wormscratchCat = _wormscratchCat;
-@synthesize WWNNumber = _WWNNumber;
-@synthesize resetDrives = _resetDrives;
-
 
 - (OperationItemType)operationItemType {
     return OperationItemTypeLibrary;
@@ -173,10 +154,17 @@
         param = [checkOutLibVolAction operationItemActionParameterForName:@"FORCE"];
         param.hidden = YES;
 
-        // special control which parameter LABELSource as possible Value.
+        // special control whith parameter LABELSource as possible Value.
         param = [labelLibVolAction operationItemActionParameterForName:@"SEARCH"];
-        param.possibleValues = nil;
-        
+        for (OperationItemActionParameterValue *possibleValue in param.visiblePossibleValues) {
+            if ([possibleValue.content isKindOfClass:[OperationItemActionParameter class]]) {
+                OperationItemActionParameter *param = (OperationItemActionParameter *)possibleValue.content;
+                if ([param.name isEqualToString:@"LABELSource"]) {
+                    possibleValue.hidden = YES;
+                    break;
+                }
+            }
+        }
     }
     
     // only library of type 349X

@@ -73,31 +73,29 @@
     
     parameterToValidate = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
     if (parameterToValidate) {
-        NSString *currentSearchValue = nil;
-        currentSearchValue = parameterToValidate.parameterValue.operationItemActionParameterValue.content;
-        
         // Library type handling at this point only for better testability ("should" never be possible to get bulk for none SCSI Libraries)
         // and in this case we don't have pre-defined values, so the type check isn't done on creation of the actions (operationItemActionsForOperationItems...)
-        if ([currentSearchValue isEqualToString:@"Bulk"] && ![library.libraryType isEqualToString:@"SCSI"]) {
+        if ([parameterToValidate.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]
+            && ![library.libraryType isEqualToString:@"SCSI"]) {
             parameterToValidate.parameterValue = nil;
-            currentSearchValue = nil;
         }
-        
-        // volume_name only if SEARCH=No/not set
-        parameterToValidate = [operationItemAction operationItemActionParameterForName:@"volume_name"];
-        
-        if (parameterToValidate) {
-            if (currentSearchValue && ![currentSearchValue isEqualToString:@"No"]) {
-                parameterToValidate.parameterValue = nil;
-                parameterToValidate.hidden = YES;
-            } else {
-                parameterToValidate.hidden = NO;
-                parameterToValidate.validParameterValue = YES;
-                if (!parameterToValidate.parameterValue.operationItemActionParameterValue) {
-                    // we need a value
-                    parameterToValidate.validParameterValue = NO;
-                    result &= NO;
-                }
+    }
+    
+    // volume_name: only if SEARCH=No/not set
+    parameterToValidate = [operationItemAction operationItemActionParameterForName:@"volume_name"];
+    if (parameterToValidate) {
+        OperationItemActionParameter *searchParam = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
+        NSString *searchValue = searchParam.parameterValue.operationItemActionParameterValue.content;
+        if (searchValue && ![searchValue isEqualToString:@"No"]) {
+            parameterToValidate.parameterValue = nil;
+            parameterToValidate.hidden = YES;
+        } else {
+            parameterToValidate.hidden = NO;
+            parameterToValidate.validParameterValue = YES;
+            if (!parameterToValidate.parameterValue.operationItemActionParameterValue.content) {
+                // we need a value
+                parameterToValidate.validParameterValue = NO;
+                result &= NO;
             }
         }
     }
@@ -123,30 +121,61 @@
         // No and SEARCH=Yes/Bulk not for libraries typ SCSI
         if ([library.libraryType isEqualToString:@"SCSI"]) {
             OperationItemActionParameter *searchParam = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
-            if ([searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
-                || [searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]) {
-                [parameterToValidate operationItemActionValueWithContent:@"No" isVisible:NO];
-            } else {
-                [parameterToValidate operationItemActionValueWithContent:@"No" isVisible:YES];
-            }
+            [parameterToValidate operationItemActionValueWithContent:@"No" isVisible:
+             !([searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
+               || [searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"])];
         }
         
         // Yes and STATus=CLEaner not possible
         OperationItemActionParameter *statusParam = [operationItemAction operationItemActionParameterForName:@"STATus"];
-        if ([statusParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"CLEaner"]) {
-            [parameterToValidate operationItemActionValueWithContent:@"Yes" isVisible:NO];
-        } else {
-            [parameterToValidate operationItemActionValueWithContent:@"Yes" isVisible:YES];
-        }
+        [parameterToValidate operationItemActionValueWithContent:@"Yes" isVisible:![statusParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"CLEaner"]];
     }
     
+    // SWAP: only with volume_name
     parameterToValidate = [operationItemAction operationItemActionParameterForName:@"SWAP"];
     if (parameterToValidate) {
         OperationItemActionParameter *volumeName = [operationItemAction operationItemActionParameterForName:@"volume_name"];
-        if (!volumeName.parameterValue.operationItemActionParameterValue.content) {
+        parameterToValidate.hidden = (!volumeName.parameterValue.operationItemActionParameterValue.content);
+    }
+    
+    return result;
+}
+
+- (BOOL)evaluateLabelLibVolAction:(OperationItemAction *)operationItemAction {
+    BOOL result = YES;
+    OperationItemActionParameter *parameterToValidate;
+
+    // SEARCH: VOLRange or VOLList is mandatory
+    parameterToValidate = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
+    if (parameterToValidate) {
+        if (parameterToValidate.parameterValue.operationItemActionParameterValue) {
+            NSArray *parameterParts = [parameterToValidate.parameterValue.operationItemActionParameterValue.content componentsSeparatedByString:(@" ")];
+
+            NSUInteger validPartCount = 3;
+            // labelsource could also be a part, so check first, if we have LABLESource.
+            // Because LABELSource is implemented as "SubParameter" (which saved in PossibleParameters)
+            // and we could have hidden it, because of the library type (only for SCSI), we have to check first
+            if (!parameterToValidate.visiblePossibleValues.count) {
+                // no param
+                validPartCount = 2;
+            }
+            parameterToValidate.validParameterValue = (parameterParts.count == validPartCount);
+            result &= parameterToValidate.validParameterValue;
+        }
+    }
+    
+    // volume_name: only if SEARCH=not set
+    parameterToValidate = [operationItemAction operationItemActionParameterForName:@"volume_name"];
+    if (parameterToValidate) {
+        OperationItemActionParameter *searchParam = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
+        if (searchParam.parameterValue.operationItemActionParameterValue.content) {
+            parameterToValidate.parameterValue = nil;
             parameterToValidate.hidden = YES;
         } else {
             parameterToValidate.hidden = NO;
+            // we need a value ??
+            parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue.content != nil);
+            result &= parameterToValidate.validParameterValue;
         }
     }
     
@@ -155,13 +184,20 @@
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
-    XLog();
     
     BOOL result = YES;
     
     // ### checkin libvolume ###
     if ([Common string:operationItemAction.name isEqualToString:@"CHECKIn LIBVolume"]) {
         result &= [self evaluateCheckinLibVolAction:operationItemAction];
+    }
+    
+    // ### checkout libvolume ###
+    // no validation
+    
+    // ### checkin libvolume ###
+    if ([Common string:operationItemAction.name isEqualToString:@"LABEL LIBVolume"]) {
+        result &= [self evaluateLabelLibVolAction:operationItemAction];
     }
     
     return result;

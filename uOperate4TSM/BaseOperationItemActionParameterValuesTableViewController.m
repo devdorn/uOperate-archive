@@ -114,11 +114,11 @@
         if ([val isKindOfClass:[OperationItemActionParameterValue class]]) {
             OperationItemActionParameterValue *paramVal = (OperationItemActionParameterValue *) val;
             if ([paramVal.content isKindOfClass:[OperationItemActionParameter class]]) {
-                if (!section1) {
-                    section1 = [[NSMutableArray alloc] init];
-                    [sectionAwareValues addObject:section1];
-                }
                 if (!paramVal.isHidden) {
+                    if (!section1) {
+                        section1 = [[NSMutableArray alloc] init];
+                        [sectionAwareValues addObject:section1];
+                    }
                     [section1 addObject:paramVal.content];
                 }
                 

@@ -68,6 +68,9 @@
     // let the responsable Controller (hopefully the guy we got the OperationItemAction in the first place) handle 
     // connected parameter checks and let him disable parameters if necessary
     [self validateParametersWithChangedParameter:nil];
+    // deletes nil values and set invalid values to nil
+    [self.operationItemAction cleanValuesForParameters];
+
     [[self tableView] reloadData];
     
     self.sectionInfoTitleLabel.text = NSLocalizedString(@"Command to be executed", @"Header Infosection in ActionParameter Dialog");   

@@ -366,7 +366,7 @@
         [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
         [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
         [self valueChanged];
-    } else if (self.operationItemActionParameter.possibleValues.count) {
+    } else if (self.operationItemActionParameter.visiblePossibleValues.count) {
         // single select static list (default)
         [self selectCellAtIndexPath:indexPath];
         [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];

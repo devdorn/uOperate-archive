@@ -33,6 +33,7 @@
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index;
 - (OperationItemActionParameter *)operationItemActionParameterForName:(NSString *)name;
 
+- (void)cleanValuesForParameters;
 - (void)saveChoosenParameterValuesAsUserDefault;
 
 @end

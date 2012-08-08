@@ -67,6 +67,6 @@
 - (void)operationItemActionValueWithContent:(NSString *)content isVisible:(BOOL)isVisible;
 
 - (OperationItemActionParameter *)operationItemActionParameterWithValue:(OperationItemActionParameter *)param;
-- (void)cleanNilValuesForParameter:(OperationItemActionParameter *)parameter;
+- (void)cleanValues;
 
 @end

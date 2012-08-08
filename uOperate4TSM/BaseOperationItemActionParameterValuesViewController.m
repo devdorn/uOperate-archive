@@ -42,7 +42,7 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    [super viewWillAppear:animated]; 
+    [super viewWillAppear:animated];
     [self setInfoContent];
 
     // register for keyboard notifications
@@ -160,7 +160,7 @@
 }
 
 - (void)done:(id)sender {
-    [self.operationItemActionParameter cleanNilValuesForParameter:self.operationItemActionParameter];
+    [self.operationItemActionParameter cleanValues];
     [self endDialog];
 }
 

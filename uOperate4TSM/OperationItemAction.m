@@ -97,7 +97,7 @@
 }
 
 - (OperationItemActionParameter *)operationItemActionParameterForName:(NSString *)name {
-    for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
+    for (OperationItemActionParameterGroup *group in self.parameterGroups) {
         for (OperationItemActionParameter *param in group.parameters) {
             if ([param.name isEqualToString:name]) {
                 return param;
@@ -105,6 +105,14 @@
         }
     }
     return nil;
+}
+
+- (void)cleanValuesForParameters{
+    for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
+        for (OperationItemActionParameter *param in group.visibleParameters) {
+            [param cleanValues];
+        }
+    }
 }
 
 - (void)saveChoosenParameterValuesAsUserDefault {

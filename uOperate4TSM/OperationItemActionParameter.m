@@ -308,9 +308,14 @@
     return result;
 }
 
-- (void)cleanNilValuesForParameter:(OperationItemActionParameter *)parameter {
-    if (!parameter.parameterValue.operationItemActionParameterValue) {
-        parameter.parameterValue.operationItemActionParameters = nil;
+- (void)cleanValues {
+    if (!self.hasValidParameterValue) {
+        self.parameterValue.operationItemActionParameterValue = nil;
+        self.validParameterValue = YES;
+    }
+
+    if (!self.parameterValue.operationItemActionParameterValue) {
+        self.parameterValue.operationItemActionParameters = nil;
     }
 }
 
@@ -322,7 +327,7 @@
 - (void)saveAsUserDefault {
 //    XLog(@"ParameterName : %@ with key %@", self.name, self.keyForUserDefaults);
     
-    [self cleanNilValuesForParameter:self];
+    [self cleanValues];
     NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
     [[SettingsStoreUserDefaults sharedStore] 
      setObject:myEncodedObject forKey:[self keyForUserDefaults]];
