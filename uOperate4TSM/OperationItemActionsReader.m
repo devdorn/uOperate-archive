@@ -187,6 +187,8 @@
             action.hidden = [[actionDict objectForKey:@"Hidden"] boolValue];                
         }
         
+        action.customPopUpController = [actionDict objectForKey:@"customPopUpController"];
+        
         action.parameterGroups = [self operationItemActionParameterGroupsFromPlistArray:[actionDict objectForKey:@"ParameterGroups"] andOperationItemAction:action];
         
         [actions addObject:action];
@@ -342,7 +344,6 @@
 
 + (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray{
     OperationItemAction *result;
-    XLog(@"sourceArray.count %d", sourceArray.count);
     NSArray *foundArray = [sourceArray filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"name==[cd] %@", operationItemActionName]];
 
     if (foundArray.count == 1) {

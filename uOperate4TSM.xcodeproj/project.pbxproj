@@ -307,6 +307,7 @@
 		01BE59CC15AACCF100B20B9A /* LabelLibVolumeSearchViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LabelLibVolumeSearchViewController.h; sourceTree = "<group>"; };
 		01BF8C5E15CFC205003527BC /* LibraryActionTests.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LibraryActionTests.h; sourceTree = "<group>"; };
 		01BF8C5F15CFC205003527BC /* LibraryActionTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LibraryActionTests.m; sourceTree = "<group>"; };
+		01BF8C6215D27C61003527BC /* CustomActionPopUpController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CustomActionPopUpController.h; sourceTree = "<group>"; };
 		01C3CA6A15790BA200100222 /* SortView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SortView.h; sourceTree = "<group>"; };
 		01C3CA6B15790BA200100222 /* SortView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SortView.m; sourceTree = "<group>"; };
 		01C3CA6F15790CB700100222 /* UIColor+Hex.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+Hex.h"; sourceTree = "<group>"; };
@@ -594,6 +595,7 @@
 				01E7127815BAC0B500CFF9F0 /* LibraryVolumeListViewController.m */,
 				0136C892156CF0E80085118A /* BaseOperationItemListViewController.h */,
 				0136C893156CF0E80085118A /* BaseOperationItemListViewController.m */,
+				01BF8C6215D27C61003527BC /* CustomActionPopUpController.h */,
 			);
 			name = OperationItemViewController;
 			sourceTree = "<group>";

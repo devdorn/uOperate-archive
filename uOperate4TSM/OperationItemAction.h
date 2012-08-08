@@ -22,6 +22,7 @@
 @property (nonatomic, strong) NSArray *operationItems;
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, copy) NSString *executionCommand;
+@property (nonatomic, copy) NSString *customPopUpController;
 
 - (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems andIdentifier:(NSInteger)indentifier;
 

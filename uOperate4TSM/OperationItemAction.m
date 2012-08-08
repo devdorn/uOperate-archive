@@ -51,6 +51,8 @@
         [copy setAvailableVersionRange:self.availableVersionRange];
         [copy setHidden:self.hidden];
         [copy setNeedOperationItem:self.needOperationItem];
+        [copy setCustomPopUpController:self.customPopUpController];
+        
 //        XLog(@"copy : %@", [copy title]);  
         
         // re-set the Pointer for children

@@ -13,6 +13,7 @@
 #import "OperationItemAction.h"
 #import "OperationsProcessStore.h"
 #import "User.h"
+#import "CustomActionPopUpController.h"
 
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
@@ -309,32 +310,44 @@
 #pragma mark - ActionSheetDelegate
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-//    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
-    
     // Identifier the actions
     if ([actionSheet tag] == ActionsDialogTagNumber) {
         if ([actionSheet cancelButtonIndex] != buttonIndex) {
             
             NSArray *operationItemActions = [self operationItemActionsForSelectedOperationItems];
-            // TODO: make this call save!
+
             self.currentOperationItemAction = [operationItemActions objectAtIndex:buttonIndex];
             
-            if (!self.currentOperationItemAction.isParameterless) {
+            if (self.currentOperationItemAction.isParameterless
+                && !self.currentOperationItemAction.customPopUpController) {
+                [self dialogOKCancelWithTitle:[NSString stringWithFormat:NSLocalizedString(@"Proceed with %@?", @"Headline for ActionSheet Alert"),
+                                               self.currentOperationItemAction.title]];
+                return;
+            }
+            
+            UINavigationController *navigationController;
+
+            // if we have an custom popup controller configured in actions plist,
+            // it must be conforme the "CustomActionPopUpController" protocol,
+            // which needs an init method with OperationItem parameter
+            if (self.currentOperationItemAction.customPopUpController) {
+                Class myClass = NSClassFromString(self.currentOperationItemAction.customPopUpController);
+                id<CustomActionPopUpController> customController = [(id <CustomActionPopUpController>)[myClass alloc] initWithOperationItem:[self.currentOperationItemAction.operationItems objectAtIndex:0]];
+
+                navigationController = [[UINavigationController alloc]
+                                        initWithRootViewController:(UIViewController *)customController];
+            } else {
                 OperationItemActionParametersViewController *actionParametersController = [[OperationItemActionParametersViewController alloc] initWithOperationItemAction:self.currentOperationItemAction];
                 [actionParametersController setDelegate:self];
                 
-                UINavigationController *navigationController = [[UINavigationController alloc]
+                navigationController = [[UINavigationController alloc]
                                                                 initWithRootViewController:actionParametersController];
-                
-                [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
-                [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-                
-                [self presentViewController:navigationController animated:YES completion: nil];
-                
-            } else {
-                [self dialogOKCancelWithTitle:[NSString stringWithFormat:NSLocalizedString(@"Proceed with %@?", @"Headline for ActionSheet Alert"), 
-                                               self.currentOperationItemAction.title]];
             }
+
+            [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
+            [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+            
+            [self presentViewController:navigationController animated:YES completion: nil];
         }
     } else if (buttonIndex == 0) { // OK!
         if (self.currentOperationItemAction) {

@@ -413,5 +413,15 @@
             </dict>
         </array>
     </dict>
+    <dict>
+        <key>Identifier</key>
+		<integer>010105</integer>
+        <key>Name</key>
+		<string>Library Volumes</string>
+		<key>Title</key>
+		<string>library volumes</string>
+        <key>customPopUpController</key>
+        <string>LibraryVolumeListViewController</string>
+    </dict>
 </array>
 </plist>

@@ -20,53 +20,75 @@
 
 @implementation LibraryVolumeListViewController
 
-- (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumeNames {
+- (id)initWithOperationItem:(OperationItem *)operationItem {
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
-        self.currentLibrary = library;
+        self.currentLibrary = (Library*) operationItem;
         [self setTitle:@"Library Volumes"];
+        self.sortItems = [LibraryVolume entitySortColumnTitles];
+        [[self sortView] setSortItems:self.sortItems];
+        
+        self.selectionMode = LibraryVolumesSelectionModeNone;
+        // we need to re-init navigation bar, bacause of selectionMode dependencys
+        [self initNavigationBar];
+    }
+    return self;
+}
+
+- (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumeNames {
+    self = [self initWithOperationItem:library];
+    if (self) {
         self.selectionMode = selectionMode;
+
+        // we need to re-init navigation bar, bacause of selectionMode dependencys
+        [self initNavigationBar];
+
         if (preselectedLibraryVolumeNames.count) {
             _preselectedLibraryVolumeNames = preselectedLibraryVolumeNames;
             _canPreselect = YES;
         }
-
-        self.sortItems = [LibraryVolume entitySortColumnTitles];
-        [[self sortView] setSortItems:self.sortItems];
-        
         _filteredLibVolList = [[NSMutableArray alloc] init];
     }
     return self;    
 }
 
 - (void)initNavigationBar {
-    // left
-    self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel 
+    self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
                                                                   target:self 
                                                                   action:@selector(cancel:)];
-    [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
 
-    // right
-    self.refreshButton = [[UIBarButtonItem alloc] 
+    self.refreshButton = [[UIBarButtonItem alloc]
                           initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
                           target:self
                           action:@selector(refreshData:)];
-
-    self.sortButton = [[UIBarButtonItem alloc] 
+    
+    self.sortButton = [[UIBarButtonItem alloc]
                        initWithTitle:@"Sort" style:UIBarButtonItemStylePlain
                        target:self
                        action:@selector(toggleSortBar:)];
     
-    self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone 
-                                                                    target:self 
+    self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
+                                                                    target:self
                                                                     action:@selector(done:)];
     
-    [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
-                                                   self.doneButton,
-                                                   self.refreshButton, 
-                                                   self.sortButton, 
-                                                   nil] 
-                                         animated:YES];
+    if (self.selectionMode == LibraryVolumesSelectionModeNone){
+        // "read-only mode"
+        [[self navigationItem] setLeftBarButtonItem:self.doneButton animated:YES];
+        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
+                                                       self.refreshButton,
+                                                       self.sortButton,
+                                                       nil]
+                                             animated:YES];
+    } else {
+        [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
+        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
+                                                       self.doneButton,
+                                                       self.refreshButton,
+                                                       self.sortButton,
+                                                       nil]
+                                             animated:YES];
+
+    }
 }
 
 - (void)initToolBar {
@@ -90,7 +112,14 @@
 
 - (void)endDialog {
     [[self view] endEditing:YES];
-    [[self navigationController] popViewControllerAnimated:YES];
+    
+    if (self.selectionMode == LibraryVolumesSelectionModeNone){
+        // we are presented as modal View (Formsheet)
+        [self.parentViewController dismissModalViewControllerAnimated:YES];
+    } else {
+        // we are presented as part of a property dialog (we had to select LibVols)
+        [[self navigationController] popViewControllerAnimated:YES];
+    }
 }
 
 - (void)cancel:(id)sender {
@@ -98,7 +127,9 @@
 }
 
 - (void)done:(id)sender {
-    if (self.delegate && [self.delegate conformsToProtocol:@protocol(LibraryVolumeListViewControllerDelegate)]) {
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(LibraryVolumeListViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(libraryVolumeListViewController:didFinishWithSelectedLibraryVolumes:)]) {
         [self.delegate libraryVolumeListViewController:self didFinishWithSelectedLibraryVolumes:self.selectedItems];
     }
 
