@@ -62,6 +62,7 @@
         [copy setCustomValuesControllerName:self.customValuesControllerName];
         [copy setKeyForUserDefaults:self.keyForUserDefaults];
         [copy setRootParameter:self.rootParameter];
+        [copy setValidParameterValue:self.validParameterValue];
         
         // we can't make a deep copy because we have an infinite loop
         // pointer must be set from the parent (OperationItemActionParameterGroup in this case)

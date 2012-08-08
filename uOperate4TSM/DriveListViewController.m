@@ -63,9 +63,8 @@
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 
-- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-//    XLog();
-    // this method must be used to do context dependend stuff on Parameters, like hiding
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
+    return YES;
 }
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
@@ -81,22 +80,6 @@
     }
     
     [self dismissModalViewControllerAnimated:YES];
-
-}
-
-- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
-//    XLog();
-    // the parameters controller ask to validate all parameter values. At this time we enable/disable the "done" button.
-    // Also it's necessary to set the validation flag (validParameterValue) to be able to visualising validation issues
-    
-    for (OperationItemActionParameterGroup *group in operationItemAction.parameterGroups) {
-        for (OperationItemActionParameter *param in group.parameters) {
-            // dummy, we sometimes use this controller for tests. Normally this method is not called because drives has
-            // no parameter dialog at this time....
-            param.validParameterValue = YES;
-        }
-    }
-    return YES;
 }
 
 

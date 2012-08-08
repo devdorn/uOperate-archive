@@ -63,55 +63,54 @@
     return @"Library";
 }
 
-#pragma mark - OperationItemActionParametersViewControllerDelegate
-- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-//    XLog();
+
+#pragma mark - Validation
+
+- (BOOL)evaluateCheckinLibVolAction:(OperationItemAction *)operationItemAction {
+    BOOL result = YES;
+    OperationItemActionParameter *parameterToValidate;
     
-    if (!operationItemAction) {
-        return;
+    // Search
+    NSString *currentSearchValue = nil;
+    parameterToValidate = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
+    currentSearchValue = parameterToValidate.parameterValue.operationItemActionParameterValue.content;
+    
+    // Library type handling at this point only for better testability ("should" never be possible to get bulk for none SCSI Libraries)
+    // and in this case we don't have pre-defined values, so the type check isn't done on creation of the actions (operationItemActionsForOperationItems...)
+    if ([currentSearchValue isEqualToString:@"Bulk"]
+        && ![((Library *)[operationItemAction.operationItems objectAtIndex:0]).libraryType isEqualToString:@"SCSI"]) {
+        parameterToValidate.parameterValue = nil;
+        currentSearchValue = nil;
     }
-
-//     XLog(@"Check, and maybe change Values of dependent Parameters from Action: %@", [operationItemAction name]);
-
-    // ### checkin libvolume ###
-    if ([operationItemAction.name isEqualToString:@"CHECKIn LIBVolume"]) {
-        NSString *currentSearchValue = nil;
-        OperationItemActionParameter *searchParameter =  [operationItemAction operationItemActionParameterForName:@"SEARCH"];
-        currentSearchValue = searchParameter.parameterValue.operationItemActionParameterValue.content;
-        
-        // Library type handling at this point only for better testability ("should" never be possible to get bulk for none SCSI Libraries)
-        // and in this case we don't have pre-defined values, so the type check isn't done on creation of the actions (operationItemActionsForOperationItems...)
-        if ([currentSearchValue isEqualToString:@"Bulk"]
-            && ![((Library *)[operationItemAction.operationItems objectAtIndex:0]).libraryType isEqualToString:@"SCSI"]) {
-            searchParameter.parameterValue = nil;
-            currentSearchValue = nil;
-        }
-        
-        // ## volume_name only if SEARCH=No/not set
-        OperationItemActionParameter *volumeNameParameter =  [operationItemAction operationItemActionParameterForName:@"volume_name"];
-
-        if (currentSearchValue && ![currentSearchValue isEqualToString:@"No"]) {
-            volumeNameParameter.parameterValue = nil;
-            volumeNameParameter.hidden = YES;
-        } else {
-            volumeNameParameter.hidden = NO;
+    
+    // ## volume_name only if SEARCH=No/not set
+    parameterToValidate = [operationItemAction operationItemActionParameterForName:@"volume_name"];
+    
+    if (currentSearchValue && ![currentSearchValue isEqualToString:@"No"]) {
+        parameterToValidate.parameterValue = nil;
+        parameterToValidate.hidden = YES;
+    } else {
+        parameterToValidate.hidden = NO;
+        parameterToValidate.validParameterValue = YES;
+        if (!parameterToValidate.parameterValue.operationItemActionParameterValue) {
+            // we need a value
+            parameterToValidate.validParameterValue = NO;
+            result &= NO;
         }
     }
+    
+    return result;
 }
 
-- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
+#pragma mark - OperationItemActionParametersViewControllerDelegate
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
+    XLog();
     
-    BOOL result = NO;
+    BOOL result = YES;
     
-    // DUMMY!!
-    for (OperationItemActionParameterGroup *group in operationItemAction.parameterGroups) {
-        for (OperationItemActionParameter *param in group.parameters) {
-//            XLog(@"Validate Values of: %@", [param name]);
-            param.validParameterValue = YES;
-            if ([param.parameterValue.operationItemActionParameterValues count] > 0) {
-                result = YES;
-            }
-        }
+    // ### checkin libvolume ###
+    if ([Common string:operationItemAction.name isEqualToString:@"CHECKIn LIBVolume"]) {
+        result &= [self evaluateCheckinLibVolAction:operationItemAction];
     }
     
     return result;

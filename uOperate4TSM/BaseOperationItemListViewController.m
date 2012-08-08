@@ -456,13 +456,10 @@
 
 
 #pragma mark - ActionPropertiesViewControllerDelegate
-- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-    // this method must be used to do context dependend stuff on Parameters, like hiding
-}
-
-- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionPropertiesViewController canAcceptOperationItemActionParameterValuesOfOperationItemAction:(OperationItemAction *)operationItemAction {
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
+    // this method must be used to do validation and context dependend stuff on Parameters, like hiding
     // the parameters controller ask to validate all parameter values. At this time we enable/disable the "done" button.
-    // Also it's necessary to set the validation flag (validParameterValue) to be able to visualising validation issues
+    // also it's necessary to set the validation flag (validParameterValue) to be able to visualising validation issues
 
     [NSException raise:@"Unimplemented"
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];

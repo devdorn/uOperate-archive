@@ -17,10 +17,6 @@
 
 @implementation OperationItemActionParametersViewController
 
-@synthesize tableView = _tableView;
-@synthesize delegate = _delegate;
-@synthesize operationItemAction = _operationItemAction;
-
 - (id)initWithOperationItemAction:(OperationItemAction *)operationItemAction {
     self = [self init];
     if (self) {
@@ -60,8 +56,6 @@
                                              selector:@selector(parameterValueChanged:) 
                                                  name:NOTIFICATION_OP_IAPV_CHANGED
                                                object:nil];
-
-    [self validateParameters];
 }
 
 - (void)viewWillUnload {
@@ -73,12 +67,8 @@
     
     // let the responsable Controller (hopefully the guy we got the OperationItemAction in the first place) handle 
     // connected parameter checks and let him disable parameters if necessary
-    if ([self delegate]
-        && [[self delegate] conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]) {
-        [[self delegate] operationItemActionParametersViewController:self evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]];
-        
-        [[self tableView] reloadData];
-    }
+    [self validateParametersWithChangedParameter:nil];
+    [[self tableView] reloadData];
     
     self.sectionInfoTitleLabel.text = NSLocalizedString(@"Command to be executed", @"Header Infosection in ActionParameter Dialog");   
     self.sectionInfoContent = self.operationItemAction.executionCommand;
@@ -100,15 +90,15 @@
     }
 }
 
-- (void)validateParameters {
+- (void)validateParametersWithChangedParameter:(OperationItemActionParameter *)parameter {
     BOOL isValid = NO;
     
-    //   XLog(@"changed value, current value count = %d", [[operationItemActionParameter parameterValues] count]);
-    if (self.delegate
+     if (self.delegate
         && [self.delegate conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]
-        && [self.delegate respondsToSelector:@selector(operationItemActionParametersViewController:canAcceptOperationItemActionParameterValuesOfOperationItemAction:)] ) {
-        isValid = [self.delegate operationItemActionParametersViewController:self
-              canAcceptOperationItemActionParameterValuesOfOperationItemAction:self.operationItemAction];
+         && [self.delegate respondsToSelector:@selector(operationItemActionParametersViewController:evaluateOperationItemActionParametersOfOperationItemAction:withChangedParameter:)]) {
+            
+       isValid = [self.delegate operationItemActionParametersViewController:self evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]
+         withChangedParameter:parameter];
     }
     
     if (isValid) {
@@ -123,15 +113,8 @@
     
     OperationItemActionParameter *parameter =  [[notification userInfo] objectForKey:kOperationItemActionParameter];
     
-    for (OperationItemActionParameter *param in parameter.parameterValue.operationItemActionParameters) {
-//        XLog(@"parameter = %@", parameter.name);
-    }
-    
-    for (OperationItemActionParameterValue *val in parameter.parameterValue.operationItemActionParameterValues) {
-//        XLog(@"parameterValues content= %@", val.content);
-    }
-    
-    [self validateParameters];
+    [self validateParametersWithChangedParameter:parameter];
+    [[self tableView] reloadData];
 }
 
 #pragma mark -

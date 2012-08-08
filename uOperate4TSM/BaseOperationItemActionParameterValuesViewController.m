@@ -28,14 +28,15 @@
                                                                       action:@selector(cancel:)];
         [[self navigationItem] setLeftBarButtonItem:_cancelButton animated:YES];
         
-        _doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone 
+        _doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
                                                                     target:self 
                                                                     action:@selector(done:)];
-        //[_doneButton setEnabled:NO];
 
         [[self navigationItem] setRightBarButtonItem:_doneButton animated:YES];
+        _doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
         
         [self setTitle:[[self operationItemActionParameter] name]];
+        
     }
     return self;
 }
@@ -111,11 +112,6 @@
         }
     }
         
-    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_OP_IAPV_CHANGED 
-                                                        object:self 
-                                                      userInfo:[NSDictionary dictionaryWithObject:[self operationItemActionParameter]
-                                                      forKey:kOperationItemActionParameter]];
-
     // here we have to put the current parameter to the "parent" Parameter. The Controller which loads us is the delegate and therefore our parent controller
     if (self.delegate 
         && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]
@@ -123,6 +119,12 @@
         [self.delegate valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:self.operationItemActionParameter]; 
     }
     
+    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_OP_IAPV_CHANGED
+                                                        object:self
+                                                      userInfo:[NSDictionary dictionaryWithObject:[self operationItemActionParameter] forKey:kOperationItemActionParameter]];
+
+    _doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
+
     [self setInfoContent];
 }
 
