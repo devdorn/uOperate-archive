@@ -105,10 +105,15 @@
     } 
 }
 
+- (void)reloadTableData {
+    self.sectionAwareActionParameterValues = nil;
+    [self.tableView reloadData];
+}
+
 - (void)filterItemsWithSearchText:(NSString *)searchText {
     if (!searchText || searchText.length == 0) {
         _isSearching = NO;
-        [self.tableView reloadData];
+        [self reloadTableData];
         return;
     }
     
@@ -120,7 +125,7 @@
     }
     
     _filteredItems = [self operationItemActionParameterValuesForList:searchResult];
-    [self.tableView reloadData];
+    [self reloadTableData];
 }
 
 #pragma mark - SearchBarDelegate
@@ -144,7 +149,7 @@
     [searchBar resignFirstResponder];
     searchBar.text = @"";
     _isSearching = NO;
-    [self.tableView reloadData];
+    [self reloadTableData];
 }
 
 #pragma mark - Table Helper
@@ -196,11 +201,13 @@
 }
 
 - (NSArray *)dataSourceItems {
+    NSArray *result;
     if (_isSearching) {
-        return _filteredItems;
+        result =  _filteredItems;
     } else {
-        return [super dataSourceItems];
+        result =  [super dataSourceItems];
     }
+    return result;
 }
 
 - (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
@@ -215,7 +222,7 @@
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     CGFloat result = tableView.rowHeight;
-    
+
     // little weired but sadly only the cell should know it's height for sure
     id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
     if ([currentItem isKindOfClass:[OperationItemActionParameterValue class]]) {
@@ -252,6 +259,8 @@
     } else {
         _hasNoResults = NO;
     }
+    
+        XLog(@"count %d",count);
     
     return count;
 }
