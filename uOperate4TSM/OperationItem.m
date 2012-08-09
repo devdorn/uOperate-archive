@@ -41,6 +41,19 @@
     return OperationItemTypeUnknown;
 }
 
+#pragma mark -
+
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[OperationItem class]]) {
+        return NO;
+    }
+    
+    OperationItem *operationItem = object;
+    
+    BOOL result = [self.title isEqualToString:operationItem.title];
+    return result;
+}
+
 @end
 
 

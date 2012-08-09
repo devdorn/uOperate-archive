@@ -88,4 +88,16 @@
     return result;
 }
 
+#pragma mark -
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[LibraryVolume class]]) {
+        return NO;
+    }
+    
+    LibraryVolume *item = object;
+    
+    BOOL result = [self.volumeName isEqualToString:item.volumeName];
+    return result;
+}
+
 @end

@@ -117,4 +117,16 @@
     return result;
 }
 
+#pragma mark -
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[Drive class]]) {
+        return NO;
+    }
+    
+    Drive *item = object;
+    
+    BOOL result = [self.driveName isEqualToString:item.driveName];
+    return result;
+}
+
 @end

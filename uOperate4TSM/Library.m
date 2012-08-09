@@ -194,4 +194,16 @@
 }
 
 
+#pragma mark -
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[Library class]]) {
+        return NO;
+    }
+    
+    Library *item = object;
+    
+    BOOL result = [self.libraryName isEqualToString:item.libraryName];
+    return result;
+}
+
 @end
