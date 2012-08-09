@@ -34,12 +34,13 @@
           shouldReturnWithText:(NSString *)text {
     if (self.selectedItem) {
         [self setCurrentValueWithPossibleValue:self.selectedItem];
-        [self.view endEditing:YES];
-        return YES;
     }
-    
-    // validation?
-    return NO;
+
+    [self.view endEditing:YES];
+    return YES;
+
+//    // validation?
+//    return NO;
 }
 
 - (BOOL)shouldInsertBulk {
