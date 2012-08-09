@@ -512,12 +512,11 @@
 }
 
 - (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem {
-    if (!selectedItem) {
-        return;
-    }
-    
     [[self selectedItems] removeAllObjects];
-    [[self selectedItems] addObject:selectedItem];
+    
+    if (selectedItem) {
+        [[self selectedItems] addObject:selectedItem];
+    }
 }
 
 - (OperationItemActionParameterValue *)selectedItem {

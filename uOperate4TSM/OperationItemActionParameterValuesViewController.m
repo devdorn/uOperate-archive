@@ -201,13 +201,11 @@
 }
 
 - (NSArray *)dataSourceItems {
-    NSArray *result;
     if (_isSearching) {
-        result =  _filteredItems;
+        return _filteredItems;
     } else {
-        result =  [super dataSourceItems];
+        return [super dataSourceItems];
     }
-    return result;
 }
 
 - (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
@@ -259,9 +257,6 @@
     } else {
         _hasNoResults = NO;
     }
-    
-        XLog(@"count %d",count);
-    
     return count;
 }
 

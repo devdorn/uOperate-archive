@@ -69,7 +69,6 @@
             }
         }
 
-        // TODO!!!
         // reopen panels if the selection changed or we haven't init our segmented control yet
         BOOL reopenPanels =  ![self.selectedItem isEqual:savedServer] || !_segmentedControl;
         self.selectedItem = savedServer;
@@ -259,17 +258,6 @@
     } else {
         self.tableView.scrollEnabled = NO;
     }
-    
-    
-//    if (!self.sourceItems.count) {
-//        UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 44.0f)];
-//        label.text = @"no data!";
-//        label.tag = 150471;
-//        [self.tableView addSubview:label];
-//    } else {
-//        id obj = [self.tableView viewWithTag:150471];
-//        [obj removeFromSuperview];
-//    }
 
     [self initSegmentedControl];
     [self initNavigationBar];
@@ -414,7 +402,6 @@
     
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
-//        self.n
         [[self navigationController] pushViewController:panelsMenuController animated:YES];
     } else {
         [self showPanel:nil];

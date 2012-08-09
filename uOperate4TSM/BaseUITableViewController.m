@@ -44,12 +44,11 @@
 }
 
 - (void)setSelectedItem:(id)selectedItem {
-    if (!selectedItem) {
-        return;
-    }
-    
     [[self selectedItems] removeAllObjects];
-    [[self selectedItems] addObject:selectedItem];
+
+    if (selectedItem) {
+        [[self selectedItems] addObject:selectedItem];
+    }
 }
 
 - (id)selectedItem {
