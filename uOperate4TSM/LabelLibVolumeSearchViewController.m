@@ -86,6 +86,7 @@
         }
         self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramValue;
     }
+
     [self valueChanged];
 }
 

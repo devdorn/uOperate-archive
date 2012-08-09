@@ -49,7 +49,6 @@
 @property (nonatomic, readonly) NSArray *operationItems;
 @property (nonatomic, getter = hasValidParameterValue) BOOL validParameterValue;
 
-- (void)clearValues;
 - (NSString *)executionCommand;
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup;

@@ -91,7 +91,7 @@
 
 - (void)valueChanged {
     // if we have a value and subparameters with required (and therefore default) values we have to add/remove these parameters
-    for (OperationItemActionParameterValue *val in self.operationItemActionParameter.possibleValues) {
+    for (OperationItemActionParameterValue *val in self.operationItemActionParameter.visiblePossibleValues) {
         if ([val.content isKindOfClass:[OperationItemActionParameter class]]) {
             OperationItemActionParameter *subParam = (OperationItemActionParameter *)val.content;
             OperationItemActionParameterComplexValue *parameterValue = self.operationItemActionParameter.parameterValue;
@@ -111,7 +111,7 @@
             }
         }
     }
-        
+    
     // here we have to put the current parameter to the "parent" Parameter. The Controller which loads us is the delegate and therefore our parent controller
     if (self.delegate 
         && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]

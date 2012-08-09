@@ -13,8 +13,6 @@
 #import "BaseUOperateModel.h"
 
 @implementation BaseOperationItemActionParameterValuesTableViewController
-@synthesize selectedItems = _selectedItems;
-@synthesize tableView = _tableView;
 
 - (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list {
     NSMutableArray *result = [[NSMutableArray alloc] init];
@@ -29,6 +27,7 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
+    self.sectionAwareActionParameterValues = nil;
     [self.tableView reloadData];
 }
 
@@ -55,7 +54,7 @@
             < [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] count]) {
             [[self selectedItems] addObject:possibleValue];    
         }
-    } else if (self.operationItemActionParameter.possibleValues.count) {
+    } else if (self.operationItemActionParameter.visiblePossibleValues.count) {
         // single select static list (default)
         cell.textLabel.text = [possibleValue content];
         if ([possibleValue isDefaultValue] && [possibleValue isRequired]) {
@@ -106,41 +105,41 @@
 }
 
 - (NSMutableArray *)sectionAwareActionParameterValues {
-    NSMutableArray *sectionAwareValues = [[NSMutableArray alloc] init];
-    NSMutableArray *section0 = [[NSMutableArray alloc] init];
-    
-    NSMutableArray *section1;
-    for (id val in [self dataSourceItems]) {
-        if ([val isKindOfClass:[OperationItemActionParameterValue class]]) {
-            OperationItemActionParameterValue *paramVal = (OperationItemActionParameterValue *) val;
-            if ([paramVal.content isKindOfClass:[OperationItemActionParameter class]]) {
-                if (!paramVal.isHidden) {
-                    if (!section1) {
-                        section1 = [[NSMutableArray alloc] init];
-                        [sectionAwareValues addObject:section1];
+    if (!_sectionAwareActionParameterValues) {
+        
+        _sectionAwareActionParameterValues = [[NSMutableArray alloc] init];
+        NSMutableArray *section0 = [[NSMutableArray alloc] init];
+        
+        NSMutableArray *section1;
+        for (id val in [self dataSourceItems]) {
+            if ([val isKindOfClass:[OperationItemActionParameterValue class]]) {
+                OperationItemActionParameterValue *paramVal = (OperationItemActionParameterValue *) val;
+                if ([paramVal.content isKindOfClass:[OperationItemActionParameter class]]) {
+                    if (!paramVal.isHidden) {
+                        if (!section1) {
+                            section1 = [[NSMutableArray alloc] init];
+                            [_sectionAwareActionParameterValues addObject:section1];
+                        }
+                        [section1 addObject:paramVal.content];
                     }
-                    [section1 addObject:paramVal.content];
-                }
-                
-            } else {
-                if (!paramVal.isHidden) {
-                    [section0 addObject:paramVal];
+                    
+                } else {
+                    if (!paramVal.isHidden) {
+                        [section0 addObject:paramVal];
+                    }
                 }
             }
-        } else {
-            [section0 addObject:val];
+        }
+        
+        if (self.additionalDataSourceItems) {
+            [section0 addObjectsFromArray:self.additionalDataSourceItems];
+        }
+        
+        if (section0.count || self.operationItemActionParameter.isManualParameterType) {
+            [_sectionAwareActionParameterValues insertObject:section0 atIndex:0];
         }
     }
-    
-    if (self.additionalDataSourceItems) {
-        [section0 addObjectsFromArray:self.additionalDataSourceItems];
-    }
-    
-    if (section0.count || self.operationItemActionParameter.isManualParameterType) {
-        [sectionAwareValues insertObject:section0 atIndex:0];
-    }
-    
-    return sectionAwareValues;
+    return _sectionAwareActionParameterValues;
 }
 
 - (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {

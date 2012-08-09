@@ -15,6 +15,7 @@
 
 @property (nonatomic, strong) NSMutableArray *selectedItems;
 @property (nonatomic, strong) UITableView *tableView;
+@property (nonatomic, strong) NSMutableArray *sectionAwareActionParameterValues;
 
 - (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem; 
 - (OperationItemActionParameterValue *)selectedItem;
@@ -31,7 +32,6 @@
 - (NSArray *)dataSourceItems;
 - (NSArray *)additionalDataSourceItems;
 - (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath;
-- (NSMutableArray *)sectionAwareActionParameterValues;
 
 - (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list;
 - (NSString *)titleForSectionHeader;

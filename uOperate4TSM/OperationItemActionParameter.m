@@ -438,15 +438,10 @@
     return _disabled;
 }
 
-- (void)clearValues {
-    self.parameterValue.operationItemActionParameterValues = nil;
-    self.parameterValue.operationItemActionParameters = nil;
-}
-
 - (void)setDisabled:(BOOL)disabled {
     _disabled = disabled;
     if (_disabled) {
-        [self clearValues];
+        self.parameterValue = nil;
     }
 }
 
@@ -460,15 +455,8 @@
     return visibleValues;
 }
 
-- (OperationItemActionParameterValue *)operationItemActionParameterValueAtIndex:(NSUInteger)index {
-    if (self.possibleValues && (index < self.possibleValues.count)) {
-        return [[self possibleValues] objectAtIndex:index];
-    }
-    return nil;
-}
-
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index {
-    if (self.visiblePossibleValues && (index < self.possibleValues.count)) {
+    if (self.visiblePossibleValues && (index < self.visiblePossibleValues.count)) {
         return [[self visiblePossibleValues] objectAtIndex:index];
     }
     return nil;
@@ -476,8 +464,8 @@
 
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue {
     if (self.defaultValueIndex >= 0 
-        && (self.defaultValueIndex < self.possibleValues.count)) {
-        OperationItemActionParameterValue *value =  [[self possibleValues] objectAtIndex:[self defaultValueIndex]];
+        && (self.defaultValueIndex < self.visiblePossibleValues.count)) {
+        OperationItemActionParameterValue *value =  [[self visiblePossibleValues] objectAtIndex:[self defaultValueIndex]];
         if (value.isHidden) {
             return nil;
         }

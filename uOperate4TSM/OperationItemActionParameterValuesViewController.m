@@ -42,7 +42,7 @@
 - (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
     NSString *text = baseFormFieldCell.value;
     BOOL changed = NO;
-    
+
     if (self.operationItemActionParameter.validationExpression.length && text.length) {
         NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:self.operationItemActionParameter.validationExpression
                                                                                options:NSRegularExpressionCaseInsensitive 
@@ -55,7 +55,11 @@
         }
     }
     
-    OperationItemActionParameterValue *paramVal = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue;
+    OperationItemActionParameterValue *paramVal;
+    // get param (if not pre-defined!)
+    if (![self.operationItemActionParameter.visiblePossibleValues containsObject:self.operationItemActionParameter.parameterValue.operationItemActionParameterValue]) {
+        paramVal = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue;
+    }
 
     if (!paramVal) { 
         if (text.length) {
