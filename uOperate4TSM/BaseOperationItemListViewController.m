@@ -14,26 +14,11 @@
 #import "OperationsProcessStore.h"
 #import "User.h"
 #import "CustomActionPopUpController.h"
+#import "SettingsStoreUserDefaults.h"
 
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
 @implementation BaseOperationItemListViewController
-
-@synthesize tableView = _tableView;
-@synthesize currentServer = _currentServer;
-@synthesize refreshButton = _refreshButton;
-@synthesize actionButton = _actionButton;
-@synthesize toolbarView = _toolbarView;
-@synthesize toolbarViewLabel = _toolbarViewLabel;
-@synthesize infoPopover = _infoPopover;
-@synthesize selectedItems = _selectedItems;
-@synthesize sourceItems = _sourceItems;
-@synthesize sortView = _sortView;
-@synthesize actionLogButton = _actionLogButton;
-@synthesize sortButton = _sortButton;
-@synthesize currentOperationItemAction = _currentOperationItemAction;
-@synthesize currentActions = _currentActions;
-@synthesize sortItems = _sortItems;
 
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super init];
@@ -112,6 +97,39 @@
     [self setToolbarItems:[NSArray arrayWithObjects:view, spacer, [self actionButton], nil] animated:YES];
 }
 
+
+- (NSString *)keyForLastRefreshDate {
+    NSString *key = [NSString stringWithFormat:@"OperationItems_%@", [self class]];
+    return key;
+}
+
+- (NSDate *)lastRefreshDate {
+    return [[SettingsStoreUserDefaults sharedStore]
+     objectForKey:self.keyForLastRefreshDate];
+}
+
+- (void)setLastRefreshDate:(NSDate *)refreshDate {
+    [[SettingsStoreUserDefaults sharedStore]
+     setObject:refreshDate forKey:self.keyForLastRefreshDate];
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
+}
+
+- (NSString *)formattedLastRefreshDate {
+    NSString *result = @"";
+    
+    [NSDateFormatter setDefaultFormatterBehavior:NSDateFormatterBehaviorDefault];
+    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+    [dateFormatter setDateStyle:NSDateFormatterShortStyle];
+    [dateFormatter setTimeStyle:NSDateFormatterShortStyle];
+
+    NSDate *date = self.lastRefreshDate;
+    if (date) {
+        result = [dateFormatter stringFromDate:date];
+    }
+    
+    return result;
+}
+
 - (void)enableAllButtons:(BOOL)enable {
     [self enableActionButton:enable];
     [self enableActionLogButton:enable];
@@ -167,6 +185,7 @@
         }
     }
 
+    self.lastRefreshDate = [NSDate date];
     [[self tableView] reloadData];
     [self updateStatusBarItemStatistic];
 }

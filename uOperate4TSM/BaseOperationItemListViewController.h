@@ -41,6 +41,9 @@
 
 - (id)initWithStyle:(UITableViewStyle)style;
 
+- (NSDate *)lastRefreshDate;
+- (void)setLastRefreshDate:(NSDate *)refreshDate;
+
 - (void)enableActionButton:(BOOL)enable;
 - (void)enableRefreshButton:(BOOL)enable;
 - (void)enableActionLogButton:(BOOL)enable;

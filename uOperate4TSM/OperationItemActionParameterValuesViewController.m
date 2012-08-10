@@ -104,7 +104,6 @@
         [self deselectCellAtIndexPath:[self indexPathForCurrentSelectedItem]];
     } 
 }
-
 - (void)reloadTableData {
     self.sectionAwareActionParameterValues = nil;
     [self.tableView reloadData];
