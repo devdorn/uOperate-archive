@@ -180,10 +180,7 @@
         return cell;
     }
     
-    if ([identifier isEqualToString:kEmptyResult]) {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
-        cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
-    } else if (customCellName.length) {
+    if (customCellName.length) {
         UINib *nib = [UINib nibWithNibName:customCellName bundle:nil];
         [[self tableView] registerNib:nib forCellReuseIdentifier:customCellName];
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
@@ -200,6 +197,7 @@
 }
 
 - (NSArray *)dataSourceItems {
+//    XLog(@"_isSearching=%@", [Common localizedBoolean:_isSearching]);
     if (_isSearching) {
         return _filteredItems;
     } else {
@@ -208,6 +206,7 @@
 }
 
 - (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
+//    XLog(@"_isSearching=%@", [Common localizedBoolean:_isSearching]);
     if (_isSearching) {
         return [[self dataSourceItems] objectAtIndex:indexPath.row];
     } else {
@@ -220,6 +219,11 @@
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     CGFloat result = tableView.rowHeight;
 
+    if (self.hasNoResults) {
+        // NO results, no need to ask (and provocate exceptions ;))
+        return result;
+    }
+    
     // little weired but sadly only the cell should know it's height for sure
     id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
     if ([currentItem isKindOfClass:[OperationItemActionParameterValue class]]) {
@@ -247,22 +251,9 @@
     return headerText;
 }
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSInteger count = [super tableView:tableView numberOfRowsInSection:section];
-
-    if (count == 0) {
-        count = 1;
-        _hasNoResults = YES;
-    } else {
-        _hasNoResults = NO;
-    }
-    return count;
-}
-
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-
-    if (_hasNoResults) {
-        return [self dequeueReusableCellWithIdentifier:kEmptyResult andCustomCellName:nil];
+    if (self.hasNoResults) {
+        return self.emptyResultCell;
     }
     
     NSString *cellType = [[self operationItemActionParameter] type];
@@ -310,12 +301,6 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-   
-    if (_hasNoResults) {
-        [tableView deselectRowAtIndexPath:indexPath animated:NO];
-        return;
-    }
-    
     // we need to post this notification for e.g. custom cells with textfields
     [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_CELL_SELECTED
                                                         object:tableView

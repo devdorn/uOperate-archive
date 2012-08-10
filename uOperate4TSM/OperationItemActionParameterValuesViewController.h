@@ -15,7 +15,6 @@
 @interface OperationItemActionParameterValuesViewController : BaseOperationItemActionParameterValuesTableViewController < FormFieldCellDelegate, UISearchBarDelegate> {
     BOOL _isSearching;
     NSMutableArray *_filteredItems;
-    BOOL _hasNoResults;
 }
 
 @end

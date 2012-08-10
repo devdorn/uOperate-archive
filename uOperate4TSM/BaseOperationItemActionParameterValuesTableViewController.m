@@ -207,11 +207,31 @@
                               inSection:0];
 }
 
+- (UITableViewCell * )emptyResultCell {
+    NSString *identifier = @"EmptyCell";
+    UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
+    if (!cell) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        cell.textLabel.textAlignment = UITextAlignmentCenter;
+        cell.textLabel.font = [UIFont systemFontOfSize:17.0f];
+        cell.textLabel.textColor = [UIColor darkGrayColor];
+        cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
+    }
+    return cell;
+}
+
 - (NSString *)titleForSectionHeader {
+    if (self.hasNoResults) {
+        return @"";
+    }
     return NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
 }
 
 - (NSString *)titleForSectionFooter {
+    if (self.hasNoResults) {
+        return @"";
+    }
+    
     NSString *description = [[self operationItemActionParameter] information];
     if (!description.length 
         && !self.operationItemActionParameter.isRequired 
@@ -232,17 +252,35 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSInteger count = [[[self sectionAwareActionParameterValues] objectAtIndex:section] count];
+    NSInteger count;
+    if (section == 0 && self.hasNoResults) {
+       // we need one row for cell for the "Empty message"
+        return 1;
+    }
+
+    count = [[[self sectionAwareActionParameterValues] objectAtIndex:section] count];
     
     // in case we have complex value manual input with(!) aditional Parameter
     if ([[self operationItemActionParameter] isManualParameterType]) {
         count++;
     }
+
     return count;
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return [[self sectionAwareActionParameterValues] count];
+    NSInteger count = self.sectionAwareActionParameterValues.count;
+    
+    if (count == 0) {
+        // we need one row for cell for the "Empty message"
+        self.noResults = YES;
+        self.tableView.allowsSelection = NO;
+        count = 1;
+    } else {
+        self.noResults = NO;
+        self.tableView.allowsSelection = YES;
+    }
+    return count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

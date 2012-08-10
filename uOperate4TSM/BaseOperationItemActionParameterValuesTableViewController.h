@@ -16,6 +16,7 @@
 @property (nonatomic, strong) NSMutableArray *selectedItems;
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) NSMutableArray *sectionAwareActionParameterValues;
+@property (nonatomic, getter = hasNoResults) BOOL noResults;
 
 - (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem; 
 - (OperationItemActionParameterValue *)selectedItem;
@@ -26,6 +27,8 @@
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (NSIndexPath *)indexPathForCurrentSelectedItem;
+- (UITableViewCell * )emptyResultCell;
+
 - (BOOL)didUncheckTableViewCellForOperationItemActionParameterValue:(OperationItemActionParameterValue *)paramValue atIndexPath:(NSIndexPath *)indexPath;
 - (void)setCellValueForTableViewCell:(UITableViewCell *)cell withOpertionItemActionParameterValue:(OperationItemActionParameterValue *)possibleValue forParameterType:(NSString *)parameterType;
 
