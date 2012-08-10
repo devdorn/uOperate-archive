@@ -360,8 +360,8 @@
     switch (type) {
         case OperationItemTypeDrive:{
             // DEBUG!!!!
-            plistName = @"TestActions";
-//            plistName = @"DriveActions";
+//            plistName = @"TestActions";
+            plistName = @"DriveActions";
             break;
         }
         case OperationItemTypeLibrary: {
