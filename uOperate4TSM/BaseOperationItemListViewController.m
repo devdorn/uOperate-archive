@@ -120,7 +120,7 @@
     [NSDateFormatter setDefaultFormatterBehavior:NSDateFormatterBehaviorDefault];
     NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
     [dateFormatter setDateStyle:NSDateFormatterShortStyle];
-    [dateFormatter setTimeStyle:NSDateFormatterShortStyle];
+    [dateFormatter setTimeStyle:NSDateFormatterLongStyle];
 
     NSDate *date = self.lastRefreshDate;
     if (date) {
@@ -128,6 +128,12 @@
     }
     
     return result;
+}
+
+- (void)updateLastRefreshDateViewWithCurrentDate {
+    self.lastRefreshDate = [NSDate date];
+    NSString *lastRefreshText = [NSString stringWithFormat:@"%@ %@", NSLocalizedString(@"Last refresh:", @"last refresh date in operation items"), self.formattedLastRefreshDate];
+    _lastRefreshLabel.text = lastRefreshText;
 }
 
 - (void)enableAllButtons:(BOOL)enable {
@@ -185,7 +191,7 @@
         }
     }
 
-    self.lastRefreshDate = [NSDate date];
+    [self updateLastRefreshDateViewWithCurrentDate];
     [[self tableView] reloadData];
     [self updateStatusBarItemStatistic];
 }
@@ -582,11 +588,12 @@
 }
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.row % 2 != 0) {
+    if (indexPath.row % 2 == 0) {
         UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
         [cell setBackgroundColor:altCellColor];
     } 
 }
+
 
 #pragma mark - Misc
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
@@ -629,6 +636,22 @@
     [[self tableView] setDataSource:self];
     [[self tableView] setRowHeight:OperationItemCellHeight];
     self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
+    
+    // header view used to display last refresh date
+    _headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 15.0f)];
+    _headerView.backgroundColor = [UIColor clearColor];
+    _lastRefreshLabel = [[UILabel alloc] initWithFrame:CGRectMake(_headerView.frame.origin.x,
+                                                                  _headerView.frame.origin.y + 3.0,
+                                                                  _headerView.frame.size.width - 10.0f,
+                                                                  10.0f)];
+    _lastRefreshLabel.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
+    _lastRefreshLabel.backgroundColor = [UIColor clearColor];
+    _lastRefreshLabel.textAlignment = UITextAlignmentRight;
+    _lastRefreshLabel.textColor = [UIColor darkGrayColor];
+    _lastRefreshLabel.font = [UIFont systemFontOfSize:10.0f];
+    [_headerView addSubview:_lastRefreshLabel];
+    
+    self.tableView.tableHeaderView = _headerView;
     
     [[self view] addSubview:self.tableView];
 }

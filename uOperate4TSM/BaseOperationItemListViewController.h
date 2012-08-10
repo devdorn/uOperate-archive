@@ -21,6 +21,8 @@
 @interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate> {
     
     UITableViewStyle _style;
+    UIView *_headerView;
+    UILabel *_lastRefreshLabel;
 }
 
 @property (nonatomic, strong) UITableView *tableView;
