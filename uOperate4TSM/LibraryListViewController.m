@@ -32,7 +32,6 @@
     return self;
 }
 
-
 - (NSMutableArray *)fetchOperationItems {
     return [[OperationsStore sharedStore]fetchLibrariesForServer:self.currentServer];
 }
@@ -222,11 +221,12 @@
 
 
 #pragma mark - TableView
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [[self sourceItems] count];
-}
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (self.hasNoResults) {
+        return self.emptyResultCell;
+    }
+    
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     [cell setDelegate:self];
     

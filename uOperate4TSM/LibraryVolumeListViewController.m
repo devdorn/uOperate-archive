@@ -436,14 +436,9 @@
     if (section == 0) {
         count = 1;
     } else {
-        count = [[self sourceItems] count];
-        
-        if (count == 0) {
-            count = 1;
-            _hasNoResults = YES;
-        } else {
-            _hasNoResults = NO;
-        }
+        count = [super tableView:tableView numberOfRowsInSection:section];
+        // super call disable selection, but in this case, we need to select the empty cell
+        self.tableView.allowsSelection = YES;
     }
     return count;
 }
@@ -461,16 +456,12 @@
         return cell;
     }
     
-    if (_hasNoResults) {
-        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:kEmptyResult];
-        if (!cell) {
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:kEmptyResult];
-            cell.textLabel.textAlignment = UITextAlignmentCenter;
-        }
+    if (self.hasNoResults) {
+        UITableViewCell *cell = self.emptyResultCell;
         
         // no results and no filter. User has the option to tap for all data
         if (![self filterSummary]) {
-            cell.textLabel.text = NSLocalizedString(@"nothing found. Tap to load all data.", @"in tablecell for library volumes");
+            cell.textLabel.text = NSLocalizedString(@"nothing found. Please use filter or tap to load w/o filter.", @"in tablecell for library volumes");
         } else {
             cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");  
         }
@@ -520,7 +511,7 @@
         return;
     }
     
-    if (_hasNoResults) {
+    if (self.hasNoResults) {
         // no results and no filter. User has the option to tap for all data
         if (![self filterSummary]) {
             _allData = YES;

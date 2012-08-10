@@ -22,7 +22,6 @@
     NSMutableArray *_libVolList;
     NSMutableArray *_filteredLibVolList;
     NSArray *_preselectedLibraryVolumeNames;
-    BOOL _hasNoResults;
     BOOL _canPreselect;
     BOOL _allData;
 }

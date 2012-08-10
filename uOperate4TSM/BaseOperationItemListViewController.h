@@ -40,6 +40,7 @@
 @property (nonatomic, strong) OperationItemAction *currentOperationItemAction;
 @property (nonatomic, strong) NSArray *currentActions;
 @property (nonatomic, strong) NSArray *sortItems;
+@property (nonatomic, getter = hasNoResults) BOOL noResults;
 
 - (id)initWithStyle:(UITableViewStyle)style;
 
@@ -70,5 +71,6 @@
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectTableViewCellForCurrentItem:(id)currentItem forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath;
+- (UITableViewCell * )emptyResultCell;
 
 @end

@@ -196,6 +196,10 @@
     [self updateStatusBarItemStatistic];
 }
 
+- (BOOL)hasNoResults {
+    return self.sourceItems.count == 0;
+}
+
 - (void)showActionLog:(id)sender event:(UIEvent*)event { 
     // workarround, because we need a sender with "bounds", which BarButton doesn't have
     [self showItemProcessesInfoForCurrentOperationItemType:[[event.allTouches anyObject] view]];
@@ -577,10 +581,34 @@
     [self setSelectedItem:[self.sourceItems objectAtIndex:indexPath.row]];
 }
 
+- (UITableViewCell * )emptyResultCell {
+    NSString *identifier = @"EmptyCell";
+    UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
+    if (!cell) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        cell.textLabel.textAlignment = UITextAlignmentCenter;
+        cell.textLabel.font = [UIFont systemFontOfSize:17.0f];
+        cell.textLabel.textColor = [UIColor darkGrayColor];
+        cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
+    }
+    return cell;
+}
+
 #pragma mark - TableViewDelegate
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return 0;
+    NSInteger count = self.sourceItems.count;
+    
+    if (count == 0) {
+        // we need one row for cell for the "Empty message"
+        self.noResults = YES;
+        self.tableView.allowsSelection = NO;
+        count = 1;
+    } else {
+        self.noResults = NO;
+        self.tableView.allowsSelection = YES;
+    }
+    return count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -588,7 +616,7 @@
 }
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.row % 2 == 0) {
+    if (indexPath.row % 2 == 0 && !self.noResults) {
         UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
         [cell setBackgroundColor:altCellColor];
     } 
