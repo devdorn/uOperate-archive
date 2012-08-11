@@ -12,9 +12,6 @@
 #import "OperationItemActionParameterComplexValue.h"
 
 @implementation BaseOperationItemActionParameterValuesViewController
-@synthesize operationItemActionParameter = _operationItemActionParameter;
-@synthesize delegate = _delegate;
-@synthesize previousParameterValue = _previousParameterValue;
 
 - (id)initWithOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter {
     self = [super init];
@@ -136,15 +133,15 @@
         infoText = param.executionCommand;
     } else {
         if (param.isRequired) {
-            infoText = NSLocalizedString(@"required parameter, please specify the value.", @"Infosection in ActionParameterValues Dialog");
+            infoText = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesViewController.sectionInfoContent.1"];
         } else {
-            infoText = NSLocalizedString(@"not used (see documentation for default value).", @"Infosection in ActionParameterValues Dialog");
+            infoText = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesViewController.sectionInfoContent.2"];
         }
     }
     
     self.sectionInfoContent = infoText;
     self.sectionInfoTitleLabel.text = [NSString stringWithFormat:
-                                       NSLocalizedString(@"Parameter %@ as used", @"Header Infosection in ActionParameterValues Dialog"), 
+                                       [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesViewController.sectionInfoTitleLabel.text"],
                                        [param name]];
 }
 
