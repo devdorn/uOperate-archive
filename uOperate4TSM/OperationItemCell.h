@@ -22,7 +22,6 @@
     NSIndexPath *_indexPath;
 }
 
-@property (weak, nonatomic) UITableView *tableView;
 @property (weak, nonatomic) id controller;
 @property (nonatomic, weak) id<OperationItemCellDelegate> delegate;
 @property (nonatomic) BOOL hideInfoButton;
