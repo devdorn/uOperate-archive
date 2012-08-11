@@ -12,15 +12,6 @@
 
 @implementation OperationItemAction
 
-@synthesize identifier = _identifier;
-@synthesize parameterGroups = _parameterGroups;
-@synthesize name = _name;
-@synthesize title = _title;
-@synthesize operationItems = _operationItems;
-@synthesize availableVersionRange = availableVersionRange;
-@synthesize hidden = _hidden;
-@synthesize needOperationItem = _needOperationItem;
-
 - (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems andIdentifier:(NSInteger)indentifier {
     self = [super init];
     if (self) {

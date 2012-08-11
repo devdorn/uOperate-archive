@@ -9,12 +9,4 @@
 #import "OperationItemActionLogEntry.h"
 
 @implementation OperationItemActionLogEntry
-
-@synthesize processItemTitle = _processItemTitle;
-@synthesize processDescription = _processDescription;
-@synthesize processStatusText = _processStatusText;
-@synthesize processId = _processId;
-@synthesize requestId = _requestId;
-@synthesize processStatus = _processStatus;
-
 @end

@@ -14,8 +14,8 @@
 - (id)initWithLabel:(NSString *)label andValue:(id)value {
     self = [super init];
     if (self) {
-        NSString *localizedLabel = NSLocalizedString(label, @"Localized label");
-        [self setLabel:localizedLabel];
+        // we need to prefix this so we don't get confused in the .strings file
+        [self setLabel:[Common localizedString:label withLocalisationPrefix:@"KeyLabelValue"]];
         // we had to provide at least some space value to get the labelValue control to work
         if (!value) {
             value = @"  ";

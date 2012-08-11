@@ -12,22 +12,6 @@
 
 @implementation Drive
 
-@synthesize acsDriveId = _acsDriveId;
-@synthesize allocatedTo = _allocatedTo;
-@synthesize cleaningFrequency = _cleaningFrequency;
-@synthesize driveName = _driveName;
-@synthesize deviceType = _deviceType;
-@synthesize driveState = _driveState;
-@synthesize driveSerial = _driveSerial;
-@synthesize elementId = _elementId;
-@synthesize lastUpdate = _lastUpdate;
-@synthesize lastUpdateBy = _lastUpdateBy;
-@synthesize libraryName = _libraryName;
-@synthesize online = _online;
-@synthesize readFormats = _readFormats;
-@synthesize volumeName = _volumeName;
-@synthesize writeFormats = _writeFormats;
-
 - (OperationItemType)operationItemType {
     return OperationItemTypeDrive;
 }

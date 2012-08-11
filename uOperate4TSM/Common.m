@@ -107,10 +107,27 @@
 
 + (NSString *)localizedBoolean:(BOOL)value {
     if (value) {
-        return NSLocalizedString(@"Yes", @"Yes");
+        return [Common localizedString:@"Yes" withLocalisationPrefix:@"Simple"];
     } else {
-       return NSLocalizedString(@"No", @"No");  
+        return [Common localizedString:@"No" withLocalisationPrefix:@"Simple"];
     }
+}
+
++ (NSString *)localizedString:(NSString *)string withLocalisationPrefix:(NSString *)prefix {
+    NSString *localisationKey;
+    // if we don't have a string, we use only the prefix as key (used e.g. for long text strings)
+    if (string) {
+        localisationKey = [NSString stringWithFormat:@"%@.%@", prefix, string];
+    } else {
+        localisationKey = prefix;
+    }
+    
+    NSString *localizedString = NSLocalizedString(localisationKey, nil);
+    if ([localisationKey isEqualToString:localizedString]) {
+        // key comes back, we don't have any localisation
+        localizedString = string;
+    }
+    return localizedString;
 }
 
 + (NSNumber *)numberWithString:(NSString *)string {

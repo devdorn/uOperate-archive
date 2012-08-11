@@ -11,18 +11,6 @@
 
 @implementation LibraryVolume
 
-@synthesize cleaningsLeft = _cleaningsLeft;
-@synthesize devType = _devType;
-@synthesize homeElement = _homeElement;
-@synthesize lastUse = _lastUse;
-@synthesize libraryName = _libraryName;
-@synthesize mediaType = _mediaType;
-@synthesize owner = _owner;
-@synthesize status = _status;
-@synthesize title = _title;
-@synthesize volumeName = _volumeName;
-@synthesize library = _library;
-
 - (OperationItemType)operationItemType {
     return OperationItemTypeLibraryVolume;
 }

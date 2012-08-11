@@ -20,8 +20,7 @@
 - (id)initWithServer:(Server *)server {
     self = [super init];
     if (self) {
-        // TODO
-        // get the allowed operations information from webservice
+        // TODO: get the allowed operations information from webservice
         [self setCurrentServer:server];
         [self setMenuGroups:[self fetchMenuFromFile]];
     }
@@ -32,12 +31,8 @@
     NSMutableArray *menuItems = [[NSMutableArray alloc] init];
 
     NSString* plistPath = [[NSBundle mainBundle] pathForResource:@"OperationsMenu" ofType:@"plist"];
-   // XLog(@"Path for MenuFile: %@", plistPath);
     
     NSArray *menuDic = [NSArray arrayWithContentsOfFile:plistPath];
-//    for (id obj in menuDic) {
-//        XLog(@"Content: %@", obj);
-//    }
     
     // menuGroups
     for (NSDictionary *group in menuDic) {
@@ -49,19 +44,27 @@
         NSArray *operationsArray = [group objectForKey:@"MenuOperations"];
         
         for (NSDictionary *operation in operationsArray) {
+            NSString *localizedTitle = [Common localizedString:
+                                        [operation objectForKey:@"Title"]
+                                        withLocalisationPrefix:@"OperationsMenu.Operation.title"];
+            
             MenuOperation *menuOperation = [[MenuOperation alloc] 
                                             initWithIdentifier:[[operation objectForKey:@"Identifier"] intValue] 
                                             sectionIdentifier:groupIdentifier 
-                                            title:[operation objectForKey:@"Title"] 
+                                            title:localizedTitle
                                             sortOrder:[[operation objectForKey:@"SortOrder"] floatValue] 
                                             andViewControllerClassName:[operation objectForKey:@"ViewController"]];
             [menuOperations addObject:menuOperation];
         }
 
-        if ([menuOperations count] > 0) {        
-            MenuGroup *menuGroup = [[MenuGroup alloc] 
+        if ([menuOperations count] > 0) {
+            NSString *localizedTitle = [Common localizedString:
+                                        [group objectForKey:@"Title"]
+                                        withLocalisationPrefix:@"OperationsMenu.Group.title"];
+
+            MenuGroup *menuGroup = [[MenuGroup alloc]
                                     initWithIdentifier:groupIdentifier 
-                                    title:[group objectForKey:@"Title"] 
+                                    title:localizedTitle 
                                     sortOrder:[[group objectForKey:@"SortOrder"] floatValue] 
                                     andMenuOperations:menuOperations];
          

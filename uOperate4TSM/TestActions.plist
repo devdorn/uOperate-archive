@@ -14,8 +14,6 @@
             <dict>
 				<key>Title</key>
 				<string>Tests</string>
-				<key>Description</key>
-				<string>some explanation</string>
 				<key>Parameters</key>
 				<array>
                     <dict>
@@ -42,8 +40,6 @@
                         <string>ServerList</string>
                         <key>DefaultValueIndex</key>
                         <integer>0</integer>
-                        <key>Description</key>
-                        <string></string>
                     </dict>
                     <dict>
                         <key>Type</key>

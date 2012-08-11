@@ -232,7 +232,7 @@
         return @"";
     }
     
-    NSString *description = [[self operationItemActionParameter] information];
+    NSString *description = [[self operationItemActionParameter] description];
     if (!description.length 
         && !self.operationItemActionParameter.isRequired 
         && [[[self operationItemActionParameter] visiblePossibleValues] count] > 1) {

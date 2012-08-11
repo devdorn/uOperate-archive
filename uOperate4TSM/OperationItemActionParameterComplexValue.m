@@ -41,7 +41,7 @@
     return self;
 }
 
-// only for convenients
+// only for convenience
 - (void)setOperationItemActionParameterValue:(OperationItemActionParameterValue *)parameterValue {
     if (!parameterValue || !parameterValue.content) {
         self.operationItemActionParameterValues = [[NSMutableArray alloc] init];        

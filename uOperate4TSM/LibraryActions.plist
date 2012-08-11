@@ -179,7 +179,7 @@
                         <string>NumericParameter</string>
                         <key>Name</key>
                         <string>WAITTime</string>
-                        <key>Description</key>
+                        <key>Information</key>
                         <string>0-9999</string>
                         <key>ValidationExpression</key>
                         <string><![CDATA[^\d{0,4}$]]></string>
@@ -189,7 +189,7 @@
                         <string>NumericParameter</string>
                         <key>Name</key>
                         <string>CLEanings</string>
-                        <key>Description</key>
+                        <key>Information</key>
                         <string>0-9999</string>
                         <key>ValidationExpression</key>
                         <string><![CDATA[^\d{0,4}$]]></string>
@@ -291,7 +291,7 @@
                         <string>CAP</string>
                         <key>ValidationExpression</key>
                         <string><![CDATA[^(\d{1,3}),(\d{1,2}),(\d{1,2})$]]></string>
-                        <key>Description</key>
+                        <key>Information</key>
                         <string>x=0-126, y=0-23, z=0-11</string>
                     </dict>
                 </array>
@@ -404,7 +404,7 @@
                         <string>NumericParameter</string>
                         <key>Name</key>
                         <string>WAITTime</string>
-                        <key>Description</key>
+                        <key>Information</key>
                         <string>0-9999</string>
                         <key>ValidationExpression</key>
                         <string><![CDATA[^\d{0,4}$]]></string>

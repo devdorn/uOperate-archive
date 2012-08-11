@@ -176,9 +176,13 @@
     NSArray *plistContent = [self plistContentForOperationItemType:type];
     
     for (NSDictionary *actionDict in plistContent) {
-        OperationItemAction *action = [[OperationItemAction alloc] 
+        NSString *actionTitle = [Common localizedString:
+                                 [actionDict objectForKey:@"Title"]
+                                 withLocalisationPrefix:@"OperationItemAction.title"];
+        
+        OperationItemAction *action = [[OperationItemAction alloc]
                                        initWithName:[actionDict objectForKey:@"Name"]  
-                                       title:[actionDict objectForKey:@"Title"] 
+                                       title:actionTitle
                                        operationItems:_operationItems
                                        andIdentifier:[[actionDict objectForKey:@"Identifier"] intValue]];
         action.availableVersionRange = [SoftwareVersionRange versionRangeForArray:[actionDict objectForKey:@"VersionRange"]];
@@ -202,10 +206,21 @@
     
     NSMutableArray *actionParamGroups = [[NSMutableArray alloc] init];
     
+    NSUInteger counter = 0;
     for (NSDictionary *actionParamGroupDict in plistContent) {
-        OperationItemActionParameterGroup *group = [[OperationItemActionParameterGroup alloc] 
-                                                    initWithTitle:NSLocalizedString([actionParamGroupDict objectForKey:@"Title"], @"")
-                                                    description:NSLocalizedString([actionParamGroupDict objectForKey:@"Description"], @"")
+        counter++;
+        NSString *groupTitel = [actionParamGroupDict objectForKey:@"Title"];
+        NSString *actionGroupTitle = [Common localizedString:
+                                 groupTitel
+                                 withLocalisationPrefix:@"OperationItemActionParameterGroup.title"];
+
+        NSString *groupPrefix = [NSString stringWithFormat:@"OperationItemActionParameterGroup.%@.%@.description", action.name, (groupTitel)?: [NSString stringWithFormat:@"%d", counter]];
+
+        NSString *actionGroupDescription = [Common localizedString:nil withLocalisationPrefix:groupPrefix];
+        
+        OperationItemActionParameterGroup *group = [[OperationItemActionParameterGroup alloc]
+                                                    initWithTitle:actionGroupTitle
+                                                    description:actionGroupDescription
                                                     andOperationItemAction:action];
         
         group.parameters = [self operationItemActionParametersFromPlistArray:
@@ -247,9 +262,17 @@
     }
     
     parameter.customValuesControllerName = [actionParamDict objectForKey:@"CustomValuesControllerName"];
-    parameter.information = NSLocalizedString([actionParamDict objectForKey:@"Description"], @"");
-    parameter.validationExpression = NSLocalizedString([actionParamDict objectForKey:@"ValidationExpression"], @"");
-    
+
+    NSString *parameterInformationPrefix = [NSString stringWithFormat:@"OperationItemActionParameter.%@.information", parameter.name];
+    NSString *localizedParameterInformation = [Common localizedString:nil withLocalisationPrefix:parameterInformationPrefix];
+
+    if ([actionParamDict objectForKey:@"Information"]) {
+        parameter.information = [actionParamDict objectForKey:@"Information"];
+    } else {
+        parameter.information = localizedParameterInformation;
+    }
+
+    parameter.validationExpression = [actionParamDict objectForKey:@"ValidationExpression"];
     parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];  
 
     if ([actionParamDict objectForKey:@"Required"]) {
