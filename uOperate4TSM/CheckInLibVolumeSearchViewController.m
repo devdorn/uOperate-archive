@@ -87,7 +87,7 @@
 - (NSString *)titleForSectionFooter {
     NSString *description = [[self operationItemActionParameter] information];
     if (!description.length) {
-        description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
+        description = [Common localizedStringWithLocalisationPrefix:@"CheckInLibVolumeSearchViewController.titleForSectionFooter"];
     }
     return description; 
 }
