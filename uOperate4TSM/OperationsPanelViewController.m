@@ -28,7 +28,9 @@
     [super viewWillAppear:animated];
     
     // shorter Headline for iPhone
-    NSString *mainTitle = (Common.isIPad) ? @"Operational Panel" : @"OP";
+    NSString *mainTitle = (Common.isIPad)
+    ? [Common localizedStringWithLocalisationPrefix:@"OperationsPanelViewController.title.1"]
+    : [Common localizedStringWithLocalisationPrefix:@"OperationsPanelViewController.title.2"];
     NSString *serverName = [[self currentServer] title];        
     NSString *headline = [NSString stringWithFormat:@"%@ (%@)", serverName, mainTitle];
     

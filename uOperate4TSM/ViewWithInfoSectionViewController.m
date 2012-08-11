@@ -13,12 +13,6 @@
 
 @implementation ViewWithInfoSectionViewController
 
-@synthesize contentView = _contentView;
-@synthesize sectionView = _sectionView;
-@synthesize sectionInfoView = _sectionInfoView;
-@synthesize sectionInfoTitleLabel = _sectionInfoTitleLabel;
-@synthesize sectionInfoTextView = _sectionInfoTextView;
-
 - (void)loadView {
     [super loadView];
     BOOL isModalInFormSheet = self.navigationController.modalPresentationStyle == UIModalPresentationFormSheet;
