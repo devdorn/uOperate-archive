@@ -154,7 +154,7 @@
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-   return [[[[self operationItemAction] visibleParameterGroups] objectAtIndex:section] description];
+   return [[[[self operationItemAction] visibleParameterGroups] objectAtIndex:section] information];
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {

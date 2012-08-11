@@ -11,11 +11,11 @@
 
 @implementation OperationItemActionParameterGroup
 
-- (id)initWithTitle:(NSString *)title description:(NSString *)description andOperationItemAction:(OperationItemAction *)operationItemAction {
+- (id)initWithTitle:(NSString *)title information:(NSString *)information andOperationItemAction:(OperationItemAction *)operationItemAction {
     self = [super init];
     if (self) {
         _title = title;
-        _description = description;
+        _information = information;
         _operationItemAction = operationItemAction;
     }
     return self;
@@ -31,7 +31,7 @@
         
         // Set primitives
         [copy setTitle:self.title];
-        [copy setDescription:self.description];
+        [copy setInformation:self.information];
         // we can't make a deep copy because we have an infinite loop
         // pointer must be set from the parent (OperationItemAction in this case)
         // [copy setOperationItemAction:self.operationItemAction];

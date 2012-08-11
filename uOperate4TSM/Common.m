@@ -113,6 +113,10 @@
     }
 }
 
++ (NSString *)localizedStringWithLocalisationPrefix:(NSString *)prefix {
+    return [Common localizedString:nil withLocalisationPrefix:prefix];
+}
+
 + (NSString *)localizedString:(NSString *)string withLocalisationPrefix:(NSString *)prefix {
     NSString *localisationKey;
     // if we don't have a string, we use only the prefix as key (used e.g. for long text strings)

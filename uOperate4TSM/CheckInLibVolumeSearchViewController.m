@@ -85,7 +85,7 @@
 #pragma mark - TableView
 
 - (NSString *)titleForSectionFooter {
-    NSString *description = [[self operationItemActionParameter] description];
+    NSString *description = [[self operationItemActionParameter] information];
     if (!description.length) {
         description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
     }

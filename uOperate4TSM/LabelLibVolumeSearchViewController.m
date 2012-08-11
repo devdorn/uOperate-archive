@@ -41,7 +41,7 @@
     
     _footerView = [[UIView alloc] initWithFrame:CGRectMake(DEFAULT_MARGIN_TOP, 0, self.tableView.frame.size.width, volRangeAndVolListViewHeight + DEFAULT_MARGIN_TOP + DEFAULT_MARGIN_BOTTOM + volListMarginTop)];
     
-    NSString *footerTitelText = [[self operationItemActionParameter] description];
+    NSString *footerTitelText = [[self operationItemActionParameter] information];
     
     if (!footerTitelText.length) {
         footerTitelText = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues");

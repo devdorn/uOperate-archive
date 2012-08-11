@@ -39,7 +39,7 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.backgroundColor = DEFAULT_GROUPED_CELL_BACKGROUND_COLOR;
-    self.formatDescription.text = NSLocalizedString(@"Format for VOLList: vol-1,vol-2...", nil);
+    self.formatDescription.text = [Common localizedStringWithLocalisationPrefix:@"VolListTextFieldCell.formatDescription.text"];
 }
 
 @end

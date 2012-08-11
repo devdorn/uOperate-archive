@@ -214,13 +214,13 @@
                                  groupTitel
                                  withLocalisationPrefix:@"OperationItemActionParameterGroup.title"];
 
-        NSString *groupPrefix = [NSString stringWithFormat:@"OperationItemActionParameterGroup.%@.%@.description", action.name, (groupTitel)?: [NSString stringWithFormat:@"%d", counter]];
+        NSString *groupPrefix = [NSString stringWithFormat:@"OperationItemActionParameterGroup.%@.%@.information", action.name, (groupTitel)?: [NSString stringWithFormat:@"%d", counter]];
 
-        NSString *actionGroupDescription = [Common localizedString:nil withLocalisationPrefix:groupPrefix];
-        
+        NSString *actionGroupInformation = [Common localizedStringWithLocalisationPrefix:groupPrefix];
+
         OperationItemActionParameterGroup *group = [[OperationItemActionParameterGroup alloc]
                                                     initWithTitle:actionGroupTitle
-                                                    description:actionGroupDescription
+                                                    information:actionGroupInformation
                                                     andOperationItemAction:action];
         
         group.parameters = [self operationItemActionParametersFromPlistArray:
@@ -264,7 +264,7 @@
     parameter.customValuesControllerName = [actionParamDict objectForKey:@"CustomValuesControllerName"];
 
     NSString *parameterInformationPrefix = [NSString stringWithFormat:@"OperationItemActionParameter.%@.information", parameter.name];
-    NSString *localizedParameterInformation = [Common localizedString:nil withLocalisationPrefix:parameterInformationPrefix];
+    NSString *localizedParameterInformation = [Common localizedStringWithLocalisationPrefix:parameterInformationPrefix];
 
     if ([actionParamDict objectForKey:@"Information"]) {
         parameter.information = [actionParamDict objectForKey:@"Information"];

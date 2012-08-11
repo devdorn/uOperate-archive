@@ -55,7 +55,7 @@
         [copy setRequired:self.required];
         [copy setDisabled:self.disabled];
         [copy setHidden:self.hidden];
-        [copy setDescription:self.information];
+        [copy setInformation:self.information];
         [copy setSaveParameterValuesForOperationItems:self.shouldSaveParameterValuesForOperationItems];
         [copy setDataSourceKey:self.dataSourceKey];
         [copy setValidationExpression:self.validationExpression];

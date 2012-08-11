@@ -22,6 +22,7 @@
 + (NSString *)localizedBoolean:(BOOL)value;
 + (NSNumber *)numberWithString:(NSString *)string;
 
++ (NSString *)localizedStringWithLocalisationPrefix:(NSString *)prefix;
 + (NSString *)localizedString:(NSString *)string withLocalisationPrefix:(NSString *)prefix;
 
 + (BOOL)isIPad;
