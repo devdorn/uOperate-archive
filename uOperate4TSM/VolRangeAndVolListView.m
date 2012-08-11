@@ -109,7 +109,6 @@
     return [Common stringWithOutSpaces:result];
 }
 
-
 - (LibraryVolumesSelectionMode)libraryVolumesSelectionModeForSelectedSegment {
     LibraryVolumesSelectionMode  result;
     switch (self.segmentedControl.selectedSegmentIndex) {
@@ -242,7 +241,6 @@
 }
 
 - (IBAction)showVolumesList:(id)sender {
-//    XLog();
     [self endEditing:YES];
     
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(VolRangeAndVolListViewDelegate) ]) {
@@ -252,14 +250,13 @@
 
 - (void)setVolumeSelectionModeDependendText {
     if (self.segmentedControl.numberOfSegments == 3) {
-        self.volumesTextField.placeholder = NSLocalizedString(@"volume, volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
-        self.titleLabel.text = NSLocalizedString(@"VOLUME, VOLRange and VOLList", @"Title for VolRangeAndVolListView");        
+        self.volumesTextField.placeholder = [Common localizedStringWithLocalisationPrefix:@"VolRangeAndVolListView.volumesTextField.placeholder.1"];
+        self.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"VolRangeAndVolListView.titleLabel.text.1"];
     } else {
-        self.volumesTextField.placeholder = NSLocalizedString(@"volume list or volume range", @"Placeholdertext VolRangeAndVolListView");
-        self.titleLabel.text = NSLocalizedString(@"VOLRange and VOLList", @"Title for VolRangeAndVolListView");
+        self.volumesTextField.placeholder = [Common localizedStringWithLocalisationPrefix:@"VolRangeAndVolListView.volumesTextField.placeholder.2"];
+        self.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"VolRangeAndVolListView.titleLabel.text.2"];
     }
-    
-    self.infoTextView.text = NSLocalizedString(@"VOLRange or VOLList are only available for SEARCH=YES and mutually exclusive.\nFormat for VOLRange: first-vol, lastvol\nFormat for VOLList: vol-1,vol2...", @"Info for VolRangeAndVolListView");
+    self.infoTextView.text = [Common localizedStringWithLocalisationPrefix:@"VolRangeAndVolListView.infoTextView.text"];
 }
 
 - (void)tapOut:(NSNotification *)notification {
