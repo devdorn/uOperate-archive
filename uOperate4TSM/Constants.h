@@ -47,5 +47,5 @@
 #define kSelectedCellTableView @"SelectedCellTableView"
 #define kOperationItemActionParameter @"OperationItemActionParameter"
 
-#define NOTSET_STRING NSLocalizedString(@"not set", @"Default value if not required")
+#define NOTSET_STRING NSLocalizedString(@"Simple.not set", @"Default value if not required")
 

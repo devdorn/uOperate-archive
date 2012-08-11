@@ -73,7 +73,7 @@
 
     [[self tableView] reloadData];
     
-    self.sectionInfoTitleLabel.text = NSLocalizedString(@"Command to be executed", @"Header Infosection in ActionParameter Dialog");   
+    self.sectionInfoTitleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.sectionInfoTitleLabel.text"];
     self.sectionInfoContent = self.operationItemAction.executionCommand;
 }
 
@@ -112,8 +112,6 @@
 }
 
 - (void)parameterValueChanged:(NSNotification *)notification {
-//    XLog();
-    
     OperationItemActionParameter *parameter =  [[notification userInfo] objectForKey:kOperationItemActionParameter];
     
     [self validateParametersWithChangedParameter:parameter];
