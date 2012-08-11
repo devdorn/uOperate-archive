@@ -44,7 +44,7 @@
     NSString *footerTitelText = [[self operationItemActionParameter] information];
     
     if (!footerTitelText.length) {
-        footerTitelText = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues");
+        footerTitelText = [Common localizedStringWithLocalisationPrefix:@"LabelLibVolumeSearchViewController.footerTitelText"];
     }
     
     UIFont *labelFont = [UIFont systemFontOfSize:14.0f];
