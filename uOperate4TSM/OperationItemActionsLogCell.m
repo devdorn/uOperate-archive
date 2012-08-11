@@ -11,14 +11,6 @@
 
 @implementation OperationItemActionsLogCell
 
-@synthesize headlineLabel = _headlineLabel;
-@synthesize contentTextView = _contentTextView;
-@synthesize activityIndicatorView = _activityIndicatorView;
-@synthesize replyButton = _replyButton;
-@synthesize cancelButton = _cancelButton;
-@synthesize statusImageView = _statusImageView;
-@synthesize delegate;
-
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
@@ -31,6 +23,8 @@
     [self.activityIndicatorView stopAnimating];
     // Only Libraries use reply
     self.replyButton.hidden = YES;
+    self.replyButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.replyButton.titleLabel.text"];
+    self.cancelButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.cancelButton.titleLabel.text"];
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {
