@@ -125,8 +125,10 @@
     } else {
         localisationKey = prefix;
     }
-    
     NSString *localizedString = NSLocalizedString(localisationKey, nil);
+    
+    //XLog(@"localizedString = %@", localizedString);
+    
     if ([localisationKey isEqualToString:localizedString]) {
         // key comes back, we don't have any localisation
         localizedString = string;

@@ -182,7 +182,13 @@
 - (void)initSegmentedControl {
     if (self.sourceItems.count) {
         _segmentedControl = [[UISegmentedControl alloc] 
-                             initWithItems:[NSArray arrayWithObjects:@"Operational Panel", @"Messages Panel", @"Status Panel", nil]];
+                             initWithItems:[NSArray arrayWithObjects:
+                                            [Common localizedString:@"Operational Panel" withLocalisationPrefix:@"ServerMenuListViewController"],
+                                            [Common localizedString:@"Messages Panel"
+                                             withLocalisationPrefix:@"ServerMenuListViewController"],
+                                            [Common localizedString:@"Status Panel"
+                                             withLocalisationPrefix:@"ServerMenuListViewController"]
+                                            , nil]];
         [_segmentedControl setSegmentedControlStyle:UISegmentedControlStyleBar];
         [_segmentedControl addTarget:self
                               action:@selector(showPanel:)
