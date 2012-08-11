@@ -25,7 +25,7 @@
 - (id)init {
     self = [super init];
     if (self) {
-        [self setTitle:@"Libraries"];
+        self.title = [Common localizedString:@"Libraries" withLocalisationPrefix:@"LibraryListViewController"];
         self.sortItems = [Library entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
     }
@@ -48,11 +48,8 @@
 #pragma mark - SortViewDelegate
 
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
-    // XLog(@"Sort witdh %d %@", index, sortDirection);
-    
     KeyLabelValue *item = [self.sortItems objectAtIndex:index];
     if (item) {
-        //  XLog(@"Found: %@, sort by %@", [item label], [item key]);
         [[self sourceItems] sortUsingDescriptors:[Library sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
@@ -61,7 +58,6 @@
 - (NSString *)keyPrefixForSavedSortParameters {
     return @"Library";
 }
-
 
 #pragma mark - Validation
 

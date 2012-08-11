@@ -15,7 +15,6 @@
 #import "ListFilterProperty.h"
 #import "SettingsStoreUserDefaults.h"
 
-#define kAll NSLocalizedString(@"all", @"Filter key for eg. LibVol Search")
 #define kEmptyResult @"EmptyResult"
 
 @implementation LibraryVolumeListViewController
@@ -24,7 +23,7 @@
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
         self.currentLibrary = (Library*) operationItem;
-        [self setTitle:@"Library Volumes"];
+        self.title = [Common localizedString:@"Library Volumes" withLocalisationPrefix:@"LibraryVolumeListViewController"];
         self.sortItems = [LibraryVolume entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
         
@@ -301,7 +300,6 @@
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
                        doneFiltering:(BOOL)done {
     if (done) {
-//        XLog(@"done!");
         // save filter
         _canPreselect = NO;
         [self.selectedItems removeAllObjects];
@@ -376,8 +374,10 @@
         
         SEL selector = nil;
         
-        NSString *deselectText = NSLocalizedString(@"deselect all", nil);
-        NSString *selectText = NSLocalizedString(@"select all", nil);
+        // TODO: use icons instead of text!
+        
+        NSString *deselectText = @"deselect all";
+        NSString *selectText = @"select all";
         
         // only in "multi-select" mode VOLList we could "select all"
         BOOL multiSelectionEnabled = (self.selectionMode == LibraryVolumesSelectionModeVOLList) && self.selectedItems.count;
@@ -419,7 +419,7 @@
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *result = @"";
     if (section == 0) {
-        result = NSLocalizedString(@"Filter Volumes", @"Filter text in tablecell");
+        result = @"Filter Volumes";
     } else {
         result = self.currentLibrary.title;
     }
@@ -451,7 +451,7 @@
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
         }
 
-        cell.textLabel.text = NSLocalizedString(@"Filter", @"Filter text in tablecell");
+        cell.textLabel.text = @"Filter";
         cell.detailTextLabel.text = ([self filterSummary]) ?: NOTSET_STRING;
         return cell;
     }
@@ -461,11 +461,10 @@
         
         // no results and no filter. User has the option to tap for all data
         if (![self filterSummary]) {
-            cell.textLabel.text = NSLocalizedString(@"nothing found. Please use filter or tap to load w/o filter.", @"in tablecell for library volumes");
+            cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"LibraryVolumeListViewController.emptyResultCell.textLabel.text.1"];
         } else {
-            cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");  
+            cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"LibraryVolumeListViewController.emptyResultCell.textLabel.text.2"];
         }
-
         return cell;
     }
     

@@ -24,7 +24,7 @@
 - (id)init {
     self = [super init];
     if (self) {
-        [self setTitle:@"Drives"];
+        self.title = [Common localizedString:@"Drives" withLocalisationPrefix:@"DriveListViewController"];
         self.sortItems = [Drive entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
     }
@@ -47,11 +47,8 @@
 #pragma mark - SortViewDelegate
 
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
-   // XLog(@"Sort witdh %d %@", index, sortDirection);
-    
     KeyLabelValue *item = [self.sortItems objectAtIndex:index];
     if (item) {
-      //  XLog(@"Found: %@, sort by %@", [item label], [item key]);
         [[self sourceItems] sortUsingDescriptors:[Drive sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
         [[self tableView] reloadData];
     }       
