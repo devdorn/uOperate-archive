@@ -16,11 +16,6 @@
 #define kLastSortDirection @"LastSortDirection"
 
 @implementation SortView
-@synthesize delegate = _delegate;
-@synthesize sortItems = _sortItems;
-@synthesize currentSortDirection = _currentSortDirection;
-@synthesize currenItemIndex = _currenItemIndex;
-@synthesize keyPrefix = _keyPrefix;
 
 - (id)initWithFrame:(CGRect)frame {
     return [self initWithFrame:frame andSortItems:[NSMutableArray array]];
@@ -68,8 +63,6 @@
 }
 
 - (void)tapOut:(NSNotification *)notification {
-//    XLog(@"%@", NSStringFromSelector(_cmd));   
-
     UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
     CGPoint point = [gestureRecognizer locationInView:self];
     
@@ -79,7 +72,6 @@
 }
 
 - (void)saveSort {
-//    XLog(@"%@", NSStringFromSelector(_cmd));     
     KeyLabelValue *sortItem = [_sortItems objectAtIndex:_currenItemIndex];
 
     [[SettingsStoreUserDefaults sharedStore] setObject:[sortItem key] forKey:[[self keyPrefix] stringByAppendingString:kLastKeyLabelValueKey]];
@@ -88,13 +80,11 @@
 }
 
 - (void)restoreSavedSort {
-//    XLog(@"%@", NSStringFromSelector(_cmd));     
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     NSString *lastKeyLabelValueKey = [defaults objectForKey:[[self keyPrefix] stringByAppendingString:kLastKeyLabelValueKey]];
     
     if (lastKeyLabelValueKey) {
         _currenItemIndex = [_sortItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-//            XLog(@"Searching index= %d", idx);
             if ([obj class] == [KeyLabelValue class]) {
                 if ([[(KeyLabelValue *)obj key] isEqual:lastKeyLabelValueKey]) {
                     *stop = YES;
@@ -116,7 +106,6 @@
 }
 
 - (void)changeSort:(id)sender {
-//    XLog(@"%d clicked",[sender selectedSegmentIndex]);
     if ([sender selectedSegmentIndex] == 1) {
         [self toggleSortDirection];
         if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
@@ -148,8 +137,8 @@
 }
 
 - (void)openSortPanel:(id)sender {
-//     XLog(@"%@", NSStringFromSelector(_cmd));   
-    _sortItemsSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Sort Column", @"Headline for ActionSheet") stringByAppendingString:@":"]
+    NSString *localizedTitle = [Common localizedStringWithLocalisationPrefix:@"SortView.ActionSheet.headline"];
+    _sortItemsSheet = [[UIActionSheet alloc] initWithTitle:localizedTitle
                                                              delegate:self
                                                     cancelButtonTitle:nil
                                                destructiveButtonTitle:nil
@@ -168,7 +157,7 @@
         // Last Button
         if (i + 1 == maxCount) {
             // done, add last Button "Cancel"
-            [_sortItemsSheet addButtonWithTitle:@"Cancel"];
+            [_sortItemsSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"SortView.ActionSheet.cancelButton.title"]];
             //set index cancel button (in the set of dynamic buttons)
             [_sortItemsSheet setCancelButtonIndex:maxCount];
         }
@@ -196,8 +185,6 @@
 }
 
 - (void)triggerSortWithCurrentValues {
-//    XLog(@"%@", NSStringFromSelector(_cmd));
-
     [self restoreSavedSort];
     
     KeyLabelValue *newItem = [self.sortItems objectAtIndex:self.currenItemIndex];
@@ -223,8 +210,6 @@
     if (_hideInProgress) {
         return;
     }
-    
-//    XLog(@"%@", NSStringFromSelector(_cmd));   
 
     if (!_hideInProgress) {
         _hideInProgress = YES;
@@ -235,7 +220,6 @@
             [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
             [self hideView:hidden];
         } completion:^(BOOL finished) {
-//            XLog(@"finished = %d", finished); 
             if (hidden) {
                 [super setHidden:hidden];
             }
@@ -323,26 +307,8 @@
     
     [self addSubview:_segmentedControl];
     [_segmentedControl centerInSuperView];
-    
-    // Border > doesn't work!
-//    CGContextRef context = UIGraphicsGetCurrentContext();
-//  	CGContextSaveGState(context);
-//    
-//    // Add a color for red up where the colors are
-//    CGColorRef redColor = [UIColor colorWithRed:1.0 green:0.0 
-//                                           blue:0.0 alpha:1.0].CGColor;
-//    
-//    // Add down at the bottom
-//    CGRect strokeRect = CGRectInset(self.bounds, 5.0, 5.0);
-//    
-//    CGContextSetStrokeColorWithColor(context, redColor);
-//    CGContextSetLineWidth(context, 1.0);
-//    CGContextStrokeRect(context, strokeRect);
-//  	CGContextRestoreGState(context);
-//    
-//    CGContextRelease(context);
-}
 
+}
 
 - (void)dealloc {
    [[NSNotificationCenter defaultCenter] removeObserver:self];
