@@ -13,7 +13,6 @@
 #define CellIdentifier @"OperationItemActionsLogCell"
 
 @implementation OperationItemActionsLogViewController
-@synthesize operationItemLogItems = _operationItemLogItems;
 
 - (id)initWithOperationItemLogItems:(NSMutableArray *)operationItemLogItems andFrame:(CGRect)frame {
     self = [super initWithStyle:UITableViewStyleGrouped];
@@ -55,18 +54,15 @@
 #pragma mark - OperationItemActionsLogCellDelegate
 
 - (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell {
-//    XLog(@"%@", NSStringFromSelector(_cmd));  
     return [[self tableView] indexPathForCell:cell];
 }
 
 - (void)cancelProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-//    XLog(@"%@", NSStringFromSelector(_cmd));      
     OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.row];
     XLog(@"cancel process for entry: %@", logEntry.processItemTitle);      
 }
 
 - (void)replyProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-//    XLog(@"%@", NSStringFromSelector(_cmd));          
     OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.row];
     XLog(@"reply process for entry: %@", logEntry.processItemTitle);      
 }
