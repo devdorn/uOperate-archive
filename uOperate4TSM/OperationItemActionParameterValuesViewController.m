@@ -242,7 +242,7 @@
 
     if (section == 0) {
         if ([[self operationItemActionParameter] isManualParameterType]) {
-            headerText = NSLocalizedString(@"Value", @"Value (eg. in TableHeader)");    
+            headerText = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParameterValuesViewController.titleForHeaderInSection.manualParameterType"];
         } else {
             headerText = [self titleForSectionHeader];
         }
