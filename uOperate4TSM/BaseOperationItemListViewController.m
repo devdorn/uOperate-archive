@@ -132,7 +132,7 @@
 
 - (void)updateLastRefreshDateViewWithCurrentDate {
     self.lastRefreshDate = [NSDate date];
-    NSString *lastRefreshText = [NSString stringWithFormat:@"%@ %@", NSLocalizedString(@"Last refresh:", @"last refresh date in operation items"), self.formattedLastRefreshDate];
+    NSString *lastRefreshText = [NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.lastRefreshLabel.text"], self.formattedLastRefreshDate];
     _lastRefreshLabel.text = lastRefreshText;
 }
 
@@ -296,8 +296,6 @@
 }
 
 - (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-//     XLog(@"%@", NSStringFromSelector(_cmd));     
-    
     OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
     
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
@@ -307,14 +305,12 @@
 
     // Create a new DetailViewController and set its item
     OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-    
-    [detailController setTitle:[NSString stringWithFormat:NSLocalizedString(@"Current processes %@", @"Headline Actionlog"), [detail title]]];
+
+    [detailController setTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"], [detail title]]];
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
 - (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
-//    XLog(@"%@", NSStringFromSelector(_cmd));     
-    
     OperationItem *detail = [self operationItemForIndex:0];
     
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
@@ -325,7 +321,7 @@
     // Create a new DetailViewController and set its item
     OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
-    [detailController setTitle:NSLocalizedString(@"Triggered activities for all list entries", @"Headline Actionlog")];
+    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.2"]];
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
@@ -349,7 +345,7 @@
             
             if (self.currentOperationItemAction.isParameterless
                 && !self.currentOperationItemAction.customPopUpController) {
-                [self dialogOKCancelWithTitle:[NSString stringWithFormat:NSLocalizedString(@"Proceed with %@?", @"Headline for ActionSheet Alert"),
+                [self dialogOKCancelWithTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.1"],
                                                self.currentOperationItemAction.title]];
                 return;
             }
@@ -392,7 +388,8 @@
 }
 
 - (void)chooseAction:(id)sender {
-    UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:[NSLocalizedString(@"Choose Action", @"Headline for ActionSheet") stringByAppendingString:@":"]
+    UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:
+                                  [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"]
                                                              delegate:self
                                                     cancelButtonTitle:nil
                                                destructiveButtonTitle:nil
@@ -408,7 +405,7 @@
     }
         
     if ([actionSheet numberOfButtons] > 0) {
-        [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", "Cancel Button")];
+        [actionSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.cancelButton.title"]];
         [actionSheet setCancelButtonIndex:[actions count]];
         [actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
     }
@@ -426,8 +423,10 @@
                                                     otherButtonTitles:nil];
     
     // for use with iPad. Because normaly iPad didn't uses the cancel Button
-    [actionSheet addButtonWithTitle:NSLocalizedString(@"OK", @"OK Button")];
-    [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", @"Cancel Button")];
+    [actionSheet addButtonWithTitle:[Common
+                                     localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.okButton.title"]];
+    [actionSheet addButtonWithTitle:[Common
+                                     localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.cancelButton.title"]];
     [actionSheet setDestructiveButtonIndex:0];
     // Not for iPad because cancel button disapears!
     if(!Common.isIPad){
@@ -589,7 +588,7 @@
         cell.textLabel.textAlignment = UITextAlignmentCenter;
         cell.textLabel.font = [UIFont systemFontOfSize:17.0f];
         cell.textLabel.textColor = [UIColor darkGrayColor];
-        cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
+        cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.emptyResultCell.textLabel.text"];
     }
     return cell;
 }
