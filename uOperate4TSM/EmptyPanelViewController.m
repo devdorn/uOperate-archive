@@ -13,7 +13,7 @@
 - (void)loadView {
     [super loadView];
     [[self view] setBackgroundColor:[UIColor whiteColor]];
-    [self setTitle:@"uOperate 4TSM"];
+    self.title = @"uOperate 4TSM";
 
 //    CGRect frame = CGRectMake(DEFAULT_MARGIN_LEFT, DEFAULT_MARGIN_TOP, self.view.frame.size.width - DEFAULT_MARGIN_RIGHT - DEFAULT_MARGIN_LEFT - 50.0f, self.view.frame.size.height - DEFAULT_MARGIN_BOTTOM);
 //    

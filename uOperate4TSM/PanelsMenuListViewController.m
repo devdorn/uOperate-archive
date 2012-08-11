@@ -16,14 +16,23 @@
 #import "SettingsListViewController.h"
 
 @implementation PanelsMenuListViewController
-@synthesize currentServer = _currentServer;
 
 - (id)initWithServer:(Server *)server andStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
     if (self) {
         [self setCurrentServer:server];
-        [self setTitle:[NSString stringWithFormat:@"Panels for %@", [[self currentServer] title]]];
-        _panelNames = [[NSMutableArray alloc] initWithObjects:@"Operational Panel", @"Message Panel", @"Status Panel", nil];
+        [self setTitle:[NSString stringWithFormat:
+                        [Common localizedStringWithLocalisationPrefix:@"PanelsMenuListViewController.title"],
+                        self.currentServer.title]];
+        
+        _panelNames = [[NSMutableArray alloc] initWithObjects:
+                       [Common localizedString:@"Operational Panel"
+                        withLocalisationPrefix:@"PanelsMenuListViewController"],
+                       [Common localizedString:@"Messages Panel"
+                        withLocalisationPrefix:@"PanelsMenuListViewController"],
+                       [Common localizedString:@"Status Panel"
+                        withLocalisationPrefix:@"PanelsMenuListViewController"],
+                       nil];
     }
     return self;
 }
@@ -41,10 +50,6 @@
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     return 1;
 }
-
-//- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-//    return @"Panels";
-//}
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     UIViewController *viewController = nil;

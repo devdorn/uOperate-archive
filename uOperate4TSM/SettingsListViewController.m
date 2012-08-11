@@ -13,7 +13,7 @@
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
     if (self) {
-        self.title = NSLocalizedString(@"Settings", nil);
+        self.title = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.title"];
     }
     return self;
 }
