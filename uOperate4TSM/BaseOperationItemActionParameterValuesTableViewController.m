@@ -215,7 +215,7 @@
         cell.textLabel.textAlignment = UITextAlignmentCenter;
         cell.textLabel.font = [UIFont systemFontOfSize:17.0f];
         cell.textLabel.textColor = [UIColor darkGrayColor];
-        cell.textLabel.text = NSLocalizedString(@"nothing found", @"in tablecell");
+        cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesTableViewController.emptyResultCell.textLabel.text"];
     }
     return cell;
 }
@@ -224,7 +224,7 @@
     if (self.hasNoResults) {
         return @"";
     }
-    return NSLocalizedString(@"Possible Values", @"Possible Values in OperationItemActionParameterValuesViewController");
+    return [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesTableViewController.titleForSectionHeader"];
 }
 
 - (NSString *)titleForSectionFooter {
@@ -236,7 +236,7 @@
     if (!description.length 
         && !self.operationItemActionParameter.isRequired 
         && [[[self operationItemActionParameter] visiblePossibleValues] count] > 1) {
-        description = NSLocalizedString(@"By de-selecting all values, the parameter will be ignored within the command to be executed.", @"Default Description for optional ParameterValues"); 
+        description = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesTableViewController.titleForSectionFooter"];
     }
     return description; 
 }
