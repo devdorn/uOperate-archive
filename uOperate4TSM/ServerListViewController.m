@@ -18,7 +18,7 @@
 - (id)initWithSelectedServers:(NSMutableArray *)selectedServers andStyle:(UITableViewCellStyle)style {
     self = [super initWithStyle:style];
     if (self) {
-        self.title = NSLocalizedString(@"Choose Server", nil);
+        self.title = [Common localizedStringWithLocalisationPrefix:@"ServerListViewController.title"];
         self.tableView.rowHeight = OperationItemCellHeight;
 
         self.selectedItems = [[NSMutableArray alloc] initWithArray:selectedServers copyItems:YES];
@@ -132,7 +132,6 @@
 }
 
 -(void)dealloc {
-//    XLog();
     self.delegate = nil;
 }
 
