@@ -22,7 +22,7 @@
     if (self) {
         [self setCurrentServer:server];
         [self setTitle:[NSString stringWithFormat:
-                        [Common localizedStringWithLocalisationPrefix:@"PanelsMenuListViewController.title"],
+                       [Common localizedStringWithLocalisationPrefix:@"PanelsMenuListViewController.title"],
                         self.currentServer.title]];
         
         _panelNames = [[NSMutableArray alloc] initWithObjects:

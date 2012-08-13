@@ -180,6 +180,10 @@
 }
 
 - (void)initSegmentedControl {
+    if (!Common.isIPad) {
+        return;
+    }
+    
     if (self.sourceItems.count) {
         _segmentedControl = [[UISegmentedControl alloc] 
                              initWithItems:[NSArray arrayWithObjects:

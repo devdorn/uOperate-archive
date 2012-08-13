@@ -974,6 +974,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				de,
 			);
 			mainGroup = 01BBAA94156646BD007C0154;
 			productRefGroup = 01BBAAA0156646BD007C0154 /* Products */;
