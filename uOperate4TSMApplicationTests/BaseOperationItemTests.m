@@ -13,7 +13,7 @@
 
 - (void)setUp {
     [super setUp];
-    self.appDelegate =  (AppDelegate *) [[UIApplication sharedApplication] delegate];
+    self.appDelegate =  AppDelegate.sharedAppDelegate;
 }
 
 - (Server *)setUpServerWithVersion:(NSString *)version {

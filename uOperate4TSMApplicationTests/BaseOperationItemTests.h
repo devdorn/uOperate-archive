@@ -7,9 +7,9 @@
 //
 
 #import <SenTestingKit/SenTestingKit.h>
-#import "AppDelegate.h"
 #import "BaseOperationItemListViewController.h"
 #import "Server.h"
+#import "AppDelegate.h"
 
 @interface BaseOperationItemTests : SenTestCase
 
