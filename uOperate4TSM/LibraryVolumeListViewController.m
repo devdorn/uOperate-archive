@@ -380,12 +380,17 @@
         NSString *selectText = @"select all";
         
         // only in "multi-select" mode VOLList we could "select all"
-        BOOL multiSelectionEnabled = (self.selectionMode == LibraryVolumesSelectionModeVOLList) && self.selectedItems.count;
+        BOOL multiSelectionEnabled = (self.selectionMode == LibraryVolumesSelectionModeVOLList) && (self.sourceItems.count > 0);
+
+//        XLog(@"multiSelectionEnabled = %@", [Common localizedBoolean:multiSelectionEnabled]);
+//        XLog(@"self.sourceItems.count = %d", self.sourceItems.count);
         
         // attention: we could (in this case) have selected items AND no sourceItems (because of per-selection mode!),
         // so we have to check both cases
-        BOOL canDeselect = multiSelectionEnabled && self.sourceItems.count;
+        BOOL canDeselect = multiSelectionEnabled && self.selectedItems.count;
         BOOL canSelect = multiSelectionEnabled && !self.selectedItems.count;
+        
+//        XLog(@"canDeselect = %@, canSelect = %@", [Common localizedBoolean:canDeselect], [Common localizedBoolean:canSelect]);
         
         // select / deselect all
         if (canSelect) {
