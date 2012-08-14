@@ -404,8 +404,8 @@
 
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     for (OperationItemAction *action in actions) {
-        if (![action isHidden]) {
-            [_actionSheet addButtonWithTitle:[action title]];
+        if (!action.isHidden) {
+            [_actionSheet addButtonWithTitle:[NSString stringWithFormat:action.title, self.selectedItems.count]];
         }
     }
         

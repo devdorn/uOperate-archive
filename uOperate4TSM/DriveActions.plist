@@ -6,25 +6,25 @@
 		<key>Identifier</key>
 		<integer>10201</integer>
 		<key>Name</key>
-		<string>SET DRIVE(S) ONLINE</string>
+		<string>SET DRIVE ONLINE</string>
 		<key>Title</key>
-		<string>set drive(s) online</string>
+		<string>set %d drive(s) online</string>
 	</dict>
 	<dict>
 		<key>Identifier</key>
 		<integer>10202</integer>
 		<key>Name</key>
-		<string>SET DRIVE(S) OFFLINE</string>
+		<string>SET DRIVE OFFLINE</string>
 		<key>Title</key>
-		<string>set drive(s) offline</string>
+		<string>set %d drive(s) offline</string>
 	</dict>
 	<dict>
 		<key>Identifier</key>
 		<real>10203</real>
 		<key>Name</key>
-		<string>DISMOUNT VOLUME(S)</string>
+		<string>DISMOUNT VOLUME</string>
 		<key>Title</key>
-		<string>dismount volume(s)</string>
+		<string>dismount %d volume(s)</string>
 	</dict>
 </array>
 </plist>
