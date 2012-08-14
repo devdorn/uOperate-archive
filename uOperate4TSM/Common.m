@@ -130,9 +130,13 @@
     
     NSString *localizedString = NSLocalizedString(localisationKey, nil);
     
-    if ([localisationKey isEqualToString:localizedString] && string) {
+    if ([localisationKey isEqualToString:localizedString]) {
         // key comes back, we don't have any localisation
-        localizedString = string;
+        if (string) {
+            localizedString = string;
+        } else {
+            localizedString = @"";
+        }
     }
     
     return localizedString;

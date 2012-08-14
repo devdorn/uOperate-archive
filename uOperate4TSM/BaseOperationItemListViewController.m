@@ -388,22 +388,19 @@
 }
 
 - (void)chooseAction:(id)sender {
-    if (!_actionSheet) {
-        _actionSheet = [[UIActionSheet alloc] initWithTitle:
-                        [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"]
-                                                   delegate:self
-                                          cancelButtonTitle:nil
-                                     destructiveButtonTitle:nil
-                                          otherButtonTitles:nil];
-        [_actionSheet setTag:ActionsDialogTagNumber];
-        [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
-    }
-
-    if (_actionSheet.isVisible) {
+    if (_actionSheet && _actionSheet.isVisible) {
         [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
-        _actionSheet = nil;
         return;
     }
+
+    _actionSheet = [[UIActionSheet alloc] initWithTitle:
+                    [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"]
+                                               delegate:self
+                                      cancelButtonTitle:nil
+                                 destructiveButtonTitle:nil
+                                      otherButtonTitles:nil];
+    [_actionSheet setTag:ActionsDialogTagNumber];
+    [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
 
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     for (OperationItemAction *action in actions) {
