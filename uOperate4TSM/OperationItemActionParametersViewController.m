@@ -77,6 +77,11 @@
     self.sectionInfoContent = self.operationItemAction.executionCommand;
 }
 
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    [[self navigationController] setToolbarHidden:YES animated:YES];
+}
+
 - (void)cancel:(id)sender {
     if (self.delegate
         && [self.delegate conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]
