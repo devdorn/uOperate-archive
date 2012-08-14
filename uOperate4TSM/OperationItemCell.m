@@ -7,7 +7,10 @@
 //
 
 #import "OperationItemCell.h"
+#import "UIView+Size.h"
+
 #define MARGIN 10.0f
+#define CheckMarkIndicatorWidth 20.0f
 
 @implementation OperationItemCell
 
@@ -17,6 +20,19 @@
         _defaultLabelWidth = self.headlineLabel.frame.size.width;
     }
     return self;
+}
+
+- (void)layoutSubviews {
+//    XLog();
+    [super layoutSubviews];
+
+    // this is a little bit strange, but...
+    // we don't want to intend the content (especially the icons on the right) if a checkmark is shown
+    // The only way (I found) was to set the size of the contentView to width - 20. A checkmark
+    // has the width of 20.
+    if (self.accessoryType == UITableViewCellAccessoryNone && !self.isEditing) {
+        self.contentView.width = self.width - CheckMarkIndicatorWidth;
+    }
 }
 
 - (void)setHideInfoButton:(BOOL)hide {
@@ -87,11 +103,22 @@
     }
 }
 
+- (void)setSelected:(BOOL)selected animated:(BOOL)animated {
+    [super setSelected:selected animated:animated];
+}
+
+
 - (UILabel *)textLabel {
     return self.headlineLabel;
 }
 
 - (void)dealloc {
+    self.headlineLabel = nil;
+    self.subline1Label = nil;
+    self.subline2Label = nil;
+    self.rightImageView = nil;
+    self.infoButton = nil;
+    self.processIndicatorButton = nil;
     self.delegate = nil;
 }
 
