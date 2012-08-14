@@ -388,26 +388,34 @@
 }
 
 - (void)chooseAction:(id)sender {
-    UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:
-                                  [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"]
-                                                             delegate:self
-                                                    cancelButtonTitle:nil
-                                               destructiveButtonTitle:nil
-                                                    otherButtonTitles:nil];
-    
-    [actionSheet setTag:ActionsDialogTagNumber];
-    [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+    if (!_actionSheet) {
+        _actionSheet = [[UIActionSheet alloc] initWithTitle:
+                        [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"]
+                                                   delegate:self
+                                          cancelButtonTitle:nil
+                                     destructiveButtonTitle:nil
+                                          otherButtonTitles:nil];
+        [_actionSheet setTag:ActionsDialogTagNumber];
+        [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+    }
+
+    if (_actionSheet.isVisible) {
+        [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
+        _actionSheet = nil;
+        return;
+    }
+
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     for (OperationItemAction *action in actions) {
         if (![action isHidden]) {
-            [actionSheet addButtonWithTitle:[action title]];
+            [_actionSheet addButtonWithTitle:[action title]];
         }
     }
         
-    if ([actionSheet numberOfButtons] > 0) {
-        [actionSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.cancelButton.title"]];
-        [actionSheet setCancelButtonIndex:[actions count]];
-        [actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
+    if ([_actionSheet numberOfButtons] > 0) {
+        [_actionSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.cancelButton.title"]];
+        [_actionSheet setCancelButtonIndex:[actions count]];
+        [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
     }
 }
 

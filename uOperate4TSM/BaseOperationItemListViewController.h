@@ -23,6 +23,7 @@
     UITableViewStyle _style;
     UIView *_headerView;
     UILabel *_lastRefreshLabel;
+    UIActionSheet *_actionSheet;
 }
 
 @property (nonatomic, strong) UITableView *tableView;
