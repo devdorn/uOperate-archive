@@ -22,11 +22,12 @@
     return self;
 }
 
-
 -(void)viewDidAppear:(BOOL)animated {
+    XLog();
     [super viewDidAppear:animated];
     // TODO: check authentication
-    if (YES) {
+    XLog(@"dummy = %@", [Common localizedBoolean:dummy]);
+    if (!dummy) {
         LogInViewController *loginController = [[LogInViewController alloc] init];
         loginController.delegate = self;
         loginController.modalPresentationStyle = UIModalPresentationFormSheet;
@@ -37,11 +38,14 @@
 #pragma mark - LogInViewControllerDelegate
 
 - (void)logInViewController:(LogInViewController *)logInViewController didFinishLogin:(id)token {
+    XLog();
+    
+    dummy = YES;
+    
     [self dismissViewControllerAnimated:YES completion:^{
         // TODO: do we need the token at this point? Better be only in login controller?
         // TODO: check, if we have server configured / check anything we need to run the application
         // if everthing is ok, tell delegate
-        
         BOOL result;
         result = (token != nil);
         if (result) {

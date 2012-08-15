@@ -17,7 +17,9 @@
 
 @end
 
-@interface StartViewController : BaseViewController<LogInViewControllerDelegate>
+@interface StartViewController : BaseViewController<LogInViewControllerDelegate> {
+    BOOL dummy;
+}
 
 @property (nonatomic, weak) id<StartViewControllerDelegate> delegate;
 
