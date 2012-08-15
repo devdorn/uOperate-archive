@@ -23,15 +23,26 @@
 }
 
 -(void)viewDidAppear:(BOOL)animated {
-    XLog();
+//    XLog();
     [super viewDidAppear:animated];
     // TODO: check authentication
-    XLog(@"dummy = %@", [Common localizedBoolean:dummy]);
+//    XLog(@"dummy = %@", [Common localizedBoolean:dummy]);
+//    dummy = YES;
     if (!dummy) {
         LogInViewController *loginController = [[LogInViewController alloc] init];
         loginController.delegate = self;
         loginController.modalPresentationStyle = UIModalPresentationFormSheet;
         [self presentViewController:loginController animated:YES completion:NULL];
+    } else {
+        [self didFinishedStartSequence];
+    }
+}
+
+- (void)didFinishedStartSequence {
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(StartViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(startViewControllerDidFinishStartSequence:)]) {
+        [self.delegate startViewControllerDidFinishStartSequence:self];
     }
 }
 
@@ -49,14 +60,14 @@
         BOOL result;
         result = (token != nil);
         if (result) {
-            if (self.delegate
-                && [self.delegate conformsToProtocol:@protocol(StartViewControllerDelegate)]
-                && [self.delegate respondsToSelector:@selector(startViewControllerDidFinishStartSequence:)]) {
-                [self.delegate startViewControllerDidFinishStartSequence:self];
-            }
+            [self didFinishedStartSequence];
+        } else {
+            // Error!
         }
     }];
 }
+
+
 
 #pragma mark -
 - (void)viewDidUnload {

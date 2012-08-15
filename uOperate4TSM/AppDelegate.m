@@ -19,7 +19,6 @@
 }
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    XLog();
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
     self.window.backgroundColor = [UIColor blackColor];
     
@@ -48,38 +47,41 @@
 
 #pragma mark - StartViewControllerDelegate
 - (void)startViewControllerDidFinishStartSequence:(StartViewController *)startViewController {
-    EmptyPanelViewController *emptyController = [[EmptyPanelViewController alloc] init];
-    
-    ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] initWithStyle:UITableViewStyleGrouped];
-    [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
-
-    UIViewController *viewController;
-
-    // Splitview Handling for iPad
-    if (Common.isIPad) {
-        [self setDetailNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
+    if (!self.savedRootViewController) {
+        EmptyPanelViewController *emptyController = [[EmptyPanelViewController alloc] init];
         
-        NSArray *viewControllers = [NSArray arrayWithObjects:self.masterNavigationController, self.detailNavigationController, nil];
-        UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
-        [splitViewController setViewControllers:viewControllers];
-
-        [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
-        viewController = splitViewController;
-    } else {
-        [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationPortrait animated:NO];
-        viewController = self.masterNavigationController;
+        ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] initWithStyle:UITableViewStyleGrouped];
+        [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
+        
+        UIViewController *viewController;
+        
+        // Splitview Handling for iPad
+        if (Common.isIPad) {
+            [self setDetailNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
+            
+            NSArray *viewControllers = [NSArray arrayWithObjects:self.masterNavigationController, self.detailNavigationController, nil];
+            UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
+            [splitViewController setViewControllers:viewControllers];
+            
+            [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
+            viewController = splitViewController;
+        } else {
+            [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationPortrait animated:NO];
+            viewController = self.masterNavigationController;
+        }
+        
+        // cosmetics
+        viewController.view.alpha = 0.0f;
+        self.savedRootViewController = viewController;
     }
-
-    // cosmetics
-    viewController.view.alpha = 0.0f;
-    
+   
     [UIView animateWithDuration:1.0 delay:0 options:UIViewAnimationCurveEaseOut animations:^{
         startViewController.view.alpha = 0.0f;
     } completion:^(BOOL finished) {
+        self.window.rootViewController = self.savedRootViewController;
         [startViewController.view removeFromSuperview];
-        self.window.rootViewController = viewController;
         [UIView animateWithDuration:0.1 delay:0 options:UIViewAnimationCurveEaseOut animations:^{
-            viewController.view.alpha = 1.0f;
+            self.window.rootViewController.view.alpha = 1.0f;
         } completion:NULL];
     }];
 }
@@ -100,13 +102,10 @@
 - (void)applicationWillEnterForeground:(UIApplication *)application {
 //     XLog();
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
-    // TODO: check login!!
-    if (NO) {
-        LogInViewController *loginController = [[LogInViewController alloc] init];
-        loginController.delegate = [self.masterNavigationController.viewControllers objectAtIndex:0];
-        loginController.modalPresentationStyle = UIModalPresentationFormSheet;
-        [self.masterNavigationController.presentedViewController dismissModalViewControllerAnimated:NO];
-        [self.masterNavigationController presentViewController:loginController animated:YES completion:NULL];
+    if (YES) {
+        StartViewController *startView = [[StartViewController alloc] init];
+        startView.delegate = self;
+        self.window.rootViewController = startView;
     }
 }
 

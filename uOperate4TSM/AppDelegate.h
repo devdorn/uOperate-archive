@@ -16,7 +16,6 @@
 @property (nonatomic, strong) UIWindow *window;
 @property (nonatomic, strong) UINavigationController *masterNavigationController;
 @property (nonatomic, strong) UINavigationController *detailNavigationController;
-
-- (void)startViewControllerDidFinishStartSequence:(StartViewController *)startViewController;
+@property (nonatomic, strong) UIViewController *savedRootViewController;
 
 @end
