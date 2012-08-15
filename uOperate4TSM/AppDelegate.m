@@ -13,18 +13,41 @@
 
 @implementation AppDelegate
 
-
 + (AppDelegate *) sharedAppDelegate {
 	return (AppDelegate *) [UIApplication sharedApplication].delegate;
 }
 
-
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+    self.window.backgroundColor = [UIColor whiteColor];
+    
+    // We need to know, if someone is tapping somewhere
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]
+                                   initWithTarget:self
+                                   action:@selector(globalTap:)];
+    tap.cancelsTouchesInView = NO; // So that legit taps on the table bubble up
+    [self.window addGestureRecognizer:tap];
+    
+    StartViewController *startView = [[StartViewController alloc] init];
+    startView.delegate = self;
+    self.window.rootViewController = startView;
+    [self.window makeKeyAndVisible];
+    
+    return YES;
+}
 
+- (void)globalTap:(UIGestureRecognizer *)gestureRecognizer {
+    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_GLOBAL_TAP 
+                                                        object:self.window 
+                                                      userInfo:[NSDictionary dictionaryWithObject:gestureRecognizer 
+                                                                                           forKey:kGlobalGestureRecognizer]];
+}
+
+#pragma mark - StartViewControllerDelegate
+- (void)startViewControllerDidFinishStartSequence:(StartViewController *)startViewController {
     EmptyPanelViewController *emptyController = [[EmptyPanelViewController alloc] init];
-
+    
     ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] initWithStyle:UITableViewStyleGrouped];
     [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
     
@@ -32,40 +55,18 @@
     if (Common.isIPad) {
         [self setDetailNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
         
-        NSArray *viewControllers = [NSArray arrayWithObjects:[self masterNavigationController], [self detailNavigationController], nil];
+        NSArray *viewControllers = [NSArray arrayWithObjects:self.masterNavigationController, self.detailNavigationController, nil];
         UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
         [splitViewController setViewControllers:viewControllers];
 
-        [[self window] setRootViewController:splitViewController];   
-        [application setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
+        [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
+        [self.window setRootViewController:splitViewController];
     } else {
-        [[self window] setRootViewController:[self masterNavigationController]];   
-        [application setStatusBarOrientation:UIInterfaceOrientationPortrait animated:NO];
+        [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationPortrait animated:NO];
+        [self.window setRootViewController:self.masterNavigationController];
     }
     
-    // We need to know, if someone is tapping somewhere 
-    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] 
-                                   initWithTarget:self 
-                                   action:@selector(globalTap:)];
-    tap.cancelsTouchesInView = NO; // So that legit taps on the table bubble up
-    [self.window addGestureRecognizer:tap];
-    
-    self.window.backgroundColor = [UIColor whiteColor];
-    [self.window makeKeyAndVisible];
-    return YES;
-}
-
-- (void)globalTap:(UIGestureRecognizer *)gestureRecognizer {
-//    XLog(@"%@", NSStringFromSelector(_cmd));
-    [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_GLOBAL_TAP 
-                                                        object:self.window 
-                                                      userInfo:[NSDictionary dictionaryWithObject:gestureRecognizer 
-                                                                                           forKey:kGlobalGestureRecognizer]];
-}
-
-#pragma mark - UITabBarControllerDelegate
-- (void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController {
-//    XLog(@"%@", NSStringFromSelector(_cmd));    
+    [startViewController.view removeFromSuperview];
 }
 
 #pragma mark-

@@ -61,6 +61,8 @@
 		017BD3D71599D9D700846200 /* OperationItemActionsLogCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */; };
 		017BD3D91599EA4200846200 /* runningProcess.png in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D81599EA4200846200 /* runningProcess.png */; };
 		017C0F8D15824ADF00B06785 /* Dummy_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017C0F8C15824ADF00B06785 /* Dummy_iPhone.xib */; };
+		01839E3815DBA1B600753A95 /* LogInViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01839E3615DBA1B600753A95 /* LogInViewController.m */; };
+		01839E3915DBA1B600753A95 /* LogInViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01839E3715DBA1B600753A95 /* LogInViewController.xib */; };
 		01A27793159A0B8300A3E0F6 /* OperationsProcessStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */; };
 		01A27796159A0C4400A3E0F6 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27795159A0C4400A3E0F6 /* User.m */; };
 		01A3B39215AB09F8005735C5 /* BaseCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A3B39115AB09F8005735C5 /* BaseCustomCell.m */; };
@@ -95,6 +97,7 @@
 		01B0EBAE159203DF001836C9 /* OperationItemActionParameterValuesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B0EBAD159203DD001836C9 /* OperationItemActionParameterValuesViewController.m */; };
 		01B0EBB115935B17001836C9 /* FormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B0EBB015935B17001836C9 /* FormFieldCell.m */; };
 		01B0EBB315935B8B001836C9 /* FormFieldCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01B0EBB215935B8A001836C9 /* FormFieldCell.xib */; };
+		01B1852315DBAD5D0025CF1D /* StartViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B1852215DBAD5D0025CF1D /* StartViewController.m */; };
 		01B8611615ADB2810016A101 /* OperationItemActionParameterComplexValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B8611515ADB2810016A101 /* OperationItemActionParameterComplexValue.m */; };
 		01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
 		01BBAAA6156646BD007C0154 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
@@ -231,6 +234,9 @@
 		017BD3D81599EA4200846200 /* runningProcess.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = runningProcess.png; sourceTree = "<group>"; };
 		017C0F8C15824ADF00B06785 /* Dummy_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = Dummy_iPhone.xib; sourceTree = "<group>"; };
 		017E724215A493440004210D /* BaseUOperateModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BaseUOperateModel.h; sourceTree = "<group>"; };
+		01839E3515DBA1B600753A95 /* LogInViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LogInViewController.h; sourceTree = "<group>"; };
+		01839E3615DBA1B600753A95 /* LogInViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LogInViewController.m; sourceTree = "<group>"; };
+		01839E3715DBA1B600753A95 /* LogInViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LogInViewController.xib; sourceTree = "<group>"; };
 		01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsProcessStore.h; sourceTree = "<group>"; };
 		01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsProcessStore.m; sourceTree = "<group>"; };
 		01A27794159A0C4400A3E0F6 /* User.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = User.h; sourceTree = "<group>"; };
@@ -284,6 +290,8 @@
 		01B0EBAF15935B17001836C9 /* FormFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FormFieldCell.h; sourceTree = "<group>"; };
 		01B0EBB015935B17001836C9 /* FormFieldCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FormFieldCell.m; sourceTree = "<group>"; };
 		01B0EBB215935B8A001836C9 /* FormFieldCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FormFieldCell.xib; sourceTree = "<group>"; };
+		01B1852115DBAD5D0025CF1D /* StartViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StartViewController.h; sourceTree = "<group>"; };
+		01B1852215DBAD5D0025CF1D /* StartViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StartViewController.m; sourceTree = "<group>"; };
 		01B8611415ADB2810016A101 /* OperationItemActionParameterComplexValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParameterComplexValue.h; sourceTree = "<group>"; };
 		01B8611515ADB2810016A101 /* OperationItemActionParameterComplexValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterComplexValue.m; sourceTree = "<group>"; };
 		01BBAA9F156646BD007C0154 /* uOperate4TSM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = uOperate4TSM.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -898,6 +906,11 @@
 				01ED0B23156E36CD0066214D /* SettingsListViewController.m */,
 				010C1DFE1587A5DC00531DE2 /* PanelsMenuListViewController.h */,
 				010C1DFF1587A5DC00531DE2 /* PanelsMenuListViewController.m */,
+				01839E3515DBA1B600753A95 /* LogInViewController.h */,
+				01839E3615DBA1B600753A95 /* LogInViewController.m */,
+				01839E3715DBA1B600753A95 /* LogInViewController.xib */,
+				01B1852115DBAD5D0025CF1D /* StartViewController.h */,
+				01B1852215DBAD5D0025CF1D /* StartViewController.m */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -1046,6 +1059,7 @@
 				01AB951715C9188F001F7285 /* settings_toolbar.png in Resources */,
 				01AB951815C9188F001F7285 /* settings_toolbar@2x.png in Resources */,
 				01DE540E15D6782400F0D3CB /* Localizable.strings in Resources */,
+				01839E3915DBA1B600753A95 /* LogInViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1174,6 +1188,8 @@
 				01AB951115C84649001F7285 /* ServerMenuListViewController.m in Sources */,
 				01AB951415C846CA001F7285 /* ServerListViewController.m in Sources */,
 				010E71A115CA68F2003FD6A7 /* EmptyPanelViewController.m in Sources */,
+				01839E3815DBA1B600753A95 /* LogInViewController.m in Sources */,
+				01B1852315DBAD5D0025CF1D /* StartViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

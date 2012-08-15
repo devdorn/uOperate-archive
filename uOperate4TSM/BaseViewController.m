@@ -10,14 +10,6 @@
 
 @implementation BaseViewController
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil {
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
-
 - (void)viewDidLoad {
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
@@ -55,6 +47,7 @@
 }
 
 
+// Attention: works only, if ViewController is NOT assigned a nib file!
 - (void)loadView {
     [super loadView];
     // for whatever reason, on iPhone and iPad the view is missing 20px!!
