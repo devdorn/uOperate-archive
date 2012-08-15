@@ -37,8 +37,6 @@
 #pragma mark - LogInViewControllerDelegate
 
 - (void)logInViewController:(LogInViewController *)logInViewController didFinishLogin:(id)token {
-    XLog();
-    
     [self dismissViewControllerAnimated:YES completion:^{
         // TODO: do we need the token at this point? Better be only in login controller?
         // TODO: check, if we have server configured / check anything we need to run the application

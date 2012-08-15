@@ -17,8 +17,7 @@
 	return (AppDelegate *) [UIApplication sharedApplication].delegate;
 }
 
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
     self.window.backgroundColor = [UIColor blackColor];
     
@@ -29,9 +28,6 @@
     tap.cancelsTouchesInView = NO; // So that legit taps on the table bubble up
     [self.window addGestureRecognizer:tap];
     
-    StartViewController *startView = [[StartViewController alloc] init];
-    startView.delegate = self;
-    self.window.rootViewController = startView;
     [self.window makeKeyAndVisible];
     
     return YES;
@@ -68,6 +64,7 @@
         viewController = self.masterNavigationController;
     }
 
+    // cosmetics
     viewController.view.alpha = 0.0f;
     
     [UIView animateWithDuration:1.0 delay:0 options:UIViewAnimationCurveEaseOut animations:^{
@@ -98,6 +95,10 @@
 
 - (void)applicationDidBecomeActive:(UIApplication *)application {
     // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
+
+    StartViewController *startView = [[StartViewController alloc] init];
+    startView.delegate = self;
+    self.window.rootViewController = startView;
 }
 
 - (void)applicationWillTerminate:(UIApplication *)application {
