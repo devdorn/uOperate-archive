@@ -9,10 +9,11 @@
 #import <UIKit/UIKit.h>
 #import "PullToRefreshUITableViewController.h"
 #import "ServerListViewController.h"
+#import "LogInViewController.h"
 
 @class Server;
 
-@interface ServerMenuListViewController : PullToRefreshUITableViewController<ServerListViewControllerDelegate> {
+@interface ServerMenuListViewController : PullToRefreshUITableViewController<ServerListViewControllerDelegate, LogInViewControllerDelegate> {
     UIViewController<UISplitViewControllerDelegate>  *_detailsViewController;
     BOOL _dataRefreshStarted;
     BOOL _dataChanged;

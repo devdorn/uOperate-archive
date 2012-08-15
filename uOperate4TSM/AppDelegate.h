@@ -9,7 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "StartViewController.h"
 
-@interface AppDelegate : UIResponder <UIApplicationDelegate, StartViewControllerDelegate>
+@interface AppDelegate : UIResponder <UIApplicationDelegate, StartViewControllerDelegate> 
 
 + (AppDelegate *) sharedAppDelegate;
 

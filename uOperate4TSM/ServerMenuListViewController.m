@@ -128,6 +128,21 @@
     [[OperationsStore sharedStore] saveServerListAsUserDefault:self.sourceItems];
 }
 
+
+#pragma mark - LogInViewControllerDelegate
+
+- (void)logInViewController:(LogInViewController *)logInViewController didFinishLogin:(id)token {
+//    XLog();
+    [self dismissViewControllerAnimated:YES completion:^{
+        // TODO: do we need the token at this point? Better be only in login controller?
+        // TODO: check, if we have server configured / check anything we need to run the application
+        // TODO: better do this anywhere else. don't repeat yourself!
+
+        // we need to refresh the data without reloading all views. We want to preserve the current state!
+//        [self refreshView];
+    }];
+}
+
 #pragma mark -
 
 - (void)edit:(id)sender {
