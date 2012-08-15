@@ -20,7 +20,7 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
-    self.window.backgroundColor = [UIColor whiteColor];
+    self.window.backgroundColor = [UIColor blackColor];
     
     // We need to know, if someone is tapping somewhere
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]
@@ -50,7 +50,9 @@
     
     ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] initWithStyle:UITableViewStyleGrouped];
     [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
-    
+
+    UIViewController *viewController;
+
     // Splitview Handling for iPad
     if (Common.isIPad) {
         [self setDetailNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
@@ -60,13 +62,23 @@
         [splitViewController setViewControllers:viewControllers];
 
         [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
-        [self.window setRootViewController:splitViewController];
+        viewController = splitViewController;
     } else {
         [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationPortrait animated:NO];
-        [self.window setRootViewController:self.masterNavigationController];
+        viewController = self.masterNavigationController;
     }
+
+    viewController.view.alpha = 0.0f;
     
-    [startViewController.view removeFromSuperview];
+    [UIView animateWithDuration:1.0 delay:0 options:UIViewAnimationCurveEaseOut animations:^{
+        startViewController.view.alpha = 0.0f;
+    } completion:^(BOOL finished) {
+        [startViewController.view removeFromSuperview];
+        self.window.rootViewController = viewController;
+        [UIView animateWithDuration:0.1 delay:0 options:UIViewAnimationCurveEaseOut animations:^{
+            viewController.view.alpha = 1.0f;
+        } completion:NULL];
+    }];
 }
 
 #pragma mark-
