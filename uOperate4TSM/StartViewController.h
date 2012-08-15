@@ -8,6 +8,7 @@
 
 #import "BaseViewController.h"
 #import "LogInViewController.h"
+#import "ServerListViewController.h"
 
 @class StartViewController;
 
@@ -17,7 +18,7 @@
 
 @end
 
-@interface StartViewController : BaseViewController<LogInViewControllerDelegate> {
+@interface StartViewController : BaseViewController<LogInViewControllerDelegate, ServerListViewControllerDelegate> {
     BOOL dummy;
 }
 

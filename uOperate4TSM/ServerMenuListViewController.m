@@ -50,6 +50,9 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [[self navigationController] setToolbarHidden:NO animated:YES];
+    if (self.sourceItems.count == 0) {
+        [self refreshData];
+    }
     [self refreshView];
 }
 

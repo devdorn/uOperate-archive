@@ -7,8 +7,7 @@
 //
 
 #import "StartViewController.h"
-#import "AppDelegate.h"
-#import "UIView+Size.h"
+#import "OperationsStore.h"
 
 @implementation StartViewController
 
@@ -26,13 +25,33 @@
 //    XLog();
     [super viewDidAppear:animated];
     // TODO: check authentication
-//    XLog(@"dummy = %@", [Common localizedBoolean:dummy]);
-//    dummy = YES;
+    [self checkAuthentication];
+}
+
+- (void)checkAuthentication {
+    dummy = YES;
     if (!dummy) {
         LogInViewController *loginController = [[LogInViewController alloc] init];
         loginController.delegate = self;
         loginController.modalPresentationStyle = UIModalPresentationFormSheet;
         [self presentViewController:loginController animated:YES completion:NULL];
+    } else {
+        [self checkServer];
+    }
+}
+
+- (void)checkServer {
+    NSMutableArray *localServers = [[OperationsStore sharedStore]fetchLocalServerList];
+    
+    if (localServers.count == 0) {
+        ServerListViewController *serverController = [[ServerListViewController alloc]
+                                                      initWithSelectedServers:localServers
+                                                      andStyle:UITableViewStylePlain];
+        serverController.delegate = self;
+        
+        UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
+        [navController setModalPresentationStyle:UIModalPresentationFormSheet];
+        [self presentViewController:navController animated:YES completion:NULL];
     } else {
         [self didFinishedStartSequence];
     }
@@ -49,7 +68,7 @@
 #pragma mark - LogInViewControllerDelegate
 
 - (void)logInViewController:(LogInViewController *)logInViewController didFinishLogin:(id)token {
-    XLog();
+//    XLog();
     
     dummy = YES;
     
@@ -60,7 +79,7 @@
         BOOL result;
         result = (token != nil);
         if (result) {
-            [self didFinishedStartSequence];
+            [self checkServer];
         } else {
             // Error!
         }
@@ -68,6 +87,17 @@
 }
 
 
+#pragma mark - ServerListViewControllerDelegate
+
+- (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
+    NSMutableArray *localServers = [[OperationsStore sharedStore]fetchLocalServerList];
+    
+    if (localServers.count > 0) {
+        [self dismissViewControllerAnimated:YES completion:^{
+            [self didFinishedStartSequence];
+        }];
+    }
+}
 
 #pragma mark -
 - (void)viewDidUnload {
