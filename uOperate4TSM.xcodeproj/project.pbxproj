@@ -10,6 +10,13 @@
 		0104CFEB15BEF497008B7C77 /* ListFilterListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0104CFEA15BEF497008B7C77 /* ListFilterListViewController.m */; };
 		010C1E001587A5DC00531DE2 /* PanelsMenuListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 010C1DFF1587A5DC00531DE2 /* PanelsMenuListViewController.m */; };
 		010E71A115CA68F2003FD6A7 /* EmptyPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 010E71A015CA68F2003FD6A7 /* EmptyPanelViewController.m */; };
+		0112B51E15DD5927004EDFB1 /* libRestKit.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B51215DD576D004EDFB1 /* libRestKit.a */; };
+		0112B52515DD5927004EDFB1 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B51F15DD5927004EDFB1 /* CFNetwork.framework */; };
+		0112B52615DD5927004EDFB1 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52015DD5927004EDFB1 /* CoreData.framework */; };
+		0112B52715DD5927004EDFB1 /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52115DD5927004EDFB1 /* libxml2.dylib */; };
+		0112B52815DD5927004EDFB1 /* MobileCoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52215DD5927004EDFB1 /* MobileCoreServices.framework */; };
+		0112B52915DD5927004EDFB1 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52315DD5927004EDFB1 /* Security.framework */; };
+		0112B52A15DD5927004EDFB1 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52415DD5927004EDFB1 /* SystemConfiguration.framework */; };
 		01157E641575072E00253664 /* MessagesPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E631575072E00253664 /* MessagesPanelViewController.m */; };
 		01157E671575078900253664 /* StatusPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E661575078900253664 /* StatusPanelViewController.m */; };
 		01157E6F15751BB300253664 /* OperationItemDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E6E15751BB300253664 /* OperationItemDetailViewController.m */; };
@@ -137,6 +144,48 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		0112B51115DD576D004EDFB1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0112B50615DD576D004EDFB1 /* RestKit.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 25160D1614564E810060A5C5;
+			remoteInfo = RestKit;
+		};
+		0112B51315DD576D004EDFB1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0112B50615DD576D004EDFB1 /* RestKit.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 25160D2614564E820060A5C5;
+			remoteInfo = RestKitTests;
+		};
+		0112B51515DD576D004EDFB1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0112B50615DD576D004EDFB1 /* RestKit.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 25160E62145651060060A5C5;
+			remoteInfo = RestKitFramework;
+		};
+		0112B51715DD576D004EDFB1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0112B50615DD576D004EDFB1 /* RestKit.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 25160E78145651060060A5C5;
+			remoteInfo = RestKitFrameworkTests;
+		};
+		0112B51915DD576D004EDFB1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0112B50615DD576D004EDFB1 /* RestKit.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 259C301615128079003066A2;
+			remoteInfo = RestKitResources;
+		};
+		0112B51C15DD5865004EDFB1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0112B50615DD576D004EDFB1 /* RestKit.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 25160D1514564E810060A5C5;
+			remoteInfo = RestKit;
+		};
 		01AB950215C4006D001F7285 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 01BBAA96156646BD007C0154 /* Project object */;
@@ -153,6 +202,13 @@
 		010C1DFF1587A5DC00531DE2 /* PanelsMenuListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PanelsMenuListViewController.m; sourceTree = "<group>"; };
 		010E719F15CA68F2003FD6A7 /* EmptyPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EmptyPanelViewController.h; sourceTree = "<group>"; };
 		010E71A015CA68F2003FD6A7 /* EmptyPanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EmptyPanelViewController.m; sourceTree = "<group>"; };
+		0112B50615DD576D004EDFB1 /* RestKit.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RestKit.xcodeproj; path = RestKit/RestKit.xcodeproj; sourceTree = "<group>"; };
+		0112B51F15DD5927004EDFB1 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
+		0112B52015DD5927004EDFB1 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
+		0112B52115DD5927004EDFB1 /* libxml2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxml2.dylib; path = usr/lib/libxml2.dylib; sourceTree = SDKROOT; };
+		0112B52215DD5927004EDFB1 /* MobileCoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MobileCoreServices.framework; path = System/Library/Frameworks/MobileCoreServices.framework; sourceTree = SDKROOT; };
+		0112B52315DD5927004EDFB1 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		0112B52415DD5927004EDFB1 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
 		01157E621575072E00253664 /* MessagesPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MessagesPanelViewController.h; sourceTree = "<group>"; };
 		01157E631575072E00253664 /* MessagesPanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MessagesPanelViewController.m; sourceTree = "<group>"; };
 		01157E651575078900253664 /* StatusPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StatusPanelViewController.h; sourceTree = "<group>"; };
@@ -390,6 +446,13 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0112B52515DD5927004EDFB1 /* CFNetwork.framework in Frameworks */,
+				0112B52615DD5927004EDFB1 /* CoreData.framework in Frameworks */,
+				0112B52715DD5927004EDFB1 /* libxml2.dylib in Frameworks */,
+				0112B52815DD5927004EDFB1 /* MobileCoreServices.framework in Frameworks */,
+				0112B52915DD5927004EDFB1 /* Security.framework in Frameworks */,
+				0112B52A15DD5927004EDFB1 /* SystemConfiguration.framework in Frameworks */,
+				0112B51E15DD5927004EDFB1 /* libRestKit.a in Frameworks */,
 				0136C88B156CDC030085118A /* QuartzCore.framework in Frameworks */,
 				01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */,
 				01BBAAA6156646BD007C0154 /* Foundation.framework in Frameworks */,
@@ -400,6 +463,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0112B50715DD576D004EDFB1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0112B51215DD576D004EDFB1 /* libRestKit.a */,
+				0112B51415DD576D004EDFB1 /* RestKitTests.octest */,
+				0112B51615DD576D004EDFB1 /* RestKit.framework */,
+				0112B51815DD576D004EDFB1 /* RestKitFrameworkTests.octest */,
+				0112B51A15DD576D004EDFB1 /* RestKitResources.bundle */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		01157E5F1575059E00253664 /* Message Panel */ = {
 			isa = PBXGroup;
 			children = (
@@ -684,6 +759,7 @@
 				01AB950C15C6704A001F7285 /* Tests */,
 				01BBAAA2156646BD007C0154 /* Frameworks */,
 				01BBAAA0156646BD007C0154 /* Products */,
+				0112B50615DD576D004EDFB1 /* RestKit.xcodeproj */,
 			);
 			sourceTree = "<group>";
 		};
@@ -700,6 +776,12 @@
 		01BBAAA2156646BD007C0154 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				0112B51F15DD5927004EDFB1 /* CFNetwork.framework */,
+				0112B52015DD5927004EDFB1 /* CoreData.framework */,
+				0112B52115DD5927004EDFB1 /* libxml2.dylib */,
+				0112B52215DD5927004EDFB1 /* MobileCoreServices.framework */,
+				0112B52315DD5927004EDFB1 /* Security.framework */,
+				0112B52415DD5927004EDFB1 /* SystemConfiguration.framework */,
 				0136C88A156CDC030085118A /* QuartzCore.framework */,
 				01BBAAA3156646BD007C0154 /* UIKit.framework */,
 				01BBAAA5156646BD007C0154 /* Foundation.framework */,
@@ -966,6 +1048,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				0112B51D15DD5865004EDFB1 /* PBXTargetDependency */,
 			);
 			name = uOperate4TSM;
 			productName = uOperate4TSM;
@@ -992,6 +1075,12 @@
 			mainGroup = 01BBAA94156646BD007C0154;
 			productRefGroup = 01BBAAA0156646BD007C0154 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 0112B50715DD576D004EDFB1 /* Products */;
+					ProjectRef = 0112B50615DD576D004EDFB1 /* RestKit.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				01BBAA9E156646BD007C0154 /* uOperate4TSM */,
@@ -1000,6 +1089,44 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		0112B51215DD576D004EDFB1 /* libRestKit.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRestKit.a;
+			remoteRef = 0112B51115DD576D004EDFB1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		0112B51415DD576D004EDFB1 /* RestKitTests.octest */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = RestKitTests.octest;
+			remoteRef = 0112B51315DD576D004EDFB1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		0112B51615DD576D004EDFB1 /* RestKit.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = RestKit.framework;
+			remoteRef = 0112B51515DD576D004EDFB1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		0112B51815DD576D004EDFB1 /* RestKitFrameworkTests.octest */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = RestKitFrameworkTests.octest;
+			remoteRef = 0112B51715DD576D004EDFB1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		0112B51A15DD576D004EDFB1 /* RestKitResources.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = RestKitResources.bundle;
+			remoteRef = 0112B51915DD576D004EDFB1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		01AB94D715C3FC70001F7285 /* Resources */ = {
@@ -1196,6 +1323,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		0112B51D15DD5865004EDFB1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = RestKit;
+			targetProxy = 0112B51C15DD5865004EDFB1 /* PBXContainerItemProxy */;
+		};
 		01AB950315C4006D001F7285 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 01BBAA9E156646BD007C0154 /* uOperate4TSM */;
@@ -1368,8 +1500,13 @@
 			buildSettings = {
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "uOperate4TSM/uOperate4TSM-Prefix.pch";
+				HEADER_SEARCH_PATHS = "\"$(BUILT_PRODUCTS_DIR)/../../Headers\"";
 				INFOPLIST_FILE = "uOperate4TSM/uOperate4TSM-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
+				OTHER_LDFLAGS = (
+					"-ObjC",
+					"-all_load",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
@@ -1381,8 +1518,13 @@
 			buildSettings = {
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "uOperate4TSM/uOperate4TSM-Prefix.pch";
+				HEADER_SEARCH_PATHS = "\"$(BUILT_PRODUCTS_DIR)/../../Headers\"";
 				INFOPLIST_FILE = "uOperate4TSM/uOperate4TSM-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
+				OTHER_LDFLAGS = (
+					"-ObjC",
+					"-all_load",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;

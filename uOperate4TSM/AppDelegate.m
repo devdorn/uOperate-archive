@@ -12,6 +12,8 @@
 #import "EmptyPanelViewController.h"
 #import "LogInViewController.h"
 
+#import <RestKit/RestKit.h>
+
 @implementation AppDelegate
 
 + (AppDelegate *) sharedAppDelegate {
@@ -34,6 +36,11 @@
     self.window.rootViewController = startView;
 
     [self.window makeKeyAndVisible];
+    
+    // TODO: delete DEBUG code
+    RKClient *client = [RKClient clientWithBaseURL:[NSURL URLWithString:@"http://restkit.org"]];
+    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
+    RKLogInfo(@"Configured RestKit client: %@", client);
     
     return YES;
 }
