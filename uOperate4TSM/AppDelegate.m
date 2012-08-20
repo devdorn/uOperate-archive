@@ -14,9 +14,11 @@
 
 #import <RestKit/RestKit.h>
 
+#import "OperationsStore.h"
+
 @implementation AppDelegate
 
-+ (AppDelegate *) sharedAppDelegate {
++ (AppDelegate *)sharedAppDelegate {
 	return (AppDelegate *) [UIApplication sharedApplication].delegate;
 }
 
@@ -31,6 +33,12 @@
     tap.cancelsTouchesInView = NO; // So that legit taps on the table bubble up
     [self.window addGestureRecognizer:tap];
     
+    // RestKit Network Notification
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(reachabilityDidChange:)
+     name:RKReachabilityDidChangeNotification object:nil];
+
+    
     StartViewController *startView = [[StartViewController alloc] init];
     startView.delegate = self;
     self.window.rootViewController = startView;
@@ -38,11 +46,29 @@
     [self.window makeKeyAndVisible];
     
     // TODO: delete DEBUG code
-    RKClient *client = [RKClient clientWithBaseURL:[NSURL URLWithString:@"http://restkit.org"]];
-    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
-    RKLogInfo(@"Configured RestKit client: %@", client);
+    // BasUrl: get from Settings"
+    NSURL *baseUrl = [NSURL URLWithString:@"http://devdorn:50471/api/"];
+//    RKClient *client = [RKClient clientWithBaseURL:baseUrl];
+    RKObjectManager *objectManager = [[RKObjectManager alloc] initWithBaseURL:[RKURL URLWithBaseURL:baseUrl]];
+//    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
+//    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
+    XLog(@"Configured objectMapper: %@", objectManager);
+    
+    [[OperationsStore sharedStore] loadServers];
     
     return YES;
+}
+
+- (void)reachabilityDidChange:(NSNotification *)notification {
+    RKReachabilityObserver* observer = (RKReachabilityObserver *) [notification object];
+    RKReachabilityNetworkStatus status = [observer networkStatus];
+    if (RKReachabilityNotReachable == status) {
+        XLog(@"No network access!");
+    } else if (RKReachabilityReachableViaWiFi == status) {
+        XLog(@"Online via WiFi!");
+    } else if (RKReachabilityReachableViaWWAN == status) {
+        XLog(@"Online via Edge or 3G!");
+    }
 }
 
 - (void)globalTap:(UIGestureRecognizer *)gestureRecognizer {

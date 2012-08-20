@@ -7,11 +7,12 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <RestKit/RestKit.h>
 
 @class Server;
 @class Library;
 
-@interface OperationsStore : NSObject
+@interface OperationsStore : NSObject<RKObjectLoaderDelegate>
 
 
 + (OperationsStore *)sharedStore;
@@ -28,5 +29,7 @@
 
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server;
 - (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
+
+- (void)loadServers;
 
 @end

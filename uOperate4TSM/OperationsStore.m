@@ -12,7 +12,7 @@
 #import "Library.h"
 #import "LibraryVolume.h"
 #import "SettingsStoreUserDefaults.h"
-
+ 
 #define klocalServerList @"LoacelServerList"
 
 @implementation OperationsStore
@@ -21,6 +21,7 @@
     static OperationsStore *operationalStore = nil;
     if (!operationalStore) {
         operationalStore = [[super allocWithZone:NULL] init];
+        [operationalStore initObjectMappings];
     }
     return operationalStore;
 }
@@ -33,6 +34,54 @@
 // we don't want to generate multiple copies of the singleton.
 - (id)copyWithZone:(NSZone *)zone {
     return self;
+}
+
+- (void)initObjectMappings {
+    XLog();
+    
+    //[RKObjectManager sharedManager].serializationMIMEType = RKMIMETypeJSON;
+    
+    // Server
+    RKObjectMapping* serverMapping = [RKObjectMapping mappingForClass:[Server class]];
+    [serverMapping mapKeyPath:@"serverName" toAttribute:@"serverName"];
+    [serverMapping mapKeyPath:@"hostName" toAttribute:@"hostName"];
+    [serverMapping mapKeyPath:@"roles" toAttribute:@"roles"];
+    [serverMapping mapKeyPath:@"status" toAttribute:@"status"];
+    [serverMapping mapKeyPath:@"version" toAttribute:@"version"];
+    
+    [[RKObjectManager sharedManager].mappingProvider setMapping:serverMapping forKeyPath:@""];
+}
+
+- (void)loadServers {
+    XLog();
+    [[RKObjectManager sharedManager] loadObjectsAtResourcePath:@"/servers" usingBlock:^(RKObjectLoader *loader) {
+        loader.userData = [Server class];
+        loader.delegate = self;
+    }];
+}
+
+- (void)objectLoader:(RKObjectLoader *)objectLoader didLoadObjects:(NSArray *)objects {
+    XLog();
+    if (!objectLoader.userData) {
+        return;
+    }
+    // we need to determine the different sources.
+    
+    if (objectLoader.userData && [objectLoader.userData isEqual:[Server class]]) {
+        for (Server *server in objects) {
+            XLog(@"server.serverName %@", server.serverName);
+            XLog(@"server.status %d", (ServerStatus) server.status);
+            for (int i = 0; i < server.roles.count; i++) {
+                ServerRole role = (ServerRole) [[server.roles objectAtIndex:i] intValue];
+                //            XLog(@"role = %d", role);
+                XLog(@"role %@", [Server serverRoleToString:role]);
+            }
+        }
+    }
+}
+
+- (void)objectLoader:(RKObjectLoader *)objectLoader didFailWithError:(NSError *)error {
+    XLog(@"Error: %@", error);
 }
 
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {
