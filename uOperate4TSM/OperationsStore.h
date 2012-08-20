@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import <RestKit/RestKit.h>
+#import "AsynchronousApiCallDelegate.h"
 
 @class Server;
 @class Library;
@@ -30,6 +31,6 @@
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server;
 - (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
 
-- (void)loadServers;
+- (void)loadServersWithDelegate:(id<AsynchronousApiCallDelegate>)delegate;
 
 @end

@@ -12,7 +12,7 @@
 #import "Library.h"
 #import "LibraryVolume.h"
 #import "SettingsStoreUserDefaults.h"
- 
+
 #define klocalServerList @"LoacelServerList"
 
 @implementation OperationsStore
@@ -52,36 +52,44 @@
     [[RKObjectManager sharedManager].mappingProvider setMapping:serverMapping forKeyPath:@""];
 }
 
-- (void)loadServers {
+- (void)loadServersWithDelegate:(id<AsynchronousApiCallDelegate>)delegate {
     XLog();
     [[RKObjectManager sharedManager] loadObjectsAtResourcePath:@"/servers" usingBlock:^(RKObjectLoader *loader) {
-        loader.userData = [Server class];
+        loader.userData = delegate;// [Server class];
         loader.delegate = self;
     }];
 }
 
 - (void)objectLoader:(RKObjectLoader *)objectLoader didLoadObjects:(NSArray *)objects {
     XLog();
-    if (!objectLoader.userData) {
-        return;
+    // TODO: go on!
+    if (objectLoader.userData
+        && [objectLoader.userData conformsToProtocol:@protocol(AsynchronousApiCallDelegate)]) {
+        id<AsynchronousApiCallDelegate> delegate = (id<AsynchronousApiCallDelegate>)objectLoader.userData;
+        [delegate didLoadObjects:objects];
     }
     // we need to determine the different sources.
     
-    if (objectLoader.userData && [objectLoader.userData isEqual:[Server class]]) {
-        for (Server *server in objects) {
-            XLog(@"server.serverName %@", server.serverName);
-            XLog(@"server.status %d", (ServerStatus) server.status);
-            for (int i = 0; i < server.roles.count; i++) {
-                ServerRole role = (ServerRole) [[server.roles objectAtIndex:i] intValue];
-                //            XLog(@"role = %d", role);
-                XLog(@"role %@", [Server serverRoleToString:role]);
-            }
-        }
-    }
+//    if (objectLoader.userData && [objectLoader.userData isEqual:[Server class]]) {
+//        for (Server *server in objects) {
+//            XLog(@"server.serverName %@", server.serverName);
+//            XLog(@"server.status %d", (ServerStatus) server.status);
+//            for (int i = 0; i < server.roles.count; i++) {
+//                ServerRole role = (ServerRole) [[server.roles objectAtIndex:i] intValue];
+//                //            XLog(@"role = %d", role);
+//                XLog(@"role %@", [Server serverRoleToString:role]);
+//            }
+//        }
+//    }
 }
 
 - (void)objectLoader:(RKObjectLoader *)objectLoader didFailWithError:(NSError *)error {
     XLog(@"Error: %@", error);
+    if (objectLoader.userData
+        && [objectLoader.userData conformsToProtocol:@protocol(AsynchronousApiCallDelegate)]) {
+        id<AsynchronousApiCallDelegate> delegate = (id<AsynchronousApiCallDelegate>)objectLoader.userData;
+        [delegate didFailWithError:error];
+    }
 }
 
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {

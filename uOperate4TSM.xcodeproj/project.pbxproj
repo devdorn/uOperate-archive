@@ -293,6 +293,7 @@
 		01839E3515DBA1B600753A95 /* LogInViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LogInViewController.h; sourceTree = "<group>"; };
 		01839E3615DBA1B600753A95 /* LogInViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LogInViewController.m; sourceTree = "<group>"; };
 		01839E3715DBA1B600753A95 /* LogInViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LogInViewController.xib; sourceTree = "<group>"; };
+		018C423915E2A2E200D620A8 /* AsynchronousApiCallDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AsynchronousApiCallDelegate.h; sourceTree = "<group>"; };
 		01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsProcessStore.h; sourceTree = "<group>"; };
 		01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsProcessStore.m; sourceTree = "<group>"; };
 		01A27794159A0C4400A3E0F6 /* User.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = User.h; sourceTree = "<group>"; };
@@ -820,6 +821,7 @@
 				01BBAAC31566496E007C0154 /* Server.m */,
 				01A27794159A0C4400A3E0F6 /* User.h */,
 				01A27795159A0C4400A3E0F6 /* User.m */,
+				018C423915E2A2E200D620A8 /* AsynchronousApiCallDelegate.h */,
 				01ABBFDF1576585500FDD481 /* Common */,
 				0136C833156A45280085118A /* Menu */,
 				013B9279158F61F300F43568 /* OperationItems */,

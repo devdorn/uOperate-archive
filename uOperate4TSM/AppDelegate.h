@@ -9,7 +9,9 @@
 #import <UIKit/UIKit.h>
 #import "StartViewController.h"
 
-@interface AppDelegate : UIResponder <UIApplicationDelegate, StartViewControllerDelegate> 
+#import "AsynchronousApiCallDelegate.h"
+
+@interface AppDelegate : UIResponder <UIApplicationDelegate, StartViewControllerDelegate, AsynchronousApiCallDelegate>
 
 + (AppDelegate *) sharedAppDelegate;
 
