@@ -14,9 +14,6 @@
 
 #import <RestKit/RestKit.h>
 
-#import "OperationsStore.h"
-#import "Server.h"
-
 @implementation AppDelegate
 
 + (AppDelegate *)sharedAppDelegate {
@@ -45,35 +42,8 @@
     self.window.rootViewController = startView;
 
     [self.window makeKeyAndVisible];
-    
-    // TODO: delete DEBUG code
-    // BasUrl: get from Settings"
-    NSURL *baseUrl = [NSURL URLWithString:@"http://devdorn:50471/api/"];
-//    RKClient *client = [RKClient clientWithBaseURL:baseUrl];
-    RKObjectManager *objectManager = [[RKObjectManager alloc] initWithBaseURL:[RKURL URLWithBaseURL:baseUrl]];
-//    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
-//    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
-    XLog(@"Configured objectMapper: %@", objectManager);
-    
-    [[OperationsStore sharedStore] loadServersWithDelegate:self];
-    
+     
     return YES;
-}
-
-- (void)didLoadObjects:(NSArray *)objects {
-    for (Server *server in objects) {
-            XLog(@"server.serverName %@", server.serverName);
-            XLog(@"server.status %d", (ServerStatus) server.status);
-            for (int i = 0; i < server.roles.count; i++) {
-                ServerRole role = (ServerRole) [[server.roles objectAtIndex:i] intValue];
-                //            XLog(@"role = %d", role);
-                XLog(@"role %@", [Server serverRoleToString:role]);
-            }
-        }
-}
-
-- (void)didFailWithError:(NSError *)error {
-    XLog();
 }
 
 - (void)reachabilityDidChange:(NSNotification *)notification {

@@ -70,6 +70,7 @@
 		017C0F8D15824ADF00B06785 /* Dummy_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017C0F8C15824ADF00B06785 /* Dummy_iPhone.xib */; };
 		01839E3815DBA1B600753A95 /* LogInViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01839E3615DBA1B600753A95 /* LogInViewController.m */; };
 		01839E3915DBA1B600753A95 /* LogInViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01839E3715DBA1B600753A95 /* LogInViewController.xib */; };
+		018C424315E3D92500D620A8 /* ObjectMappings.m in Sources */ = {isa = PBXBuildFile; fileRef = 018C424215E3D92500D620A8 /* ObjectMappings.m */; };
 		01A27793159A0B8300A3E0F6 /* OperationsProcessStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */; };
 		01A27796159A0C4400A3E0F6 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27795159A0C4400A3E0F6 /* User.m */; };
 		01A3B39215AB09F8005735C5 /* BaseCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A3B39115AB09F8005735C5 /* BaseCustomCell.m */; };
@@ -293,7 +294,8 @@
 		01839E3515DBA1B600753A95 /* LogInViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LogInViewController.h; sourceTree = "<group>"; };
 		01839E3615DBA1B600753A95 /* LogInViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LogInViewController.m; sourceTree = "<group>"; };
 		01839E3715DBA1B600753A95 /* LogInViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LogInViewController.xib; sourceTree = "<group>"; };
-		018C423915E2A2E200D620A8 /* AsynchronousApiCallDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AsynchronousApiCallDelegate.h; sourceTree = "<group>"; };
+		018C424115E3D92500D620A8 /* ObjectMappings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ObjectMappings.h; sourceTree = "<group>"; };
+		018C424215E3D92500D620A8 /* ObjectMappings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ObjectMappings.m; sourceTree = "<group>"; };
 		01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsProcessStore.h; sourceTree = "<group>"; };
 		01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsProcessStore.m; sourceTree = "<group>"; };
 		01A27794159A0C4400A3E0F6 /* User.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = User.h; sourceTree = "<group>"; };
@@ -821,7 +823,8 @@
 				01BBAAC31566496E007C0154 /* Server.m */,
 				01A27794159A0C4400A3E0F6 /* User.h */,
 				01A27795159A0C4400A3E0F6 /* User.m */,
-				018C423915E2A2E200D620A8 /* AsynchronousApiCallDelegate.h */,
+				018C424115E3D92500D620A8 /* ObjectMappings.h */,
+				018C424215E3D92500D620A8 /* ObjectMappings.m */,
 				01ABBFDF1576585500FDD481 /* Common */,
 				0136C833156A45280085118A /* Menu */,
 				013B9279158F61F300F43568 /* OperationItems */,
@@ -1319,6 +1322,7 @@
 				010E71A115CA68F2003FD6A7 /* EmptyPanelViewController.m in Sources */,
 				01839E3815DBA1B600753A95 /* LogInViewController.m in Sources */,
 				01B1852315DBAD5D0025CF1D /* StartViewController.m in Sources */,
+				018C424315E3D92500D620A8 /* ObjectMappings.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

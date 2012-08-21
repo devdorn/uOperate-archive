@@ -17,8 +17,6 @@
 @end
 
 @interface UITextField (KeyedUITextField)
-//- (void)setKey:(NSString *)key;
-//- (NSString *)key;
 @property (nonatomic, copy) NSString *key;
 @end
 
@@ -29,4 +27,21 @@
 
 @interface NSMutableArray (MoveArray)
 - (void)moveObjectFromIndex:(NSUInteger)from toIndex:(NSUInteger)to;
+@end
+
+
+typedef void (^DismissBlock)(int buttonIndex);
+typedef void (^CancelBlock)();
+
+@interface UIAlertView (Block) <UIAlertViewDelegate>
++ (UIAlertView*) alertViewWithTitle:(NSString*) title
+                            message:(NSString*) message
+                  cancelButtonTitle:(NSString*) cancelButtonTitle
+                  otherButtonTitles:(NSArray*) otherButtons
+                          onDismiss:(DismissBlock) dismissed
+                           onCancel:(CancelBlock) cancelled;
+
+@property (nonatomic, copy) DismissBlock dismissBlock;
+@property (nonatomic, copy) CancelBlock cancelBlock;
+
 @end

@@ -1,0 +1,17 @@
+//
+//  ObjectMappings.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 21.08.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+#import <RestKit/RestKit.h>
+
+@interface ObjectMappings : NSObject
++ (RKObjectMapping *)RKObjectMapping;
+@end
+
+@interface ServerMappings : ObjectMappings
+@end

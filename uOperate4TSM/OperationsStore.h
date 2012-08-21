@@ -8,13 +8,11 @@
 
 #import <Foundation/Foundation.h>
 #import <RestKit/RestKit.h>
-#import "AsynchronousApiCallDelegate.h"
 
 @class Server;
 @class Library;
 
 @interface OperationsStore : NSObject<RKObjectLoaderDelegate>
-
 
 + (OperationsStore *)sharedStore;
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;
@@ -31,6 +29,6 @@
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server;
 - (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
 
-- (void)loadServersWithDelegate:(id<AsynchronousApiCallDelegate>)delegate;
+- (void)loadServersWithBlock:(void (^)(id data, NSError * error))block;
 
 @end

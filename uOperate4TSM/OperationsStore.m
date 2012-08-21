@@ -12,8 +12,11 @@
 #import "Library.h"
 #import "LibraryVolume.h"
 #import "SettingsStoreUserDefaults.h"
+#import "ObjectMappings.h"
 
 #define klocalServerList @"LoacelServerList"
+
+#define BaseUrl @"http://devdorn:50471/api/"
 
 @implementation OperationsStore
 
@@ -24,6 +27,21 @@
         [operationalStore initObjectMappings];
     }
     return operationalStore;
+}
+
+- (RKObjectManager *)objectManager {
+    if (![RKObjectManager sharedManager]) {
+        // TODO: delete DEBUG code
+        // BasUrl: get from Settings"
+        NSURL *baseUrl = [NSURL URLWithString:BaseUrl];
+        RKObjectManager *objectManager = [[RKObjectManager alloc] initWithBaseURL:[RKURL URLWithBaseURL:baseUrl]];
+        //    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
+        //    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
+        objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
+        return objectManager;
+    } else {
+        return [RKObjectManager sharedManager];
+    }
 }
 
 // Apple suggestion for singleton
@@ -38,57 +56,35 @@
 
 - (void)initObjectMappings {
     XLog();
-    
-    //[RKObjectManager sharedManager].serializationMIMEType = RKMIMETypeJSON;
-    
-    // Server
-    RKObjectMapping* serverMapping = [RKObjectMapping mappingForClass:[Server class]];
-    [serverMapping mapKeyPath:@"serverName" toAttribute:@"serverName"];
-    [serverMapping mapKeyPath:@"hostName" toAttribute:@"hostName"];
-    [serverMapping mapKeyPath:@"roles" toAttribute:@"roles"];
-    [serverMapping mapKeyPath:@"status" toAttribute:@"status"];
-    [serverMapping mapKeyPath:@"version" toAttribute:@"version"];
-    
-    [[RKObjectManager sharedManager].mappingProvider setMapping:serverMapping forKeyPath:@""];
+    [self.objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@""];
 }
 
-- (void)loadServersWithDelegate:(id<AsynchronousApiCallDelegate>)delegate {
+- (void)loadServersWithBlock:(void (^)(id data, NSError * error))block {
     XLog();
-    [[RKObjectManager sharedManager] loadObjectsAtResourcePath:@"/servers" usingBlock:^(RKObjectLoader *loader) {
-        loader.userData = delegate;// [Server class];
+    [self loadObjectsAtResourcePath:@"/servers" usingBlock:block];
+}
+
+- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath usingBlock:(void (^)(id data, NSError * error))block {
+    [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
+        // hm, looks strange, but we deal with non ARC Rest-Kit, so we have to bridge
+        loader.userData = (__bridge id)(Block_copy((__bridge void *)block));
         loader.delegate = self;
     }];
 }
 
 - (void)objectLoader:(RKObjectLoader *)objectLoader didLoadObjects:(NSArray *)objects {
     XLog();
-    // TODO: go on!
-    if (objectLoader.userData
-        && [objectLoader.userData conformsToProtocol:@protocol(AsynchronousApiCallDelegate)]) {
-        id<AsynchronousApiCallDelegate> delegate = (id<AsynchronousApiCallDelegate>)objectLoader.userData;
-        [delegate didLoadObjects:objects];
+    if (objectLoader.userData) {
+//        void (^block)(id, NSError *) = objectLoader.userData;
+//        block(objects, nil);
+        ((void (^)(id, NSError *))objectLoader.userData)(objects, nil);
     }
-    // we need to determine the different sources.
-    
-//    if (objectLoader.userData && [objectLoader.userData isEqual:[Server class]]) {
-//        for (Server *server in objects) {
-//            XLog(@"server.serverName %@", server.serverName);
-//            XLog(@"server.status %d", (ServerStatus) server.status);
-//            for (int i = 0; i < server.roles.count; i++) {
-//                ServerRole role = (ServerRole) [[server.roles objectAtIndex:i] intValue];
-//                //            XLog(@"role = %d", role);
-//                XLog(@"role %@", [Server serverRoleToString:role]);
-//            }
-//        }
-//    }
 }
 
 - (void)objectLoader:(RKObjectLoader *)objectLoader didFailWithError:(NSError *)error {
     XLog(@"Error: %@", error);
-    if (objectLoader.userData
-        && [objectLoader.userData conformsToProtocol:@protocol(AsynchronousApiCallDelegate)]) {
-        id<AsynchronousApiCallDelegate> delegate = (id<AsynchronousApiCallDelegate>)objectLoader.userData;
-        [delegate didFailWithError:error];
+    if (objectLoader.userData) {
+        ((void (^)(id, NSError *))objectLoader.userData)(nil, error);
     }
 }
 

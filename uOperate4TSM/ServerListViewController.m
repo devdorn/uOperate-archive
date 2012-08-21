@@ -33,8 +33,25 @@
 }
 
 - (void)refreshData {
-    self.sourceItems = [[OperationsStore sharedStore] fetchServerList];
-    [[self tableView] reloadData];
+    
+    [[OperationsStore sharedStore] loadServersWithBlock:^(id data, NSError *error) {
+        if (!error) {
+             self.sourceItems = data;
+            [[self tableView] reloadData];
+        } else {
+            // old version just for debug!
+            UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Error" message:[error localizedDescription] cancelButtonTitle:nil
+                                               otherButtonTitles:[NSArray arrayWithObject:@"OK"] onDismiss:^(int buttonIndex) {
+                                                   // should be ok
+                                               } onCancel:^{
+                                                   
+                                               }];
+            [alert show];
+            
+            self.sourceItems = [[OperationsStore sharedStore] fetchServerList];
+            [[self tableView] reloadData];
+        }
+    }];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
