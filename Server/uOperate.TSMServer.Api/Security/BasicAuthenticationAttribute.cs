@@ -17,21 +17,22 @@ namespace uOperate.TSMServer.Api.Security {
 
             // do we have a token?
             if (actionContext.Request.Headers.Contains(Constants.TOKEN_HEADER)) {
-                var tokenValue = actionContext.Request.Headers.GetValues("TOKEN_HEADER");
+                var tokenValue = actionContext.Request.Headers.GetValues(Constants.TOKEN_HEADER);
                 if (tokenValue.Count() == 1) {
-                    var value = tokenValue.FirstOrDefault();
+                    var encryptedToken  = tokenValue.FirstOrDefault();
                     // Token validation logic here
-                    // set authorized variable accordingly
+                    
                     // DUMMY!
-                    var decryptedToken = RSAHelper.Decrypt(value);
+                    var decryptedToken = RSAHelper.Decrypt(encryptedToken);
                    // var token = CommonHelper.XmlToObject<AuthenticationToken>(tmpValue, typeof(AuthenticationToken));
                     if (decryptedToken == "bdorn")
                     {
                         HttpContext.Current.User = new UOperatePrincipal(
                             new UOperateIdentity(
-                                new User { CompanyIdentifier = Guid.Parse(value ?? ""), Password = "password", Username = "bdorn" }
+                                new User { Password = "password", Username = decryptedToken }
                                 )
                             );
+                        HttpContext.Current.Response.AddHeader(Constants.TOKEN_HEADER, encryptedToken); 
                         return true;    
                     }
                     return false;
@@ -64,7 +65,7 @@ namespace uOperate.TSMServer.Api.Security {
                 var encryptedToken = RSAHelper.Encrypt(username);
                 //actionContext.Response = new HttpResponseMessage(HttpStatusCode.OK);
                 //actionContext.Response.Headers.Add(Constants.TOKEN_HEADER, encryptedToken);
-                HttpContext.Current.Response.AddHeader(Constants.TOKEN_HEADER, encryptedToken); ;
+                HttpContext.Current.Response.AddHeader(Constants.TOKEN_HEADER, encryptedToken);
                 authorized = true;
             } else {
                 authorized = false;
