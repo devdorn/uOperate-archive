@@ -110,7 +110,7 @@
 }
 
 - (LibraryVolumesSelectionMode)libraryVolumesSelectionModeForSelectedSegment {
-    LibraryVolumesSelectionMode  result;
+    LibraryVolumesSelectionMode  result = LibraryVolumesSelectionModeNone;
     switch (self.segmentedControl.selectedSegmentIndex) {
         case 0: {
             result = (self.showVolumeSelection)

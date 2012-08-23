@@ -243,7 +243,7 @@
 }
 
 + (LibraryVolumesSelectionMode)libraryVolumeSelectionModeForText:(NSString *)selectionModeText {
-    LibraryVolumesSelectionMode result;
+    LibraryVolumesSelectionMode result = LibraryVolumesSelectionModeNone;
     
     if ([selectionModeText isEqualToString:
          [Common textForLibraryVolumesSelectionMode:LibraryVolumesSelectionModeVolumeName]]) {
