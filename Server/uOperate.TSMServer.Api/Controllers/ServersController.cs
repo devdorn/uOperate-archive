@@ -43,15 +43,12 @@ namespace uOperate.TSMServer.Api.Controllers {
             if (Request.Headers.Contains(header))
             {
                 headerValue = Request.Headers.GetValues(header).First();
+                WebApiApplication.Log.Info(string.Format("Header {0}={1}", header, headerValue));
             }
-
-            WebApiApplication.Log.Info(string.Format("Header {0}={1}", header, headerValue));
-
+            
             var response = Request.CreateResponse(HttpStatusCode.OK, _servers);
-            //response.Headers.Remove(header);
-            //response.Headers.Add(header, "1hh" + headerValue);
+            WebApiApplication.Log.Info(response.Content.ToString());
             return response;
         }
-
     }
 }

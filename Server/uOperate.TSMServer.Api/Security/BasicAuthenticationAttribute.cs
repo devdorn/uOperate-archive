@@ -23,9 +23,9 @@ namespace uOperate.TSMServer.Api.Security {
                     // Token validation logic here
                     // set authorized variable accordingly
                     // DUMMY!
-                    var tmpValue = RSAHelper.Decrypt(value);
-                    var token = CommonHelper.XmlToObject<AuthenticationToken>(tmpValue, typeof(AuthenticationToken));
-                    if (token.TimeStamp.AddMinutes(5) <= DateTime.Now)
+                    var decryptedToken = RSAHelper.Decrypt(value);
+                   // var token = CommonHelper.XmlToObject<AuthenticationToken>(tmpValue, typeof(AuthenticationToken));
+                    if (decryptedToken == "bdorn")
                     {
                         HttpContext.Current.User = new UOperatePrincipal(
                             new UOperateIdentity(
@@ -57,8 +57,14 @@ namespace uOperate.TSMServer.Api.Security {
 
             if (user != null) {
                 HttpContext.Current.User = new UOperatePrincipal(new UOperateIdentity(user));
-                // TODO: token should be something which can be easy deserialized end get enought information
-                actionContext.Response.Headers.Add(Constants.TOKEN_HEADER, RSAHelper.Encrypt(CommonHelper.ObjectToXml(new AuthenticationToken())));
+
+                // TODO: Token is to big. 117 bytes at most!
+                // var token = new AuthenticationToken();
+                // var tokenxml = CommonHelper.ObjectToXml(token);
+                var encryptedToken = RSAHelper.Encrypt(username);
+                //actionContext.Response = new HttpResponseMessage(HttpStatusCode.OK);
+                //actionContext.Response.Headers.Add(Constants.TOKEN_HEADER, encryptedToken);
+                HttpContext.Current.Response.AddHeader(Constants.TOKEN_HEADER, encryptedToken); ;
                 authorized = true;
             } else {
                 authorized = false;
