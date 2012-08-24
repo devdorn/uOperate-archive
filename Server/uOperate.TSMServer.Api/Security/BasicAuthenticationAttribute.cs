@@ -24,15 +24,15 @@ namespace uOperate.TSMServer.Api.Security {
                     
                     // DUMMY!
                     var decryptedToken = RSAHelper.Decrypt(encryptedToken);
-                   // var token = CommonHelper.XmlToObject<AuthenticationToken>(tmpValue, typeof(AuthenticationToken));
-                    if (decryptedToken == "bdorn")
+                    var token = CommonHelper.JSonToObject<AuthenticationToken>(decryptedToken);
+                    if (token.UserName == HttpContext.Current.User.Identity.Name)
                     {
                         HttpContext.Current.User = new UOperatePrincipal(
                             new UOperateIdentity(
                                 new User { Password = "password", Username = decryptedToken }
                                 )
                             );
-                        HttpContext.Current.Response.AddHeader(Constants.TOKEN_HEADER, encryptedToken); 
+                        HttpContext.Current.Response.AddHeader(Constants.TOKEN_HEADER, token.UserName); 
                         return true;    
                     }
                     return false;
@@ -60,11 +60,8 @@ namespace uOperate.TSMServer.Api.Security {
                 HttpContext.Current.User = new UOperatePrincipal(new UOperateIdentity(user));
 
                 // TODO: Token is to big. 117 bytes at most!
-                // var token = new AuthenticationToken();
-                // var tokenxml = CommonHelper.ObjectToXml(token);
-                var encryptedToken = RSAHelper.Encrypt(username);
-                //actionContext.Response = new HttpResponseMessage(HttpStatusCode.OK);
-                //actionContext.Response.Headers.Add(Constants.TOKEN_HEADER, encryptedToken);
+                var token = new AuthenticationToken(user.Username);
+                var encryptedToken = RSAHelper.Encrypt(token.ToString());
                 HttpContext.Current.Response.AddHeader(Constants.TOKEN_HEADER, encryptedToken);
                 authorized = true;
             } else {
@@ -78,7 +75,9 @@ namespace uOperate.TSMServer.Api.Security {
             if (AuthorizeRequest(actionContext)) {
                 base.OnActionExecuting(actionContext);
             } else {
-                actionContext.Response = new HttpResponseMessage(HttpStatusCode.Unauthorized);
+                var response = new HttpResponseMessage(HttpStatusCode.Unauthorized);
+                response.Headers.Add("WWW-Authenticate", "Basic");
+                actionContext.Response = response;
             }
         }
     }

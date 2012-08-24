@@ -12,23 +12,30 @@ namespace uOperate.TSMServer.Api.Security {
 
 
         public static string Decrypt(string data) {
-            var rsa = new RSACryptoServiceProvider();
-            var dataArray = data.Split(new char[] { ',' });
+            var dataArray = data.Split(new[] { ',' });
             var dataByte = new byte[dataArray.Length];
             for (var i = 0; i < dataArray.Length; i++) {
                 dataByte[i] = Convert.ToByte(dataArray[i]);
             }
 
-            rsa.FromXmlString(_privateKey);
-            var decryptedByte = rsa.Decrypt(dataByte, false);
+            byte[] decryptedByte;
+            using (var RSA = new RSACryptoServiceProvider()) {
+                RSA.FromXmlString(_privateKey);
+                decryptedByte = RSA.Decrypt(dataByte, false);
+            }
+
             return _encoder.GetString(decryptedByte);
         }
 
         public static string Encrypt(string data) {
-            var rsa = new RSACryptoServiceProvider();
-            rsa.FromXmlString(_publicKey);
-            var dataToEncrypt = _encoder.GetBytes(data);
-            var encryptedByteArray = rsa.Encrypt(dataToEncrypt, false).ToArray();
+            byte[] encryptedByteArray;
+            using (var RSA = new RSACryptoServiceProvider()) {
+
+                RSA.FromXmlString(_publicKey);
+                var dataToEncrypt = _encoder.GetBytes(data);
+                encryptedByteArray = RSA.Encrypt(dataToEncrypt, false);
+            }
+
             var length = encryptedByteArray.Count();
             var item = 0;
             var sb = new StringBuilder();
@@ -42,13 +49,10 @@ namespace uOperate.TSMServer.Api.Security {
             return sb.ToString();
         }
 
-        public static string GenerateKeys()
-        {
+        public static string GenerateKeys() {
             //Generate a public/private key pair.
-            var RSA = new RSACryptoServiceProvider();
-            //Save the public key information to an RSAParameters structure.
-            //RSAParameters RSAKeyInfo = RSA.ExportParameters(true);
-            return RSA.ToXmlString(true);
+            var rsa = new RSACryptoServiceProvider();
+            return rsa.ToXmlString(true);
         }
     }
 }
