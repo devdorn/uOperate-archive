@@ -14,9 +14,13 @@
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 
+#import <RestKit/RestKit.h>
+
 #define klocalServerList @"LoacelServerList"
 
-#define BaseUrl @"http://devdorn:50471/api/"
+#define BaseUrl @"http://192.168.0.25:50471/api/"
+#define kAccessTokenHeader @"X-uOperate-AccessToken"
+#define kAccessToken @"AccessToken"
 
 @implementation OperationsStore
 
@@ -66,26 +70,33 @@
 
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath usingBlock:(void (^)(id data, NSError * error))block {
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
-        // hm, looks strange, but we deal with non ARC Rest-Kit, so we have to bridge
-        loader.userData = (__bridge id)(Block_copy((__bridge void *)block));
-        loader.delegate = self;
+        
+        loader.onDidLoadResponse = ^(RKResponse *response) {
+            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
+            XLog(@"getting accesstoken : %@", authToken);
+            
+            [[SettingsStoreUserDefaults sharedStore] setObject:authToken forKey:kAccessToken];
+            [[SettingsStoreUserDefaults sharedStore] synchronize];
+            
+        };
+
+        loader.onDidLoadObjects = ^(NSArray *objects) {
+            block(objects, nil);
+        };
+        
+        loader.onDidFailWithError = ^(NSError *error) {
+            block(nil, error);
+        };
+
+        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
+        if (!token) {
+            loader.username = @"bdorn";
+            loader.password = @"password";
+            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
+        } else {
+            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
+        }
     }];
-}
-
-- (void)objectLoader:(RKObjectLoader *)objectLoader didLoadObjects:(NSArray *)objects {
-    XLog();
-    if (objectLoader.userData) {
-//        void (^block)(id, NSError *) = objectLoader.userData;
-//        block(objects, nil);
-        ((void (^)(id, NSError *))objectLoader.userData)(objects, nil);
-    }
-}
-
-- (void)objectLoader:(RKObjectLoader *)objectLoader didFailWithError:(NSError *)error {
-    XLog(@"Error: %@", error);
-    if (objectLoader.userData) {
-        ((void (^)(id, NSError *))objectLoader.userData)(nil, error);
-    }
 }
 
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {
