@@ -345,10 +345,11 @@
 
             self.currentOperationItemAction = [operationItemActions objectAtIndex:buttonIndex];
             
+            NSString *title = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
             if (self.currentOperationItemAction.isParameterless
                 && !self.currentOperationItemAction.customPopUpController) {
                 [self dialogOKCancelWithTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.1"],
-                                               self.currentOperationItemAction.title]];
+                                               title]];
                 return;
             }
             
