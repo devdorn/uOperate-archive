@@ -13,9 +13,10 @@
 
 + (OperationsProcessStore *)sharedStore {
     static OperationsProcessStore *operationsProcessStore = nil;
-    if (!operationsProcessStore) {
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
         operationsProcessStore = [[super allocWithZone:NULL] init];
-    }
+    });
     return operationsProcessStore;
 }
 

@@ -13,6 +13,7 @@
 #import "OperationItemAction.h"
 #import "OperationsProcessStore.h"
 #import "User.h"
+#import "Session.h"
 #import "CustomActionPopUpController.h"
 #import "SettingsStoreUserDefaults.h"
 
@@ -316,7 +317,8 @@
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
-    NSMutableArray *logEntries =  [[OperationsProcessStore sharedStore] fetchCurrentProcessesForOperationItemType:detail.operationItemType startedByUser:[User currentUser]];
+    
+    NSMutableArray *logEntries =  [[OperationsProcessStore sharedStore] fetchCurrentProcessesForOperationItemType:detail.operationItemType startedByUser:[Session sharedSession].currentUser];
     
     // Create a new DetailViewController and set its item
     OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
@@ -343,10 +345,11 @@
 
             self.currentOperationItemAction = [operationItemActions objectAtIndex:buttonIndex];
             
+            NSString *title = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
             if (self.currentOperationItemAction.isParameterless
                 && !self.currentOperationItemAction.customPopUpController) {
                 [self dialogOKCancelWithTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.1"],
-                                               self.currentOperationItemAction.title]];
+                                               title]];
                 return;
             }
             

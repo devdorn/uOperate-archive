@@ -11,7 +11,9 @@
 @class Server;
 @class Library;
 
-@interface OperationsStore : NSObject
+@interface OperationsStore : NSObject {
+    int _retryCounter;
+}
 
 + (OperationsStore *)sharedStore;
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;

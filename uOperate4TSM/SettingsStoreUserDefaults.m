@@ -12,9 +12,10 @@
 
 + (SettingsStoreUserDefaults *)sharedStore {
     static SettingsStoreUserDefaults *settingsStoreUserDefaults = nil;
-    if (!settingsStoreUserDefaults) {
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
         settingsStoreUserDefaults = [[super allocWithZone:NULL] init];
-    }
+    });
     return settingsStoreUserDefaults;
 }
 

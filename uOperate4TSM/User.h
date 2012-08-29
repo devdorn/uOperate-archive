@@ -14,6 +14,6 @@
 @property (nonatomic, copy) NSString *username;
 @property (nonatomic, copy) NSString *title;
 
-+ (User *)currentUser;
+//+ (User *)currentUser;
 
 @end

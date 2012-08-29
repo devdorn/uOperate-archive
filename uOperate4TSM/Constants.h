@@ -40,12 +40,14 @@
 #define NOTIFICATION_GLOBAL_TAP @"GlobalTap"
 #define NOTIFICATION_OP_IAPV_CHANGED @"OperationItemActionParameterValueChanged"
 #define NOTIFICATION_CELL_SELECTED @"CellSelected"
+#define NOTIFICATION_AUTHENTICATION_NEEDED @"AuthenticationNeeded"
 
 #define kShowTabbar @"ShowTabbarKey"
 #define kGlobalGestureRecognizer @"GlobalGestureRecognizer"
 #define kSelectedCellIndexPath @"SelectedCellIndexPath"
 #define kSelectedCellTableView @"SelectedCellTableView"
 #define kOperationItemActionParameter @"OperationItemActionParameter"
+#define kAuthenticationBlock @"AuthenticationBlock"
 
 #define NOTSET_STRING NSLocalizedString(@"Simple.not set", @"Default value if not required")
 

@@ -36,6 +36,13 @@
                                              selector:@selector(reachabilityDidChange:)
      name:RKReachabilityDidChangeNotification object:nil];
 
+    // global authentication notification
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(authenticationNeeded:)
+                                                 name:NOTIFICATION_AUTHENTICATION_NEEDED
+                                               object:nil];
+
+    
     
     StartViewController *startView = [[StartViewController alloc] init];
     startView.delegate = self;
@@ -44,6 +51,19 @@
     [self.window makeKeyAndVisible];
      
     return YES;
+}
+
+- (void)authenticationNeeded:(NSNotification *)notification {
+    XLog();
+    
+    // TODO: we need a way to discard any current action and to show
+    // the startview / and or the login form to re-authenticate!
+    // The test below is not optimal!
+//    
+//    void (^block)()  =  [notification.userInfo objectForKey:kAuthenticationBlock];
+//    block();
+//    self.savedRootViewController = nil;
+//    [self initStartView];
 }
 
 - (void)reachabilityDidChange:(NSNotification *)notification {
@@ -106,6 +126,12 @@
     }];
 }
 
+- (void)initStartView {
+    StartViewController *startView = [[StartViewController alloc] init];
+    startView.delegate = self;
+    self.window.rootViewController = startView;
+}
+
 #pragma mark-
 - (void)applicationWillResignActive:(UIApplication *)application {
 //    XLog();
@@ -123,9 +149,7 @@
 //     XLog();
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
     if (YES) {
-        StartViewController *startView = [[StartViewController alloc] init];
-        startView.delegate = self;
-        self.window.rootViewController = startView;
+        [self initStartView];
     }
 }
 

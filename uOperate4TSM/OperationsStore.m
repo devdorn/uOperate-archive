@@ -26,10 +26,11 @@
 
 + (OperationsStore *)sharedStore {
     static OperationsStore *operationalStore = nil;
-    if (!operationalStore) {
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
         operationalStore = [[super allocWithZone:NULL] init];
         [operationalStore initObjectMappings];
-    }
+    });
     return operationalStore;
 }
 
@@ -71,6 +72,8 @@
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath usingBlock:(void (^)(id data, NSError * error))block {
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
         
+        __block BOOL needsAuthentication = NO;
+
         loader.onDidLoadResponse = ^(RKResponse *response) {
             NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
             XLog(@"getting accesstoken : %@", authToken);
@@ -78,24 +81,48 @@
             [[SettingsStoreUserDefaults sharedStore] setObject:authToken forKey:kAccessToken];
             [[SettingsStoreUserDefaults sharedStore] synchronize];
             
+            if (response.isUnauthorized) {
+                // we need to auth
+                needsAuthentication = YES;
+                [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_AUTHENTICATION_NEEDED
+                                                                    object:nil
+                                                                  userInfo:
+                 [NSDictionary dictionaryWithObject:
+                  ^() {
+                      // retry block
+                      XLog(@"counter %d", _retryCounter);
+                      if (_retryCounter < 3) {
+                          _retryCounter++;
+                          [self loadObjectsAtResourcePath:ressourcePath usingBlock:block];
+                      }
+                  }
+                                             forKey:kAuthenticationBlock]];
+            } else {
+                _retryCounter = 0;
+            }
         };
 
         loader.onDidLoadObjects = ^(NSArray *objects) {
-            block(objects, nil);
+            if (!needsAuthentication) {
+                block(objects, nil);
+            }
+            
         };
         
         loader.onDidFailWithError = ^(NSError *error) {
-            block(nil, error);
+            if (!needsAuthentication) {
+                block(nil, error);    
+            }
         };
 
-        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
-        if (!token) {
-            loader.username = @"bdorn";
-            loader.password = @"password";
-            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
-        } else {
-            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
-        }
+//        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
+//        if (!token) {
+//            loader.username = @"bdorn";
+//            loader.password = @"password";
+//            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
+//        } else {
+//            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
+//        }
     }];
 }
 
