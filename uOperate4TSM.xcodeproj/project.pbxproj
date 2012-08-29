@@ -64,6 +64,8 @@
 		0166BFCF15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */; };
 		01687AEE15E7CC6C004DFBFC /* Session.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AED15E7CC6C004DFBFC /* Session.m */; };
 		01687AF115EBB9EF004DFBFC /* Credentials.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AF015EBB9EF004DFBFC /* Credentials.m */; };
+		01687B2415EE787C004DFBFC /* client.p12 in Resources */ = {isa = PBXBuildFile; fileRef = 01687B2215EE787C004DFBFC /* client.p12 */; };
+		01687B2715EE8662004DFBFC /* devdornCA.der in Resources */ = {isa = PBXBuildFile; fileRef = 01687B2615EE8661004DFBFC /* devdornCA.der */; };
 		0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */; };
 		017BD3D11599D7CC00846200 /* OperationItemActionsLogViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */; };
 		017BD3D51599D9B400846200 /* OperationItemActionsLogCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */; };
@@ -287,6 +289,8 @@
 		01687AED15E7CC6C004DFBFC /* Session.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Session.m; sourceTree = "<group>"; };
 		01687AEF15EBB9EF004DFBFC /* Credentials.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Credentials.h; sourceTree = "<group>"; };
 		01687AF015EBB9EF004DFBFC /* Credentials.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Credentials.m; sourceTree = "<group>"; };
+		01687B2215EE787C004DFBFC /* client.p12 */ = {isa = PBXFileReference; lastKnownFileType = file; path = client.p12; sourceTree = "<group>"; };
+		01687B2615EE8661004DFBFC /* devdornCA.der */ = {isa = PBXFileReference; lastKnownFileType = file; path = devdornCA.der; sourceTree = "<group>"; };
 		0179C96C159B403C00253105 /* OperationItemActionParameterGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParameterGroup.h; sourceTree = "<group>"; };
 		0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterGroup.m; sourceTree = "<group>"; };
 		017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionsLogViewController.h; sourceTree = "<group>"; };
@@ -892,6 +896,8 @@
 		01BBAAD71566698F007C0154 /* Ressources */ = {
 			isa = PBXGroup;
 			children = (
+				01687B2615EE8661004DFBFC /* devdornCA.der */,
+				01687B2215EE787C004DFBFC /* client.p12 */,
 				01DE541015D6782400F0D3CB /* Localizable.strings */,
 				01192422159C4B7A0007F253 /* OperationItemActions */,
 				0136C859156AB6A60085118A /* OperationsMenu.plist */,
@@ -1202,6 +1208,8 @@
 				01AB951815C9188F001F7285 /* settings_toolbar@2x.png in Resources */,
 				01DE540E15D6782400F0D3CB /* Localizable.strings in Resources */,
 				01839E3915DBA1B600753A95 /* LogInViewController.xib in Resources */,
+				01687B2415EE787C004DFBFC /* client.p12 in Resources */,
+				01687B2715EE8662004DFBFC /* devdornCA.der in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -18,7 +18,7 @@
 
 #define klocalServerList @"LoacelServerList"
 
-#define BaseUrl @"http://192.168.0.25:50471/api/"
+#define BaseUrl @"https://devdorn/api/"
 #define kAccessTokenHeader @"X-uOperate-AccessToken"
 #define kAccessToken @"AccessToken"
 
@@ -43,6 +43,21 @@
         //    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
         //    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
         objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
+
+        // for Servervalidation SSL we need the ca-cert
+        RKClient *client =  objectManager.client;
+        // DUMMY, if we don't have ca cert
+        //client.disableCertificateValidation = YES;
+        // see: https://github.com/RestKit/RestKit/pull/131
+        // assumes that the CA cert has been exported to a DER-encoded X.509 .cer file in the app's bundle
+        NSData* certData = [NSData dataWithContentsOfFile:[[NSBundle mainBundle] pathForResource:@"devdornCA" ofType:@"der"]];
+        if([certData length]) {
+            SecCertificateRef cert = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)certData);
+            if(cert != NULL) {
+                [client addRootCertificate:cert];
+                CFRelease(cert);
+            }
+        }
         return objectManager;
     } else {
         return [RKObjectManager sharedManager];
@@ -73,6 +88,7 @@
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
         
         __block BOOL needsAuthentication = NO;
+    
 
         loader.onDidLoadResponse = ^(RKResponse *response) {
             NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
@@ -80,26 +96,27 @@
             
             [[SettingsStoreUserDefaults sharedStore] setObject:authToken forKey:kAccessToken];
             [[SettingsStoreUserDefaults sharedStore] synchronize];
-            
-            if (response.isUnauthorized) {
-                // we need to auth
-                needsAuthentication = YES;
-                [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_AUTHENTICATION_NEEDED
-                                                                    object:nil
-                                                                  userInfo:
-                 [NSDictionary dictionaryWithObject:
-                  ^() {
-                      // retry block
-                      XLog(@"counter %d", _retryCounter);
-                      if (_retryCounter < 3) {
-                          _retryCounter++;
-                          [self loadObjectsAtResourcePath:ressourcePath usingBlock:block];
-                      }
-                  }
-                                             forKey:kAuthenticationBlock]];
-            } else {
-                _retryCounter = 0;
-            }
+
+//            TODO: handle login dialog!
+//            if (response.isUnauthorized) {
+//                // we need to auth
+//                needsAuthentication = YES;
+//                [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_AUTHENTICATION_NEEDED
+//                                                                    object:nil
+//                                                                  userInfo:
+//                 [NSDictionary dictionaryWithObject:
+//                  ^() {
+//                      // retry block
+//                      XLog(@"counter %d", _retryCounter);
+//                      if (_retryCounter < 3) {
+//                          _retryCounter++;
+//                          [self loadObjectsAtResourcePath:ressourcePath usingBlock:block];
+//                      }
+//                  }
+//                                             forKey:kAuthenticationBlock]];
+//            } else {
+//                _retryCounter = 0;
+//            }
         };
 
         loader.onDidLoadObjects = ^(NSArray *objects) {
@@ -115,14 +132,14 @@
             }
         };
 
-//        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
-//        if (!token) {
-//            loader.username = @"bdorn";
-//            loader.password = @"password";
-//            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
-//        } else {
-//            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
-//        }
+        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
+        if (!token) {
+            loader.username = @"bdorn";
+            loader.password = @"password";
+            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
+        } else {
+            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
+        }
     }];
 }
 

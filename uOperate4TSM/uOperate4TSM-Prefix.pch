@@ -18,6 +18,9 @@
 
 #endif
 
+// see https://github.com/RestKit/RestKit/pull/131
+#define RESTKIT_SSL_VALIDATION
+
 #define DEBUG 1
 //#define RELEASE 1
 
