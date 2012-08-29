@@ -2,11 +2,34 @@
     <div class="content-wrapper">
         <div class="float-left">
             <p class="site-title">
-                <a href="~/">ASP.NET Web API</a></p>
+                <a href="~/">ASP.NET Web API</a>
+            </p>
         </div>
     </div>
 </header>
 <div id="body">
+    @if (Request.ClientCertificate.IsPresent == false) {
+        <p>
+            Client Certificate is not present.
+        </p>
+    } else {
+        <p>
+            Client Certificate is found.<br />
+            <br />
+
+            User: <span>@User.Identity.Name</span>
+            <br />
+            <br />
+
+            Certificate Details:
+            <br />
+            Issuer: <span>@Request.ClientCertificate["ISSUER"]</span><br />
+            Subject: <span>@Request.ClientCertificate["SUBJECT"]</span><br />
+            Serial Number: <span>@Request.ClientCertificate["SERIALNUMBER"]</span><br />
+            Valid From: <span>@Request.ClientCertificate["VALIDFROM"]</span><br />
+            Valid Till: <span>@Request.ClientCertificate["VALIDUNTIL"]</span><br />
+        </p>        
+    }
     <section class="featured">
         <div class="content-wrapper">
             <hgroup class="title">

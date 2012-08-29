@@ -19,21 +19,20 @@ namespace uOperate.TSMServer.Api.Security {
             if (actionContext.Request.Headers.Contains(Constants.TOKEN_HEADER)) {
                 var tokenValue = actionContext.Request.Headers.GetValues(Constants.TOKEN_HEADER);
                 if (tokenValue.Count() == 1) {
-                    var encryptedToken  = tokenValue.FirstOrDefault();
+                    var encryptedToken = tokenValue.FirstOrDefault();
                     // Token validation logic here
-                    
+
                     // DUMMY!
                     var decryptedToken = RSAHelper.Decrypt(encryptedToken);
                     var token = CommonHelper.JSonToObject<AuthenticationToken>(decryptedToken);
-                    if (token.UserName == HttpContext.Current.User.Identity.Name)
-                    {
+                    if (token.UserName == HttpContext.Current.User.Identity.Name) {
                         HttpContext.Current.User = new UOperatePrincipal(
                             new UOperateIdentity(
                                 new User { Password = "password", Username = decryptedToken }
                                 )
                             );
-                        HttpContext.Current.Response.AddHeader(Constants.TOKEN_HEADER, token.UserName); 
-                        return true;    
+                        HttpContext.Current.Response.AddHeader(Constants.TOKEN_HEADER, token.UserName);
+                        return true;
                     }
                     return false;
                 }
@@ -78,6 +77,19 @@ namespace uOperate.TSMServer.Api.Security {
                 var response = new HttpResponseMessage(HttpStatusCode.Unauthorized);
                 response.Headers.Add("WWW-Authenticate", "Basic");
                 actionContext.Response = response;
+            }
+            LogCertRequest(HttpContext.Current.Request);
+        }
+
+        private void LogCertRequest(HttpRequest request) {
+
+            if (request.ClientCertificate.IsPresent == false) {
+                WebApiApplication.Log.Info("No Certificate!");
+            } else {
+                WebApiApplication.Log.Info(string.Format("Issure{0}", request.ClientCertificate.Issuer));
+                WebApiApplication.Log.Info(string.Format("Issure{0}", request.ClientCertificate.Issuer));
+                WebApiApplication.Log.Info(string.Format("Subject{0}", request.ClientCertificate.Subject));
+                WebApiApplication.Log.Info(string.Format("SerialNumber{0}", request.ClientCertificate.SerialNumber));
             }
         }
     }

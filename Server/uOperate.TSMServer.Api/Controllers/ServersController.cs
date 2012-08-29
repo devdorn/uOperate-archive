@@ -36,16 +36,13 @@ namespace uOperate.TSMServer.Api.Controllers {
                     
             };
 
-        public HttpResponseMessage GetAllServer()
-        {
-            string header = Constants.TOKEN_HEADER;
-            var headerValue = "";
-            if (Request.Headers.Contains(header))
-            {
-                headerValue = Request.Headers.GetValues(header).First();
+        public HttpResponseMessage GetAllServer() {
+            var header = Constants.TOKEN_HEADER;
+            if (Request.Headers.Contains(header)) {
+                var headerValue = Request.Headers.GetValues(header).First();
                 WebApiApplication.Log.Info(string.Format("Header {0}={1}", header, headerValue));
             }
-            
+
             var response = Request.CreateResponse(HttpStatusCode.OK, _servers);
             WebApiApplication.Log.Info(response.Content.ToString());
             return response;
