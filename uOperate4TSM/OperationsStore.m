@@ -144,7 +144,6 @@
 //                } else {
 //                    return NO;
 //                }
-                return YES;
             }
 
             return NO;
