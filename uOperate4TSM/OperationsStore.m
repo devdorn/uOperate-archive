@@ -37,6 +37,9 @@
 - (RKObjectManager *)objectManager {
     if (![RKObjectManager sharedManager]) {
         // TODO: delete DEBUG code
+        RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
+        //    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
+        
         // BasUrl: get from Settings"
         NSURL *baseUrl = [NSURL URLWithString:BaseUrl];
         RKObjectManager *objectManager = [[RKObjectManager alloc] initWithBaseURL:[RKURL URLWithBaseURL:baseUrl]];
