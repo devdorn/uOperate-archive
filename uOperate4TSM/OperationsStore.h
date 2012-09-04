@@ -7,11 +7,12 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <RestKit/RestKit.h>
 
 @class Server;
 @class Library;
 
-@interface OperationsStore : NSObject {
+@interface OperationsStore : NSObject <RKRequestDelegate>{
     int _retryCounter;
 }
 

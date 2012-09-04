@@ -14,8 +14,6 @@
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 
-#import <RestKit/RestKit.h>
-
 #define klocalServerList @"LoacelServerList"
 
 #define BaseUrl @"https://devdorn/api/"
@@ -43,8 +41,6 @@
         // BasUrl: get from Settings"
         NSURL *baseUrl = [NSURL URLWithString:BaseUrl];
         RKObjectManager *objectManager = [[RKObjectManager alloc] initWithBaseURL:[RKURL URLWithBaseURL:baseUrl]];
-        //    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
-        //    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
         objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
 
         // for Servervalidation SSL we need the ca-cert
@@ -88,10 +84,119 @@
     [self loadObjectsAtResourcePath:@"/servers" usingBlock:block];
 }
 
+- (BOOL)isServerTrusted:(SecTrustRef)trust withAdditionalRootCertificates:(NSSet *) additionalRootCertificates
+{
+    BOOL proceed = NO;
+    for (id  cert in additionalRootCertificates) {
+        XLog(@"cert %@", cert);
+    }
+    
+    if ([additionalRootCertificates count] > 0) {
+        CFArrayRef rootCerts = (__bridge CFArrayRef)[additionalRootCertificates allObjects];
+        SecTrustResultType result;
+        OSStatus returnCode;
+        
+        if (rootCerts && CFArrayGetCount(rootCerts)) {
+            // this could fail, but the trust evaluation will proceed (it's likely to fail, of course)
+            SecTrustSetAnchorCertificates(trust, rootCerts);
+        }
+        
+        returnCode = SecTrustEvaluate(trust, &result);
+        
+        if (returnCode == errSecSuccess) {
+            proceed = (result == kSecTrustResultProceed || result == kSecTrustResultConfirm || result == kSecTrustResultUnspecified);
+            if (result == kSecTrustResultRecoverableTrustFailure) {
+                // TODO: should try to recover here
+                // call SecTrustGetCssmResult() for more information about the failure
+            }
+        }
+    }
+    
+    return proceed;
+}
+
+
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath usingBlock:(void (^)(id data, NSError * error))block {
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
+        
+        loader.customAuthChallengeHandling = YES;
+//        loader.disableCertificateValidation = YES;
+        
         __block BOOL needsAuthentication = NO;
     
+        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
+        if (!token) {
+            loader.username = @"bdorn";
+            loader.password = @"password";
+            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
+        } else {
+            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
+        }
+
+        loader.onCanAuthenticateAgainstProtectionSpace = ^(NSURLProtectionSpace *space) {
+            XLog(@"onCanAuthenticateAgainstProtectionSpace : %@", [space authenticationMethod]);
+            if ([[space authenticationMethod] isEqualToString:NSURLAuthenticationMethodServerTrust]) {
+                // DUMMY Server certificate must be valid! Make sure that CaCert is available!
+                // server is using an SSL certificate that the OS can't validate
+                // see whether the client settings allow validation here
+//                if (loader.disableCertificateValidation || [loader.additionalRootCertificates count] > 0) {
+//                    return YES;
+//                } else {
+//                    return NO;
+//                }
+                return YES;
+            }
+
+            return NO;
+        };
+        
+        loader.onDidReceiveAuthenticationChallenge = ^(NSURLAuthenticationChallenge *challenge) {
+            XLog(@"onDidReceiveAuthenticationChallenge : %@", challenge);
+            
+            // DUMMY!!
+//            if([challenge previousFailureCount] == 0) {
+//                NSURLProtectionSpace *protectionSpace = [challenge protectionSpace];
+//                NSString *authMethod = [protectionSpace authenticationMethod];
+//                if(authMethod == NSURLAuthenticationMethodServerTrust ) {
+//                    XLog(@"Verifying The Trust");
+//                    [[challenge sender] useCredential:[NSURLCredential credentialForTrust:[protectionSpace serverTrust]] forAuthenticationChallenge:challenge];
+//                }
+//                //        else if(authMethod == NSURLAuthenticationMethodClientCertificate ) {
+//                //            XLog(@"Trying Certificate");
+//                //            // first try
+//                //            NSURLCredential *credential = [self clientCredentialTwo];
+//                //            [[challenge sender] useCredential:credential forAuthenticationChallenge:challenge];
+//                //        }
+//                return;
+//            }
+
+
+            if ([challenge.protectionSpace.authenticationMethod isEqualToString:NSURLAuthenticationMethodServerTrust]) {
+                SecTrustRef trust = [[challenge protectionSpace] serverTrust];
+                if (loader.disableCertificateValidation ||
+                    [self isServerTrusted:trust withAdditionalRootCertificates:loader.additionalRootCertificates]) {
+                    [challenge.sender useCredential:[NSURLCredential credentialForTrust:trust] forAuthenticationChallenge:challenge];
+                } else {
+                    [[challenge sender] cancelAuthenticationChallenge:challenge];
+                }
+                return;
+            }
+            
+//            if ([challenge previousFailureCount] == 0) {
+//                NSURLCredential *newCredential;
+//                newCredential = [NSURLCredential credentialWithUser:[NSString stringWithFormat:@"%@", loader.username]
+//                                                           password:[NSString stringWithFormat:@"%@", loader.password]
+//                                                        persistence:NSURLCredentialPersistenceNone];
+//                [[challenge sender] useCredential:newCredential
+//                       forAuthenticationChallenge:challenge];
+//            } else {
+//                RKLogWarning(@"Failed authentication challenge after %ld failures", (long)[challenge previousFailureCount]);
+//                [[challenge sender] cancelAuthenticationChallenge:challenge];
+//            }
+
+            
+        };
+        
         loader.onDidLoadResponse = ^(RKResponse *response) {
             NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
             XLog(@"getting accesstoken : %@", authToken);
@@ -135,15 +240,29 @@
             }
         };
 
-        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
-        if (!token) {
-            loader.username = @"bdorn";
-            loader.password = @"password";
-            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
-        } else {
-            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
-        }
     }];
+}
+
+
+/**
+ Asks if the app is handling the authentication challenge for the given NSURLProtectionSpace
+ 
+ @param request The RKRequest object that was handling the loading.
+ @param space The NSURLProtectionSpace for the authentication.
+ */
+- (BOOL)request:(RKRequest *)request canAuthenticateAgainstProtectionSpace:(NSURLProtectionSpace *)space {
+    XLog();
+    return NO;
+}
+
+/**
+ Sent when an authentication challenge is send from the server
+ 
+ @param request The RKRequest object that was handling the loading.
+ @param space The NSURLAuthenticationChallenge for the authentication.
+ */
+- (void)request:(RKRequest *)request didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge {
+    XLog();
 }
 
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {
