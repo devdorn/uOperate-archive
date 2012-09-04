@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
+using System.IO;
+using System.Net;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -35,6 +37,28 @@ namespace uOperate.TSMServer.Api.Tests {
             var encrypted = GetEncryptedText(text, "devdorn", new X509Store(StoreName.My, StoreLocation.LocalMachine)); //devdorn
             var decrypted = GetDecryptedText(encrypted, "devdorn", new X509Store(StoreName.My, StoreLocation.LocalMachine)); //Bernhard Dorn
             Assert.AreEqual(text, decrypted);
+        }
+
+        [TestMethod]
+        public void VeryfyClientCetificate ()
+        {
+            const string baseAddress = "https://devdorn/";
+            var client = WebRequest.Create(baseAddress + "api/servers") as HttpWebRequest;
+
+            var path = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
+            var theDirectory = Path.GetDirectoryName(path) + "\\..";
+            var certPath = Path.Combine(theDirectory, "client.p12");
+
+            var cert = new X509Certificate2(File.ReadAllBytes(certPath), "Abcd1234");
+            string response = null;
+
+            if (client != null)
+            {
+                client.ClientCertificates.Add(cert);
+                response = new StreamReader(client.GetResponse().GetResponseStream()).ReadToEnd();
+            }
+
+            Assert.IsNotNull(response);
         }
 
         #region Helper
