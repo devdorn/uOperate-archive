@@ -143,6 +143,7 @@ return __VA_ARGS__;                                                             
 // Handle basic auth & SSL certificate validation
 - (void)connection:(NSURLConnection *)connection didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge
 {
+    // TODO: bdo: integrate client certificates (maybe delegation)
     RKResponseIgnoreDelegateIfCancelled();
     RKLogDebug(@"Received authentication challenge");
 
@@ -171,6 +172,7 @@ return __VA_ARGS__;                                                             
 
 - (BOOL)connection:(NSURLConnection *)connection canAuthenticateAgainstProtectionSpace:(NSURLProtectionSpace *)space
 {
+    // TODO: bdo: integrate client certificates (maybe delegation)
     RKResponseIgnoreDelegateIfCancelled(NO);
     RKLogDebug(@"Asked if canAuthenticateAgainstProtectionSpace: with authenticationMethod = %@", [space authenticationMethod]);
     if ([[space authenticationMethod] isEqualToString:NSURLAuthenticationMethodServerTrust]) {
