@@ -129,6 +129,10 @@ RKRequestMethod RKRequestMethodTypeFromName(NSString *methodName) {
 @synthesize loading = _loading;
 @synthesize response = _response;
 @synthesize cancelled = _cancelled;
+// UrwTec change start
+@synthesize customAuthChallengeHandling = _customAuthChallengeHandling;
+@synthesize onCanAuthenticateAgainstProtectionSpace;
+// UrwTec change end
 
 #if TARGET_OS_IPHONE
 @synthesize backgroundPolicy = _backgroundPolicy;
@@ -722,6 +726,32 @@ RKRequestMethod RKRequestMethodTypeFromName(NSString *methodName) {
     // receives the notification
     [[NSNotificationCenter defaultCenter] postNotificationName:RKRequestDidFinishLoadingNotification object:self];
 }
+
+// UrwTec change start
+- (BOOL)canAuthenticateAgainstProtectionSpace:(NSURLProtectionSpace *)space {
+    if ([_delegate respondsToSelector:@selector(request:canAuthenticateAgainstProtectionSpace:)]) {
+        return [_delegate request:self canAuthenticateAgainstProtectionSpace:space];
+    }
+    
+    if (self.onCanAuthenticateAgainstProtectionSpace) {
+        return self.onCanAuthenticateAgainstProtectionSpace(space);
+    }
+
+    return NO;
+}
+
+- (void)didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge {
+    if ([_delegate respondsToSelector:@selector(request:didReceiveAuthenticationChallenge:)]) {
+        [_delegate request:self didReceiveAuthenticationChallenge:challenge];
+        return;
+    }
+    
+    if (self.onDidReceiveAuthenticationChallenge) {
+        return self.onDidReceiveAuthenticationChallenge(challenge);
+    }
+}
+
+// UrwTec change end
 
 - (BOOL)isGET
 {
