@@ -100,6 +100,7 @@
             [[SettingsStoreUserDefaults sharedStore] synchronize];
 
 //            TODO: handle login dialog!
+            // call selector on Main Thread (search for correct message)!
 //            if (response.isUnauthorized) {
 //                // we need to auth
 //                needsAuthentication = YES;
