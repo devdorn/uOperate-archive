@@ -21,11 +21,27 @@
     return self;
 }
 
--(void)viewDidAppear:(BOOL)animated {
-//    XLog();
+- (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
+
+    // DUMMY!!!
+    [self didFinishedStartSequence];
+    
+    // TODO: check registration
+    // [self checkRegistration];
+    
     // TODO: check authentication
-    [self checkAuthentication];
+    // [self checkAuthentication];
+}
+
+
+- (void)checkRegistration {
+    if (YES) {
+        RegistrationViewController *registrationController = [[RegistrationViewController alloc] init];
+        registrationController.modalPresentationStyle = UIModalPresentationFormSheet;
+        registrationController.delegate = self;
+        [self presentViewController:registrationController animated:YES completion:NULL];
+    }
 }
 
 - (void)checkAuthentication {
@@ -63,6 +79,15 @@
         && [self.delegate respondsToSelector:@selector(startViewControllerDidFinishStartSequence:)]) {
         [self.delegate startViewControllerDidFinishStartSequence:self];
     }
+}
+
+#pragma mark - RegistrationViewControllerDelegate
+- (void)registrationViewController:(RegistrationViewController *)registrationViewController didRegisterWithResult:(BOOL)result {
+    
+    //[self dismissViewControllerAnimated:YES completion:NULL];
+    
+    // TBD!
+    XLog(@"Result = %@", [Common localizedBoolean:result]);
 }
 
 #pragma mark - LogInViewControllerDelegate

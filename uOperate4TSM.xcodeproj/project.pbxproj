@@ -147,6 +147,8 @@
 		01F89F8715F4F82A004D7FEC /* client.p12 in Resources */ = {isa = PBXBuildFile; fileRef = 01F89F8515F4F821004D7FEC /* client.p12 */; };
 		01F89F8B15F4F86C004D7FEC /* SecurityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89F8A15F4F86C004D7FEC /* SecurityTests.m */; };
 		01F89F8C15F4F99E004D7FEC /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52315DD5927004EDFB1 /* Security.framework */; };
+		01F89FD615F77358004D7FEC /* RegistrationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89FD415F77357004D7FEC /* RegistrationViewController.m */; };
+		01F89FD715F77358004D7FEC /* RegistrationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01F89FD515F77357004D7FEC /* RegistrationViewController.xib */; };
 		01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01FF5A1815B2F32F00D6C318 /* TestActions.plist */; };
 		01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */; };
 		01FF5A2015B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1F15B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m */; };
@@ -434,6 +436,9 @@
 		01F89F8515F4F821004D7FEC /* client.p12 */ = {isa = PBXFileReference; lastKnownFileType = file; name = client.p12; path = uOperate4TSM/client.p12; sourceTree = "<group>"; };
 		01F89F8915F4F86C004D7FEC /* SecurityTests.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SecurityTests.h; sourceTree = "<group>"; };
 		01F89F8A15F4F86C004D7FEC /* SecurityTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SecurityTests.m; sourceTree = "<group>"; };
+		01F89FD315F77356004D7FEC /* RegistrationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegistrationViewController.h; sourceTree = "<group>"; };
+		01F89FD415F77357004D7FEC /* RegistrationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegistrationViewController.m; sourceTree = "<group>"; };
+		01F89FD515F77357004D7FEC /* RegistrationViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RegistrationViewController.xib; sourceTree = "<group>"; };
 		01FF5A1815B2F32F00D6C318 /* TestActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TestActions.plist; sourceTree = "<group>"; };
 		01FF5A1B15B401BF00D6C318 /* BaseFormFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseFormFieldCell.h; sourceTree = "<group>"; };
 		01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseFormFieldCell.m; sourceTree = "<group>"; };
@@ -1024,6 +1029,9 @@
 				01839E3715DBA1B600753A95 /* LogInViewController.xib */,
 				01B1852115DBAD5D0025CF1D /* StartViewController.h */,
 				01B1852215DBAD5D0025CF1D /* StartViewController.m */,
+				01F89FD315F77356004D7FEC /* RegistrationViewController.h */,
+				01F89FD415F77357004D7FEC /* RegistrationViewController.m */,
+				01F89FD515F77357004D7FEC /* RegistrationViewController.xib */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -1231,6 +1239,7 @@
 				01839E3915DBA1B600753A95 /* LogInViewController.xib in Resources */,
 				01687B2415EE787C004DFBFC /* client.p12 in Resources */,
 				01687B2715EE8662004DFBFC /* devdornCA.der in Resources */,
+				01F89FD715F77358004D7FEC /* RegistrationViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1365,6 +1374,7 @@
 				018C424315E3D92500D620A8 /* ObjectMappings.m in Sources */,
 				01687AEE15E7CC6C004DFBFC /* Session.m in Sources */,
 				01687AF115EBB9EF004DFBFC /* Credentials.m in Sources */,
+				01F89FD615F77358004D7FEC /* RegistrationViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

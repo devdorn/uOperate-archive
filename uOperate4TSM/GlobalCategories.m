@@ -158,5 +158,21 @@ static char CANCEL_IDENTIFER;
     return alert;
 }
 
++ (void)alertView:(UIAlertView*) alertView didDismissWithButtonIndex:(NSInteger) buttonIndex {
+    
+	if(buttonIndex == [alertView cancelButtonIndex])
+	{
+		if (alertView.cancelBlock) {
+            alertView.cancelBlock();
+        }
+	}
+    else
+    {
+        if (alertView.dismissBlock) {
+            alertView.dismissBlock(buttonIndex - 1); // cancel button is button 0
+        }
+    }
+}
+
 @end
 
