@@ -143,6 +143,10 @@
 		01EB557315A2E2FE00B08532 /* SoftwareVersionRange.m in Sources */ = {isa = PBXBuildFile; fileRef = 01EB557215A2E2FE00B08532 /* SoftwareVersionRange.m */; };
 		01ED0B1C156E35D40066214D /* BaseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B1B156E35D40066214D /* BaseViewController.m */; };
 		01ED0B24156E36CD0066214D /* SettingsListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B23156E36CD0066214D /* SettingsListViewController.m */; };
+		01F89F8615F4F821004D7FEC /* client.p12 in Resources */ = {isa = PBXBuildFile; fileRef = 01F89F8515F4F821004D7FEC /* client.p12 */; };
+		01F89F8715F4F82A004D7FEC /* client.p12 in Resources */ = {isa = PBXBuildFile; fileRef = 01F89F8515F4F821004D7FEC /* client.p12 */; };
+		01F89F8B15F4F86C004D7FEC /* SecurityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89F8A15F4F86C004D7FEC /* SecurityTests.m */; };
+		01F89F8C15F4F99E004D7FEC /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52315DD5927004EDFB1 /* Security.framework */; };
 		01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01FF5A1815B2F32F00D6C318 /* TestActions.plist */; };
 		01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */; };
 		01FF5A2015B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1F15B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m */; };
@@ -427,6 +431,9 @@
 		01ED0B1B156E35D40066214D /* BaseViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseViewController.m; sourceTree = "<group>"; };
 		01ED0B22156E36CD0066214D /* SettingsListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsListViewController.h; sourceTree = "<group>"; };
 		01ED0B23156E36CD0066214D /* SettingsListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsListViewController.m; sourceTree = "<group>"; };
+		01F89F8515F4F821004D7FEC /* client.p12 */ = {isa = PBXFileReference; lastKnownFileType = file; name = client.p12; path = uOperate4TSM/client.p12; sourceTree = "<group>"; };
+		01F89F8915F4F86C004D7FEC /* SecurityTests.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SecurityTests.h; sourceTree = "<group>"; };
+		01F89F8A15F4F86C004D7FEC /* SecurityTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SecurityTests.m; sourceTree = "<group>"; };
 		01FF5A1815B2F32F00D6C318 /* TestActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TestActions.plist; sourceTree = "<group>"; };
 		01FF5A1B15B401BF00D6C318 /* BaseFormFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseFormFieldCell.h; sourceTree = "<group>"; };
 		01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseFormFieldCell.m; sourceTree = "<group>"; };
@@ -449,6 +456,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				01F89F8C15F4F99E004D7FEC /* Security.framework in Frameworks */,
 				01AB94F215C3FFA5001F7285 /* SenTestingKit.framework in Frameworks */,
 				01AB94F315C3FFA5001F7285 /* UIKit.framework in Frameworks */,
 				01AB94F415C3FFA5001F7285 /* Foundation.framework in Frameworks */,
@@ -724,6 +732,7 @@
 		01AB94F515C3FFA5001F7285 /* uOperate4TSMApplicationTests */ = {
 			isa = PBXGroup;
 			children = (
+				01F89F8815F4F83C004D7FEC /* Security */,
 				01BF8C5D15CFC1A8003527BC /* OperationItemTests */,
 				01AB94F615C3FFA6001F7285 /* Supporting Files */,
 			);
@@ -743,6 +752,7 @@
 		01AB950C15C6704A001F7285 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				01F89F8515F4F821004D7FEC /* client.p12 */,
 				01AB94F515C3FFA5001F7285 /* uOperate4TSMApplicationTests */,
 				01AB94DF15C3FC71001F7285 /* uOperate4TSMLogicTests */,
 			);
@@ -1018,6 +1028,15 @@
 			name = Common;
 			sourceTree = "<group>";
 		};
+		01F89F8815F4F83C004D7FEC /* Security */ = {
+			isa = PBXGroup;
+			children = (
+				01F89F8915F4F86C004D7FEC /* SecurityTests.h */,
+				01F89F8A15F4F86C004D7FEC /* SecurityTests.m */,
+			);
+			name = Security;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -1155,6 +1174,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				01AB94E415C3FC72001F7285 /* InfoPlist.strings in Resources */,
+				01F89F8615F4F821004D7FEC /* client.p12 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1163,6 +1183,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				01AB94FA15C3FFA6001F7285 /* InfoPlist.strings in Resources */,
+				01F89F8715F4F82A004D7FEC /* client.p12 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1259,6 +1280,7 @@
 			files = (
 				01AB94FD15C3FFA6001F7285 /* BaseOperationItemTests.m in Sources */,
 				01BF8C6115CFC210003527BC /* LibraryActionTests.m in Sources */,
+				01F89F8B15F4F86C004D7FEC /* SecurityTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

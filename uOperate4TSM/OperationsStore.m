@@ -49,6 +49,7 @@
 
         // for Servervalidation SSL we need the ca-cert
         RKClient *client =  objectManager.client;
+
         // DUMMY, if we don't have ca cert
         //client.disableCertificateValidation = YES;
         // see: https://github.com/RestKit/RestKit/pull/131
@@ -89,10 +90,8 @@
 
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath usingBlock:(void (^)(id data, NSError * error))block {
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
-        
         __block BOOL needsAuthentication = NO;
     
-
         loader.onDidLoadResponse = ^(RKResponse *response) {
             NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
             XLog(@"getting accesstoken : %@", authToken);
@@ -101,6 +100,7 @@
             [[SettingsStoreUserDefaults sharedStore] synchronize];
 
 //            TODO: handle login dialog!
+            // call selector on Main Thread (search for correct message)!
 //            if (response.isUnauthorized) {
 //                // we need to auth
 //                needsAuthentication = YES;
