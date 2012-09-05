@@ -12,7 +12,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             // DUMMY!!!!
             const string path = @"~/Content/client.p12";
             var result = new HttpResponseMessage(HttpStatusCode.OK);
-            var stream = new FileStream(HttpContext.Current.Server.MapPath(path), FileMode.Open);
+            var stream = new FileStream(HttpContext.Current.Server.MapPath(path), FileMode.Open, FileAccess.Read);
 
             result.Content = new StreamContent(stream);
             result.Content.Headers.ContentType = new MediaTypeHeaderValue("application/x-pkcs12");
