@@ -163,9 +163,11 @@
 }
 
 - (void)viewDidUnload {
-    [self setServerUrlTextField:nil];
-    [self setStartCodeTextField:nil];
-    [self setRegistrationButton:nil];
+    self.serverUrlTextField = nil;
+    self.startCodeTextField = nil;
+    self.registrationButton = nil;
+    self.delegate = nil;
+    
     [super viewDidUnload];
     // Release any retained subviews of the main view.
     // e.g. self.myOutlet = nil;
