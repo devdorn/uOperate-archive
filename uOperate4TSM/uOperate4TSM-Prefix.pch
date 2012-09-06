@@ -1,7 +1,7 @@
 //
 // Prefix header for all source files of the 'uOperate4TSM' target in the 'uOperate4TSM' project
 //
-
+#include <TargetConditionals.h>
 #import <Availability.h>
 
 #ifndef __IPHONE_3_0

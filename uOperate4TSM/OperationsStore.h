@@ -7,14 +7,14 @@
 //
 
 #import <Foundation/Foundation.h>
-#import <RestKit/RestKit.h>
+#import "ChallengeHandler.h"
 
 @class Server;
 @class Library;
 
-@interface OperationsStore : NSObject <RKRequestDelegate>{
-    int _retryCounter;
-}
+@interface OperationsStore : NSObject <ChallengeHandlerDelegate>
+
+@property (nonatomic, strong) ChallengeHandler *currentChallenge;
 
 + (OperationsStore *)sharedStore;
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;

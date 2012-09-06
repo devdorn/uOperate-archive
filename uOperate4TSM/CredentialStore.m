@@ -4,6 +4,7 @@
  Contains:   A model object for credentials.
  
  Written by: DTS
+ Changed by: UrwTec GmbH
  
  Copyright:  Copyright (c) 2011 Apple Inc. All Rights Reserved.
  
@@ -440,7 +441,7 @@
 
 #pragma mark * Core code
 
-+ (CredentialStore *)sharedCredentialStore
++ (CredentialStore *)sharedStore
 {
     static CredentialStore * sSharedCredentials;
     

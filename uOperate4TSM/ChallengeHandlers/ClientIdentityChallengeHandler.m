@@ -57,7 +57,7 @@
 
 @interface ClientIdentityChallengeHandler ()
 
-@property (nonatomic, strong, readwrite) UIAlertView *              alertView;
+@property (nonatomic, strong, readwrite) UIAlertView *alertView;
 
 @end
 
@@ -105,13 +105,13 @@
     [self.delegate challengeHandlerDidFinish:self];
 }
 
-- (void)_bringUpView
+- (void)bringUpView
     // Displays the authentication user interface.  
 {
     NSArray *   identities;
     NSUInteger  identityCount;
 
-    identities = [CredentialStore sharedCredentialStore].identities;
+    identities = [CredentialStore sharedStore].identities;
     assert(identities != nil);
     
     identityCount = identities.count;
@@ -150,6 +150,32 @@
     }
 }
 
+- (void)tearDownView
+// Hides the authentication user interface.
+{
+    assert((self.alertView == nil) );
+    
+    // Tear down the view controller if it's up.
+    
+//    if (self.viewController != nil) {
+//        self.viewController.delegate = nil;
+//        
+//        if (self.viewController.parentViewController != nil) {
+//            [self.parentViewController dismissModalViewControllerAnimated:NO];
+//        }
+//        self.viewController = nil;
+//    }
+    
+    // Tear down our alert view if it's up.
+    
+    if (self.alertView != nil) {
+        self.alertView.delegate = nil;  // Just in case we get hit by the same sort of problem
+        // that we saw in the view controller case, as described
+        // in -[AuthenticationChallengeHandler _tearDownView].
+        [self.alertView dismissWithClickedButtonIndex:self.alertView.cancelButtonIndex animated:NO];
+        self.alertView = nil;
+    }
+}
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
     // An alert view delegate callback that's called when the alert is dismissed.  
     // As we only use the alert view to display errors, we also respond to this 
@@ -160,6 +186,22 @@
     assert(alertView == self.alertView);
     assert(buttonIndex == 0);
     [self _clientIdentityResolvedWithIdentity:NULL];
+}
+
+#pragma mark * Override points
+
+- (void)didStart
+// Called by our base class to tell us to create our UI.
+{
+    [super didStart];
+    [self bringUpView];
+}
+
+- (void)willFinish
+// Called by our base class to tell us to tear down our UI.
+{
+    [super willFinish];
+    [self tearDownView];
 }
 
 @end

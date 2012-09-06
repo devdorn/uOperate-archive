@@ -74,7 +74,7 @@ static NSMutableDictionary * sAuthenticationMethodToHandlerClassArray;
     
     static BOOL sHaveRegistered;
     if ( ! sHaveRegistered ) {
-        for (NSString * className in [NSArray arrayWithObjects:@"AuthenticationChallengeHandler", @"ServerTrustChallengeHandler", @"ClientIdentityChallengeHandler", nil]) {
+        for (NSString * className in [NSArray arrayWithObjects:@"AuthenticationChallengeHandler", @"ClientIdentityChallengeHandler", nil]) {
             Class   cls;
 
             cls = NSClassFromString(className);

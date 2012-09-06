@@ -8,6 +8,10 @@
 
 #import "StartViewController.h"
 #import "OperationsStore.h"
+#import "SettingsStoreUserDefaults.h"
+
+// DUMMY
+#import "CredentialStore.h"
 
 @implementation StartViewController
 
@@ -25,10 +29,18 @@
     [super viewDidAppear:animated];
 
     // DUMMY!!!
-    [self didFinishedStartSequence];
+    // [self didFinishedStartSequence];
+    
+    //[[CredentialStore sharedStore] resetCredentials];
     
     // TODO: check registration
-    // [self checkRegistration];
+    // for now, we only set a flag
+    BOOL registered = [[SettingsStoreUserDefaults sharedStore] boolForKey:@"uOperateRegistered"];
+    if(!registered) {
+        [self checkRegistration];
+    } else {
+        [self didFinishedStartSequence];
+    }
     
     // TODO: check authentication
     // [self checkAuthentication];
@@ -83,11 +95,13 @@
 
 #pragma mark - RegistrationViewControllerDelegate
 - (void)registrationViewController:(RegistrationViewController *)registrationViewController didRegisterWithResult:(BOOL)result {
-    
-    //[self dismissViewControllerAnimated:YES completion:NULL];
-    
-    // TBD!
+
+    // TODO
     XLog(@"Result = %@", [Common localizedBoolean:result]);
+
+    if (result) {
+        [self dismissViewControllerAnimated:YES completion:NULL];
+    }
 }
 
 #pragma mark - LogInViewControllerDelegate

@@ -851,6 +851,8 @@
 			isa = PBXGroup;
 			children = (
 				01F89FE915F898EA004D7FEC /* Network */,
+				01687AEF15EBB9EF004DFBFC /* CredentialStore.h */,
+				01687AF015EBB9EF004DFBFC /* CredentialStore.m */,
 				01BBAABF156648D3007C0154 /* OperationsStore.h */,
 				01BBAAC0156648D3007C0154 /* OperationsStore.m */,
 				01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */,
@@ -865,8 +867,6 @@
 				01A27795159A0C4400A3E0F6 /* User.m */,
 				01687AEC15E7CC6C004DFBFC /* Session.h */,
 				01687AED15E7CC6C004DFBFC /* Session.m */,
-				01687AEF15EBB9EF004DFBFC /* CredentialStore.h */,
-				01687AF015EBB9EF004DFBFC /* CredentialStore.m */,
 				018C424115E3D92500D620A8 /* ObjectMappings.h */,
 				018C424215E3D92500D620A8 /* ObjectMappings.m */,
 				01ABBFDF1576585500FDD481 /* Common */,

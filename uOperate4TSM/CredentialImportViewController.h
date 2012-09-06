@@ -16,11 +16,11 @@ typedef enum {
 
 @class CredentialImportViewController;
 
-@protocol CredentialImportControllerDelegate <NSObject>
+@protocol CredentialImportViewControllerDelegate <NSObject>
 
 @required
 
-- (void)credentialImportViewController:(CredentialImportViewController *)credentialImport didImportWithStatus:(CredentialImportStatus)status;
+- (void)credentialImportViewController:(CredentialImportViewController *)credentialImportViewController didImportWithStatus:(CredentialImportStatus)status;
 @end
 
 @interface CredentialImportViewController : UIViewController<UITextFieldDelegate>
@@ -31,7 +31,7 @@ typedef enum {
 
 @property (nonatomic, copy, readonly)  NSData *data;
 @property (nonatomic, copy, readonly)  NSString *type;
-@property (nonatomic, weak) id<CredentialImportControllerDelegate> delegate;
+@property (nonatomic, weak) id<CredentialImportViewControllerDelegate> delegate;
 @property (nonatomic, readonly) BOOL isPKCS12;
 
 + (NSSet *)supportedMIMETypes;

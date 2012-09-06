@@ -3,8 +3,9 @@
  
  Contains:   A model object for credentials.
  
- Written by: DTS
- 
+ Written by: DTS 
+ Changed by: UrwTec GmbH
+  
  Copyright:  Copyright (c) 2011 Apple Inc. All Rights Reserved.
  
  Disclaimer: IMPORTANT: This Apple software is supplied to you by Apple Inc.
@@ -67,7 +68,7 @@
 
 // identities and certificates are observable
 
-+ (CredentialStore *)sharedCredentialStore;
++ (CredentialStore *)sharedStore;
 // Returns a singleton object for use by clients.
 
 - (void)refresh;

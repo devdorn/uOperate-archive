@@ -7,14 +7,19 @@
 //
 
 #import "RegistrationViewController.h"
-#include "TargetConditionals.h"
+#import "CredentialImportViewController.h"
+#import "CredentialStore.h"
+#import "SettingsStoreUserDefaults.h"
 
 #define CertificatesUrl @"api/certificates"
 
-@implementation RegistrationViewController
+#define RegistrationButtonText @"Register"
+#define RegistrationButtonCancelText @"Cancel"
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
+@implementation RegistrationViewController
+@synthesize registerOrCancelButton = _registerOrCancelButton;
+
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil {
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
     if (self) {
         // Custom initialization
@@ -22,14 +27,14 @@
     return self;
 }
 
-- (void)viewDidLoad
-{
+- (void)viewDidLoad {
     [super viewDidLoad];
-    // Do any additional setup after loading the view from its nib.
+    
+    self.registerOrCancelButton.possibleTitles = [NSSet setWithObjects:RegistrationButtonText, RegistrationButtonCancelText, nil];
+    [self updateStatus:@""];
 }
 
 - (IBAction)startRegister:(id)sender {
-
     // TODO: Validation
     if (!self.serverUrlTextField.text.length) {
         return;
@@ -39,34 +44,199 @@
         return;
     }
     
-    // Create the request.
-    NSString *completeUrlString = [NSString stringWithFormat:@"%@/%@/%@",
-                                   [Common smartURLForString:self.serverUrlTextField.text],
-                                   CertificatesUrl,
-                                   self.startCodeTextField.text];
-    XLog(@"Url: %@", completeUrlString);
+    [self.serverUrlTextField resignFirstResponder];
     
-    NSURLRequest *request = [NSURLRequest requestWithURL:[NSURL URLWithString:completeUrlString]];
-    NSURLConnection *connection = [[NSURLConnection alloc] initWithRequest:request delegate:self];
-    
-    if (connection) {
-        // Create the NSMutableData to hold the received data.
-        // receivedData is an instance variable declared elsewhere.
-        _receivedData = [NSMutableData data];
+    if (self.isReceiving) {
+        if (_isRegistrationProcess) {
+            [self stopFinalizingRegistrationProcessWithStaus:@"Cancelled"];
+        } else {
+            [self stopReceiveWithStatus:@"Cancelled"];
+        }
     } else {
-        // Inform the user that the connection failed.
-        UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Error" message:@"Cannot connect!" cancelButtonTitle:@"OK" otherButtonTitles:nil onDismiss:^(int buttonIndex) {
-            if (self.delegate && [self.delegate respondsToSelector:@selector(registrationViewController:didRegisterWithResult:)]) {
-                [self.delegate registrationViewController:self didRegisterWithResult:NO];
-            }
-        } onCancel:NULL];
-        
-        
-        [alert show];
+        if (_isRegistrationProcess) {
+            [self startFinalizingRegistrationProcess];
+        } else {
+            [self startReceive];
+        }
     }
 }
 
+- (void)receiveDidStart {
+    // TODO: do some HUD or spinning
+    [self updateStatus:@"Receiving"];
+    self.registerOrCancelButton.title = RegistrationButtonCancelText;
+    [[UIApplication sharedApplication] pushNetworkActivity];
+}
+
+- (void)receiveDidStopWithStatus:(NSString *)statusString {
+     XLog();
+    if (statusString == nil) {
+        NSString *fileMIMEType;
+        CredentialImportViewController *credentialController;
+        
+        // If the download succeeded, try to import the credential.
+        assert(self.response != nil);
+        
+        fileMIMEType = [[self.response MIMEType] lowercaseString];
+        assert(fileMIMEType != nil);
+        
+        // TODO: check, if result is the actual certificate data or an JSON error (e.g. wrong startcode!)
+        
+        assert( [[CredentialImportViewController supportedMIMETypes] containsObject:fileMIMEType] );
+        
+        credentialController = [[CredentialImportViewController alloc] initWithCredentialData:_receivedData type:fileMIMEType];
+        credentialController.delegate = self;
+        credentialController.modalPresentationStyle = UIModalPresentationFormSheet;
+        
+        [self presentModalViewController:credentialController animated:YES];
+        
+        // continues in -credentialImport:didImportWithStatus:
+        
+        NSString *statusString = @"Importing credential";
+        
+        [self updateStatus:statusString];
+        
+    } else {
+        // If the download failed, tell the user via an alert view.  This is a
+        // less than ideal UI, but the technique used in the Get tab is not
+        // appropriate here (there's nowhere to put the final status in the
+        // table view).
+        
+        UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Get Failed" message:nil
+                                           cancelButtonTitle:@"OK" otherButtonTitles:nil
+                                                   onDismiss:^(int buttonIndex) {} onCancel:NULL];
+        [alert show];
+    }
+    [self updateStatus:statusString];
+    self.registerOrCancelButton.title = RegistrationButtonText;
+    [[UIApplication sharedApplication] popNetworkActivity];
+}
+
+- (void)finalizingRegistrationProcessDidStart {
+    // TODO: do some HUD or spinning
+    [self updateStatus:@"Finilizing registration process"];
+    self.registerOrCancelButton.title = RegistrationButtonCancelText;
+    [[UIApplication sharedApplication] pushNetworkActivity];
+}
+
+- (void)finalizingRegistrationProcessDidStopWithStatus:(NSString *)statusString {
+    XLog();
+    if (statusString == nil) {
+        NSString *fileMIMEType;
+        
+        // If the download succeeded, try to import the registration data.
+        assert(self.response != nil);
+        
+        fileMIMEType = [[self.response MIMEType] lowercaseString];
+        assert(fileMIMEType != nil);
+        
+        // TODO: check, if result is the actual JSON data. Must be the registration feedback!
+        NSString *statusString = @"Finalizing registration";
+        
+        [self updateStatus:statusString];
+        
+        // TODO: if everthing is ok save server URL (or, better, get server url from registration feedback)
+        // Registration Feedback includes: server url, registration id (?), company, valid till, ???
+        
+        // for now, we only set a flag
+        [[SettingsStoreUserDefaults sharedStore] setBool:YES forKey:@"uOperateRegistered"];
+        
+    } else {
+        // If the download failed, tell the user via an alert view.  This is a
+        // less than ideal UI, but the technique used in the Get tab is not
+        // appropriate here (there's nowhere to put the final status in the
+        // table view).
+        
+        UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Get Failed" message:nil
+                                           cancelButtonTitle:@"OK" otherButtonTitles:nil
+                                                   onDismiss:^(int buttonIndex) {} onCancel:NULL];
+        [alert show];
+    }
+    [self updateStatus:statusString];
+    self.registerOrCancelButton.title = RegistrationButtonText;
+    [[UIApplication sharedApplication] popNetworkActivity];
+}
+
+#pragma mark - Core transfer code
+
+- (BOOL)isReceiving {
+    return (self.connection != nil);
+}
+
+- (void)startReceive {
+    XLog();
+    _isRegistrationProcess = NO;
+    BOOL success = NO;
+    
+    NSURL *serverUrl = [Common smartURLForString:self.serverUrlTextField.text];
+    
+    success = (serverUrl != nil);
+    
+    if (!success) {
+        [self updateStatus:@"Invalid URL"];
+    } else {
+        serverUrl = [serverUrl URLByAppendingPathComponent:[NSString stringWithFormat:@"%@/%@",
+                                                            CertificatesUrl, self.startCodeTextField.text]];
+        XLog(@"Url: %@", serverUrl);
+        
+        NSURLRequest *request = [NSURLRequest requestWithURL:serverUrl];
+        self.connection = [[NSURLConnection alloc] initWithRequest:request delegate:self];
+        assert(self.connection != nil);
+
+        _receivedData = [NSMutableData data];
+        
+        // Tell the UI we're receiving.
+        [self receiveDidStart];
+    }
+}
+
+- (void)stopReceiveWithStatus:(NSString *)statusString
+// Shuts down the connection and displays the result (statusString == nil)
+// or the error status (otherwise).
+{
+    if (self.connection != nil) {
+        [self.connection cancel];
+        self.connection = nil;
+    }
+   
+    [self receiveDidStopWithStatus:statusString];
+    self.response = nil;
+}
+
+- (void)startFinalizingRegistrationProcess {
+    _isRegistrationProcess = YES;
+    BOOL success = NO;
+    NSURL *registrationUrl = [NSURL URLWithString:_registrationUrl];
+    
+    success = (registrationUrl != nil);
+    
+    if (!success) {
+        [self updateStatus:@"Invalid URL"];
+    } else {
+        XLog(@"Url: %@", registrationUrl);
+        
+        NSURLRequest *request = [NSURLRequest requestWithURL:registrationUrl];
+        self.connection = [[NSURLConnection alloc] initWithRequest:request delegate:self];
+        assert(self.connection != nil);
+        _receivedData = [NSMutableData data];
+        
+        // Tell the UI we're receiving.
+        [self finalizingRegistrationProcessDidStart];
+    }
+}
+
+- (void)stopFinalizingRegistrationProcessWithStaus:(NSString *)statusString {
+    if (self.connection != nil) {
+        [self.connection cancel];
+        self.connection = nil;
+    }
+    
+    [self finalizingRegistrationProcessDidStopWithStatus:statusString];
+    self.response = nil;
+}
+
 - (void)connection:(NSURLConnection *)connection didReceiveResponse:(NSURLResponse *)response{
+     XLog();
     // This method is called when the server has determined that it
     // has enough information to create the NSURLResponse.
     
@@ -79,22 +249,38 @@
     if ((self.response.statusCode / 100) != 2) {
         [connection cancel];
         NSString *message = [NSString stringWithFormat:@"HTTP error %zd", (ssize_t) self.response.statusCode];
-        UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Error" message:message cancelButtonTitle:nil
-                                           otherButtonTitles:[NSArray arrayWithObject:@"OK"]
-                                                   onDismiss:^(int buttonIndex) {
-                                                       XLog(@"Error!");
-                                                       if (self.delegate && [self.delegate respondsToSelector:@selector(registrationViewController:didRegisterWithResult:)]) {
-                                                           [self.delegate registrationViewController:self didRegisterWithResult:NO];
-                                                       }
-                                                   } onCancel:NULL];
-        
-        [alert show];
+        [self stopReceiveWithStatus:message];
     } else {
-        NSString *  fileMIMEType;
+        NSString *mimeType = [[self.response MIMEType] lowercaseString];
+        XLog(@"mimeType = %@", mimeType);
         
-        fileMIMEType = [[self.response MIMEType] lowercaseString];
-        if (fileMIMEType) {
-            XLog(@"Content-Type (%@)", fileMIMEType);
+        if (_isRegistrationProcess) {
+            if (mimeType == nil) {
+                [self stopFinalizingRegistrationProcessWithStaus:@"No Content-Type!"];
+                // TODO Check, if mimetype is JSON! This schould be an error code or error message from the server!!
+            } else if (![mimeType isEqualToString:@"application/json"]) {
+                [self stopFinalizingRegistrationProcessWithStaus:[NSString stringWithFormat:@"Unsupported Content-Type (%@)", mimeType]];
+            } else {
+                [self updateStatus:@"Response OK."];
+                _registrationUrl = [self.response.allHeaderFields objectForKey:@"Location"];
+//                for (NSString *key in self.response.allHeaderFields) {
+//                    id value = [self.response.allHeaderFields objectForKey:key];
+//                    XLog(@"Header key:%@ value%@", key, value);
+//                    
+//                }
+            }
+        } else {
+            if (mimeType == nil) {
+                [self stopReceiveWithStatus:@"No Content-Type!"];
+                // TODO Check, if mimetype is JSON! This schould be an error code or error message from the server!!
+            } else if ([mimeType isEqualToString:@"application/json"]) {
+                // Respone is ok, but we have to do something with it!!
+                [self updateStatus:@"Response OK."];
+            } else if (![[CredentialImportViewController supportedMIMETypes] containsObject:mimeType] ) {
+                [self stopReceiveWithStatus:[NSString stringWithFormat:@"Unsupported Content-Type (%@)", mimeType]];
+            } else {
+                [self updateStatus:@"Response OK."];
+            }
         }
     }
 }
@@ -103,21 +289,29 @@
     [_receivedData appendData:data];
 }
 
+- (void)connectionDidFinishLoading:(NSURLConnection *)connection  {
+    XLog();
+    // do something with the data
+    NSString *message = [NSString stringWithFormat:@"Succeeded! Received %d bytes of data",[_receivedData length]];
+    XLog(@" %@", message);
+    if (_isRegistrationProcess) {
+        [self stopFinalizingRegistrationProcessWithStaus:nil];
+    } else {
+        [self stopReceiveWithStatus:nil];
+    }
+}
+
 - (void)connection:(NSURLConnection *)connection didFailWithError:(NSError *)error {
     // inform the user
     NSString *message = [NSString stringWithFormat:@"Connection failed! Error - %@ %@",
                         [error localizedDescription],
                         [[error userInfo] objectForKey:NSURLErrorFailingURLStringErrorKey]];
-    
-   UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Error" message:message cancelButtonTitle:nil
-                  otherButtonTitles:[NSArray arrayWithObject:@"OK"]
-                          onDismiss:^(int buttonIndex) {
-                              if (self.delegate && [self.delegate respondsToSelector:@selector(registrationViewController:didRegisterWithResult:)]) {
-                                  [self.delegate registrationViewController:self didRegisterWithResult:NO];
-                              }
-                          } onCancel:NULL];
-    
-    [alert show];
+    XLog(@"%@", message);
+    if (_isRegistrationProcess) {
+        [self stopFinalizingRegistrationProcessWithStaus:message];
+    } else {
+        [self stopReceiveWithStatus:message];
+    }
 }
 
 
@@ -132,6 +326,7 @@
         if(authMethod == NSURLAuthenticationMethodServerTrust ) {
             [[challenge sender] useCredential:[NSURLCredential credentialForTrust:[protectionSpace serverTrust]] forAuthenticationChallenge:challenge];
         } else if(authMethod == NSURLAuthenticationMethodClientCertificate ) {
+            // we cannot provide any client certificate, becaue we are in the middle of obtaining this certificate!
              [challenge.sender continueWithoutCredentialForAuthenticationChallenge:challenge];
         }
     }
@@ -148,33 +343,60 @@
 //###########################
 #endif
 
-- (void)connectionDidFinishLoading:(NSURLConnection *)connection  {
-    // do something with the data
-    NSString *message = [NSString stringWithFormat:@"Succeeded! Received %d bytes of data",[_receivedData length]];
+#pragma mark - Credential import controller delegate
+- (void)credentialImportViewController:(CredentialImportViewController *)credentialImportViewController didImportWithStatus:(CredentialImportStatus)status;
+// A credential import controller delegate callback, called when the user has
+// completed the import.  The status value tells us whether it was imported
+// successfully, or not, or cancelled.  In the failure case we display an
+// alert telling the user.
+{
+    [self dismissModalViewControllerAnimated:YES];
     
-    UIAlertView *alert = [UIAlertView alertViewWithTitle:@"" message:message cancelButtonTitle:@"OK" otherButtonTitles:nil onDismiss:^(int buttonIndex) {
-        if (self.delegate && [self.delegate respondsToSelector:@selector(registrationViewController:didRegisterWithResult:)]) {
-            [self.delegate registrationViewController:self didRegisterWithResult:YES];
+    switch (status) {
+        case CredentialImportStatusCancelled: {
+            [self updateStatus:@"Import cancelled"];
+            break;
         }
-    } onCancel:NULL];
+        case CredentialImportStatusFailed: {
+            [self updateStatus:@"Import failed"];
+            UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Import Failed" message:nil
+                                               cancelButtonTitle:@"OK" otherButtonTitles:nil
+                                                       onDismiss:^(int buttonIndex) {} onCancel:NULL];
+            [alert show];
+            break;
+        }
+        case CredentialImportStatusSucceeded: {
+            [self updateStatus:@"Import succeeded"];
+            [[CredentialStore sharedStore] refresh];
+            // TODO: save registration state (the finalization should call the server with encrypted client data)
+            // Server sends back encrypted registration data (including status). This should be saved in key-store also
+            // and sets the end of successfull registration process!
+            [self startFinalizingRegistrationProcess];
 
-    [alert show];
-    
-    // TODO: check, if result is the actual certificate data or an JSON error (e.g. wrong startcode!)
+            break;
+        }
+    }
 }
 
+#pragma mark -
 - (void)updateStatus:(NSString *)statusString {
     self.statusTextView.text = statusString;
     XLog(@"status: %@", statusString);
 }
 
 - (void)viewDidUnload {
+    [self setRegisterOrCancelButton:nil];
     [super viewDidUnload];
     
     self.serverUrlTextField = nil;
     self.startCodeTextField = nil;
     self.statusTextView = nil;
     self.delegate = nil;
+    
+    if (self.connection != nil) {
+        [self.connection cancel];
+        self.connection = nil;
+    }
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {

@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "CredentialImportViewController.h"
 
 @class RegistrationViewController;
 
@@ -17,16 +18,20 @@
 - (void)registrationViewController:(RegistrationViewController *)registrationViewController didRegisterWithResult:(BOOL)result;
 @end
 
-@interface RegistrationViewController : UIViewController {
-       NSMutableData *_receivedData;
+@interface RegistrationViewController : UIViewController <CredentialImportViewControllerDelegate> {
+    NSMutableData *_receivedData;
+    BOOL _isRegistrationProcess;
+    NSString *_registrationUrl;
 }
 
 @property (weak, nonatomic) IBOutlet UITextField *serverUrlTextField;
 @property (weak, nonatomic) IBOutlet UITextField *startCodeTextField;
 @property (weak, nonatomic) IBOutlet UITextView *statusTextView;
+@property (weak, nonatomic) IBOutlet UIBarButtonItem *registerOrCancelButton;
 
 @property (nonatomic, weak) id <RegistrationViewControllerDelegate> delegate;
-@property (nonatomic, copy) NSHTTPURLResponse *response;
+@property (nonatomic, strong) NSHTTPURLResponse *response;
+@property (nonatomic, strong) NSURLConnection *connection;
 
 - (IBAction)startRegister:(id)sender;
 @end
