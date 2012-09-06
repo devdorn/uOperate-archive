@@ -1,5 +1,5 @@
 /*
- File:       Credentials.h
+ File:       CredentialStore.h
  
  Contains:   A model object for credentials.
  
@@ -55,19 +55,19 @@
 
 #include <Security/Security.h>
 
-@interface Credentials : NSObject
+@interface CredentialStore : NSObject
 {
     NSMutableArray *        _identities;
     NSMutableArray *        _certificates;
 }
 
-@property (nonatomic, copy, readonly) NSArray *     identities;     // sorted by subject summary of certificate
-@property (nonatomic, copy, readonly) NSArray *     certificates;   // sorted by subject summary; does not include certificates
+@property (nonatomic, copy, readonly) NSArray *identities;     // sorted by subject summary of certificate
+@property (nonatomic, copy, readonly) NSArray *certificates;   // sorted by subject summary; does not include certificates
 // that are part of an identity
 
 // identities and certificates are observable
 
-+ (Credentials *)sharedCredentials;
++ (CredentialStore *)sharedCredentialStore;
 // Returns a singleton object for use by clients.
 
 - (void)refresh;

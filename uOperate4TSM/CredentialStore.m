@@ -1,5 +1,5 @@
 /*
- File:       Credentials.m
+ File:       CredentialStore.m
  
  Contains:   A model object for credentials.
  
@@ -51,13 +51,13 @@
  
  */
 
-#import "Credentials.h"
+#import "CredentialStore.h"
 
-@interface Credentials ()
+@interface CredentialStore ()
 - (void)_refreshNotify:(BOOL)notify;
 @end
 
-@implementation Credentials
+@implementation CredentialStore
 
 #pragma mark * Debugging
 
@@ -440,12 +440,12 @@
 
 #pragma mark * Core code
 
-+ (Credentials *)sharedCredentials
++ (CredentialStore *)sharedCredentialStore
 {
-    static Credentials * sSharedCredentials;
+    static CredentialStore * sSharedCredentials;
     
     if (sSharedCredentials == nil) {
-        sSharedCredentials = [[Credentials alloc] init];
+        sSharedCredentials = [[CredentialStore alloc] init];
         assert(sSharedCredentials != nil);
     }
     return sSharedCredentials;

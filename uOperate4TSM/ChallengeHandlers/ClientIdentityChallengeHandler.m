@@ -52,7 +52,7 @@
 */
 
 #import "ClientIdentityChallengeHandler.h"
-#import "Credentials.h"
+#import "CredentialStore.h"
 
 
 @interface ClientIdentityChallengeHandler ()
@@ -111,7 +111,7 @@
     NSArray *   identities;
     NSUInteger  identityCount;
 
-    identities = [Credentials sharedCredentials].identities;
+    identities = [CredentialStore sharedCredentialStore].identities;
     assert(identities != nil);
     
     identityCount = identities.count;

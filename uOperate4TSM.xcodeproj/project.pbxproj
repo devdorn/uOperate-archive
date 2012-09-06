@@ -63,7 +63,7 @@
 		013B9286158F68B000F43568 /* OperationItemActionLogEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */; };
 		0166BFCF15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */; };
 		01687AEE15E7CC6C004DFBFC /* Session.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AED15E7CC6C004DFBFC /* Session.m */; };
-		01687AF115EBB9EF004DFBFC /* Credentials.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AF015EBB9EF004DFBFC /* Credentials.m */; };
+		01687AF115EBB9EF004DFBFC /* CredentialStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AF015EBB9EF004DFBFC /* CredentialStore.m */; };
 		01687B2415EE787C004DFBFC /* client.p12 in Resources */ = {isa = PBXBuildFile; fileRef = 01687B2215EE787C004DFBFC /* client.p12 */; };
 		01687B2715EE8662004DFBFC /* devdornCA.der in Resources */ = {isa = PBXBuildFile; fileRef = 01687B2615EE8661004DFBFC /* devdornCA.der */; };
 		0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */; };
@@ -298,8 +298,8 @@
 		0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CheckOutLibVolumeVolumeNameViewController.m; sourceTree = "<group>"; };
 		01687AEC15E7CC6C004DFBFC /* Session.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Session.h; sourceTree = "<group>"; };
 		01687AED15E7CC6C004DFBFC /* Session.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Session.m; sourceTree = "<group>"; };
-		01687AEF15EBB9EF004DFBFC /* Credentials.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Credentials.h; sourceTree = "<group>"; };
-		01687AF015EBB9EF004DFBFC /* Credentials.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Credentials.m; sourceTree = "<group>"; };
+		01687AEF15EBB9EF004DFBFC /* CredentialStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CredentialStore.h; sourceTree = "<group>"; };
+		01687AF015EBB9EF004DFBFC /* CredentialStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CredentialStore.m; sourceTree = "<group>"; };
 		01687B2215EE787C004DFBFC /* client.p12 */ = {isa = PBXFileReference; lastKnownFileType = file; path = client.p12; sourceTree = "<group>"; };
 		01687B2615EE8661004DFBFC /* devdornCA.der */ = {isa = PBXFileReference; lastKnownFileType = file; path = devdornCA.der; sourceTree = "<group>"; };
 		0179C96C159B403C00253105 /* OperationItemActionParameterGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParameterGroup.h; sourceTree = "<group>"; };
@@ -865,8 +865,8 @@
 				01A27795159A0C4400A3E0F6 /* User.m */,
 				01687AEC15E7CC6C004DFBFC /* Session.h */,
 				01687AED15E7CC6C004DFBFC /* Session.m */,
-				01687AEF15EBB9EF004DFBFC /* Credentials.h */,
-				01687AF015EBB9EF004DFBFC /* Credentials.m */,
+				01687AEF15EBB9EF004DFBFC /* CredentialStore.h */,
+				01687AF015EBB9EF004DFBFC /* CredentialStore.m */,
 				018C424115E3D92500D620A8 /* ObjectMappings.h */,
 				018C424215E3D92500D620A8 /* ObjectMappings.m */,
 				01ABBFDF1576585500FDD481 /* Common */,
@@ -1413,7 +1413,7 @@
 				01B1852315DBAD5D0025CF1D /* StartViewController.m in Sources */,
 				018C424315E3D92500D620A8 /* ObjectMappings.m in Sources */,
 				01687AEE15E7CC6C004DFBFC /* Session.m in Sources */,
-				01687AF115EBB9EF004DFBFC /* Credentials.m in Sources */,
+				01687AF115EBB9EF004DFBFC /* CredentialStore.m in Sources */,
 				01F89FD615F77358004D7FEC /* RegistrationViewController.m in Sources */,
 				01F89FF315F8998D004D7FEC /* ChallengeHandler.m in Sources */,
 				01F89FF415F8998D004D7FEC /* AuthenticationChallengeHandler.m in Sources */,
