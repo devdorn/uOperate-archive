@@ -10,7 +10,6 @@
 
 #import "ServerMenuListViewController.h"
 #import "EmptyPanelViewController.h"
-#import "LogInViewController.h"
 
 #import <RestKit/RestKit.h>
 

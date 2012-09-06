@@ -312,4 +312,5 @@
     self.delegate = nil;
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
+
 @end

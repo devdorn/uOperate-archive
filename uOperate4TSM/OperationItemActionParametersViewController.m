@@ -230,7 +230,8 @@
     [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
 }
 
--(void)dealloc {
+- (void)viewDidUnload {
+    [super viewDidUnload];
     self.delegate = nil;
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }

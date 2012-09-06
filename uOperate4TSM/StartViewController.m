@@ -47,10 +47,10 @@
 - (void)checkAuthentication {
     dummy = YES;
     if (!dummy) {
-        LogInViewController *loginController = [[LogInViewController alloc] init];
-        loginController.delegate = self;
-        loginController.modalPresentationStyle = UIModalPresentationFormSheet;
-        [self presentViewController:loginController animated:YES completion:NULL];
+//        AuthenticationController *loginController = [[AuthenticationController alloc] init];
+//        loginController.delegate = self;
+//        loginController.modalPresentationStyle = UIModalPresentationFormSheet;
+//        [self presentViewController:loginController animated:YES completion:NULL];
     } else {
         [self checkServer];
     }
@@ -92,7 +92,7 @@
 
 #pragma mark - LogInViewControllerDelegate
 
-- (void)logInViewController:(LogInViewController *)logInViewController didFinishLogin:(id)token {
+- (void)logInViewController:(AuthenticationViewController *)logInViewController didFinishLogin:(id)token {
 //    XLog();
     
     dummy = YES;
@@ -127,11 +127,8 @@
 #pragma mark -
 - (void)viewDidUnload {
     [super viewDidUnload];
-    // Release any retained subviews of the main view.
-}
-
--(void)dealloc {
     self.delegate = nil;
 }
+
 
 @end

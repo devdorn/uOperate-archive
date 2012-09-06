@@ -7,7 +7,7 @@
 //
 
 #import "BaseViewController.h"
-#import "LogInViewController.h"
+#import "AuthenticationViewController.h"
 #import "ServerListViewController.h"
 #import "RegistrationViewController.h"
 
@@ -19,7 +19,7 @@
 
 @end
 
-@interface StartViewController : BaseViewController<LogInViewControllerDelegate, ServerListViewControllerDelegate, RegistrationViewControllerDelegate> {
+@interface StartViewController : BaseViewController<ServerListViewControllerDelegate, RegistrationViewControllerDelegate> {
     BOOL dummy;
 }
 

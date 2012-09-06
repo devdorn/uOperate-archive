@@ -42,6 +42,8 @@
 //                                    strlen( (char*)pPlainText ) + 1,
 //                                    aCipherText,
 //                                    &iCipherLength);
+//    Xlog(@"%@", status);
+ 
 }
 
 

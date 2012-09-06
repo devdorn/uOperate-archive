@@ -23,7 +23,7 @@
 
 @property (weak, nonatomic) IBOutlet UITextField *serverUrlTextField;
 @property (weak, nonatomic) IBOutlet UITextField *startCodeTextField;
-@property (weak, nonatomic) IBOutlet UIButton *registrationButton;
+@property (weak, nonatomic) IBOutlet UITextView *statusTextView;
 
 @property (nonatomic, weak) id <RegistrationViewControllerDelegate> delegate;
 @property (nonatomic, copy) NSHTTPURLResponse *response;

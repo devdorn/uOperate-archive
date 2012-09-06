@@ -72,8 +72,7 @@
 		017BD3D71599D9D700846200 /* OperationItemActionsLogCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */; };
 		017BD3D91599EA4200846200 /* runningProcess.png in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D81599EA4200846200 /* runningProcess.png */; };
 		017C0F8D15824ADF00B06785 /* Dummy_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017C0F8C15824ADF00B06785 /* Dummy_iPhone.xib */; };
-		01839E3815DBA1B600753A95 /* LogInViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01839E3615DBA1B600753A95 /* LogInViewController.m */; };
-		01839E3915DBA1B600753A95 /* LogInViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01839E3715DBA1B600753A95 /* LogInViewController.xib */; };
+		01839E3815DBA1B600753A95 /* AuthenticationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01839E3615DBA1B600753A95 /* AuthenticationViewController.m */; };
 		018C424315E3D92500D620A8 /* ObjectMappings.m in Sources */ = {isa = PBXBuildFile; fileRef = 018C424215E3D92500D620A8 /* ObjectMappings.m */; };
 		01A27793159A0B8300A3E0F6 /* OperationsProcessStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */; };
 		01A27796159A0C4400A3E0F6 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27795159A0C4400A3E0F6 /* User.m */; };
@@ -149,6 +148,12 @@
 		01F89F8C15F4F99E004D7FEC /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52315DD5927004EDFB1 /* Security.framework */; };
 		01F89FD615F77358004D7FEC /* RegistrationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89FD415F77357004D7FEC /* RegistrationViewController.m */; };
 		01F89FD715F77358004D7FEC /* RegistrationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01F89FD515F77357004D7FEC /* RegistrationViewController.xib */; };
+		01F89FF315F8998D004D7FEC /* ChallengeHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89FEB15F8998D004D7FEC /* ChallengeHandler.m */; };
+		01F89FF415F8998D004D7FEC /* AuthenticationChallengeHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89FEE15F8998D004D7FEC /* AuthenticationChallengeHandler.m */; };
+		01F89FF515F8998D004D7FEC /* ClientIdentityChallengeHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89FF015F8998D004D7FEC /* ClientIdentityChallengeHandler.m */; };
+		01F89FFA15F8ABCF004D7FEC /* CredentialImportViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89FF815F8ABC9004D7FEC /* CredentialImportViewController.m */; };
+		01F89FFB15F8ABCF004D7FEC /* CredentialImportViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01F89FF915F8ABCB004D7FEC /* CredentialImportViewController.xib */; };
+		01F89FFD15F8B733004D7FEC /* AuthenticationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01F89FFC15F8B730004D7FEC /* AuthenticationViewController.xib */; };
 		01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01FF5A1815B2F32F00D6C318 /* TestActions.plist */; };
 		01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */; };
 		01FF5A2015B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1F15B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m */; };
@@ -307,9 +312,8 @@
 		017BD3D81599EA4200846200 /* runningProcess.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = runningProcess.png; sourceTree = "<group>"; };
 		017C0F8C15824ADF00B06785 /* Dummy_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = Dummy_iPhone.xib; sourceTree = "<group>"; };
 		017E724215A493440004210D /* BaseUOperateModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BaseUOperateModel.h; sourceTree = "<group>"; };
-		01839E3515DBA1B600753A95 /* LogInViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LogInViewController.h; sourceTree = "<group>"; };
-		01839E3615DBA1B600753A95 /* LogInViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LogInViewController.m; sourceTree = "<group>"; };
-		01839E3715DBA1B600753A95 /* LogInViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LogInViewController.xib; sourceTree = "<group>"; };
+		01839E3515DBA1B600753A95 /* AuthenticationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AuthenticationViewController.h; sourceTree = "<group>"; };
+		01839E3615DBA1B600753A95 /* AuthenticationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AuthenticationViewController.m; sourceTree = "<group>"; };
 		018C424115E3D92500D620A8 /* ObjectMappings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ObjectMappings.h; sourceTree = "<group>"; };
 		018C424215E3D92500D620A8 /* ObjectMappings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ObjectMappings.m; sourceTree = "<group>"; };
 		01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsProcessStore.h; sourceTree = "<group>"; };
@@ -439,6 +443,16 @@
 		01F89FD315F77356004D7FEC /* RegistrationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegistrationViewController.h; sourceTree = "<group>"; };
 		01F89FD415F77357004D7FEC /* RegistrationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegistrationViewController.m; sourceTree = "<group>"; };
 		01F89FD515F77357004D7FEC /* RegistrationViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RegistrationViewController.xib; sourceTree = "<group>"; };
+		01F89FEA15F8998D004D7FEC /* ChallengeHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ChallengeHandler.h; sourceTree = "<group>"; };
+		01F89FEB15F8998D004D7FEC /* ChallengeHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ChallengeHandler.m; sourceTree = "<group>"; };
+		01F89FED15F8998D004D7FEC /* AuthenticationChallengeHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AuthenticationChallengeHandler.h; sourceTree = "<group>"; };
+		01F89FEE15F8998D004D7FEC /* AuthenticationChallengeHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AuthenticationChallengeHandler.m; sourceTree = "<group>"; };
+		01F89FEF15F8998D004D7FEC /* ClientIdentityChallengeHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClientIdentityChallengeHandler.h; sourceTree = "<group>"; };
+		01F89FF015F8998D004D7FEC /* ClientIdentityChallengeHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClientIdentityChallengeHandler.m; sourceTree = "<group>"; };
+		01F89FF715F8ABC7004D7FEC /* CredentialImportViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CredentialImportViewController.h; sourceTree = "<group>"; };
+		01F89FF815F8ABC9004D7FEC /* CredentialImportViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CredentialImportViewController.m; sourceTree = "<group>"; };
+		01F89FF915F8ABCB004D7FEC /* CredentialImportViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CredentialImportViewController.xib; sourceTree = "<group>"; };
+		01F89FFC15F8B730004D7FEC /* AuthenticationViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = AuthenticationViewController.xib; sourceTree = "<group>"; };
 		01FF5A1815B2F32F00D6C318 /* TestActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TestActions.plist; sourceTree = "<group>"; };
 		01FF5A1B15B401BF00D6C318 /* BaseFormFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseFormFieldCell.h; sourceTree = "<group>"; };
 		01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseFormFieldCell.m; sourceTree = "<group>"; };
@@ -836,6 +850,7 @@
 		01BBAABA156646EB007C0154 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				01F89FE915F898EA004D7FEC /* Network */,
 				01BBAABF156648D3007C0154 /* OperationsStore.h */,
 				01BBAAC0156648D3007C0154 /* OperationsStore.m */,
 				01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */,
@@ -1024,14 +1039,17 @@
 				01ED0B23156E36CD0066214D /* SettingsListViewController.m */,
 				010C1DFE1587A5DC00531DE2 /* PanelsMenuListViewController.h */,
 				010C1DFF1587A5DC00531DE2 /* PanelsMenuListViewController.m */,
-				01839E3515DBA1B600753A95 /* LogInViewController.h */,
-				01839E3615DBA1B600753A95 /* LogInViewController.m */,
-				01839E3715DBA1B600753A95 /* LogInViewController.xib */,
+				01839E3515DBA1B600753A95 /* AuthenticationViewController.h */,
+				01839E3615DBA1B600753A95 /* AuthenticationViewController.m */,
+				01F89FFC15F8B730004D7FEC /* AuthenticationViewController.xib */,
 				01B1852115DBAD5D0025CF1D /* StartViewController.h */,
 				01B1852215DBAD5D0025CF1D /* StartViewController.m */,
 				01F89FD315F77356004D7FEC /* RegistrationViewController.h */,
 				01F89FD415F77357004D7FEC /* RegistrationViewController.m */,
 				01F89FD515F77357004D7FEC /* RegistrationViewController.xib */,
+				01F89FF715F8ABC7004D7FEC /* CredentialImportViewController.h */,
+				01F89FF815F8ABC9004D7FEC /* CredentialImportViewController.m */,
+				01F89FF915F8ABCB004D7FEC /* CredentialImportViewController.xib */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -1043,6 +1061,27 @@
 				01F89F8A15F4F86C004D7FEC /* SecurityTests.m */,
 			);
 			name = Security;
+			sourceTree = "<group>";
+		};
+		01F89FE915F898EA004D7FEC /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				01F89FEA15F8998D004D7FEC /* ChallengeHandler.h */,
+				01F89FEB15F8998D004D7FEC /* ChallengeHandler.m */,
+				01F89FEC15F8998D004D7FEC /* ChallengeHandlers */,
+			);
+			name = Network;
+			sourceTree = "<group>";
+		};
+		01F89FEC15F8998D004D7FEC /* ChallengeHandlers */ = {
+			isa = PBXGroup;
+			children = (
+				01F89FED15F8998D004D7FEC /* AuthenticationChallengeHandler.h */,
+				01F89FEE15F8998D004D7FEC /* AuthenticationChallengeHandler.m */,
+				01F89FEF15F8998D004D7FEC /* ClientIdentityChallengeHandler.h */,
+				01F89FF015F8998D004D7FEC /* ClientIdentityChallengeHandler.m */,
+			);
+			path = ChallengeHandlers;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1236,10 +1275,11 @@
 				01AB951715C9188F001F7285 /* settings_toolbar.png in Resources */,
 				01AB951815C9188F001F7285 /* settings_toolbar@2x.png in Resources */,
 				01DE540E15D6782400F0D3CB /* Localizable.strings in Resources */,
-				01839E3915DBA1B600753A95 /* LogInViewController.xib in Resources */,
 				01687B2415EE787C004DFBFC /* client.p12 in Resources */,
 				01687B2715EE8662004DFBFC /* devdornCA.der in Resources */,
 				01F89FD715F77358004D7FEC /* RegistrationViewController.xib in Resources */,
+				01F89FFB15F8ABCF004D7FEC /* CredentialImportViewController.xib in Resources */,
+				01F89FFD15F8B733004D7FEC /* AuthenticationViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1369,12 +1409,16 @@
 				01AB951115C84649001F7285 /* ServerMenuListViewController.m in Sources */,
 				01AB951415C846CA001F7285 /* ServerListViewController.m in Sources */,
 				010E71A115CA68F2003FD6A7 /* EmptyPanelViewController.m in Sources */,
-				01839E3815DBA1B600753A95 /* LogInViewController.m in Sources */,
+				01839E3815DBA1B600753A95 /* AuthenticationViewController.m in Sources */,
 				01B1852315DBAD5D0025CF1D /* StartViewController.m in Sources */,
 				018C424315E3D92500D620A8 /* ObjectMappings.m in Sources */,
 				01687AEE15E7CC6C004DFBFC /* Session.m in Sources */,
 				01687AF115EBB9EF004DFBFC /* Credentials.m in Sources */,
 				01F89FD615F77358004D7FEC /* RegistrationViewController.m in Sources */,
+				01F89FF315F8998D004D7FEC /* ChallengeHandler.m in Sources */,
+				01F89FF415F8998D004D7FEC /* AuthenticationChallengeHandler.m in Sources */,
+				01F89FF515F8998D004D7FEC /* ClientIdentityChallengeHandler.m in Sources */,
+				01F89FFA15F8ABCF004D7FEC /* CredentialImportViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

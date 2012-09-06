@@ -121,9 +121,9 @@
 }
 
 
-// ONLY ON SIMULATOR!
-// We want to check Servertrust be OS! But we could not import cvertificates in Simulator
 #if TARGET_IPHONE_SIMULATOR
+//############# ONLY IN XCODE SIMULATOR! ##############
+// We want to check Servertrust be OS! But we could not import cvertificates in Simulator
 - (void)connection:(NSURLConnection *) connection didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge {
     XLog(@"Authentication challenge with host: %@", challenge.protectionSpace.host);
     if([challenge previousFailureCount] == 0) {
@@ -138,13 +138,14 @@
 }
 
 - (BOOL)connection:(NSURLConnection *)connection canAuthenticateAgainstProtectionSpace:(NSURLProtectionSpace *)protectionSpace{
-    BOOL result;
+    BOOL result = NO;
     XLog(@"canAuthenticateAgainstProtectionSpace: %@", protectionSpace.authenticationMethod);
     if ([protectionSpace authenticationMethod] == NSURLAuthenticationMethodServerTrust) {
         result= YES;
     }
     return result;
 }
+//###########################
 #endif
 
 - (void)connectionDidFinishLoading:(NSURLConnection *)connection  {
@@ -162,15 +163,18 @@
     // TODO: check, if result is the actual certificate data or an JSON error (e.g. wrong startcode!)
 }
 
+- (void)updateStatus:(NSString *)statusString {
+    self.statusTextView.text = statusString;
+    XLog(@"status: %@", statusString);
+}
+
 - (void)viewDidUnload {
+    [super viewDidUnload];
+    
     self.serverUrlTextField = nil;
     self.startCodeTextField = nil;
-    self.registrationButton = nil;
+    self.statusTextView = nil;
     self.delegate = nil;
-    
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
