@@ -10,21 +10,30 @@
 #import "UIColor+Hex.h"
 
 @implementation ServerMenuCell
-@synthesize backgroundImageView;
 
-- (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
-    self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
+- (id)initWithCoder:(NSCoder *)coder {
+    self = [super initWithCoder:coder];
     if (self) {
-        // Initialization code
+        self.backgroundView = [[UIView alloc] initWithFrame:self.frame];
+        self.backgroundView.backgroundColor = [UIColor clearColor];
     }
     return self;
 }
 
 - (void)willTransitionToState:(UITableViewCellStateMask)state {
     [super willTransitionToState:state];
-    if ((state & UITableViewCellStateShowingDeleteConfirmationMask) == UITableViewCellStateShowingDeleteConfirmationMask) {
+    if (
+        ((state & UITableViewCellStateShowingEditControlMask)
+        == UITableViewCellStateShowingEditControlMask)
+
+        ||
+        
+        (state & UITableViewCellStateShowingDeleteConfirmationMask)
+        == UITableViewCellStateShowingDeleteConfirmationMask)
+        
+    {
         self.statusImageView.hidden = YES;
-    } else if ((state & UITableViewCellStateDefaultMask) == UITableViewCellStateDefaultMask) {
+    } else {
         self.statusImageView.hidden = NO;
     }
 }
