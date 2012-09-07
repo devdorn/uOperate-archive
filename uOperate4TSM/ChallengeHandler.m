@@ -286,6 +286,7 @@ static NSMutableDictionary * sAuthenticationMethodToHandlerClassArray;
 {
     assert([NSThread isMainThread]);
     assert( ! self.running );
+        
     if (self.credential == nil) {
         [[self.challenge sender] cancelAuthenticationChallenge:self.challenge];
     } else if (self.credential == [ChallengeHandler noCredential]) {

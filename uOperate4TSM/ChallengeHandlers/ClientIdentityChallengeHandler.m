@@ -4,6 +4,7 @@
     Contains:   Handles HTTPS client identity challenges.
 
     Written by: DTS
+    Changed by: UrwTec GmbH
 
     Copyright:  Copyright (c) 2011 Apple Inc. All Rights Reserved.
 
@@ -57,8 +58,6 @@
 
 @interface ClientIdentityChallengeHandler ()
 
-@property (nonatomic, strong, readwrite) UIAlertView *alertView;
-
 @end
 
 @implementation ClientIdentityChallengeHandler
@@ -70,14 +69,8 @@
     [ChallengeHandler registerHandlerClass:[self class] forAuthenticationMethod:NSURLAuthenticationMethodClientCertificate];
 }
 
-- (void)dealloc
-{
-    assert(self.alertView == nil);
-}
 
 #pragma mark * View management
-
-@synthesize alertView      = _alertView;
 
 - (void)_clientIdentityResolvedWithIdentity:(SecIdentityRef)identity
     // Some common code that's called in a variety of places to finally 
@@ -123,19 +116,7 @@
     switch (identityCount) {
         case 0: {
             // If there are no available identities, we just fail.
-            
-            assert(self.alertView == nil);
-            self.alertView = [[UIAlertView alloc] initWithTitle:@"THIS WEBSITE REQUIRES AN IDENTITY" 
-                message:@"THE REQUIRED IDENTITY IS NOT INSTALLED."
-                delegate:self 
-                cancelButtonTitle:@"DISMISS" 
-                otherButtonTitles:nil
-            ];
-            assert(self.alertView != nil);
-
-            [self.alertView show];
-
-            // continues in -alertView:clickedButtonAtIndex:
+            [self _clientIdentityResolvedWithIdentity:NULL];
         } break;
         case 1: {
             SecIdentityRef              identity;
@@ -153,8 +134,6 @@
 - (void)tearDownView
 // Hides the authentication user interface.
 {
-    assert((self.alertView == nil) );
-    
     // Tear down the view controller if it's up.
     
 //    if (self.viewController != nil) {
@@ -166,26 +145,6 @@
 //        self.viewController = nil;
 //    }
     
-    // Tear down our alert view if it's up.
-    
-    if (self.alertView != nil) {
-        self.alertView.delegate = nil;  // Just in case we get hit by the same sort of problem
-        // that we saw in the view controller case, as described
-        // in -[AuthenticationChallengeHandler _tearDownView].
-        [self.alertView dismissWithClickedButtonIndex:self.alertView.cancelButtonIndex animated:NO];
-        self.alertView = nil;
-    }
-}
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
-    // An alert view delegate callback that's called when the alert is dismissed.  
-    // As we only use the alert view to display errors, we also respond to this 
-    // by failing (calling -_clientIdentityResolvedWithIdentity: with nil).
-{
-    #pragma unused(alertView)
-    #pragma unused(buttonIndex)
-    assert(alertView == self.alertView);
-    assert(buttonIndex == 0);
-    [self _clientIdentityResolvedWithIdentity:NULL];
 }
 
 #pragma mark * Override points

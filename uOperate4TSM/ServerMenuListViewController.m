@@ -33,6 +33,11 @@
     if (self) {
         self.title = @"TSM Server";
         [[self tableView] setRowHeight:OperationItemCellHeight];
+        
+        UIImage *bgImage = [UIImage imageNamed:@"rack"];
+        UIImageView *imageView = [[UIImageView alloc] initWithImage:bgImage];
+        self.tableView.backgroundView = imageView;
+        
     }
     return self;
 }
