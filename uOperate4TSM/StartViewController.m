@@ -29,18 +29,18 @@
     [super viewDidAppear:animated];
 
     // DUMMY!!!
-    // [self didFinishedStartSequence];
+    [self didFinishedStartSequence];
     
     //[[CredentialStore sharedStore] resetCredentials];
     
     // TODO: check registration
     // for now, we only set a flag
-    BOOL registered = [[SettingsStoreUserDefaults sharedStore] boolForKey:@"uOperateRegistered"];
-    if(!registered) {
-        [self checkRegistration];
-    } else {
-        [self didFinishedStartSequence];
-    }
+//    BOOL registered = [[SettingsStoreUserDefaults sharedStore] boolForKey:@"uOperateRegistered"];
+//    if(!registered) {
+//        [self checkRegistration];
+//    } else {
+//        [self didFinishedStartSequence];
+//    }
     
     // TODO: check authentication
     // [self checkAuthentication];

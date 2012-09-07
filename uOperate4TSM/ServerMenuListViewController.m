@@ -9,7 +9,7 @@
 #import "ServerMenuListViewController.h"
 #import "OperationsStore.h"
 #import "Server.h"
-#import "OperationItemCell.h"
+#import "ServerMenuCell.h"
 
 #import "OperationsMenu.h"
 #import "OperationsPanelViewController.h"
@@ -22,7 +22,7 @@
 #import "ServerListViewController.h"
 #import "EmptyPanelViewController.h"
 
-#define CellIdentifier @"OperationItemCell"
+#define CellIdentifier @"ServerMenuCell"
 #define kLastServerName @"LastServerName"
 #define kLastPanelIndex @"LastPanelIndex"
 
@@ -32,12 +32,11 @@
     self = [super initWithStyle:style];
     if (self) {
         self.title = @"TSM Server";
-        [[self tableView] setRowHeight:OperationItemCellHeight];
+        [[self tableView] setRowHeight:ServerMenuCellHeight];
         
         UIImage *bgImage = [UIImage imageNamed:@"rack"];
         UIImageView *imageView = [[UIImageView alloc] initWithImage:bgImage];
         self.tableView.backgroundView = imageView;
-        
     }
     return self;
 }
@@ -45,7 +44,7 @@
 - (void)viewDidLoad{
     [super viewDidLoad];
     
-    UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
+    UINib *nib = [UINib nibWithNibName:@"ServerMenuCell" bundle:nil];
     [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
     
     [self initToolbar];
@@ -398,19 +397,15 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    ServerMenuCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     // TODO: use this, if we want to edit a Server!
     //cell.accessoryType = UITableViewCellAccessoryDetailDisclosureButton;
     if (![self splitViewController]) {
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     }
     
-    [cell setHideInfoButton:YES];
-    [cell setHideProcessIndicatorButton:YES];
-    
     Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
-    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];
-    [[cell rightImageView] setImage:statusImage];
+    [[cell statusImageView] setImage:[self imageForServerStatus:server.status]];
     
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
@@ -424,6 +419,27 @@
     [[cell subline2Label] setText:[roleTexts componentsJoinedByString:@", "]];
     
     return cell;
+}
+
+- (UIImage *)imageForServerStatus:(ServerStatus)serverStatus {
+    UIImage *result;
+    switch (serverStatus) {
+        case ServerStatusOK:{
+            result = [UIImage imageNamed:@"server_status_icon_green"];
+            break;
+        }
+        case ServerStatusWarning:{
+            result = [UIImage imageNamed:@"server_status_icon_yellow"];
+            break;
+        }
+        case ServerStatusError:{
+            result = [UIImage imageNamed:@"server_status_icon_red"];
+            break;
+        }
+
+
+    }
+    return result;
 }
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
