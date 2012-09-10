@@ -371,11 +371,11 @@
             
             fprintf(stderr, "  %zd\n", (ssize_t) resultIndex);
             thisResult = (__bridge NSDictionary *) CFArrayGetValueAtIndex(result, resultIndex);
-            if ([self respondsToSelector:printSelector]) {
-                [self performSelector:printSelector withObject:[thisResult objectForKey:(__bridge NSString *)kSecValueRef] withObject:thisResult];
-            }
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
+            [self performSelector:printSelector withObject:[thisResult objectForKey:(__bridge NSString *)kSecValueRef] withObject:thisResult];
+#pragma clang diagnostic pop
         }
-        
         CFRelease(result);
     }
 }

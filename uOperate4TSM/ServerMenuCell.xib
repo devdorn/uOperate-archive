@@ -50,10 +50,6 @@
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIUserInteractionEnabled">NO</bool>
 								<string key="targetRuntimeIdentifier">IBIPadFramework</string>
-								<object class="NSCustomResource" key="IBUIImage">
-									<string key="NSClassName">NSImage</string>
-									<string key="NSResourceName">server_bg_dark@2x~ipad.png</string>
-								</object>
 							</object>
 							<object class="IBUIImageView" id="999686632">
 								<reference key="NSNextResponder" ref="196227529"/>
@@ -67,7 +63,7 @@
 								<string key="targetRuntimeIdentifier">IBIPadFramework</string>
 								<object class="NSCustomResource" key="IBUIImage">
 									<string key="NSClassName">NSImage</string>
-									<string key="NSResourceName">server_bg_structure_transparent@2x~ipad.png</string>
+									<string key="NSResourceName">server_menu_bg_structure_transparent@2x~ipad.png</string>
 								</object>
 							</object>
 							<object class="IBUIImageView" id="293606409">
@@ -80,10 +76,6 @@
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIUserInteractionEnabled">NO</bool>
 								<string key="targetRuntimeIdentifier">IBIPadFramework</string>
-								<object class="NSCustomResource" key="IBUIImage">
-									<string key="NSClassName">NSImage</string>
-									<string key="NSResourceName">server_status_icon_green@2x~ipad.png</string>
-								</object>
 							</object>
 							<object class="IBUILabel" id="539372665">
 								<reference key="NSNextResponder" ref="196227529"/>
@@ -386,11 +378,10 @@
 		</object>
 		<bool key="IBDocument.PluginDeclaredDependenciesTrackSystemTargetVersion">YES</bool>
 		<int key="IBDocument.defaultPropertyAccessControl">3</int>
-		<dictionary class="NSMutableDictionary" key="IBDocument.LastKnownImageSizes">
-			<string key="server_bg_dark@2x~ipad.png">{604, 142}</string>
-			<string key="server_bg_structure_transparent@2x~ipad.png">{604, 142}</string>
-			<string key="server_status_icon_green@2x~ipad.png">{100, 100}</string>
-		</dictionary>
+		<object class="NSMutableDictionary" key="IBDocument.LastKnownImageSizes">
+			<string key="NS.key.0">server_menu_bg_structure_transparent@2x~ipad.png</string>
+			<string key="NS.object.0">{604, 142}</string>
+		</object>
 		<string key="IBCocoaTouchPluginVersion">1498</string>
 	</data>
 </archive>

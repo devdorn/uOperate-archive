@@ -7,15 +7,28 @@
 //
 
 #import "ServerMenuCell.h"
-#import "UIColor+Hex.h"
 
 @implementation ServerMenuCell
+
++ (CGFloat)rowHeight {
+    return 73.0;
+}
+
++ (NSString *)cellIdentifier {
+    return @"ServerMenuCell";
+}
+
++ (NSString *)nibName {
+    return @"ServerMenuCell";
+}
+
 
 - (id)initWithCoder:(NSCoder *)coder {
     self = [super initWithCoder:coder];
     if (self) {
         self.backgroundView = [[UIView alloc] initWithFrame:self.frame];
         self.backgroundView.backgroundColor = [UIColor clearColor];
+        self.backgroundImageView.image = [[UTThemeManager sharedTheme] backgroundImageForServerMenuSelected:NO];
     }
     return self;
 }
@@ -39,23 +52,50 @@
 }
 
 - (void)setTextColorSelected:(BOOL)selected {
-    UIColor *textColor = (selected) ? [UIColor colorWithHex:0x2D3030] : [UIColor whiteColor];
-    
-    self.headlineLabel.textColor = textColor;
-    self.subline1Label.textColor = textColor;
-    self.subline2Label.textColor = textColor;
+    UIColor *textColor = [[UTThemeManager sharedTheme] textColorForServerMenuSelected:selected];
+    if (textColor) {
+        self.headlineLabel.textColor = textColor;
+        self.subline1Label.textColor = textColor;
+        self.subline2Label.textColor = textColor;
+    }
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {
     [super setSelected:selected animated:animated];
-    UIImage *backgroundImage;
-    if (selected) {
-        backgroundImage = [UIImage imageNamed:@"server_bg_bright"];
-    } else {
-        backgroundImage = [UIImage imageNamed:@"server_bg_dark"];
+    UIImage *bgImage = [[UTThemeManager sharedTheme] backgroundImageForServerMenuSelected:selected];
+
+    if (bgImage) {
+        self.backgroundImageView.image = bgImage;
     }
-    self.backgroundImageView.image = backgroundImage;
     [self setTextColorSelected:selected];
+}
+
+
+- (void)setStatusAppearanceForServerStatus:(ServerStatus) status {
+    self.statusImageView.image = [self imageForServerStatus:status];
+}
+
+- (UIImage *)imageForServerStatus:(ServerStatus)serverStatus {
+    UIImage *result;
+    switch (serverStatus) {
+            
+        case ServerStatusError:{
+            result = [UIImage imageNamed:@"server_menu_status_icon_red"];
+            break;
+        }
+            
+        case ServerStatusOK:{
+            result = [UIImage imageNamed:@"server_menu_status_icon_green"];
+            break;
+        }
+            
+        case ServerStatusWarning:{
+            result = [UIImage imageNamed:@"server_menu_status_icon_yellow"];
+            break;
+        }
+            
+    }
+    return result;
 }
 
 @end

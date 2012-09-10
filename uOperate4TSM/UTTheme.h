@@ -1,0 +1,49 @@
+//
+//  UTTheme.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 10.09.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+#import "UIColor+Hex.h"
+
+@protocol UTTheme <NSObject>
+
+- (UIColor *)mainColor;
+- (UIColor *)highlightColor;
+- (UIColor *)shadowColor;
+- (UIColor *)backgroundColor;
+
+- (UIColor *)baseTintColor;
+- (UIColor *)accentTintColor;
+
+- (CGSize)shadowOffset;
+
+- (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics;
+
+- (UIImage *)barButtonBackgroundForState:(UIControlState)state style:(UIBarButtonItemStyle)style barMetrics:(UIBarMetrics)barMetrics;
+
+- (UIImage *)backBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
+
+- (UIImage *)toolbarBackgroundForBarMetrics:(UIBarMetrics)metrics;
+
+- (UIImage *)tableBackground;
+
+- (UIColor *)textColorForServerMenuSelected:(BOOL)selected;
+
+- (UIImage *)backgroundImageForServerMenuSelected:(BOOL)selected;
+- (UIImageView *)backgroundImageViewForServerMenu;
+
+@end
+
+@interface UTThemeManager : NSObject
+
++ (id <UTTheme>)sharedTheme;
+
++ (void)customizeAppAppearance;
++ (void)customizeView:(UIView *)view;
++ (void)customizeTableView:(UITableView *)tableView;
+
+@end

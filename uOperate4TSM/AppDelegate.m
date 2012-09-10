@@ -10,6 +10,7 @@
 
 #import "ServerMenuListViewController.h"
 #import "EmptyPanelViewController.h"
+#import "UTTheme.h"
 
 #import <RestKit/RestKit.h>
 
@@ -21,7 +22,10 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
-    self.window.backgroundColor = [UIColor blackColor];
+
+    
+    // initialise theme manager and appearance proxies
+    [UTThemeManager customizeAppAppearance];
     
     // We need to know, if someone is tapping somewhere
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]

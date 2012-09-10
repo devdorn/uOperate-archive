@@ -7,8 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-
-#define ServerMenuCellHeight 73.0
+#import "Server.h"
 
 @interface ServerMenuCell : UITableViewCell
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
@@ -16,5 +15,11 @@
 @property (weak, nonatomic) IBOutlet UILabel *subline2Label;
 @property (weak, nonatomic) IBOutlet UIImageView *statusImageView;
 @property (weak, nonatomic) IBOutlet UIImageView *backgroundImageView;
+
++ (CGFloat)rowHeight;
++ (NSString *)cellIdentifier;
++ (NSString *)nibName;
+
+- (void)setStatusAppearanceForServerStatus:(ServerStatus)status;
 
 @end
