@@ -33,7 +33,7 @@
     //    XLog(@"tableFrame: %@ ", NSStringFromCGRect(tableFrame));
     
     self.contentView = [[UIScrollView alloc] initWithFrame:contentFrame];
-    self.contentView.backgroundColor = DEFAULT_VIEW_BACKGROUND_COLOR;
+    self.contentView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColor];
     
     [[self view] addSubview:self.contentView];
     
@@ -44,7 +44,7 @@
     //    XLog(@"sectionFrame: %@ ", NSStringFromCGRect(sectionFrame));
     
     self.sectionView = [[UIView alloc] initWithFrame:sectionFrame];
-    self.sectionView.backgroundColor = DEFAULT_VIEW_BACKGROUND_COLOR;
+    self.sectionView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColor];
     [[self view] addSubview:self.sectionView];
     
     CGFloat labelSpace = 10.0;
@@ -59,10 +59,10 @@
     self.sectionInfoTitleLabel = [[UILabel alloc] initWithFrame:sectionTitleFrame];
     
     self.sectionInfoTitleLabel.backgroundColor = [UIColor clearColor];
-    self.sectionInfoTitleLabel.textColor = DEFAULT_TABLE_SECTION_HEADER_TEXT_COLOR;
+    self.sectionInfoTitleLabel.textColor = [[UTThemeManager sharedTheme] tableSectionHeaderTextColor];
     self.sectionInfoTitleLabel.font = [UIFont boldSystemFontOfSize: 17];
-    self.sectionInfoTitleLabel.shadowColor = DEFAULT_TEXT_SHADOW_COLOR
-    self.sectionInfoTitleLabel.shadowOffset = DEFAULT_TEXT_SHADOW_OFFSET;
+    self.sectionInfoTitleLabel.shadowColor = [[UTThemeManager sharedTheme] shadowColor];
+    self.sectionInfoTitleLabel.shadowOffset = [[UTThemeManager sharedTheme] shadowOffset];
     
     [self.sectionView addSubview:self.sectionInfoTitleLabel];
     
@@ -80,7 +80,7 @@
     
     //    XLog(@"infoViewFrame: %@ ", NSStringFromCGRect(infoViewFrame));
     
-    self.sectionInfoView = [[RoundedRectView alloc] initWithFrame:infoViewFrame];
+    self.sectionInfoView = [[UIView alloc] initWithFrame:infoViewFrame];
     self.sectionInfoView.backgroundColor = INFO_SECTION_BACKGROUND_COLOR;
     [self.sectionView addSubview:self.sectionInfoView];
     

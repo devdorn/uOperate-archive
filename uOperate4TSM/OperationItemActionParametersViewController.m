@@ -139,6 +139,10 @@
 }
 
 #pragma mark - TableViewDelegate
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    return [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
+}
+
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *sectionTitle = [[[[self operationItemAction] visibleParameterGroups] objectAtIndex:section] title];
     if (section == 0) {
@@ -147,7 +151,7 @@
             [multibleTitels addObject:opItem.title];
         }
         
-        return [NSString stringWithFormat:@"%@%@", 
+        sectionTitle =  [NSString stringWithFormat:@"%@%@",
                 [multibleTitels componentsJoinedByString:@", "], 
                 (sectionTitle.length > 0)
                 ? [NSString stringWithFormat:@"\n%@", sectionTitle]  
@@ -198,7 +202,7 @@
 //        [cell.contentView addSubview:lineView];
         cell.detailTextLabel.textColor = [UIColor redColor];
     } else {
-        cell.detailTextLabel.textColor = DEFAULT_CELL_DETAIL_TEXT_COLOR;
+        cell.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellDetailLabelTextColor];
     }
     return cell;
 }

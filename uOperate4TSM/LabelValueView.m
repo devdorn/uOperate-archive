@@ -30,7 +30,7 @@
         for (KeyLabelValue *lv in labelAndValues) {
             UILabel *textLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
             [textLabel setText: [[lv label] stringByAppendingString:@": "]];
-            [textLabel setFont:[UIFont boldSystemFontOfSize:12.0f]];
+            [textLabel setFont:[[UTThemeManager sharedTheme]boldFontOfSize:12.0f]];
             [textLabel setTextColor:[UIColor blackColor]];
             [textLabel setBackgroundColor:[UIColor clearColor]];
             [textLabel setAdjustsFontSizeToFitWidth:NO];
@@ -45,7 +45,7 @@
             
             UILabel *valueLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
             [valueLabel setText:[Common convertToString:[lv value]]];
-            [valueLabel setFont:[UIFont systemFontOfSize:12.0f]];
+            [valueLabel setFont:[[UTThemeManager sharedTheme]fontOfSize:12.0f]];
             [textLabel setTextColor:[UIColor blackColor]];
             [valueLabel setBackgroundColor:[UIColor clearColor]];
             [valueLabel setAdjustsFontSizeToFitWidth:NO];

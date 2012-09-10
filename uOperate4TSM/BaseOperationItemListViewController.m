@@ -81,7 +81,7 @@
     [self setToolbarViewLabel: [[UILabel alloc] initWithFrame:CGRectMake(0, 0,[self toolbarView].frame.size.width, 
                                                                          [self toolbarView].frame.size.height)]];
     [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
-    [[self toolbarViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
+    [[self toolbarViewLabel] setFont:[[UTThemeManager sharedTheme]fontOfSize:14.0f]];
     [[self toolbarViewLabel] setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
     
     // Different colors for different colored toolbars (iPad / iPhone)
@@ -564,7 +564,7 @@
 
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:DEFAULT_SELECTED_CELL_LABEL_COLOR];
+	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelColor]];
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
@@ -594,7 +594,7 @@
     if (!cell) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
         cell.textLabel.textAlignment = UITextAlignmentCenter;
-        cell.textLabel.font = [UIFont systemFontOfSize:17.0f];
+        cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:17.0];
         cell.textLabel.textColor = [UIColor darkGrayColor];
         cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.emptyResultCell.textLabel.text"];
     }
@@ -683,7 +683,7 @@
     _lastRefreshLabel.backgroundColor = [UIColor clearColor];
     _lastRefreshLabel.textAlignment = UITextAlignmentRight;
     _lastRefreshLabel.textColor = [UIColor darkGrayColor];
-    _lastRefreshLabel.font = [UIFont systemFontOfSize:10.0f];
+    _lastRefreshLabel.font = [[UTThemeManager sharedTheme]fontOfSize:10.0];
     [_headerView addSubview:_lastRefreshLabel];
     
     self.tableView.tableHeaderView = _headerView;

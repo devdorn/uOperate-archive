@@ -178,7 +178,7 @@
 
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:DEFAULT_SELECTED_CELL_LABEL_COLOR];
+	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelColor]];
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
@@ -242,6 +242,10 @@
 }
 
 #pragma mark - TableView Delegates
+
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    return [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
+}
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     return [self titleForSectionHeader];

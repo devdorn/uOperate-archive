@@ -38,7 +38,7 @@
 
 - (void)layoutSubviews {
     [super layoutSubviews];
-    self.backgroundColor = DEFAULT_GROUPED_CELL_BACKGROUND_COLOR;
+    self.backgroundColor = [[UTThemeManager sharedTheme]groupedCellBackgroundColor];
     self.formatDescription.text = [Common localizedStringWithLocalisationPrefix:@"VolListTextFieldCell.formatDescription.text"];
 }
 

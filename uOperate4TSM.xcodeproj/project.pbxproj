@@ -51,7 +51,6 @@
 		017BD3D11599D7CC00846200 /* OperationItemActionsLogViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */; };
 		017BD3D51599D9B400846200 /* OperationItemActionsLogCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */; };
 		017BD3D71599D9D700846200 /* OperationItemActionsLogCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */; };
-		017C0F8D15824ADF00B06785 /* Dummy_iPhone.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017C0F8C15824ADF00B06785 /* Dummy_iPhone.xib */; };
 		01839E3815DBA1B600753A95 /* AuthenticationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01839E3615DBA1B600753A95 /* AuthenticationViewController.m */; };
 		018C424315E3D92500D620A8 /* ObjectMappings.m in Sources */ = {isa = PBXBuildFile; fileRef = 018C424215E3D92500D620A8 /* ObjectMappings.m */; };
 		01A27793159A0B8300A3E0F6 /* OperationsProcessStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */; };
@@ -252,7 +251,6 @@
 		0119243415A187D30007F253 /* BaseSettingsStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseSettingsStore.m; sourceTree = "<group>"; };
 		0119243615A1887E0007F253 /* SettingsStoreUserDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsStoreUserDefaults.h; sourceTree = "<group>"; };
 		0119243715A188800007F253 /* SettingsStoreUserDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsStoreUserDefaults.m; sourceTree = "<group>"; };
-		013327BB157BB736000B9C36 /* Dummy_iPad.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = Dummy_iPad.xib; sourceTree = "<group>"; };
 		013328071581E14D000B9C36 /* ServerMenuListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerMenuListViewController.h; sourceTree = "<group>"; };
 		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
 		0136C838156A49010085118A /* OperationsMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenu.h; sourceTree = "<group>"; };
@@ -300,7 +298,6 @@
 		017BD3D31599D9B400846200 /* OperationItemActionsLogCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionsLogCell.h; sourceTree = "<group>"; };
 		017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionsLogCell.m; sourceTree = "<group>"; };
 		017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = OperationItemActionsLogCell.xib; sourceTree = "<group>"; };
-		017C0F8C15824ADF00B06785 /* Dummy_iPhone.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = Dummy_iPhone.xib; sourceTree = "<group>"; };
 		017E724215A493440004210D /* BaseUOperateModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BaseUOperateModel.h; sourceTree = "<group>"; };
 		01839E3515DBA1B600753A95 /* AuthenticationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AuthenticationViewController.h; sourceTree = "<group>"; };
 		01839E3615DBA1B600753A95 /* AuthenticationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AuthenticationViewController.m; sourceTree = "<group>"; };
@@ -642,8 +639,6 @@
 		0136C89E156D1BBF0085118A /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				013327BB157BB736000B9C36 /* Dummy_iPad.xib */,
-				017C0F8C15824ADF00B06785 /* Dummy_iPhone.xib */,
 				01C3CA7B15790D8400100222 /* Layer */,
 				0136C89F156D1BC80085118A /* TableViewCells */,
 				01157E7115754DB300253664 /* LabelValueView.h */,
@@ -1293,7 +1288,6 @@
 			files = (
 				01BBAAAE156646BD007C0154 /* InfoPlist.strings in Resources */,
 				0136C85A156AB6A60085118A /* OperationsMenu.plist in Resources */,
-				017C0F8D15824ADF00B06785 /* Dummy_iPhone.xib in Resources */,
 				01A6E5B51588F0D5002FB79B /* OperationItemCell.xib in Resources */,
 				01B0EBB315935B8B001836C9 /* FormFieldCell.xib in Resources */,
 				017BD3D71599D9D700846200 /* OperationItemActionsLogCell.xib in Resources */,

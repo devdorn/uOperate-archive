@@ -15,7 +15,7 @@
 
 @property (nonatomic, strong) UIScrollView *contentView;
 @property (nonatomic, strong) UIView *sectionView;
-@property (nonatomic, strong) RoundedRectView *sectionInfoView;
+@property (nonatomic, strong) UIView *sectionInfoView;
 @property (nonatomic, strong) UILabel *sectionInfoTitleLabel;
 @property (nonatomic, strong) UITextView *sectionInfoTextView;
 

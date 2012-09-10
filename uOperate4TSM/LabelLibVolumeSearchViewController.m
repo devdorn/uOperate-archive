@@ -47,7 +47,7 @@
         footerTitelText = [Common localizedStringWithLocalisationPrefix:@"LabelLibVolumeSearchViewController.footerTitelText"];
     }
     
-    UIFont *labelFont = [UIFont systemFontOfSize:14.0f];
+    UIFont *labelFont = [[UTThemeManager sharedTheme]fontOfSize:14.0f];
     UILabel *footerLabel = [[UILabel alloc] initWithFrame:CGRectMake(leftMargin, 0, _footerView.frame.size.width - 2 * leftMargin, 50.0f)];
     footerLabel.backgroundColor = [UIColor clearColor];
     footerLabel.numberOfLines = 0;
@@ -56,8 +56,8 @@
     footerLabel.text = footerTitelText;
     footerLabel.textAlignment = UITextAlignmentCenter;
     footerLabel.textColor = [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0];
-    footerLabel.shadowColor = DEFAULT_TEXT_SHADOW_COLOR
-    footerLabel.shadowOffset = DEFAULT_TEXT_SHADOW_OFFSET
+    footerLabel.shadowColor = [[UTThemeManager sharedTheme] shadowColor];
+    footerLabel.shadowOffset = [[UTThemeManager sharedTheme] shadowOffset];
     [footerLabel sizeToFit];
     
     [_footerView addSubview:footerLabel];

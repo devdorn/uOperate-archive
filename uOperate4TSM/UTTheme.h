@@ -19,6 +19,14 @@
 - (UIColor *)baseTintColor;
 - (UIColor *)accentTintColor;
 
+- (UIColor *)tableSectionHeaderTextColor;
+- (UIColor *)groupedCellBackgroundColor;
+- (UIColor *)selectedCellLabelColor;
+- (UIColor *)cellDetailLabelTextColor;
+
+- (UIFont *)fontOfSize:(CGFloat)size;
+- (UIFont *)boldFontOfSize:(CGFloat)size;
+
 - (CGSize)shadowOffset;
 
 - (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics;
@@ -45,5 +53,6 @@
 + (void)customizeAppAppearance;
 + (void)customizeView:(UIView *)view;
 + (void)customizeTableView:(UITableView *)tableView;
++ (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel;
 
 @end

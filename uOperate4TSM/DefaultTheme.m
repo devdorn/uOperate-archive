@@ -19,11 +19,11 @@
 }
 
 - (UIColor *)shadowColor {
-    return nil;
+    return [UIColor whiteColor] /*[UIColor colorWithWhite:0.9f alpha:1.0f]*/;
 }
 
 - (UIColor *)backgroundColor {
-    return nil;
+    return [UIColor colorWithRed: 208.0f/255.0f green: 210.0f/255.0f blue: 216.0f/255.0f alpha:1.0f];
 }
 
 - (UIColor *)baseTintColor {
@@ -34,8 +34,39 @@
     return nil;
 }
 
+- (UIColor *)tableSectionHeaderTextColor {
+    return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0f];
+}
+
+- (UIColor *)groupedCellBackgroundColor {
+    return [UIColor colorWithRed: 247.0f/255.0f green: 247.0f/255.0f blue: 247.0f/255.0f alpha:1.0f];
+}
+
+- (UIColor *)selectedCellLabelColor {
+    return [UIColor colorWithRed:0.318f green:0.4f blue:0.569f alpha:1.0f];
+}
+
+- (UIColor *)cellDetailLabelTextColor {
+    return [UIColor colorWithRed:0.22f green:0.33f blue:0.53f alpha:1.0f];
+}
+
+- (UIFont *)fontOfSize:(CGFloat)size {
+    if (size == 0) {
+        size = [UIFont labelFontSize];
+    }
+    return [UIFont systemFontOfSize:size];
+}
+
+- (UIFont *)boldFontOfSize:(CGFloat)size {
+    if (size == 0) {
+        size = [UIFont labelFontSize];
+    }
+    return [UIFont boldSystemFontOfSize:size];
+}
+
+
 - (CGSize)shadowOffset {
-    return CGSizeZero;
+    return CGSizeMake(0.0f, 1.0f);
 }
 
 - (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics {
