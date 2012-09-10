@@ -23,6 +23,13 @@
 - (UIColor *)groupedCellBackgroundColor;
 - (UIColor *)selectedCellLabelColor;
 - (UIColor *)cellDetailLabelTextColor;
+- (UIColor *)cellLabelTextColor;
+- (UIColor *)cellBackgroundColor;
+- (UIColor *)alternateCellBackgroundColor;
+
+- (UIColor *)toolBarTextColor;
+
+- (UIFont *)toolBarFont;
 
 - (UIFont *)fontOfSize:(CGFloat)size;
 - (UIFont *)boldFontOfSize:(CGFloat)size;

@@ -65,7 +65,7 @@
 
 - (void)deselectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryNone];
-	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
+	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
 }
 
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 

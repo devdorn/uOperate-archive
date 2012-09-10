@@ -50,6 +50,19 @@
     return [UIColor colorWithRed:0.22f green:0.33f blue:0.53f alpha:1.0f];
 }
 
+- (UIColor *)cellLabelTextColor {
+    return [UIColor darkTextColor];
+}
+
+- (UIColor *)cellBackgroundColor {
+    return nil;
+}
+
+- (UIColor *)alternateCellBackgroundColor {
+    return [UIColor colorWithWhite:0.7 alpha:0.1];
+}
+
+
 - (UIFont *)fontOfSize:(CGFloat)size {
     if (size == 0) {
         size = [UIFont labelFontSize];
@@ -64,6 +77,13 @@
     return [UIFont boldSystemFontOfSize:size];
 }
 
+- (UIFont *)toolBarFont {
+    return [[UTThemeManager sharedTheme]fontOfSize:14.0f];
+}
+
+- (UIColor *)toolBarTextColor {
+    return (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor];
+}
 
 - (CGSize)shadowOffset {
     return CGSizeMake(0.0f, 1.0f);

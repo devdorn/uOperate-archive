@@ -60,7 +60,7 @@
     
     self.sectionInfoTitleLabel.backgroundColor = [UIColor clearColor];
     self.sectionInfoTitleLabel.textColor = [[UTThemeManager sharedTheme] tableSectionHeaderTextColor];
-    self.sectionInfoTitleLabel.font = [UIFont boldSystemFontOfSize: 17];
+    self.sectionInfoTitleLabel.font = [[UTThemeManager sharedTheme]boldFontOfSize:17.0f];
     self.sectionInfoTitleLabel.shadowColor = [[UTThemeManager sharedTheme] shadowColor];
     self.sectionInfoTitleLabel.shadowOffset = [[UTThemeManager sharedTheme] shadowOffset];
     
@@ -94,7 +94,7 @@
     self.sectionInfoTextView = [[UITextView alloc] initWithFrame:infoTextViewFrame];
     [self.sectionInfoView addSubview:self.sectionInfoTextView];
     self.sectionInfoTextView.textColor = [UIColor grayColor];
-    self.sectionInfoTextView.font = [UIFont systemFontOfSize:14.0];
+    self.sectionInfoTextView.font = [[UTThemeManager sharedTheme]fontOfSize:14.0f];
     self.sectionInfoTextView.backgroundColor = [UIColor clearColor];
     self.sectionInfoTextView.editable = NO;
 }

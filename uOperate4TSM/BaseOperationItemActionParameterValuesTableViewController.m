@@ -183,7 +183,7 @@
 
 - (void)deselectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryNone];
-	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
+	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
 }
 
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
@@ -213,8 +213,8 @@
     if (!cell) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
         cell.textLabel.textAlignment = UITextAlignmentCenter;
-        cell.textLabel.font = [UIFont systemFontOfSize:17.0f];
-        cell.textLabel.textColor = [UIColor darkGrayColor];
+        cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:17.0f];
+        cell.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
         cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesTableViewController.emptyResultCell.textLabel.text"];
     }
     return cell;

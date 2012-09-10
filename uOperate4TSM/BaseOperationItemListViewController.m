@@ -81,11 +81,11 @@
     [self setToolbarViewLabel: [[UILabel alloc] initWithFrame:CGRectMake(0, 0,[self toolbarView].frame.size.width, 
                                                                          [self toolbarView].frame.size.height)]];
     [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
-    [[self toolbarViewLabel] setFont:[[UTThemeManager sharedTheme]fontOfSize:14.0f]];
+    [[self toolbarViewLabel] setFont:[[UTThemeManager sharedTheme]toolBarFont]];
     [[self toolbarViewLabel] setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
     
     // Different colors for different colored toolbars (iPad / iPhone)
-    [[self toolbarViewLabel] setTextColor: (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor]];
+    [[self toolbarViewLabel] setTextColor: [[UTThemeManager sharedTheme]toolBarTextColor]];
     [[self toolbarView] addSubview:[self toolbarViewLabel]];
     
     UIBarButtonItem *spacer = [[UIBarButtonItem alloc] 
@@ -569,7 +569,7 @@
 
 - (void)deselectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryNone];
-	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
+	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
 }
 
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
@@ -595,7 +595,7 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
         cell.textLabel.textAlignment = UITextAlignmentCenter;
         cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:17.0];
-        cell.textLabel.textColor = [UIColor darkGrayColor];
+        cell.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
         cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.emptyResultCell.textLabel.text"];
     }
     return cell;
@@ -624,11 +624,9 @@
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.row % 2 == 0 && !self.noResults) {
-        UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
-        [cell setBackgroundColor:altCellColor];
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
     } 
 }
-
 
 #pragma mark - Misc
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
