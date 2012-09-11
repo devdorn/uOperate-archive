@@ -94,7 +94,7 @@
     
     Drive *drive = [[self sourceItems] objectAtIndex:[indexPath row]];
 
-    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [drive isOnline]]];
+    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:drive.isOnline];
     [[cell rightImageView] setImage:statusImage];
     
     // DUMMY!!

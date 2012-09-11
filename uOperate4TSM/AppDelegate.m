@@ -102,7 +102,8 @@
         if (Common.isIPad) {
             [self setDetailNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
             
-            NSArray *viewControllers = [NSArray arrayWithObjects:self.masterNavigationController, self.detailNavigationController, nil];
+            NSArray *viewControllers = [NSArray arrayWithObjects:self.masterNavigationController,
+                                        self.detailNavigationController, nil];
             UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
             [splitViewController setViewControllers:viewControllers];
             

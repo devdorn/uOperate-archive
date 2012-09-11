@@ -116,7 +116,7 @@
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.processItemTitle, logEntry.processDescription];
     cell.contentTextView.text = logEntry.processStatusText;
     
-    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", logEntry.processStatus]];
+    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:logEntry.processStatus];
     [cell.statusImageView setImage:statusImage];
     if (logEntry.processStatus == ProcessStatusWaiting) {
         cell.replyButton.hidden = NO;

@@ -31,7 +31,7 @@
     self = [super initWithStyle:style];
     if (self) {
         self.title = @"TSM Server";
-        [[self tableView] setRowHeight:ServerMenuCell.rowHeight];
+        self.tableView.rowHeight = ServerMenuCell.rowHeight;
         self.tableView.backgroundView = [[UTThemeManager sharedTheme] backgroundImageViewForServerMenu];
     }
     return self;
@@ -88,7 +88,8 @@
 
 - (void)initToolbar {
     UIBarButtonItem *settingsButton = [[UIBarButtonItem alloc] 
-                                       initWithImage:[UIImage imageNamed:@"settings_toolbar.png"] style:UIBarButtonItemStylePlain
+                                       initWithImage:[[UTThemeManager sharedTheme]toolbarSettingsImage]
+                                       style:UIBarButtonItemStylePlain
                                        target:self 
                                        action:@selector(showSettings:)];
     [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];

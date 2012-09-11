@@ -72,30 +72,7 @@
 
 
 - (void)setStatusAppearanceForServerStatus:(ServerStatus) status {
-    self.statusImageView.image = [self imageForServerStatus:status];
-}
-
-- (UIImage *)imageForServerStatus:(ServerStatus)serverStatus {
-    UIImage *result;
-    switch (serverStatus) {
-            
-        case ServerStatusError:{
-            result = [UIImage imageNamed:@"server_menu_status_icon_red"];
-            break;
-        }
-            
-        case ServerStatusOK:{
-            result = [UIImage imageNamed:@"server_menu_status_icon_green"];
-            break;
-        }
-            
-        case ServerStatusWarning:{
-            result = [UIImage imageNamed:@"server_menu_status_icon_yellow"];
-            break;
-        }
-            
-    }
-    return result;
+    self.statusImageView.image = [[UTThemeManager sharedTheme]serverStatusImageForStatus:status];
 }
 
 @end

@@ -116,7 +116,7 @@
     [cell setHideProcessIndicatorButton:YES];
     
     Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
-    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];
+    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:server.status];
     [[cell rightImageView] setImage:statusImage];
     
     [[cell headlineLabel] setText:[server title]];

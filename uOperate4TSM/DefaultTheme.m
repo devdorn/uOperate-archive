@@ -186,14 +186,26 @@
 
 - (UIImage *)sortImageForDirection:(SortDirection)sortDirection {
     if (sortDirection == SortDirectionAscending) {
-        return [UIImage imageNamed:@"up.png"];
+        return [UIImage imageNamed:@"up"];
     } else {
-        return [UIImage imageNamed:@"down.png"];
+        return [UIImage imageNamed:@"down"];
     }
 }
 
 - (UIImageView *)backgroundImageViewForServerMenu {
     return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"rack"]];
+}
+
+- (UIImage *)statusImageForStatus:(NSUInteger)status {
+    return [UIImage imageNamed:[NSString stringWithFormat:@"status_icon_%d", status]];
+}
+
+- (UIImage *)serverStatusImageForStatus:(NSUInteger)status {
+    return [UIImage imageNamed:[NSString stringWithFormat:@"server_menu_status_icon_%d", status]];
+}
+
+- (UIImage *)toolbarSettingsImage {
+    return [UIImage imageNamed:@"settings_toolbar"];
 }
 
 @end

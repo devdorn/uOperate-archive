@@ -70,6 +70,11 @@
 
 - (UIImage *)sortImageForDirection:(SortDirection)sortDirection;
 
+- (UIImage *)statusImageForStatus:(NSUInteger)status;
+- (UIImage *)serverStatusImageForStatus:(NSUInteger)status;
+
+- (UIImage *)toolbarSettingsImage;
+
 - (UIImageView *)backgroundImageViewForServerMenu;
 
 @end
