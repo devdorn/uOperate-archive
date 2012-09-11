@@ -33,8 +33,7 @@
 }
 
 - (void)refreshData {
-    
-    [[OperationsStore sharedStore] loadServersWithBlock:^(id data, NSError *error) {
+    [[OperationsStore sharedStore] loadServersWithIdentifier:self andBlock:^(id data, NSError *error) {
         if (!error) {
              self.sourceItems = data;
             [[self tableView] reloadData];
@@ -52,6 +51,10 @@
             [[self tableView] reloadData];
         }
     }];
+}
+
+- (void)cancelRequest {
+    [[OperationsStore sharedStore]cancelRequestWithIdentifier:self];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -96,6 +99,7 @@
 }
 
 - (void)cancel:(id)sender {
+    [self cancelRequest];
     [self endDialogWithBOOL:NO];
 }
 

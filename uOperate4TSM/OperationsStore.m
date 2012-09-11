@@ -30,21 +30,21 @@
     dispatch_once(&once, ^{
         operationalStore = [[super allocWithZone:NULL] init];
         [operationalStore initObjectMappings];
+        operationalStore.currentRequests = [[NSMutableDictionary alloc] init];
     });
     return operationalStore;
 }
 
 - (RKObjectManager *)objectManager {
     if (![RKObjectManager sharedManager]) {
-        // TODO: delete DEBUG code
         RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
-        //    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
-        
-        // BasUrl: get from Settings"
+//        RKLogSetAppLoggingLevel(RKLogLevelDebug);
+//        RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
+
+        // TODO: BasUrl: get from Settings / Lizense Information"
         NSURL *baseUrl = [NSURL URLWithString:BaseUrl];
         RKObjectManager *objectManager = [[RKObjectManager alloc] initWithBaseURL:[RKURL URLWithBaseURL:baseUrl]];
         objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
-
         return objectManager;
     } else {
         return [RKObjectManager sharedManager];
@@ -66,16 +66,27 @@
     [self.objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@""];
 }
 
-- (void)loadServersWithBlock:(void (^)(id data, NSError * error))block {
-    XLog();
-    [self loadObjectsAtResourcePath:@"/servers" usingBlock:block];
+- (void)cancelRequestWithIdentifier:(id)identifier {
+    RKRequest *request = [self.currentRequests objectForKey:[NSNumber numberWithUnsignedInt:[identifier hash]]];
+    [self.objectManager.requestQueue cancelRequest:request];
 }
 
+- (void)loadServersWithIdentifier:(id)identifier andBlock:(void (^)(id data, NSError * error))block {
+    XLog();
+    [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
+}
 
-- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath usingBlock:(void (^)(id data, NSError * error))block {
+- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withIdentifier:(id)identifier usingBlock:(void (^)(id data, NSError * error))block
+{
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
         self.currentChallenge = nil;
-        
+        NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[identifier hash]];
+
+        // we need to cancel requests, therfore we must be save them temporary
+        if (![self.currentRequests objectForKey:newIdentifier]) {
+            [self.currentRequests setObject:loader forKey:newIdentifier];
+        }
+
         loader.customAuthChallengeHandling = YES;
 //        loader.disableCertificateValidation = YES;
         
@@ -119,7 +130,8 @@
             
             assert(self.currentChallenge == nil);
             if ([challenge previousFailureCount] < 5) {
-                self.currentChallenge = [ChallengeHandler handlerForChallenge:challenge parentViewController:                [[[UIApplication sharedApplication] delegate] window].rootViewController];
+                self.currentChallenge = [ChallengeHandler handlerForChallenge:challenge parentViewController:
+                                         [[[UIApplication sharedApplication] delegate] window].rootViewController];
                 if (self.currentChallenge == nil) {
                     [[challenge sender] continueWithoutCredentialForAuthenticationChallenge:challenge];
                 } else {
@@ -132,6 +144,7 @@
         };
         
         loader.onDidLoadResponse = ^(RKResponse *response) {
+        [self.currentRequests removeObjectForKey:newIdentifier];
 //            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
 //            XLog(@"getting accesstoken : %@", authToken);
 //            
@@ -165,10 +178,14 @@
             if (!needsAuthentication) {
                 block(objects, nil);
             }
-            
+        };
+        
+        loader.onDidFailLoadWithError = ^(NSError *error) {
+            XLog(@"Error:%@", error);
         };
         
         loader.onDidFailWithError = ^(NSError *error) {
+            [self.currentRequests removeObjectForKey:newIdentifier];
             if (!needsAuthentication) {
                 block(nil, error);    
             }
