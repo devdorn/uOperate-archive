@@ -150,12 +150,12 @@
 #pragma mark -
 
 - (void)edit:(id)sender {
-    [self.tableView setEditing:YES animated:YES];
+    [self setEditing:YES animated:YES];
     [self.navigationItem setLeftBarButtonItem:self.doneButton animated:NO];
 }
 
 - (void)done:(id)sender {
-    [self.tableView setEditing:NO animated:YES];
+    [self setEditing:NO animated:YES];
     if (_dataChanged) {
         [self saveServerList];
         // TODO: if we use real network access to get the data, this must be solved in another way!
@@ -384,8 +384,13 @@
 }
 
 - (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath { 
-    return UITableViewCellEditingStyleDelete;
-}  
+    // disable swipe to delete, because we loose selection
+    // TODO: research, why we loose selection for swipe to delete!
+    if (self.isEditing) {
+        return UITableViewCellEditingStyleDelete;
+    }
+    return UITableViewCellEditingStyleNone;
+}
 
 - (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath {
     [self.sourceItems moveObjectFromIndex:[sourceIndexPath row]

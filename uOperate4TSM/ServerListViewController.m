@@ -116,8 +116,9 @@
     [cell setHideProcessIndicatorButton:YES];
     
     Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
-    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:server.status];
-    [[cell rightImageView] setImage:statusImage];
+// NO STATUS IMAGE FOR SERVER SELECT LIST (ask Herbert and Dominic ;))
+//    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:server.status];
+//    [[cell rightImageView] setImage:statusImage];
     
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
