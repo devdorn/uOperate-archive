@@ -152,6 +152,7 @@
 - (void)edit:(id)sender {
     [self setEditing:YES animated:YES];
     [self.navigationItem setLeftBarButtonItem:self.doneButton animated:NO];
+    [self.navigationItem setRightBarButtonItem:nil animated:YES];
 }
 
 - (void)done:(id)sender {
@@ -167,6 +168,7 @@
         [self setSavedServerAsSelectedItem];
     }
      [self.navigationItem setLeftBarButtonItem:self.editButton animated:NO];
+     [self.navigationItem setRightBarButtonItem:self.addButton animated:YES];
 }
 
 - (void)showSettings:(id)sender {
