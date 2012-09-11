@@ -17,6 +17,8 @@
 #import "CustomActionPopUpController.h"
 #import "SettingsStoreUserDefaults.h"
 
+#import "PopoverBackgroundView.h"
+
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
 @implementation BaseOperationItemListViewController
@@ -261,6 +263,7 @@
         }
 
         [self setInfoPopover:[[UIPopoverController alloc] initWithContentViewController:navController]];
+        [[self infoPopover] setPopoverBackgroundViewClass:[PopoverBackgroundView class]];
         [[self infoPopover] setDelegate:self];
         [[self infoPopover] setPopoverContentSize:CGSizeMake(viewController.view.frame.size.width, 
                                                              viewController.view.frame.size.height)];

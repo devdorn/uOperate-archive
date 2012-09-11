@@ -8,7 +8,6 @@
 
 #import "BasePanelViewController.h"
 #import "Server.h"
-#import "ServerMenuListViewController.h"
 
 @implementation BasePanelViewController
 @synthesize currentServer = _currentServer;
@@ -47,8 +46,4 @@
     // Called when the view is shown again in the split view, invalidating the button and popover controller.
     [self.navigationItem setLeftBarButtonItem:nil animated:YES];
 }
-
-//- (void)splitViewController:(UISplitViewController *)svc popoverController:(UIPopoverController *)pc willPresentViewController:(UIViewController *)aViewController {
-//}
-
 @end

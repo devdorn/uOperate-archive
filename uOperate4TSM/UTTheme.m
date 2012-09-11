@@ -52,6 +52,7 @@
     UISegmentedControl *segmentedNavDependendControlAppearance = [UISegmentedControl appearanceWhenContainedIn:[UINavigationBar class], nil];
     segmentedNavDependendControlAppearance.tintColor = nil;
     
+    
     // set base tint color for all controls
     UIColor *baseTintColor = [theme baseTintColor];
     if (baseTintColor) {
