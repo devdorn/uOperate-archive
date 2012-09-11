@@ -204,11 +204,10 @@
     }
     
     // TODO: better validation error display
-    
     if (valid) {
-        self.backgroundColor = [UIColor whiteColor];  
+        [textField showInputValidationVisualisationWithResult:valid];
     } else {
-        self.backgroundColor = [[UTThemeManager sharedTheme]validationErrorColor];
+        [textField hideInputValidationVisualisation];
     }
     
     return YES;
@@ -286,6 +285,7 @@
     [super awakeFromNib];
     
     self.volumesTextField.delegate = self;
+    self.volumesTextField.leftViewMode = UITextFieldViewModeAlways;
     
     // manual segment handling!!
     [self.segmentedControl removeAllSegments];
