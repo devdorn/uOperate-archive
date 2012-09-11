@@ -31,9 +31,9 @@
     }
     
     if (validationResult) {
-        self.leftView.backgroundColor = [UIColor greenColor];
+        self.leftView.backgroundColor = [[UTThemeManager sharedTheme]validationValidColor];
     } else {
-        self.leftView.backgroundColor = [UIColor redColor];       
+        self.leftView.backgroundColor = [[UTThemeManager sharedTheme]validationErrorColor];
     }
 }
 

@@ -20,14 +20,34 @@
 - (UIColor *)accentTintColor;
 
 - (UIColor *)tableSectionHeaderTextColor;
-- (UIColor *)groupedCellBackgroundColor;
+- (UIColor *)tableFooterTextColor;
 - (UIColor *)selectedCellLabelColor;
 - (UIColor *)cellDetailLabelTextColor;
 - (UIColor *)cellLabelTextColor;
 - (UIColor *)cellBackgroundColor;
 - (UIColor *)alternateCellBackgroundColor;
+- (UIColor *)groupedCellBackgroundColor;
+- (UIColor *)groupedCellAlternateBackgroundColor;
 
+- (UIColor *)refreshLabelTextColor;
 - (UIColor *)toolBarTextColor;
+
+- (UIColor *)informationViewBackgroundColor;
+- (UIColor *)informationViewTextColor;
+
+- (UIColor *)informationSectionBackgroundColor;
+- (UIColor *)informationSectionTextColor;
+
+- (UIColor *)validationValidColor;
+- (UIColor *)validationWarningColor;
+- (UIColor *)validationErrorColor;
+- (UIColor *)validColor;
+- (UIColor *)warningColor;
+- (UIColor *)errorColor;
+
+- (UIColor *)sortViewBackgroundColor;
+
+- (UIColor *)textColorForServerMenuSelected:(BOOL)selected;
 
 - (UIFont *)toolBarFont;
 
@@ -46,9 +66,10 @@
 
 - (UIImage *)tableBackground;
 
-- (UIColor *)textColorForServerMenuSelected:(BOOL)selected;
-
 - (UIImage *)backgroundImageForServerMenuSelected:(BOOL)selected;
+
+- (UIImage *)sortImageForDirection:(SortDirection)sortDirection;
+
 - (UIImageView *)backgroundImageViewForServerMenu;
 
 @end
@@ -61,5 +82,6 @@
 + (void)customizeView:(UIView *)view;
 + (void)customizeTableView:(UITableView *)tableView;
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel;
++ (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView;
 
 @end

@@ -36,7 +36,7 @@
 
     _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)];
     _scrollView.contentSize =  labelView.contentSize;
-    _scrollView.backgroundColor = [UIColor whiteColor];
+    _scrollView.backgroundColor = labelView.backgroundColor;
     _scrollView.contentInset = UIEdgeInsetsMake(0, 0, DEFAULT_MARGIN_BOTTOM, 0);
     [_scrollView addSubview:labelView];
     

@@ -20,7 +20,7 @@
     if (self) {
         // Custom initialization
         self.view.backgroundColor = [UIColor redColor];
-        self.title = @"Login";
+        self.title = @"Start!";
     }
     return self;
 }

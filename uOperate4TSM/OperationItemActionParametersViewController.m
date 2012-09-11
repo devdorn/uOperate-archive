@@ -195,12 +195,7 @@
     }
     
     if (!parameter.hasValidParameterValue) {
-//      TODO: optically better solution for invalid value!
-//        UIView *lineView = [[UIView alloc] initWithFrame:CGRectMake(0, 30.0, 10.0, 1)];
-//        lineView.backgroundColor = [UIColor redColor];
-//        lineView.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-//        [cell.contentView addSubview:lineView];
-        cell.detailTextLabel.textColor = [UIColor redColor];
+        cell.detailTextLabel.textColor = [[UTThemeManager sharedTheme]validationWarningColor];
     } else {
         cell.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellDetailLabelTextColor];
     }

@@ -22,6 +22,8 @@
 - (id)initWithOperationItem:(OperationItem *)operationItem {
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
+        self.tableView.backgroundView = [UTThemeManager backgroundViewForGroupedTableView:self.tableView];
+        
         self.currentLibrary = (Library*) operationItem;
         self.title = [Common localizedString:@"Library Volumes" withLocalisationPrefix:@"LibraryVolumeListViewController"];
         self.sortItems = [LibraryVolume entitySortColumnTitles];
@@ -312,9 +314,8 @@
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 1 && (indexPath.row % 2 != 0)) {
-        UIColor *altCellColor = [UIColor colorWithWhite:1.0 alpha:1.0];
-        [cell setBackgroundColor:altCellColor];
-    } else { 
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme]groupedCellAlternateBackgroundColor]];
+    } else {
         [cell setBackgroundColor:[[UTThemeManager sharedTheme]groupedCellBackgroundColor]];
     }
 }

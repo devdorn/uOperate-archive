@@ -55,7 +55,7 @@
     footerLabel.font = labelFont;
     footerLabel.text = footerTitelText;
     footerLabel.textAlignment = UITextAlignmentCenter;
-    footerLabel.textColor = [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0];
+    footerLabel.textColor = [[UTThemeManager sharedTheme]tableFooterTextColor];
     footerLabel.shadowColor = [[UTThemeManager sharedTheme] shadowColor];
     footerLabel.shadowOffset = [[UTThemeManager sharedTheme] shadowOffset];
     [footerLabel sizeToFit];

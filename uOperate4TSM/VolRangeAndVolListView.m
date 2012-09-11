@@ -208,7 +208,7 @@
     if (valid) {
         self.backgroundColor = [UIColor whiteColor];  
     } else {
-        self.backgroundColor = [UIColor redColor];
+        self.backgroundColor = [[UTThemeManager sharedTheme]validationErrorColor];
     }
     
     return YES;

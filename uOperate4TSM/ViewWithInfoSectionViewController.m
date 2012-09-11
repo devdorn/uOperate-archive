@@ -7,9 +7,6 @@
 //
 
 #import "ViewWithInfoSectionViewController.h"
-#import "RoundedRectView.h"
-
-#define INFO_SECTION_BACKGROUND_COLOR [UIColor colorWithRed: 224.0/255.0 green: 227.0/255.0 blue: 232.0/255.0 alpha:1.0];
 
 @implementation ViewWithInfoSectionViewController
 
@@ -81,7 +78,7 @@
     //    XLog(@"infoViewFrame: %@ ", NSStringFromCGRect(infoViewFrame));
     
     self.sectionInfoView = [[UIView alloc] initWithFrame:infoViewFrame];
-    self.sectionInfoView.backgroundColor = INFO_SECTION_BACKGROUND_COLOR;
+    self.sectionInfoView.backgroundColor = [[UTThemeManager sharedTheme]informationSectionBackgroundColor];
     [self.sectionView addSubview:self.sectionInfoView];
     
     
@@ -93,7 +90,7 @@
     
     self.sectionInfoTextView = [[UITextView alloc] initWithFrame:infoTextViewFrame];
     [self.sectionInfoView addSubview:self.sectionInfoTextView];
-    self.sectionInfoTextView.textColor = [UIColor grayColor];
+    self.sectionInfoTextView.textColor = [[UTThemeManager sharedTheme]informationSectionTextColor];
     self.sectionInfoTextView.font = [[UTThemeManager sharedTheme]fontOfSize:14.0f];
     self.sectionInfoTextView.backgroundColor = [UIColor clearColor];
     self.sectionInfoTextView.editable = NO;

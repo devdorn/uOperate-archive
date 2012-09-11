@@ -46,7 +46,12 @@
     }
     [navigationBarAppearance setTitleTextAttributes:titleTextAttributes];
 
+    UISegmentedControl *segmentedControlAppearance = [UISegmentedControl appearance];
+    segmentedControlAppearance.tintColor = [UIColor darkGrayColor];
 
+    UISegmentedControl *segmentedNavDependendControlAppearance = [UISegmentedControl appearanceWhenContainedIn:[UINavigationBar class], nil];
+    segmentedNavDependendControlAppearance.tintColor = nil;
+    
     // set base tint color for all controls
     UIColor *baseTintColor = [theme baseTintColor];
     if (baseTintColor) {
@@ -90,7 +95,8 @@
 }
 
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel  {
-	UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.frame.size.width, 40.0f)];
+	id <UTTheme> theme = [self sharedTheme];
+    UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.frame.size.width, 40.0f)];
 	tableView.sectionHeaderHeight = headerView.frame.size.height;
 
     CGFloat leftLabelmargin = 20.0f;
@@ -102,12 +108,12 @@
     CGSize labelSize = [sectionTitel sizeWithFont:labelFont];
     
 	UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(leftLabelmargin, 5.0f, labelSize.width, labelSize.height)];
-	label.text = sectionTitel; //[self tableView:tableView titleForHeaderInSection:section];
+	label.text = sectionTitel; 
 	label.font = labelFont;
-	label.shadowColor =  [[UTThemeManager sharedTheme] shadowColor];
-  	label.shadowOffset = [[UTThemeManager sharedTheme] shadowOffset];
+	label.shadowColor =  [theme shadowColor];
+  	label.shadowOffset = [theme shadowOffset];
 	label.backgroundColor = [UIColor clearColor];
-	label.textColor = [[UTThemeManager sharedTheme] tableSectionHeaderTextColor];
+	label.textColor = [theme tableSectionHeaderTextColor];
     label.numberOfLines = 0;
     [label sizeToFit];
     label.tag = 150471;
@@ -115,5 +121,12 @@
 	[headerView addSubview:label];
 	return headerView;
 }
+
++ (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView  {
+    UIView *backgroundView = [[UIView alloc] initWithFrame:tableView.frame];
+    backgroundView.backgroundColor = [UIColor whiteColor];
+	return backgroundView;
+}
+
 
 @end

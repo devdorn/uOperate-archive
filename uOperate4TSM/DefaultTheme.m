@@ -38,9 +38,10 @@
     return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0f];
 }
 
-- (UIColor *)groupedCellBackgroundColor {
-    return [UIColor colorWithRed: 247.0f/255.0f green: 247.0f/255.0f blue: 247.0f/255.0f alpha:1.0f];
+- (UIColor *)tableFooterTextColor {
+    return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0];
 }
+
 
 - (UIColor *)selectedCellLabelColor {
     return [UIColor colorWithRed:0.318f green:0.4f blue:0.569f alpha:1.0f];
@@ -62,6 +63,65 @@
     return [UIColor colorWithWhite:0.7 alpha:0.1];
 }
 
+- (UIColor *)groupedCellBackgroundColor {
+    return [UIColor colorWithRed: 247.0f/255.0f green: 247.0f/255.0f blue: 247.0f/255.0f alpha:1.0f];
+}
+
+- (UIColor *)groupedCellAlternateBackgroundColor {
+    return [UIColor colorWithWhite:1.0 alpha:1.0];
+}
+
+- (UIColor *)informationViewBackgroundColor {
+    return [UIColor whiteColor];
+}
+
+- (UIColor *)informationViewTextColor {
+    return [UIColor blackColor];
+}
+
+- (UIColor *)informationSectionBackgroundColor {
+    return [UIColor colorWithRed: 224.0/255.0 green: 227.0/255.0 blue: 232.0/255.0 alpha:1.0];
+}
+
+- (UIColor *)informationSectionTextColor {
+    return [UIColor grayColor];
+}
+
+- (UIColor *)refreshLabelTextColor {
+    return [UIColor darkGrayColor];
+}
+
+- (UIColor *)validationErrorColor {
+   return [UIColor redColor];
+}
+
+- (UIColor *)validationWarningColor {
+    return [UIColor blueColor];
+}
+
+- (UIColor *)validationValidColor {
+    return [UIColor greenColor];
+}
+
+- (UIColor *)errorColor {
+   return [UIColor redColor];
+}
+
+- (UIColor *)warningColor {
+    return [UIColor blueColor];
+}
+
+- (UIColor *)validColor {
+    return [UIColor greenColor];
+}
+
+- (UIColor *)textColorForServerMenuSelected:(BOOL)selected {
+    return (selected) ? [UIColor colorWithHex:0x2D3030] : [UIColor whiteColor];
+}
+
+- (UIColor *)sortViewBackgroundColor {
+    return [UIColor lightGrayColor];
+}
 
 - (UIFont *)fontOfSize:(CGFloat)size {
     if (size == 0) {
@@ -124,8 +184,12 @@
     return [UIImage imageNamed:name];
 }
 
-- (UIColor *)textColorForServerMenuSelected:(BOOL)selected {
-    return (selected) ? [UIColor colorWithHex:0x2D3030] : [UIColor whiteColor];
+- (UIImage *)sortImageForDirection:(SortDirection)sortDirection {
+    if (sortDirection == SortDirectionAscending) {
+        return [UIImage imageNamed:@"up.png"];
+    } else {
+        return [UIImage imageNamed:@"down.png"];
+    }
 }
 
 - (UIImageView *)backgroundImageViewForServerMenu {

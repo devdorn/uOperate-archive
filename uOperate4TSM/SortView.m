@@ -8,7 +8,6 @@
 #import "SortView.h"
 #import "BarBackgroundLayer.h"
 #import "UIView+Positioning.h"
-#import "UIColor+Hex.h"
 #import "KeyLabelValue.h"
 #import "SettingsStoreUserDefaults.h"
 
@@ -129,11 +128,9 @@
 }
 
 - (void)setSortImageWithDirection:(SortDirection)sortDirection {
-    if (sortDirection == SortDirectionAscending) {
-        [_segmentedControl setImage:[UIImage imageNamed:@"up.png"] forSegmentAtIndex:1];
-    } else {
-        [_segmentedControl setImage:[UIImage imageNamed:@"down.png"] forSegmentAtIndex:1];
-    }
+    [_segmentedControl setImage:
+     [[UTThemeManager sharedTheme]sortImageForDirection:sortDirection]
+              forSegmentAtIndex:1];
 }
 
 - (void)openSortPanel:(id)sender {
@@ -258,56 +255,24 @@
      }
 }
 
-- (void)setBackgroundLayer:(CALayer *)backgroundLayer {
-    CALayer * oldBackground = [[self.layer sublayers] objectAtIndex:0];
-    if (oldBackground) {
-        [self.layer replaceSublayer:oldBackground with:backgroundLayer];
-    } else {
-        [self.layer insertSublayer:backgroundLayer atIndex:0];
-    }
-}
-
 - (void)drawRect:(CGRect)rect {
-    // Background
-    CAGradientLayer *gradientLayer = [[CAGradientLayer alloc] init];
-    UIColor *darkColor = [UIColor colorWithHex:0x9F9F9F];
-    UIColor *lightColor = [UIColor colorWithHex:0xEFEFEF];
-    gradientLayer.frame = CGRectMake(0, 0, 1024, _maxFrame.size.height);
-    // TODO: USE IMAGE!!!
-    gradientLayer.colors = [NSArray arrayWithObjects:
-                            (id)[darkColor CGColor], 
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            nil];
-    [self setBackgroundLayer:gradientLayer];
-
+    self.backgroundColor = [[UTThemeManager sharedTheme]sortViewBackgroundColor];
+    
     // Sort Column Button Controls
     KeyLabelValue *firstItemText = [_sortItems objectAtIndex:_currenItemIndex];
     
     _segmentedControl = [[UISegmentedControl alloc] initWithItems:
                          [NSArray arrayWithObjects:firstItemText.label, 
-                          [UIImage imageNamed:@"up.png"], nil]];
+                          [[UTThemeManager sharedTheme]sortImageForDirection:SortDirectionAscending], nil]];
     [self setSortImageWithDirection:_currentSortDirection];
     
     [_segmentedControl addTarget:self action:@selector(changeSort:) forControlEvents:UIControlEventValueChanged];
     _segmentedControl.segmentedControlStyle = UISegmentedControlStyleBar;
-    _segmentedControl.tintColor = [UIColor darkGrayColor];
     [_segmentedControl setWidth:200.0f forSegmentAtIndex:0];
     [_segmentedControl setWidth:40.0f forSegmentAtIndex:1];
     
     [self addSubview:_segmentedControl];
     [_segmentedControl centerInSuperView];
-
 }
 
 - (void)dealloc {

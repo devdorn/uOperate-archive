@@ -40,8 +40,6 @@
 
 - (id)initWithFrame:(CGRect)frame;
 
-- (void)setBackgroundLayer:(CALayer *)backgroundLayer;
-
 - (void)setHidden:(BOOL)hidden animated:(BOOL)animated;
 
 - (void)adjustLayoutToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation;

@@ -660,9 +660,6 @@
 - (void)loadView {
     [super loadView];
     
-    // to make sure we always see BUGS!
-    [[self view] setBackgroundColor:[UIColor redColor]];
-    
     self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:_style];
     
     [[self tableView] setDelegate:self];
@@ -680,7 +677,7 @@
     _lastRefreshLabel.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
     _lastRefreshLabel.backgroundColor = [UIColor clearColor];
     _lastRefreshLabel.textAlignment = UITextAlignmentRight;
-    _lastRefreshLabel.textColor = [UIColor darkGrayColor];
+    _lastRefreshLabel.textColor = [[UTThemeManager sharedTheme] refreshLabelTextColor];
     _lastRefreshLabel.font = [[UTThemeManager sharedTheme]fontOfSize:10.0];
     [_headerView addSubview:_lastRefreshLabel];
     
