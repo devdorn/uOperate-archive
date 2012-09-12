@@ -73,7 +73,7 @@
     [self setActionButton:[[UIBarButtonItem alloc]
                            initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
                            target:self 
-                           action:@selector(chooseAction:)]];
+                           action:@selector(chooseAction:event:)]];
     
     [self enableActionButton:NO];
     
@@ -205,9 +205,10 @@
     return self.sourceItems.count == 0;
 }
 
-- (void)showActionLog:(id)sender event:(UIEvent*)event { 
+- (void)showActionLog:(id)sender event:(UIEvent*)event {
     // workarround, because we need a sender with "bounds", which BarButton doesn't have
-    [self showItemProcessesInfoForCurrentOperationItemType:[[event.allTouches anyObject] view]];
+    // [[event.allTouches anyObject] view]
+    [self showItemProcessesInfoForCurrentOperationItemType:sender];
 }
 
 - (void)toggleSortBar:(id)sender {
@@ -280,7 +281,7 @@
                                                              viewController.view.frame.size.height)];
         if (isBarbutton) {
             [[self infoPopover] presentPopoverFromBarButtonItem:sender
-                                       permittedArrowDirections:UIPopoverArrowDirectionDown
+                                       permittedArrowDirections:UIPopoverArrowDirectionAny
                                                        animated:YES];
 
         } else {
@@ -417,7 +418,7 @@
     [self presentViewController:navigationController animated:YES completion: nil];
 }
 
-- (void)chooseAction:(id)sender {
+- (void)chooseAction:(id)sender event:(UIEvent*)event {
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
     NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"];
@@ -439,6 +440,8 @@
             [self handleActionWithIndex:buttonIndex];
         };
         
+        // possible workarround, because we need a sender with "bounds", which BarButton doesn't have
+        // [[event.allTouches anyObject] view]
         [self presentPopoverControllerWithViewController:controller sender:sender];
     } else {
         if (_actionSheet && _actionSheet.isVisible) {

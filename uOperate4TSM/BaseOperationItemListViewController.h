@@ -60,7 +60,6 @@
 - (void)refreshData:(id)sender;
 - (void)refreshData;
 - (NSMutableArray *)fetchOperationItems;
-- (void)chooseAction:(id)sender;
 - (void)updateStatusBarItemStatistic;
 
 - (void)initToolBar;

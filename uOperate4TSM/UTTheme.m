@@ -33,18 +33,19 @@
     [toolbarAppearance setBackgroundImage:[theme toolbarBackgroundForBarMetrics:UIBarMetricsDefault] forToolbarPosition:UIToolbarPositionAny barMetrics:UIBarMetricsDefault];
     [toolbarAppearance setBackgroundImage:[theme toolbarBackgroundForBarMetrics:UIBarMetricsLandscapePhone] forToolbarPosition:UIToolbarPositionAny barMetrics:UIBarMetricsLandscapePhone];
     
-    NSMutableDictionary *titleTextAttributes = [[NSMutableDictionary alloc] init];
     UIColor *mainColor = [theme mainColor];
-    if (mainColor) {
-        [titleTextAttributes setObject:mainColor forKey:UITextAttributeTextColor];
-    }
-    UIColor *shadowColor = [theme shadowColor];
-    if (shadowColor) {
-        [titleTextAttributes setObject:shadowColor forKey:UITextAttributeTextShadowColor];
-        CGSize shadowOffset = [theme shadowOffset];
-        [titleTextAttributes setObject:[NSValue valueWithCGSize:shadowOffset] forKey:UITextAttributeTextShadowOffset];
-    }
-    [navigationBarAppearance setTitleTextAttributes:titleTextAttributes];
+    
+//    NSMutableDictionary *titleTextAttributes = [[NSMutableDictionary alloc] init];
+//    if (mainColor) {
+//        [titleTextAttributes setObject:mainColor forKey:UITextAttributeTextColor];
+//    }
+//    UIColor *shadowColor = [theme shadowColor];
+//    if (shadowColor) {
+//        [titleTextAttributes setObject:shadowColor forKey:UITextAttributeTextShadowColor];
+//        CGSize shadowOffset = [theme shadowOffset];
+//        [titleTextAttributes setObject:[NSValue valueWithCGSize:shadowOffset] forKey:UITextAttributeTextShadowOffset];
+//    }
+//    [navigationBarAppearance setTitleTextAttributes:titleTextAttributes];
 
     UISegmentedControl *segmentedControlAppearance = [UISegmentedControl appearance];
     segmentedControlAppearance.tintColor = [UIColor darkGrayColor];
