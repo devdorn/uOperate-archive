@@ -98,6 +98,9 @@
                                                                                      andOperationItems:operationItems];
 
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
+
+    // only enabled actions
+    result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
     return result;
 }
 

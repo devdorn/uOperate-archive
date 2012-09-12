@@ -26,6 +26,7 @@
 		0119242E159DE9330007F253 /* DriveActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119242D159DE9330007F253 /* DriveActions.plist */; };
 		0119243515A187D30007F253 /* BaseSettingsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243415A187D30007F253 /* BaseSettingsStore.m */; };
 		0119243815A188820007F253 /* SettingsStoreUserDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243715A188800007F253 /* SettingsStoreUserDefaults.m */; };
+		012AF7F81600BACD00A7D892 /* ButtonTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */; };
 		0136C837156A47B80085118A /* MenuGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C836156A47B80085118A /* MenuGroup.m */; };
 		0136C83A156A49010085118A /* OperationsMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C839156A49010085118A /* OperationsMenu.m */; };
 		0136C83F156A682D0085118A /* DriveListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C83E156A682D0085118A /* DriveListViewController.m */; };
@@ -251,6 +252,8 @@
 		0119243415A187D30007F253 /* BaseSettingsStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseSettingsStore.m; sourceTree = "<group>"; };
 		0119243615A1887E0007F253 /* SettingsStoreUserDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsStoreUserDefaults.h; sourceTree = "<group>"; };
 		0119243715A188800007F253 /* SettingsStoreUserDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsStoreUserDefaults.m; sourceTree = "<group>"; };
+		012AF7F61600BACD00A7D892 /* ButtonTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ButtonTableViewController.h; sourceTree = "<group>"; };
+		012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ButtonTableViewController.m; sourceTree = "<group>"; };
 		013328071581E14D000B9C36 /* ServerMenuListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerMenuListViewController.h; sourceTree = "<group>"; };
 		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
 		0136C838156A49010085118A /* OperationsMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenu.h; sourceTree = "<group>"; };
@@ -1063,6 +1066,8 @@
 				01F89FF715F8ABC7004D7FEC /* CredentialImportViewController.h */,
 				01F89FF815F8ABC9004D7FEC /* CredentialImportViewController.m */,
 				01F89FF915F8ABCB004D7FEC /* CredentialImportViewController.xib */,
+				012AF7F61600BACD00A7D892 /* ButtonTableViewController.h */,
+				012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -1480,6 +1485,7 @@
 				01C4CC2F15FDF6DA00D69F1D /* UTTheme.m in Sources */,
 				01C4CC3215FDFA6C00D69F1D /* DefaultTheme.m in Sources */,
 				0168541915FF5E49008ADAD6 /* PopoverBackgroundView.m in Sources */,
+				012AF7F81600BACD00A7D892 /* ButtonTableViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

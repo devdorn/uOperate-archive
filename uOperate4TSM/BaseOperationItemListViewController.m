@@ -17,6 +17,8 @@
 #import "CustomActionPopUpController.h"
 #import "SettingsStoreUserDefaults.h"
 
+#import "ButtonTableViewController.h"
+
 #import "PopoverBackgroundView.h"
 
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
@@ -255,22 +257,38 @@
     if (Common.isIPad) {
         // Make a rectangle that the frame of the button relative to 
         // our table view
+        BOOL isBarbutton = NO;
         CGRect rect;
         if ([sender respondsToSelector:@selector(bounds)]) {
            rect = [[self view] convertRect:[sender bounds] fromView:sender];
         } else {
-            return;
+            if ([sender isKindOfClass:[UIBarButtonItem class]]) {
+                isBarbutton = YES;
+            } else {
+                return;
+            }
         }
 
+        if (self.infoPopover && self.infoPopover.isPopoverVisible) {
+            [self.infoPopover dismissPopoverAnimated:YES];
+            return;
+        }
+        
         [self setInfoPopover:[[UIPopoverController alloc] initWithContentViewController:navController]];
         [[self infoPopover] setPopoverBackgroundViewClass:[PopoverBackgroundView class]];
-        [[self infoPopover] setDelegate:self];
         [[self infoPopover] setPopoverContentSize:CGSizeMake(viewController.view.frame.size.width, 
                                                              viewController.view.frame.size.height)];
-        [[self infoPopover] presentPopoverFromRect:rect 
-                                            inView:[self view] 
-                          permittedArrowDirections:UIPopoverArrowDirectionAny 
-                                          animated:YES];
+        if (isBarbutton) {
+            [[self infoPopover] presentPopoverFromBarButtonItem:sender
+                                       permittedArrowDirections:UIPopoverArrowDirectionDown
+                                                       animated:YES];
+
+        } else {
+            [[self infoPopover] presentPopoverFromRect:rect
+                                                inView:[self view] 
+                              permittedArrowDirections:UIPopoverArrowDirectionAny 
+                                              animated:YES];
+        }
     } else {
         [self presentViewController:navController animated:YES completion:NULL];
     }
@@ -337,48 +355,13 @@
     return [NSArray array];
 }
 
-#pragma mark - ActionSheetDelegate
+#pragma mark - Actions
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     // Identifier the actions
     if ([actionSheet tag] == ActionsDialogTagNumber) {
         if ([actionSheet cancelButtonIndex] != buttonIndex) {
-            
-            NSArray *operationItemActions = [self operationItemActionsForSelectedOperationItems];
-
-            self.currentOperationItemAction = [operationItemActions objectAtIndex:buttonIndex];
-            
-            NSString *title = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
-            if (self.currentOperationItemAction.isParameterless
-                && !self.currentOperationItemAction.customPopUpController) {
-                [self dialogOKCancelWithTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.1"],
-                                               title]];
-                return;
-            }
-            
-            UINavigationController *navigationController;
-
-            // if we have an custom popup controller configured in actions plist,
-            // it must be conforme the "CustomActionPopUpController" protocol,
-            // which needs an init method with OperationItem parameter
-            if (self.currentOperationItemAction.customPopUpController) {
-                Class myClass = NSClassFromString(self.currentOperationItemAction.customPopUpController);
-                id<CustomActionPopUpController> customController = [(id <CustomActionPopUpController>)[myClass alloc] initWithOperationItem:[self.currentOperationItemAction.operationItems objectAtIndex:0]];
-
-                navigationController = [[UINavigationController alloc]
-                                        initWithRootViewController:(UIViewController *)customController];
-            } else {
-                OperationItemActionParametersViewController *actionParametersController = [[OperationItemActionParametersViewController alloc] initWithOperationItemAction:self.currentOperationItemAction];
-                [actionParametersController setDelegate:self];
-                
-                navigationController = [[UINavigationController alloc]
-                                                                initWithRootViewController:actionParametersController];
-            }
-
-            [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
-            [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-            
-            [self presentViewController:navigationController animated:YES completion: nil];
+            [self handleActionWithIndex:buttonIndex];
         }
     } else if (buttonIndex == 0) { // OK!
         if (self.currentOperationItemAction) {
@@ -393,32 +376,94 @@
     }
 }
 
-- (void)chooseAction:(id)sender {
-    if (_actionSheet && _actionSheet.isVisible) {
-        [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
+- (void)handleActionWithIndex:(NSUInteger)index {
+    if (self.infoPopover && self.infoPopover.isPopoverVisible) {
+        [self.infoPopover dismissPopoverAnimated:YES];
+    }
+    
+    NSArray *operationItemActions = [self operationItemActionsForSelectedOperationItems];
+    self.currentOperationItemAction = [operationItemActions objectAtIndex:index];
+    
+    NSString *title = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
+    if (self.currentOperationItemAction.isParameterless
+        && !self.currentOperationItemAction.customPopUpController) {
+        [self dialogOKCancelWithTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.1"],
+                                       title]];
         return;
     }
+    
+    UINavigationController *navigationController;
+    
+    // if we have an custom popup controller configured in actions plist,
+    // it must be conforme the "CustomActionPopUpController" protocol,
+    // which needs an init method with OperationItem parameter
+    if (self.currentOperationItemAction.customPopUpController) {
+        Class myClass = NSClassFromString(self.currentOperationItemAction.customPopUpController);
+        id<CustomActionPopUpController> customController = [(id <CustomActionPopUpController>)[myClass alloc] initWithOperationItem:[self.currentOperationItemAction.operationItems objectAtIndex:0]];
+        
+        navigationController = [[UINavigationController alloc]
+                                initWithRootViewController:(UIViewController *)customController];
+    } else {
+        OperationItemActionParametersViewController *actionParametersController = [[OperationItemActionParametersViewController alloc] initWithOperationItemAction:self.currentOperationItemAction];
+        [actionParametersController setDelegate:self];
+        
+        navigationController = [[UINavigationController alloc]
+                                initWithRootViewController:actionParametersController];
+    }
+    
+    [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
+    [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+    
+    [self presentViewController:navigationController animated:YES completion: nil];
+}
 
-    _actionSheet = [[UIActionSheet alloc] initWithTitle:
-                    [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"]
-                                               delegate:self
-                                      cancelButtonTitle:nil
-                                 destructiveButtonTitle:nil
-                                      otherButtonTitles:nil];
-    [_actionSheet setTag:ActionsDialogTagNumber];
-    [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
-
+- (void)chooseAction:(id)sender {
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
+    NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
+    NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"];
+
     for (OperationItemAction *action in actions) {
         if (!action.isHidden) {
-            [_actionSheet addButtonWithTitle:[NSString stringWithFormat:action.title, self.selectedItems.count]];
+            [actionTitles addObject:[NSString stringWithFormat:action.title, self.selectedItems.count]];
         }
     }
+
+    if (Common.isIPad) {
+        ButtonTableViewController *controller = [[ButtonTableViewController alloc] initWithButtonTextList:actionTitles];
+        // TODO: calculate height of buttons!
+        CGFloat height = (actionTitles.count * 44.0f) + 35.0f; //margin?
+
+        controller.view.frame = CGRectMake(0, 0, 300.0f, height);
+        controller.title = title;
+        controller.onDidClickedButton = ^(ButtonTableViewController *buttonController, NSInteger buttonIndex) {
+            [self handleActionWithIndex:buttonIndex];
+        };
         
-    if ([_actionSheet numberOfButtons] > 0) {
-        [_actionSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.cancelButton.title"]];
-        [_actionSheet setCancelButtonIndex:[actions count]];
-        [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
+        [self presentPopoverControllerWithViewController:controller sender:sender];
+    } else {
+        if (_actionSheet && _actionSheet.isVisible) {
+            [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
+            return;
+        }
+        
+        _actionSheet = [[UIActionSheet alloc] initWithTitle:title
+                                                   delegate:self
+                                          cancelButtonTitle:nil
+                                     destructiveButtonTitle:nil
+                                          otherButtonTitles:nil];
+
+        [_actionSheet setTag:ActionsDialogTagNumber];
+        [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+        
+        for (NSString *actionTitle in actionTitles) {
+           [_actionSheet addButtonWithTitle:actionTitle];
+        }
+        
+        if ([_actionSheet numberOfButtons] > 0) {
+            [_actionSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.cancelButton.title"]];
+            [_actionSheet setCancelButtonIndex:[actions count]];
+            [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
+        }
     }
 }
 

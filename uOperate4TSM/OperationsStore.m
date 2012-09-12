@@ -41,7 +41,7 @@
 //        RKLogSetAppLoggingLevel(RKLogLevelDebug);
 //        RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
 
-        // TODO: BasUrl: get from Settings / Lizense Information"
+        // TODO: BaseUrl: get from Settings / Lizense Information"
         NSURL *baseUrl = [NSURL URLWithString:BaseUrl];
         RKObjectManager *objectManager = [[RKObjectManager alloc] initWithBaseURL:[RKURL URLWithBaseURL:baseUrl]];
         objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
