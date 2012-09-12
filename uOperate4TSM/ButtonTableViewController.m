@@ -24,6 +24,9 @@
     return self;
 }
 
+- (CGFloat)buttonHeight {
+    return 44.0f;
+}
 
 #pragma mark - Table view data source
 

@@ -432,7 +432,7 @@
     if (Common.isIPad) {
         ButtonTableViewController *controller = [[ButtonTableViewController alloc] initWithButtonTextList:actionTitles];
         // TODO: calculate height of buttons!
-        CGFloat height = (actionTitles.count * 44.0f) + 35.0f; //margin?
+        CGFloat height = (actionTitles.count * controller.buttonHeight) + 35.0f; //margin?
 
         controller.view.frame = CGRectMake(0, 0, 300.0f, height);
         controller.title = title;
