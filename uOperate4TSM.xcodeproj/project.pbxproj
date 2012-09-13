@@ -27,6 +27,7 @@
 		0119243515A187D30007F253 /* BaseSettingsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243415A187D30007F253 /* BaseSettingsStore.m */; };
 		0119243815A188820007F253 /* SettingsStoreUserDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243715A188800007F253 /* SettingsStoreUserDefaults.m */; };
 		012AF7F81600BACD00A7D892 /* ButtonTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */; };
+		012AF7FA1601CC9200A7D892 /* popover_arrow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7F91601CC9200A7D892 /* popover_arrow@2x.png */; };
 		0136C837156A47B80085118A /* MenuGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C836156A47B80085118A /* MenuGroup.m */; };
 		0136C83A156A49010085118A /* OperationsMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C839156A49010085118A /* OperationsMenu.m */; };
 		0136C83F156A682D0085118A /* DriveListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C83E156A682D0085118A /* DriveListViewController.m */; };
@@ -44,8 +45,7 @@
 		013B9283158F64E900F43568 /* OperationItemActionParameterValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */; };
 		013B9286158F68B000F43568 /* OperationItemActionLogEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */; };
 		0166BFCF15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */; };
-		0168541515FF5DD8008ADAD6 /* popover_arrow.png in Resources */ = {isa = PBXBuildFile; fileRef = 0168541315FF5DD8008ADAD6 /* popover_arrow.png */; };
-		0168541615FF5DD8008ADAD6 /* popover_border.png in Resources */ = {isa = PBXBuildFile; fileRef = 0168541415FF5DD8008ADAD6 /* popover_border.png */; };
+		0168541615FF5DD8008ADAD6 /* popover_border@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0168541415FF5DD8008ADAD6 /* popover_border@2x.png */; };
 		0168541915FF5E49008ADAD6 /* PopoverBackgroundView.m in Sources */ = {isa = PBXBuildFile; fileRef = 0168541815FF5E48008ADAD6 /* PopoverBackgroundView.m */; };
 		01687AEE15E7CC6C004DFBFC /* Session.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AED15E7CC6C004DFBFC /* Session.m */; };
 		01687AF115EBB9EF004DFBFC /* CredentialStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AF015EBB9EF004DFBFC /* CredentialStore.m */; };
@@ -254,6 +254,7 @@
 		0119243715A188800007F253 /* SettingsStoreUserDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsStoreUserDefaults.m; sourceTree = "<group>"; };
 		012AF7F61600BACD00A7D892 /* ButtonTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ButtonTableViewController.h; sourceTree = "<group>"; };
 		012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ButtonTableViewController.m; sourceTree = "<group>"; };
+		012AF7F91601CC9200A7D892 /* popover_arrow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "popover_arrow@2x.png"; sourceTree = "<group>"; };
 		013328071581E14D000B9C36 /* ServerMenuListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerMenuListViewController.h; sourceTree = "<group>"; };
 		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
 		0136C838156A49010085118A /* OperationsMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenu.h; sourceTree = "<group>"; };
@@ -288,8 +289,7 @@
 		013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionLogEntry.m; sourceTree = "<group>"; };
 		0166BFCD15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CheckOutLibVolumeVolumeNameViewController.h; sourceTree = "<group>"; };
 		0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CheckOutLibVolumeVolumeNameViewController.m; sourceTree = "<group>"; };
-		0168541315FF5DD8008ADAD6 /* popover_arrow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = popover_arrow.png; sourceTree = "<group>"; };
-		0168541415FF5DD8008ADAD6 /* popover_border.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = popover_border.png; sourceTree = "<group>"; };
+		0168541415FF5DD8008ADAD6 /* popover_border@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "popover_border@2x.png"; sourceTree = "<group>"; };
 		0168541715FF5E48008ADAD6 /* PopoverBackgroundView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverBackgroundView.h; sourceTree = "<group>"; };
 		0168541815FF5E48008ADAD6 /* PopoverBackgroundView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PopoverBackgroundView.m; sourceTree = "<group>"; };
 		01687AEC15E7CC6C004DFBFC /* Session.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Session.h; sourceTree = "<group>"; };
@@ -984,8 +984,8 @@
 		01C4CC3C15FDFEC000D69F1D /* Default */ = {
 			isa = PBXGroup;
 			children = (
-				0168541315FF5DD8008ADAD6 /* popover_arrow.png */,
-				0168541415FF5DD8008ADAD6 /* popover_border.png */,
+				012AF7F91601CC9200A7D892 /* popover_arrow@2x.png */,
+				0168541415FF5DD8008ADAD6 /* popover_border@2x.png */,
 				01C4CC3D15FDFEC000D69F1D /* rack@2x~ipad.png */,
 				01C4CC3E15FDFEC000D69F1D /* server_menu_cell_bg_selected@2x.png */,
 				01C4CC3F15FDFEC000D69F1D /* server_menu_cell_bg@2x.png */,
@@ -1340,8 +1340,8 @@
 				01C4CC4815FDFEC000D69F1D /* server_menu_status_icon_1@2x.png in Resources */,
 				01C4CC4A15FDFEC000D69F1D /* server_menu_status_icon_2@2x.png in Resources */,
 				01C4CC4C15FE0A9900D69F1D /* server_menu_status_icon_0@2x.png in Resources */,
-				0168541515FF5DD8008ADAD6 /* popover_arrow.png in Resources */,
-				0168541615FF5DD8008ADAD6 /* popover_border.png in Resources */,
+				0168541615FF5DD8008ADAD6 /* popover_border@2x.png in Resources */,
+				012AF7FA1601CC9200A7D892 /* popover_arrow@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
