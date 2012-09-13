@@ -35,7 +35,9 @@
     
     UIColor *mainColor = [theme mainColor];
     
+    //
     // BarButton
+    //
     UIBarButtonItem *barButtonItemAppearance = [UIBarButtonItem appearance];
     NSString *standardButtonName = @"standard_btn";
     UIEdgeInsets defaultBarButtonInsets = UIEdgeInsetsMake(4.0f, 20.0f, 4.0f, 20.0f);
@@ -52,8 +54,50 @@
     [defaultBarButtonImageHighlighted resizableImageWithCapInsets:defaultBarButtonInsets];
     [barButtonItemAppearance setBackgroundImage:defaultBarButtonImageHighlighted forState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault];
     
-//    [barButtonItemAppearance setBackgroundImage:buttonPressedImage forState:UIControlStateHighlighted];
+    NSMutableDictionary *defaultBarButtonTitleTextAttributes = [[NSMutableDictionary alloc] init];
+    // Default
+    UIColor *defaultBarButtonTitleTextColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
+    UIColor *defaultBarButtonTitleTextShadowColor = [UIColor colorWithHex:0x000000 alpha:0.5f];
+    NSValue *defaultBarButtonTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+    
+    [defaultBarButtonTitleTextAttributes
+     setValue:defaultBarButtonTitleTextColor forKey:UITextAttributeTextColor];
+    [defaultBarButtonTitleTextAttributes
+     setValue:defaultBarButtonTitleTextShadowColor forKey:UITextAttributeTextShadowColor];
+    [defaultBarButtonTitleTextAttributes
+     setValue:defaultBarButtonTitleTextShadowOffset forKey:UITextAttributeTextShadowOffset];
+    [barButtonItemAppearance setTitleTextAttributes:defaultBarButtonTitleTextAttributes forState:UIControlStateNormal];
 
+    // Selected
+    // button text attributes only respected for UIControlStateNormal, UIControlStateHighlighted and UIControlStateDisabled
+    
+//    defaultBarButtonTitleTextAttributes = [[NSMutableDictionary alloc] init];
+//    UIColor *defaultBarButtonTitleTextSelectedColor = [UIColor colorWithHex:0x3c4040 alpha:1.0f];
+//    UIColor *defaultBarButtonTitleTextSelectedShadowColor = [UIColor colorWithHex:0xffffff alpha:0.8f];
+//    NSValue *defaultBarButtonTitleTextSelectedShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, 1.0f)];
+//    
+//    [defaultBarButtonTitleTextAttributes
+//     setValue:defaultBarButtonTitleTextSelectedColor forKey:UITextAttributeTextColor];
+//    [defaultBarButtonTitleTextAttributes
+//     setValue:defaultBarButtonTitleTextSelectedShadowColor forKey:UITextAttributeTextShadowColor];
+//    [defaultBarButtonTitleTextAttributes
+//     setValue:defaultBarButtonTitleTextSelectedShadowOffset forKey:UITextAttributeTextShadowOffset];
+//    [barButtonItemAppearance setTitleTextAttributes:defaultBarButtonTitleTextAttributes forState:UIControlStateSelected];
+    
+    // Highlighted
+    defaultBarButtonTitleTextAttributes = [[NSMutableDictionary alloc] init];
+    UIColor *defaultBarButtonTitleTextHighlightedColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
+    UIColor *defaultBarButtonTitleTextHighlightedShadowColor = [UIColor colorWithHex:0x000000 alpha:0.3f];
+    NSValue *defaultBarButtonTitleTextHighlightedShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+    
+    [defaultBarButtonTitleTextAttributes
+     setValue:defaultBarButtonTitleTextHighlightedColor forKey:UITextAttributeTextColor];
+    [defaultBarButtonTitleTextAttributes
+     setValue:defaultBarButtonTitleTextHighlightedShadowColor forKey:UITextAttributeTextShadowColor];
+    [defaultBarButtonTitleTextAttributes
+     setValue:defaultBarButtonTitleTextHighlightedShadowOffset forKey:UITextAttributeTextShadowOffset];
+    [barButtonItemAppearance setTitleTextAttributes:defaultBarButtonTitleTextAttributes forState:UIControlStateHighlighted];
+    
     
     
 //    NSMutableDictionary *titleTextAttributes = [[NSMutableDictionary alloc] init];

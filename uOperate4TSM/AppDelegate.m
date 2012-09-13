@@ -23,8 +23,7 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 
-    
-    // initialise theme manager and appearance proxies
+    // initialize theme manager and appearance proxies
     [UTThemeManager customizeAppAppearance];
     
     // We need to know, if someone is tapping somewhere
