@@ -142,7 +142,7 @@
 }
 
 - (UIColor *)toolBarTextColor {
-    return (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor];
+    return [UIColor whiteColor];
 }
 
 - (CGSize)shadowOffset {

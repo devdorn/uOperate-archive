@@ -26,8 +26,12 @@
     id <UTTheme> theme = [self sharedTheme];
     
     UINavigationBar *navigationBarAppearance = [UINavigationBar appearance];
+
     [navigationBarAppearance setBackgroundImage:[theme navigationBackgroundForBarMetrics:UIBarMetricsDefault] forBarMetrics:UIBarMetricsDefault];
     [navigationBarAppearance setBackgroundImage:[theme navigationBackgroundForBarMetrics:UIBarMetricsLandscapePhone] forBarMetrics:UIBarMetricsLandscapePhone];
+    
+    // TEST
+    //    UIColor *pattern = [UIColor colorWithPatternImage:[UIImage imageNamed:@"status_icon_0"]];
     
     NSMutableDictionary *navigationBarTitleTextAttributes = [[NSMutableDictionary alloc] init];
 
@@ -134,28 +138,16 @@
     UISegmentedControl *segmentedNavDependendControlAppearance = [UISegmentedControl appearanceWhenContainedIn:[UINavigationBar class], nil];
     segmentedNavDependendControlAppearance.tintColor = nil;
     
-
-    UIColor *mainColor = [theme mainColor];
+//    UIColor *mainColor = [theme mainColor];
     
     // set base tint color for all controls
-    UIColor *baseTintColor = [theme baseTintColor];
-    if (baseTintColor) {
-        [navigationBarAppearance setTintColor:baseTintColor];
-    } else if (mainColor) {
-        // set main color for other controls
-    }
-}
-
-- (UIColor *)textColorForServerMenuSelected:(BOOL)selected {
-    return nil;
-}
-
-- (UIImage *)backgroundImageForServerMenuSelected:(BOOL)selected {
-    return nil;
-}
-
-- (UIImageView *)backgroundImageViewForServerMenu {
-    return nil;
+//    UIColor *baseTintColor = [theme baseTintColor];
+//    if (baseTintColor) {
+//        [navigationBarAppearance setTintColor:baseTintColor];
+//    } else if (mainColor) {
+//        // set main color for other controls
+//    }
+    
 }
 
 + (void)customizeView:(UIView *)view {
