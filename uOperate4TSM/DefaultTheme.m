@@ -150,7 +150,8 @@
 }
 
 - (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics {
-    return nil;
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 8.0f, 2.0f, 8.0f);
+    return [[UIImage imageNamed:@"menu_bar_top_bg" ] resizableImageWithCapInsets:insets];
 }
 
 - (UIImage *)barButtonBackgroundForState:(UIControlState)state style:(UIBarButtonItemStyle)style barMetrics:(UIBarMetrics)barMetrics {
@@ -162,7 +163,8 @@
 }
 
 - (UIImage *)toolbarBackgroundForBarMetrics:(UIBarMetrics)metrics {
-    return nil;
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 8.0f, 2.0f, 8.0f);
+    return [[UIImage imageNamed:@"menu_bar_bottom_bg" ] resizableImageWithCapInsets:insets];
 }
 
 - (UIImage *)tableBackground {

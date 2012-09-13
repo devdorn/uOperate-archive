@@ -92,6 +92,7 @@
                                        style:UIBarButtonItemStylePlain
                                        target:self 
                                        action:@selector(showSettings:)];
+            
     [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
 }
 

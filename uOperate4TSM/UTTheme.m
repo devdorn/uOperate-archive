@@ -29,31 +29,61 @@
     [navigationBarAppearance setBackgroundImage:[theme navigationBackgroundForBarMetrics:UIBarMetricsDefault] forBarMetrics:UIBarMetricsDefault];
     [navigationBarAppearance setBackgroundImage:[theme navigationBackgroundForBarMetrics:UIBarMetricsLandscapePhone] forBarMetrics:UIBarMetricsLandscapePhone];
     
+    NSMutableDictionary *navigationBarTitleTextAttributes = [[NSMutableDictionary alloc] init];
+
+    UIColor *navigationBarTitleTextColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
+    UIColor *navigationBarTitleTextShadowColor = [UIColor colorWithHex:0x000000 alpha:0.35f];
+    NSValue *navigationBarTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+    
+    [navigationBarTitleTextAttributes
+     setValue:navigationBarTitleTextColor forKey:UITextAttributeTextColor];
+    [navigationBarTitleTextAttributes
+     setValue:navigationBarTitleTextShadowColor forKey:UITextAttributeTextShadowColor];
+    [navigationBarTitleTextAttributes
+     setValue:navigationBarTitleTextShadowOffset forKey:UITextAttributeTextShadowOffset];
+    
+    [navigationBarAppearance setTitleTextAttributes:navigationBarTitleTextAttributes];
+    
     UIToolbar *toolbarAppearance = [UIToolbar appearance];
     [toolbarAppearance setBackgroundImage:[theme toolbarBackgroundForBarMetrics:UIBarMetricsDefault] forToolbarPosition:UIToolbarPositionAny barMetrics:UIBarMetricsDefault];
     [toolbarAppearance setBackgroundImage:[theme toolbarBackgroundForBarMetrics:UIBarMetricsLandscapePhone] forToolbarPosition:UIToolbarPositionAny barMetrics:UIBarMetricsLandscapePhone];
-    
-    UIColor *mainColor = [theme mainColor];
     
     //
     // BarButton
     //
     UIBarButtonItem *barButtonItemAppearance = [UIBarButtonItem appearance];
     NSString *standardButtonName = @"standard_btn";
-    UIEdgeInsets defaultBarButtonInsets = UIEdgeInsetsMake(4.0f, 20.0f, 4.0f, 20.0f);
+    UIEdgeInsets defaultBarButtonInsets = UIEdgeInsetsMake(2.0f, 10.0f, 2.0f, 10.0f);
     
-    UIImage *defaultBarButtonImage = [UIImage imageNamed:standardButtonName];
-    [defaultBarButtonImage resizableImageWithCapInsets:defaultBarButtonInsets];
-    [barButtonItemAppearance setBackgroundImage:defaultBarButtonImage forState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
+    [barButtonItemAppearance
+        setBackgroundImage:[[UIImage imageNamed:standardButtonName]
+                             resizableImageWithCapInsets:defaultBarButtonInsets]
+     forState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
 
-    UIImage *defaultBarButtonImageSelected = [UIImage imageNamed:[standardButtonName stringByAppendingString:@"_selected"]];
-    [defaultBarButtonImageSelected resizableImageWithCapInsets:defaultBarButtonInsets];
-    [barButtonItemAppearance setBackgroundImage:defaultBarButtonImageSelected forState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
-
-    UIImage *defaultBarButtonImageHighlighted = [UIImage imageNamed:[standardButtonName stringByAppendingString:@"_highlighted"]];
-    [defaultBarButtonImageHighlighted resizableImageWithCapInsets:defaultBarButtonInsets];
-    [barButtonItemAppearance setBackgroundImage:defaultBarButtonImageHighlighted forState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault];
     
+    [barButtonItemAppearance
+     setBackgroundImage:[[UIImage imageNamed:[standardButtonName stringByAppendingString:@"_selected"]]
+                         resizableImageWithCapInsets:defaultBarButtonInsets]
+     forState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
+
+    [barButtonItemAppearance
+     setBackgroundImage:[[UIImage imageNamed:[standardButtonName stringByAppendingString:@"_highlighted"]]
+                         resizableImageWithCapInsets:defaultBarButtonInsets]
+     forState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault];
+    
+
+    // Backbutton TODO: different images??
+    [barButtonItemAppearance setBackButtonBackgroundImage:
+     [[UIImage imageNamed:standardButtonName] resizableImageWithCapInsets:defaultBarButtonInsets]
+                                                 forState:UIControlStateNormal
+                                               barMetrics:UIBarMetricsDefault];
+    
+    [barButtonItemAppearance setBackButtonBackgroundImage:
+     [[UIImage imageNamed:[standardButtonName stringByAppendingString:@"_highlighted"]]
+                                                           resizableImageWithCapInsets:defaultBarButtonInsets]
+                                                 forState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault];
+    
+    // Text settings
     NSMutableDictionary *defaultBarButtonTitleTextAttributes = [[NSMutableDictionary alloc] init];
     // Default
     UIColor *defaultBarButtonTitleTextColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
@@ -98,26 +128,14 @@
      setValue:defaultBarButtonTitleTextHighlightedShadowOffset forKey:UITextAttributeTextShadowOffset];
     [barButtonItemAppearance setTitleTextAttributes:defaultBarButtonTitleTextAttributes forState:UIControlStateHighlighted];
     
-    
-    
-//    NSMutableDictionary *titleTextAttributes = [[NSMutableDictionary alloc] init];
-//    if (mainColor) {
-//        [titleTextAttributes setObject:mainColor forKey:UITextAttributeTextColor];
-//    }
-//    UIColor *shadowColor = [theme shadowColor];
-//    if (shadowColor) {
-//        [titleTextAttributes setObject:shadowColor forKey:UITextAttributeTextShadowColor];
-//        CGSize shadowOffset = [theme shadowOffset];
-//        [titleTextAttributes setObject:[NSValue valueWithCGSize:shadowOffset] forKey:UITextAttributeTextShadowOffset];
-//    }
-//    [navigationBarAppearance setTitleTextAttributes:titleTextAttributes];
-
     UISegmentedControl *segmentedControlAppearance = [UISegmentedControl appearance];
     segmentedControlAppearance.tintColor = [UIColor darkGrayColor];
 
     UISegmentedControl *segmentedNavDependendControlAppearance = [UISegmentedControl appearanceWhenContainedIn:[UINavigationBar class], nil];
     segmentedNavDependendControlAppearance.tintColor = nil;
     
+
+    UIColor *mainColor = [theme mainColor];
     
     // set base tint color for all controls
     UIColor *baseTintColor = [theme baseTintColor];
