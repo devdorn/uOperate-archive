@@ -29,6 +29,9 @@
 		012AF7F81600BACD00A7D892 /* ButtonTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */; };
 		012AF7FA1601CC9200A7D892 /* popover_arrow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7F91601CC9200A7D892 /* popover_arrow@2x.png */; };
 		012AF7FC1601CDC800A7D892 /* rack@2x~iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7FB1601CDC800A7D892 /* rack@2x~iphone.png */; };
+		012AF8001601D2B700A7D892 /* standard_btn_selected@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7FD1601D2B600A7D892 /* standard_btn_selected@2x.png */; };
+		012AF8011601D2B700A7D892 /* standard_btn_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7FE1601D2B600A7D892 /* standard_btn_highlighted@2x.png */; };
+		012AF8021601D2B700A7D892 /* standard_btn@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7FF1601D2B700A7D892 /* standard_btn@2x.png */; };
 		0136C837156A47B80085118A /* MenuGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C836156A47B80085118A /* MenuGroup.m */; };
 		0136C83A156A49010085118A /* OperationsMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C839156A49010085118A /* OperationsMenu.m */; };
 		0136C83F156A682D0085118A /* DriveListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C83E156A682D0085118A /* DriveListViewController.m */; };
@@ -257,6 +260,9 @@
 		012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ButtonTableViewController.m; sourceTree = "<group>"; };
 		012AF7F91601CC9200A7D892 /* popover_arrow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "popover_arrow@2x.png"; sourceTree = "<group>"; };
 		012AF7FB1601CDC800A7D892 /* rack@2x~iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "rack@2x~iphone.png"; sourceTree = "<group>"; };
+		012AF7FD1601D2B600A7D892 /* standard_btn_selected@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "standard_btn_selected@2x.png"; sourceTree = "<group>"; };
+		012AF7FE1601D2B600A7D892 /* standard_btn_highlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "standard_btn_highlighted@2x.png"; sourceTree = "<group>"; };
+		012AF7FF1601D2B700A7D892 /* standard_btn@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "standard_btn@2x.png"; sourceTree = "<group>"; };
 		013328071581E14D000B9C36 /* ServerMenuListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerMenuListViewController.h; sourceTree = "<group>"; };
 		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
 		0136C838156A49010085118A /* OperationsMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenu.h; sourceTree = "<group>"; };
@@ -987,6 +993,9 @@
 			isa = PBXGroup;
 			children = (
 				012AF7FB1601CDC800A7D892 /* rack@2x~iphone.png */,
+				012AF7FD1601D2B600A7D892 /* standard_btn_selected@2x.png */,
+				012AF7FE1601D2B600A7D892 /* standard_btn_highlighted@2x.png */,
+				012AF7FF1601D2B700A7D892 /* standard_btn@2x.png */,
 				012AF7F91601CC9200A7D892 /* popover_arrow@2x.png */,
 				0168541415FF5DD8008ADAD6 /* popover_border@2x.png */,
 				01C4CC3D15FDFEC000D69F1D /* rack@2x~ipad.png */,
@@ -1346,6 +1355,9 @@
 				0168541615FF5DD8008ADAD6 /* popover_border@2x.png in Resources */,
 				012AF7FA1601CC9200A7D892 /* popover_arrow@2x.png in Resources */,
 				012AF7FC1601CDC800A7D892 /* rack@2x~iphone.png in Resources */,
+				012AF8001601D2B700A7D892 /* standard_btn_selected@2x.png in Resources */,
+				012AF8011601D2B700A7D892 /* standard_btn_highlighted@2x.png in Resources */,
+				012AF8021601D2B700A7D892 /* standard_btn@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

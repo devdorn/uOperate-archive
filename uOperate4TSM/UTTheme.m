@@ -35,6 +35,27 @@
     
     UIColor *mainColor = [theme mainColor];
     
+    // BarButton
+    UIBarButtonItem *barButtonItemAppearance = [UIBarButtonItem appearance];
+    NSString *standardButtonName = @"standard_btn";
+    UIEdgeInsets defaultBarButtonInsets = UIEdgeInsetsMake(4.0f, 20.0f, 4.0f, 20.0f);
+    
+    UIImage *defaultBarButtonImage = [UIImage imageNamed:standardButtonName];
+    [defaultBarButtonImage resizableImageWithCapInsets:defaultBarButtonInsets];
+    [barButtonItemAppearance setBackgroundImage:defaultBarButtonImage forState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
+
+    UIImage *defaultBarButtonImageSelected = [UIImage imageNamed:[standardButtonName stringByAppendingString:@"_selected"]];
+    [defaultBarButtonImageSelected resizableImageWithCapInsets:defaultBarButtonInsets];
+    [barButtonItemAppearance setBackgroundImage:defaultBarButtonImageSelected forState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
+
+    UIImage *defaultBarButtonImageHighlighted = [UIImage imageNamed:[standardButtonName stringByAppendingString:@"_highlighted"]];
+    [defaultBarButtonImageHighlighted resizableImageWithCapInsets:defaultBarButtonInsets];
+    [barButtonItemAppearance setBackgroundImage:defaultBarButtonImageHighlighted forState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault];
+    
+//    [barButtonItemAppearance setBackgroundImage:buttonPressedImage forState:UIControlStateHighlighted];
+
+    
+    
 //    NSMutableDictionary *titleTextAttributes = [[NSMutableDictionary alloc] init];
 //    if (mainColor) {
 //        [titleTextAttributes setObject:mainColor forKey:UITextAttributeTextColor];
