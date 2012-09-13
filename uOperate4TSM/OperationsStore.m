@@ -73,7 +73,11 @@
 
 - (void)loadServersWithIdentifier:(id)identifier andBlock:(void (^)(id data, NSError * error))block {
     XLog();
-    [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
+    // LIVE [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
+
+    // DUMMY!
+    NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
+    block(data, nil);
 }
 
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withIdentifier:(id)identifier usingBlock:(void (^)(id data, NSError * error))block

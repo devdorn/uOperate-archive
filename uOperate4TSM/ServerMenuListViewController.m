@@ -402,11 +402,6 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     ServerMenuCell *cell = [tableView dequeueReusableCellWithIdentifier:ServerMenuCell.cellIdentifier];
-    // TODO: use this, if we want to edit a Server!
-    //cell.accessoryType = UITableViewCellAccessoryDetailDisclosureButton;
-    if (![self splitViewController]) {
-        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-    }
     
     Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
     [cell setStatusAppearanceForServerStatus:server.status];

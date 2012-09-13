@@ -175,7 +175,7 @@
 
 - (UIImage *)backgroundImageForServerMenuSelected:(BOOL)selected {
     
-    NSString *name = @"server_menu_bg";
+    NSString *name = @"server_menu_cell_bg";
     
     if (selected) {
         name = [name stringByAppendingString:@"_selected"];

@@ -63,7 +63,7 @@
 								<string key="targetRuntimeIdentifier">IBIPadFramework</string>
 								<object class="NSCustomResource" key="IBUIImage">
 									<string key="NSClassName">NSImage</string>
-									<string key="NSResourceName">server_menu_bg_structure_transparent@2x~ipad.png</string>
+									<string key="NSResourceName">server_menu_cell_bg_structure_transparent@2x.png</string>
 								</object>
 							</object>
 							<object class="IBUIImageView" id="293606409">
@@ -72,7 +72,6 @@
 								<string key="NSFrame">{{252, 21}, {50, 50}}</string>
 								<reference key="NSSuperview" ref="196227529"/>
 								<reference key="NSWindow"/>
-								<reference key="NSNextKeyView"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIUserInteractionEnabled">NO</bool>
 								<string key="targetRuntimeIdentifier">IBIPadFramework</string>
@@ -245,6 +244,14 @@
 					</object>
 					<int key="connectionID">16</int>
 				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">backgroundStructureImageView</string>
+						<reference key="source" ref="638622316"/>
+						<reference key="destination" ref="999686632"/>
+					</object>
+					<int key="connectionID">17</int>
+				</object>
 			</array>
 			<object class="IBMutableOrderedSet" key="objectRecords">
 				<array key="orderedObjects">
@@ -327,7 +334,7 @@
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">16</int>
+			<int key="maxID">17</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
@@ -379,7 +386,7 @@
 		<bool key="IBDocument.PluginDeclaredDependenciesTrackSystemTargetVersion">YES</bool>
 		<int key="IBDocument.defaultPropertyAccessControl">3</int>
 		<object class="NSMutableDictionary" key="IBDocument.LastKnownImageSizes">
-			<string key="NS.key.0">server_menu_bg_structure_transparent@2x~ipad.png</string>
+			<string key="NS.key.0">server_menu_cell_bg_structure_transparent@2x.png</string>
 			<string key="NS.object.0">{604, 142}</string>
 		</object>
 		<string key="IBCocoaTouchPluginVersion">1498</string>

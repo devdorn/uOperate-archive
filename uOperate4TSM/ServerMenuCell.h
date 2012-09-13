@@ -15,6 +15,7 @@
 @property (weak, nonatomic) IBOutlet UILabel *subline2Label;
 @property (weak, nonatomic) IBOutlet UIImageView *statusImageView;
 @property (weak, nonatomic) IBOutlet UIImageView *backgroundImageView;
+@property (weak, nonatomic) IBOutlet UIImageView *backgroundStructureImageView;
 
 + (CGFloat)rowHeight;
 + (NSString *)cellIdentifier;

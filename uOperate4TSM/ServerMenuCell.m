@@ -9,6 +9,7 @@
 #import "ServerMenuCell.h"
 
 @implementation ServerMenuCell
+@synthesize backgroundStructureImageView;
 
 + (CGFloat)rowHeight {
     return 73.0;

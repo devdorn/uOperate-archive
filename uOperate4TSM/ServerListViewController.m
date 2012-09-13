@@ -46,9 +46,6 @@
                                                    
                                                }];
             [alert show];
-            
-            self.sourceItems = [[OperationsStore sharedStore] fetchServerList];
-            [[self tableView] reloadData];
         }
     }];
 }
