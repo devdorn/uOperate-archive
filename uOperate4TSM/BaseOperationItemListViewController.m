@@ -17,6 +17,10 @@
 #import "CustomActionPopUpController.h"
 #import "SettingsStoreUserDefaults.h"
 
+#import "ButtonTableViewController.h"
+
+#import "PopoverBackgroundView.h"
+
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
 @implementation BaseOperationItemListViewController
@@ -69,7 +73,7 @@
     [self setActionButton:[[UIBarButtonItem alloc]
                            initWithBarButtonSystemItem:UIBarButtonSystemItemAction 
                            target:self 
-                           action:@selector(chooseAction:)]];
+                           action:@selector(chooseAction:event:)]];
     
     [self enableActionButton:NO];
     
@@ -81,11 +85,11 @@
     [self setToolbarViewLabel: [[UILabel alloc] initWithFrame:CGRectMake(0, 0,[self toolbarView].frame.size.width, 
                                                                          [self toolbarView].frame.size.height)]];
     [[self toolbarViewLabel] setBackgroundColor:[UIColor clearColor]];
-    [[self toolbarViewLabel] setFont:[UIFont systemFontOfSize:14.0]];
+    [[self toolbarViewLabel] setFont:[[UTThemeManager sharedTheme]toolBarFont]];
     [[self toolbarViewLabel] setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
     
     // Different colors for different colored toolbars (iPad / iPhone)
-    [[self toolbarViewLabel] setTextColor: (Common.isIPad) ? [UIColor blackColor] : [UIColor whiteColor]];
+    [[self toolbarViewLabel] setTextColor: [[UTThemeManager sharedTheme]toolBarTextColor]];
     [[self toolbarView] addSubview:[self toolbarViewLabel]];
     
     UIBarButtonItem *spacer = [[UIBarButtonItem alloc] 
@@ -201,9 +205,10 @@
     return self.sourceItems.count == 0;
 }
 
-- (void)showActionLog:(id)sender event:(UIEvent*)event { 
+- (void)showActionLog:(id)sender event:(UIEvent*)event {
     // workarround, because we need a sender with "bounds", which BarButton doesn't have
-    [self showItemProcessesInfoForCurrentOperationItemType:[[event.allTouches anyObject] view]];
+    // [[event.allTouches anyObject] view]
+    [self showItemProcessesInfoForCurrentOperationItemType:sender];
 }
 
 - (void)toggleSortBar:(id)sender {
@@ -253,21 +258,38 @@
     if (Common.isIPad) {
         // Make a rectangle that the frame of the button relative to 
         // our table view
+        BOOL isBarbutton = NO;
         CGRect rect;
         if ([sender respondsToSelector:@selector(bounds)]) {
            rect = [[self view] convertRect:[sender bounds] fromView:sender];
         } else {
-            return;
+            if ([sender isKindOfClass:[UIBarButtonItem class]]) {
+                isBarbutton = YES;
+            } else {
+                return;
+            }
         }
 
+        if (self.infoPopover && self.infoPopover.isPopoverVisible) {
+            [self.infoPopover dismissPopoverAnimated:YES];
+            return;
+        }
+        
         [self setInfoPopover:[[UIPopoverController alloc] initWithContentViewController:navController]];
-        [[self infoPopover] setDelegate:self];
+        [[self infoPopover] setPopoverBackgroundViewClass:[PopoverBackgroundView class]];
         [[self infoPopover] setPopoverContentSize:CGSizeMake(viewController.view.frame.size.width, 
                                                              viewController.view.frame.size.height)];
-        [[self infoPopover] presentPopoverFromRect:rect 
-                                            inView:[self view] 
-                          permittedArrowDirections:UIPopoverArrowDirectionAny 
-                                          animated:YES];
+        if (isBarbutton) {
+            [[self infoPopover] presentPopoverFromBarButtonItem:sender
+                                       permittedArrowDirections:UIPopoverArrowDirectionAny
+                                                       animated:YES];
+
+        } else {
+            [[self infoPopover] presentPopoverFromRect:rect
+                                                inView:[self view] 
+                              permittedArrowDirections:UIPopoverArrowDirectionAny 
+                                              animated:YES];
+        }
     } else {
         [self presentViewController:navController animated:YES completion:NULL];
     }
@@ -334,48 +356,13 @@
     return [NSArray array];
 }
 
-#pragma mark - ActionSheetDelegate
+#pragma mark - Actions
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     // Identifier the actions
     if ([actionSheet tag] == ActionsDialogTagNumber) {
         if ([actionSheet cancelButtonIndex] != buttonIndex) {
-            
-            NSArray *operationItemActions = [self operationItemActionsForSelectedOperationItems];
-
-            self.currentOperationItemAction = [operationItemActions objectAtIndex:buttonIndex];
-            
-            NSString *title = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
-            if (self.currentOperationItemAction.isParameterless
-                && !self.currentOperationItemAction.customPopUpController) {
-                [self dialogOKCancelWithTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.1"],
-                                               title]];
-                return;
-            }
-            
-            UINavigationController *navigationController;
-
-            // if we have an custom popup controller configured in actions plist,
-            // it must be conforme the "CustomActionPopUpController" protocol,
-            // which needs an init method with OperationItem parameter
-            if (self.currentOperationItemAction.customPopUpController) {
-                Class myClass = NSClassFromString(self.currentOperationItemAction.customPopUpController);
-                id<CustomActionPopUpController> customController = [(id <CustomActionPopUpController>)[myClass alloc] initWithOperationItem:[self.currentOperationItemAction.operationItems objectAtIndex:0]];
-
-                navigationController = [[UINavigationController alloc]
-                                        initWithRootViewController:(UIViewController *)customController];
-            } else {
-                OperationItemActionParametersViewController *actionParametersController = [[OperationItemActionParametersViewController alloc] initWithOperationItemAction:self.currentOperationItemAction];
-                [actionParametersController setDelegate:self];
-                
-                navigationController = [[UINavigationController alloc]
-                                                                initWithRootViewController:actionParametersController];
-            }
-
-            [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
-            [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-            
-            [self presentViewController:navigationController animated:YES completion: nil];
+            [self handleActionWithIndex:buttonIndex];
         }
     } else if (buttonIndex == 0) { // OK!
         if (self.currentOperationItemAction) {
@@ -390,32 +377,96 @@
     }
 }
 
-- (void)chooseAction:(id)sender {
-    if (_actionSheet && _actionSheet.isVisible) {
-        [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
+- (void)handleActionWithIndex:(NSUInteger)index {
+    if (self.infoPopover && self.infoPopover.isPopoverVisible) {
+        [self.infoPopover dismissPopoverAnimated:YES];
+    }
+    
+    NSArray *operationItemActions = [self operationItemActionsForSelectedOperationItems];
+    self.currentOperationItemAction = [operationItemActions objectAtIndex:index];
+    
+    NSString *title = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
+    if (self.currentOperationItemAction.isParameterless
+        && !self.currentOperationItemAction.customPopUpController) {
+        [self dialogOKCancelWithTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.1"],
+                                       title]];
         return;
     }
+    
+    UINavigationController *navigationController;
+    
+    // if we have an custom popup controller configured in actions plist,
+    // it must be conforme the "CustomActionPopUpController" protocol,
+    // which needs an init method with OperationItem parameter
+    if (self.currentOperationItemAction.customPopUpController) {
+        Class myClass = NSClassFromString(self.currentOperationItemAction.customPopUpController);
+        id<CustomActionPopUpController> customController = [(id <CustomActionPopUpController>)[myClass alloc] initWithOperationItem:[self.currentOperationItemAction.operationItems objectAtIndex:0]];
+        
+        navigationController = [[UINavigationController alloc]
+                                initWithRootViewController:(UIViewController *)customController];
+    } else {
+        OperationItemActionParametersViewController *actionParametersController = [[OperationItemActionParametersViewController alloc] initWithOperationItemAction:self.currentOperationItemAction];
+        [actionParametersController setDelegate:self];
+        
+        navigationController = [[UINavigationController alloc]
+                                initWithRootViewController:actionParametersController];
+    }
+    
+    [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
+    [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+    
+    [self presentViewController:navigationController animated:YES completion: nil];
+}
 
-    _actionSheet = [[UIActionSheet alloc] initWithTitle:
-                    [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"]
-                                               delegate:self
-                                      cancelButtonTitle:nil
-                                 destructiveButtonTitle:nil
-                                      otherButtonTitles:nil];
-    [_actionSheet setTag:ActionsDialogTagNumber];
-    [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
-
+- (void)chooseAction:(id)sender event:(UIEvent*)event {
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
+    NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
+    NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"];
+
     for (OperationItemAction *action in actions) {
         if (!action.isHidden) {
-            [_actionSheet addButtonWithTitle:[NSString stringWithFormat:action.title, self.selectedItems.count]];
+            [actionTitles addObject:[NSString stringWithFormat:action.title, self.selectedItems.count]];
         }
     }
+
+    if (Common.isIPad) {
+        ButtonTableViewController *controller = [[ButtonTableViewController alloc] initWithButtonTextList:actionTitles];
+        // TODO: calculate height of buttons!
+        CGFloat height = (actionTitles.count * controller.buttonHeight) + 35.0f; //margin?
+
+        controller.view.frame = CGRectMake(0, 0, 300.0f, height);
+        controller.title = title;
+        controller.onDidClickedButton = ^(ButtonTableViewController *buttonController, NSInteger buttonIndex) {
+            [self handleActionWithIndex:buttonIndex];
+        };
         
-    if ([_actionSheet numberOfButtons] > 0) {
-        [_actionSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.cancelButton.title"]];
-        [_actionSheet setCancelButtonIndex:[actions count]];
-        [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
+        // possible workarround, because we need a sender with "bounds", which BarButton doesn't have
+        // [[event.allTouches anyObject] view]
+        [self presentPopoverControllerWithViewController:controller sender:sender];
+    } else {
+        if (_actionSheet && _actionSheet.isVisible) {
+            [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
+            return;
+        }
+        
+        _actionSheet = [[UIActionSheet alloc] initWithTitle:title
+                                                   delegate:self
+                                          cancelButtonTitle:nil
+                                     destructiveButtonTitle:nil
+                                          otherButtonTitles:nil];
+
+        [_actionSheet setTag:ActionsDialogTagNumber];
+        [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+        
+        for (NSString *actionTitle in actionTitles) {
+           [_actionSheet addButtonWithTitle:actionTitle];
+        }
+        
+        if ([_actionSheet numberOfButtons] > 0) {
+            [_actionSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.cancelButton.title"]];
+            [_actionSheet setCancelButtonIndex:[actions count]];
+            [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
+        }
     }
 }
 
@@ -564,12 +615,12 @@
 
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:DEFAULT_SELECTED_CELL_LABEL_COLOR];
+	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelColor]];
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryNone];
-	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
+	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
 }
 
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
@@ -594,8 +645,8 @@
     if (!cell) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
         cell.textLabel.textAlignment = UITextAlignmentCenter;
-        cell.textLabel.font = [UIFont systemFontOfSize:17.0f];
-        cell.textLabel.textColor = [UIColor darkGrayColor];
+        cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:17.0];
+        cell.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
         cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.emptyResultCell.textLabel.text"];
     }
     return cell;
@@ -624,11 +675,9 @@
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.row % 2 == 0 && !self.noResults) {
-        UIColor *altCellColor = [UIColor colorWithWhite:0.7 alpha:0.1];
-        [cell setBackgroundColor:altCellColor];
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
     } 
 }
-
 
 #pragma mark - Misc
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
@@ -662,9 +711,6 @@
 - (void)loadView {
     [super loadView];
     
-    // to make sure we always see BUGS!
-    [[self view] setBackgroundColor:[UIColor redColor]];
-    
     self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:_style];
     
     [[self tableView] setDelegate:self];
@@ -682,8 +728,8 @@
     _lastRefreshLabel.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
     _lastRefreshLabel.backgroundColor = [UIColor clearColor];
     _lastRefreshLabel.textAlignment = UITextAlignmentRight;
-    _lastRefreshLabel.textColor = [UIColor darkGrayColor];
-    _lastRefreshLabel.font = [UIFont systemFontOfSize:10.0f];
+    _lastRefreshLabel.textColor = [[UTThemeManager sharedTheme] refreshLabelTextColor];
+    _lastRefreshLabel.font = [[UTThemeManager sharedTheme]fontOfSize:10.0];
     [_headerView addSubview:_lastRefreshLabel];
     
     self.tableView.tableHeaderView = _headerView;

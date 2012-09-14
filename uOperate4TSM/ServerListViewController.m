@@ -33,8 +33,7 @@
 }
 
 - (void)refreshData {
-    
-    [[OperationsStore sharedStore] loadServersWithBlock:^(id data, NSError *error) {
+    [[OperationsStore sharedStore] loadServersWithIdentifier:self andBlock:^(id data, NSError *error) {
         if (!error) {
              self.sourceItems = data;
             [[self tableView] reloadData];
@@ -47,11 +46,12 @@
                                                    
                                                }];
             [alert show];
-            
-            self.sourceItems = [[OperationsStore sharedStore] fetchServerList];
-            [[self tableView] reloadData];
         }
     }];
+}
+
+- (void)cancelRequest {
+    [[OperationsStore sharedStore]cancelRequestWithIdentifier:self];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -96,6 +96,7 @@
 }
 
 - (void)cancel:(id)sender {
+    [self cancelRequest];
     [self endDialogWithBOOL:NO];
 }
 
@@ -116,8 +117,9 @@
     [cell setHideProcessIndicatorButton:YES];
     
     Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
-    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];
-    [[cell rightImageView] setImage:statusImage];
+// NO STATUS IMAGE FOR SERVER SELECT LIST (ask Herbert and Dominic ;))
+//    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:server.status];
+//    [[cell rightImageView] setImage:statusImage];
     
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
@@ -148,7 +150,8 @@
                                 atIndexPath:indexPath];
 }
 
--(void)dealloc {
+- (void)viewDidUnload {
+    [super viewDidUnload];
     self.delegate = nil;
 }
 

@@ -22,6 +22,8 @@
 - (id)initWithOperationItem:(OperationItem *)operationItem {
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
+        self.tableView.backgroundView = [UTThemeManager backgroundViewForGroupedTableView:self.tableView];
+        
         self.currentLibrary = (Library*) operationItem;
         self.title = [Common localizedString:@"Library Volumes" withLocalisationPrefix:@"LibraryVolumeListViewController"];
         self.sortItems = [LibraryVolume entitySortColumnTitles];
@@ -312,10 +314,9 @@
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 1 && (indexPath.row % 2 != 0)) {
-        UIColor *altCellColor = [UIColor colorWithWhite:1.0 alpha:1.0];
-        [cell setBackgroundColor:altCellColor];
-    } else { 
-        [cell setBackgroundColor:DEFAULT_GROUPED_CELL_BACKGROUND_COLOR];
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme]groupedCellAlternateBackgroundColor]];
+    } else {
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme]groupedCellBackgroundColor]];
     }
 }
 
@@ -344,30 +345,7 @@
     UIView *headerView;
 
     if (section == 1) {
-        headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.frame.size.width, 40.0f)];
-                      
-        NSString *headerText = [self tableView:tableView titleForHeaderInSection:section];
-        UIFont *labelFont = [UIFont boldSystemFontOfSize: 17];
-        
-        CGSize labelSize = [headerText sizeWithFont:labelFont];
-//        XLog(@"labelSize :%@", NSStringFromCGSize(labelSize));
-        
-        CGFloat leftLabelmargin = 20.0f;
-        if (Common.isIPad) {
-            leftLabelmargin = 40.0f;
-        }
-
-        UILabel *headerLabel = [[UILabel alloc] initWithFrame:CGRectMake(leftLabelmargin, 5.0f, labelSize.width, labelSize.height)];
-        
-        headerLabel.font = labelFont;
-        headerLabel.textColor = DEFAULT_TABLE_SECTION_HEADER_TEXT_COLOR;
-        headerLabel.backgroundColor = [UIColor clearColor];
-        headerLabel.shadowColor = DEFAULT_TEXT_SHADOW_COLOR
-        headerLabel.shadowOffset = DEFAULT_TEXT_SHADOW_OFFSET;
-
-        headerLabel.text = headerText;
-        
-        [headerView addSubview:headerLabel];
+        headerView = [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
         
         UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
         button.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
@@ -546,7 +524,8 @@
     [self updateStatusBarItemStatistic];
 }
 
-- (void)dealloc {
+- (void)viewDidUnload {
+    [super viewDidUnload];
     self.delegate = nil;
 }
 

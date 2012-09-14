@@ -31,6 +31,7 @@
 @property (nonatomic) SortDirection currentSortDirection;
 @property (nonatomic) NSInteger currenItemIndex;
 @property (nonatomic) NSString *keyPrefix;
+@property (nonatomic, strong) UIPopoverController *popoverController;
 
 
 - (id)initWithFrame:(CGRect)frame sortItems:(NSArray *)sortItems startSortItemIndex:(NSInteger)index andStartSortDirection:(SortDirection)sortDirection;
@@ -39,8 +40,6 @@
 - (id)initWithFrame:(CGRect)frame andSortItems:(NSArray *)sortItems;
 
 - (id)initWithFrame:(CGRect)frame;
-
-- (void)setBackgroundLayer:(CALayer *)backgroundLayer;
 
 - (void)setHidden:(BOOL)hidden animated:(BOOL)animated;
 

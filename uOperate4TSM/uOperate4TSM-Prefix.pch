@@ -1,7 +1,7 @@
 //
 // Prefix header for all source files of the 'uOperate4TSM' target in the 'uOperate4TSM' project
 //
-
+#include <TargetConditionals.h>
 #import <Availability.h>
 
 #ifndef __IPHONE_3_0
@@ -15,11 +15,8 @@
     #import "Common.h"
     #import "Constants.h"
     #import "GlobalCategories.h"
-
+    #import "UTTheme.h"
 #endif
-
-// see https://github.com/RestKit/RestKit/pull/131
-#define RESTKIT_SSL_VALIDATION
 
 #define DEBUG 1
 //#define RELEASE 1

@@ -154,6 +154,10 @@ typedef enum {
 ///-----------------------------------------------------------------------------
 typedef void(^RKRequestDidLoadResponseBlock)(RKResponse *response);
 typedef void(^RKRequestDidFailLoadWithErrorBlock)(NSError *error);
+// UrwTec change start
+typedef BOOL(^RKRequestCanAuthenticateAgainstProtectionSpaceBlock)(NSURLProtectionSpace *space);
+typedef void(^RKRequestDidReceiveAuthenticationChallengeBlock)(NSURLAuthenticationChallenge *challenge);
+// UrwTec end
 
 /**
  Models the request portion of an HTTP request/response cycle.
@@ -167,6 +171,10 @@ typedef void(^RKRequestDidFailLoadWithErrorBlock)(NSError *error);
 
     RKRequestDidLoadResponseBlock _onDidLoadResponse;
     RKRequestDidFailLoadWithErrorBlock _onDidFailLoadWithError;
+    // UrwTec change start
+    RKRequestCanAuthenticateAgainstProtectionSpaceBlock _onCanAuthenticateAgainstProtectionSpace;
+    RKRequestDidReceiveAuthenticationChallengeBlock _ononDidReceiveAuthenticationChallenge;
+    // UrwTec end
 }
 
 ///-----------------------------------------------------------------------------
@@ -360,6 +368,11 @@ typedef void(^RKRequestDidFailLoadWithErrorBlock)(NSError *error);
  */
 @property (nonatomic, assign) BOOL followRedirect;
 
+// UrwTec change start
+@property (nonatomic, copy) RKRequestCanAuthenticateAgainstProtectionSpaceBlock onCanAuthenticateAgainstProtectionSpace;
+@property (nonatomic, copy) RKRequestDidReceiveAuthenticationChallengeBlock onDidReceiveAuthenticationChallenge;
+// UrwTec end
+
 #if TARGET_OS_IPHONE
 ///-----------------------------------------------------------------------------
 /// @name Background Tasks
@@ -425,6 +438,16 @@ typedef void(^RKRequestDidFailLoadWithErrorBlock)(NSError *error);
  */
 @property (nonatomic, retain) NSString *password;
 
+// UrwTec change start
+/**
+ Whether this request delegate should handle connection challenges for 
+ authentication [connection:didReceiveAuthenticationChallenge:] and
+ [connection:canAuthenticateAgainstProtectionSpace]
+ 
+ @default NO
+ */
+@property (nonatomic, assign) BOOL customAuthChallengeHandling;
+// UrwTec change start
 
 ///-----------------------------------------------------------------------------
 /// @name OAuth1 Secrets
@@ -768,6 +791,27 @@ typedef void(^RKRequestDidFailLoadWithErrorBlock)(NSError *error);
  */
 - (BOOL)wasSentToResourcePath:(NSString *)resourcePath method:(RKRequestMethod)method;
 
+// UrwTec change start
+///-----------------------------------------------------------------------------
+/// @name Handling Authentication Challenges
+///-----------------------------------------------------------------------------
+
+/**
+ Asks if the app is handling the authentication challenge for the given NSURLProtectionSpace
+ 
+ @param space The NSURLProtectionSpace for the authentication.
+ */
+- (BOOL)canAuthenticateAgainstProtectionSpace:(NSURLProtectionSpace *)space;
+
+/**
+ Sent when an authentication challenge is send from the server
+ 
+ @param space The NSURLAuthenticationChallenge for the authentication.
+ */
+- (void)didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge;
+
+// UrwTec change end
+
 @end
 
 /**
@@ -842,6 +886,29 @@ typedef void(^RKRequestDidFailLoadWithErrorBlock)(NSError *error);
  */
 - (void)request:(RKRequest *)request didLoadResponse:(RKResponse *)response;
 
+
+// UrwTec change start
+///-----------------------------------------------------------------------------
+/// @name Handling Authentication Challenges
+///-----------------------------------------------------------------------------
+
+/**
+ Asks if the app is handling the authentication challenge for the given NSURLProtectionSpace
+ 
+ @param request The RKRequest object that was handling the loading.
+ @param space The NSURLProtectionSpace for the authentication.
+ */
+- (BOOL)request:(RKRequest *)request canAuthenticateAgainstProtectionSpace:(NSURLProtectionSpace *)space;
+
+/**
+ Sent when an authentication challenge is send from the server
+ 
+ @param request The RKRequest object that was handling the loading.
+ @param space The NSURLAuthenticationChallenge for the authentication.
+ */
+- (void)request:(RKRequest *)request didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge;
+
+// UrwTec change end
 
 ///-----------------------------------------------------------------------------
 /// @name Handling Failed Requests

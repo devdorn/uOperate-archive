@@ -60,12 +60,12 @@
 
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:DEFAULT_SELECTED_CELL_LABEL_COLOR];
+	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelColor]];
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryNone];
-	[[cell textLabel] setTextColor:[UIColor darkTextColor]];
+	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
 }
 
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 

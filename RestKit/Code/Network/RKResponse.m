@@ -143,10 +143,15 @@ return __VA_ARGS__;                                                             
 // Handle basic auth & SSL certificate validation
 - (void)connection:(NSURLConnection *)connection didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge
 {
-    // TODO: bdo: integrate client certificates (maybe delegation)
-    
     RKResponseIgnoreDelegateIfCancelled();
     RKLogDebug(@"Received authentication challenge");
+    
+    // UrwTec change start
+    if ([_request customAuthChallengeHandling]) {
+        [_request didReceiveAuthenticationChallenge:challenge];
+        return;
+    }
+    // UrwTec change end
 
     if ([challenge.protectionSpace.authenticationMethod isEqualToString:NSURLAuthenticationMethodServerTrust]) {
         SecTrustRef trust = [[challenge protectionSpace] serverTrust];
@@ -173,10 +178,15 @@ return __VA_ARGS__;                                                             
 
 - (BOOL)connection:(NSURLConnection *)connection canAuthenticateAgainstProtectionSpace:(NSURLProtectionSpace *)space
 {
-    // TODO: bdo: integrate client certificates (maybe delegation)
-    
     RKResponseIgnoreDelegateIfCancelled(NO);
     RKLogDebug(@"Asked if canAuthenticateAgainstProtectionSpace: with authenticationMethod = %@", [space authenticationMethod]);
+
+    // UrwTec change start
+    if ([_request customAuthChallengeHandling]) {
+        return [_request canAuthenticateAgainstProtectionSpace:space];
+    }
+    // UrwTec change end
+    
     if ([[space authenticationMethod] isEqualToString:NSURLAuthenticationMethodServerTrust]) {
         // server is using an SSL certificate that the OS can't validate
         // see whether the client settings allow validation here

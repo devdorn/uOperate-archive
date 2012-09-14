@@ -8,6 +8,10 @@
 
 #import "StartViewController.h"
 #import "OperationsStore.h"
+#import "SettingsStoreUserDefaults.h"
+
+// DUMMY
+#import "CredentialStore.h"
 
 @implementation StartViewController
 
@@ -16,25 +20,49 @@
     if (self) {
         // Custom initialization
         self.view.backgroundColor = [UIColor redColor];
-        self.title = @"Login";
+        self.title = @"Start!";
     }
     return self;
 }
 
--(void)viewDidAppear:(BOOL)animated {
-//    XLog();
+- (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
+
+    // DUMMY!!!
+    [self didFinishedStartSequence];
+    
+    //[[CredentialStore sharedStore] resetCredentials];
+    
+    // TODO: check registration
+    // for now, we only set a flag
+//    BOOL registered = [[SettingsStoreUserDefaults sharedStore] boolForKey:@"uOperateRegistered"];
+//    if(!registered) {
+//        [self checkRegistration];
+//    } else {
+//        [self didFinishedStartSequence];
+//    }
+    
     // TODO: check authentication
-    [self checkAuthentication];
+    // [self checkAuthentication];
+}
+
+
+- (void)checkRegistration {
+    if (YES) {
+        RegistrationViewController *registrationController = [[RegistrationViewController alloc] init];
+        registrationController.modalPresentationStyle = UIModalPresentationFormSheet;
+        registrationController.delegate = self;
+        [self presentViewController:registrationController animated:YES completion:NULL];
+    }
 }
 
 - (void)checkAuthentication {
     dummy = YES;
     if (!dummy) {
-        LogInViewController *loginController = [[LogInViewController alloc] init];
-        loginController.delegate = self;
-        loginController.modalPresentationStyle = UIModalPresentationFormSheet;
-        [self presentViewController:loginController animated:YES completion:NULL];
+//        AuthenticationController *loginController = [[AuthenticationController alloc] init];
+//        loginController.delegate = self;
+//        loginController.modalPresentationStyle = UIModalPresentationFormSheet;
+//        [self presentViewController:loginController animated:YES completion:NULL];
     } else {
         [self checkServer];
     }
@@ -65,9 +93,20 @@
     }
 }
 
+#pragma mark - RegistrationViewControllerDelegate
+- (void)registrationViewController:(RegistrationViewController *)registrationViewController didRegisterWithResult:(BOOL)result {
+
+    // TODO
+    XLog(@"Result = %@", [Common localizedBoolean:result]);
+
+    if (result) {
+        [self dismissViewControllerAnimated:YES completion:NULL];
+    }
+}
+
 #pragma mark - LogInViewControllerDelegate
 
-- (void)logInViewController:(LogInViewController *)logInViewController didFinishLogin:(id)token {
+- (void)logInViewController:(AuthenticationViewController *)logInViewController didFinishLogin:(id)token {
 //    XLog();
     
     dummy = YES;
@@ -102,11 +141,8 @@
 #pragma mark -
 - (void)viewDidUnload {
     [super viewDidUnload];
-    // Release any retained subviews of the main view.
-}
-
--(void)dealloc {
     self.delegate = nil;
 }
+
 
 @end

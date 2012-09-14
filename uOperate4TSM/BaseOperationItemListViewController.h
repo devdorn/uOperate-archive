@@ -18,7 +18,7 @@
 
 @class Server;
 
-@interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UIPopoverControllerDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate> {
+@interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate> {
     
     UITableViewStyle _style;
     UIView *_headerView;
@@ -60,7 +60,6 @@
 - (void)refreshData:(id)sender;
 - (void)refreshData;
 - (NSMutableArray *)fetchOperationItems;
-- (void)chooseAction:(id)sender;
 - (void)updateStatusBarItemStatistic;
 
 - (void)initToolBar;

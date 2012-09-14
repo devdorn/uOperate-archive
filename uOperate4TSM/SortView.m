@@ -8,9 +8,11 @@
 #import "SortView.h"
 #import "BarBackgroundLayer.h"
 #import "UIView+Positioning.h"
-#import "UIColor+Hex.h"
 #import "KeyLabelValue.h"
 #import "SettingsStoreUserDefaults.h"
+
+#import "ButtonTableViewController.h"
+#import "PopoverBackgroundView.h"
 
 #define kLastKeyLabelValueKey @"LastKeyLabelValueKey"
 #define kLastSortDirection @"LastSortDirection"
@@ -105,14 +107,14 @@
     }
 }
 
-- (void)changeSort:(id)sender {
+- (void)changeSort:(id)sender event:(UIEvent *)event {
     if ([sender selectedSegmentIndex] == 1) {
         [self toggleSortDirection];
         if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
             [self.delegate sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
         }
     } else {
-        [self openSortPanel:sender];
+        [self openSortPopUp:sender event:event];
     }
 
     [self saveSort];
@@ -129,41 +131,76 @@
 }
 
 - (void)setSortImageWithDirection:(SortDirection)sortDirection {
-    if (sortDirection == SortDirectionAscending) {
-        [_segmentedControl setImage:[UIImage imageNamed:@"up.png"] forSegmentAtIndex:1];
-    } else {
-        [_segmentedControl setImage:[UIImage imageNamed:@"down.png"] forSegmentAtIndex:1];
-    }
+    [_segmentedControl setImage:
+     [[UTThemeManager sharedTheme]sortImageForDirection:sortDirection]
+              forSegmentAtIndex:1];
 }
 
-- (void)openSortPanel:(id)sender {
-    NSString *localizedTitle = [Common localizedStringWithLocalisationPrefix:@"SortView.ActionSheet.headline"];
-    _sortItemsSheet = [[UIActionSheet alloc] initWithTitle:localizedTitle
-                                                             delegate:self
-                                                    cancelButtonTitle:nil
-                                               destructiveButtonTitle:nil
-                                                    otherButtonTitles:nil];
-    
-    [_sortItemsSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
-    
-    // dynamic build of buttons
-    // Btw: cancel is only shown on iPhone. This is by design!
-    
-    int maxCount = _sortItems.count;
-    for (int i = 0; i < maxCount; i++) {
-        KeyLabelValue *sortItem = [_sortItems objectAtIndex:i];
-        
-        [_sortItemsSheet addButtonWithTitle:[sortItem label]];
-        // Last Button
-        if (i + 1 == maxCount) {
-            // done, add last Button "Cancel"
-            [_sortItemsSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"SortView.ActionSheet.cancelButton.title"]];
-            //set index cancel button (in the set of dynamic buttons)
-            [_sortItemsSheet setCancelButtonIndex:maxCount];
-        }
+
+- (void)openSortPopUp:(id)sender event:(UIEvent *)event {
+    if (self.popoverController && self.popoverController.isPopoverVisible) {
+        [self.popoverController dismissPopoverAnimated:YES];
+        return;
     }
-    if ([_sortItemsSheet numberOfButtons] > 0) {
-        [_sortItemsSheet showFromRect:[_segmentedControl frame] inView:self animated:YES];
+
+    NSString *title = [Common localizedStringWithLocalisationPrefix:@"SortView.ActionSheet.headline"];
+    NSMutableArray *buttonTitles = [[NSMutableArray alloc] init];
+    
+    for (KeyLabelValue *sortItem in _sortItems) {
+        [buttonTitles addObject:[sortItem label]];
+    }
+
+    if (Common.isIPad) {
+        ButtonTableViewController *viewController = [[ButtonTableViewController alloc] initWithButtonTextList:buttonTitles];
+        // TODO: calculate height of buttons!
+        CGFloat height = (buttonTitles.count * viewController.buttonHeight) + 35.0f; //margin?
+        
+        viewController.view.frame = CGRectMake(0, 0, 300.0f, height);
+        viewController.title = title;
+        viewController.onDidClickedButton = ^(ButtonTableViewController *buttonController, NSInteger buttonIndex) {
+            self.currenItemIndex = buttonIndex;
+            [self saveSort];
+            [self triggerSortWithCurrentValues];
+        };
+        UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:viewController];
+        
+        self.popoverController = [[UIPopoverController alloc] initWithContentViewController:navController];
+        self.popoverController.popoverBackgroundViewClass = [PopoverBackgroundView class];
+        self.popoverController.popoverContentSize = CGSizeMake(viewController.view.frame.size.width,
+                                                               viewController.view.frame.size.height);
+        
+        CGRect rect = [self convertRect:[sender bounds] fromView:sender];
+        [self.popoverController presentPopoverFromRect:rect
+                                                inView:self
+                              permittedArrowDirections:UIPopoverArrowDirectionAny
+                                              animated:YES];
+    } else {
+        _sortItemsSheet = [[UIActionSheet alloc] initWithTitle:title
+                                                      delegate:self
+                                             cancelButtonTitle:nil
+                                        destructiveButtonTitle:nil
+                                             otherButtonTitles:nil];
+        
+        [_sortItemsSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+        
+        // dynamic build of buttons
+        // Btw: cancel is only shown on iPhone. This is by design!
+        
+        int maxCount = buttonTitles.count;
+        for (int i = 0; i < maxCount; i++) {
+            NSString *buttonTitle = [buttonTitles objectAtIndex:i];
+            [_sortItemsSheet addButtonWithTitle:buttonTitle];
+            // Last Button
+            if (i + 1 == maxCount) {
+                // done, add last Button "Cancel"
+                [_sortItemsSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"SortView.ActionSheet.cancelButton.title"]];
+                //set index cancel button (in the set of dynamic buttons)
+                [_sortItemsSheet setCancelButtonIndex:maxCount];
+            }
+        }
+        if ([_sortItemsSheet numberOfButtons] > 0) {
+            [_sortItemsSheet showFromRect:[_segmentedControl frame] inView:self animated:YES];
+        }
     }
 }
 
@@ -199,6 +236,10 @@
         [[self delegate] sortView:self 
          didSelectSortItemAtIndex:self.currenItemIndex 
                     withDirection:self.currentSortDirection];
+    }
+    
+    if (self.popoverController && self.popoverController.isPopoverVisible) {
+        [self.popoverController dismissPopoverAnimated:YES];
     }
 }
 
@@ -258,56 +299,24 @@
      }
 }
 
-- (void)setBackgroundLayer:(CALayer *)backgroundLayer {
-    CALayer * oldBackground = [[self.layer sublayers] objectAtIndex:0];
-    if (oldBackground) {
-        [self.layer replaceSublayer:oldBackground with:backgroundLayer];
-    } else {
-        [self.layer insertSublayer:backgroundLayer atIndex:0];
-    }
-}
-
 - (void)drawRect:(CGRect)rect {
-    // Background
-    CAGradientLayer *gradientLayer = [[CAGradientLayer alloc] init];
-    UIColor *darkColor = [UIColor colorWithHex:0x9F9F9F];
-    UIColor *lightColor = [UIColor colorWithHex:0xEFEFEF];
-    gradientLayer.frame = CGRectMake(0, 0, 1024, _maxFrame.size.height);
-    // TODO: USE IMAGE!!!
-    gradientLayer.colors = [NSArray arrayWithObjects:
-                            (id)[darkColor CGColor], 
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            (id)[lightColor CGColor],
-                            nil];
-    [self setBackgroundLayer:gradientLayer];
-
+    self.backgroundColor = [[UTThemeManager sharedTheme]sortViewBackgroundColor];
+    
     // Sort Column Button Controls
     KeyLabelValue *firstItemText = [_sortItems objectAtIndex:_currenItemIndex];
     
     _segmentedControl = [[UISegmentedControl alloc] initWithItems:
                          [NSArray arrayWithObjects:firstItemText.label, 
-                          [UIImage imageNamed:@"up.png"], nil]];
+                          [[UTThemeManager sharedTheme]sortImageForDirection:SortDirectionAscending], nil]];
     [self setSortImageWithDirection:_currentSortDirection];
     
-    [_segmentedControl addTarget:self action:@selector(changeSort:) forControlEvents:UIControlEventValueChanged];
+    [_segmentedControl addTarget:self action:@selector(changeSort:event:) forControlEvents:UIControlEventValueChanged];
     _segmentedControl.segmentedControlStyle = UISegmentedControlStyleBar;
-    _segmentedControl.tintColor = [UIColor darkGrayColor];
     [_segmentedControl setWidth:200.0f forSegmentAtIndex:0];
     [_segmentedControl setWidth:40.0f forSegmentAtIndex:1];
     
     [self addSubview:_segmentedControl];
     [_segmentedControl centerInSuperView];
-
 }
 
 - (void)dealloc {

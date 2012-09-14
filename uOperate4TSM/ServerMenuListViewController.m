@@ -9,7 +9,7 @@
 #import "ServerMenuListViewController.h"
 #import "OperationsStore.h"
 #import "Server.h"
-#import "OperationItemCell.h"
+#import "ServerMenuCell.h"
 
 #import "OperationsMenu.h"
 #import "OperationsPanelViewController.h"
@@ -22,7 +22,6 @@
 #import "ServerListViewController.h"
 #import "EmptyPanelViewController.h"
 
-#define CellIdentifier @"OperationItemCell"
 #define kLastServerName @"LastServerName"
 #define kLastPanelIndex @"LastPanelIndex"
 
@@ -32,7 +31,8 @@
     self = [super initWithStyle:style];
     if (self) {
         self.title = @"TSM Server";
-        [[self tableView] setRowHeight:OperationItemCellHeight];
+        self.tableView.rowHeight = ServerMenuCell.rowHeight;
+        self.tableView.backgroundView = [[UTThemeManager sharedTheme] backgroundImageViewForServerMenu];
     }
     return self;
 }
@@ -40,8 +40,8 @@
 - (void)viewDidLoad{
     [super viewDidLoad];
     
-    UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
-    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+    UINib *nib = [UINib nibWithNibName:ServerMenuCell.nibName bundle:nil];
+    [[self tableView] registerNib:nib forCellReuseIdentifier:ServerMenuCell.cellIdentifier];
     
     [self initToolbar];
     [self refreshData];
@@ -88,9 +88,11 @@
 
 - (void)initToolbar {
     UIBarButtonItem *settingsButton = [[UIBarButtonItem alloc] 
-                                       initWithImage:[UIImage imageNamed:@"settings_toolbar.png"] style:UIBarButtonItemStylePlain
+                                       initWithImage:[[UTThemeManager sharedTheme]toolbarSettingsImage]
+                                       style:UIBarButtonItemStylePlain
                                        target:self 
                                        action:@selector(showSettings:)];
+            
     [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
 }
 
@@ -134,7 +136,7 @@
 
 #pragma mark - LogInViewControllerDelegate
 
-- (void)logInViewController:(LogInViewController *)logInViewController didFinishLogin:(id)token {
+- (void)logInViewController:(AuthenticationViewController *)logInViewController didFinishLogin:(id)token {
 //    XLog();
     [self dismissViewControllerAnimated:YES completion:^{
         // TODO: do we need the token at this point? Better be only in login controller?
@@ -149,12 +151,13 @@
 #pragma mark -
 
 - (void)edit:(id)sender {
-    [self.tableView setEditing:YES animated:YES];
+    [self setEditing:YES animated:YES];
     [self.navigationItem setLeftBarButtonItem:self.doneButton animated:NO];
+    [self.navigationItem setRightBarButtonItem:nil animated:YES];
 }
 
 - (void)done:(id)sender {
-    [self.tableView setEditing:NO animated:YES];
+    [self setEditing:NO animated:YES];
     if (_dataChanged) {
         [self saveServerList];
         // TODO: if we use real network access to get the data, this must be solved in another way!
@@ -166,6 +169,7 @@
         [self setSavedServerAsSelectedItem];
     }
      [self.navigationItem setLeftBarButtonItem:self.editButton animated:NO];
+     [self.navigationItem setRightBarButtonItem:self.addButton animated:YES];
 }
 
 - (void)showSettings:(id)sender {
@@ -383,8 +387,13 @@
 }
 
 - (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath { 
-    return UITableViewCellEditingStyleDelete;
-}  
+    // disable swipe to delete, because we loose selection
+    // TODO: research, why we loose selection for swipe to delete!
+    if (self.isEditing) {
+        return UITableViewCellEditingStyleDelete;
+    }
+    return UITableViewCellEditingStyleNone;
+}
 
 - (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath {
     [self.sourceItems moveObjectFromIndex:[sourceIndexPath row]
@@ -393,19 +402,10 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
-    // TODO: use this, if we want to edit a Server!
-    //cell.accessoryType = UITableViewCellAccessoryDetailDisclosureButton;
-    if (![self splitViewController]) {
-        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-    }
-    
-    [cell setHideInfoButton:YES];
-    [cell setHideProcessIndicatorButton:YES];
+    ServerMenuCell *cell = [tableView dequeueReusableCellWithIdentifier:ServerMenuCell.cellIdentifier];
     
     Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
-    UIImage *statusImage = [UIImage imageNamed:[NSString stringWithFormat:@"status-%d.png", [server status]]];
-    [[cell rightImageView] setImage:statusImage];
+    [cell setStatusAppearanceForServerStatus:server.status];
     
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];

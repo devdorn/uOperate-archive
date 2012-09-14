@@ -17,7 +17,7 @@
     self = [super initWithFrame:frame];
     
     if (self) {
-        [self setBackgroundColor:[UIColor whiteColor]];
+        [self setBackgroundColor:[[UTThemeManager sharedTheme]informationViewBackgroundColor]];
 
         CGFloat horizontalSpace = 10.0;
         CGFloat verticalSpace = 5.0;
@@ -30,8 +30,8 @@
         for (KeyLabelValue *lv in labelAndValues) {
             UILabel *textLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
             [textLabel setText: [[lv label] stringByAppendingString:@": "]];
-            [textLabel setFont:[UIFont boldSystemFontOfSize:12.0f]];
-            [textLabel setTextColor:[UIColor blackColor]];
+            [textLabel setFont:[[UTThemeManager sharedTheme]boldFontOfSize:12.0f]];
+            [textLabel setTextColor:[[UTThemeManager sharedTheme]informationViewTextColor]];
             [textLabel setBackgroundColor:[UIColor clearColor]];
             [textLabel setAdjustsFontSizeToFitWidth:NO];
             [textLabel sizeToFit];
@@ -45,8 +45,8 @@
             
             UILabel *valueLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
             [valueLabel setText:[Common convertToString:[lv value]]];
-            [valueLabel setFont:[UIFont systemFontOfSize:12.0f]];
-            [textLabel setTextColor:[UIColor blackColor]];
+            [valueLabel setFont:[[UTThemeManager sharedTheme]fontOfSize:12.0f]];
+            [textLabel setTextColor:[[UTThemeManager sharedTheme]informationViewTextColor]];
             [valueLabel setBackgroundColor:[UIColor clearColor]];
             [valueLabel setAdjustsFontSizeToFitWidth:NO];
             [valueLabel sizeToFit];

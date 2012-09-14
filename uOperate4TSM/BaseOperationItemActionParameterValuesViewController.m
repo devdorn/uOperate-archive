@@ -185,7 +185,8 @@
     }
 }
 
-- (void)dealloc {
+- (void)viewDidUnload {
+    [super viewDidUnload];
     self.delegate = nil;
 }
 

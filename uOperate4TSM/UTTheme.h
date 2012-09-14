@@ -1,0 +1,93 @@
+//
+//  UTTheme.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 10.09.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+#import <QuartzCore/QuartzCore.h>
+#import "UIColor+Hex.h"
+
+@protocol UTTheme <NSObject>
+
+- (UIColor *)mainColor;
+- (UIColor *)highlightColor;
+- (UIColor *)shadowColor;
+- (UIColor *)backgroundColor;
+
+- (UIColor *)baseTintColor;
+- (UIColor *)accentTintColor;
+
+- (UIColor *)tableSectionHeaderTextColor;
+- (UIColor *)tableFooterTextColor;
+- (UIColor *)selectedCellLabelColor;
+- (UIColor *)cellDetailLabelTextColor;
+- (UIColor *)cellLabelTextColor;
+- (UIColor *)cellBackgroundColor;
+- (UIColor *)alternateCellBackgroundColor;
+- (UIColor *)groupedCellBackgroundColor;
+- (UIColor *)groupedCellAlternateBackgroundColor;
+
+- (UIColor *)refreshLabelTextColor;
+- (UIColor *)toolBarTextColor;
+
+- (UIColor *)informationViewBackgroundColor;
+- (UIColor *)informationViewTextColor;
+
+- (UIColor *)informationSectionBackgroundColor;
+- (UIColor *)informationSectionTextColor;
+
+- (UIColor *)validationValidColor;
+- (UIColor *)validationWarningColor;
+- (UIColor *)validationErrorColor;
+- (UIColor *)validColor;
+- (UIColor *)warningColor;
+- (UIColor *)errorColor;
+
+- (UIColor *)sortViewBackgroundColor;
+
+- (UIColor *)textColorForServerMenuSelected:(BOOL)selected;
+
+- (UIFont *)toolBarFont;
+
+- (UIFont *)fontOfSize:(CGFloat)size;
+- (UIFont *)boldFontOfSize:(CGFloat)size;
+
+- (CGSize)shadowOffset;
+
+- (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics;
+
+- (UIImage *)barButtonBackgroundForState:(UIControlState)state style:(UIBarButtonItemStyle)style barMetrics:(UIBarMetrics)barMetrics;
+
+- (UIImage *)backBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
+
+- (UIImage *)toolbarBackgroundForBarMetrics:(UIBarMetrics)metrics;
+
+- (UIImage *)tableBackground;
+
+- (UIImage *)backgroundImageForServerMenuSelected:(BOOL)selected;
+
+- (UIImage *)sortImageForDirection:(SortDirection)sortDirection;
+
+- (UIImage *)statusImageForStatus:(NSUInteger)status;
+- (UIImage *)serverStatusImageForStatus:(NSUInteger)status;
+
+- (UIImage *)toolbarSettingsImage;
+
+- (UIImageView *)backgroundImageViewForServerMenu;
+
+@end
+
+@interface UTThemeManager : NSObject
+
++ (id <UTTheme>)sharedTheme;
+
++ (void)customizeAppAppearance;
++ (void)customizeView:(UIView *)view;
++ (void)customizeTableView:(UITableView *)tableView;
++ (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel;
++ (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView;
+
+@end

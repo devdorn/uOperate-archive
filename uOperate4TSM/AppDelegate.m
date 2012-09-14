@@ -10,7 +10,7 @@
 
 #import "ServerMenuListViewController.h"
 #import "EmptyPanelViewController.h"
-#import "LogInViewController.h"
+#import "UTTheme.h"
 
 #import <RestKit/RestKit.h>
 
@@ -22,7 +22,9 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
-    self.window.backgroundColor = [UIColor blackColor];
+
+    // initialize theme manager and appearance proxies
+    [UTThemeManager customizeAppAppearance];
     
     // We need to know, if someone is tapping somewhere
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]
@@ -42,8 +44,6 @@
                                                  name:NOTIFICATION_AUTHENTICATION_NEEDED
                                                object:nil];
 
-    
-    
     StartViewController *startView = [[StartViewController alloc] init];
     startView.delegate = self;
     self.window.rootViewController = startView;
@@ -99,7 +99,8 @@
         if (Common.isIPad) {
             [self setDetailNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
             
-            NSArray *viewControllers = [NSArray arrayWithObjects:self.masterNavigationController, self.detailNavigationController, nil];
+            NSArray *viewControllers = [NSArray arrayWithObjects:self.masterNavigationController,
+                                        self.detailNavigationController, nil];
             UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
             [splitViewController setViewControllers:viewControllers];
             
@@ -148,9 +149,7 @@
 - (void)applicationWillEnterForeground:(UIApplication *)application {
 //     XLog();
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
-    if (YES) {
-        [self initStartView];
-    }
+     [self initStartView];
 }
 
 - (void)applicationDidBecomeActive:(UIApplication *)application {

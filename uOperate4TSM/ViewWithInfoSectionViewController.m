@@ -7,9 +7,6 @@
 //
 
 #import "ViewWithInfoSectionViewController.h"
-#import "RoundedRectView.h"
-
-#define INFO_SECTION_BACKGROUND_COLOR [UIColor colorWithRed: 224.0/255.0 green: 227.0/255.0 blue: 232.0/255.0 alpha:1.0];
 
 @implementation ViewWithInfoSectionViewController
 
@@ -33,7 +30,7 @@
     //    XLog(@"tableFrame: %@ ", NSStringFromCGRect(tableFrame));
     
     self.contentView = [[UIScrollView alloc] initWithFrame:contentFrame];
-    self.contentView.backgroundColor = DEFAULT_VIEW_BACKGROUND_COLOR;
+    self.contentView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColor];
     
     [[self view] addSubview:self.contentView];
     
@@ -44,7 +41,7 @@
     //    XLog(@"sectionFrame: %@ ", NSStringFromCGRect(sectionFrame));
     
     self.sectionView = [[UIView alloc] initWithFrame:sectionFrame];
-    self.sectionView.backgroundColor = DEFAULT_VIEW_BACKGROUND_COLOR;
+    self.sectionView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColor];
     [[self view] addSubview:self.sectionView];
     
     CGFloat labelSpace = 10.0;
@@ -59,10 +56,10 @@
     self.sectionInfoTitleLabel = [[UILabel alloc] initWithFrame:sectionTitleFrame];
     
     self.sectionInfoTitleLabel.backgroundColor = [UIColor clearColor];
-    self.sectionInfoTitleLabel.textColor = DEFAULT_TABLE_SECTION_HEADER_TEXT_COLOR;
-    self.sectionInfoTitleLabel.font = [UIFont boldSystemFontOfSize: 17];
-    self.sectionInfoTitleLabel.shadowColor = DEFAULT_TEXT_SHADOW_COLOR
-    self.sectionInfoTitleLabel.shadowOffset = DEFAULT_TEXT_SHADOW_OFFSET;
+    self.sectionInfoTitleLabel.textColor = [[UTThemeManager sharedTheme] tableSectionHeaderTextColor];
+    self.sectionInfoTitleLabel.font = [[UTThemeManager sharedTheme]boldFontOfSize:17.0f];
+    self.sectionInfoTitleLabel.shadowColor = [[UTThemeManager sharedTheme] shadowColor];
+    self.sectionInfoTitleLabel.shadowOffset = [[UTThemeManager sharedTheme] shadowOffset];
     
     [self.sectionView addSubview:self.sectionInfoTitleLabel];
     
@@ -80,8 +77,8 @@
     
     //    XLog(@"infoViewFrame: %@ ", NSStringFromCGRect(infoViewFrame));
     
-    self.sectionInfoView = [[RoundedRectView alloc] initWithFrame:infoViewFrame];
-    self.sectionInfoView.backgroundColor = INFO_SECTION_BACKGROUND_COLOR;
+    self.sectionInfoView = [[UIView alloc] initWithFrame:infoViewFrame];
+    self.sectionInfoView.backgroundColor = [[UTThemeManager sharedTheme]informationSectionBackgroundColor];
     [self.sectionView addSubview:self.sectionInfoView];
     
     
@@ -93,8 +90,8 @@
     
     self.sectionInfoTextView = [[UITextView alloc] initWithFrame:infoTextViewFrame];
     [self.sectionInfoView addSubview:self.sectionInfoTextView];
-    self.sectionInfoTextView.textColor = [UIColor grayColor];
-    self.sectionInfoTextView.font = [UIFont systemFontOfSize:14.0];
+    self.sectionInfoTextView.textColor = [[UTThemeManager sharedTheme]informationSectionTextColor];
+    self.sectionInfoTextView.font = [[UTThemeManager sharedTheme]fontOfSize:14.0f];
     self.sectionInfoTextView.backgroundColor = [UIColor clearColor];
     self.sectionInfoTextView.editable = NO;
 }

@@ -30,38 +30,21 @@
     dispatch_once(&once, ^{
         operationalStore = [[super allocWithZone:NULL] init];
         [operationalStore initObjectMappings];
+        operationalStore.currentRequests = [[NSMutableDictionary alloc] init];
     });
     return operationalStore;
 }
 
 - (RKObjectManager *)objectManager {
     if (![RKObjectManager sharedManager]) {
-        // TODO: delete DEBUG code
         RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
-        //    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
-        
-        // BasUrl: get from Settings"
+//        RKLogSetAppLoggingLevel(RKLogLevelDebug);
+//        RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
+
+        // TODO: BaseUrl: get from Settings / Lizense Information"
         NSURL *baseUrl = [NSURL URLWithString:BaseUrl];
         RKObjectManager *objectManager = [[RKObjectManager alloc] initWithBaseURL:[RKURL URLWithBaseURL:baseUrl]];
-        //    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
-        //    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
         objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
-
-        // for Servervalidation SSL we need the ca-cert
-        RKClient *client =  objectManager.client;
-
-        // DUMMY, if we don't have ca cert
-        //client.disableCertificateValidation = YES;
-        // see: https://github.com/RestKit/RestKit/pull/131
-        // assumes that the CA cert has been exported to a DER-encoded X.509 .cer file in the app's bundle
-        NSData* certData = [NSData dataWithContentsOfFile:[[NSBundle mainBundle] pathForResource:@"devdornCA" ofType:@"der"]];
-        if([certData length]) {
-            SecCertificateRef cert = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)certData);
-            if(cert != NULL) {
-                [client addRootCertificate:cert];
-                CFRelease(cert);
-            }
-        }
         return objectManager;
     } else {
         return [RKObjectManager sharedManager];
@@ -83,21 +66,94 @@
     [self.objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@""];
 }
 
-- (void)loadServersWithBlock:(void (^)(id data, NSError * error))block {
-    XLog();
-    [self loadObjectsAtResourcePath:@"/servers" usingBlock:block];
+- (void)cancelRequestWithIdentifier:(id)identifier {
+    RKRequest *request = [self.currentRequests objectForKey:[NSNumber numberWithUnsignedInt:[identifier hash]]];
+    [self.objectManager.requestQueue cancelRequest:request];
 }
 
-- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath usingBlock:(void (^)(id data, NSError * error))block {
+- (void)loadServersWithIdentifier:(id)identifier andBlock:(void (^)(id data, NSError * error))block {
+    XLog();
+    // LIVE [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
+
+    // DUMMY!
+    NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
+    block(data, nil);
+}
+
+- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withIdentifier:(id)identifier usingBlock:(void (^)(id data, NSError * error))block
+{
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
+        self.currentChallenge = nil;
+        NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[identifier hash]];
+
+        // we need to cancel requests, therfore we must be save them temporary
+        if (![self.currentRequests objectForKey:newIdentifier]) {
+            [self.currentRequests setObject:loader forKey:newIdentifier];
+        }
+
+        loader.customAuthChallengeHandling = YES;
+//        loader.disableCertificateValidation = YES;
+        
         __block BOOL needsAuthentication = NO;
     
-        loader.onDidLoadResponse = ^(RKResponse *response) {
-            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
-            XLog(@"getting accesstoken : %@", authToken);
+//        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
+//        if (!token) {
+//            loader.username = @"bdorn";
+//            loader.password = @"password";
+//            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
+//        } else {
+//            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
+//        }
+
+        loader.onCanAuthenticateAgainstProtectionSpace = ^(NSURLProtectionSpace *space) {
+            XLog(@"onCanAuthenticateAgainstProtectionSpace : %@", [space authenticationMethod]);
+           
+            #if TARGET_IPHONE_SIMULATOR
+            if ([[space authenticationMethod] isEqualToString:NSURLAuthenticationMethodServerTrust]) {
+                return YES;
+            }
+            #endif
+            BOOL result = [ChallengeHandler supportsProtectionSpace:space];
+            XLog(@"%@ -> %d", [space authenticationMethod], result);
+            return result;
+        };
+        
+        loader.onDidReceiveAuthenticationChallenge = ^(NSURLAuthenticationChallenge *challenge) {
+            XLog(@"onDidReceiveAuthenticationChallenge : %@", challenge);
+
+            #if TARGET_IPHONE_SIMULATOR
+            NSURLProtectionSpace *protectionSpace = [challenge protectionSpace];
+            NSString *authMethod = [protectionSpace authenticationMethod];
+            if(authMethod == NSURLAuthenticationMethodServerTrust ) {
+                [[challenge sender] useCredential:[NSURLCredential credentialForTrust:[protectionSpace serverTrust]] forAuthenticationChallenge:challenge];
+                return;
+            }
+            #endif
+          
+            XLog(@"didReceiveAuthenticationChallenge %@ %zd", [[challenge protectionSpace] authenticationMethod], (ssize_t) [challenge previousFailureCount]);
             
-            [[SettingsStoreUserDefaults sharedStore] setObject:authToken forKey:kAccessToken];
-            [[SettingsStoreUserDefaults sharedStore] synchronize];
+            assert(self.currentChallenge == nil);
+            if ([challenge previousFailureCount] < 5) {
+                self.currentChallenge = [ChallengeHandler handlerForChallenge:challenge parentViewController:
+                                         [[[UIApplication sharedApplication] delegate] window].rootViewController];
+                if (self.currentChallenge == nil) {
+                    [[challenge sender] continueWithoutCredentialForAuthenticationChallenge:challenge];
+                } else {
+                    self.currentChallenge.delegate = self;
+                    [self.currentChallenge start];
+                }
+            } else {
+                [[challenge sender] cancelAuthenticationChallenge:challenge];
+            }
+        };
+        
+        loader.onDidLoadResponse = ^(RKResponse *response) {
+        [self.currentRequests removeObjectForKey:newIdentifier];
+//            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
+//            XLog(@"getting accesstoken : %@", authToken);
+//            
+//            [[SettingsStoreUserDefaults sharedStore] setObject:authToken forKey:kAccessToken];
+//            [[SettingsStoreUserDefaults sharedStore] synchronize];
 
 //            TODO: handle login dialog!
             // call selector on Main Thread (search for correct message)!
@@ -126,25 +182,51 @@
             if (!needsAuthentication) {
                 block(objects, nil);
             }
-            
+        };
+        
+        loader.onDidFailLoadWithError = ^(NSError *error) {
+            XLog(@"Error:%@", error);
         };
         
         loader.onDidFailWithError = ^(NSError *error) {
+            [self.currentRequests removeObjectForKey:newIdentifier];
             if (!needsAuthentication) {
                 block(nil, error);    
             }
         };
 
-        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
-        if (!token) {
-            loader.username = @"bdorn";
-            loader.password = @"password";
-            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
-        } else {
-            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
-        }
     }];
 }
+
+
+#pragma mark * Authentication challenge UI
+
+- (void)challengeHandlerDidFinish:(ChallengeHandler *)handler
+// Called by the authentication challenge handler once the challenge is
+// resolved.  We twiddle our internal state and then call the -resolve method
+// to apply the challenge results to the NSURLAuthenticationChallenge.
+{
+    ChallengeHandler *challenge;
+    assert(handler == self.currentChallenge);
+    
+    // We want to nil out currentChallenge because we've really done with this
+    // challenge now and, for example, if the next operation kicks up a new
+    // challenge, we want to make sure that currentChallenge is ready to receive
+    // it.
+    //
+    // We want the challenge to hang around after we've nilled out currentChallenge,
+    // so retain/autorelease it.
+    
+    challenge = self.currentChallenge;
+    self.currentChallenge = nil;
+    
+    // If the credential isn't present, this will trigger a -connection:didFailWithError:
+    // callback.
+    XLog(@"resolve %@ -> %@", [[challenge.challenge protectionSpace] authenticationMethod], challenge.credential);
+
+    [challenge resolve];
+}
+
 
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {
     // only save server names! We don't want to save status or anything else

@@ -31,9 +31,9 @@
     }
     
     if (validationResult) {
-        self.leftView.backgroundColor = [UIColor greenColor];
+        self.leftView.backgroundColor = [[UTThemeManager sharedTheme]validationValidColor];
     } else {
-        self.leftView.backgroundColor = [UIColor redColor];       
+        self.leftView.backgroundColor = [[UTThemeManager sharedTheme]validationErrorColor];
     }
 }
 
@@ -156,6 +156,22 @@ static char CANCEL_IDENTIFER;
         [alert addButtonWithTitle:buttonTitle];
 
     return alert;
+}
+
++ (void)alertView:(UIAlertView*) alertView didDismissWithButtonIndex:(NSInteger) buttonIndex {
+    
+	if(buttonIndex == [alertView cancelButtonIndex])
+	{
+		if (alertView.cancelBlock) {
+            alertView.cancelBlock();
+        }
+	}
+    else
+    {
+        if (alertView.dismissBlock) {
+            alertView.dismissBlock(buttonIndex - 1); // cancel button is button 0
+        }
+    }
 }
 
 @end

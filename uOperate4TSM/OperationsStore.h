@@ -7,13 +7,15 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "ChallengeHandler.h"
 
 @class Server;
 @class Library;
 
-@interface OperationsStore : NSObject {
-    int _retryCounter;
-}
+@interface OperationsStore : NSObject <ChallengeHandlerDelegate>
+
+@property (nonatomic, strong) ChallengeHandler *currentChallenge;
+@property (nonatomic, strong) NSMutableDictionary *currentRequests;
 
 + (OperationsStore *)sharedStore;
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;
@@ -30,6 +32,7 @@
 - (NSMutableArray *)fetchDrivesForServer:(Server *)server;
 - (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
 
-- (void)loadServersWithBlock:(void (^)(id data, NSError * error))block;
+- (void)loadServersWithIdentifier:(id)identifier andBlock:(void (^)(id data, NSError * error))block;
+- (void)cancelRequestWithIdentifier:(id)identifier;
 
 @end
