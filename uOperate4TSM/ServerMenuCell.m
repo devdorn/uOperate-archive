@@ -76,4 +76,14 @@
     self.statusImageView.image = [[UTThemeManager sharedTheme]serverStatusImageForStatus:status];
 }
 
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+
+    // re-positioning because of the rack background image
+    CGRect frame = self.contentView.frame;
+    self.contentView.frame = CGRectMake(frame.origin.x -1.0f, frame.origin.y, frame.size.width, frame.size.height);
+}
+
+
 @end
