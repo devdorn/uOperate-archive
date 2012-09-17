@@ -20,6 +20,8 @@ namespace uOperate.TSMServer.Api.Controllers {
                 FileName = string.Format("client_{0}.p12", Convert.ToInt32(id))
             };
 
+            var uri = Url.Link("DefaultApi", new { controller = "Registration" });
+            result.Headers.Location = new Uri(uri);
             return result;
         }
     }
