@@ -11,8 +11,8 @@
 
 #define CONTENT_INSET 10.0f
 #define CAP_INSET 24.0f
-#define ARROW_BASE 45.5f
-#define ARROW_HEIGHT 22.5f
+#define ARROW_BASE 22.0f
+#define ARROW_HEIGHT 18.0f
 
 @implementation PopoverBackgroundView
 
@@ -80,7 +80,7 @@
     CGFloat _top = 0.0;
     CGFloat _coordinate = 0.0;
     CGAffineTransform _rotation = CGAffineTransformIdentity;
-    CGFloat _border = 3.0;
+    CGFloat _border = 2.6;
     
     switch (self.arrowDirection) {
         case UIPopoverArrowDirectionUp:
@@ -101,7 +101,7 @@
             _left += ARROW_BASE;
             _width -= ARROW_BASE;
             _coordinate = ((self.frame.size.height / 2) + self.arrowOffset) - (ARROW_HEIGHT/2);
-            _arrowView.frame = CGRectMake(0, _coordinate + _border, ARROW_BASE, ARROW_HEIGHT);
+            _arrowView.frame = CGRectMake(_border, _coordinate, ARROW_BASE, ARROW_HEIGHT);
             _rotation = CGAffineTransformMakeRotation( -M_PI_2 );
             break;
             
