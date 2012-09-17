@@ -240,6 +240,7 @@
 }
 
 - (void)transferBarButtonToViewController:(UIViewController *)viewController {
+    
     // Get the navigation controller in the detail spot of the split view controller 
     UINavigationController *nvc = [[[self splitViewController] viewControllers] 
                                    objectAtIndex:1];
@@ -257,13 +258,13 @@
     // Change button Text
     NSString *buttonText = [NSString stringWithFormat:@"%@ (%@)",
                             self.title, ((Server *)self.selectedItem).title];
-    [[currentVCItem leftBarButtonItem] setTitle:buttonText];
-    
+    [[currentVCItem backBarButtonItem] setTitle:buttonText];
+
     // Tell new view controller to use left bar button item of current nav item 
-    [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem] animated:YES];
+    [[viewController navigationItem] setBackBarButtonItem:[currentVCItem backBarButtonItem]];
     
     // Remove the bar button item from the current view controller's nav item
-    [currentVCItem setLeftBarButtonItem:nil animated:YES];
+    [currentVCItem setBackBarButtonItem:nil];
 }
 
 #pragma mark - Actions
