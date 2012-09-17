@@ -26,8 +26,17 @@
     id <UTTheme> theme = [self sharedTheme];
     
     UINavigationBar *navigationBarAppearance = [UINavigationBar appearance];
-
     [navigationBarAppearance setBackgroundImage:[theme navigationBackgroundForBarMetrics:UIBarMetricsDefault] forBarMetrics:UIBarMetricsDefault];
+    
+//    UINavigationBar *navigationBarAppearance = [UINavigationBar appearanceWhenContainedIn:[UISplitViewController class], nil];
+//    [navigationBarAppearance setBackgroundImage:[theme navigationBackgroundForBarMetrics:UIBarMetricsDefault] forBarMetrics:UIBarMetricsDefault];
+
+    
+    // resetting background for PopOver
+//    UINavigationBar *navigationBarPopOverAppearance = [UINavigationBar appearanceWhenContainedIn:[UIPopoverController class], nil];
+//    [navigationBarPopOverAppearance setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
+//    
+    
 //    [navigationBarAppearance setBackgroundImage:[theme navigationBackgroundForBarMetrics:UIBarMetricsLandscapePhone] forBarMetrics:UIBarMetricsLandscapePhone];
     
     NSMutableDictionary *navigationBarTitleTextAttributes = [[NSMutableDictionary alloc] init];
@@ -46,7 +55,7 @@
     [navigationBarAppearance setTitleTextAttributes:navigationBarTitleTextAttributes];
     
     UIToolbar *toolbarAppearance = [UIToolbar appearance];
-    [toolbarAppearance setBackgroundImage:[theme toolbarBackgroundForBarMetrics:UIBarMetricsDefault] forToolbarPosition:UIToolbarPositionAny barMetrics:UIBarMetricsDefault];
+    [toolbarAppearance setBackgroundImage:[theme toolbarBackgroundForBarMetrics:UIBarMetricsDefault] forToolbarPosition:UIToolbarPositionBottom barMetrics:UIBarMetricsDefault];
 //    [toolbarAppearance setBackgroundImage:[theme toolbarBackgroundForBarMetrics:UIBarMetricsLandscapePhone] forToolbarPosition:UIToolbarPositionAny barMetrics:UIBarMetricsLandscapePhone];
     
     //

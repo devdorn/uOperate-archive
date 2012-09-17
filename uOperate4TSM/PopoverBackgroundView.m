@@ -9,10 +9,10 @@
 #import "PopoverBackgroundView.h"
 #import <QuartzCore/QuartzCore.h>
 
-#define CONTENT_INSET 10.0
-#define CAP_INSET 25.0
-#define ARROW_BASE 25.0
-#define ARROW_HEIGHT 25.0
+#define CONTENT_INSET 10.0f
+#define CAP_INSET 24.0f
+#define ARROW_BASE 45.5f
+#define ARROW_HEIGHT 22.5f
 
 @implementation PopoverBackgroundView
 
@@ -21,6 +21,7 @@
         _borderImageView = [[UIImageView alloc] initWithImage:[[UIImage imageNamed:@"popover_border"] resizableImageWithCapInsets:UIEdgeInsetsMake(CAP_INSET,CAP_INSET,CAP_INSET,CAP_INSET)]];
 
         _arrowView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"popover_arrow"]];
+
         [self addSubview:_borderImageView];
         [self addSubview:_arrowView];
         
@@ -79,19 +80,20 @@
     CGFloat _top = 0.0;
     CGFloat _coordinate = 0.0;
     CGAffineTransform _rotation = CGAffineTransformIdentity;
+    CGFloat _border = 3.0;
     
     switch (self.arrowDirection) {
         case UIPopoverArrowDirectionUp:
             _top += ARROW_HEIGHT;
             _height -= ARROW_HEIGHT;
             _coordinate = ((self.frame.size.width / 2) + self.arrowOffset) - (ARROW_BASE/2);
-            _arrowView.frame = CGRectMake(_coordinate, 0, ARROW_BASE, ARROW_HEIGHT);
+            _arrowView.frame = CGRectMake(_coordinate, _border, ARROW_BASE, ARROW_HEIGHT);
             break;
             
         case UIPopoverArrowDirectionDown:
             _height -= ARROW_HEIGHT;
             _coordinate = ((self.frame.size.width / 2) + self.arrowOffset) - (ARROW_BASE/2);
-            _arrowView.frame = CGRectMake(_coordinate, _height, ARROW_BASE, ARROW_HEIGHT);
+            _arrowView.frame = CGRectMake(_coordinate, _height - _border, ARROW_BASE, ARROW_HEIGHT);
             _rotation = CGAffineTransformMakeRotation( M_PI );
             break;
             
@@ -99,14 +101,14 @@
             _left += ARROW_BASE;
             _width -= ARROW_BASE;
             _coordinate = ((self.frame.size.height / 2) + self.arrowOffset) - (ARROW_HEIGHT/2);
-            _arrowView.frame = CGRectMake(0, _coordinate, ARROW_BASE, ARROW_HEIGHT);
+            _arrowView.frame = CGRectMake(0, _coordinate + _border, ARROW_BASE, ARROW_HEIGHT);
             _rotation = CGAffineTransformMakeRotation( -M_PI_2 );
             break;
             
         case UIPopoverArrowDirectionRight:
             _width -= ARROW_BASE;
             _coordinate = ((self.frame.size.height / 2) + self.arrowOffset)- (ARROW_HEIGHT/2);
-            _arrowView.frame = CGRectMake(_width, _coordinate, ARROW_BASE, ARROW_HEIGHT);
+            _arrowView.frame = CGRectMake(_width, _coordinate + _border, ARROW_BASE, ARROW_HEIGHT);
             _rotation = CGAffineTransformMakeRotation( M_PI_2 );
             break;
     }
