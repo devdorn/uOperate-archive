@@ -32,12 +32,9 @@
         
         _borderImageView.layer.cornerRadius = 5.0f;
         _borderImageView.layer.masksToBounds = NO;
-//        _borderImageView.layer.borderWidth = 1.0f;
-//        _borderImageView.layer.borderColor = [UIColor blackColor].CGColor;
-        
         _borderImageView.layer.shadowColor = [UIColor blackColor].CGColor;
-        _borderImageView.layer.shadowOpacity = 0.8;
-        _borderImageView.layer.shadowRadius = 50;
+        _borderImageView.layer.shadowOpacity = 0.6;
+        _borderImageView.layer.shadowRadius = 30;
         _borderImageView.layer.shadowOffset = CGSizeMake(-10.0f, 10.0f);
 
     }
@@ -98,26 +95,23 @@
             break;
             
         case UIPopoverArrowDirectionLeft:
-            _left += ARROW_BASE;
-            _width -= ARROW_BASE;
+            _left += ARROW_HEIGHT;
+            _width -= ARROW_HEIGHT;
             _coordinate = ((self.frame.size.height / 2) + self.arrowOffset) - (ARROW_HEIGHT/2);
-            _arrowView.frame = CGRectMake(_border, _coordinate, ARROW_BASE, ARROW_HEIGHT);
+            // don't ask about the 1.0 here. It's the best looking version on iPad retina..
+            _arrowView.frame = CGRectMake(1.0, _coordinate, ARROW_BASE, ARROW_HEIGHT);
             _rotation = CGAffineTransformMakeRotation( -M_PI_2 );
             break;
             
         case UIPopoverArrowDirectionRight:
-            _width -= ARROW_BASE;
+            _width -= ARROW_HEIGHT;
             _coordinate = ((self.frame.size.height / 2) + self.arrowOffset)- (ARROW_HEIGHT/2);
-            _arrowView.frame = CGRectMake(_width, _coordinate + _border, ARROW_BASE, ARROW_HEIGHT);
+            _arrowView.frame = CGRectMake(_width - (2 * _border), _coordinate, ARROW_BASE, ARROW_HEIGHT);
             _rotation = CGAffineTransformMakeRotation( M_PI_2 );
             break;
     }
 
     _borderImageView.frame = CGRectMake(_left, _top, _width, _height);
-    
-    XLog(@"borderImage.frame = %@", NSStringFromCGRect(_borderImageView.frame));
-    XLog(@"_arrowView.frame = %@", NSStringFromCGRect(_arrowView.frame));
-    
     [_arrowView setTransform:_rotation];
 }
 
