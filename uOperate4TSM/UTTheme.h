@@ -70,6 +70,8 @@
 - (UIImage *)logBarButtonImageForState:(UIControlState)state;
 - (UIImage *)refreshBarButtonImageForState:(UIControlState)state;
 - (UIImage *)sortBarButtonImageForState:(UIControlState)state;
+- (UIImage *)actionBarButtonImageForState:(UIControlState)state;
+- (UIImage *)settingsBarButtonImageForState:(UIControlState)state;
 
 - (UIImage *)tableBackground;
 
@@ -98,5 +100,6 @@
 + (void)customizeTableView:(UITableView *)tableView;
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel;
 + (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView;
++ (UIBarButtonItem *)UIBarButtonItemWithImage:(UIImage *)image forState:(UIControlState)state target:(id)target action:(SEL)selector;
 
 @end

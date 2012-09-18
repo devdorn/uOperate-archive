@@ -81,6 +81,26 @@
     segmentedNavDependendControlAppearance.tintColor = nil;
     
     
+    
+    UIButton *buttonInBarButtonAppearance = [UIButton appearanceWhenContainedIn:[UIToolbar class], nil];
+        
+    [buttonInBarButtonAppearance
+     setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateNormal barMetrics:UIBarMetricsDefault]
+     forState:UIControlStateNormal];
+    
+    [buttonInBarButtonAppearance
+     setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateSelected barMetrics:UIBarMetricsDefault]
+     forState:UIControlStateSelected];
+    
+    [buttonInBarButtonAppearance
+     setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault]
+     forState:UIControlStateHighlighted];
+    
+    [buttonInBarButtonAppearance
+     setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateDisabled barMetrics:UIBarMetricsDefault]
+     forState:UIControlStateDisabled];
+    
+    
 //    UIColor *mainColor = [theme mainColor];
     
     // set base tint color for all controls
@@ -148,5 +168,18 @@
 	return backgroundView;
 }
 
++ (UIBarButtonItem *)UIBarButtonItemWithImage:(UIImage *)image forState:(UIControlState)state target:(id)target action:(SEL)selector {
+ 	id <UTTheme> theme = [self sharedTheme];
+    UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
+    [button setBackgroundImage:[theme barButtonBackgroundForState:state barMetrics:UIBarMetricsDefault] forState:state];
+    
+    button.frame = CGRectMake(0, 0, image.size.width + 20.0f, 32);
+    button.showsTouchWhenHighlighted = YES;
+    [button addTarget:target action:selector forControlEvents:UIControlEventTouchUpInside];
+    [button setImage:image forState:state];
+    
+    UIBarButtonItem *barButton = [[UIBarButtonItem alloc] initWithCustomView:button];
+    return barButton;
+}
 
 @end

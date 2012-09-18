@@ -216,6 +216,15 @@
     return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_sort" forState:state]];
 }
 
+- (UIImage *)actionBarButtonImageForState:(UIControlState)state {
+    return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_action" forState:state]];
+}
+
+- (UIImage *)settingsBarButtonImageForState:(UIControlState)state {
+     return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_settings" forState:state]];   
+}
+
+
 - (UIImage *)tableBackground {
     return nil;
 }
