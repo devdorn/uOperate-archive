@@ -80,7 +80,7 @@
     CGFloat _top = 0.0;
     CGFloat _coordinate = 0.0;
     CGAffineTransform _rotation = CGAffineTransformIdentity;
-    CGFloat _border = 2.6;
+    CGFloat _border = 3;
     
     switch (self.arrowDirection) {
         case UIPopoverArrowDirectionUp:

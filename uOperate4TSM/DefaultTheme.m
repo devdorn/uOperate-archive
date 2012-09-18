@@ -42,9 +42,12 @@
     return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0];
 }
 
-
 - (UIColor *)selectedCellLabelColor {
-    return [UIColor colorWithRed:0.318f green:0.4f blue:0.569f alpha:1.0f];
+    return [UIColor colorWithHex:0xe3c4040]; //[UIColor colorWithRed:0.318f green:0.4f blue:0.569f alpha:1.0f];
+}
+
+- (UIColor *)selectedCellBackgroundColor {
+    return [UIColor colorWithHex:0xebebeb];
 }
 
 - (UIColor *)cellDetailLabelTextColor {
@@ -52,15 +55,15 @@
 }
 
 - (UIColor *)cellLabelTextColor {
-    return [UIColor darkTextColor];
+    return [UIColor whiteColor];
 }
 
 - (UIColor *)cellBackgroundColor {
-    return nil;
+    return [UIColor colorWithHex:0x747878];
 }
 
 - (UIColor *)alternateCellBackgroundColor {
-    return [UIColor colorWithWhite:0.7 alpha:0.1];
+    return [UIColor colorWithHex:0x838787]; //[UIColor colorWithWhite:0.7 alpha:0.1];
 }
 
 - (UIColor *)groupedCellBackgroundColor {
@@ -150,21 +153,65 @@
 }
 
 - (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics {
-    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 8.0f, 2.0f, 8.0f);
-    return [[UIImage imageNamed:@"menu_bar_top_bg" ] resizableImageWithCapInsets:insets];
-}
-
-- (UIImage *)barButtonBackgroundForState:(UIControlState)state style:(UIBarButtonItemStyle)style barMetrics:(UIBarMetrics)barMetrics {
-    return nil;
-}
-
-- (UIImage *)backBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics {
-    return nil;
+    return [UIImage imageNamed:@"menu_bar_bg"] ;
 }
 
 - (UIImage *)toolbarBackgroundForBarMetrics:(UIBarMetrics)metrics {
-    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 8.0f, 2.0f, 8.0f);
-    return [[UIImage imageNamed:@"menu_bar_bottom_bg" ] resizableImageWithCapInsets:insets];
+    return [UIImage imageNamed:@"menu_bar_bg"];
+}
+
+- (UIImage *)barButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics {
+    UIImage *resultImage = nil;
+    NSString *buttonName = @"standard_btn";
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 10.0f, 2.0f, 10.0f);
+    
+    switch (state) {
+        case UIControlStateNormal: {
+            resultImage =  [[UIImage imageNamed:buttonName] resizableImageWithCapInsets:insets];
+            break;
+        }
+        case UIControlStateSelected: {
+            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_selected"]] resizableImageWithCapInsets:insets];
+            break;
+        }
+        case UIControlStateHighlighted: {
+            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_highlighted"]] resizableImageWithCapInsets:insets];
+            break;
+        }
+        case UIControlStateDisabled: {
+            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_disabled"]] resizableImageWithCapInsets:insets];
+            break;
+        }
+    }
+    
+    return resultImage;
+    
+}
+
+- (UIImage *)backBarButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics {
+    UIImage *resultImage = nil;
+    NSString *buttonName = @"standard_back_btn";
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 25.0f, 2.0f, 10.0f);
+    switch (state) {
+        case UIControlStateNormal: {
+            resultImage =  [[UIImage imageNamed:buttonName] resizableImageWithCapInsets:insets];
+            break;
+        }
+        case UIControlStateSelected: {
+            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_selected"]] resizableImageWithCapInsets:insets];
+            break;
+        }
+        case UIControlStateHighlighted: {
+            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_highlighted"]] resizableImageWithCapInsets:insets];
+            break;
+        }
+        case UIControlStateDisabled: {
+            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_disabled"]] resizableImageWithCapInsets:insets];
+            break;
+        }
+    }
+    
+    return resultImage;
 }
 
 - (UIImage *)tableBackground {
@@ -194,10 +241,6 @@
     }
 }
 
-- (UIImageView *)backgroundImageViewForServerMenu {
-    return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"rack"]];
-}
-
 - (UIImage *)statusImageForStatus:(NSUInteger)status {
     return [UIImage imageNamed:[NSString stringWithFormat:@"status_icon_%d", status]];
 }
@@ -208,6 +251,72 @@
 
 - (UIImage *)toolbarSettingsImage {
     return [UIImage imageNamed:@"settings_toolbar"];
+}
+
+- (UIImageView *)backgroundImageViewForServerMenu {
+    return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"rack"]];
+}
+
+- (NSMutableDictionary *)navigationBarTitleTextAttributes {
+    NSMutableDictionary *navigationBarTitleTextAttributes = [[NSMutableDictionary alloc] init];
+    
+    UIColor *navigationBarTitleTextColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
+    UIColor *navigationBarTitleTextShadowColor = [UIColor colorWithHex:0x000000 alpha:0.35f];
+    NSValue *navigationBarTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+    
+    [navigationBarTitleTextAttributes
+     setValue:navigationBarTitleTextColor forKey:UITextAttributeTextColor];
+    [navigationBarTitleTextAttributes
+     setValue:navigationBarTitleTextShadowColor forKey:UITextAttributeTextShadowColor];
+    [navigationBarTitleTextAttributes
+     setValue:navigationBarTitleTextShadowOffset forKey:UITextAttributeTextShadowOffset];
+
+    return navigationBarTitleTextAttributes;
+}
+
+- (NSMutableDictionary *)barButtonTitleTextAttributesForState:(UIControlState)state {
+    NSMutableDictionary *defaultBarButtonTitleTextAttributes = [[NSMutableDictionary alloc] init];
+    UIColor *defaultBarButtonTitleTextColor = nil;
+    UIColor *defaultBarButtonTitleTextShadowColor = nil;
+    NSValue *defaultBarButtonTitleTextShadowOffset = nil;
+    
+    switch (state) {
+        case UIControlStateNormal: {
+            defaultBarButtonTitleTextColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
+            defaultBarButtonTitleTextShadowColor = [UIColor colorWithHex:0x000000 alpha:0.5f];
+            defaultBarButtonTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+            break;
+        }
+        case UIControlStateSelected: {
+            // Selected
+            // button text attributes only respected for UIControlStateNormal, UIControlStateHighlighted and UIControlStateDisabled
+           defaultBarButtonTitleTextColor = [UIColor colorWithHex:0x3c4040 alpha:1.0f];
+           defaultBarButtonTitleTextShadowColor = [UIColor colorWithHex:0xffffff alpha:0.8f];
+           defaultBarButtonTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, 1.0f)];
+            break;
+        }
+        case UIControlStateHighlighted: {
+            defaultBarButtonTitleTextColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
+            defaultBarButtonTitleTextShadowColor = [UIColor colorWithHex:0x000000 alpha:0.3f];
+            defaultBarButtonTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+            break;
+        }
+        case UIControlStateDisabled: {
+            defaultBarButtonTitleTextColor = [UIColor colorWithHex:0x9d9f9f alpha:1.0f];
+            defaultBarButtonTitleTextShadowColor = [UIColor colorWithHex:0x000000 alpha:0.3f];
+            defaultBarButtonTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+            break;
+        }
+    }
+
+    [defaultBarButtonTitleTextAttributes
+     setValue:defaultBarButtonTitleTextColor forKey:UITextAttributeTextColor];
+    [defaultBarButtonTitleTextAttributes
+     setValue:defaultBarButtonTitleTextShadowColor forKey:UITextAttributeTextShadowColor];
+    [defaultBarButtonTitleTextAttributes
+     setValue:defaultBarButtonTitleTextShadowOffset forKey:UITextAttributeTextShadowOffset];
+    
+    return defaultBarButtonTitleTextAttributes;
 }
 
 @end

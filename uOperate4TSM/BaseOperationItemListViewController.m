@@ -618,12 +618,14 @@
 
 - (void)selectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelColor]];
+    cell.selected = YES;
+//	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelColor]];
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
 	[cell setAccessoryType:UITableViewCellAccessoryNone];
-	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
+    cell.selected = NO;
+//	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
 }
 
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
@@ -679,7 +681,10 @@
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.row % 2 == 0 && !self.noResults) {
         [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
-    } 
+    } else {
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
+    }
+        
 }
 
 #pragma mark - Misc

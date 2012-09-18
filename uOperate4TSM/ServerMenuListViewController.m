@@ -258,13 +258,13 @@
     // Change button Text
     NSString *buttonText = [NSString stringWithFormat:@"%@ (%@)",
                             self.title, ((Server *)self.selectedItem).title];
-    [[currentVCItem backBarButtonItem] setTitle:buttonText];
-
-    // Tell new view controller to use left bar button item of current nav item 
-    [[viewController navigationItem] setBackBarButtonItem:[currentVCItem backBarButtonItem]];
+    [[currentVCItem leftBarButtonItem] setTitle:buttonText];
+    
+    // Tell new view controller to use left bar button item of current nav item
+    [[viewController navigationItem] setLeftBarButtonItem:[currentVCItem leftBarButtonItem] animated:YES];
     
     // Remove the bar button item from the current view controller's nav item
-    [currentVCItem setBackBarButtonItem:nil];
+    [currentVCItem setLeftBarButtonItem:nil animated:YES];
 }
 
 #pragma mark - Actions

@@ -23,6 +23,7 @@
 - (UIColor *)tableSectionHeaderTextColor;
 - (UIColor *)tableFooterTextColor;
 - (UIColor *)selectedCellLabelColor;
+- (UIColor *)selectedCellBackgroundColor;
 - (UIColor *)cellDetailLabelTextColor;
 - (UIColor *)cellLabelTextColor;
 - (UIColor *)cellBackgroundColor;
@@ -59,9 +60,9 @@
 
 - (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics;
 
-- (UIImage *)barButtonBackgroundForState:(UIControlState)state style:(UIBarButtonItemStyle)style barMetrics:(UIBarMetrics)barMetrics;
+- (UIImage *)barButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
 
-- (UIImage *)backBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
+- (UIImage *)backBarButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
 
 - (UIImage *)toolbarBackgroundForBarMetrics:(UIBarMetrics)metrics;
 
@@ -77,6 +78,9 @@
 - (UIImage *)toolbarSettingsImage;
 
 - (UIImageView *)backgroundImageViewForServerMenu;
+
+- (NSMutableDictionary *)navigationBarTitleTextAttributes;
+- (NSMutableDictionary *)barButtonTitleTextAttributesForState:(UIControlState)state;
 
 @end
 

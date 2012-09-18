@@ -105,12 +105,19 @@
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {
     [super setSelected:selected animated:animated];
+    if (selected) {
+        self.headlineLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelColor];
+        self.backgroundColor = [[UTThemeManager sharedTheme]selectedCellBackgroundColor];
+//    } else {
+//        self.backgroundColor = [[UTThemeManager sharedTheme]cellBackgroundColor];
+//        self.headlineLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+    }
 }
 
 
-- (UILabel *)textLabel {
-    return self.headlineLabel;
-}
+//- (UILabel *)textLabel {
+//    return self.headlineLabel;
+//}
 
 - (void)dealloc {
     self.headlineLabel = nil;

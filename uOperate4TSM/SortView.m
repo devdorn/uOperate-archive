@@ -165,6 +165,8 @@
         UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:viewController];
         
         self.popoverController = [[UIPopoverController alloc] initWithContentViewController:navController];
+        // we must reset background for the popovers with special BackgroundView
+        [navController.navigationBar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
         self.popoverController.popoverBackgroundViewClass = [PopoverBackgroundView class];
         self.popoverController.popoverContentSize = CGSizeMake(viewController.view.frame.size.width,
                                                                viewController.view.frame.size.height);
