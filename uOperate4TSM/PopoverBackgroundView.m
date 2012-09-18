@@ -112,8 +112,12 @@
             _rotation = CGAffineTransformMakeRotation( M_PI_2 );
             break;
     }
-    
+
     _borderImageView.frame = CGRectMake(_left, _top, _width, _height);
+    
+    XLog(@"borderImage.frame = %@", NSStringFromCGRect(_borderImageView.frame));
+    XLog(@"_arrowView.frame = %@", NSStringFromCGRect(_arrowView.frame));
+    
     [_arrowView setTransform:_rotation];
 }
 
