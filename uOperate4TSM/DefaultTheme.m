@@ -153,16 +153,16 @@
 }
 
 - (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics {
-    return [UIImage imageNamed:@"menu_bar_bg"] ;
+    return [UIImage imageNamed:@"bar_bg"] ;
 }
 
 - (UIImage *)toolbarBackgroundForBarMetrics:(UIBarMetrics)metrics {
-    return [UIImage imageNamed:@"menu_bar_bg"];
+    return [UIImage imageNamed:@"bar_bg"];
 }
 
 - (UIImage *)barButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics {
     UIImage *resultImage = nil;
-    NSString *buttonName = @"standard_btn";
+    NSString *buttonName = @"bar_btn";
     UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 10.0f, 2.0f, 10.0f);
     
     switch (state) {
@@ -190,7 +190,7 @@
 
 - (UIImage *)backBarButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics {
     UIImage *resultImage = nil;
-    NSString *buttonName = @"standard_back_btn";
+    NSString *buttonName = @"bar_back_btn";
     UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 25.0f, 2.0f, 10.0f);
     switch (state) {
         case UIControlStateNormal: {
@@ -254,7 +254,7 @@
 }
 
 - (UIImageView *)backgroundImageViewForServerMenu {
-    return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"rack"]];
+    return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"server_menu_bg"]];
 }
 
 - (NSMutableDictionary *)navigationBarTitleTextAttributes {
