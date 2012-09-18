@@ -219,6 +219,15 @@
 }
 
 - (void)showActionLog:(id)sender event:(UIEvent*)event {
+    UIImage *selected = [[UTThemeManager sharedTheme]logBarButtonImageForState:UIControlStateSelected];
+    UIImage *normal = [[UTThemeManager sharedTheme]logBarButtonImageForState:UIControlStateNormal];
+    if ([self.actionLogButton.image isEqual:normal]) {
+        self.actionLogButton.image = selected;
+    } else {
+        self.actionLogButton.image = normal;
+    }
+    
+
     // workarround, because we need a sender with "bounds", which BarButton doesn't have
     // [[event.allTouches anyObject] view]
     [self showItemProcessesInfoForCurrentOperationItemType:sender];
@@ -288,6 +297,8 @@
         }
         
         [self setInfoPopover:[[UIPopoverController alloc] initWithContentViewController:navController]];
+        self.infoPopover.delegate = self;
+        
         // we must reset background for the popovers with special BackgroundView
         [navController.navigationBar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
         
@@ -308,7 +319,11 @@
     } else {
         [self presentViewController:navController animated:YES completion:NULL];
     }
-    
+}
+
+#pragma mark - PopOverDelegate 
+- (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
+    self.actionLogButton.image = [[UTThemeManager sharedTheme]logBarButtonImageForState:UIControlStateNormal];
 }
 
 #pragma mark - OperationItemCellDelegate
@@ -537,23 +552,23 @@
 }
 
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
-    //    XLog(@"%@", NSStringFromSelector(_cmd));  
     CGRect tableFrame = self.tableView.frame;
     [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
                                          0, 
                                          tableFrame.size.width, 
                                          tableFrame.size.height)];
+
+    self.sortButton.image = [[UTThemeManager sharedTheme]sortBarButtonImageForState:UIControlStateNormal];
 }
 
 - (void)sortView:(SortView *)sortView didShowWithRect:(CGRect)rect {
-    //    XLog(@"%@", NSStringFromSelector(_cmd)); 
-    //    XLog(@"frame with %f, height %f", rect.size.width, rect.size.height);
-    
     CGRect tableFrame = self.tableView.frame;
     [[self tableView]setFrame:CGRectMake(tableFrame.origin.x, 
                                          rect.size.height + rect.origin.y, 
                                          tableFrame.size.width, 
                                          tableFrame.size.height)];
+
+    self.sortButton.image = [[UTThemeManager sharedTheme]sortBarButtonImageForState:UIControlStateSelected];
 }
 
 
@@ -707,26 +722,6 @@
         [[self infoPopover] dismissPopoverAnimated:YES];
     }
 }
-
-
-//- (void)pushViewController:(UIViewController *)viewController withTransition:(UIViewAnimationTransition)transition {
-//    [UIView animateWithDuration:0.75
-//                     animations:^{
-//                         [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
-//                         [self.navigationController pushViewController:viewController animated:NO];
-//                         [UIView setAnimationTransition:transition forView:self.navigationController.view cache:NO];
-//                     }];
-//}
-
-//- (void)popViewController:(UIViewController *)viewController {
-//    [UIView animateWithDuration:0.75
-//                     animations:^{
-//                         [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
-//                         [UIView setAnimationTransition:UIViewAnimationTransitionFlipFromLeft forView:self.navigationController.view cache:NO];
-//                     }];
-//    [self.navigationController popViewControllerAnimated:NO];
-//}
-
 
 - (void)loadView {
     [super loadView];

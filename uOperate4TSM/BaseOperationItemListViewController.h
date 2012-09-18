@@ -18,7 +18,7 @@
 
 @class Server;
 
-@interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate> {
+@interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate, UIPopoverControllerDelegate> {
     
     UITableViewStyle _style;
     UIView *_headerView;
