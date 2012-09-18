@@ -46,20 +46,24 @@
 }
 
 - (void)initNavigationBar {
-    [self setRefreshButton:[[UIBarButtonItem alloc] 
-                            initWithBarButtonSystemItem:UIBarButtonSystemItemRefresh
-                            target:self
-                            action:@selector(refreshData:)]];    
+    self.refreshButton = [[UIBarButtonItem alloc]
+                          initWithImage:[[UTThemeManager sharedTheme]refreshBarButtonImageForState:UIControlStateNormal]
+                          style:UIBarButtonItemStylePlain
+                          target:self
+                          action:@selector(refreshData:)];
     
-    [self setActionLogButton:[[UIBarButtonItem alloc] 
-                            initWithTitle:@"Log" style:UIBarButtonItemStylePlain
+    self.actionLogButton = [[UIBarButtonItem alloc]
+                          initWithImage:[[UTThemeManager sharedTheme]logBarButtonImageForState:UIControlStateNormal]
+                          style:UIBarButtonItemStylePlain
+                          target:self
+                          action:@selector(showActionLog:event:)];
+
+    self.sortButton = [[UIBarButtonItem alloc]
+                            initWithImage:[[UTThemeManager sharedTheme]sortBarButtonImageForState:UIControlStateNormal]
+                            style:UIBarButtonItemStylePlain
                             target:self
-                            action:@selector(showActionLog:event:)]];    
-    
-    [self setSortButton : [[UIBarButtonItem alloc] 
-                           initWithTitle:@"Sort" style:UIBarButtonItemStylePlain
-                           target:self
-                           action:@selector(toggleSortBar:)]];        
+                       action:@selector(toggleSortBar:)];
+
     
     [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
                                                    [self refreshButton], 
@@ -153,15 +157,24 @@
 }
 
 - (void)enableRefreshButton:(BOOL)enable {
-    [[self refreshButton] setEnabled:enable];    
+    [[self refreshButton] setEnabled:enable];
+    self.refreshButton.image = [[UTThemeManager sharedTheme]refreshBarButtonImageForState:((enable)
+                                                                                           ? UIControlStateNormal
+                                                                                           : UIControlStateDisabled)];
 }
 
 - (void)enableActionLogButton:(BOOL)enable {
     [[self actionLogButton] setEnabled:enable];
+    self.actionLogButton.image = [[UTThemeManager sharedTheme]logBarButtonImageForState:((enable)
+                                                                                           ? UIControlStateNormal
+                                                                                           : UIControlStateDisabled)];
 }
 
 - (void)enableSortButton:(BOOL)enable {
     [[self sortButton] setEnabled:enable];
+    self.sortButton.image = [[UTThemeManager sharedTheme]sortBarButtonImageForState:((enable)
+                                                                                    ? UIControlStateNormal
+                                                                                    : UIControlStateDisabled)];
 }
 
 - (NSMutableArray *)fetchOperationItems {
@@ -177,7 +190,7 @@
 
 - (void)refreshData:(id)sender {
     [self setSourceItems:[self fetchOperationItems]];    
-
+    
     if (self.sourceItems.count == 0) {
         [self enableAllButtons:NO];
     } else {
@@ -229,7 +242,6 @@
 - (void)setToolbarMessage:(NSString *)message {
     [[self toolbarViewLabel] setText:message];
 }
-
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];

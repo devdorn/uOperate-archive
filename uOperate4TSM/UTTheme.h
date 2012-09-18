@@ -66,6 +66,11 @@
 
 - (UIImage *)toolbarBackgroundForBarMetrics:(UIBarMetrics)metrics;
 
+- (UIImage *)addBarButtonImageForState:(UIControlState)state;
+- (UIImage *)logBarButtonImageForState:(UIControlState)state;
+- (UIImage *)refreshBarButtonImageForState:(UIControlState)state;
+- (UIImage *)sortBarButtonImageForState:(UIControlState)state;
+
 - (UIImage *)tableBackground;
 
 - (UIImage *)backgroundImageForServerMenuSelected:(BOOL)selected;

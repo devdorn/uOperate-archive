@@ -164,26 +164,7 @@
     UIImage *resultImage = nil;
     NSString *buttonName = @"bar_btn";
     UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 10.0f, 2.0f, 10.0f);
-    
-    switch (state) {
-        case UIControlStateNormal: {
-            resultImage =  [[UIImage imageNamed:buttonName] resizableImageWithCapInsets:insets];
-            break;
-        }
-        case UIControlStateSelected: {
-            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_selected"]] resizableImageWithCapInsets:insets];
-            break;
-        }
-        case UIControlStateHighlighted: {
-            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_highlighted"]] resizableImageWithCapInsets:insets];
-            break;
-        }
-        case UIControlStateDisabled: {
-            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_disabled"]] resizableImageWithCapInsets:insets];
-            break;
-        }
-    }
-    
+    resultImage =  [[UIImage imageNamed:[self stateAwareImageName:buttonName forState:state]] resizableImageWithCapInsets:insets];    
     return resultImage;
     
 }
@@ -192,26 +173,47 @@
     UIImage *resultImage = nil;
     NSString *buttonName = @"bar_back_btn";
     UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 25.0f, 2.0f, 10.0f);
+    resultImage =  [[UIImage imageNamed:[self stateAwareImageName:buttonName forState:state]] resizableImageWithCapInsets:insets];
+    return resultImage;
+}
+
+- (NSString *)stateAwareImageName:(NSString *)baseName forState:(UIControlState)state {
+    NSString *result = nil;
     switch (state) {
         case UIControlStateNormal: {
-            resultImage =  [[UIImage imageNamed:buttonName] resizableImageWithCapInsets:insets];
+            result = baseName;
             break;
         }
         case UIControlStateSelected: {
-            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_selected"]] resizableImageWithCapInsets:insets];
+            result =  [baseName stringByAppendingString:@"_selected"];
             break;
         }
         case UIControlStateHighlighted: {
-            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_highlighted"]] resizableImageWithCapInsets:insets];
+            result =  [baseName stringByAppendingString:@"_highlighted"];
             break;
         }
         case UIControlStateDisabled: {
-            resultImage =  [[UIImage imageNamed:[buttonName stringByAppendingString:@"_disabled"]] resizableImageWithCapInsets:insets];
+            result =  [baseName stringByAppendingString:@"_disabled"];
             break;
         }
     }
-    
-    return resultImage;
+    return result;
+}
+
+- (UIImage *)addBarButtonImageForState:(UIControlState)state {
+    return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_+" forState:state]];
+}
+
+- (UIImage *)logBarButtonImageForState:(UIControlState)state {
+    return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_log" forState:state]];
+}
+
+- (UIImage *)refreshBarButtonImageForState:(UIControlState)state {
+    return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_refresh" forState:state]];
+}
+
+- (UIImage *)sortBarButtonImageForState:(UIControlState)state {
+    return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_sort" forState:state]];
 }
 
 - (UIImage *)tableBackground {

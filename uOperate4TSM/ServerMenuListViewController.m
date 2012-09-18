@@ -121,9 +121,10 @@
     // Right side
     // set Add Button
     self.addButton = [[UIBarButtonItem alloc]
-                                  initWithBarButtonSystemItem:UIBarButtonSystemItemAdd
-                                  target:self
-                                  action:@selector(showAddServerDialog:)];
+                      initWithImage:[[UTThemeManager sharedTheme]addBarButtonImageForState:UIControlStateNormal]
+                      style:UIBarButtonItemStylePlain
+                      target:self
+                      action:@selector(showAddServerDialog:)];
     
     [[self navigationItem] setRightBarButtonItem:self.addButton];
 }
