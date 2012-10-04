@@ -196,6 +196,8 @@
             result =  [baseName stringByAppendingString:@"_disabled"];
             break;
         }
+        default:
+            break;
     }
     return result;
 }
@@ -318,6 +320,8 @@
             defaultBarButtonTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
             break;
         }
+        default:
+            break;
     }
 
     [defaultBarButtonTitleTextAttributes

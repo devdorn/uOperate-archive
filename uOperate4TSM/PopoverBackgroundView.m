@@ -109,6 +109,9 @@
             _arrowView.frame = CGRectMake(_width - (2 * _border), _coordinate, ARROW_BASE, ARROW_HEIGHT);
             _rotation = CGAffineTransformMakeRotation( M_PI_2 );
             break;
+            
+        default:
+            break;
     }
 
     _borderImageView.frame = CGRectMake(_left, _top, _width, _height);

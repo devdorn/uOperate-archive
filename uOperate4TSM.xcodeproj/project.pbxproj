@@ -92,6 +92,7 @@
 		0150CD351609B01F0039F7CD /* btn_icon_action@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0150CD2D1609AFF30039F7CD /* btn_icon_action@2x.png */; };
 		0150CD361609B01F0039F7CD /* btn_icon_action_disabled@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0150CD2E1609B0070039F7CD /* btn_icon_action_disabled@2x.png */; };
 		0152DA8216087461005C6E7B /* bar_back_btn_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0152DA8116087460005C6E7B /* bar_back_btn_highlighted@2x.png */; };
+		015F7BB2161DD27600D4B0DB /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 015F7BB1161DD27600D4B0DB /* Default-568h@2x.png */; };
 		0166BFCF15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */; };
 		0168541915FF5E49008ADAD6 /* PopoverBackgroundView.m in Sources */ = {isa = PBXBuildFile; fileRef = 0168541815FF5E48008ADAD6 /* PopoverBackgroundView.m */; };
 		01687AEE15E7CC6C004DFBFC /* Session.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AED15E7CC6C004DFBFC /* Session.m */; };
@@ -372,6 +373,7 @@
 		0150CD2D1609AFF30039F7CD /* btn_icon_action@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "btn_icon_action@2x.png"; sourceTree = "<group>"; };
 		0150CD2E1609B0070039F7CD /* btn_icon_action_disabled@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "btn_icon_action_disabled@2x.png"; sourceTree = "<group>"; };
 		0152DA8116087460005C6E7B /* bar_back_btn_highlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar_back_btn_highlighted@2x.png"; sourceTree = "<group>"; };
+		015F7BB1161DD27600D4B0DB /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default-568h@2x.png"; path = "../../../../../Default-568h@2x.png"; sourceTree = "<group>"; };
 		0166BFCD15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CheckOutLibVolumeVolumeNameViewController.h; sourceTree = "<group>"; };
 		0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CheckOutLibVolumeVolumeNameViewController.m; sourceTree = "<group>"; };
 		0168541715FF5E48008ADAD6 /* PopoverBackgroundView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverBackgroundView.h; sourceTree = "<group>"; };
@@ -728,6 +730,7 @@
 		012AF81C160214AA00A7D892 /* appIcons */ = {
 			isa = PBXGroup;
 			children = (
+				015F7BB1161DD27600D4B0DB /* Default-568h@2x.png */,
 				012AF81D160214AA00A7D892 /* Icon-Small-50@2x.png */,
 				012AF81E160214AA00A7D892 /* uOperate_1024x1024.png */,
 				012AF81F160214AA00A7D892 /* Icon@2x.png */,
@@ -1515,6 +1518,7 @@
 				0150CD341609B01F0039F7CD /* btn_icon_action_selected@2x.png in Resources */,
 				0150CD351609B01F0039F7CD /* btn_icon_action@2x.png in Resources */,
 				0150CD361609B01F0039F7CD /* btn_icon_action_disabled@2x.png in Resources */,
+				015F7BB2161DD27600D4B0DB /* Default-568h@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
