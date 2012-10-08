@@ -15,7 +15,8 @@
 }
 
 - (UIColor *)highlightColor {
-    return nil;
+    // TODO: richtige Farbe!!
+    return  [UIColor colorWithRed:129.0/255.0 green:189.0/255.0 blue:226.0/255.0 alpha:1.0];
 }
 
 - (UIColor *)shadowColor {
@@ -35,10 +36,13 @@
 }
 
 - (UIColor *)tableSectionHeaderTextColor {
-    return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0f];
+    // original apple color
+    //return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0f];
+    return [UIColor whiteColor];
 }
 
 - (UIColor *)tableFooterTextColor {
+    // original apple color
     return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0];
 }
 
@@ -124,6 +128,18 @@
 
 - (UIColor *)sortViewBackgroundColor {
     return [UIColor lightGrayColor];
+}
+
+- (UIColor *)backgroundColorForOperationsMenuCell {
+    return  [UIColor colorWithRed:101.0/255.0 green:105.0/255.0 blue:105.0/255.0 alpha:1.0];
+}
+
+- (UIColor *)textColorForOperationsMenuCell {
+    return  [UIColor whiteColor];
+}
+
+- (UIColor *)borderColorForOperationsMenuCell {
+    return  [UIColor blackColor];
 }
 
 - (UIFont *)fontOfSize:(CGFloat)size {

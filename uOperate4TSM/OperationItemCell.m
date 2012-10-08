@@ -18,6 +18,8 @@
     self = [super initWithCoder:coder];
     if (self) {
         _defaultLabelWidth = self.headlineLabel.frame.size.width;
+        self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
+        self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
     }
     return self;
 }

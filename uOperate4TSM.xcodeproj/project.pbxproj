@@ -146,6 +146,8 @@
 		01BBAACB15665CA1007C0154 /* OperationsPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAACA15665CA1007C0154 /* OperationsPanelViewController.m */; };
 		01BBAAF0156A4379007C0154 /* MenuOperation.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BBAAEF156A4379007C0154 /* MenuOperation.m */; };
 		01BD9BF31622C53C00E87B04 /* segment_divider.png in Resources */ = {isa = PBXBuildFile; fileRef = 01BD9BF21622C53C00E87B04 /* segment_divider.png */; };
+		01BD9BFE1622E0F000E87B04 /* OperationsMenuCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BD9BFD1622E0F000E87B04 /* OperationsMenuCell.m */; };
+		01BD9C011622EA6C00E87B04 /* ColoredAccessory.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BD9C001622EA6C00E87B04 /* ColoredAccessory.m */; };
 		01BE59C615AABF3300B20B9A /* LabelLibVolumeSearchViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BE59C415AABF2C00B20B9A /* LabelLibVolumeSearchViewController.m */; };
 		01BF8C6115CFC210003527BC /* LibraryActionTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BF8C5F15CFC205003527BC /* LibraryActionTests.m */; };
 		01C3CA6C15790BA200100222 /* SortView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA6B15790BA200100222 /* SortView.m */; };
@@ -153,7 +155,6 @@
 		01C3CA7815790CB700100222 /* UIView+InnerShadow.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7215790CB700100222 /* UIView+InnerShadow.m */; };
 		01C3CA7915790CB700100222 /* UIView+Positioning.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7415790CB700100222 /* UIView+Positioning.m */; };
 		01C3CA7A15790CB700100222 /* UIView+Size.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7615790CB700100222 /* UIView+Size.m */; };
-		01C3CA7E15790D9D00100222 /* BarBackgroundLayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7D15790D9D00100222 /* BarBackgroundLayer.m */; };
 		01C4CC2F15FDF6DA00D69F1D /* UTTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C4CC2E15FDF6DA00D69F1D /* UTTheme.m */; };
 		01C4CC3215FDFA6C00D69F1D /* DefaultTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C4CC3115FDFA6C00D69F1D /* DefaultTheme.m */; };
 		01C4CC3615FDFE0500D69F1D /* up.png in Resources */ = {isa = PBXBuildFile; fileRef = 01C4CC3415FDFE0500D69F1D /* up.png */; };
@@ -467,6 +468,10 @@
 		01BBAAEE156A4379007C0154 /* MenuOperation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MenuOperation.h; sourceTree = "<group>"; };
 		01BBAAEF156A4379007C0154 /* MenuOperation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuOperation.m; sourceTree = "<group>"; };
 		01BD9BF21622C53C00E87B04 /* segment_divider.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = segment_divider.png; sourceTree = "<group>"; };
+		01BD9BFC1622E0EF00E87B04 /* OperationsMenuCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenuCell.h; sourceTree = "<group>"; };
+		01BD9BFD1622E0F000E87B04 /* OperationsMenuCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsMenuCell.m; sourceTree = "<group>"; };
+		01BD9BFF1622EA6C00E87B04 /* ColoredAccessory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ColoredAccessory.h; sourceTree = "<group>"; };
+		01BD9C001622EA6C00E87B04 /* ColoredAccessory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ColoredAccessory.m; sourceTree = "<group>"; };
 		01BE59C415AABF2C00B20B9A /* LabelLibVolumeSearchViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LabelLibVolumeSearchViewController.m; sourceTree = "<group>"; };
 		01BE59CC15AACCF100B20B9A /* LabelLibVolumeSearchViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LabelLibVolumeSearchViewController.h; sourceTree = "<group>"; };
 		01BF8C5E15CFC205003527BC /* LibraryActionTests.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LibraryActionTests.h; sourceTree = "<group>"; };
@@ -482,8 +487,6 @@
 		01C3CA7415790CB700100222 /* UIView+Positioning.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIView+Positioning.m"; sourceTree = "<group>"; };
 		01C3CA7515790CB700100222 /* UIView+Size.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIView+Size.h"; sourceTree = "<group>"; };
 		01C3CA7615790CB700100222 /* UIView+Size.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIView+Size.m"; sourceTree = "<group>"; };
-		01C3CA7C15790D9D00100222 /* BarBackgroundLayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BarBackgroundLayer.h; sourceTree = "<group>"; };
-		01C3CA7D15790D9D00100222 /* BarBackgroundLayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BarBackgroundLayer.m; sourceTree = "<group>"; };
 		01C4CC2D15FDF6DA00D69F1D /* UTTheme.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UTTheme.h; sourceTree = "<group>"; };
 		01C4CC2E15FDF6DA00D69F1D /* UTTheme.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UTTheme.m; sourceTree = "<group>"; };
 		01C4CC3015FDFA6C00D69F1D /* DefaultTheme.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DefaultTheme.h; sourceTree = "<group>"; };
@@ -793,7 +796,6 @@
 		0136C89E156D1BBF0085118A /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				01C3CA7B15790D8400100222 /* Layer */,
 				0136C89F156D1BC80085118A /* TableViewCells */,
 				01157E7115754DB300253664 /* LabelValueView.h */,
 				01157E7215754DB300253664 /* LabelValueView.m */,
@@ -833,6 +835,10 @@
 				01F8A03815FA23BD004D7FEC /* ServerMenuCell.h */,
 				01F8A03915FA23BE004D7FEC /* ServerMenuCell.m */,
 				01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */,
+				01BD9BFC1622E0EF00E87B04 /* OperationsMenuCell.h */,
+				01BD9BFD1622E0F000E87B04 /* OperationsMenuCell.m */,
+				01BD9BFF1622EA6C00E87B04 /* ColoredAccessory.h */,
+				01BD9C001622EA6C00E87B04 /* ColoredAccessory.m */,
 			);
 			name = TableViewCells;
 			sourceTree = "<group>";
@@ -1107,15 +1113,6 @@
 				01C3CA7615790CB700100222 /* UIView+Size.m */,
 			);
 			name = Categories;
-			sourceTree = "<group>";
-		};
-		01C3CA7B15790D8400100222 /* Layer */ = {
-			isa = PBXGroup;
-			children = (
-				01C3CA7C15790D9D00100222 /* BarBackgroundLayer.h */,
-				01C3CA7D15790D9D00100222 /* BarBackgroundLayer.m */,
-			);
-			name = Layer;
 			sourceTree = "<group>";
 		};
 		01C4CC2C15FDF65700D69F1D /* Theme */ = {
@@ -1608,7 +1605,6 @@
 				01C3CA7815790CB700100222 /* UIView+InnerShadow.m in Sources */,
 				01C3CA7915790CB700100222 /* UIView+Positioning.m in Sources */,
 				01C3CA7A15790CB700100222 /* UIView+Size.m in Sources */,
-				01C3CA7E15790D9D00100222 /* BarBackgroundLayer.m in Sources */,
 				010C1E001587A5DC00531DE2 /* PanelsMenuListViewController.m in Sources */,
 				01A6E5AA15889678002FB79B /* OperationItemActionParametersViewController.m in Sources */,
 				01A6E5B41588F0D5002FB79B /* OperationItemCell.m in Sources */,
@@ -1667,6 +1663,8 @@
 				01C4CC3215FDFA6C00D69F1D /* DefaultTheme.m in Sources */,
 				0168541915FF5E49008ADAD6 /* PopoverBackgroundView.m in Sources */,
 				012AF7F81600BACD00A7D892 /* ButtonTableViewController.m in Sources */,
+				01BD9BFE1622E0F000E87B04 /* OperationsMenuCell.m in Sources */,
+				01BD9C011622EA6C00E87B04 /* ColoredAccessory.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

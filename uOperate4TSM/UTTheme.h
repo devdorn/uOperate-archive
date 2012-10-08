@@ -51,6 +51,10 @@
 
 - (UIColor *)textColorForServerMenuSelected:(BOOL)selected;
 
+- (UIColor *)backgroundColorForOperationsMenuCell;
+- (UIColor *)textColorForOperationsMenuCell;
+- (UIColor *)borderColorForOperationsMenuCell;
+
 - (UIFont *)toolBarFont;
 
 - (UIFont *)fontOfSize:(CGFloat)size;

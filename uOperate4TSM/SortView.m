@@ -6,7 +6,6 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 #import "SortView.h"
-#import "BarBackgroundLayer.h"
 #import "UIView+Positioning.h"
 #import "KeyLabelValue.h"
 #import "SettingsStoreUserDefaults.h"
