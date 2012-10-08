@@ -61,6 +61,7 @@
 - (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics;
 
 - (UIImage *)barButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
+- (UIImage *)segmentedControlBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
 
 - (UIImage *)backBarButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
 
@@ -72,6 +73,8 @@
 - (UIImage *)sortBarButtonImageForState:(UIControlState)state;
 - (UIImage *)actionBarButtonImageForState:(UIControlState)state;
 - (UIImage *)settingsBarButtonImageForState:(UIControlState)state;
+- (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
+                                           rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics;
 
 - (UIImage *)tableBackground;
 
