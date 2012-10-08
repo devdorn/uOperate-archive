@@ -334,4 +334,33 @@
     return defaultBarButtonTitleTextAttributes;
 }
 
+- (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
+                                           rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics {
+    NSString *imageName = @"segment_divider";
+    UIEdgeInsets insets = UIEdgeInsetsMake(0, 0, 0, 0);
+    
+    // Image between two unselected segments.
+    if (leftState == UIControlStateNormal && rightState == UIControlStateNormal) {
+
+        // Image between segment selected on the left and unselected on the right.
+    } else if (leftState == UIControlStateSelected && rightState == UIControlStateNormal) {
+
+    // Image between segment selected on the right and unselected on the right.
+    } else if (leftState == UIControlStateNormal && rightState == UIControlStateSelected) {
+
+    }
+
+    return [[UIImage imageNamed:imageName] resizableImageWithCapInsets:insets];
+}
+
+- (UIImage *)segmentedControlBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics {
+    UIImage *resultImage = nil;
+    NSString *buttonName = @"segmentedControl";
+    // TODO: Insets, etc.!
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 25.0f, 2.0f, 10.0f);
+    resultImage =  [[UIImage imageNamed:[self stateAwareImageName:buttonName forState:state]] resizableImageWithCapInsets:insets];
+    return resultImage;
+}
+
+
 @end

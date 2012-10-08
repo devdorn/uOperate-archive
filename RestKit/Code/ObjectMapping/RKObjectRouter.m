@@ -44,10 +44,10 @@
     NSString *className = NSStringFromClass(theClass);
     if (nil == [_routes objectForKey:theClass]) {
         NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
-        [_routes setObject:dictionary forKey:theClass];
+        [_routes setObject:dictionary forKey:className];
     }
 
-    NSMutableDictionary *classRoutes = [_routes objectForKey:theClass];
+    NSMutableDictionary *classRoutes = [_routes objectForKey:className];
     if ([classRoutes objectForKey:methodName]) {
     [NSException raise:nil format:@"A route has already been registered for class '%@' and HTTP method '%@'", className, methodName];
     }
@@ -106,18 +106,20 @@
     NSDictionary *classRoutes = nil;
 
     // Check for exact matches
-    for (Class possibleClass in _routes) {
+    for (NSString *possibleClassName in _routes) {
+        Class possibleClass = NSClassFromString(possibleClassName);
         if ([object isMemberOfClass:possibleClass]) {
-            classRoutes = [_routes objectForKey:possibleClass];
+            classRoutes = [_routes objectForKey:possibleClassName];
             break;
         }
     }
-
+    
     // Check for superclass matches
     if (! classRoutes) {
-        for (Class possibleClass in _routes) {
+        for (NSString *possibleClassName in _routes) {
+            Class possibleClass = NSClassFromString(possibleClassName);
             if ([object isKindOfClass:possibleClass]) {
-                classRoutes = [_routes objectForKey:possibleClass];
+                classRoutes = [_routes objectForKey:possibleClassName];
                 break;
             }
         }
