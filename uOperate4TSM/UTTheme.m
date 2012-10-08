@@ -126,13 +126,9 @@
     
     
     // Default Segmented Control
-    UISegmentedControl *segmentedControlAppearance = [UISegmentedControl appearance];
+//    UISegmentedControl *segmentedControlAppearance = [UISegmentedControl appearance];
 //    segmentedControlAppearance.tintColor =
-    [segmentedControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateNormal] forState:UIControlStateNormal];
-    [segmentedControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateSelected] forState:UIControlStateSelected];
-    [segmentedControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateHighlighted] forState:UIControlStateHighlighted];
-    [segmentedControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateHighlighted] forState:UIControlStateDisabled];
-
+   
     
 //    UIColor *mainColor = [theme mainColor];
     
@@ -194,6 +190,39 @@
 	[headerView addSubview:label];
 	return headerView;
 }
+
++ (UIView *)tableView:(UITableView *)tableView viewForFooterWithText:(NSString *)footerText {
+
+    id <UTTheme> theme = [self sharedTheme];
+    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(DEFAULT_MARGIN_TOP, 0, tableView.frame.size.width, DEFAULT_MARGIN_TOP + DEFAULT_MARGIN_BOTTOM)];
+    
+	tableView.sectionFooterHeight = footerView.frame.size.height;
+
+    CGFloat leftLabelmargin = 20.0f;
+    if (Common.isIPad) {
+        leftLabelmargin = 40.0f;
+    }
+    
+    UIFont *labelFont = [[UTThemeManager sharedTheme]fontOfSize:14.0f];
+    //CGSize labelSize = [footerText sizeWithFont:labelFont];
+    
+	UILabel *label =[[UILabel alloc] initWithFrame:CGRectMake(leftLabelmargin, 0, footerView.frame.size.width - 2 * leftLabelmargin, 50.0f)];
+	label.text = footerText;
+	label.font = labelFont;
+//	label.shadowColor =  [theme shadowColor];
+//  	label.shadowOffset = [theme shadowOffset];
+	label.backgroundColor = [UIColor clearColor];
+	label.textColor = [theme tableFooterTextColor];
+    label.textAlignment = UITextAlignmentCenter;
+    label.numberOfLines = 0;
+    label.lineBreakMode = UILineBreakModeWordWrap;
+    [label sizeToFit];
+    
+    [footerView addSubview:label];
+	return footerView;
+
+}
+
 
 + (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView  {
     UIView *backgroundView = [[UIView alloc] initWithFrame:tableView.frame];

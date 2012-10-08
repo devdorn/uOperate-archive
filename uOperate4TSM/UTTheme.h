@@ -31,6 +31,7 @@
 - (UIColor *)groupedCellBackgroundColor;
 - (UIColor *)groupedCellAlternateBackgroundColor;
 
+
 - (UIColor *)refreshLabelTextColor;
 - (UIColor *)toolBarTextColor;
 
@@ -54,6 +55,10 @@
 - (UIColor *)backgroundColorForOperationsMenuCell;
 - (UIColor *)textColorForOperationsMenuCell;
 - (UIColor *)borderColorForOperationsMenuCell;
+
+- (UIColor *)backgroundColorForActionParameterCell;
+- (UIColor *)textColorForActionParameterCell;
+- (UIColor *)borderColorForActionParameterCell;
 
 - (UIFont *)toolBarFont;
 
@@ -82,7 +87,7 @@
 
 - (UIImage *)tableBackground;
 
-- (UIImage *)backgroundImageForServerMenuSelected:(BOOL)selected;
+- (UIImage *)backgroundImageForServerMenuCellSelected:(BOOL)selected;
 
 - (UIImage *)sortImageForDirection:(SortDirection)sortDirection;
 
@@ -92,6 +97,7 @@
 - (UIImage *)toolbarSettingsImage;
 
 - (UIImageView *)backgroundImageViewForServerMenu;
+- (UIImageView *)backgroundImageViewForActionParameterTable;
 
 - (NSMutableDictionary *)navigationBarTitleTextAttributes;
 - (NSMutableDictionary *)barButtonTitleTextAttributesForState:(UIControlState)state;
@@ -106,6 +112,7 @@
 + (void)customizeView:(UIView *)view;
 + (void)customizeTableView:(UITableView *)tableView;
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel;
++ (UIView *)tableView:(UITableView *)tableView viewForFooterWithText:(NSString *)footerText;
 + (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView;
 + (UIBarButtonItem *)UIBarButtonItemWithImage:(UIImage *)image forState:(UIControlState)state target:(id)target action:(SEL)selector;
 

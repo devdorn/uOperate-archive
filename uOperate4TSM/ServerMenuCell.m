@@ -29,7 +29,7 @@
     if (self) {
         self.backgroundView = [[UIView alloc] initWithFrame:self.frame];
         self.backgroundView.backgroundColor = [UIColor clearColor];
-        self.backgroundImageView.image = [[UTThemeManager sharedTheme] backgroundImageForServerMenuSelected:NO];
+        self.backgroundImageView.image = [[UTThemeManager sharedTheme] backgroundImageForServerMenuCellSelected:NO];
     }
     return self;
 }
@@ -63,7 +63,7 @@
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {
     [super setSelected:selected animated:animated];
-    UIImage *bgImage = [[UTThemeManager sharedTheme] backgroundImageForServerMenuSelected:selected];
+    UIImage *bgImage = [[UTThemeManager sharedTheme] backgroundImageForServerMenuCellSelected:selected];
 
     if (bgImage) {
         self.backgroundImageView.image = bgImage;

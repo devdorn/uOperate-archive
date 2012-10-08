@@ -43,7 +43,8 @@
 
 - (UIColor *)tableFooterTextColor {
     // original apple color
-    return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0];
+//    return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0];
+    return [UIColor whiteColor];
 }
 
 - (UIColor *)selectedCellLabelColor {
@@ -55,7 +56,9 @@
 }
 
 - (UIColor *)cellDetailLabelTextColor {
-    return [UIColor colorWithRed:0.22f green:0.33f blue:0.53f alpha:1.0f];
+// original apple color
+//    return [UIColor colorWithRed:0.22f green:0.33f blue:0.53f alpha:1.0f];
+    return [UIColor whiteColor];
 }
 
 - (UIColor *)cellLabelTextColor {
@@ -95,7 +98,7 @@
 }
 
 - (UIColor *)refreshLabelTextColor {
-    return [UIColor darkGrayColor];
+    return [UIColor whiteColor];
 }
 
 - (UIColor *)validationErrorColor {
@@ -103,7 +106,7 @@
 }
 
 - (UIColor *)validationWarningColor {
-    return [UIColor blueColor];
+    return [UIColor colorWithRed:105.0/255.0 green:162.0/255.0 blue:177.0/255.0 alpha:1.0];
 }
 
 - (UIColor *)validationValidColor {
@@ -115,7 +118,7 @@
 }
 
 - (UIColor *)warningColor {
-    return [UIColor blueColor];
+    return [UIColor yellowColor];
 }
 
 - (UIColor *)validColor {
@@ -139,6 +142,18 @@
 }
 
 - (UIColor *)borderColorForOperationsMenuCell {
+    return  [UIColor blackColor];
+}
+
+- (UIColor *)backgroundColorForActionParameterCell {
+    return [UIColor colorWithRed: 98.0f/255.0f green: 105.0f/255.0f blue: 105.0f/255.0f alpha:1.0f];
+}
+
+- (UIColor *)textColorForActionParameterCell {
+    return  [UIColor whiteColor];
+}
+
+- (UIColor *)borderColorForActionParameterCell {
     return  [UIColor blackColor];
 }
 
@@ -242,7 +257,6 @@
      return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_settings" forState:state]];   
 }
 
-
 - (UIImage *)tableBackground {
     return nil;
 }
@@ -251,8 +265,7 @@
     return nil;
 }
 
-- (UIImage *)backgroundImageForServerMenuSelected:(BOOL)selected {
-    
+- (UIImage *)backgroundImageForServerMenuCellSelected:(BOOL)selected {
     NSString *name = @"server_menu_cell_bg";
     
     if (selected) {
@@ -284,6 +297,11 @@
 
 - (UIImageView *)backgroundImageViewForServerMenu {
     return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"server_menu_bg"]];
+}
+
+- (UIImageView *)backgroundImageViewForActionParameterTable {
+    // TODO! Also for OperationsMenu
+    return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"server_menu_bg"]];    
 }
 
 - (NSMutableDictionary *)navigationBarTitleTextAttributes {

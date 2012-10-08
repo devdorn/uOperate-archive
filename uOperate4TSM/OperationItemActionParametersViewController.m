@@ -14,6 +14,7 @@
 #import "BaseOperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameterComplexValue.h"
+#import "ActionParameterCell.h"
 
 @implementation OperationItemActionParametersViewController
 
@@ -43,7 +44,7 @@
     self.tableView = [[UITableView alloc] initWithFrame:self.contentView.frame style:UITableViewStyleGrouped];
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
-    self.tableView.backgroundColor = [UIColor clearColor];
+    self.tableView.backgroundView = [[UTThemeManager sharedTheme]backgroundImageViewForActionParameterTable];
     
     [[self contentView] addSubview:self.tableView];
 }
@@ -126,15 +127,13 @@
 #pragma mark -
 
 + (UITableViewCell*)tableView:(UITableView *)tableView dequeueReusableCellWithIdentifier:(NSString*)identifier {
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:identifier];
+    ActionParameterCell *cell = [tableView dequeueReusableCellWithIdentifier:identifier];
     
     if (cell) {
         return cell;
     }
     
-	cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
-    cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-
+	cell = [[ActionParameterCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
     return cell;
 }
 
@@ -158,6 +157,10 @@
                 : @""];
     }
    return sectionTitle;
+}
+
+- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
+    return [UTThemeManager tableView:self.tableView viewForFooterWithText:[self tableView:tableView titleForFooterInSection:section]];
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
