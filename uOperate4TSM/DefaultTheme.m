@@ -115,10 +115,6 @@
     return (selected) ? [UIColor colorWithHex:0x2D3030] : [UIColor whiteColor];
 }
 
-- (UIColor *)sortViewBackgroundColor {
-    return [UIColor lightGrayColor];
-}
-
 - (UIColor *)backgroundColorForOperationsMenuCell {
     return  [UIColor colorWithRed:101.0/255.0 green:105.0/255.0 blue:105.0/255.0 alpha:1.0];
 }
@@ -283,6 +279,10 @@
 
 - (UIImageView *)backgroundImageViewForServerMenu {
     return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"server_menu_bg"]];
+}
+
+- (UIImageView *)backgroundImageViewForSortView {
+    return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"bar_bg"]];
 }
 
 - (UIImageView *)contentBackgroundView {

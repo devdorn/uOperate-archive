@@ -42,8 +42,6 @@
 - (UIColor *)warningColor;
 - (UIColor *)errorColor;
 
-- (UIColor *)sortViewBackgroundColor;
-
 - (UIColor *)textColorForServerMenuSelected:(BOOL)selected;
 
 - (UIColor *)backgroundColorForOperationsMenuCell;
@@ -89,6 +87,7 @@
 - (UIImage *)toolbarSettingsImage;
 
 - (UIImageView *)backgroundImageViewForServerMenu;
+- (UIImageView *)backgroundImageViewForSortView;
 - (UIImageView *)contentBackgroundView;
 
 - (NSMutableDictionary *)navigationBarTitleTextAttributes;

@@ -301,7 +301,10 @@
 }
 
 - (void)drawRect:(CGRect)rect {
-    self.backgroundColor = [[UTThemeManager sharedTheme]sortViewBackgroundColor];
+    //self.backgroundColor = [[UTThemeManager sharedTheme]sortViewBackgroundColor];
+    UIImageView *backgroundView =  [[UTThemeManager sharedTheme]backgroundImageViewForSortView];
+    [self addSubview:backgroundView ];
+    [self sendSubviewToBack:backgroundView ];
     
     // Sort Column Button Controls
     KeyLabelValue *firstItemText = [_sortItems objectAtIndex:_currenItemIndex];
@@ -317,7 +320,7 @@
     [_segmentedControl setWidth:40.0f forSegmentAtIndex:1];
     
     [self addSubview:_segmentedControl];
-    [_segmentedControl centerInSuperView];
+ //   [_segmentedControl centerInSuperView];
 }
 
 - (void)dealloc {
