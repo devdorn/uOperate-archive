@@ -66,19 +66,21 @@
 }
 
 - (UIColor *)informationViewBackgroundColor {
-    return [UIColor whiteColor];
+//    return [UIColor whiteColor];
+    return [UIColor colorWithRed: 117.0/255.0 green: 120.0/255.0 blue: 121.0/255.0 alpha:1.0];
 }
 
 - (UIColor *)informationViewTextColor {
-    return [UIColor blackColor];
+    return [UIColor whiteColor];
+//    return [UIColor blackColor];
 }
 
 - (UIColor *)informationSectionBackgroundColor {
-    return [UIColor colorWithRed: 224.0/255.0 green: 227.0/255.0 blue: 232.0/255.0 alpha:1.0];
+    return [UIColor colorWithRed: 69.0/255.0 green: 73.0/255.0 blue: 73.0/255.0 alpha:1.0];
 }
 
 - (UIColor *)informationSectionTextColor {
-    return [UIColor grayColor];
+    return [UIColor whiteColor];
 }
 
 - (UIColor *)refreshLabelTextColor {

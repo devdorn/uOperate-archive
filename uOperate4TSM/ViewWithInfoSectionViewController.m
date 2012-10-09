@@ -20,20 +20,15 @@
         margin = 30.0f;
     }
     
-//    self.view.backgroundColor = [UIColor redColor];
     UIImageView *backgroundView =  [[UTThemeManager sharedTheme]contentBackgroundView];
     [self.view addSubview:backgroundView ];
     [self.view sendSubviewToBack:backgroundView ];
 
-    //    XLog(@"self.view.frame: %@ ", NSStringFromCGRect(self.view.frame));
-    
     CGRect maxFrame = self.view.frame;
     CGRect contentFrame = CGRectMake(0, 0, maxFrame.size.width, roundf(maxFrame.size.height * 0.70f));
     
-    //    XLog(@"tableFrame: %@ ", NSStringFromCGRect(tableFrame));
-    
     self.contentView = [[UIScrollView alloc] initWithFrame:contentFrame];
-    self.contentView.backgroundColor = [UIColor clearColor]; //[[UTThemeManager sharedTheme]backgroundColor];
+    self.contentView.backgroundColor = [UIColor clearColor]; 
     
     [[self view] addSubview:self.contentView];
     
@@ -41,10 +36,7 @@
                                      maxFrame.size.width,
                                      maxFrame.size.height - contentFrame.size.height - DEFAULT_NAVIGATION_BAR_HEIGHT);
     
-    //    XLog(@"sectionFrame: %@ ", NSStringFromCGRect(sectionFrame));
-    
     self.sectionView = [[UIView alloc] initWithFrame:sectionFrame];
-    self.sectionView.backgroundColor = [UIColor clearColor]; //[[UTThemeManager sharedTheme]backgroundColor];
     [[self view] addSubview:self.sectionView];
     
     CGFloat labelSpace = 10.0;
@@ -54,10 +46,7 @@
                                           self.sectionView.frame.size.width - (margin * 2), 
                                           DEFAULT_LABEL_FONT_HEIGHT);
     
-    //    XLog(@"sectionTitleFrame: %@ ", NSStringFromCGRect(sectionTitleFrame));
-    
     self.sectionInfoTitleLabel = [[UILabel alloc] initWithFrame:sectionTitleFrame];
-    
     self.sectionInfoTitleLabel.backgroundColor = [UIColor clearColor];
     self.sectionInfoTitleLabel.textColor = [[UTThemeManager sharedTheme] tableSectionHeaderTextColor];
     self.sectionInfoTitleLabel.font = [[UTThemeManager sharedTheme]boldFontOfSize:17.0f];
@@ -78,8 +67,6 @@
                                       - labelSpace
                                       - margin);
     
-    //    XLog(@"infoViewFrame: %@ ", NSStringFromCGRect(infoViewFrame));
-    
     self.sectionInfoView = [[UIView alloc] initWithFrame:infoViewFrame];
     self.sectionInfoView.backgroundColor = [[UTThemeManager sharedTheme]informationSectionBackgroundColor];
     [self.sectionView addSubview:self.sectionInfoView];
@@ -88,8 +75,6 @@
     CGRect infoTextViewFrame = CGRectMake(0, 0, 
                                           self.sectionInfoView.frame.size.width, 
                                           self.sectionInfoView.frame.size.height);
-    
-    //    XLog(@"infoScrollViewFrame: %@ ", NSStringFromCGRect(infoTextViewFrame));
     
     self.sectionInfoTextView = [[UITextView alloc] initWithFrame:infoTextViewFrame];
     [self.sectionInfoView addSubview:self.sectionInfoTextView];

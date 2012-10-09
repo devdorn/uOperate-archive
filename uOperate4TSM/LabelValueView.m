@@ -46,7 +46,7 @@
             UILabel *valueLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
             [valueLabel setText:[Common convertToString:[lv value]]];
             [valueLabel setFont:[[UTThemeManager sharedTheme]fontOfSize:12.0f]];
-            [textLabel setTextColor:[[UTThemeManager sharedTheme]informationViewTextColor]];
+            [valueLabel setTextColor:[[UTThemeManager sharedTheme]informationViewTextColor]];
             [valueLabel setBackgroundColor:[UIColor clearColor]];
             [valueLabel setAdjustsFontSizeToFitWidth:NO];
             [valueLabel sizeToFit];
