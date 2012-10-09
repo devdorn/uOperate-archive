@@ -107,32 +107,30 @@
 }
 
 - (void)changeSort:(id)sender event:(UIEvent *)event {
-    if ([sender selectedSegmentIndex] == 1) {
+    if ([sender isEqual:_sortDirectionButton]) {
         [self toggleSortDirection];
-        if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
-            [self.delegate sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
-        }
     } else {
         [self openSortPopUp:sender event:event];
     }
-
     [self saveSort];
-    [_segmentedControl setSelectedSegmentIndex:-1];
 }
 
 - (void)toggleSortDirection {
     if (self.currentSortDirection == SortDirectionAscending) {
         self.currentSortDirection = SortDirectionDescending;
-    }else {
+    } else {
         self.currentSortDirection = SortDirectionAscending;
     }
     [self setSortImageWithDirection:_currentSortDirection];
+
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
+        [self.delegate sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
+    }
+
 }
 
 - (void)setSortImageWithDirection:(SortDirection)sortDirection {
-    [_segmentedControl setImage:
-     [[UTThemeManager sharedTheme]sortImageForDirection:sortDirection]
-              forSegmentAtIndex:1];
+    [_sortDirectionButton setImage:[[UTThemeManager sharedTheme]sortImageForDirection:sortDirection] forState:UIControlStateNormal];
 }
 
 
@@ -200,7 +198,7 @@
             }
         }
         if ([_sortItemsSheet numberOfButtons] > 0) {
-            [_sortItemsSheet showFromRect:[_segmentedControl frame] inView:self animated:YES];
+            [_sortItemsSheet showFromRect:[_columnSortButton frame] inView:self animated:YES];
         }
     }
 }
@@ -226,11 +224,11 @@
     [self restoreSavedSort];
     
     KeyLabelValue *newItem = [self.sortItems objectAtIndex:self.currenItemIndex];
-    NSString *currentTitle = [_segmentedControl titleForSegmentAtIndex:0];
+    NSString *currentTitle = _columnSortButton.titleLabel.text;
     
     // new sort, new Text
     if (currentTitle != [newItem label]) {
-        [_segmentedControl setTitle:[newItem label] forSegmentAtIndex:0];
+        [_columnSortButton setTitle:newItem.label forState:UIControlStateNormal];
     }
     
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
@@ -301,7 +299,6 @@
 }
 
 - (void)drawRect:(CGRect)rect {
-    //self.backgroundColor = [[UTThemeManager sharedTheme]sortViewBackgroundColor];
     UIImageView *backgroundView =  [[UTThemeManager sharedTheme]backgroundImageViewForSortView];
     [self addSubview:backgroundView ];
     [self sendSubviewToBack:backgroundView ];
@@ -309,18 +306,19 @@
     // Sort Column Button Controls
     KeyLabelValue *firstItemText = [_sortItems objectAtIndex:_currenItemIndex];
     
-    _segmentedControl = [[UISegmentedControl alloc] initWithItems:
-                         [NSArray arrayWithObjects:firstItemText.label, 
-                          [[UTThemeManager sharedTheme]sortImageForDirection:SortDirectionAscending], nil]];
-    [self setSortImageWithDirection:_currentSortDirection];
+    CGRect columnSortFrame = CGRectMake(7.0f, 0.0f, 200.0f, 32.0f);
+    _columnSortButton = [UTThemeManager barButtonWithTitle:firstItemText.label
+                                                  forState:UIControlStateNormal
+                                                    target:self action:@selector(changeSort:event:) frame:columnSortFrame];
+    [_columnSortButton centerVerticallyInRect:rect];
+    [self addSubview:_columnSortButton];
+
+    CGRect sortDirectionFrame = CGRectMake(columnSortFrame.origin.x + columnSortFrame.size.width + 10.0f, 0.0f, 40.0f, 32.0f);
+    _sortDirectionButton = [UTThemeManager barButtonWithImage:[[UTThemeManager sharedTheme]sortImageForDirection:_currentSortDirection] forState:UIControlStateNormal target:self action:@selector(changeSort:event:) frame:sortDirectionFrame];
+    [_sortDirectionButton centerVerticallyInRect:rect];
     
-    [_segmentedControl addTarget:self action:@selector(changeSort:event:) forControlEvents:UIControlEventValueChanged];
-    _segmentedControl.segmentedControlStyle = UISegmentedControlStyleBar;
-    [_segmentedControl setWidth:200.0f forSegmentAtIndex:0];
-    [_segmentedControl setWidth:40.0f forSegmentAtIndex:1];
-    
-    [self addSubview:_segmentedControl];
- //   [_segmentedControl centerInSuperView];
+    [self addSubview:_sortDirectionButton];
+
 }
 
 - (void)dealloc {

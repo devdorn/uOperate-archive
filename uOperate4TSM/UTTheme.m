@@ -9,6 +9,7 @@
 #import "UTTheme.h"
 #import "DefaultTheme.h"
 #import "ServerMenuListViewController.h"
+#import "SortView.h"
 
 @implementation UTThemeManager
 
@@ -68,15 +69,13 @@
      setBackButtonBackgroundImage:[theme backBarButtonBackgroundForState:UIControlStateDisabled barMetrics:UIBarMetricsDefault]
      forState:UIControlStateDisabled barMetrics:UIBarMetricsDefault];
     
-
     // Bar Button text settings
     [barButtonItemAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateNormal] forState:UIControlStateNormal];
     [barButtonItemAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateHighlighted] forState:UIControlStateHighlighted];
-    [barButtonItemAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateHighlighted] forState:UIControlStateDisabled];
-    
+    [barButtonItemAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateDisabled] forState:UIControlStateDisabled];
     
     UIButton *buttonInBarButtonAppearance = [UIButton appearanceWhenContainedIn:[UIToolbar class], nil];
-        
+    
     [buttonInBarButtonAppearance
      setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateNormal barMetrics:UIBarMetricsDefault]
      forState:UIControlStateNormal];
@@ -92,6 +91,44 @@
     [buttonInBarButtonAppearance
      setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateDisabled barMetrics:UIBarMetricsDefault]
      forState:UIControlStateDisabled];
+    
+    // SortView
+    UIButton *buttonInSortViewAppearance = [UIButton appearanceWhenContainedIn:[SortView class], nil];
+    [buttonInSortViewAppearance
+     setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateNormal barMetrics:UIBarMetricsDefault]
+     forState:UIControlStateNormal];
+    
+    [buttonInSortViewAppearance
+     setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateSelected barMetrics:UIBarMetricsDefault]
+     forState:UIControlStateSelected];
+    
+    [buttonInSortViewAppearance
+     setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault]
+     forState:UIControlStateHighlighted];
+    
+    [buttonInSortViewAppearance
+     setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateDisabled barMetrics:UIBarMetricsDefault]
+     forState:UIControlStateDisabled];
+    
+    // SortView Buttons Textsettings
+    NSDictionary *textAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateNormal];
+    buttonInSortViewAppearance.titleLabel.shadowOffset = [[textAttributes objectForKey:UITextAttributeTextShadowOffset] CGSizeValue];
+    
+    [buttonInSortViewAppearance setTitleColor:[textAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateNormal];
+    [buttonInSortViewAppearance setTitleShadowColor:[textAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateNormal];
+    
+    textAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateSelected];
+    [buttonInSortViewAppearance setTitleColor:[textAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateSelected];
+    [buttonInSortViewAppearance setTitleShadowColor:[textAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateSelected];
+
+    textAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateHighlighted];
+    [buttonInSortViewAppearance setTitleColor:[textAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateHighlighted];
+    [buttonInSortViewAppearance setTitleShadowColor:[textAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateHighlighted];
+
+    textAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateDisabled];
+    [buttonInSortViewAppearance setTitleColor:[textAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateDisabled];
+    [buttonInSortViewAppearance setTitleShadowColor:[textAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateDisabled];
+    
     
     // Segmented Control
     UISegmentedControl *segmentedNavDependendControlAppearance = [UISegmentedControl appearanceWhenContainedIn:[UINavigationBar class], nil];
@@ -238,18 +275,36 @@
 	return backgroundView;
 }
 
-+ (UIBarButtonItem *)UIBarButtonItemWithImage:(UIImage *)image forState:(UIControlState)state target:(id)target action:(SEL)selector {
- 	id <UTTheme> theme = [self sharedTheme];
++ (UIButton *)barButtonWithTitle:(NSString *)title forState:(UIControlState)state target:(id)target action:(SEL)selector frame:(CGRect)frame {
+    id <UTTheme> theme = [self sharedTheme];
     UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
     [button setBackgroundImage:[theme barButtonBackgroundForState:state barMetrics:UIBarMetricsDefault] forState:state];
     
-    button.frame = CGRectMake(0, 0, image.size.width + 20.0f, 32);
-    button.showsTouchWhenHighlighted = YES;
+    button.frame = frame;
+//    button.showsTouchWhenHighlighted = YES;
     [button addTarget:target action:selector forControlEvents:UIControlEventTouchUpInside];
+    if (title) {
+        [button setTitle:title forState:state];
+        button.titleLabel.font = [theme boldFontOfSize:12.0f];
+    }
+    return button;
+}
+
++ (UIButton *)barButtonWithImage:(UIImage *)image forState:(UIControlState)state target:(id)target action:(SEL)selector frame:(CGRect)frame {
+    UIButton *button = [UTThemeManager barButtonWithTitle:nil forState:state target:target action:selector frame:frame];
     [button setImage:image forState:state];
-    
+    return button;
+}
+
++ (UIBarButtonItem *)UIBarButtonItemWithImage:(UIImage *)image forState:(UIControlState)state target:(id)target action:(SEL)selector frame:(CGRect)frame {
+    UIButton *button = [UTThemeManager barButtonWithImage:image forState:state target:target action:selector frame:frame];
     UIBarButtonItem *barButton = [[UIBarButtonItem alloc] initWithCustomView:button];
     return barButton;
+}
+
++ (UIBarButtonItem *)UIBarButtonItemWithImage:(UIImage *)image forState:(UIControlState)state target:(id)target action:(SEL)selector {
+ 	CGRect frame = CGRectMake(0, 0, image.size.width + 20.0f, 32);
+    return [UTThemeManager UIBarButtonItemWithImage:image forState:state target:target action:selector frame:frame];
 }
 
 @end

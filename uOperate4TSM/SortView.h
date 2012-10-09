@@ -18,11 +18,12 @@
 
 @end
 
-@interface SortView : UIView<UIActionSheetDelegate>
-{
+@interface SortView : UIView<UIActionSheetDelegate> {
     CGRect _maxFrame;
     UIActionSheet *_sortItemsSheet;
-    UISegmentedControl *_segmentedControl;
+//    UISegmentedControl *_segmentedControl;
+    UIButton *_columnSortButton;
+    UIButton *_sortDirectionButton;
     BOOL _hideInProgress;
 }
 
