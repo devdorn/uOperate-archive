@@ -72,14 +72,13 @@
 - (UIImage *)logBarButtonImageForState:(UIControlState)state;
 - (UIImage *)refreshBarButtonImageForState:(UIControlState)state;
 - (UIImage *)sortBarButtonImageForState:(UIControlState)state;
+- (UIImage *)sortDirectionButtonImageForState:(UIControlState)state sortDirection:(SortDirection)sortDirection;
 - (UIImage *)actionBarButtonImageForState:(UIControlState)state;
 - (UIImage *)settingsBarButtonImageForState:(UIControlState)state;
 - (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
                                            rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics;
 
 - (UIImage *)backgroundImageForServerMenuCellSelected:(BOOL)selected;
-
-- (UIImage *)sortImageForDirection:(SortDirection)sortDirection;
 
 - (UIImage *)statusImageForStatus:(NSUInteger)status;
 - (UIImage *)serverStatusImageForStatus:(NSUInteger)status;
@@ -92,6 +91,9 @@
 
 - (NSMutableDictionary *)navigationBarTitleTextAttributes;
 - (NSMutableDictionary *)barButtonTitleTextAttributesForState:(UIControlState)state;
+
+- (UIBarButtonItem *)actionBarButtonWithTarget:(id)target action:(SEL)selector;
+- (UIBarButtonItem *)settingsBarButtonWithTarget:(id)target action:(SEL)selector;
 
 @end
 

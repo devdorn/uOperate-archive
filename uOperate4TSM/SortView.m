@@ -129,7 +129,15 @@
 }
 
 - (void)setSortImageWithDirection:(SortDirection)sortDirection {
-    [_sortDirectionButton setImage:[[UTThemeManager sharedTheme]sortImageForDirection:sortDirection] forState:UIControlStateNormal];
+    UIImage *sortNormalImage = [[UTThemeManager sharedTheme]sortDirectionButtonImageForState:UIControlStateNormal sortDirection:sortDirection];
+    UIImage *sortSelectedImage = [[UTThemeManager sharedTheme]sortDirectionButtonImageForState:UIControlStateSelected sortDirection:sortDirection];
+    UIImage *sortHighlightedImage = [[UTThemeManager sharedTheme]sortDirectionButtonImageForState:UIControlStateHighlighted sortDirection:sortDirection];
+    UIImage *sortDisabledImage = [[UTThemeManager sharedTheme]sortDirectionButtonImageForState:UIControlStateDisabled sortDirection:sortDirection];
+    
+    [_sortDirectionButton setImage:sortNormalImage forState:UIControlStateNormal];
+    [_sortDirectionButton setImage:sortSelectedImage forState:UIControlStateSelected];
+    [_sortDirectionButton setImage:sortHighlightedImage forState:UIControlStateHighlighted];
+    [_sortDirectionButton setImage:sortDisabledImage forState:UIControlStateDisabled];
 }
 
 - (void)openSortPopUp:(id)sender event:(UIEvent *)event {
@@ -315,11 +323,12 @@
     [self addSubview:_columnSortButton];
 
     CGRect sortDirectionFrame = CGRectMake(columnSortFrame.origin.x + columnSortFrame.size.width + 10.0f, 0.0f, 40.0f, 32.0f);
-    _sortDirectionButton = [UTThemeManager barButtonWithImage:[[UTThemeManager sharedTheme]sortImageForDirection:_currentSortDirection] forState:UIControlStateNormal target:self action:@selector(changeSort:event:) frame:sortDirectionFrame];
+
+    _sortDirectionButton = [UTThemeManager barButtonWithImage:nil forState:UIControlStateNormal target:self action:@selector(changeSort:event:) frame:sortDirectionFrame];
+    [self setSortImageWithDirection:_currentSortDirection];
     [_sortDirectionButton centerVerticallyInRect:rect];
     
     [self addSubview:_sortDirectionButton];
-
 }
 
 - (void)dealloc {

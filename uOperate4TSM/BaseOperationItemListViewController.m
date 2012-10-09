@@ -63,7 +63,7 @@
                             style:UIBarButtonItemStylePlain
                             target:self
                        action:@selector(toggleSortBar:)];
-
+    
     
     [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
                                                    [self refreshButton], 
@@ -74,8 +74,8 @@
 
 - (void)initToolBar {
     // action Button
-    self.actionButton = [UTThemeManager UIBarButtonItemWithImage:[[UTThemeManager sharedTheme]actionBarButtonImageForState:UIControlStateNormal] forState:UIControlStateNormal target:self action:@selector(chooseAction:event:)];
-    
+    self.actionButton = [[UTThemeManager sharedTheme]actionBarButtonWithTarget:self action:@selector(chooseAction:event:)];
+
     [self enableActionButton:NO];
     
     [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
@@ -151,9 +151,6 @@
 
 - (void)enableActionButton:(BOOL)enable {
     [[self actionButton] setEnabled:enable];
-    self.actionButton.image = [[UTThemeManager sharedTheme]actionBarButtonImageForState:((enable)
-                                                                                           ? UIControlStateNormal
-                                                                                           : UIControlStateDisabled)];
 }
 
 - (void)enableRefreshButton:(BOOL)enable {
@@ -324,7 +321,7 @@
 #pragma mark - PopOverDelegate 
 - (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
     self.actionLogButton.image = [[UTThemeManager sharedTheme]logBarButtonImageForState:UIControlStateNormal];
-    self.actionButton.image = [[UTThemeManager sharedTheme]actionBarButtonImageForState:UIControlStateNormal];
+//    self.actionButton.image = [[UTThemeManager sharedTheme]actionBarButtonImageForState:UIControlStateNormal];
 }
 
 #pragma mark - OperationItemCellDelegate
@@ -473,13 +470,13 @@
         
         // possible workarround, because we need a sender with "bounds", which BarButton doesn't have
         // [[event.allTouches anyObject] view]
-        UIImage *selected = [[UTThemeManager sharedTheme]actionBarButtonImageForState:UIControlStateSelected];
-        UIImage *normal = [[UTThemeManager sharedTheme]actionBarButtonImageForState:UIControlStateNormal];
-        if ([self.actionButton.image isEqual:normal]) {
-            self.actionButton.image = selected;
-        } else {
-            self.actionButton.image = normal;
-        }
+//        UIImage *selected = [[UTThemeManager sharedTheme]actionBarButtonImageForState:UIControlStateSelected];
+//        UIImage *normal = [[UTThemeManager sharedTheme]actionBarButtonImageForState:UIControlStateNormal];
+//        if ([self.actionButton.image isEqual:normal]) {
+//            self.actionButton.image = selected;
+//        } else {
+//            self.actionButton.image = normal;
+//        }
 
         [self presentPopoverControllerWithViewController:controller sender:sender];
     } else {

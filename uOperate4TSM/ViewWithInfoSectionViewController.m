@@ -20,10 +20,6 @@
         margin = 30.0f;
     }
     
-    UIImageView *backgroundView =  [[UTThemeManager sharedTheme]contentBackgroundView];
-    [self.view addSubview:backgroundView ];
-    [self.view sendSubviewToBack:backgroundView ];
-
     CGRect maxFrame = self.view.frame;
     CGRect contentFrame = CGRectMake(0, 0, maxFrame.size.width, roundf(maxFrame.size.height * 0.70f));
     

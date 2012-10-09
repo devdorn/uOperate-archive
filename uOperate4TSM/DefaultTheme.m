@@ -257,12 +257,14 @@
     return [UIImage imageNamed:name];
 }
 
-- (UIImage *)sortImageForDirection:(SortDirection)sortDirection {
+- (UIImage *)sortDirectionButtonImageForState:(UIControlState)state sortDirection:(SortDirection)sortDirection {
+    NSString *baseName = @"btn_icon_sort";
     if (sortDirection == SortDirectionAscending) {
-        return [UIImage imageNamed:@"up"];
+        baseName = [baseName stringByAppendingString:@"_ascending"];
     } else {
-        return [UIImage imageNamed:@"down"];
+        baseName = [baseName stringByAppendingString:@"_descending"];
     }
+    return [UIImage imageNamed:[self stateAwareImageName:baseName forState:state]];
 }
 
 - (UIImage *)statusImageForStatus:(NSUInteger)status {
@@ -380,6 +382,50 @@
 //    resultImage =  [[UIImage imageNamed:[self stateAwareImageName:buttonName forState:state]] resizableImageWithCapInsets:insets];
 //    return resultImage;
 //}
+
+
+- (UIBarButtonItem *)settingsBarButtonWithTarget:(id)target action:(SEL)selector {
+    UIImage *image = [self settingsBarButtonImageForState:UIControlStateNormal];
+ 	CGRect frame = CGRectMake(0, 0, image.size.width + 20.0f, 32);
+    UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
+    button.frame = frame;
+    [button addTarget:target action:selector forControlEvents:UIControlEventTouchUpInside];
+    [button setImage:image forState:UIControlStateNormal];
+    
+    image = [self settingsBarButtonImageForState:UIControlStateSelected];
+    [button setImage:image forState:UIControlStateSelected];
+    
+    image = [self settingsBarButtonImageForState:UIControlStateHighlighted];
+    [button setImage:image forState:UIControlStateHighlighted];
+    
+    image = [self settingsBarButtonImageForState:UIControlStateDisabled];
+    [button setImage:image forState:UIControlStateDisabled];
+    
+    UIBarButtonItem *barButton = [[UIBarButtonItem alloc] initWithCustomView:button];
+    return barButton;
+}
+
+- (UIBarButtonItem *)actionBarButtonWithTarget:(id)target action:(SEL)selector {
+    
+    UIImage *image = [self actionBarButtonImageForState:UIControlStateNormal];
+ 	CGRect frame = CGRectMake(0, 0, image.size.width + 20.0f, 32);
+    UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
+    button.frame = frame;
+    [button addTarget:target action:selector forControlEvents:UIControlEventTouchUpInside];
+    [button setImage:image forState:UIControlStateNormal];
+    
+    image = [self actionBarButtonImageForState:UIControlStateSelected];
+    [button setImage:image forState:UIControlStateSelected];
+    
+    image = [self actionBarButtonImageForState:UIControlStateHighlighted];
+    [button setImage:image forState:UIControlStateHighlighted];
+    
+    image = [self actionBarButtonImageForState:UIControlStateDisabled];
+    [button setImage:image forState:UIControlStateDisabled];
+    
+    UIBarButtonItem *barButton = [[UIBarButtonItem alloc] initWithCustomView:button];
+    return barButton;
+}
 
 
 @end

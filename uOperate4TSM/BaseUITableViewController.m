@@ -15,6 +15,7 @@
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
     if (self) {
+        self.tableView.backgroundView = [[UTThemeManager sharedTheme]contentBackgroundView];
     }
     return self;
 }

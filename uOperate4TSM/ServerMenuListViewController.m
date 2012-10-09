@@ -87,7 +87,7 @@
 }
 
 - (void)initToolbar {
-    UIBarButtonItem *settingsButton = [UTThemeManager UIBarButtonItemWithImage:[[UTThemeManager sharedTheme]settingsBarButtonImageForState:UIControlStateNormal] forState:UIControlStateNormal target:self action:@selector(showSettings:)];
+    UIBarButtonItem *settingsButton = [[UTThemeManager sharedTheme] settingsBarButtonWithTarget:self action:@selector(showSettings:)];
 
     [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
 }
