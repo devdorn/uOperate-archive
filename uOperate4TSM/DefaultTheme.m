@@ -10,10 +10,6 @@
 
 @implementation DefaultTheme
 
-- (UIColor *)mainColor {
-    return nil;
-}
-
 - (UIColor *)highlightColor {
     // TODO: richtige Farbe!!
     return  [UIColor colorWithRed:129.0/255.0 green:189.0/255.0 blue:226.0/255.0 alpha:1.0];
@@ -21,18 +17,6 @@
 
 - (UIColor *)shadowColor {
     return [UIColor whiteColor] /*[UIColor colorWithWhite:0.9f alpha:1.0f]*/;
-}
-
-- (UIColor *)backgroundColor {
-    return [UIColor colorWithRed: 208.0f/255.0f green: 210.0f/255.0f blue: 216.0f/255.0f alpha:1.0f];
-}
-
-- (UIColor *)baseTintColor {
-    return nil;
-}
-
-- (UIColor *)accentTintColor {
-    return nil;
 }
 
 - (UIColor *)tableSectionHeaderTextColor {
@@ -299,9 +283,8 @@
     return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"server_menu_bg"]];
 }
 
-- (UIImageView *)backgroundImageViewForActionParameterTable {
-    // TODO! Also for OperationsMenu
-    return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"server_menu_bg"]];    
+- (UIImageView *)contentBackgroundView {
+    return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"content_bg"]];    
 }
 
 - (NSMutableDictionary *)navigationBarTitleTextAttributes {
@@ -370,8 +353,8 @@
 
 - (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
                                            rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics {
-    NSString *imageName = @"segment_divider";
-    UIEdgeInsets insets = UIEdgeInsetsMake(0, 0, 0, 0);
+    NSString *imageName = @"bar_btn_divider";
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0, 0, 2.0, 0);
     
     // Image between two unselected segments.
     if (leftState == UIControlStateNormal && rightState == UIControlStateNormal) {
@@ -387,14 +370,14 @@
     return [[UIImage imageNamed:imageName] resizableImageWithCapInsets:insets];
 }
 
-- (UIImage *)segmentedControlBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics {
-    UIImage *resultImage = nil;
-    NSString *buttonName = @"segmentedControl";
-    // TODO: Insets, etc.!
-    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 25.0f, 2.0f, 10.0f);
-    resultImage =  [[UIImage imageNamed:[self stateAwareImageName:buttonName forState:state]] resizableImageWithCapInsets:insets];
-    return resultImage;
-}
+//- (UIImage *)segmentedControlBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics {
+//    UIImage *resultImage = nil;
+//    NSString *buttonName = @"segmentedControl";
+//    // TODO: Insets, etc.!
+//    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 25.0f, 2.0f, 10.0f);
+//    resultImage =  [[UIImage imageNamed:[self stateAwareImageName:buttonName forState:state]] resizableImageWithCapInsets:insets];
+//    return resultImage;
+//}
 
 
 @end

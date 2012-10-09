@@ -20,8 +20,11 @@
         margin = 30.0f;
     }
     
-    self.view.backgroundColor = [UIColor clearColor];
-    
+//    self.view.backgroundColor = [UIColor redColor];
+    UIImageView *backgroundView =  [[UTThemeManager sharedTheme]contentBackgroundView];
+    [self.view addSubview:backgroundView ];
+    [self.view sendSubviewToBack:backgroundView ];
+
     //    XLog(@"self.view.frame: %@ ", NSStringFromCGRect(self.view.frame));
     
     CGRect maxFrame = self.view.frame;
@@ -30,7 +33,7 @@
     //    XLog(@"tableFrame: %@ ", NSStringFromCGRect(tableFrame));
     
     self.contentView = [[UIScrollView alloc] initWithFrame:contentFrame];
-    self.contentView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColor];
+    self.contentView.backgroundColor = [UIColor clearColor]; //[[UTThemeManager sharedTheme]backgroundColor];
     
     [[self view] addSubview:self.contentView];
     
@@ -41,7 +44,7 @@
     //    XLog(@"sectionFrame: %@ ", NSStringFromCGRect(sectionFrame));
     
     self.sectionView = [[UIView alloc] initWithFrame:sectionFrame];
-    self.sectionView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColor];
+    self.sectionView.backgroundColor = [UIColor clearColor]; //[[UTThemeManager sharedTheme]backgroundColor];
     [[self view] addSubview:self.sectionView];
     
     CGFloat labelSpace = 10.0;

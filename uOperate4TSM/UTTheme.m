@@ -142,28 +142,33 @@
     
 }
 
-+ (void)customizeView:(UIView *)view {
-    id <UTTheme> theme = [self sharedTheme];
-    UIColor *backgroundColor = [theme backgroundColor];
-    if (backgroundColor) {
-        [view setBackgroundColor:backgroundColor];
-    }
-}
+//+ (void)customizeView:(UIView *)view {
+//    id <UTTheme> theme = [self sharedTheme];
+//    UIColor *backgroundColor = [theme backgroundColor];
+//    if (backgroundColor) {
+//        [view setBackgroundColor:backgroundColor];
+//    }
+//}
 
-+ (void)customizeTableView:(UITableView *)tableView {
-    id <UTTheme> theme = [self sharedTheme];
-    UIImage *backgroundImage = [theme tableBackground];
-    UIColor *backgroundColor = [theme backgroundColor];
-    if (backgroundImage) {
-        UIImageView *background = [[UIImageView alloc] initWithImage:backgroundImage];
-        [tableView setBackgroundView:background];
-    } else if (backgroundColor) {
-        [tableView setBackgroundView:nil];
-        [tableView setBackgroundColor:backgroundColor];
-    }
-}
+//+ (void)customizeTableView:(UITableView *)tableView {
+//    id <UTTheme> theme = [self sharedTheme];
+//    UIImage *backgroundImage = [theme tableBackground];
+//    UIColor *backgroundColor = [theme backgroundColor];
+//    if (backgroundImage) {
+//        UIImageView *background = [[UIImageView alloc] initWithImage:backgroundImage];
+//        [tableView setBackgroundView:background];
+//    } else if (backgroundColor) {
+//        [tableView setBackgroundView:nil];
+//        [tableView setBackgroundColor:backgroundColor];
+//    }
+//}
 
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel  {
+    
+    if (!sectionTitel) {
+        return nil;
+    }
+    
 	id <UTTheme> theme = [self sharedTheme];
     UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.frame.size.width, 40.0f)];
 	tableView.sectionHeaderHeight = headerView.frame.size.height;
@@ -193,6 +198,10 @@
 
 + (UIView *)tableView:(UITableView *)tableView viewForFooterWithText:(NSString *)footerText {
 
+    if (!footerText) {
+        return nil;
+    }
+    
     id <UTTheme> theme = [self sharedTheme];
     UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(DEFAULT_MARGIN_TOP, 0, tableView.frame.size.width, DEFAULT_MARGIN_TOP + DEFAULT_MARGIN_BOTTOM)];
     
@@ -222,7 +231,6 @@
 	return footerView;
 
 }
-
 
 + (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView  {
     UIView *backgroundView = [[UIView alloc] initWithFrame:tableView.frame];

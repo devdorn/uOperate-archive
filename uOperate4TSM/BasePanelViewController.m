@@ -16,6 +16,7 @@
     self = [super initWithStyle:style];
     if (self) {
         [self setCurrentServer:server];
+        self.tableView.backgroundView = [[UTThemeManager sharedTheme]contentBackgroundView];
    }
     return self;
 }

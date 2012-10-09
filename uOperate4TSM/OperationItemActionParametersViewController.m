@@ -44,7 +44,8 @@
     self.tableView = [[UITableView alloc] initWithFrame:self.contentView.frame style:UITableViewStyleGrouped];
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
-    self.tableView.backgroundView = [[UTThemeManager sharedTheme]backgroundImageViewForActionParameterTable];
+    // we have our own background in the baseclass
+    self.tableView.backgroundView = nil;
     
     [[self contentView] addSubview:self.tableView];
 }

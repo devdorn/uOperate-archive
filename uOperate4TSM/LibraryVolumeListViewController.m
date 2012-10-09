@@ -22,7 +22,8 @@
 - (id)initWithOperationItem:(OperationItem *)operationItem {
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
-        self.tableView.backgroundView = [UTThemeManager backgroundViewForGroupedTableView:self.tableView];
+//        self.tableView.backgroundView = [UTThemeManager backgroundViewForGroupedTableView:self.tableView];
+        self.tableView.backgroundView = [[UTThemeManager sharedTheme]contentBackgroundView];
         
         self.currentLibrary = (Library*) operationItem;
         self.title = [Common localizedString:@"Library Volumes" withLocalisationPrefix:@"LibraryVolumeListViewController"];

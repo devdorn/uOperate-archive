@@ -12,13 +12,8 @@
 
 @protocol UTTheme <NSObject>
 
-- (UIColor *)mainColor;
 - (UIColor *)highlightColor;
 - (UIColor *)shadowColor;
-- (UIColor *)backgroundColor;
-
-- (UIColor *)baseTintColor;
-- (UIColor *)accentTintColor;
 
 - (UIColor *)tableSectionHeaderTextColor;
 - (UIColor *)tableFooterTextColor;
@@ -30,7 +25,6 @@
 - (UIColor *)alternateCellBackgroundColor;
 - (UIColor *)groupedCellBackgroundColor;
 - (UIColor *)groupedCellAlternateBackgroundColor;
-
 
 - (UIColor *)refreshLabelTextColor;
 - (UIColor *)toolBarTextColor;
@@ -70,7 +64,7 @@
 - (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics;
 
 - (UIImage *)barButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
-- (UIImage *)segmentedControlBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
+//- (UIImage *)segmentedControlBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
 
 - (UIImage *)backBarButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
 
@@ -85,8 +79,6 @@
 - (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
                                            rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics;
 
-- (UIImage *)tableBackground;
-
 - (UIImage *)backgroundImageForServerMenuCellSelected:(BOOL)selected;
 
 - (UIImage *)sortImageForDirection:(SortDirection)sortDirection;
@@ -97,7 +89,7 @@
 - (UIImage *)toolbarSettingsImage;
 
 - (UIImageView *)backgroundImageViewForServerMenu;
-- (UIImageView *)backgroundImageViewForActionParameterTable;
+- (UIImageView *)contentBackgroundView;
 
 - (NSMutableDictionary *)navigationBarTitleTextAttributes;
 - (NSMutableDictionary *)barButtonTitleTextAttributesForState:(UIControlState)state;
@@ -109,8 +101,8 @@
 + (id <UTTheme>)sharedTheme;
 
 + (void)customizeAppAppearance;
-+ (void)customizeView:(UIView *)view;
-+ (void)customizeTableView:(UITableView *)tableView;
+//+ (void)customizeView:(UIView *)view;
+//+ (void)customizeTableView:(UITableView *)tableView;
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel;
 + (UIView *)tableView:(UITableView *)tableView viewForFooterWithText:(NSString *)footerText;
 + (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView;
