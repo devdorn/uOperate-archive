@@ -36,8 +36,6 @@
         _sortItems = sortItems;
         _currentSortDirection = sortDirection;
         _currenItemIndex = index;
-        
-        [self setBackgroundColor:[UIColor clearColor]];
         [self setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
         [self setHidden:YES];
     }
@@ -64,6 +62,7 @@
 }
 
 - (void)tapOut:(NSNotification *)notification {
+    _columnSortButton.selected = NO;
     UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
     CGPoint point = [gestureRecognizer locationInView:self];
     
@@ -110,6 +109,7 @@
     if ([sender isEqual:_sortDirectionButton]) {
         [self toggleSortDirection];
     } else {
+        _columnSortButton.selected = YES;
         [self openSortPopUp:sender event:event];
     }
     [self saveSort];
@@ -126,13 +126,11 @@
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
         [self.delegate sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
     }
-
 }
 
 - (void)setSortImageWithDirection:(SortDirection)sortDirection {
     [_sortDirectionButton setImage:[[UTThemeManager sharedTheme]sortImageForDirection:sortDirection] forState:UIControlStateNormal];
 }
-
 
 - (void)openSortPopUp:(id)sender event:(UIEvent *)event {
     if (self.popoverController && self.popoverController.isPopoverVisible) {
@@ -240,6 +238,8 @@
     if (self.popoverController && self.popoverController.isPopoverVisible) {
         [self.popoverController dismissPopoverAnimated:YES];
     }
+    
+    _columnSortButton.selected = NO;
 }
 
 - (void)setHidden:(BOOL)hidden {
@@ -273,6 +273,7 @@
 }
 
 - (void)hideView:(BOOL)hide {
+    _columnSortButton.selected = NO;
     if (hide) {
         self.frame = CGRectMake(self.frame.origin.x, 
                                 (self.frame.origin.y + self.frame.size.height) * -1, 
