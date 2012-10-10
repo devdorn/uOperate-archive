@@ -18,6 +18,6 @@ typedef void(^ButtonTableViewControllerClickedButtonBlock)(ButtonTableViewContro
 
 @property (nonatomic, strong) NSArray *buttonTextList;
 @property (nonatomic, copy) ButtonTableViewControllerClickedButtonBlock onDidClickedButton;
-@property (nonatomic, readonly) CGFloat buttonHeight;
+@property (nonatomic, readonly) CGFloat cellHeight;
 
 @end

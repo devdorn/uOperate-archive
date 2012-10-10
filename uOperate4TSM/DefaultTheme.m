@@ -10,6 +10,7 @@
 
 @implementation DefaultTheme
 
+#pragma mark - colors
 - (UIColor *)highlightColor {
     // TODO: richtige Farbe!!
     return  [UIColor colorWithRed:129.0/255.0 green:189.0/255.0 blue:226.0/255.0 alpha:1.0];
@@ -139,6 +140,11 @@
     return  [UIColor blackColor];
 }
 
+- (UIColor *)backgroundColorButtonTable {
+    return [UIColor colorWithRed: 46.0f/255.0f green: 50.0f/255.0f blue: 50.0f/255.0f alpha:1.0f];
+}
+
+#pragma mark - fonts
 - (UIFont *)fontOfSize:(CGFloat)size {
     if (size == 0) {
         size = [UIFont labelFontSize];
@@ -161,10 +167,12 @@
     return [UIColor whiteColor];
 }
 
+#pragma mark - default shadow offset
 - (CGSize)shadowOffset {
     return CGSizeMake(0.0f, 1.0f);
 }
 
+#pragma mark - images
 - (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics {
     return [UIImage imageNamed:@"bar_bg"] ;
 }
@@ -186,6 +194,14 @@
     UIImage *resultImage = nil;
     NSString *buttonName = @"bar_back_btn";
     UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 25.0f, 2.0f, 10.0f);
+    resultImage =  [[UIImage imageNamed:[self stateAwareImageName:buttonName forState:state]] resizableImageWithCapInsets:insets];
+    return resultImage;
+}
+
+- (UIImage *)popoverButtonBackgroundForState:(UIControlState)state {
+    UIImage *resultImage = nil;
+    NSString *buttonName = @"popover_btn";
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 10.0f, 2.0f, 10.0f);
     resultImage =  [[UIImage imageNamed:[self stateAwareImageName:buttonName forState:state]] resizableImageWithCapInsets:insets];
     return resultImage;
 }
@@ -279,6 +295,35 @@
     return [UIImage imageNamed:@"settings_toolbar"];
 }
 
+- (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
+                                           rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics {
+    NSString *imageName = @"bar_btn_divider";
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0, 0, 2.0, 0);
+    
+    // Image between two unselected segments.
+    if (leftState == UIControlStateNormal && rightState == UIControlStateNormal) {
+        
+        // Image between segment selected on the left and unselected on the right.
+    } else if (leftState == UIControlStateSelected && rightState == UIControlStateNormal) {
+        
+        // Image between segment selected on the right and unselected on the right.
+    } else if (leftState == UIControlStateNormal && rightState == UIControlStateSelected) {
+        
+    }
+    
+    return [[UIImage imageNamed:imageName] resizableImageWithCapInsets:insets];
+}
+
+//- (UIImage *)segmentedControlBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics {
+//    UIImage *resultImage = nil;
+//    NSString *buttonName = @"segmentedControl";
+//    // TODO: Insets, etc.!
+//    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 25.0f, 2.0f, 10.0f);
+//    resultImage =  [[UIImage imageNamed:[self stateAwareImageName:buttonName forState:state]] resizableImageWithCapInsets:insets];
+//    return resultImage;
+//}
+
+#pragma mark - image views
 - (UIImageView *)backgroundImageViewForServerMenu {
     return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"server_menu_bg"]];
 }
@@ -291,6 +336,7 @@
     return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"content_bg"]];    
 }
 
+#pragma mark - text attributes
 - (NSMutableDictionary *)navigationBarTitleTextAttributes {
     NSMutableDictionary *navigationBarTitleTextAttributes = [[NSMutableDictionary alloc] init];
     
@@ -309,81 +355,98 @@
 }
 
 - (NSMutableDictionary *)barButtonTitleTextAttributesForState:(UIControlState)state {
-    NSMutableDictionary *defaultBarButtonTitleTextAttributes = [[NSMutableDictionary alloc] init];
-    UIColor *defaultBarButtonTitleTextColor = nil;
-    UIColor *defaultBarButtonTitleTextShadowColor = nil;
-    NSValue *defaultBarButtonTitleTextShadowOffset = nil;
+    NSMutableDictionary *textAttributes = [[NSMutableDictionary alloc] init];
+    UIColor *textColor = nil;
+    UIColor *shadowColor = nil;
+    NSValue *shadowOffset = nil;
     
     switch (state) {
         case UIControlStateNormal: {
-            defaultBarButtonTitleTextColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
-            defaultBarButtonTitleTextShadowColor = [UIColor colorWithHex:0x000000 alpha:0.5f];
-            defaultBarButtonTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+            textColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
+            shadowColor = [UIColor colorWithHex:0x000000 alpha:0.5f];
+            shadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
             break;
         }
         case UIControlStateSelected: {
             // Selected
             // button text attributes only respected for UIControlStateNormal, UIControlStateHighlighted and UIControlStateDisabled
-           defaultBarButtonTitleTextColor = [UIColor colorWithHex:0x3c4040 alpha:1.0f];
-           defaultBarButtonTitleTextShadowColor = [UIColor colorWithHex:0xffffff alpha:0.8f];
-           defaultBarButtonTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, 1.0f)];
+            textColor = [UIColor colorWithHex:0x3c4040 alpha:1.0f];
+            shadowColor = [UIColor colorWithHex:0xffffff alpha:0.8f];
+            shadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, 1.0f)];
             break;
         }
         case UIControlStateHighlighted: {
-            defaultBarButtonTitleTextColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
-            defaultBarButtonTitleTextShadowColor = [UIColor colorWithHex:0x000000 alpha:0.3f];
-            defaultBarButtonTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+            textColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
+            shadowColor = [UIColor colorWithHex:0x000000 alpha:0.3f];
+            shadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
             break;
         }
         case UIControlStateDisabled: {
-            defaultBarButtonTitleTextColor = [UIColor colorWithHex:0x9d9f9f alpha:1.0f];
-            defaultBarButtonTitleTextShadowColor = [UIColor colorWithHex:0x000000 alpha:0.3f];
-            defaultBarButtonTitleTextShadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+            textColor = [UIColor colorWithHex:0x9d9f9f alpha:1.0f];
+            shadowColor = [UIColor colorWithHex:0x000000 alpha:0.3f];
+            shadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
             break;
         }
         default:
             break;
     }
-
-    [defaultBarButtonTitleTextAttributes
-     setValue:defaultBarButtonTitleTextColor forKey:UITextAttributeTextColor];
-    [defaultBarButtonTitleTextAttributes
-     setValue:defaultBarButtonTitleTextShadowColor forKey:UITextAttributeTextShadowColor];
-    [defaultBarButtonTitleTextAttributes
-     setValue:defaultBarButtonTitleTextShadowOffset forKey:UITextAttributeTextShadowOffset];
     
-    return defaultBarButtonTitleTextAttributes;
+    [textAttributes
+     setValue:textColor forKey:UITextAttributeTextColor];
+    [textAttributes
+     setValue:shadowColor forKey:UITextAttributeTextShadowColor];
+    [textAttributes
+     setValue:shadowOffset forKey:UITextAttributeTextShadowOffset];
+    
+    return textAttributes;
 }
 
-- (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
-                                           rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics {
-    NSString *imageName = @"bar_btn_divider";
-    UIEdgeInsets insets = UIEdgeInsetsMake(2.0, 0, 2.0, 0);
+- (NSMutableDictionary *)popoverButtonTextAttributesForState:(UIControlState)state {
+    NSMutableDictionary *textAttributes = [[NSMutableDictionary alloc] init];
+    UIColor *textColor = nil;
+    UIColor *shadowColor = nil;
+    NSValue *shadowOffset = nil;
     
-    // Image between two unselected segments.
-    if (leftState == UIControlStateNormal && rightState == UIControlStateNormal) {
-
-        // Image between segment selected on the left and unselected on the right.
-    } else if (leftState == UIControlStateSelected && rightState == UIControlStateNormal) {
-
-    // Image between segment selected on the right and unselected on the right.
-    } else if (leftState == UIControlStateNormal && rightState == UIControlStateSelected) {
-
+    switch (state) {
+        case UIControlStateNormal: {
+            textColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
+            shadowColor = [UIColor colorWithHex:0x000000 alpha:0.5f];
+            shadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+            break;
+        }
+        case UIControlStateSelected: {
+            textColor = [UIColor colorWithHex:0x3c4040 alpha:1.0f];
+            shadowColor = [UIColor colorWithHex:0xffffff alpha:0.8f];
+            shadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, 1.0f)];
+            break;
+        }
+        case UIControlStateHighlighted: {
+            textColor = [UIColor colorWithHex:0xffffff alpha:1.0f];
+            shadowColor = [UIColor colorWithHex:0x000000 alpha:0.3f];
+            shadowOffset = [NSValue valueWithUIOffset:UIOffsetMake(0.0f, -1.0f)];
+            break;
+        }
+        case UIControlStateDisabled: {
+            textColor = [UIColor colorWithHex:0x9d9f9f alpha:1.0f];
+            shadowColor = nil;
+            shadowOffset = nil;
+            break;
+        }
+        default:
+            break;
     }
-
-    return [[UIImage imageNamed:imageName] resizableImageWithCapInsets:insets];
+    
+    [textAttributes
+     setValue:textColor forKey:UITextAttributeTextColor];
+    [textAttributes
+     setValue:shadowColor forKey:UITextAttributeTextShadowColor];
+    [textAttributes
+     setValue:shadowOffset forKey:UITextAttributeTextShadowOffset];
+    
+    return textAttributes;
 }
 
-//- (UIImage *)segmentedControlBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics {
-//    UIImage *resultImage = nil;
-//    NSString *buttonName = @"segmentedControl";
-//    // TODO: Insets, etc.!
-//    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 25.0f, 2.0f, 10.0f);
-//    resultImage =  [[UIImage imageNamed:[self stateAwareImageName:buttonName forState:state]] resizableImageWithCapInsets:insets];
-//    return resultImage;
-//}
-
-
+#pragma mark - buttons
 - (UIBarButtonItem *)settingsBarButtonWithTarget:(id)target action:(SEL)selector {
     UIImage *image = [self settingsBarButtonImageForState:UIControlStateNormal];
  	CGRect frame = CGRectMake(0, 0, image.size.width + 20.0f, 32);

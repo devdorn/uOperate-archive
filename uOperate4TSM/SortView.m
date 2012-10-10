@@ -156,7 +156,7 @@
     if (Common.isIPad) {
         ButtonTableViewController *viewController = [[ButtonTableViewController alloc] initWithButtonTextList:buttonTitles];
         // TODO: calculate height of buttons!
-        CGFloat height = (buttonTitles.count * viewController.buttonHeight) + 35.0f; //margin?
+        CGFloat height = (buttonTitles.count * viewController.cellHeight) + 35.0f; //margin?
         
         viewController.view.frame = CGRectMake(0, 0, 300.0f, height);
         viewController.title = title;
@@ -171,7 +171,7 @@
         // we must reset background for the popovers with special BackgroundView
         [navController.navigationBar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
         self.popoverController.popoverBackgroundViewClass = [PopoverBackgroundView class];
-        self.popoverController.popoverContentSize = CGSizeMake(viewController.view.frame.size.width,
+        self.popoverController.popoverContentSize = CGSizeMake(self.popoverController.popoverContentSize.width,
                                                                viewController.view.frame.size.height);
         
         CGRect rect = [self convertRect:[sender bounds] fromView:sender];

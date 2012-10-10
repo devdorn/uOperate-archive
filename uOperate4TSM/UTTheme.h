@@ -51,6 +51,8 @@
 - (UIColor *)backgroundColorForActionParameterCell;
 - (UIColor *)textColorForActionParameterCell;
 - (UIColor *)borderColorForActionParameterCell;
+- (UIColor *)backgroundColorButtonTable;
+
 
 - (UIFont *)toolBarFont;
 
@@ -65,6 +67,7 @@
 //- (UIImage *)segmentedControlBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
 
 - (UIImage *)backBarButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
+- (UIImage *)popoverButtonBackgroundForState:(UIControlState)state;
 
 - (UIImage *)toolbarBackgroundForBarMetrics:(UIBarMetrics)metrics;
 
@@ -91,6 +94,7 @@
 
 - (NSMutableDictionary *)navigationBarTitleTextAttributes;
 - (NSMutableDictionary *)barButtonTitleTextAttributesForState:(UIControlState)state;
+- (NSMutableDictionary *)popoverButtonTextAttributesForState:(UIControlState)state;
 
 - (UIBarButtonItem *)actionBarButtonWithTarget:(id)target action:(SEL)selector;
 - (UIBarButtonItem *)settingsBarButtonWithTarget:(id)target action:(SEL)selector;

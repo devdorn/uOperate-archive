@@ -15,4 +15,6 @@
     UIPopoverArrowDirection _arrowDirection;
 }
 
++ (UIEdgeInsets)contentViewInsets;
+
 @end

@@ -10,6 +10,7 @@
 #import "DefaultTheme.h"
 #import "ServerMenuListViewController.h"
 #import "SortView.h"
+#import "ButtonTableViewController.h"
 
 @implementation UTThemeManager
 
@@ -25,12 +26,17 @@
 
 + (void)customizeAppAppearance {
     id <UTTheme> theme = [self sharedTheme];
-    
+
+    //
+    // Navigationbar
+    //
     UINavigationBar *navigationBarAppearance = [UINavigationBar appearance];
     [navigationBarAppearance setBackgroundImage:[theme navigationBackgroundForBarMetrics:UIBarMetricsDefault] forBarMetrics:UIBarMetricsDefault];
     [navigationBarAppearance setTitleTextAttributes:[theme navigationBarTitleTextAttributes]];
     
+    //
     // Toolbar
+    //
     UIToolbar *toolbarAppearance = [UIToolbar appearance];
     [toolbarAppearance setBackgroundImage:[theme toolbarBackgroundForBarMetrics:UIBarMetricsDefault] forToolbarPosition:UIToolbarPositionBottom barMetrics:UIBarMetricsDefault];
     
@@ -52,7 +58,6 @@
     [barButtonItemAppearance
      setBackButtonBackgroundImage:[theme backBarButtonBackgroundForState:UIControlStateSelected barMetrics:UIBarMetricsDefault]
      forState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
-
     
     [barButtonItemAppearance
      setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault]
@@ -60,7 +65,6 @@
     [barButtonItemAppearance
      setBackButtonBackgroundImage:[theme backBarButtonBackgroundForState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault]
      forState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault];
-
     
     [barButtonItemAppearance
      setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateDisabled barMetrics:UIBarMetricsDefault]
@@ -92,7 +96,9 @@
      setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateDisabled barMetrics:UIBarMetricsDefault]
      forState:UIControlStateDisabled];
     
+    //
     // SortView
+    //
     UIButton *buttonInSortViewAppearance = [UIButton appearanceWhenContainedIn:[SortView class], nil];
     [buttonInSortViewAppearance
      setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateNormal barMetrics:UIBarMetricsDefault]
@@ -111,26 +117,67 @@
      forState:UIControlStateDisabled];
     
     // SortView Buttons Textsettings
-    NSDictionary *textAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateNormal];
-    buttonInSortViewAppearance.titleLabel.shadowOffset = [[textAttributes objectForKey:UITextAttributeTextShadowOffset] CGSizeValue];
+    NSDictionary *sortViewButtonTextAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateNormal];
+    buttonInSortViewAppearance.titleLabel.shadowOffset = [[sortViewButtonTextAttributes objectForKey:UITextAttributeTextShadowOffset] CGSizeValue];
     
-    [buttonInSortViewAppearance setTitleColor:[textAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateNormal];
-    [buttonInSortViewAppearance setTitleShadowColor:[textAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateNormal];
+    [buttonInSortViewAppearance setTitleColor:[sortViewButtonTextAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateNormal];
+    [buttonInSortViewAppearance setTitleShadowColor:[sortViewButtonTextAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateNormal];
     
-    textAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateSelected];
-    [buttonInSortViewAppearance setTitleColor:[textAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateSelected];
-    [buttonInSortViewAppearance setTitleShadowColor:[textAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateSelected];
+    sortViewButtonTextAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateSelected];
+    [buttonInSortViewAppearance setTitleColor:[sortViewButtonTextAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateSelected];
+    [buttonInSortViewAppearance setTitleShadowColor:[sortViewButtonTextAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateSelected];
 
-    textAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateHighlighted];
-    [buttonInSortViewAppearance setTitleColor:[textAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateHighlighted];
-    [buttonInSortViewAppearance setTitleShadowColor:[textAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateHighlighted];
+    sortViewButtonTextAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateHighlighted];
+    [buttonInSortViewAppearance setTitleColor:[sortViewButtonTextAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateHighlighted];
+    [buttonInSortViewAppearance setTitleShadowColor:[sortViewButtonTextAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateHighlighted];
 
-    textAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateDisabled];
-    [buttonInSortViewAppearance setTitleColor:[textAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateDisabled];
-    [buttonInSortViewAppearance setTitleShadowColor:[textAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateDisabled];
+    sortViewButtonTextAttributes = [theme barButtonTitleTextAttributesForState:UIControlStateDisabled];
+    [buttonInSortViewAppearance setTitleColor:[sortViewButtonTextAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateDisabled];
+    [buttonInSortViewAppearance setTitleShadowColor:[sortViewButtonTextAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateDisabled];
     
+    //
+    // Buttons in ButtonTableViewController
+    //
+    UIButton *buttonInButtonTableViewAppearance = [UIButton appearanceWhenContainedIn:[UITableViewCell class], [ButtonTableViewController class], nil];
+
+    [buttonInButtonTableViewAppearance
+     setBackgroundImage:[theme popoverButtonBackgroundForState:UIControlStateNormal]
+     forState:UIControlStateNormal];
     
+    [buttonInButtonTableViewAppearance
+     setBackgroundImage:[theme popoverButtonBackgroundForState:UIControlStateSelected]
+     forState:UIControlStateSelected];
+    
+    [buttonInButtonTableViewAppearance
+     setBackgroundImage:[theme popoverButtonBackgroundForState:UIControlStateHighlighted]
+     forState:UIControlStateHighlighted];
+    
+    [buttonInButtonTableViewAppearance
+     setBackgroundImage:[theme popoverButtonBackgroundForState:UIControlStateDisabled]
+     forState:UIControlStateDisabled];
+    
+    // Textsettings
+    NSDictionary *buttonTableButtonTextAttributes = [theme popoverButtonTextAttributesForState:UIControlStateNormal];
+    buttonInButtonTableViewAppearance.titleLabel.shadowOffset = [[buttonTableButtonTextAttributes objectForKey:UITextAttributeTextShadowOffset] CGSizeValue];
+
+    [buttonInButtonTableViewAppearance setTitleColor:[buttonTableButtonTextAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateNormal];
+    [buttonInButtonTableViewAppearance setTitleShadowColor:[buttonTableButtonTextAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateNormal];
+    
+    buttonTableButtonTextAttributes = [theme popoverButtonTextAttributesForState:UIControlStateSelected];
+    [buttonInButtonTableViewAppearance setTitleColor:[buttonTableButtonTextAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateSelected];
+    [buttonInButtonTableViewAppearance setTitleShadowColor:[buttonTableButtonTextAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateSelected];
+    
+    buttonTableButtonTextAttributes = [theme popoverButtonTextAttributesForState:UIControlStateHighlighted];
+    [buttonInButtonTableViewAppearance setTitleColor:[buttonTableButtonTextAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateHighlighted];
+    [buttonInButtonTableViewAppearance setTitleShadowColor:[buttonTableButtonTextAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateHighlighted];
+    
+    buttonTableButtonTextAttributes = [theme popoverButtonTextAttributesForState:UIControlStateDisabled];
+    [buttonInButtonTableViewAppearance setTitleColor:[buttonTableButtonTextAttributes objectForKey:UITextAttributeTextColor] forState:UIControlStateDisabled];
+    [buttonInButtonTableViewAppearance setTitleShadowColor:[buttonTableButtonTextAttributes objectForKey:UITextAttributeTextShadowColor] forState:UIControlStateDisabled];
+    
+    //
     // Segmented Control
+    //
     UISegmentedControl *segmentedNavDependendControlAppearance = [UISegmentedControl appearanceWhenContainedIn:[UINavigationBar class], nil];
     
     [segmentedNavDependendControlAppearance setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateNormal barMetrics:UIBarMetricsDefault] forState:UIControlStateNormal barMetrics:UIBarMetricsDefault];

@@ -7,8 +7,7 @@
 //
 
 #import "ButtonTableViewController.h"
-
-// TODO: (Button) styling
+#import "UIView+Positioning.h"
 
 @implementation ButtonTableViewController
 
@@ -20,12 +19,16 @@
     self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
         _buttonTextList = buttonTextList;
+        self.tableView.bounces = NO;
+        self.tableView.rowHeight = self.cellHeight;
+        self.tableView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColorButtonTable];
+        self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     }
     return self;
 }
 
-- (CGFloat)buttonHeight {
-    return 44.0f;
+- (CGFloat)cellHeight {
+    return 50.0f;
 }
 
 #pragma mark - Table view data source
@@ -59,12 +62,14 @@
     if (!cell) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:CellIdentifier];
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+        button = [UIButton buttonWithType:UIButtonTypeCustom];
         [button addTarget:self action:@selector(buttonClicked:) forControlEvents:UIControlEventTouchUpInside];
-        button.frame = cell.frame;
+        CGRect frame= cell.frame;
+        button.frame = CGRectMake(frame.origin.x + 5.0f, frame.origin.y, frame.size.width -10.0f, 40.0f);
         button.tag = tag;
-
-        [cell addSubview:button];
+        button.titleLabel.font = [[UTThemeManager sharedTheme] boldFontOfSize:20.0f];
+        [button centerVerticallyInRect:frame];
+        [cell  addSubview:button];
     }
 
 //    XLog(@"%@", NSStringFromCGRect(cell.frame));

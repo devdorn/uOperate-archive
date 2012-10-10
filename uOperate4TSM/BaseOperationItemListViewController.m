@@ -300,8 +300,10 @@
         [navController.navigationBar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
         
         [[self infoPopover] setPopoverBackgroundViewClass:[PopoverBackgroundView class]];
-        [[self infoPopover] setPopoverContentSize:CGSizeMake(viewController.view.frame.size.width, 
-                                                             viewController.view.frame.size.height)];
+        // we had problems with sizing of the action popover (to small if we use the views size), wich is a ButtonTableView. The popoverContentSize fits, but is to small for eg. ProcessLog PopOver.
+        // get the MAX size is the easiest workarround for now.
+        [[self infoPopover] setPopoverContentSize:CGSizeMake(MAX(self.infoPopover.popoverContentSize.width, viewController.view.frame.size.width),                                                             viewController.view.frame.size.height)];
+
         if (isBarbutton) {
             [[self infoPopover] presentPopoverFromBarButtonItem:sender
                                        permittedArrowDirections:UIPopoverArrowDirectionAny
@@ -460,7 +462,7 @@
     if (Common.isIPad) {
         ButtonTableViewController *controller = [[ButtonTableViewController alloc] initWithButtonTextList:actionTitles];
         // TODO: calculate height of buttons!
-        CGFloat height = (actionTitles.count * controller.buttonHeight) + 35.0f; //margin?
+        CGFloat height = (actionTitles.count * controller.cellHeight) + 35.0f; //margin?
 
         controller.view.frame = CGRectMake(0, 0, 300.0f, height);
         controller.title = title;
