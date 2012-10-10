@@ -32,7 +32,7 @@
     return [UIColor whiteColor];
 }
 
-- (UIColor *)selectedCellLabelColor {
+- (UIColor *)selectedCellLabelTextColor {
     return [UIColor colorWithHex:0xe3c4040]; //[UIColor colorWithRed:0.318f green:0.4f blue:0.569f alpha:1.0f];
 }
 

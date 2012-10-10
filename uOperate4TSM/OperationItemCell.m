@@ -20,6 +20,10 @@
         _defaultLabelWidth = self.headlineLabel.frame.size.width;
         self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
         self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
+
+        UIView *bgView = [[UIView alloc] initWithFrame:self.frame];
+        bgView.backgroundColor = [UIColor clearColor];
+        self.backgroundView = bgView;
     }
     return self;
 }
@@ -27,7 +31,7 @@
 - (void)layoutSubviews {
 //    XLog();
     [super layoutSubviews];
-
+    
     // this is a little bit strange, but...
     // we don't want to intend the content (especially the icons on the right) if a checkmark is shown
     // The only way (I found) was to set the size of the contentView to width - 20. A checkmark
@@ -105,21 +109,34 @@
     }
 }
 
-- (void)setSelected:(BOOL)selected animated:(BOOL)animated {
-    [super setSelected:selected animated:animated];
-    if (selected) {
-        self.headlineLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelColor];
+- (void)setSelectedStyle:(id)selected {
+//    XLog(@"selected = %@", [Common localizedBoolean:selected]);
+    _selected = [selected boolValue];
+    if (_selected) {
+        // workarround to mark the cell as "selected" beacuse the selected property in iOS has a different
+        // meaning (wich one?)
+        self.tag = 815;
         self.backgroundColor = [[UTThemeManager sharedTheme]selectedCellBackgroundColor];
-//    } else {
-//        self.backgroundColor = [[UTThemeManager sharedTheme]cellBackgroundColor];
-//        self.headlineLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+        self.headlineLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
+        self.subline1Label.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
+        self.subline2Label.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
+      	[self setAccessoryType:UITableViewCellAccessoryCheckmark];
+    } else {
+        self.tag = 0;
+        // we have to "restore" the calculated color
+        // we can't save this anywhere because of the reusable cell stuff...
+        _currentColor = (self.indexPath.row % 2 == 0) ?
+        [[UTThemeManager sharedTheme] alternateCellBackgroundColor]
+        :
+        [[UTThemeManager sharedTheme] cellBackgroundColor];
+
+        self.backgroundColor = _currentColor;
+        self.headlineLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+        self.subline1Label.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+        self.subline2Label.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+     	[self setAccessoryType:UITableViewCellAccessoryNone];
     }
 }
-
-
-//- (UILabel *)textLabel {
-//    return self.headlineLabel;
-//}
 
 - (void)dealloc {
     self.headlineLabel = nil;

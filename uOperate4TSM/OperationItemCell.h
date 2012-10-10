@@ -20,6 +20,8 @@
 @interface OperationItemCell : UITableViewCell {
     CGFloat _defaultLabelWidth;
     NSIndexPath *_indexPath;
+    BOOL _selected;
+    UIColor *_currentColor;
 }
 
 @property (weak, nonatomic) id controller;
@@ -36,6 +38,6 @@
 
 - (IBAction)showItemInfo:(id)sender;
 - (IBAction)showProcessInfo:(id)sender;
-
+- (void)setSelectedStyle:(id)selected;
 
 @end

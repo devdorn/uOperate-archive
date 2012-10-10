@@ -22,8 +22,6 @@
 - (OperationItemActionParameterValue *)selectedItem;
 
 - (NSMutableArray *)selectedItems;
-- (void)selectCell:(UITableViewCell *)cell;
-- (void)deselectCell:(UITableViewCell *)cell;
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (NSIndexPath *)indexPathForCurrentSelectedItem;

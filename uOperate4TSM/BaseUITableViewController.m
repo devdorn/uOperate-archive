@@ -60,13 +60,23 @@
 }
 
 - (void)selectCell:(UITableViewCell *)cell {
-	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelColor]];
+    if ([cell isMemberOfClass:[UITableViewCell class]]) {
+        [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
+        [[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelTextColor]];
+    } else {
+        // the cell implements some styl logic
+        cell.selected = YES;
+    }
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
-	[cell setAccessoryType:UITableViewCellAccessoryNone];
-	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
+    if ([cell isMemberOfClass:[UITableViewCell class]]) {
+        [cell setAccessoryType:UITableViewCellAccessoryNone];
+        [[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
+    } else {
+        // the cell implements some styl logic
+        cell.selected = NO;
+    }
 }
 
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 

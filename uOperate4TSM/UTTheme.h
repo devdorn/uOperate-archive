@@ -17,7 +17,7 @@
 
 - (UIColor *)tableSectionHeaderTextColor;
 - (UIColor *)tableFooterTextColor;
-- (UIColor *)selectedCellLabelColor;
+- (UIColor *)selectedCellLabelTextColor;
 - (UIColor *)selectedCellBackgroundColor;
 - (UIColor *)cellDetailLabelTextColor;
 - (UIColor *)cellLabelTextColor;

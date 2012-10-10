@@ -460,8 +460,7 @@
 
     if (Common.isIPad) {
         ButtonTableViewController *controller = [[ButtonTableViewController alloc] initWithButtonTextList:actionTitles];
-        // TODO: calculate height of buttons!
-        CGFloat height = (actionTitles.count * controller.cellHeight) + 35.0f; //margin?
+        CGFloat height = (actionTitles.count * controller.cellHeight) + 35.0f;
 
         controller.view.frame = CGRectMake(0, 0, 300.0f, height);
         controller.title = title;
@@ -471,13 +470,6 @@
         
         // possible workarround, because we need a sender with "bounds", which BarButton doesn't have
         // [[event.allTouches anyObject] view]
-//        UIImage *selected = [[UTThemeManager sharedTheme]actionBarButtonImageForState:UIControlStateSelected];
-//        UIImage *normal = [[UTThemeManager sharedTheme]actionBarButtonImageForState:UIControlStateNormal];
-//        if ([self.actionButton.image isEqual:normal]) {
-//            self.actionButton.image = selected;
-//        } else {
-//            self.actionButton.image = normal;
-//        }
 
         [self presentPopoverControllerWithViewController:controller sender:sender];
     } else {
@@ -650,18 +642,6 @@
     return [[self selectedItems] objectAtIndex:0];
 }
 
-- (void)selectCell:(UITableViewCell *)cell {
-	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-    cell.selected = YES;
-//	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelColor]];
-}
-
-- (void)deselectCell:(UITableViewCell *)cell {
-	[cell setAccessoryType:UITableViewCellAccessoryNone];
-    cell.selected = NO;
-//	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
-}
-
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
     [self deselectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
     [self setSelectedItem:nil];
@@ -713,12 +693,17 @@
 }
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
+    // no background changes for "selected" cells
+    // unfortunately the "selected" property has a different meaning in iOS, so we had to workarround this :(
+    if (cell.tag == 815) {
+        return;
+    }
+
     if (indexPath.row % 2 == 0 && !self.noResults) {
         [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
     } else {
         [cell setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
     }
-        
 }
 
 #pragma mark - Misc

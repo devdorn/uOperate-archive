@@ -20,6 +20,37 @@
     // Release any retained subviews of the main view.
 }
 
+#pragma mark - Cell Helper
+
+- (void)selectCell:(UITableViewCell *)cell {
+//        [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
+    //    if ([cell isMemberOfClass:[UITableViewCell class]]) {
+//
+//        [[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelTextColor]];
+//    } else {
+//        // the cell implements some styl logic
+//        cell.selected = YES;
+//    }
+    if ([cell respondsToSelector:@selector(setSelectedStyle:)]) {
+        [cell performSelector:@selector(setSelectedStyle:) withObject:@"YES"];
+    }
+}
+
+- (void)deselectCell:(UITableViewCell *)cell {
+//        [cell setAccessoryType:UITableViewCellAccessoryNone];
+    if ([cell respondsToSelector:@selector(setSelectedStyle:)]) {
+        [cell performSelector:@selector(setSelectedStyle:) withObject:@"NO"];
+    }
+
+//    if ([cell isMemberOfClass:[UITableViewCell class]]) {
+//
+//        [[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
+//    } else {
+//        // the cell implements some styl logic
+//        cell.selected = NO;
+//    }
+}
+
 - (CGRect)returnSplitViewDetailFrameSizeFromUIViewController:(UIViewController * )viewController forInterfaceOrientation:(UIInterfaceOrientation)orientation {
     CGRect frame;
     if (Common.isIPad) {

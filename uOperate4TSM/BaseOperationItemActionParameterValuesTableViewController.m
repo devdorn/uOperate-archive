@@ -176,16 +176,6 @@
     return [[self selectedItems] objectAtIndex:0];
 }
 
-- (void)selectCell:(UITableViewCell *)cell {
-	[cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelColor]];
-}
-
-- (void)deselectCell:(UITableViewCell *)cell {
-	[cell setAccessoryType:UITableViewCellAccessoryNone];
-	[[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
-}
-
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath { 
     [self deselectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
     [self setSelectedItem:nil];
