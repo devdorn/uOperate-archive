@@ -323,7 +323,6 @@
 #pragma mark - PopOverDelegate 
 - (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
     self.actionLogButton.image = [[UTThemeManager sharedTheme]logBarButtonImageForState:UIControlStateNormal];
-//    self.actionButton.image = [[UTThemeManager sharedTheme]actionBarButtonImageForState:UIControlStateNormal];
 }
 
 #pragma mark - OperationItemCellDelegate
