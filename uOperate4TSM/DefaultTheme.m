@@ -76,6 +76,10 @@
 //    return [UIColor blackColor];
 }
 
+- (UIColor *)tableBackgroundColor {
+  return [UIColor colorWithRed: 60.0/255.0 green: 64.0/255.0 blue: 65.0/255.0 alpha:1.0];
+}
+
 - (UIColor *)informationSectionBackgroundColor {
     return [UIColor colorWithRed: 69.0/255.0 green: 73.0/255.0 blue: 73.0/255.0 alpha:1.0];
 }

@@ -28,7 +28,7 @@
         [[self sortView] setSortItems:self.sortItems];
         
         self.selectionMode = LibraryVolumesSelectionModeNone;
-        // we need to re-init navigation bar, bacause of selectionMode dependencys
+        // we need to re-init navigation bar, because of selectionMode dependencys
         [self initNavigationBar];
     }
     return self;

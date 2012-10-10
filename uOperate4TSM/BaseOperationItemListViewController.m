@@ -29,6 +29,7 @@
     self = [super init];
     if (self) {
         _style = style;
+        
         self.selectedItems = [NSMutableArray array];
         
         [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 44.0)]];
@@ -727,7 +728,7 @@
     
     // header view used to display last refresh date
     _headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 15.0f)];
-    _headerView.backgroundColor = [UIColor clearColor];
+    _headerView.backgroundColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
     _lastRefreshLabel = [[UILabel alloc] initWithFrame:CGRectMake(_headerView.frame.origin.x,
                                                                   _headerView.frame.origin.y + 3.0,
                                                                   _headerView.frame.size.width - 10.0f,
