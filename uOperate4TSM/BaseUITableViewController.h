@@ -12,6 +12,7 @@
 
 @property (nonatomic, strong) NSMutableArray *sourceItems;
 @property (nonatomic, strong) NSMutableArray *selectedItems;
+@property (nonatomic) BOOL showAlternateCellColoring;
 
 - (void)setSelectedItem:(id)selectedItem;
 - (id)selectedItem;

@@ -697,6 +697,7 @@
     // no background changes for "selected" cells
     // unfortunately the "selected" property has a different meaning in iOS, so we had to workarround this :(
     if (cell.tag == 815) {
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme] selectedCellBackgroundColor]];
         return;
     }
 
@@ -725,10 +726,15 @@
     [[self tableView] setDataSource:self];
     [[self tableView] setRowHeight:OperationItemCellHeight];
     self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
+    if (_style == UITableViewStyleGrouped) {
+         self.tableView.backgroundView = [[UTThemeManager sharedTheme]contentBackgroundView];
+    } else {
+        self.tableView.separatorColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
+        self.tableView.backgroundColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
+    }
     
     // header view used to display last refresh date
     _headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 15.0f)];
-    _headerView.backgroundColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
     _lastRefreshLabel = [[UILabel alloc] initWithFrame:CGRectMake(_headerView.frame.origin.x,
                                                                   _headerView.frame.origin.y + 3.0,
                                                                   _headerView.frame.size.width - 10.0f,
@@ -744,7 +750,5 @@
     
     [[self view] addSubview:self.tableView];
 }
-
-
 
 @end

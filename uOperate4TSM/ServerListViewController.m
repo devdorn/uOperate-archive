@@ -20,6 +20,7 @@
     if (self) {
         self.title = [Common localizedStringWithLocalisationPrefix:@"ServerListViewController.title"];
         self.tableView.rowHeight = OperationItemCellHeight;
+        self.showAlternateCellColoring = YES;
 
         self.selectedItems = [[NSMutableArray alloc] initWithArray:selectedServers copyItems:YES];
         

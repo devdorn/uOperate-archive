@@ -15,7 +15,12 @@
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
     if (self) {
-        self.tableView.backgroundView = [[UTThemeManager sharedTheme]contentBackgroundView];
+        if (style == UITableViewStyleGrouped) {
+            self.tableView.backgroundView = [[UTThemeManager sharedTheme]contentBackgroundView];
+        } else {
+            self.tableView.separatorColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
+            self.tableView.backgroundColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
+        }
     }
     return self;
 }
@@ -60,22 +65,18 @@
 }
 
 - (void)selectCell:(UITableViewCell *)cell {
-    if ([cell isMemberOfClass:[UITableViewCell class]]) {
-        [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
-        [[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]selectedCellLabelTextColor]];
+    if ([cell respondsToSelector:@selector(setSelectedStyle:)]) {
+        [cell performSelector:@selector(setSelectedStyle:) withObject:@"YES"];
     } else {
-        // the cell implements some styl logic
-        cell.selected = YES;
+        [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     }
 }
 
 - (void)deselectCell:(UITableViewCell *)cell {
-    if ([cell isMemberOfClass:[UITableViewCell class]]) {
-        [cell setAccessoryType:UITableViewCellAccessoryNone];
-        [[cell textLabel] setTextColor:[[UTThemeManager sharedTheme]cellLabelTextColor]];
+    if ([cell respondsToSelector:@selector(setSelectedStyle:)]) {
+        [cell performSelector:@selector(setSelectedStyle:) withObject:@"NO"];
     } else {
-        // the cell implements some styl logic
-        cell.selected = NO;
+        [cell setAccessoryType:UITableViewCellAccessoryNone];
     }
 }
 
@@ -120,6 +121,24 @@
     [[self selectedItems] addObject:currentItem];
     [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
 }
+
+- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (self.showAlternateCellColoring) {
+        // no background changes for "selected" cells
+        // unfortunately the "selected" property has a different meaning in iOS, so we had to workarround this :(
+        if (cell.tag == 815) {
+            [cell setBackgroundColor:[[UTThemeManager sharedTheme] selectedCellBackgroundColor]];
+            return;
+        }
+        
+        if (indexPath.row % 2 == 0) {
+            [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
+        } else {
+            [cell setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
+        }
+    }
+}
+
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     if (Common.isIPad) {
