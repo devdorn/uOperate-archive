@@ -11,13 +11,6 @@
 
 @implementation OperationItemActionsLogCell
 
-- (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
-    self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
-    if (self) {
-    }
-    return self;
-}
-
 -(void)awakeFromNib {
     [super awakeFromNib];   
     [self.activityIndicatorView stopAnimating];
@@ -25,16 +18,27 @@
     self.replyButton.hidden = YES;
     self.replyButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.replyButton.titleLabel.text"];
     self.cancelButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.cancelButton.titleLabel.text"];
+    
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 0.0f, 2.0f, 0.0f);
+    UIImage *bgImage =  [[UIImage imageNamed:@"cell_bg_10x10"] resizableImageWithCapInsets:insets];
+    UIImageView *imageView = [[UIImageView alloc]initWithImage:bgImage];
+    
+    self.backgroundView = imageView;
+    self.backgroundColor = [[UTThemeManager sharedTheme] cellBackgroundColor];
 }
 
-- (void)setSelected:(BOOL)selected animated:(BOOL)animated {
-    [super setSelected:selected animated:animated];
+- (id)initWithCoder:(NSCoder *)coder {
+    self = [super initWithCoder:coder];
+    if (self) {
+    }
+    return self;
+}
 
-    // Configure the view for the selected state
+- (void)layoutSubviews {
+    [super layoutSubviews];
 }
 
 - (NSIndexPath *)indexPath {
-    //    XLog(@"%@", NSStringFromSelector(_cmd));    
     if (!_indexPath) {
         if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemActionsLogCellDelegate)]) {
             _indexPath  = [self.delegate indexPathForCell:self];
@@ -44,14 +48,12 @@
 }
 
 - (IBAction)cancel:(id)sender {
-    //    XLog(@"%@", NSStringFromSelector(_cmd));    
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemActionsLogCellDelegate)]) {
         [self.delegate cancelProcess:self forCellAtIndexPath:[self indexPath]];
     }
 }
 
 - (IBAction)reply:(id)sender {
-    //    XLog(@"%@", NSStringFromSelector(_cmd));    
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemActionsLogCellDelegate)]) {
         [self.delegate replyProcess:self forCellAtIndexPath:[self indexPath]];
     }

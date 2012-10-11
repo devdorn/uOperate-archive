@@ -1,5 +1,5 @@
 //
-//  ThreeTextLinesWithInfoRHImageCell.m
+//  OperationItemCell.m
 //  uOperate4TSM
 //
 //  Created by Bernhard Dorn on 13.06.12.
@@ -14,16 +14,22 @@
 
 @implementation OperationItemCell
 
+-(void)awakeFromNib {
+    [super awakeFromNib];
+    _defaultLabelWidth = self.headlineLabel.frame.size.width;
+    self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
+    self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
+    
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 0.0f, 2.0f, 0.0f);
+    UIImage *bgImage =  [[UIImage imageNamed:@"cell_bg_10x10"] resizableImageWithCapInsets:insets];
+    UIImageView *imageView = [[UIImageView alloc]initWithImage:bgImage];
+    
+    self.backgroundView = imageView;
+}
+
 - (id)initWithCoder:(NSCoder *)coder {
     self = [super initWithCoder:coder];
     if (self) {
-        _defaultLabelWidth = self.headlineLabel.frame.size.width;
-        self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
-        self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
-
-        UIView *bgView = [[UIView alloc] initWithFrame:self.frame];
-        bgView.backgroundColor = [UIColor clearColor];
-        self.backgroundView = bgView;
     }
     return self;
 }

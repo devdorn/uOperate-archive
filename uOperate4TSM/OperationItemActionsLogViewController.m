@@ -24,6 +24,7 @@
             UIBarButtonItem *doneItem = [[UIBarButtonItem alloc]initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
             [[self navigationItem] setLeftBarButtonItem:doneItem];
         }
+        self.tableView.allowsSelection = NO;
     }
     return self;
 }
@@ -69,36 +70,7 @@
 
 #pragma mark - TableViewDelegate
 
--(CGFloat)tableView:(UITableView*)tableView heightForHeaderInSection:(NSInteger)section {
-    // we need this do get the little gab between the cells (except for the first header)
-    if(section == 0)
-        return 6.0;
-    return 1.0;
-}
-
--(CGFloat)tableView:(UITableView*)tableView heightForFooterInSection:(NSInteger)section {
-    // we need this do get the little gab between the cells
-    return 1.0;
-}
-
-
--(UIView*)tableView:(UITableView*)tableView viewForHeaderInSection:(NSInteger)section {
-    // we need this do get the little gab between the cells
-    return [[UIView alloc] initWithFrame:CGRectMake(0, 0, 0, 0)];
-}
-
--(UIView*)tableView:(UITableView*)tableView viewForFooterInSection:(NSInteger)section {
-    // we need this do get the little gab between the cells
-    return [[UIView alloc] initWithFrame:CGRectMake(0, 0, 0, 0)];
-}
-
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-     // we use section in case of rows do get the little gab between the cells
-    return 1;
-}
-
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-     // we use section in case of rows do get the little gab between the cells
     return self.operationItemLogItems.count;
 }
 
@@ -108,10 +80,15 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionsLogCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    if (indexPath.row % 2 == 0) {
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
+    } else {
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
+    }
+
     cell.delegate = self;
     
-    // we use section in case of rows!
-    OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.section];
+    OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.row];
     
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.processItemTitle, logEntry.processDescription];
     cell.contentTextView.text = logEntry.processStatusText;
@@ -123,10 +100,6 @@
     }
     
     return cell;
-}
-
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
 }
 
 @end

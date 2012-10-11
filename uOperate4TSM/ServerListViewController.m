@@ -21,6 +21,7 @@
         self.title = [Common localizedStringWithLocalisationPrefix:@"ServerListViewController.title"];
         self.tableView.rowHeight = OperationItemCellHeight;
         self.showAlternateCellColoring = YES;
+        self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 
         self.selectedItems = [[NSMutableArray alloc] initWithArray:selectedServers copyItems:YES];
         

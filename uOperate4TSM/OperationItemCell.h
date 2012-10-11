@@ -1,5 +1,5 @@
 //
-//  ThreeTextLinesWithInfoRHImageCell.h
+//  OperationItemCell.h
 //  uOperate4TSM
 //
 //  Created by Bernhard Dorn on 13.06.12.
