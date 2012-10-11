@@ -20,7 +20,6 @@
 @interface OperationItemCell : UITableViewCell {
     CGFloat _defaultLabelWidth;
     NSIndexPath *_indexPath;
-    BOOL _selected;
     UIColor *_currentColor;
 }
 
@@ -39,5 +38,7 @@
 - (IBAction)showItemInfo:(id)sender;
 - (IBAction)showProcessInfo:(id)sender;
 - (void)setSelectedStyle:(id)selected;
+- (BOOL)isCheckmarked;
+- (void)setIsCheckmarked:(BOOL)check;
 
 @end

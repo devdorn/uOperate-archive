@@ -16,10 +16,15 @@
 -(void)awakeFromNib {
     [super awakeFromNib];
     _defaultLabelWidth = self.headlineLabel.frame.size.width;
+
     self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
     self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
+    
     self.backgroundView = [[UTThemeManager sharedTheme]styledCellBackgroundView];
+    
     self.accessoryView = [[UTThemeManager sharedTheme]accessoryViewCheckMarkBig];
+    self.accessoryView.hidden = YES;
+    
     [[UTThemeManager sharedTheme]setImagesForProcessLogButton:self.processInfoButton];
     [[UTThemeManager sharedTheme]setImagesForInfoButton:self.infoButton];
 }
@@ -130,20 +135,26 @@
     }
 }
 
+- (BOOL)isCheckmarked {
+    return (self.tag == 815);
+}
+- (void)setIsCheckmarked:(BOOL)check {
+    self.tag = ((check) ? 815 : 0);
+}
+
 - (void)setSelectedStyle:(id)selected {
 //    XLog(@"selected = %@", [Common localizedBoolean:selected]);
-    _selected = [selected boolValue];
-    if (_selected) {
-        // workarround to mark the cell as "selected" beacuse the selected property in iOS has a different
-        // meaning (wich one?)
-        self.tag = 815;
+    // workarround to mark the cell as "selected" beacuse the selected property in iOS has a different
+    // meaning (wich one?)
+    self.isCheckmarked = [selected boolValue];
+
+    if (self.isCheckmarked) {
         self.backgroundColor = [[UTThemeManager sharedTheme]selectedCellBackgroundColor];
         self.headlineLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
         self.subline1Label.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
         self.subline2Label.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
         self.accessoryView.hidden = NO;
     } else {
-        self.tag = 0;
         // we have to "restore" the calculated color
         // we can't save this anywhere because of the reusable cell stuff...
         _currentColor = (self.indexPath.row % 2 == 0) ?
@@ -158,32 +169,25 @@
         self.accessoryView.hidden = YES;
     }
     
-    [self setSelectedStateForImages:_selected];
+    [self setSelectedStateForImages:self.isCheckmarked];
 }
 
-- (void)setSelected:(BOOL)selected animated:(BOOL)animated {
-    [super setSelected:selected animated:animated];
-    
-    // dont' forget. Selected means highlighted :|
-    if (selected) {
-//        [self.processInfoButton setImage:[[UTThemeManager sharedTheme]
-//                                          processLogButtonImageForState:UIControlStateNormal]
-//                                forState:UIControlStateHighlighted];
-//        [self.infoButton setImage:[[UTThemeManager sharedTheme]
-//                                   infoButtonImageForState:UIControlStateNormal]
-//                         forState:UIControlStateHighlighted];
-    } else {
-//        [self.processInfoButton setImage:[[UTThemeManager sharedTheme]
-//                                          processLogButtonImageForState:UIControlStateHighlighted]
-//                                forState:UIControlStateHighlighted];
-//        [self.infoButton setImage:[[UTThemeManager sharedTheme]
-//                                   infoButtonImageForState:UIControlStateHighlighted]
-//                         forState:UIControlStateHighlighted];
-//        [self setSelectedStateForImages:_selected];
+- (void)setHighlighted:(BOOL)highlighted animated:(BOOL)animated {
+//    XLog();
+    [super setHighlighted:highlighted animated:animated];
+    self.infoButton.highlighted = NO;
+    self.processInfoButton.highlighted = NO;
+    // ok, this seems a little strange (I know!). But since we couldn't save the "selected" state
+    // in the cell, and we don't want to change any controller logic for specific cells,....
+    // short: when ios want's to highlight a cell, that means the cell is "selected" in our case
+    // sorry for another workarround :(
+    if (self.isCheckmarked) {
+        [self setSelectedStateForImages:!highlighted];
     }
 }
 
 - (void)setSelectedStateForImages:(BOOL)selected {
+//    XLog(@"selected = %@", [Common localizedBoolean:selected]);
     if (selected) {
         [self.processInfoButton setImage:[[UTThemeManager sharedTheme]processLogButtonImageForState:UIControlStateSelected] forState:UIControlStateNormal];
         [self.infoButton setImage:[[UTThemeManager sharedTheme]infoButtonImageForState:UIControlStateSelected] forState:UIControlStateNormal];

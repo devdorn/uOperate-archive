@@ -729,7 +729,6 @@
     if (_style == UITableViewStyleGrouped) {
          self.tableView.backgroundView = [[UTThemeManager sharedTheme]contentBackgroundView];
     } else {
-//        self.tableView.separatorColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
         self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
         self.tableView.backgroundColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
     }

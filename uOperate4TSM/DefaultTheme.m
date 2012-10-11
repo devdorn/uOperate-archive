@@ -524,16 +524,16 @@
 }
 
 - (UIButton *)setImagesForProcessLogButton:(UIButton *)button {
-    UIImage *image = [self processLogBarButtonImageForState:UIControlStateNormal];
+    UIImage *image = [self processLogButtonImageForState:UIControlStateNormal];
     [button setImage:image forState:UIControlStateNormal];
     
-    image = [self processLogBarButtonImageForState:UIControlStateSelected];
+    image = [self processLogButtonImageForState:UIControlStateSelected];
     [button setImage:image forState:UIControlStateSelected];
     
-    image = [self processLogBarButtonImageForState:UIControlStateHighlighted];
+    image = [self processLogButtonImageForState:UIControlStateHighlighted];
     [button setImage:image forState:UIControlStateHighlighted];
     
-    image = [self processLogBarButtonImageForState:UIControlStateDisabled];
+    image = [self processLogButtonImageForState:UIControlStateDisabled];
     [button setImage:image forState:UIControlStateDisabled];
     
     return button;
