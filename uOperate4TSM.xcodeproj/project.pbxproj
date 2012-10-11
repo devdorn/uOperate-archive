@@ -218,7 +218,6 @@
 		01F8A01915FA12F9004D7FEC /* blueArrow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A00515FA12F9004D7FEC /* blueArrow@2x.png */; };
 		01F8A01A15FA12F9004D7FEC /* grayArrow.png in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A00615FA12F9004D7FEC /* grayArrow.png */; };
 		01F8A01B15FA12F9004D7FEC /* grayArrow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A00715FA12F9004D7FEC /* grayArrow@2x.png */; };
-		01F8A02415FA12F9004D7FEC /* runningProcess.png in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A01015FA12F9004D7FEC /* runningProcess.png */; };
 		01F8A03A15FA23C0004D7FEC /* ServerMenuCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F8A03915FA23BE004D7FEC /* ServerMenuCell.m */; };
 		01F8A03C15FA2509004D7FEC /* ServerMenuCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */; };
 		01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01FF5A1815B2F32F00D6C318 /* TestActions.plist */; };
@@ -590,7 +589,6 @@
 		01F8A00515FA12F9004D7FEC /* blueArrow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "blueArrow@2x.png"; sourceTree = "<group>"; };
 		01F8A00615FA12F9004D7FEC /* grayArrow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = grayArrow.png; sourceTree = "<group>"; };
 		01F8A00715FA12F9004D7FEC /* grayArrow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "grayArrow@2x.png"; sourceTree = "<group>"; };
-		01F8A01015FA12F9004D7FEC /* runningProcess.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = runningProcess.png; sourceTree = "<group>"; };
 		01F8A03815FA23BD004D7FEC /* ServerMenuCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerMenuCell.h; sourceTree = "<group>"; };
 		01F8A03915FA23BE004D7FEC /* ServerMenuCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerMenuCell.m; sourceTree = "<group>"; };
 		01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ServerMenuCell.xib; sourceTree = "<group>"; };
@@ -1312,7 +1310,6 @@
 		01F8A00015FA12F9004D7FEC /* images */ = {
 			isa = PBXGroup;
 			children = (
-				01F8A01015FA12F9004D7FEC /* runningProcess.png */,
 				01F8A00115FA12F9004D7FEC /* 3rdParty */,
 			);
 			path = images;
@@ -1506,7 +1503,6 @@
 				01F8A01915FA12F9004D7FEC /* blueArrow@2x.png in Resources */,
 				01F8A01A15FA12F9004D7FEC /* grayArrow.png in Resources */,
 				01F8A01B15FA12F9004D7FEC /* grayArrow@2x.png in Resources */,
-				01F8A02415FA12F9004D7FEC /* runningProcess.png in Resources */,
 				01F8A03C15FA2509004D7FEC /* ServerMenuCell.xib in Resources */,
 				01C4CC3A15FDFE1E00D69F1D /* whiteArrow.png in Resources */,
 				01C4CC3B15FDFE1E00D69F1D /* whiteArrow@2x.png in Resources */,
