@@ -54,7 +54,7 @@
                           action:@selector(refreshData:)];
     
     self.actionLogButton = [[UIBarButtonItem alloc]
-                          initWithImage:[[UTThemeManager sharedTheme]logBarButtonImageForState:UIControlStateNormal]
+                          initWithImage:[[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal]
                           style:UIBarButtonItemStylePlain
                           target:self
                           action:@selector(showActionLog:event:)];
@@ -163,7 +163,7 @@
 
 - (void)enableActionLogButton:(BOOL)enable {
     [[self actionLogButton] setEnabled:enable];
-    self.actionLogButton.image = [[UTThemeManager sharedTheme]logBarButtonImageForState:((enable)
+    self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:((enable)
                                                                                            ? UIControlStateNormal
                                                                                            : UIControlStateDisabled)];
 }
@@ -217,8 +217,8 @@
 }
 
 - (void)showActionLog:(id)sender event:(UIEvent*)event {
-    UIImage *selected = [[UTThemeManager sharedTheme]logBarButtonImageForState:UIControlStateSelected];
-    UIImage *normal = [[UTThemeManager sharedTheme]logBarButtonImageForState:UIControlStateNormal];
+    UIImage *selected = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateSelected];
+    UIImage *normal = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
     if ([self.actionLogButton.image isEqual:normal]) {
         self.actionLogButton.image = selected;
     } else {
@@ -323,7 +323,7 @@
 
 #pragma mark - PopOverDelegate 
 - (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
-    self.actionLogButton.image = [[UTThemeManager sharedTheme]logBarButtonImageForState:UIControlStateNormal];
+    self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
 }
 
 #pragma mark - OperationItemCellDelegate

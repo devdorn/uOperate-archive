@@ -239,7 +239,7 @@
     return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_+" forState:state]];
 }
 
-- (UIImage *)logBarButtonImageForState:(UIControlState)state {
+- (UIImage *)processLogBarButtonImageForState:(UIControlState)state {
     return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_log" forState:state]];
 }
 
@@ -258,6 +258,15 @@
 - (UIImage *)settingsBarButtonImageForState:(UIControlState)state {
      return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_settings" forState:state]];   
 }
+
+- (UIImage *)processLogButtonImageForState:(UIControlState)state {
+     return [UIImage imageNamed:[self stateAwareImageName:@"log_btn" forState:state]];
+}
+
+- (UIImage *)infoButtonImageForState:(UIControlState)state {
+     return [UIImage imageNamed:[self stateAwareImageName:@"info_btn" forState:state]];
+}
+
 
 - (UIImage *)tableBackground {
     return nil;
@@ -514,5 +523,36 @@
     return barButton;
 }
 
+- (UIButton *)setImagesForProcessLogButton:(UIButton *)button {
+    UIImage *image = [self processLogBarButtonImageForState:UIControlStateNormal];
+    [button setImage:image forState:UIControlStateNormal];
+    
+    image = [self processLogBarButtonImageForState:UIControlStateSelected];
+    [button setImage:image forState:UIControlStateSelected];
+    
+    image = [self processLogBarButtonImageForState:UIControlStateHighlighted];
+    [button setImage:image forState:UIControlStateHighlighted];
+    
+    image = [self processLogBarButtonImageForState:UIControlStateDisabled];
+    [button setImage:image forState:UIControlStateDisabled];
+    
+    return button;
+}
+
+- (UIButton *)setImagesForInfoButton:(UIButton *)button {
+    UIImage *image = [self infoButtonImageForState:UIControlStateNormal];
+    [button setImage:image forState:UIControlStateNormal];
+    
+    image = [self infoButtonImageForState:UIControlStateSelected];
+    [button setImage:image forState:UIControlStateSelected];
+    
+    image = [self infoButtonImageForState:UIControlStateHighlighted];
+    [button setImage:image forState:UIControlStateHighlighted];
+    
+    image = [self infoButtonImageForState:UIControlStateDisabled];
+    [button setImage:image forState:UIControlStateDisabled];
+    
+    return button;
+}
 
 @end

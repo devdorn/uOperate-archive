@@ -72,12 +72,14 @@
 - (UIImage *)toolbarBackgroundForBarMetrics:(UIBarMetrics)metrics;
 
 - (UIImage *)addBarButtonImageForState:(UIControlState)state;
-- (UIImage *)logBarButtonImageForState:(UIControlState)state;
+- (UIImage *)processLogBarButtonImageForState:(UIControlState)state;
 - (UIImage *)refreshBarButtonImageForState:(UIControlState)state;
 - (UIImage *)sortBarButtonImageForState:(UIControlState)state;
 - (UIImage *)sortDirectionButtonImageForState:(UIControlState)state sortDirection:(SortDirection)sortDirection;
 - (UIImage *)actionBarButtonImageForState:(UIControlState)state;
 - (UIImage *)settingsBarButtonImageForState:(UIControlState)state;
+- (UIImage *)processLogButtonImageForState:(UIControlState)state;
+- (UIImage *)infoButtonImageForState:(UIControlState)state;
 - (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
                                            rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics;
 
@@ -102,6 +104,9 @@
 
 - (UIBarButtonItem *)actionBarButtonWithTarget:(id)target action:(SEL)selector;
 - (UIBarButtonItem *)settingsBarButtonWithTarget:(id)target action:(SEL)selector;
+
+- (UIButton *)setImagesForProcessLogButton:(UIButton *)button;
+- (UIButton *)setImagesForInfoButton:(UIButton *)button;
 
 @end
 

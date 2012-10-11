@@ -20,6 +20,8 @@
     self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
     self.backgroundView = [[UTThemeManager sharedTheme]styledCellBackgroundView];
     self.accessoryView = [[UTThemeManager sharedTheme]accessoryViewCheckMarkBig];
+    [[UTThemeManager sharedTheme]setImagesForProcessLogButton:self.processInfoButton];
+    [[UTThemeManager sharedTheme]setImagesForInfoButton:self.infoButton];
 }
 
 - (id)initWithCoder:(NSCoder *)coder {
@@ -32,14 +34,9 @@
 - (void)layoutSubviews {
 //    XLog();
     [super layoutSubviews];
-    
-    // this is a little bit strange, but...
-    // we don't want to intend the content (especially the icons on the right) if a checkmark is shown
-    // The only way (I found) was to set the size of the contentView to width - 20. A default checkmark
-    // has the width of 20.
-//    if (self.accessoryType == UITableViewCellAccessoryNone && !self.isEditing) {
-        self.contentView.width = self.width - self.accessoryView.width - DEFAULT_MARGIN_RIGHT;
-//    }
+
+    // we need the checkmark / content stay positioned. Without the change of the width, the images would look "unsettled"
+    self.contentView.width = self.width - self.accessoryView.width - DEFAULT_MARGIN_RIGHT;
 
     UIImageView *deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
     deviderImageView.left = self.contentView.right - deviderImageView.width;
@@ -47,14 +44,22 @@
     
     [self.contentView addSubview:deviderImageView];
     
+    CGFloat processInfoButtonRight = deviderImageView.left - MARGIN;
+    
     // only, if we have status icons
     if (self.rightImageView.image) {
+        self.rightImageView.right = deviderImageView.right - MARGIN;
+        
         UIImageView *statusDeviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
         statusDeviderImageView.left = self.rightImageView.left - (self.contentView.right - self.rightImageView.right - statusDeviderImageView.width);
         statusDeviderImageView.height = self.height;
         
         [self.contentView addSubview:statusDeviderImageView];
+        
+        processInfoButtonRight = statusDeviderImageView.left - MARGIN;
     }
+    
+    self.processInfoButton.right = processInfoButtonRight;
 }
 
 - (void)setHideInfoButton:(BOOL)hide {
@@ -77,12 +82,12 @@
 }
 
 - (void)setHideProcessIndicatorButton:(BOOL)hide {
-    CGFloat x = self.processIndicatorButton.frame.origin.x;
+    CGFloat x = self.processInfoButton.frame.origin.x;
     if (hide) {
         if (!_hideProcessIndicatorButton) {
-            self.headlineLabel.frame = [Common frame:self.headlineLabel.frame expantToRight:x + self.processIndicatorButton.frame.size.width];
-            self.subline1Label.frame = [Common frame:self.subline1Label.frame expantToRight:x + self.processIndicatorButton.frame.size.width];
-            self.subline2Label.frame = [Common frame:self.subline2Label.frame expantToRight:x + self.processIndicatorButton.frame.size.width];
+            self.headlineLabel.frame = [Common frame:self.headlineLabel.frame expantToRight:x + self.processInfoButton.frame.size.width];
+            self.subline1Label.frame = [Common frame:self.subline1Label.frame expantToRight:x + self.processInfoButton.frame.size.width];
+            self.subline2Label.frame = [Common frame:self.subline2Label.frame expantToRight:x + self.processInfoButton.frame.size.width];
         }
     } else {
         if (_hideProcessIndicatorButton) {
@@ -91,7 +96,7 @@
             self.subline2Label.frame = [Common frame:self.subline2Label.frame expantToRight:x - (_defaultLabelWidth + MARGIN)];
         }
     }
-    [[self processIndicatorButton] setHidden:hide];
+    [[self processInfoButton] setHidden:hide];
     _hideProcessIndicatorButton = hide;
 }
 
@@ -136,7 +141,6 @@
         self.headlineLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
         self.subline1Label.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
         self.subline2Label.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
-//      	[self setAccessoryType:UITableViewCellAccessoryCheckmark];
         self.accessoryView.hidden = NO;
     } else {
         self.tag = 0;
@@ -151,8 +155,41 @@
         self.headlineLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
         self.subline1Label.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
         self.subline2Label.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
-//     	[self setAccessoryType:UITableViewCellAccessoryNone];
         self.accessoryView.hidden = YES;
+    }
+    
+    [self setSelectedStateForImages:_selected];
+}
+
+- (void)setSelected:(BOOL)selected animated:(BOOL)animated {
+    [super setSelected:selected animated:animated];
+    
+    // dont' forget. Selected means highlighted :|
+    if (selected) {
+//        [self.processInfoButton setImage:[[UTThemeManager sharedTheme]
+//                                          processLogButtonImageForState:UIControlStateNormal]
+//                                forState:UIControlStateHighlighted];
+//        [self.infoButton setImage:[[UTThemeManager sharedTheme]
+//                                   infoButtonImageForState:UIControlStateNormal]
+//                         forState:UIControlStateHighlighted];
+    } else {
+//        [self.processInfoButton setImage:[[UTThemeManager sharedTheme]
+//                                          processLogButtonImageForState:UIControlStateHighlighted]
+//                                forState:UIControlStateHighlighted];
+//        [self.infoButton setImage:[[UTThemeManager sharedTheme]
+//                                   infoButtonImageForState:UIControlStateHighlighted]
+//                         forState:UIControlStateHighlighted];
+//        [self setSelectedStateForImages:_selected];
+    }
+}
+
+- (void)setSelectedStateForImages:(BOOL)selected {
+    if (selected) {
+        [self.processInfoButton setImage:[[UTThemeManager sharedTheme]processLogButtonImageForState:UIControlStateSelected] forState:UIControlStateNormal];
+        [self.infoButton setImage:[[UTThemeManager sharedTheme]infoButtonImageForState:UIControlStateSelected] forState:UIControlStateNormal];
+    } else {
+        [self.processInfoButton setImage:[[UTThemeManager sharedTheme]processLogButtonImageForState:UIControlStateNormal] forState:UIControlStateNormal];
+        [self.infoButton setImage:[[UTThemeManager sharedTheme]infoButtonImageForState:UIControlStateNormal] forState:UIControlStateNormal];
     }
 }
 
@@ -162,7 +199,7 @@
     self.subline2Label = nil;
     self.rightImageView = nil;
     self.infoButton = nil;
-    self.processIndicatorButton = nil;
+    self.processInfoButton = nil;
     self.delegate = nil;
 }
 
