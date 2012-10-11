@@ -208,6 +208,8 @@
     [segmentedNavDependendControlAppearance setDividerImage:deviderImage forLeftSegmentState:UIControlStateNormal
                       rightSegmentState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
     
+//    UITableView *tableViewAppearance = [UITableView appearance];
+    
     
     // Default Segmented Control
 //    UISegmentedControl *segmentedControlAppearance = [UISegmentedControl appearance];

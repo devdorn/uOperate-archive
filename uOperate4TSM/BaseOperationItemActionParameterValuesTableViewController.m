@@ -241,6 +241,10 @@
     return [self titleForSectionHeader];
 }
 
+- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
+    return [UTThemeManager tableView:self.tableView viewForFooterWithText:[self tableView:tableView titleForFooterInSection:section]];
+}
+
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
     return (section == 0) ? [self titleForSectionFooter] : nil;
 }

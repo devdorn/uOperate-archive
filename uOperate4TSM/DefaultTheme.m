@@ -13,7 +13,7 @@
 #pragma mark - colors
 - (UIColor *)highlightColor {
     // TODO: richtige Farbe!!
-    return  [UIColor colorWithRed:129.0/255.0 green:189.0/255.0 blue:226.0/255.0 alpha:1.0];
+    return  [UIColor colorWithRed:123.0/255.0 green:181.0/255.0 blue:218.0/255.0 alpha:1.0];
 }
 
 - (UIColor *)shadowColor {
