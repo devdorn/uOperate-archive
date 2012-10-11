@@ -299,6 +299,11 @@
     return [UIImage imageNamed:@"settings_toolbar"];
 }
 
+- (UIImage *)tableDividerImage {
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 0.0f, 2.0f, 0.0f);
+    return [[UIImage imageNamed:@"table_divider"] resizableImageWithCapInsets:insets];
+}
+
 - (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
                                            rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics {
     NSString *imageName = @"bar_btn_divider";
@@ -338,6 +343,21 @@
 
 - (UIImageView *)contentBackgroundView {
     return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"content_bg"]];    
+}
+
+- (UIView *)styledCellBackgroundView {
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 0.0f, 2.0f, 0.0f);
+    UIImage *bgImage =  [[UIImage imageNamed:@"cell_bg_10x10"] resizableImageWithCapInsets:insets];
+    UIImageView *imageView = [[UIImageView alloc]initWithImage:bgImage];
+    return imageView;
+}
+
+- (UIView *)accessoryViewCheckMarkBig {
+   return [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"checkmark_big"]];
+}
+
+- (UIView *)accessoryViewCheckMarkSmall {
+   return [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"checkmark_small"]];
 }
 
 #pragma mark - text attributes

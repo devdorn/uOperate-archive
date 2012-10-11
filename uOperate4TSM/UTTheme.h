@@ -54,7 +54,6 @@
 - (UIColor *)borderColorForActionParameterCell;
 - (UIColor *)backgroundColorButtonTable;
 
-
 - (UIFont *)toolBarFont;
 
 - (UIFont *)fontOfSize:(CGFloat)size;
@@ -88,10 +87,14 @@
 - (UIImage *)serverStatusImageForStatus:(NSUInteger)status;
 
 - (UIImage *)toolbarSettingsImage;
+- (UIImage *)tableDividerImage;
 
 - (UIImageView *)backgroundImageViewForServerMenu;
 - (UIImageView *)backgroundImageViewForSortView;
 - (UIImageView *)contentBackgroundView;
+- (UIView *)styledCellBackgroundView;
+- (UIView *)accessoryViewCheckMarkBig;
+- (UIView *)accessoryViewCheckMarkSmall;
 
 - (NSMutableDictionary *)navigationBarTitleTextAttributes;
 - (NSMutableDictionary *)barButtonTitleTextAttributesForState:(UIControlState)state;

@@ -10,7 +10,6 @@
 #import "UIView+Size.h"
 
 #define MARGIN 10.0f
-#define CheckMarkIndicatorWidth 20.0f
 
 @implementation OperationItemCell
 
@@ -19,12 +18,8 @@
     _defaultLabelWidth = self.headlineLabel.frame.size.width;
     self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
     self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
-    
-    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 0.0f, 2.0f, 0.0f);
-    UIImage *bgImage =  [[UIImage imageNamed:@"cell_bg_10x10"] resizableImageWithCapInsets:insets];
-    UIImageView *imageView = [[UIImageView alloc]initWithImage:bgImage];
-    
-    self.backgroundView = imageView;
+    self.backgroundView = [[UTThemeManager sharedTheme]styledCellBackgroundView];
+    self.accessoryView = [[UTThemeManager sharedTheme]accessoryViewCheckMarkBig];
 }
 
 - (id)initWithCoder:(NSCoder *)coder {
@@ -40,10 +35,25 @@
     
     // this is a little bit strange, but...
     // we don't want to intend the content (especially the icons on the right) if a checkmark is shown
-    // The only way (I found) was to set the size of the contentView to width - 20. A checkmark
+    // The only way (I found) was to set the size of the contentView to width - 20. A default checkmark
     // has the width of 20.
-    if (self.accessoryType == UITableViewCellAccessoryNone && !self.isEditing) {
-        self.contentView.width = self.width - CheckMarkIndicatorWidth;
+//    if (self.accessoryType == UITableViewCellAccessoryNone && !self.isEditing) {
+        self.contentView.width = self.width - self.accessoryView.width - DEFAULT_MARGIN_RIGHT;
+//    }
+
+    UIImageView *deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
+    deviderImageView.left = self.contentView.right - deviderImageView.width;
+    deviderImageView.height = self.height;
+    
+    [self.contentView addSubview:deviderImageView];
+    
+    // only, if we have status icons
+    if (self.rightImageView.image) {
+        UIImageView *statusDeviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
+        statusDeviderImageView.left = self.rightImageView.left - (self.contentView.right - self.rightImageView.right - statusDeviderImageView.width);
+        statusDeviderImageView.height = self.height;
+        
+        [self.contentView addSubview:statusDeviderImageView];
     }
 }
 
@@ -126,7 +136,8 @@
         self.headlineLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
         self.subline1Label.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
         self.subline2Label.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
-      	[self setAccessoryType:UITableViewCellAccessoryCheckmark];
+//      	[self setAccessoryType:UITableViewCellAccessoryCheckmark];
+        self.accessoryView.hidden = NO;
     } else {
         self.tag = 0;
         // we have to "restore" the calculated color
@@ -140,7 +151,8 @@
         self.headlineLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
         self.subline1Label.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
         self.subline2Label.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
-     	[self setAccessoryType:UITableViewCellAccessoryNone];
+//     	[self setAccessoryType:UITableViewCellAccessoryNone];
+        self.accessoryView.hidden = YES;
     }
 }
 

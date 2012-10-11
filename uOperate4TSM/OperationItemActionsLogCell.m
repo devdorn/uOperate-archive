@@ -19,11 +19,7 @@
     self.replyButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.replyButton.titleLabel.text"];
     self.cancelButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.cancelButton.titleLabel.text"];
     
-    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 0.0f, 2.0f, 0.0f);
-    UIImage *bgImage =  [[UIImage imageNamed:@"cell_bg_10x10"] resizableImageWithCapInsets:insets];
-    UIImageView *imageView = [[UIImageView alloc]initWithImage:bgImage];
-    
-    self.backgroundView = imageView;
+    self.backgroundView = [[UTThemeManager sharedTheme]styledCellBackgroundView];
     self.backgroundColor = [[UTThemeManager sharedTheme] cellBackgroundColor];
 }
 
