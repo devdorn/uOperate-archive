@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-#define ActionsLogCellHeight 114.0
+#define ActionsLogCellHeight 119.0
 
 @protocol OperationItemActionsLogCellDelegate <NSObject>
 

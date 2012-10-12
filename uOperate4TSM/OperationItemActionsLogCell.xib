@@ -81,7 +81,7 @@
 							<object class="IBUITextView" id="924620559">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">274</int>
-								<string key="NSFrame">{{10, 29}, {178, 78}}</string>
+								<string key="NSFrame">{{10, 29}, {178, 80}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="698283501"/>
@@ -109,7 +109,7 @@
 							<object class="IBUIButton" id="24396629">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">265</int>
-								<string key="NSFrame">{{196, 77}, {82, 30}}</string>
+								<string key="NSFrame">{{196, 79}, {82, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView"/>
@@ -142,7 +142,7 @@
 							<object class="IBUIButton" id="60475586">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">265</int>
-								<string key="NSFrame">{{196, 38}, {82, 30}}</string>
+								<string key="NSFrame">{{196, 42}, {82, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="931969766"/>
@@ -165,7 +165,7 @@
 							<object class="IBUIActivityIndicatorView" id="698283501">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">-2147483347</int>
-								<string key="NSFrame">{{142, 38}, {37, 37}}</string>
+								<string key="NSFrame">{{142, 40}, {37, 37}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="60475586"/>
@@ -178,7 +178,7 @@
 							<object class="IBUIImageView" id="931969766">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">289</int>
-								<string key="NSFrame">{{290, 45}, {20, 20}}</string>
+								<string key="NSFrame">{{290, 49}, {20, 20}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="24396629"/>
@@ -188,7 +188,7 @@
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 							</object>
 						</array>
-						<string key="NSFrameSize">{320, 113}</string>
+						<string key="NSFrameSize">{320, 118}</string>
 						<reference key="NSSuperview" ref="315388659"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="1000934386"/>
@@ -204,7 +204,7 @@
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 					</object>
 				</array>
-				<string key="NSFrameSize">{320, 114}</string>
+				<string key="NSFrameSize">{320, 119}</string>
 				<reference key="NSSuperview"/>
 				<reference key="NSWindow"/>
 				<reference key="NSNextKeyView" ref="806219036"/>
@@ -212,7 +212,7 @@
 				<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 				<reference key="IBUIContentView" ref="806219036"/>
 				<string key="IBUIReuseIdentifier">OperationItemActionsLogCell</string>
-				<real value="114" key="IBUIRowHeight"/>
+				<integer value="119" key="IBUIRowHeight"/>
 			</object>
 		</array>
 		<object class="IBObjectContainer" key="IBDocument.Objects">
