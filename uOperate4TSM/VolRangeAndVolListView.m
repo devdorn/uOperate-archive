@@ -301,6 +301,16 @@
     self.showVolumeSelection = NO;
     
    [self setVolumeSelectionModeDependendText];
+ 
+    // set styles
+    self.backgroundColor = [[UTThemeManager sharedTheme]cellBackgroundColor];
+    
+
+    self.titleLabel.font = [[UTThemeManager sharedTheme] boldFontOfSize: 17.0];
+    self.titleLabel.shadowColor =  [[UTThemeManager sharedTheme] shadowColor];
+    self.titleLabel.shadowOffset = [[UTThemeManager sharedTheme] shadowOffset];
+    self.titleLabel.backgroundColor = [UIColor clearColor];
+    self.titleLabel.textColor = [[UTThemeManager sharedTheme] tableSectionHeaderTextColor];
 }
 
 - (void)dealloc {

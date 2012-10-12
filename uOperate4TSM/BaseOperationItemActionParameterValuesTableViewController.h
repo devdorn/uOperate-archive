@@ -8,6 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseOperationItemActionParameterValuesViewController.h"
+#import "BaseCell.h"
 
 @class OperationItemActionParameterValue;
 
@@ -25,7 +26,7 @@
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (NSIndexPath *)indexPathForCurrentSelectedItem;
-- (UITableViewCell * )emptyResultCell;
+- (BaseCell *)emptyResultCell;
 
 - (BOOL)didUncheckTableViewCellForOperationItemActionParameterValue:(OperationItemActionParameterValue *)paramValue atIndexPath:(NSIndexPath *)indexPath;
 - (void)setCellValueForTableViewCell:(UITableViewCell *)cell withOpertionItemActionParameterValue:(OperationItemActionParameterValue *)possibleValue forParameterType:(NSString *)parameterType;

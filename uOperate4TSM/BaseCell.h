@@ -8,6 +8,8 @@
 
 #import <UIKit/UIKit.h>
 
-@interface BaseCell : UITableViewCell
+@interface BaseCell : UITableViewCell {
+    BOOL _initialized;
+}
 
 @end

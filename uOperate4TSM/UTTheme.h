@@ -24,19 +24,15 @@
 - (UIColor *)cellDetailLabelTextColor;
 - (UIColor *)cellLabelTextColor;
 - (UIColor *)cellBackgroundColor;
-- (UIColor *)cellBorderColor;
 - (UIColor *)alternateCellBackgroundColor;
+
+- (UIColor *)cellBorderColor;
+
 - (UIColor *)groupedCellBackgroundColor;
 - (UIColor *)groupedCellAlternateBackgroundColor;
 
-- (UIColor *)refreshLabelTextColor;
 - (UIColor *)toolBarTextColor;
-
-- (UIColor *)informationViewBackgroundColor;
-- (UIColor *)informationViewTextColor;
-
-- (UIColor *)informationSectionBackgroundColor;
-- (UIColor *)informationSectionTextColor;
+- (UIColor *)searchBarTintColor;
 
 - (UIColor *)validationValidColor;
 - (UIColor *)validationWarningColor;
@@ -56,7 +52,15 @@
 - (UIColor *)textColorForProcessLogHeadline;
 - (UIColor *)textColorForProcessLog;
 - (UIColor *)backgroundColorForProcessLogContent;
-- (UIColor *)backgroundColorForSimpleCell;
+- (UIColor *)backgroundColorForOperationItemCell;
+- (UIColor *)alternateBackgroundColorForOperationItemCell;
+
+- (UIColor *)backgroundColorForInformationView;
+- (UIColor *)textColorForInformationView;
+
+- (UIColor *)backgroundColorForInformationSection;
+- (UIColor *)textColorForInformationSection;
+- (UIColor *)textColorForRefreshLabel;
 
 - (UIFont *)toolBarFont;
 

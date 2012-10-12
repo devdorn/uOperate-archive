@@ -11,19 +11,34 @@
 
 @implementation BaseCell
 
+// for derived cells with nibs 
+-(void)awakeFromNib {
+    [super awakeFromNib];
+    if (!_initialized) {
+        [self initStyles];
+    }
+}
+
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
-        UIView *bgView = [[UTThemeManager sharedTheme] simpleCellBackgroundView];
-        self.backgroundView = bgView;
-        self.backgroundColor = [UIColor clearColor];
-        
-        self.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
-        self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellDetailLabelTextColor];
-        self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
-        self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
+        if (!_initialized) {
+            [self initStyles];
+        }
     }
     return self;
+}
+
+- (void)initStyles {
+    UIView *bgView = [[UTThemeManager sharedTheme] simpleCellBackgroundView];
+    self.backgroundView = bgView;
+    self.backgroundColor = [UIColor clearColor];
+    
+    self.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+    self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellDetailLabelTextColor];
+    self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
+    self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
+    _initialized = YES;
 }
 
 - (void)setAccessoryType:(UITableViewCellAccessoryType)accessoryType {
@@ -51,7 +66,7 @@
         self.textLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
         self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
     } else {
-        self.backgroundView.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForSimpleCell];
+        self.backgroundView.backgroundColor = [[UTThemeManager sharedTheme] cellBackgroundColor];
         self.accessoryType = UITableViewCellAccessoryNone;
         self.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
         self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];

@@ -197,11 +197,11 @@
                               inSection:0];
 }
 
-- (UITableViewCell * )emptyResultCell {
+- (BaseCell * )emptyResultCell {
     NSString *identifier = @"EmptyCell";
-    UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
+    BaseCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
     if (!cell) {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
         cell.textLabel.textAlignment = UITextAlignmentCenter;
         cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:17.0f];
         cell.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];

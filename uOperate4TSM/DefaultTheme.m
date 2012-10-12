@@ -47,7 +47,7 @@
 
 - (UIColor *)cellDetailLabelTextColor {
 // original apple color
-//    return [UIColor colorWithRed:0.22f green:0.33f blue:0.53f alpha:1.0f];
+//  return [UIColor colorWithRed:0.22f green:0.33f blue:0.53f alpha:1.0f];
     return [UIColor whiteColor];
 }
 
@@ -56,47 +56,36 @@
 }
 
 - (UIColor *)cellBackgroundColor {
-    return [UIColor colorWithHex:0x747878];
+    return [UIColor colorWithHex:0x626969];
+}
+
+- (UIColor *)alternateCellBackgroundColor {
+   return [UIColor colorWithHex:0x838787];
 }
 
 - (UIColor *)cellBorderColor {
     return  [UIColor blackColor];
 }
 
-- (UIColor *)alternateCellBackgroundColor {
-    return [UIColor colorWithHex:0x838787]; 
-}
-
 - (UIColor *)groupedCellBackgroundColor {
-    return [UIColor colorWithHex:0xF7F7F7];
+    // original apple color (?) return [UIColor colorWithHex:0xF7F7F7]
+    return [UIColor colorWithHex:0x626969];
 }
 
 - (UIColor *)groupedCellAlternateBackgroundColor {
     return [UIColor colorWithWhite:1.0 alpha:1.0];
 }
 
-- (UIColor *)informationViewBackgroundColor {
-    return [UIColor colorWithHex:0x757879];
+- (UIColor *)toolBarTextColor {
+    return [UIColor whiteColor];
 }
 
-- (UIColor *)informationViewTextColor {
-    return [UIColor whiteColor];
+- (UIColor *)searchBarTintColor {
+    return [UIColor colorWithHex:0x626969];
 }
 
 - (UIColor *)tableBackgroundColor {
     return [UIColor colorWithHex:0x3C4041];
-}
-
-- (UIColor *)informationSectionBackgroundColor {
-    return [UIColor colorWithHex:0x454949];
-}
-
-- (UIColor *)informationSectionTextColor {
-    return [UIColor whiteColor];
-}
-
-- (UIColor *)refreshLabelTextColor {
-    return [UIColor whiteColor];
 }
 
 - (UIColor *)validationErrorColor {
@@ -139,8 +128,15 @@
     return  [UIColor blackColor];
 }
 
-- (UIColor *)backgroundColorForSimpleCell {
-    return [UIColor colorWithHex:0x626969];
+- (UIColor *)backgroundColorForProcessLogContent {
+    return [UIColor colorWithHex:0x656969];
+}
+
+- (UIColor *)backgroundColorForOperationItemCell {
+    return [UIColor colorWithHex:0x747878];
+}
+- (UIColor *)alternateBackgroundColorForOperationItemCell {
+    return [UIColor colorWithHex:0x838787];
 }
 
 - (UIColor *)backgroundColorButtonTable {
@@ -155,8 +151,24 @@
     return  [UIColor whiteColor];
 }
 
-- (UIColor *)backgroundColorForProcessLogContent {
-    return [UIColor colorWithHex:0x656969];
+- (UIColor *)backgroundColorForInformationView {
+    return [UIColor colorWithHex:0x757879];
+}
+
+- (UIColor *)textColorForInformationView {
+    return [UIColor whiteColor];
+}
+
+- (UIColor *)backgroundColorForInformationSection {
+    return [UIColor colorWithHex:0x454949];
+}
+
+- (UIColor *)textColorForInformationSection {
+    return [UIColor whiteColor];
+}
+
+- (UIColor *)textColorForRefreshLabel {
+    return [UIColor whiteColor];
 }
 
 #pragma mark - fonts
@@ -176,10 +188,6 @@
 
 - (UIFont *)toolBarFont {
     return [[UTThemeManager sharedTheme]fontOfSize:14.0f];
-}
-
-- (UIColor *)toolBarTextColor {
-    return [UIColor whiteColor];
 }
 
 #pragma mark - default shadow offset
@@ -375,7 +383,7 @@
     UIView *bgView = [[UIView alloc] initWithFrame:CGRectNull];
     bgView.layer.borderColor = [self cellBorderColor].CGColor;
     bgView.layer.borderWidth = 0.5f;
-    bgView.backgroundColor = [self backgroundColorForSimpleCell];
+    bgView.backgroundColor = [self cellBackgroundColor];
     return bgView;
 }
 

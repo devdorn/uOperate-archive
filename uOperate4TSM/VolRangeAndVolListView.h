@@ -7,7 +7,6 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "RoundedRectView.h"
 
 #define volRangeAndVolListViewHeight 187.0f
 
@@ -20,7 +19,7 @@
 - (void)showLibraryVolumesControllerWithVolumesRepresentationMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode  andSelectedLibraryVolumes:(NSArray *)selectedItems;
 @end
 
-@interface VolRangeAndVolListView : RoundedRectView <UITextFieldDelegate> 
+@interface VolRangeAndVolListView : UIView <UITextFieldDelegate>
 
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
 @property (weak, nonatomic) IBOutlet UISegmentedControl *segmentedControl;

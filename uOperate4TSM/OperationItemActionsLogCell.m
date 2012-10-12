@@ -21,7 +21,7 @@
     self.cancelButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.cancelButton.titleLabel.text"];
     
     self.backgroundView = [[UTThemeManager sharedTheme] styledCellBackgroundView];
-    self.backgroundColor = [[UTThemeManager sharedTheme] cellBackgroundColor];
+    self.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForOperationItemCell];
     self.accessoryType = UITableViewCellAccessoryNone;
     
     self.headlineLabel.textColor = [[UTThemeManager sharedTheme] textColorForProcessLogHeadline];

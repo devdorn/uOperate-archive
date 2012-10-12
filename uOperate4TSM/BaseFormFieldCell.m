@@ -10,6 +10,13 @@
 
 @implementation BaseFormFieldCell
 
+- (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
+    self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
+    if (self) {
+    }
+    return self;
+}
+
 - (NSString *)value {
     return self.textField.text;
 }
@@ -108,6 +115,11 @@
     
     self.textField.delegate = self;
     self.textField.leftViewMode = UITextFieldViewModeAlways;
+    
+    self.textField.backgroundColor = [[UTThemeManager sharedTheme]cellBackgroundColor];
+    self.textField.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+    
+    self.label.textColor = [[UTThemeManager sharedTheme] cellLabelTextColor];
    
     // we need to know when taped outside
     [[NSNotificationCenter defaultCenter] addObserver:self

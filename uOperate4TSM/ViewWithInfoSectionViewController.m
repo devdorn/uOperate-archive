@@ -64,7 +64,7 @@
                                       - margin);
     
     self.sectionInfoView = [[UIView alloc] initWithFrame:infoViewFrame];
-    self.sectionInfoView.backgroundColor = [[UTThemeManager sharedTheme]informationSectionBackgroundColor];
+    self.sectionInfoView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColorForInformationSection];
     [self.sectionView addSubview:self.sectionInfoView];
     
     
@@ -74,7 +74,7 @@
     
     self.sectionInfoTextView = [[UITextView alloc] initWithFrame:infoTextViewFrame];
     [self.sectionInfoView addSubview:self.sectionInfoTextView];
-    self.sectionInfoTextView.textColor = [[UTThemeManager sharedTheme]informationSectionTextColor];
+    self.sectionInfoTextView.textColor = [[UTThemeManager sharedTheme]textColorForInformationSection];
     self.sectionInfoTextView.font = [[UTThemeManager sharedTheme]fontOfSize:14.0f];
     self.sectionInfoTextView.backgroundColor = [UIColor clearColor];
     self.sectionInfoTextView.editable = NO;

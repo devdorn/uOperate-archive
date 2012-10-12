@@ -41,6 +41,12 @@
     [toolbarAppearance setBackgroundImage:[theme toolbarBackgroundForBarMetrics:UIBarMetricsDefault] forToolbarPosition:UIToolbarPositionBottom barMetrics:UIBarMetricsDefault];
     
     //
+    // Searchbar
+    //
+    UISearchBar *searchbarAppearance = [UISearchBar appearance];
+    searchbarAppearance.tintColor = [theme searchBarTintColor];
+    
+    //
     // BarButton
     //
     UIBarButtonItem *barButtonItemAppearance = [UIBarButtonItem appearance];
@@ -264,7 +270,7 @@
         leftLabelmargin = 40.0f;
     }
 
-    UIFont *labelFont = [UIFont boldSystemFontOfSize: 17.0];
+    UIFont *labelFont = [theme boldFontOfSize: 17.0];
     CGSize labelSize = [sectionTitel sizeWithFont:labelFont];
     
 	UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(leftLabelmargin, 5.0f, labelSize.width, labelSize.height)];

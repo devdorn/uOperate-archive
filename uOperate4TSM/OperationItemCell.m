@@ -165,9 +165,9 @@
         // we have to "restore" the calculated color
         // we can't save this anywhere because of the reusable cell stuff...
         _currentColor = (self.indexPath.row % 2 == 0) ?
-        [[UTThemeManager sharedTheme] alternateCellBackgroundColor]
+        [[UTThemeManager sharedTheme] alternateBackgroundColorForOperationItemCell]
         :
-        [[UTThemeManager sharedTheme] cellBackgroundColor];
+        [[UTThemeManager sharedTheme] backgroundColorForOperationItemCell];
 
         self.backgroundColor = _currentColor;
         self.headlineLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];

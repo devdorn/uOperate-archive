@@ -12,6 +12,7 @@
 #import "OperationItem.h"
 #import "OperationItemCell.h"
 #import "SortView.h"
+#import "BaseCell.h"
 
 #define CellIdentifier @"OperationItemCell"
 #define ActionsDialogTagNumber 1000
@@ -69,6 +70,6 @@
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectTableViewCellForCurrentItem:(id)currentItem forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath;
-- (UITableViewCell * )emptyResultCell;
+- (BaseCell * )emptyResultCell;
 
 @end

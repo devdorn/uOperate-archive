@@ -16,6 +16,7 @@
 #import "Session.h"
 #import "CustomActionPopUpController.h"
 #import "SettingsStoreUserDefaults.h"
+#import "BaseCell.h"
 
 #import "ButtonTableViewController.h"
 
@@ -659,11 +660,11 @@
     [self setSelectedItem:[self.sourceItems objectAtIndex:indexPath.row]];
 }
 
-- (UITableViewCell * )emptyResultCell {
+- (BaseCell * )emptyResultCell {
     NSString *identifier = @"EmptyCell";
-    UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
+    BaseCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
     if (!cell) {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
         cell.textLabel.textAlignment = UITextAlignmentCenter;
         cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:17.0];
         cell.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
@@ -702,9 +703,9 @@
     }
 
     if (indexPath.row % 2 == 0 && !self.noResults) {
-        [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateBackgroundColorForOperationItemCell]];
     } else {
-        [cell setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
+        [cell setBackgroundColor:[[UTThemeManager sharedTheme] backgroundColorForOperationItemCell]];
     }
 }
 
@@ -742,7 +743,7 @@
     _lastRefreshLabel.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
     _lastRefreshLabel.backgroundColor = [UIColor clearColor];
     _lastRefreshLabel.textAlignment = UITextAlignmentRight;
-    _lastRefreshLabel.textColor = [[UTThemeManager sharedTheme] refreshLabelTextColor];
+    _lastRefreshLabel.textColor = [[UTThemeManager sharedTheme] textColorForRefreshLabel];
     _lastRefreshLabel.font = [[UTThemeManager sharedTheme]fontOfSize:10.0];
     [_headerView addSubview:_lastRefreshLabel];
     

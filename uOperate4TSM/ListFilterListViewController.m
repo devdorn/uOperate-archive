@@ -9,6 +9,7 @@
 #import "ListFilterListViewController.h"
 #import "ListFilterProperty.h"
 #import "BaseFormFieldCell.h"
+#import "BaseCell.h"
 
 @implementation ListFilterListViewController
 
@@ -159,7 +160,7 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    UITableViewCell *cell;
+    BaseCell *cell;
         
     if (self.listFilterPresentationMode == ListFilterPresentationModeFilterList) {
         NSString *filterCellIdentifier = @"FilterCell";
@@ -169,7 +170,7 @@
         if (listFilterProperty.possibleFilterValues.count) {
             cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
             if (!cell) {
-                cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
+                cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
             }
             cell.detailTextLabel.text = (listFilterProperty.filterValue) ?: NOTSET_STRING;
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
@@ -208,7 +209,7 @@
         NSString *filterPossibleValuesCellIdentifier = @"FilterPossibleValuesCell";
         cell = [tableView dequeueReusableCellWithIdentifier:filterPossibleValuesCellIdentifier];
         if (!cell) {
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterPossibleValuesCellIdentifier];
+            cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterPossibleValuesCellIdentifier];
         }
         
         NSString *possibleValue = [self.sourceItems objectAtIndex:indexPath.row];

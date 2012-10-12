@@ -9,20 +9,4 @@
 #import "FormFieldCell.h"
 
 @implementation FormFieldCell
-
-- (id)initWithCoder:(NSCoder *)coder {
-    self = [super initWithCoder:coder];
-    if (self) {
-        
-    }
-    return self;
-}
-
-#pragma mark -
-- (void)setSelected:(BOOL)selected animated:(BOOL)animated {
-    [super setSelected:selected animated:animated];
-
-    // Configure the view for the selected state
-}
-
 @end

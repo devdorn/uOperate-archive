@@ -14,6 +14,7 @@
 #import "Library.h"
 #import "ListFilterProperty.h"
 #import "SettingsStoreUserDefaults.h"
+#import "BaseCell.h"
 
 #define kEmptyResult @"EmptyResult"
 
@@ -34,6 +35,7 @@
         
         self.selectionMode = LibraryVolumesSelectionModeNone;
         self.tableView.allowsSelection = NO;
+
         // we need to re-init navigation bar, because of selectionMode dependencys
         [self initNavigationBar];
     }
@@ -396,6 +398,8 @@
             [button addTarget:self action:selector forControlEvents:UIControlEventTouchUpInside];
             [headerView addSubview:button];
         }
+    } else {
+        headerView = [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
     }
     
 //    XLog(@"headerView.frame = %@", NSStringFromCGRect(headerView.frame));
@@ -433,18 +437,19 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) {
         NSString *filterCellIdentifier = @"FilterCell";
-        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
+        BaseCell *cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
         if (!cell) {
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
+            cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
         }
 
         cell.textLabel.text = @"Filter";
         cell.detailTextLabel.text = ([self filterSummary]) ?: NOTSET_STRING;
+        cell.backgroundColor = [UIColor redColor];
         return cell;
     }
     
     if (self.hasNoResults) {
-        UITableViewCell *cell = self.emptyResultCell;
+        BaseCell *cell = self.emptyResultCell;
         
         // no results and no filter. User has the option to tap for all data
         if (![self filterSummary]) {

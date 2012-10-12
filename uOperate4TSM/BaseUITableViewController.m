@@ -132,9 +132,9 @@
         }
         
         if (indexPath.row % 2 == 0) {
-            [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
+            [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateBackgroundColorForOperationItemCell]];
         } else {
-            [cell setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
+            [cell setBackgroundColor:[[UTThemeManager sharedTheme] backgroundColorForOperationItemCell]];
         }
     }
 }
