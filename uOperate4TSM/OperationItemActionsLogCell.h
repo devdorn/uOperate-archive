@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-#define ActionsLogCellHeight 110.0
+#define ActionsLogCellHeight 114.0
 
 @protocol OperationItemActionsLogCellDelegate <NSObject>
 
@@ -34,6 +34,5 @@
 
 - (IBAction)cancel:(id)sender;
 - (IBAction)reply:(id)sender;
-
 
 @end

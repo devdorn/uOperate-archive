@@ -2,7 +2,7 @@
 <archive type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="8.00">
 	<data>
 		<int key="IBDocument.SystemTarget">1536</int>
-		<string key="IBDocument.SystemVersion">12C54</string>
+		<string key="IBDocument.SystemVersion">12C60</string>
 		<string key="IBDocument.InterfaceBuilderVersion">2843</string>
 		<string key="IBDocument.AppKitVersion">1187.34</string>
 		<string key="IBDocument.HIToolboxVersion">625.00</string>
@@ -46,7 +46,7 @@
 							<object class="IBUILabel" id="1000934386">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">290</int>
-								<string key="NSFrame">{{10, 4}, {266, 21}}</string>
+								<string key="NSFrame">{{10, 4}, {300, 21}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="924620559"/>
@@ -80,8 +80,8 @@
 							</object>
 							<object class="IBUITextView" id="924620559">
 								<reference key="NSNextResponder" ref="806219036"/>
-								<int key="NSvFlags">282</int>
-								<string key="NSFrame">{{10, 34}, {178, 69}}</string>
+								<int key="NSvFlags">274</int>
+								<string key="NSFrame">{{10, 29}, {178, 78}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="698283501"/>
@@ -109,7 +109,7 @@
 							<object class="IBUIButton" id="24396629">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">265</int>
-								<string key="NSFrame">{{206, 73}, {70, 30}}</string>
+								<string key="NSFrame">{{196, 77}, {82, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView"/>
@@ -118,11 +118,12 @@
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 								<int key="IBUIContentHorizontalAlignment">0</int>
 								<int key="IBUIContentVerticalAlignment">0</int>
-								<string key="IBUINormalTitle">Cancel</string>
+								<int key="IBUIButtonType">1</int>
+								<string key="IBUINormalTitle">Abbrechen</string>
 								<reference key="IBUIHighlightedTitleColor" ref="930618287"/>
 								<object class="NSColor" key="IBUINormalTitleColor">
 									<int key="NSColorSpace">1</int>
-									<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+									<bytes key="NSRGB">MC4xOTYwNzg0MzE0IDAuMzA5ODAzOTIxNiAwLjUyMTU2ODYyNzUAA</bytes>
 								</object>
 								<object class="NSColor" key="IBUINormalTitleShadowColor" id="404538208">
 									<int key="NSColorSpace">3</int>
@@ -140,8 +141,8 @@
 							</object>
 							<object class="IBUIButton" id="60475586">
 								<reference key="NSNextResponder" ref="806219036"/>
-								<int key="NSvFlags">289</int>
-								<string key="NSFrame">{{206, 37}, {70, 30}}</string>
+								<int key="NSvFlags">265</int>
+								<string key="NSFrame">{{196, 38}, {82, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="931969766"/>
@@ -150,11 +151,12 @@
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 								<int key="IBUIContentHorizontalAlignment">0</int>
 								<int key="IBUIContentVerticalAlignment">0</int>
-								<string key="IBUINormalTitle">Reply</string>
+								<int key="IBUIButtonType">1</int>
+								<string key="IBUINormalTitle">Wiederholen</string>
 								<reference key="IBUIHighlightedTitleColor" ref="930618287"/>
 								<object class="NSColor" key="IBUINormalTitleColor">
 									<int key="NSColorSpace">1</int>
-									<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+									<bytes key="NSRGB">MC4xOTYwNzg0MzE0IDAuMzA5ODAzOTIxNiAwLjUyMTU2ODYyNzUAA</bytes>
 								</object>
 								<reference key="IBUINormalTitleShadowColor" ref="404538208"/>
 								<reference key="IBUIFontDescription" ref="658352659"/>
@@ -163,7 +165,7 @@
 							<object class="IBUIActivityIndicatorView" id="698283501">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">-2147483347</int>
-								<string key="NSFrame">{{142, 35}, {37, 37}}</string>
+								<string key="NSFrame">{{142, 38}, {37, 37}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="60475586"/>
@@ -186,7 +188,7 @@
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 							</object>
 						</array>
-						<string key="NSFrameSize">{320, 109}</string>
+						<string key="NSFrameSize">{320, 113}</string>
 						<reference key="NSSuperview" ref="315388659"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="1000934386"/>
@@ -202,7 +204,7 @@
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 					</object>
 				</array>
-				<string key="NSFrameSize">{320, 110}</string>
+				<string key="NSFrameSize">{320, 114}</string>
 				<reference key="NSSuperview"/>
 				<reference key="NSWindow"/>
 				<reference key="NSNextKeyView" ref="806219036"/>
@@ -210,7 +212,7 @@
 				<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 				<reference key="IBUIContentView" ref="806219036"/>
 				<string key="IBUIReuseIdentifier">OperationItemActionsLogCell</string>
-				<real value="110" key="IBUIRowHeight"/>
+				<real value="114" key="IBUIRowHeight"/>
 			</object>
 		</array>
 		<object class="IBObjectContainer" key="IBDocument.Objects">
@@ -307,10 +309,10 @@
 						<array class="NSMutableArray" key="children">
 							<reference ref="1000934386"/>
 							<reference ref="924620559"/>
-							<reference ref="698283501"/>
 							<reference ref="60475586"/>
-							<reference ref="24396629"/>
 							<reference ref="931969766"/>
+							<reference ref="698283501"/>
+							<reference ref="24396629"/>
 						</array>
 						<reference key="parent" ref="0"/>
 					</object>
@@ -358,6 +360,7 @@
 				<string key="4.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="6.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="7.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<real value="0.0" key="7.IBUIButtonInspectorSelectedStateConfigurationMetadataKey"/>
 			</dictionary>
 			<dictionary class="NSMutableDictionary" key="unlocalizedProperties"/>
 			<nil key="activeLocalization"/>

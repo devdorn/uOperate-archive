@@ -12,6 +12,7 @@
 
 #define MARGIN 10.0f
 
+//#define ActionsLogCellHeight 110.0
 
 @implementation OperationItemActionsLogCell
 
@@ -32,6 +33,10 @@
     
     [[UTThemeManager sharedTheme]setColorsForButtonStates:self.cancelButton];
     [[UTThemeManager sharedTheme]setColorsForButtonStates:self.replyButton];
+    
+    [self.cancelButton setTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"OperationItemActionsLogCell"] forState:UIControlStateNormal];
+
+    [self.replyButton setTitle:[Common localizedString:@"Reply" withLocalisationPrefix:@"OperationItemActionsLogCell"] forState:UIControlStateNormal];
 }
 
 - (id)initWithCoder:(NSCoder *)coder {
@@ -42,14 +47,21 @@
 }
 
 - (void)layoutSubviews {
-    //    XLog();
     [super layoutSubviews];
     
     UIImageView *deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
-    deviderImageView.right = self.statusImageView.left - MARGIN;
+    deviderImageView.right = self.width - MARGIN - self.statusImageView.width - MARGIN;
     deviderImageView.height = self.height;
     
     [self.contentView addSubview:deviderImageView];
+    self.cancelButton.right = deviderImageView.left - MARGIN;
+    self.replyButton.right = self.cancelButton.right;
+    
+    self.contentTextView.right = self.cancelButton.left - MARGIN;
+    self.contentTextView.width = self.contentTextView.right - MARGIN;
+
+    self.headlineLabel.right = deviderImageView.left - MARGIN;
+    self.headlineLabel.width = self.headlineLabel.right - MARGIN;
 }
 
 - (NSIndexPath *)indexPath {
