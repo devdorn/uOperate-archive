@@ -14,23 +14,44 @@
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
-        UIView *bgView = [[UIView alloc] initWithFrame:self.frame];
-        bgView.layer.borderColor = [[UTThemeManager sharedTheme] borderColorForActionParameterCell].CGColor;
-        bgView.layer.borderWidth = 0.5f;
-        bgView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColorForActionParameterCell];
+        UIView *bgView = [[UTThemeManager sharedTheme]simpleCellBackgroundView];
         self.backgroundView = bgView;
         self.backgroundColor = [UIColor clearColor];
         
-        self.textLabel.textColor = [[UTThemeManager sharedTheme]textColorForActionParameterCell];
-        self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]textColorForActionParameterCell];
+        self.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+        self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellDetailLabelTextColor];
         self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
         self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
-        
-        ColoredAccessory *accessory = [ColoredAccessory accessoryWithColor:self.textLabel.textColor];
-        // just in case...
-        self.accessoryView = accessory;
     }
     return self;
+}
+
+-(void)setAccessoryType:(UITableViewCellAccessoryType)accessoryType {
+    switch (accessoryType) {
+        case UITableViewCellAccessoryCheckmark:{
+            self.accessoryView = [[UTThemeManager sharedTheme]accessoryViewCheckMarkSmall];
+            break;
+        }
+        case UITableViewCellAccessoryDisclosureIndicator: {
+            self.accessoryView = [ColoredAccessory accessoryWithColor:self.textLabel.textColor];
+            break;
+        }
+        default: {
+            self.accessoryView = nil;
+            [super setAccessoryType:accessoryType];
+            break;
+        }
+    }
+}
+
+- (void)setSelectedStyle:(id)selected {
+    if (self.selected) {
+        self.backgroundColor = [[UTThemeManager sharedTheme]selectedCellBackgroundColor];
+        self.accessoryType = UITableViewCellAccessoryCheckmark;
+    } else {
+        self.backgroundColor = [[UTThemeManager sharedTheme]cellBackgroundColor];
+        self.accessoryType = UITableViewCellAccessoryNone;
+    }
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated{

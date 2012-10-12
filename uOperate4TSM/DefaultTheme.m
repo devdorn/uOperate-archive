@@ -12,7 +12,7 @@
 
 #pragma mark - colors
 - (UIColor *)highlightColor {
-    return  [UIColor colorWithRed:123.0/255.0 green:181.0/255.0 blue:218.0/255.0 alpha:1.0];
+    return [UIColor colorWithHex:0x7BB5DA];
 }
 
 - (UIColor *)shadowColor {
@@ -36,11 +36,13 @@
 }
 
 - (UIColor *)selectedCellLabelTextColor {
-    return [UIColor colorWithHex:0xe3c4040]; //[UIColor colorWithRed:0.318f green:0.4f blue:0.569f alpha:1.0f];
+    // original apple color
+    //[UIColor colorWithRed:0.318f green:0.4f blue:0.569f alpha:1.0f];
+    return [UIColor colorWithHex:0xE3C4040];
 }
 
 - (UIColor *)selectedCellBackgroundColor {
-    return [UIColor colorWithHex:0xebebeb];
+    return [UIColor colorWithHex:0xEBEBEB];
 }
 
 - (UIColor *)cellDetailLabelTextColor {
@@ -57,12 +59,16 @@
     return [UIColor colorWithHex:0x747878];
 }
 
+- (UIColor *)cellBorderColor {
+    return  [UIColor blackColor];
+}
+
 - (UIColor *)alternateCellBackgroundColor {
-    return [UIColor colorWithHex:0x838787]; //[UIColor colorWithWhite:0.7 alpha:0.1];
+    return [UIColor colorWithHex:0x838787]; 
 }
 
 - (UIColor *)groupedCellBackgroundColor {
-    return [UIColor colorWithRed: 247.0f/255.0f green: 247.0f/255.0f blue: 247.0f/255.0f alpha:1.0f];
+    return [UIColor colorWithHex:0xF7F7F7];
 }
 
 - (UIColor *)groupedCellAlternateBackgroundColor {
@@ -70,21 +76,19 @@
 }
 
 - (UIColor *)informationViewBackgroundColor {
-//    return [UIColor whiteColor];
-    return [UIColor colorWithRed: 117.0/255.0 green: 120.0/255.0 blue: 121.0/255.0 alpha:1.0];
+    return [UIColor colorWithHex:0x757879];
 }
 
 - (UIColor *)informationViewTextColor {
     return [UIColor whiteColor];
-//    return [UIColor blackColor];
 }
 
 - (UIColor *)tableBackgroundColor {
-  return [UIColor colorWithRed: 60.0/255.0 green: 64.0/255.0 blue: 65.0/255.0 alpha:1.0];
+    return [UIColor colorWithHex:0x3C4041];
 }
 
 - (UIColor *)informationSectionBackgroundColor {
-    return [UIColor colorWithRed: 69.0/255.0 green: 73.0/255.0 blue: 73.0/255.0 alpha:1.0];
+    return [UIColor colorWithHex:0x454949];
 }
 
 - (UIColor *)informationSectionTextColor {
@@ -100,7 +104,7 @@
 }
 
 - (UIColor *)validationWarningColor {
-    return [UIColor colorWithRed:105.0/255.0 green:162.0/255.0 blue:177.0/255.0 alpha:1.0];
+    return [UIColor colorWithHex:0x69A2B1];
 }
 
 - (UIColor *)validationValidColor {
@@ -124,7 +128,7 @@
 }
 
 - (UIColor *)backgroundColorForOperationsMenuCell {
-    return  [UIColor colorWithRed:101.0/255.0 green:105.0/255.0 blue:105.0/255.0 alpha:1.0];
+    return [UIColor colorWithHex:0x656969];
 }
 
 - (UIColor *)textColorForOperationsMenuCell {
@@ -136,19 +140,11 @@
 }
 
 - (UIColor *)backgroundColorForActionParameterCell {
-    return [UIColor colorWithRed: 98.0f/255.0f green: 105.0f/255.0f blue: 105.0f/255.0f alpha:1.0f];
-}
-
-- (UIColor *)textColorForActionParameterCell {
-    return  [UIColor whiteColor];
-}
-
-- (UIColor *)borderColorForActionParameterCell {
-    return  [UIColor blackColor];
+    return [UIColor colorWithHex:0x626969];
 }
 
 - (UIColor *)backgroundColorButtonTable {
-    return [UIColor colorWithRed: 46.0f/255.0f green: 50.0f/255.0f blue: 50.0f/255.0f alpha:1.0f];
+    return [UIColor colorWithHex:0x2E3232];
 }
 
 - (UIColor *)textColorForProcessLogHeadline {
@@ -156,11 +152,11 @@
 }
 
 - (UIColor *)textColorForProcessLog {
- return  [UIColor whiteColor];
+    return  [UIColor whiteColor];
 }
 
 - (UIColor *)backgroundColorForProcessLogContent {
-    return [UIColor colorWithRed: 101.0f/255.0f green: 105.0f/255.0f blue: 105.0f/255.0f alpha:1.0f];
+    return [UIColor colorWithHex:0x656969];
 }
 
 #pragma mark - fonts
@@ -287,9 +283,6 @@
 }
 
 - (UIImage *)buttonBackgroundForState:(UIControlState)state {
-//    UIEdgeInsets insets = UIEdgeInsetsMake(0.0f, 0.0f, 0.0f, 0.0f);
-//    return [[UIImage imageNamed:[self stateAwareImageName:@"btn" forState:state]]
-//            resizableImageWithCapInsets:insets];
     return [UIImage imageNamed:[self stateAwareImageName:@"btn" forState:state]];
 }
 
@@ -378,12 +371,20 @@
     return imageView;
 }
 
+- (UIView *)simpleCellBackgroundView {
+    UIView *bgView = [[UIView alloc] initWithFrame:CGRectNull];
+    bgView.layer.borderColor = [self cellBorderColor].CGColor;
+    bgView.layer.borderWidth = 0.5f;
+    bgView.backgroundColor = [self backgroundColorForActionParameterCell];
+    return bgView;
+}
+
 - (UIView *)accessoryViewCheckMarkBig {
    return [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"checkmark_big"]];
 }
 
 - (UIView *)accessoryViewCheckMarkSmall {
-   return [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"checkmark_small"]];
+    return [[UIImageView alloc]initWithImage:[UIImage imageNamed:[self stateAwareImageName:@"checkmark_small" forState:UIControlStateNormal]] highlightedImage:[UIImage imageNamed:[self stateAwareImageName:@"checkmark_small" forState:UIControlStateHighlighted]]];
 }
 
 #pragma mark - text attributes

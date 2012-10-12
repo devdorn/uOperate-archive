@@ -24,6 +24,7 @@
 - (UIColor *)cellDetailLabelTextColor;
 - (UIColor *)cellLabelTextColor;
 - (UIColor *)cellBackgroundColor;
+- (UIColor *)cellBorderColor;
 - (UIColor *)alternateCellBackgroundColor;
 - (UIColor *)groupedCellBackgroundColor;
 - (UIColor *)groupedCellAlternateBackgroundColor;
@@ -50,9 +51,6 @@
 - (UIColor *)textColorForOperationsMenuCell;
 - (UIColor *)borderColorForOperationsMenuCell;
 
-- (UIColor *)backgroundColorForActionParameterCell;
-- (UIColor *)textColorForActionParameterCell;
-- (UIColor *)borderColorForActionParameterCell;
 - (UIColor *)backgroundColorButtonTable;
 
 - (UIColor *)textColorForProcessLogHeadline;
@@ -100,6 +98,7 @@
 - (UIImageView *)backgroundImageViewForSortView;
 - (UIImageView *)contentBackgroundView;
 - (UIView *)styledCellBackgroundView;
+- (UIView *)simpleCellBackgroundView;
 - (UIView *)accessoryViewCheckMarkBig;
 - (UIView *)accessoryViewCheckMarkSmall;
 

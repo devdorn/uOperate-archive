@@ -11,6 +11,7 @@
 #import "OperationItemActionParameterComplexValue.h"
 #import "OperationItemActionParameter.h"
 #import "FormFieldCell.h"
+#import "BaseCell.h"
 #import "BaseCustomCell.h"
 #import "OperationsStore.h"
 #import "Server.h"
@@ -154,7 +155,7 @@
 #pragma mark - Table Helper
 
 - (UITableViewCell *)dequeueReusableCellWithIdentifier:(NSString *)identifier andCustomCellName:(NSString *)customCellName {
-    UITableViewCell *cell; 
+    BaseCell *cell; 
     
     if ([identifier isEqualToString:kNumericParameter]
         || [identifier isEqualToString:kStringParameter]) {
@@ -190,7 +191,7 @@
             ((BaseFormFieldCell *) cell).type = customCellName;
         }
     } else {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
     }
     
     return cell;
