@@ -81,15 +81,11 @@
 							<object class="IBUITextView" id="924620559">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">282</int>
-								<string key="NSFrame">{{10, 34}, {221, 69}}</string>
+								<string key="NSFrame">{{10, 34}, {178, 69}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="698283501"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
-								<object class="NSColor" key="IBUIBackgroundColor">
-									<int key="NSColorSpace">3</int>
-									<bytes key="NSWhite">MC45NDAwNjYxNDk2AA</bytes>
-								</object>
 								<bool key="IBUIClipsSubviews">YES</bool>
 								<bool key="IBUIMultipleTouchEnabled">YES</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -113,15 +109,15 @@
 							<object class="IBUIButton" id="24396629">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">265</int>
-								<string key="NSFrame">{{239, 73}, {70, 30}}</string>
+								<string key="NSFrame">{{206, 73}, {70, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
+								<reference key="NSNextKeyView"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 								<int key="IBUIContentHorizontalAlignment">0</int>
 								<int key="IBUIContentVerticalAlignment">0</int>
-								<int key="IBUIButtonType">1</int>
 								<string key="IBUINormalTitle">Cancel</string>
 								<reference key="IBUIHighlightedTitleColor" ref="930618287"/>
 								<object class="NSColor" key="IBUINormalTitleColor">
@@ -145,16 +141,15 @@
 							<object class="IBUIButton" id="60475586">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">289</int>
-								<string key="NSFrame">{{239, 37}, {70, 30}}</string>
+								<string key="NSFrame">{{206, 37}, {70, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
-								<reference key="NSNextKeyView" ref="24396629"/>
+								<reference key="NSNextKeyView" ref="931969766"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 								<int key="IBUIContentHorizontalAlignment">0</int>
 								<int key="IBUIContentVerticalAlignment">0</int>
-								<int key="IBUIButtonType">1</int>
 								<string key="IBUINormalTitle">Reply</string>
 								<reference key="IBUIHighlightedTitleColor" ref="930618287"/>
 								<object class="NSColor" key="IBUINormalTitleColor">
@@ -171,7 +166,7 @@
 								<string key="NSFrame">{{142, 35}, {37, 37}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
-								<reference key="NSNextKeyView" ref="931969766"/>
+								<reference key="NSNextKeyView" ref="60475586"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -181,10 +176,10 @@
 							<object class="IBUIImageView" id="931969766">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">289</int>
-								<string key="NSFrame">{{287, 4}, {22, 22}}</string>
+								<string key="NSFrame">{{290, 45}, {20, 20}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
-								<reference key="NSNextKeyView" ref="60475586"/>
+								<reference key="NSNextKeyView" ref="24396629"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<int key="IBUIContentMode">8</int>
 								<bool key="IBUIUserInteractionEnabled">NO</bool>

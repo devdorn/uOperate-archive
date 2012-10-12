@@ -7,7 +7,11 @@
 //
 
 #import "OperationItemActionsLogCell.h"
-#import <QuartzCore/QuartzCore.h>
+
+#import "UIView+Size.h"
+
+#define MARGIN 10.0f
+
 
 @implementation OperationItemActionsLogCell
 
@@ -19,8 +23,15 @@
     self.replyButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.replyButton.titleLabel.text"];
     self.cancelButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.cancelButton.titleLabel.text"];
     
-    self.backgroundView = [[UTThemeManager sharedTheme]styledCellBackgroundView];
+    self.backgroundView = [[UTThemeManager sharedTheme] styledCellBackgroundView];
     self.backgroundColor = [[UTThemeManager sharedTheme] cellBackgroundColor];
+    
+    self.headlineLabel.textColor = [[UTThemeManager sharedTheme] textColorForProcessLogHeadline];
+    self.contentTextView.textColor = [[UTThemeManager sharedTheme] textColorForProcessLog];
+    self.contentTextView.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForProcessLogContent];
+    
+    [[UTThemeManager sharedTheme]setColorsForButtonStates:self.cancelButton];
+    [[UTThemeManager sharedTheme]setColorsForButtonStates:self.replyButton];
 }
 
 - (id)initWithCoder:(NSCoder *)coder {
@@ -31,7 +42,14 @@
 }
 
 - (void)layoutSubviews {
+    //    XLog();
     [super layoutSubviews];
+    
+    UIImageView *deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
+    deviderImageView.right = self.statusImageView.left - MARGIN;
+    deviderImageView.height = self.height;
+    
+    [self.contentView addSubview:deviderImageView];
 }
 
 - (NSIndexPath *)indexPath {

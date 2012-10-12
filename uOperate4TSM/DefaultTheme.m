@@ -151,6 +151,18 @@
     return [UIColor colorWithRed: 46.0f/255.0f green: 50.0f/255.0f blue: 50.0f/255.0f alpha:1.0f];
 }
 
+- (UIColor *)textColorForProcessLogHeadline {
+    return  [UIColor whiteColor];
+}
+
+- (UIColor *)textColorForProcessLog {
+ return  [UIColor whiteColor];
+}
+
+- (UIColor *)backgroundColorForProcessLogContent {
+    return [UIColor colorWithRed: 101.0f/255.0f green: 105.0f/255.0f blue: 105.0f/255.0f alpha:1.0f];
+}
+
 #pragma mark - fonts
 - (UIFont *)fontOfSize:(CGFloat)size {
     if (size == 0) {
@@ -270,13 +282,15 @@
      return [UIImage imageNamed:[self stateAwareImageName:@"info_btn" forState:state]];
 }
 
-
 - (UIImage *)tableBackground {
     return nil;
 }
 
 - (UIImage *)buttonBackgroundForState:(UIControlState)state {
-    return nil;
+//    UIEdgeInsets insets = UIEdgeInsetsMake(0.0f, 0.0f, 0.0f, 0.0f);
+//    return [[UIImage imageNamed:[self stateAwareImageName:@"btn" forState:state]]
+//            resizableImageWithCapInsets:insets];
+    return [UIImage imageNamed:[self stateAwareImageName:@"btn" forState:state]];
 }
 
 - (UIImage *)backgroundImageForServerMenuCellSelected:(BOOL)selected {
@@ -319,7 +333,7 @@
 - (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
                                            rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics {
     NSString *imageName = @"bar_btn_divider";
-    UIEdgeInsets insets = UIEdgeInsetsMake(2.0, 0, 2.0, 0);
+    UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 0.0f, 2.0f, 0.0f);
     
     // Image between two unselected segments.
     if (leftState == UIControlStateNormal && rightState == UIControlStateNormal) {
@@ -554,6 +568,27 @@
     
     image = [self infoButtonImageForState:UIControlStateDisabled];
     [button setImage:image forState:UIControlStateDisabled];
+    
+    return button;
+}
+
+- (UIButton *)setColorsForButtonStates:(UIButton *)button {
+    UIImage *image = [self buttonBackgroundForState:UIControlStateNormal];
+
+    [button setBackgroundImage:image forState:UIControlStateNormal];
+    [button setTitleColor:[UIColor colorWithHex:0x717474 alpha:1.0f] forState:UIControlStateNormal];
+    
+    image = [self buttonBackgroundForState:UIControlStateSelected];
+    [button setBackgroundImage:image forState:UIControlStateSelected];
+    [button setTitleColor:[UIColor whiteColor] forState:UIControlStateSelected];
+    
+    image = [self buttonBackgroundForState:UIControlStateHighlighted];
+    [button setBackgroundImage:image forState:UIControlStateHighlighted];
+    [button setTitleColor:[UIColor whiteColor] forState:UIControlStateHighlighted];
+    
+    image = [self buttonBackgroundForState:UIControlStateDisabled];
+    [button setBackgroundImage:image forState:UIControlStateDisabled];
+    [button setTitleColor:[UIColor colorWithHex:0x9d9f9f alpha:1.0f] forState:UIControlStateDisabled];
     
     return button;
 }

@@ -55,6 +55,10 @@
 - (UIColor *)borderColorForActionParameterCell;
 - (UIColor *)backgroundColorButtonTable;
 
+- (UIColor *)textColorForProcessLogHeadline;
+- (UIColor *)textColorForProcessLog;
+- (UIColor *)backgroundColorForProcessLogContent;
+
 - (UIFont *)toolBarFont;
 
 - (UIFont *)fontOfSize:(CGFloat)size;
@@ -108,6 +112,7 @@
 
 - (UIButton *)setImagesForProcessLogButton:(UIButton *)button;
 - (UIButton *)setImagesForInfoButton:(UIButton *)button;
+- (UIButton *)setColorsForButtonStates:(UIButton *)button; 
 
 @end
 

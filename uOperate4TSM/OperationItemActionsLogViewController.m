@@ -15,7 +15,7 @@
 @implementation OperationItemActionsLogViewController
 
 - (id)initWithOperationItemLogItems:(NSMutableArray *)operationItemLogItems andFrame:(CGRect)frame {
-    self = [super initWithStyle:UITableViewStyleGrouped];
+    self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
         _operationItemLogItems = operationItemLogItems;
         self.view.frame = frame;
@@ -25,6 +25,8 @@
             [[self navigationItem] setLeftBarButtonItem:doneItem];
         }
         self.tableView.allowsSelection = NO;
+        self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+        self.showAlternateCellColoring = YES;
     }
     return self;
 }
@@ -80,16 +82,9 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionsLogCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
-    if (indexPath.row % 2 == 0) {
-        [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
-    } else {
-        [cell setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
-    }
-
     cell.delegate = self;
     
     OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.row];
-    
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.processItemTitle, logEntry.processDescription];
     cell.contentTextView.text = logEntry.processStatusText;
     
