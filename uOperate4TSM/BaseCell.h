@@ -8,6 +8,6 @@
 
 #import <UIKit/UIKit.h>
 
-@interface ActionParameterCell : UITableViewCell
+@interface BaseCell : UITableViewCell
 
 @end

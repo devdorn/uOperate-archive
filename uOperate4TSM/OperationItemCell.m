@@ -40,31 +40,37 @@
 //    XLog();
     [super layoutSubviews];
 
-    // we need the checkmark / content stay positioned. Without the change of the width, the images would look "unsettled"
-    self.contentView.width = self.width - self.accessoryView.width - DEFAULT_MARGIN_RIGHT;
+    if (self.isSimpleStyle) {
+        self.backgroundView = nil;
+        self.hideProcessIndicatorButton = YES;
+    } else {
+        // we need the checkmark / content stay positioned. Without the change of the width, the images would look "unsettled"
+        self.contentView.width = self.width - self.accessoryView.width - DEFAULT_MARGIN_RIGHT;
 
-    UIImageView *deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
-    deviderImageView.left = self.contentView.right - deviderImageView.width;
-    deviderImageView.height = self.height;
-    
-    [self.contentView addSubview:deviderImageView];
-    
-    CGFloat processInfoButtonRight = deviderImageView.left - MARGIN;
-    
-    // only, if we have status icons
-    if (self.rightImageView.image) {
-        self.rightImageView.right = deviderImageView.right - MARGIN;
+        UIImageView *deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
+        deviderImageView.left = self.contentView.right - deviderImageView.width;
+        deviderImageView.height = self.height;
         
-        UIImageView *statusDeviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
-        statusDeviderImageView.left = self.rightImageView.left - (self.contentView.right - self.rightImageView.right - statusDeviderImageView.width);
-        statusDeviderImageView.height = self.height;
+        [self.contentView addSubview:deviderImageView];
         
-        [self.contentView addSubview:statusDeviderImageView];
+        CGFloat processInfoButtonRight = deviderImageView.left - MARGIN;
         
-        processInfoButtonRight = statusDeviderImageView.left - MARGIN;
+        // only, if we have status icons
+        if (self.rightImageView.image) {
+            self.rightImageView.right = deviderImageView.right - MARGIN;
+            
+            UIImageView *statusDeviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
+            statusDeviderImageView.left = self.rightImageView.left - (self.contentView.right - self.rightImageView.right - statusDeviderImageView.width);
+            statusDeviderImageView.height = self.height;
+            
+            [self.contentView addSubview:statusDeviderImageView];
+            
+            processInfoButtonRight = statusDeviderImageView.left - MARGIN;
+        }
+    
+        self.processInfoButton.right = processInfoButtonRight;
+        
     }
-    
-    self.processInfoButton.right = processInfoButtonRight;
 }
 
 - (void)setHideInfoButton:(BOOL)hide {
@@ -104,6 +110,7 @@
     [[self processInfoButton] setHidden:hide];
     _hideProcessIndicatorButton = hide;
 }
+
 
 - (NSIndexPath *)indexPath {
     if (!_indexPath) {

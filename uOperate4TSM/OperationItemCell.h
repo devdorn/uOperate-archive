@@ -27,6 +27,7 @@
 @property (nonatomic, weak) id<OperationItemCellDelegate> delegate;
 @property (nonatomic) BOOL hideInfoButton;
 @property (nonatomic) BOOL hideProcessIndicatorButton;
+@property (nonatomic, getter=isSimpleStyle) BOOL simpleCellStyle;
 
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
 @property (weak, nonatomic) IBOutlet UILabel *subline1Label;

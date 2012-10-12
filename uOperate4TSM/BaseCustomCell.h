@@ -7,8 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "BaseCell.h"
 
-@interface BaseCustomCell : UITableViewCell
+@interface BaseCustomCell : BaseCell
 
 @property (nonatomic, copy) NSString *type;
 @property (nonatomic, copy) NSString *value;

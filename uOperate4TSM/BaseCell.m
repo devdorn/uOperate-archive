@@ -6,10 +6,10 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "ActionParameterCell.h"
+#import "BaseCell.h"
 #import "ColoredAccessory.h"
 
-@implementation ActionParameterCell
+@implementation BaseCell
 
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];

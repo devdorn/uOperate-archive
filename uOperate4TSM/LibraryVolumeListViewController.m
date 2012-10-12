@@ -22,12 +22,18 @@
 - (id)initWithOperationItem:(OperationItem *)operationItem {
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
+        // we are only shown in the context of a Library, therefore we are shown in a popUp an ther, we have
+        // a simpler table layout. So reset the baseclass stuff
+        self.tableView.separatorColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
+        self.tableView.backgroundColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
+
         self.currentLibrary = (Library*) operationItem;
         self.title = [Common localizedString:@"Library Volumes" withLocalisationPrefix:@"LibraryVolumeListViewController"];
         self.sortItems = [LibraryVolume entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
         
         self.selectionMode = LibraryVolumesSelectionModeNone;
+        self.tableView.allowsSelection = NO;
         // we need to re-init navigation bar, because of selectionMode dependencys
         [self initNavigationBar];
     }
@@ -37,8 +43,8 @@
 - (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumeNames {
     self = [self initWithOperationItem:library];
     if (self) {
-        self.selectionMode = selectionMode;
 
+        self.selectionMode = selectionMode;
         // we need to re-init navigation bar, bacause of selectionMode dependencys
         [self initNavigationBar];
 
@@ -450,9 +456,9 @@
     }
     
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
-    [cell setHideProcessIndicatorButton:YES]; 
-    [cell setDelegate:self];
-    [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
+    // little style changes, because this list shows in a popup, so style is little less..
+    cell.simpleCellStyle = YES;
+    cell.delegate = self;
     
     LibraryVolume *libraryVolume = [[self sourceItems] objectAtIndex:[indexPath row]];
     

@@ -14,7 +14,7 @@
 #import "BaseOperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameterValuesViewController.h"
 #import "OperationItemActionParameterComplexValue.h"
-#import "ActionParameterCell.h"
+#import "BaseCell.h"
 
 @implementation OperationItemActionParametersViewController
 
@@ -128,13 +128,13 @@
 #pragma mark -
 
 + (UITableViewCell*)tableView:(UITableView *)tableView dequeueReusableCellWithIdentifier:(NSString*)identifier {
-    ActionParameterCell *cell = [tableView dequeueReusableCellWithIdentifier:identifier];
+    BaseCell *cell = [tableView dequeueReusableCellWithIdentifier:identifier];
     
     if (cell) {
         return cell;
     }
     
-	cell = [[ActionParameterCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
+	cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
     return cell;
 }
 
