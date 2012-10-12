@@ -46,7 +46,7 @@
     self.sectionInfoTitleLabel.backgroundColor = [UIColor clearColor];
     self.sectionInfoTitleLabel.textColor = [[UTThemeManager sharedTheme] tableSectionHeaderTextColor];
     self.sectionInfoTitleLabel.font = [[UTThemeManager sharedTheme]boldFontOfSize:17.0f];
-    self.sectionInfoTitleLabel.shadowColor = [[UTThemeManager sharedTheme] shadowColor];
+    self.sectionInfoTitleLabel.shadowColor = [[UTThemeManager sharedTheme] lightShadowColor];
     self.sectionInfoTitleLabel.shadowOffset = [[UTThemeManager sharedTheme] shadowOffset];
     
     [self.sectionView addSubview:self.sectionInfoTitleLabel];

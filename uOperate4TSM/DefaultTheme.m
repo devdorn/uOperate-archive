@@ -12,12 +12,15 @@
 
 #pragma mark - colors
 - (UIColor *)highlightColor {
-    // TODO: richtige Farbe!!
     return  [UIColor colorWithRed:123.0/255.0 green:181.0/255.0 blue:218.0/255.0 alpha:1.0];
 }
 
 - (UIColor *)shadowColor {
-    return [UIColor whiteColor] /*[UIColor colorWithWhite:0.9f alpha:1.0f]*/;
+    return [UIColor colorWithWhite:0.9f alpha:1.0f];
+}
+
+- (UIColor *)lightShadowColor {
+    return [UIColor whiteColor];
 }
 
 - (UIColor *)tableSectionHeaderTextColor {

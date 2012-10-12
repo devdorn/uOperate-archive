@@ -14,6 +14,7 @@
 
 - (UIColor *)highlightColor;
 - (UIColor *)shadowColor;
+- (UIColor *)lightShadowColor;
 
 - (UIColor *)tableSectionHeaderTextColor;
 - (UIColor *)tableFooterTextColor;
