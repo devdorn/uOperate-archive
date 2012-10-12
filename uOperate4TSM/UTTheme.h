@@ -56,6 +56,7 @@
 - (UIColor *)textColorForProcessLogHeadline;
 - (UIColor *)textColorForProcessLog;
 - (UIColor *)backgroundColorForProcessLogContent;
+- (UIColor *)backgroundColorForSimpleCell;
 
 - (UIFont *)toolBarFont;
 

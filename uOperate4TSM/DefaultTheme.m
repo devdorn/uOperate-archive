@@ -139,7 +139,7 @@
     return  [UIColor blackColor];
 }
 
-- (UIColor *)backgroundColorForActionParameterCell {
+- (UIColor *)backgroundColorForSimpleCell {
     return [UIColor colorWithHex:0x626969];
 }
 
@@ -375,7 +375,7 @@
     UIView *bgView = [[UIView alloc] initWithFrame:CGRectNull];
     bgView.layer.borderColor = [self cellBorderColor].CGColor;
     bgView.layer.borderWidth = 0.5f;
-    bgView.backgroundColor = [self backgroundColorForActionParameterCell];
+    bgView.backgroundColor = [self backgroundColorForSimpleCell];
     return bgView;
 }
 
@@ -384,6 +384,9 @@
 }
 
 - (UIView *)accessoryViewCheckMarkSmall {
+    // OK, this is weired! There is a Bug in the IOS6 Simulator.
+    // The images are interchanged ^^
+    // Just ignore the simulator an play it on the real device ;)
     return [[UIImageView alloc]initWithImage:[UIImage imageNamed:[self stateAwareImageName:@"checkmark_small" forState:UIControlStateNormal]] highlightedImage:[UIImage imageNamed:[self stateAwareImageName:@"checkmark_small" forState:UIControlStateHighlighted]]];
 }
 

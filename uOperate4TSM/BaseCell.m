@@ -14,7 +14,7 @@
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
-        UIView *bgView = [[UTThemeManager sharedTheme]simpleCellBackgroundView];
+        UIView *bgView = [[UTThemeManager sharedTheme] simpleCellBackgroundView];
         self.backgroundView = bgView;
         self.backgroundColor = [UIColor clearColor];
         
@@ -26,7 +26,7 @@
     return self;
 }
 
--(void)setAccessoryType:(UITableViewCellAccessoryType)accessoryType {
+- (void)setAccessoryType:(UITableViewCellAccessoryType)accessoryType {
     switch (accessoryType) {
         case UITableViewCellAccessoryCheckmark:{
             self.accessoryView = [[UTThemeManager sharedTheme]accessoryViewCheckMarkSmall];
@@ -45,12 +45,16 @@
 }
 
 - (void)setSelectedStyle:(id)selected {
-    if (self.selected) {
-        self.backgroundColor = [[UTThemeManager sharedTheme]selectedCellBackgroundColor];
+    if ([selected boolValue]) {
+        self.backgroundView.backgroundColor = [[UTThemeManager sharedTheme] selectedCellBackgroundColor];
         self.accessoryType = UITableViewCellAccessoryCheckmark;
+        self.textLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
+        self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
     } else {
-        self.backgroundColor = [[UTThemeManager sharedTheme]cellBackgroundColor];
+        self.backgroundView.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForSimpleCell];
         self.accessoryType = UITableViewCellAccessoryNone;
+        self.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+        self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
     }
 }
 
