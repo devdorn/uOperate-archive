@@ -7,18 +7,14 @@
 //
 
 #import "OperationItemActionsLogCell.h"
-
 #import "UIView+Size.h"
 
 #define MARGIN 10.0f
-
-//#define ActionsLogCellHeight 110.0
 
 @implementation OperationItemActionsLogCell
 
 -(void)awakeFromNib {
     [super awakeFromNib];   
-    [self.activityIndicatorView stopAnimating];
     // Only Libraries use reply
     self.replyButton.hidden = YES;
     self.replyButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.replyButton.titleLabel.text"];
@@ -26,6 +22,7 @@
     
     self.backgroundView = [[UTThemeManager sharedTheme] styledCellBackgroundView];
     self.backgroundColor = [[UTThemeManager sharedTheme] cellBackgroundColor];
+    self.accessoryType = UITableViewCellAccessoryNone;
     
     self.headlineLabel.textColor = [[UTThemeManager sharedTheme] textColorForProcessLogHeadline];
     self.contentTextView.textColor = [[UTThemeManager sharedTheme] textColorForProcessLog];
@@ -35,8 +32,10 @@
     [[UTThemeManager sharedTheme]setColorsForButtonStates:self.replyButton];
     
     [self.cancelButton setTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"OperationItemActionsLogCell"] forState:UIControlStateNormal];
-
+    
     [self.replyButton setTitle:[Common localizedString:@"Reply" withLocalisationPrefix:@"OperationItemActionsLogCell"] forState:UIControlStateNormal];
+    
+    _deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
 }
 
 - (id)initWithCoder:(NSCoder *)coder {
@@ -49,18 +48,18 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     
-    UIImageView *deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
-    deviderImageView.right = self.width - MARGIN - self.statusImageView.width - MARGIN;
-    deviderImageView.height = self.height;
+    _deviderImageView.right = self.contentView.width - MARGIN - self.statusImageView.width - MARGIN;
+    _deviderImageView.height = self.height;
     
-    [self.contentView addSubview:deviderImageView];
-    self.cancelButton.right = deviderImageView.left - MARGIN;
+    [self.contentView addSubview:_deviderImageView];
+    
+    self.cancelButton.right = _deviderImageView.left - MARGIN;
     self.replyButton.right = self.cancelButton.right;
     
     self.contentTextView.right = self.cancelButton.left - MARGIN;
     self.contentTextView.width = self.contentTextView.right - MARGIN;
 
-    self.headlineLabel.right = deviderImageView.left - MARGIN;
+    self.headlineLabel.right = _deviderImageView.left - MARGIN;
     self.headlineLabel.width = self.headlineLabel.right - MARGIN;
 }
 
@@ -86,6 +85,14 @@
 }
 
 - (void)dealloc {
+    [self.activityIndicatorView stopAnimating];
+    self.headlineLabel = nil;
+    self.contentTextView = nil;
+    self.activityIndicatorView = nil;
+    self.replyButton = nil;
+    self.cancelButton = nil;
+    self.statusImageView = nil;
+
     self.delegate = nil;
 }
 @end

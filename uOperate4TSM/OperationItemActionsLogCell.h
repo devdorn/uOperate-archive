@@ -19,7 +19,8 @@
 @end
 
 @interface OperationItemActionsLogCell : UITableViewCell {
-    NSIndexPath *_indexPath;    
+    NSIndexPath *_indexPath;
+    UIImageView *_deviderImageView;
 }
 
 @property (nonatomic, weak) id<OperationItemActionsLogCellDelegate> delegate;
@@ -30,7 +31,6 @@
 @property (weak, nonatomic) IBOutlet UIButton *replyButton;
 @property (weak, nonatomic) IBOutlet UIButton *cancelButton;
 @property (weak, nonatomic) IBOutlet UIImageView *statusImageView;
-
 
 - (IBAction)cancel:(id)sender;
 - (IBAction)reply:(id)sender;
