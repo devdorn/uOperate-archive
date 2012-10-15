@@ -12,14 +12,6 @@
 
 @implementation BaseFormFieldCell
 
-- (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
-    self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
-    if (self) {
-        self.textField.delegate = self;
-    }
-    return self;
-}
-
 - (NSString *)value {
     return self.textField.text;
 }
@@ -104,6 +96,8 @@
 
 - (void)layoutSubviews {
     [super layoutSubviews];
+    
+    self.textField.delegate = self;
     
     CGSize labelSize = [_label sizeThatFits:CGSizeZero];
 	labelSize.width = MIN(labelSize.width, _label.bounds.size.width);

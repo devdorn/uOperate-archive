@@ -45,6 +45,8 @@
     //
     UISearchBar *searchbarAppearance = [UISearchBar appearance];
     searchbarAppearance.tintColor = [theme baseTintColor];
+    UITextField *textFieldSearchBarDependendAppearance = [UITextField appearanceWhenContainedIn:[UISearchBar class], nil];
+    textFieldSearchBarDependendAppearance.backgroundColor = [UIColor clearColor];
     
     //
     // BarButton
@@ -224,8 +226,8 @@
     //
     // Textfield
     //
-    // attention, searhcbar has a textfiled to and is tinted, so be careful, when changing the containment here
-    UITextField *textFieldAppearance = [UITextField appearanceWhenContainedIn:[UITableViewCell class], nil];
+    // attention, searchbar has a textfiled to and is tinted, so be careful, when changing the containment here
+    UITextField *textFieldAppearance = [UITextField appearance];
     textFieldAppearance.backgroundColor = [theme textFieldBackgroundColor];
     textFieldAppearance.textColor = [theme textFieldTextColor];
 }

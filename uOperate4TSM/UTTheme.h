@@ -64,6 +64,9 @@
 - (UIColor *)textColorForInformationSection;
 - (UIColor *)textColorForRefreshLabel;
 
+- (UIColor *)backgroundColorForVolRangeView;
+- (UIColor *)textColorForVolRangeView;
+
 - (UIFont *)toolBarFont;
 
 - (UIFont *)fontOfSize:(CGFloat)size;

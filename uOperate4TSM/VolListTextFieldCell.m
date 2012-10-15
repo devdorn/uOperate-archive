@@ -9,7 +9,6 @@
 #import "VolListTextFieldCell.h"
 
 @implementation VolListTextFieldCell
-@synthesize formatDescription;
 
 - (void)setRawValue:(NSString *)rawValue {
     // VOLList VOLList=11,22,33,....
@@ -38,6 +37,7 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.formatDescription.text = [Common localizedStringWithLocalisationPrefix:@"VolListTextFieldCell.formatDescription.text"];
+    self.formatDescription.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
 }
 
 @end

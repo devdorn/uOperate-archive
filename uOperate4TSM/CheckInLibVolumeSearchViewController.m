@@ -12,6 +12,7 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterComplexValue.h"
 #import "Library.h"
+#import "BaseCell.h"
 
 #define kYes @"Yes"
 #define kNo @"No"
@@ -94,10 +95,10 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     NSString *identifier = @"cell";
-    UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
+    BaseCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
     
     if (!cell) {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
     }
     
     OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];

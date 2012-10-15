@@ -7,6 +7,7 @@
 //
 
 #import "SettingsListViewController.h"
+#import "BaseCell.h"
 
 @implementation SettingsListViewController
 
@@ -76,10 +77,10 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"DummyCell"];
+    BaseCell *cell = [tableView dequeueReusableCellWithIdentifier:@"DummyCell"];
     
     if (!cell) {
-        cell = [[UITableViewCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"DummyCell"];
+        cell = [[BaseCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"DummyCell"];
         [cell setAccessoryType:UITableViewCellAccessoryDisclosureIndicator];
     }
 

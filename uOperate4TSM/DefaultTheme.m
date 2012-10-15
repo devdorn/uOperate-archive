@@ -175,6 +175,14 @@
     return [UIColor whiteColor];
 }
 
+- (UIColor *)backgroundColorForVolRangeView {
+    return [UIColor colorWithHex:0x626969];
+}
+
+- (UIColor *)textColorForVolRangeView {
+    return [UIColor whiteColor];
+}
+
 - (UIColor *)textColorForRefreshLabel {
     return [UIColor whiteColor];
 }
