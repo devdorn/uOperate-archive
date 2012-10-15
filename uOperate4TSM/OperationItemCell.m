@@ -155,11 +155,10 @@
     // meaning (wich one?)
     self.isCheckmarked = [selected boolValue];
 
+    UIColor *textColor;
     if (self.isCheckmarked) {
         self.backgroundColor = [[UTThemeManager sharedTheme]selectedCellBackgroundColor];
-        self.headlineLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
-        self.subline1Label.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
-        self.subline2Label.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
+        textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
         self.accessoryView.hidden = NO;
     } else {
         // we have to "restore" the calculated color
@@ -170,12 +169,14 @@
         [[UTThemeManager sharedTheme] backgroundColorForOperationItemCell];
 
         self.backgroundColor = _currentColor;
-        self.headlineLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
-        self.subline1Label.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
-        self.subline2Label.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+        textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
         self.accessoryView.hidden = YES;
     }
-    
+
+    self.headlineLabel.textColor = textColor;
+    self.subline1Label.textColor = textColor;
+    self.subline2Label.textColor = textColor;
+
     [self setSelectedStateForImages:self.isCheckmarked];
 }
 

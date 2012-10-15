@@ -60,23 +60,18 @@
 }
 
 - (void)setSelectedStyle:(id)selected {
+    UIColor *textColor;
     if ([selected boolValue]) {
         self.backgroundView.backgroundColor = [[UTThemeManager sharedTheme] selectedCellBackgroundColor];
         self.accessoryType = UITableViewCellAccessoryCheckmark;
-        self.textLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
-        self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
+        textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
     } else {
         self.backgroundView.backgroundColor = [[UTThemeManager sharedTheme] cellBackgroundColor];
         self.accessoryType = UITableViewCellAccessoryNone;
-        self.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
-        self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+        textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
     }
-}
-
-- (void)setSelected:(BOOL)selected animated:(BOOL)animated{
-    [super setSelected:selected animated:animated];
-
-    // Configure the view for the selected state
+    self.textLabel.textColor = textColor;
+    self.detailTextLabel.textColor = textColor;
 }
 
 @end

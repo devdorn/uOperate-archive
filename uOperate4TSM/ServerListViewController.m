@@ -8,7 +8,6 @@
 
 #import "ServerListViewController.h"
 #import "OperationsStore.h"
-#import "OperationItemCell.h"
 #import "Server.h"
 
 #define CellIdentifier @"OperationItemCell"
@@ -107,6 +106,15 @@
     [self endDialogWithBOOL:YES];
 }
 
+#pragma mark - OperationItemCellDelegate
+- (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell {
+    return [[self tableView] indexPathForCell:cell];
+}
+
+// we don't need this information, only for the delegate
+- (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {}
+- (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {}
+
 #pragma mark - Table view data source
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [self.sourceItems count];
@@ -117,12 +125,9 @@
     [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     [cell setHideInfoButton:YES];
     [cell setHideProcessIndicatorButton:YES];
+    cell.delegate = self;
     
     Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
-// NO STATUS IMAGE FOR SERVER SELECT LIST (ask Herbert and Dominic ;))
-//    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:server.status];
-//    [[cell rightImageView] setImage:statusImage];
-    
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
     
