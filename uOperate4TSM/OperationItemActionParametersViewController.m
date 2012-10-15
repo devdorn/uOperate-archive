@@ -21,17 +21,6 @@
 - (id)initWithOperationItemAction:(OperationItemAction *)operationItemAction {
     self = [self init];
     if (self) {
-        _cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel 
-                                                                      target:self 
-                                                                      action:@selector(cancel:)];
-        [[self navigationItem] setLeftBarButtonItem:_cancelButton animated:YES];
-        
-        _doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone 
-                                                                    target:self 
-                                                                    action:@selector(done:)];
-        [_doneButton setEnabled:NO];
-        [[self navigationItem] setRightBarButtonItem:_doneButton animated:YES];
-
         [self setOperationItemAction:operationItemAction];
         [self setTitle:[[self operationItemAction] title]];
     }
@@ -48,6 +37,17 @@
     self.tableView.backgroundView = nil;
     
     [[self contentView] addSubview:self.tableView];
+    
+    _cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
+                                                                  target:self
+                                                                  action:@selector(cancel:)];
+    [[self navigationItem] setLeftBarButtonItem:_cancelButton animated:YES];
+    
+    _doneButton = [[UIBarButtonItem alloc] initWithTitle:
+                   [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.doneButton.text"] style:UIBarButtonItemStylePlain target:self action:@selector(done:)];
+    
+    [_doneButton setEnabled:NO];
+    [[self navigationItem] setRightBarButtonItem:_doneButton animated:YES];
 }
 
 - (void)viewDidLoad {

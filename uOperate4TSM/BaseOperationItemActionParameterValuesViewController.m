@@ -17,26 +17,28 @@
     self = [super init];
     if (self) {
         _operationItemActionParameter = operationItemActionParameter;
+        self.title = self.operationItemActionParameter.name;
+
         // save value in case of "cancel"
         _previousParameterValue = [operationItemActionParameter.parameterValue copy];
-        
-        _cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel 
-                                                                      target:self 
-                                                                      action:@selector(cancel:)];
-        [[self navigationItem] setLeftBarButtonItem:_cancelButton animated:YES];
-        
-        _doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
-                                                                    target:self 
-                                                                    action:@selector(done:)];
-
-        [[self navigationItem] setRightBarButtonItem:_doneButton animated:YES];
-        _doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
-        
-        [self setTitle:[[self operationItemActionParameter] name]];
-        
     }
     return self;
 }
+
+- (void)loadView {
+    [super loadView];
+    _cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
+                                                                  target:self
+                                                                  action:@selector(cancel:)];
+    [[self navigationItem] setLeftBarButtonItem:_cancelButton animated:YES];
+    
+    _doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
+                                                                target:self
+                                                                action:@selector(done:)];
+    _doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
+    
+    [[self navigationItem] setRightBarButtonItem:_doneButton animated:YES];
+ }
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
