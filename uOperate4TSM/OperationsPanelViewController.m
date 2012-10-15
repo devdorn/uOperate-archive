@@ -95,7 +95,7 @@
         [[self navigationController] pushViewController:detailController animated:YES];
     }
     
-    [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+    [tableView deselectRowAtIndexPath:indexPath animated:NO];
 }
 
 @end

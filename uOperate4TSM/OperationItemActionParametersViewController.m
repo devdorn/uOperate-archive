@@ -216,7 +216,7 @@
     OperationItemActionParameter *param = [[self operationItemAction] operationItemActionParameterAtIndexPath:indexPath];
     
     if (param.isDisabled) {
-        [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+        [tableView deselectRowAtIndexPath:indexPath animated:NO];
         return;
     }
     
@@ -230,7 +230,7 @@
     }
 
     [[self navigationController] pushViewController:valuesController animated:YES];
-    [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+    [tableView deselectRowAtIndexPath:indexPath animated:NO];
 }
 
 - (void)viewDidUnload {

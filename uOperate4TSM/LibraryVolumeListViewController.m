@@ -498,7 +498,7 @@
         
         [self presentViewController:navigationController animated:YES completion: nil];
 
-        [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+        [tableView deselectRowAtIndexPath:indexPath animated:NO];
         return;
     }
     
@@ -507,7 +507,7 @@
         if (![self filterSummary]) {
             _allData = YES;
             [self refreshData];
-            [tableView deselectRowAtIndexPath:indexPath animated:YES];
+            [tableView deselectRowAtIndexPath:indexPath animated:NO];
         } else {
             [tableView deselectRowAtIndexPath:indexPath animated:NO];
         }

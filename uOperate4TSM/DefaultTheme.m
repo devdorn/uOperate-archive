@@ -23,6 +23,10 @@
     return [UIColor whiteColor];
 }
 
+- (UIColor *)baseTintColor {
+    return [UIColor colorWithHex:0x626969];
+}
+
 - (UIColor *)tableSectionHeaderTextColor {
     // original apple color
     //return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0f];
@@ -76,12 +80,16 @@
     return [UIColor colorWithWhite:1.0 alpha:1.0];
 }
 
-- (UIColor *)toolBarTextColor {
+- (UIColor *)textFieldTextColor {
+    return [UIColor colorWithHex:0x626969];
+}
+
+- (UIColor *)textFieldBackgroundColor {
     return [UIColor whiteColor];
 }
 
-- (UIColor *)searchBarTintColor {
-    return [UIColor colorWithHex:0x626969];
+- (UIColor *)toolBarTextColor {
+    return [UIColor whiteColor];
 }
 
 - (UIColor *)tableBackgroundColor {

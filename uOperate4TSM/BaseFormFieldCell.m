@@ -8,11 +8,14 @@
 
 #import "BaseFormFieldCell.h"
 
+#define MARGIN 10.0f;
+
 @implementation BaseFormFieldCell
 
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
+        self.textField.delegate = self;
     }
     return self;
 }
@@ -106,19 +109,14 @@
 	labelSize.width = MIN(labelSize.width, _label.bounds.size.width);
     
 	CGRect textFieldFrame = _textField.frame;
-	textFieldFrame.origin.x = _label.frame.origin.x + MAX(97, labelSize.width) + 5;
+	textFieldFrame.origin.x = _label.frame.origin.x + MAX(97, labelSize.width) + MARGIN;
 	if (!_label.text.length)
 		textFieldFrame.origin.x = _label.frame.origin.x;
+    
 	textFieldFrame.size.width = _textField.superview.frame.size.width - textFieldFrame.origin.x - _label.frame.origin.x;
 	_textField.frame = textFieldFrame;
     
-    
-    self.textField.delegate = self;
     self.textField.leftViewMode = UITextFieldViewModeAlways;
-    
-    self.textField.backgroundColor = [[UTThemeManager sharedTheme]cellBackgroundColor];
-    self.textField.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
-    
     self.label.textColor = [[UTThemeManager sharedTheme] cellLabelTextColor];
    
     // we need to know when taped outside

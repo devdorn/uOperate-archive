@@ -89,7 +89,7 @@
             [self deselectCell:[self.tableView cellForRowAtIndexPath:indexPath]];
             [self valueChanged];
         }
-        [self.tableView deselectRowAtIndexPath:indexPath animated:YES];
+        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
         return YES;
     }
 

@@ -44,7 +44,7 @@
     // Searchbar
     //
     UISearchBar *searchbarAppearance = [UISearchBar appearance];
-    searchbarAppearance.tintColor = [theme searchBarTintColor];
+    searchbarAppearance.tintColor = [theme baseTintColor];
     
     //
     // BarButton
@@ -214,25 +214,22 @@
     [segmentedNavDependendControlAppearance setDividerImage:deviderImage forLeftSegmentState:UIControlStateNormal
                       rightSegmentState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
     
-//    UITableView *tableViewAppearance = [UITableView appearance];
     
-    
+    //
     // Default Segmented Control
-//    UISegmentedControl *segmentedControlAppearance = [UISegmentedControl appearance];
-//    segmentedControlAppearance.tintColor =
+    //
+    UISegmentedControl *segmentedControlAppearance = [UISegmentedControl appearance];
+    segmentedControlAppearance.tintColor = [theme baseTintColor];
    
-    
-//    UIColor *mainColor = [theme mainColor];
-    
-    // set base tint color for all controls
-//    UIColor *baseTintColor = [theme baseTintColor];
-//    if (baseTintColor) {
-//        [navigationBarAppearance setTintColor:baseTintColor];
-//    } else if (mainColor) {
-//        // set main color for other controls
-//    }
-    
+    //
+    // Textfield
+    //
+    // attention, searhcbar has a textfiled to and is tinted, so be careful, when changing the containment here
+    UITextField *textFieldAppearance = [UITextField appearanceWhenContainedIn:[UITableViewCell class], nil];
+    textFieldAppearance.backgroundColor = [theme textFieldBackgroundColor];
+    textFieldAppearance.textColor = [theme textFieldTextColor];
 }
+
 
 //+ (void)customizeView:(UIView *)view {
 //    id <UTTheme> theme = [self sharedTheme];

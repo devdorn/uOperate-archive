@@ -15,6 +15,7 @@
 - (UIColor *)highlightColor;
 - (UIColor *)shadowColor;
 - (UIColor *)lightShadowColor;
+- (UIColor *)baseTintColor;
 
 - (UIColor *)tableSectionHeaderTextColor;
 - (UIColor *)tableFooterTextColor;
@@ -24,15 +25,16 @@
 - (UIColor *)cellDetailLabelTextColor;
 - (UIColor *)cellLabelTextColor;
 - (UIColor *)cellBackgroundColor;
-- (UIColor *)alternateCellBackgroundColor;
+- (UIColor *)textFieldTextColor;
+- (UIColor *)textFieldBackgroundColor;
 
+- (UIColor *)alternateCellBackgroundColor;
 - (UIColor *)cellBorderColor;
 
 - (UIColor *)groupedCellBackgroundColor;
 - (UIColor *)groupedCellAlternateBackgroundColor;
 
 - (UIColor *)toolBarTextColor;
-- (UIColor *)searchBarTintColor;
 
 - (UIColor *)validationValidColor;
 - (UIColor *)validationWarningColor;

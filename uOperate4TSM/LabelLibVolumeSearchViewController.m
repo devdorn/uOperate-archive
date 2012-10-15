@@ -198,7 +198,7 @@
         [self selectCellAtIndexPath:indexPath];
         [self setCurrentValueWithPossibleValue:possibleValue];
         
-        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        [tableView deselectRowAtIndexPath:indexPath animated:NO];
     } else {
         [super tableView:tableView didSelectRowAtIndexPath:indexPath];
     }

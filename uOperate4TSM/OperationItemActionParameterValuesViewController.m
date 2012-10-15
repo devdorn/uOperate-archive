@@ -321,7 +321,7 @@
         OperationItemActionParameter *param = [self.operationItemActionParameter operationItemActionParameterWithValue:(OperationItemActionParameter *) currentItem];
         
         if (!param || param.isDisabled) {
-            [tableView deselectRowAtIndexPath:indexPath animated:YES]; 
+            [tableView deselectRowAtIndexPath:indexPath animated:NO];
             return;
         }
         
@@ -336,7 +336,7 @@
         
         valuesController.delegate = self;
         [[self navigationController] pushViewController:valuesController animated:YES];
-        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        [tableView deselectRowAtIndexPath:indexPath animated:NO];
         
         return;
     }
@@ -352,7 +352,7 @@
     
     // custom cell!
     if (paramValue.customCellName.length) {
-        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        [tableView deselectRowAtIndexPath:indexPath animated:NO];
         return;
     }
     
@@ -371,7 +371,7 @@
         [self valueChanged];
     }
 
-    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    [tableView deselectRowAtIndexPath:indexPath animated:NO];
 }
 
 @end
