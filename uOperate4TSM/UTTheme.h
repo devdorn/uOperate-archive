@@ -127,8 +127,6 @@
 + (id <UTTheme>)sharedTheme;
 
 + (void)customizeAppAppearance;
-//+ (void)customizeView:(UIView *)view;
-//+ (void)customizeTableView:(UITableView *)tableView;
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel;
 + (UIView *)tableView:(UITableView *)tableView viewForFooterWithText:(NSString *)footerText;
 + (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView;
