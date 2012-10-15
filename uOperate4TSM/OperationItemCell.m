@@ -17,21 +17,36 @@
     [super awakeFromNib];
     _defaultLabelWidth = self.headlineLabel.frame.size.width;
 
-    self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
-    self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
-    
-    self.backgroundView = [[UTThemeManager sharedTheme]styledCellBackgroundView];
-    
-    self.accessoryView = [[UTThemeManager sharedTheme]accessoryViewCheckMarkBig];
-    self.accessoryView.hidden = YES;
-    
     [[UTThemeManager sharedTheme]setImagesForProcessLogButton:self.processInfoButton];
     [[UTThemeManager sharedTheme]setImagesForInfoButton:self.infoButton];
+}
+
+- (void)setSimpleCellStyle:(BOOL)simpleCellStyle {
+    if (simpleCellStyle) {
+        self.accessoryView = [[UTThemeManager sharedTheme]accessoryViewCheckMarkSmall];
+        
+        self.backgroundView = [[UTThemeManager sharedTheme] simpleCellBackgroundView];
+        self.backgroundColor = [UIColor clearColor];
+        
+    } else {
+        self.accessoryView = [[UTThemeManager sharedTheme]accessoryViewCheckMarkBig];
+        self.backgroundView = [[UTThemeManager sharedTheme]styledCellBackgroundView];
+    }
+
+    self.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+    self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellDetailLabelTextColor];
+
+    self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
+    self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
+
+    self.accessoryView.hidden = YES;
+    _simpleCellStyle = simpleCellStyle;
 }
 
 - (id)initWithCoder:(NSCoder *)coder {
     self = [super initWithCoder:coder];
     if (self) {
+        self.simpleCellStyle = NO;
     }
     return self;
 }
@@ -41,7 +56,6 @@
     [super layoutSubviews];
 
     if (self.isSimpleStyle) {
-        self.backgroundView = nil;
         self.hideProcessIndicatorButton = YES;
     } else {
         // we need the checkmark / content stay positioned. Without the change of the width, the images would look "unsettled"
@@ -69,7 +83,6 @@
         }
     
         self.processInfoButton.right = processInfoButtonRight;
-        
     }
 }
 
@@ -145,34 +158,48 @@
 - (BOOL)isCheckmarked {
     return (self.tag == 815);
 }
+
 - (void)setIsCheckmarked:(BOOL)check {
     self.tag = ((check) ? 815 : 0);
 }
 
 - (void)setSelectedStyle:(id)selected {
-//    XLog(@"selected = %@", [Common localizedBoolean:selected]);
     // workarround to mark the cell as "selected" beacuse the selected property in iOS has a different
     // meaning (wich one?)
     self.isCheckmarked = [selected boolValue];
 
     UIColor *textColor;
+    UIColor *backgroundColor;
     if (self.isCheckmarked) {
-        self.backgroundColor = [[UTThemeManager sharedTheme]selectedCellBackgroundColor];
+        backgroundColor = [[UTThemeManager sharedTheme]selectedCellBackgroundColor];
         textColor = [[UTThemeManager sharedTheme]selectedCellLabelTextColor];
         self.accessoryView.hidden = NO;
     } else {
         // we have to "restore" the calculated color
         // we can't save this anywhere because of the reusable cell stuff...
-        _currentColor = (self.indexPath.row % 2 == 0) ?
-        [[UTThemeManager sharedTheme] alternateBackgroundColorForOperationItemCell]
-        :
-        [[UTThemeManager sharedTheme] backgroundColorForOperationItemCell];
+        if (self.simpleCellStyle) {
+// In case, we decide, alternating colors!            
+//            backgroundColor = (self.indexPath.row % 2 == 0) ?
+//            [[UTThemeManager sharedTheme] alternateCellBackgroundColor]
+//            :
+//            [[UTThemeManager sharedTheme] cellBackgroundColor];
+            backgroundColor = [[UTThemeManager sharedTheme] cellBackgroundColor];
+        } else {
+            backgroundColor = (self.indexPath.row % 2 == 0) ?
+            [[UTThemeManager sharedTheme] alternateBackgroundColorForOperationItemCell]
+            :
+            [[UTThemeManager sharedTheme] backgroundColorForOperationItemCell];
+        }
 
-        self.backgroundColor = _currentColor;
         textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
         self.accessoryView.hidden = YES;
     }
 
+    if (self.simpleCellStyle) {
+        self.backgroundView.backgroundColor = backgroundColor;
+    } else {
+        self.backgroundColor = backgroundColor;
+    }
     self.headlineLabel.textColor = textColor;
     self.subline1Label.textColor = textColor;
     self.subline2Label.textColor = textColor;

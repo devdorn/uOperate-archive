@@ -20,7 +20,6 @@
 @interface OperationItemCell : UITableViewCell {
     CGFloat _defaultLabelWidth;
     NSIndexPath *_indexPath;
-    UIColor *_currentColor;
 }
 
 @property (weak, nonatomic) id controller;

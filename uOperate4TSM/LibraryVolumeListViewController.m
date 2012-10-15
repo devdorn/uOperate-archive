@@ -36,6 +36,7 @@
         self.selectionMode = LibraryVolumesSelectionModeNone;
         self.tableView.allowsSelection = NO;
 
+
         // we need to re-init navigation bar, because of selectionMode dependencys
         [self initNavigationBar];
     }
@@ -318,11 +319,35 @@
 
 #pragma mark - TableView
 
+//- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
+//    if (indexPath.section == 1 && (indexPath.row % 2 != 0)) {
+//        [cell setBackgroundColor:[[UTThemeManager sharedTheme]alternateCellBackgroundColor]];
+//    } else {
+//        [cell setBackgroundColor:[[UTThemeManager sharedTheme]cellBackgroundColor]];
+//    }
+//    
+//}
+
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.section == 1 && (indexPath.row % 2 != 0)) {
-        [cell setBackgroundColor:[[UTThemeManager sharedTheme]groupedCellAlternateBackgroundColor]];
-    } else {
-        [cell setBackgroundColor:[[UTThemeManager sharedTheme]groupedCellBackgroundColor]];
+    // no background changes for "selected" cells
+    // unfortunately the "selected" property has a different meaning in iOS, so we had to workarround this :(
+    if (indexPath.section == 1) {
+        if (cell.tag == 815) {
+            [cell.backgroundView setBackgroundColor:[[UTThemeManager sharedTheme] selectedCellBackgroundColor]];
+            return;
+        }
+    
+        if (self.noResults) {
+            [cell setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
+        } else {
+
+// In case, we decide, alternating colors!
+//            if (indexPath.row % 2 == 0) {
+//                [cell.backgroundView setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
+//            } else {
+//                [cell.backgroundView setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
+//            }
+        }
     }
 }
 
@@ -444,10 +469,9 @@
 
         cell.textLabel.text = @"Filter";
         cell.detailTextLabel.text = ([self filterSummary]) ?: NOTSET_STRING;
-        cell.backgroundColor = [UIColor redColor];
         return cell;
     }
-    
+
     if (self.hasNoResults) {
         BaseCell *cell = self.emptyResultCell;
         
