@@ -48,6 +48,7 @@
     searchbarAppearance.tintColor = [theme baseTintColor];
     UITextField *textFieldSearchBarDependendAppearance = [UITextField appearanceWhenContainedIn:[UISearchBar class], nil];
     textFieldSearchBarDependendAppearance.backgroundColor = [UIColor clearColor];
+    textFieldSearchBarDependendAppearance.borderStyle = UITextBorderStyleNone;
     
     //
     // BarButton
@@ -223,6 +224,7 @@
     UITextField *textFieldAppearance = [UITextField appearance];
     textFieldAppearance.backgroundColor = [theme textFieldBackgroundColor];
     textFieldAppearance.textColor = [theme textFieldTextColor];
+    textFieldAppearance.borderStyle = UITextBorderStyleLine;
 }
 
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel  {

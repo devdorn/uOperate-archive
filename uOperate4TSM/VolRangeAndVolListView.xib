@@ -151,6 +151,7 @@
 						<string key="NSFrame">{{284, 77}, {29, 31}}</string>
 						<reference key="NSSuperview" ref="127700770"/>
 						<reference key="NSWindow"/>
+						<reference key="NSNextKeyView"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>

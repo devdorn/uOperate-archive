@@ -257,9 +257,8 @@
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    return [self.sectionHeaders objectForKey:[NSNumber numberWithInt:section]];
+    return (self.hasNoResults) ? nil :  [self.sectionHeaders objectForKey:[NSNumber numberWithInt:section]];
 }
-
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     return [self titleForSectionHeader];
