@@ -187,43 +187,35 @@
     //
     // Segmented Control
     //
-    UISegmentedControl *segmentedNavDependendControlAppearance = [UISegmentedControl appearanceWhenContainedIn:[UINavigationBar class], nil];
+    UISegmentedControl *segmentedControlAppearance = [UISegmentedControl appearance];
     
-    [segmentedNavDependendControlAppearance setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateNormal barMetrics:UIBarMetricsDefault] forState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
+    [segmentedControlAppearance setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateNormal barMetrics:UIBarMetricsDefault] forState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
     
-    [segmentedNavDependendControlAppearance setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateSelected barMetrics:UIBarMetricsDefault] forState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
+    [segmentedControlAppearance setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateSelected barMetrics:UIBarMetricsDefault] forState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
 
-    [segmentedNavDependendControlAppearance setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault] forState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault];
+    [segmentedControlAppearance setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault] forState:UIControlStateHighlighted barMetrics:UIBarMetricsDefault];
 
-    [segmentedNavDependendControlAppearance setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateDisabled barMetrics:UIBarMetricsDefault] forState:UIControlStateDisabled barMetrics:UIBarMetricsDefault];
+    [segmentedControlAppearance setBackgroundImage:[theme barButtonBackgroundForState:UIControlStateDisabled barMetrics:UIBarMetricsDefault] forState:UIControlStateDisabled barMetrics:UIBarMetricsDefault];
 
     // Segmented Control Textsettings
-    
-    [segmentedNavDependendControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateNormal] forState:UIControlStateNormal];
-    [segmentedNavDependendControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateSelected] forState:UIControlStateSelected];
-    [segmentedNavDependendControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateHighlighted] forState:UIControlStateHighlighted];
-    [segmentedNavDependendControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateHighlighted] forState:UIControlStateDisabled];
+    [segmentedControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateNormal] forState:UIControlStateNormal];
+    [segmentedControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateSelected] forState:UIControlStateSelected];
+    [segmentedControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateHighlighted] forState:UIControlStateHighlighted];
+    [segmentedControlAppearance setTitleTextAttributes:[theme barButtonTitleTextAttributesForState:UIControlStateHighlighted] forState:UIControlStateDisabled];
     
     // Image between two unselected segments.
     UIImage *deviderImage = [theme segmentedControlDividerImageForLeftSegmentState:UIControlStateNormal rightSegmentState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
-    [segmentedNavDependendControlAppearance setDividerImage:deviderImage forLeftSegmentState:UIControlStateNormal
+    [segmentedControlAppearance setDividerImage:deviderImage forLeftSegmentState:UIControlStateNormal
                       rightSegmentState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
     // Image between segment selected on the left and unselected on the right.
     deviderImage = [theme segmentedControlDividerImageForLeftSegmentState:UIControlStateSelected rightSegmentState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
-    [segmentedNavDependendControlAppearance setDividerImage:deviderImage forLeftSegmentState:UIControlStateSelected
+    [segmentedControlAppearance setDividerImage:deviderImage forLeftSegmentState:UIControlStateSelected
                       rightSegmentState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
     // Image between segment selected on the right and unselected on the right.
     deviderImage = [theme segmentedControlDividerImageForLeftSegmentState:UIControlStateNormal rightSegmentState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
-    [segmentedNavDependendControlAppearance setDividerImage:deviderImage forLeftSegmentState:UIControlStateNormal
+    [segmentedControlAppearance setDividerImage:deviderImage forLeftSegmentState:UIControlStateNormal
                       rightSegmentState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
     
-    
-    //
-    // Default Segmented Control
-    //
-    UISegmentedControl *segmentedControlAppearance = [UISegmentedControl appearance];
-    segmentedControlAppearance.tintColor = [theme baseTintColor];
-   
     //
     // Textfield
     //

@@ -15,6 +15,7 @@
 #import "ListFilterProperty.h"
 #import "SettingsStoreUserDefaults.h"
 #import "BaseCell.h"
+#import "DefaultButton.h"
 
 #define kEmptyResult @"EmptyResult"
 
@@ -34,8 +35,6 @@
         [[self sortView] setSortItems:self.sortItems];
         
         self.selectionMode = LibraryVolumesSelectionModeNone;
-        self.tableView.allowsSelection = NO;
-
 
         // we need to re-init navigation bar, because of selectionMode dependencys
         [self initNavigationBar];
@@ -193,8 +192,16 @@
     return _filteredLibVolList;
 }
 
+
 - (void)updateStatusBarItemStatistic {
-    NSString *message = [NSString stringWithFormat:@"%d/%d", self.sourceItems.count, self.selectedItems.count];
+    NSString *message;;
+    
+    if (self.selectionMode == LibraryVolumesSelectionModeNone) {
+        message = [NSString stringWithFormat:@"%d", self.sourceItems.count];
+    } else {
+        message = [NSString stringWithFormat:@"%d/%d", self.sourceItems.count, self.selectedItems.count];
+    }
+
     if ([self filterSummary]) {
         message = [message stringByAppendingFormat:@" Filter: %@", [self filterSummary]];
     }
@@ -369,7 +376,7 @@
     if (section == 1) {
         headerView = [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
         
-        UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
+        DefaultButton *button = [DefaultButton buttonWithType:UIButtonTypeCustom];
         
         SEL selector = nil;
         

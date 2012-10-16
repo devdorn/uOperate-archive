@@ -11,6 +11,7 @@
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
 #import "BaseCell.h"
+#import "UIView+Size.h"
 
 #define kYes @"Yes"
 #define kBulk @"Bulk"
@@ -49,17 +50,21 @@
     }
     
     UIFont *labelFont = [[UTThemeManager sharedTheme]fontOfSize:14.0f];
-    UILabel *footerLabel = [[UILabel alloc] initWithFrame:CGRectMake(leftMargin, 0, _footerView.frame.size.width - 2 * leftMargin, 50.0f)];
+    CGFloat labelWidth = _footerView.frame.size.width - 2 * leftMargin;
+    UILabel *footerLabel =[[UILabel alloc] initWithFrame:CGRectMake(leftMargin, 0, labelWidth, CGFLOAT_MIN)];
+
+    footerLabel.text = footerTitelText;
+    footerLabel.font = labelFont;
     footerLabel.backgroundColor = [UIColor clearColor];
+    footerLabel.textColor = [[UTThemeManager sharedTheme]tableFooterTextColor];
+    footerLabel.textAlignment = UITextAlignmentCenter;
     footerLabel.numberOfLines = 0;
     footerLabel.lineBreakMode = UILineBreakModeWordWrap;
-    footerLabel.font = labelFont;
-    footerLabel.text = footerTitelText;
-    footerLabel.textAlignment = UITextAlignmentCenter;
-    footerLabel.textColor = [[UTThemeManager sharedTheme]tableFooterTextColor];
-    footerLabel.shadowColor = [[UTThemeManager sharedTheme] shadowColor];
-    footerLabel.shadowOffset = [[UTThemeManager sharedTheme] shadowOffset];
+
     [footerLabel sizeToFit];
+    
+    // re-set the width
+    footerLabel.width = labelWidth;
     
     [_footerView addSubview:footerLabel];
     
