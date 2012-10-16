@@ -12,7 +12,7 @@
 
 #pragma mark - colors
 - (UIColor *)highlightColor {
-    return [UIColor colorWithHex:0x7BB5DA];
+    return [UIColor colorWithHex:0x51B7DB];
 }
 
 - (UIColor *)shadowColor {
