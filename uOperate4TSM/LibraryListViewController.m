@@ -48,6 +48,7 @@
 #pragma mark - SortViewDelegate
 
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
+    [super sortView:sortView didSelectSortItemAtIndex:index withDirection:sortDirection];
     KeyLabelValue *item = [self.sortItems objectAtIndex:index];
     if (item) {
         [[self sourceItems] sortUsingDescriptors:[Library sortDescriptorsForKey:[item key] sortDirection:sortDirection]];

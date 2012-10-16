@@ -238,17 +238,17 @@
     }
     if (_sortView.isHidden) {
         [_sortView setHidden:NO animated:YES];
-        // scrolls back to the top
-        if (self.tableView.contentOffset.y > 0.0f) {
-            [self.tableView scrollRectToVisible:CGRectMake(0, 0, 1, 1) animated:YES];
-        }
     } else {
         [_sortView setHidden:YES animated:YES];
     }
 }
 
 - (void)updateStatusBarItemStatistic {
-    [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]]];
+    if (self.tableView.allowsSelection) {
+        [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]]];
+    } else {
+        [self setToolbarMessage:[NSString stringWithFormat:@"%d", [[self sourceItems] count]]];
+    }
 }
 
 - (void)setToolbarMessage:(NSString *)message {
@@ -547,7 +547,12 @@
 
 #pragma mark - SortViewDelegate
 
-- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{}
+- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection {
+    // scrolls back to the top
+    if (self.tableView.contentOffset.y > 0.0f) {
+        [self.tableView scrollRectToVisible:CGRectMake(0, 0, 1, 1) animated:YES];
+    }
+}
 
 - (NSString *)keyPrefixForSavedSortParameters {
     [NSException raise:@"Unimplemented"

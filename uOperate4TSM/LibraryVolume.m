@@ -44,7 +44,7 @@
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc] initWithKey:@"volumeName" andLabel:@"Volume Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"status" andLabel:@"Staus"],
+                              [[KeyLabelValue alloc] initWithKey:@"status" andLabel:@"Status"],
                               [[KeyLabelValue alloc] initWithKey:@"owner" andLabel:@"Owner"],
                               [[KeyLabelValue alloc] initWithKey:@"homeElement" andLabel:@"Home Element"],
                               [[KeyLabelValue alloc] initWithKey:@"lastUse" andLabel:@"Last Use"],

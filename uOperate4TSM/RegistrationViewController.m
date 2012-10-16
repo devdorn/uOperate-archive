@@ -48,7 +48,7 @@
     
     if (self.isReceiving) {
         if (_isRegistrationProcess) {
-            [self stopFinalizingRegistrationProcessWithStaus:@"Cancelled"];
+            [self stopFinalizingRegistrationProcessWithStatus:@"Cancelled"];
         } else {
             [self stopReceiveWithStatus:@"Cancelled"];
         }
@@ -225,7 +225,7 @@
     }
 }
 
-- (void)stopFinalizingRegistrationProcessWithStaus:(NSString *)statusString {
+- (void)stopFinalizingRegistrationProcessWithStatus:(NSString *)statusString {
     if (self.connection != nil) {
         [self.connection cancel];
         self.connection = nil;
@@ -256,10 +256,10 @@
         
         if (_isRegistrationProcess) {
             if (mimeType == nil) {
-                [self stopFinalizingRegistrationProcessWithStaus:@"No Content-Type!"];
+                [self stopFinalizingRegistrationProcessWithStatus:@"No Content-Type!"];
                 // TODO Check, if mimetype is JSON! This schould be an error code or error message from the server!!
             } else if (![mimeType isEqualToString:@"application/json"]) {
-                [self stopFinalizingRegistrationProcessWithStaus:[NSString stringWithFormat:@"Unsupported Content-Type (%@)", mimeType]];
+                [self stopFinalizingRegistrationProcessWithStatus:[NSString stringWithFormat:@"Unsupported Content-Type (%@)", mimeType]];
             } else {
                 [self updateStatus:@"Response OK."];
                 _registrationUrl = [self.response.allHeaderFields objectForKey:@"Location"];
@@ -295,7 +295,7 @@
     NSString *message = [NSString stringWithFormat:@"Succeeded! Received %d bytes of data",[_receivedData length]];
     XLog(@" %@", message);
     if (_isRegistrationProcess) {
-        [self stopFinalizingRegistrationProcessWithStaus:nil];
+        [self stopFinalizingRegistrationProcessWithStatus:nil];
     } else {
         [self stopReceiveWithStatus:nil];
     }
@@ -308,7 +308,7 @@
                         [[error userInfo] objectForKey:NSURLErrorFailingURLStringErrorKey]];
     XLog(@"%@", message);
     if (_isRegistrationProcess) {
-        [self stopFinalizingRegistrationProcessWithStaus:message];
+        [self stopFinalizingRegistrationProcessWithStatus:message];
     } else {
         [self stopReceiveWithStatus:message];
     }
@@ -317,7 +317,7 @@
 
 #if TARGET_IPHONE_SIMULATOR
 //############# ONLY IN XCODE SIMULATOR! ##############
-// We want to check Servertrust be OS! But we could not import cvertificates in Simulator
+// We want to check Servertrust by OS! But we could not import certificates in Simulator
 - (void)connection:(NSURLConnection *) connection didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge {
     XLog(@"Authentication challenge with host: %@", challenge.protectionSpace.host);
     if([challenge previousFailureCount] == 0) {
