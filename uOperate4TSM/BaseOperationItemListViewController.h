@@ -25,6 +25,7 @@
     UIView *_headerView;
     UILabel *_lastRefreshLabel;
     UIActionSheet *_actionSheet;
+    BOOL _userRefresh;
 }
 
 @property (nonatomic, strong) UITableView *tableView;

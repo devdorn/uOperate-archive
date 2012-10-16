@@ -188,7 +188,8 @@
 }
 
 - (void)refreshData:(id)sender {
-    [self setSourceItems:[self fetchOperationItems]];    
+    [self setSourceItems:[self fetchOperationItems]];
+    _userRefresh = [sender isEqual:self.refreshButton];
     
     if (self.sourceItems.count == 0) {
         [self enableAllButtons:NO];
@@ -200,7 +201,7 @@
         }
         
         // only delete selected items if refresh button was tapped
-        if ([sender isEqual:self.refreshButton]) {
+        if (_userRefresh) {
             [self.selectedItems removeAllObjects];
         }
         if (self.selectedItems.count == 0) {
@@ -548,10 +549,13 @@
 #pragma mark - SortViewDelegate
 
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection {
-    // scrolls back to the top
-    if (self.tableView.contentOffset.y > 0.0f) {
-        [self.tableView scrollRectToVisible:CGRectMake(0, 0, 1, 1) animated:YES];
+    // scrolls back to the top only, when not refreshed!
+    if (!_userRefresh) {
+        if (self.tableView.contentOffset.y > 0.0f) {
+            [self.tableView scrollRectToVisible:CGRectMake(0, 0, 1, 1) animated:YES];
+        }
     }
+    _userRefresh = NO;
 }
 
 - (NSString *)keyPrefixForSavedSortParameters {
