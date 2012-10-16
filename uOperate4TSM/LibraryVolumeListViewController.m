@@ -319,16 +319,6 @@
 }
 
 #pragma mark - TableView
-
-//- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
-//    if (indexPath.section == 1 && (indexPath.row % 2 != 0)) {
-//        [cell setBackgroundColor:[[UTThemeManager sharedTheme]alternateCellBackgroundColor]];
-//    } else {
-//        [cell setBackgroundColor:[[UTThemeManager sharedTheme]cellBackgroundColor]];
-//    }
-//    
-//}
-
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     // no background changes for "selected" cells
     // unfortunately the "selected" property has a different meaning in iOS, so we had to workarround this :(
@@ -379,36 +369,25 @@
     if (section == 1) {
         headerView = [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
         
-        UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-        button.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
+        UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
         
         SEL selector = nil;
         
-        // TODO: use icons instead of text!
-        
-        NSString *deselectText = @"deselect all";
-        NSString *selectText = @"select all";
-        
         // only in "multi-select" mode VOLList we could "select all"
         BOOL multiSelectionEnabled = (self.selectionMode == LibraryVolumesSelectionModeVOLList) && (self.sourceItems.count > 0);
-
-//        XLog(@"multiSelectionEnabled = %@", [Common localizedBoolean:multiSelectionEnabled]);
-//        XLog(@"self.sourceItems.count = %d", self.sourceItems.count);
         
         // attention: we could (in this case) have selected items AND no sourceItems (because of per-selection mode!),
         // so we have to check both cases
         BOOL canDeselect = multiSelectionEnabled && self.selectedItems.count;
         BOOL canSelect = multiSelectionEnabled && !self.selectedItems.count;
         
-//        XLog(@"canDeselect = %@, canSelect = %@", [Common localizedBoolean:canDeselect], [Common localizedBoolean:canSelect]);
-        
         // select / deselect all
         if (canSelect) {
             selector = @selector(selectAll:);
-            [button setTitle:selectText forState:UIControlStateNormal];
+            [[UTThemeManager sharedTheme]setImagesForSelectAllButton:button];
         } else  if (canDeselect) {
             selector = @selector(deselectAll:);
-            [button setTitle:deselectText forState:UIControlStateNormal];
+            [[UTThemeManager sharedTheme]setImagesForDeselectAllButton:button];
         }
 
         if (selector) {

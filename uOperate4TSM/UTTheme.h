@@ -93,6 +93,9 @@
 - (UIImage *)settingsBarButtonImageForState:(UIControlState)state;
 - (UIImage *)processLogButtonImageForState:(UIControlState)state;
 - (UIImage *)infoButtonImageForState:(UIControlState)state;
+- (UIImage *)selectAllButtonImageForState:(UIControlState)state;
+- (UIImage *)deselectAllButtonImageForState:(UIControlState)state;
+
 - (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
                                            rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics;
 
@@ -121,6 +124,8 @@
 
 - (UIButton *)setImagesForProcessLogButton:(UIButton *)button;
 - (UIButton *)setImagesForInfoButton:(UIButton *)button;
+- (UIButton *)setImagesForSelectAllButton:(UIButton *)button;
+- (UIButton *)setImagesForDeselectAllButton:(UIButton *)button;
 - (UIButton *)setColorsForButtonStates:(UIButton *)button; 
 
 @end

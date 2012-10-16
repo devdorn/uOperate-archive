@@ -302,6 +302,14 @@
      return [UIImage imageNamed:[self stateAwareImageName:@"info_btn" forState:state]];
 }
 
+- (UIImage *)selectAllButtonImageForState:(UIControlState)state {
+    return [UIImage imageNamed:[self stateAwareImageName:@"selectall_btn" forState:state]];
+}
+
+- (UIImage *)deselectAllButtonImageForState:(UIControlState)state {
+    return [UIImage imageNamed:[self stateAwareImageName:@"deselectall_btn" forState:state]];
+}
+
 - (UIImage *)tableBackground {
     return nil;
 }
@@ -595,6 +603,38 @@
     [button setImage:image forState:UIControlStateHighlighted];
     
     image = [self infoButtonImageForState:UIControlStateDisabled];
+    [button setImage:image forState:UIControlStateDisabled];
+    
+    return button;
+}
+
+- (UIButton *)setImagesForSelectAllButton:(UIButton *)button {
+    UIImage *image = [self selectAllButtonImageForState:UIControlStateNormal];
+    [button setImage:image forState:UIControlStateNormal];
+    
+    image = [self selectAllButtonImageForState:UIControlStateSelected];
+    [button setImage:image forState:UIControlStateSelected];
+    
+    image = [self selectAllButtonImageForState:UIControlStateHighlighted];
+    [button setImage:image forState:UIControlStateHighlighted];
+    
+    image = [self selectAllButtonImageForState:UIControlStateDisabled];
+    [button setImage:image forState:UIControlStateDisabled];
+    
+    return button;
+}
+
+- (UIButton *)setImagesForDeselectAllButton:(UIButton *)button {
+    UIImage *image = [self deselectAllButtonImageForState:UIControlStateNormal];
+    [button setImage:image forState:UIControlStateNormal];
+    
+    image = [self deselectAllButtonImageForState:UIControlStateSelected];
+    [button setImage:image forState:UIControlStateSelected];
+    
+    image = [self deselectAllButtonImageForState:UIControlStateHighlighted];
+    [button setImage:image forState:UIControlStateHighlighted];
+    
+    image = [self deselectAllButtonImageForState:UIControlStateDisabled];
     [button setImage:image forState:UIControlStateDisabled];
     
     return button;
