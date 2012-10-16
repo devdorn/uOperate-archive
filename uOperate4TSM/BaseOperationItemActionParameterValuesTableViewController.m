@@ -42,6 +42,20 @@
     [[self contentView] addSubview:self.tableView];
 }
 
+- (NSMutableDictionary *)sectionFooters {
+    if (!_sectionFooters) {
+        _sectionFooters = [[NSMutableDictionary alloc] init];
+    }
+    return _sectionFooters;
+}
+
+- (NSMutableDictionary *)sectionHeaders {
+    if (!_sectionHeaders) {
+        _sectionHeaders = [[NSMutableDictionary alloc] init];
+    }
+    return _sectionHeaders;
+}
+
 #pragma mark - TableViewHelper
 
 - (void)setCellValueForTableViewCell:(UITableViewCell *)cell withOpertionItemActionParameterValue:(OperationItemActionParameterValue *)possibleValue forParameterType:(NSString *)parameterType{
@@ -233,16 +247,35 @@
 
 #pragma mark - TableView Delegates
 
-- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    return [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+    UIView *view = [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
+    if (view) {
+        [self.sectionHeaders setObject:view forKey:[NSNumber numberWithInt:section]];
+        return view.frame.size.height;
+    }
+    return UITableViewAutomaticDimension;
 }
+
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    return [self.sectionHeaders objectForKey:[NSNumber numberWithInt:section]];
+}
+
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     return [self titleForSectionHeader];
 }
 
+- (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
+    UIView *view = [UTThemeManager tableView:self.tableView viewForFooterWithText:[self tableView:tableView titleForFooterInSection:section]];
+    if (view) {
+        [self.sectionFooters setObject:view forKey:[NSNumber numberWithInt:section]];
+        return view.frame.size.height;
+    }
+    return UITableViewAutomaticDimension;
+}
+
 - (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
-    return [UTThemeManager tableView:self.tableView viewForFooterWithText:[self tableView:tableView titleForFooterInSection:section]];
+    return [self.sectionFooters objectForKey:[NSNumber numberWithInt:section]];
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {

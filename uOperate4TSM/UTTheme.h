@@ -137,7 +137,6 @@
 + (void)customizeAppAppearance;
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel;
 + (UIView *)tableView:(UITableView *)tableView viewForFooterWithText:(NSString *)footerText;
-+ (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView;
 + (UIBarButtonItem *)UIBarButtonItemWithImage:(UIImage *)image forState:(UIControlState)state target:(id)target action:(SEL)selector;
 + (UIBarButtonItem *)UIBarButtonItemWithImage:(UIImage *)image forState:(UIControlState)state target:(id)target action:(SEL)selector frame:(CGRect)frame;
 + (UIButton *)barButtonWithImage:(UIImage *)image forState:(UIControlState)state target:(id)target action:(SEL)selector frame:(CGRect)frame;

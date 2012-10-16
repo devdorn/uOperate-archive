@@ -11,6 +11,7 @@
 #import "ServerMenuListViewController.h"
 #import "SortView.h"
 #import "ButtonTableViewController.h"
+#import "UIView+Size.h"
 
 @implementation UTThemeManager
 
@@ -239,7 +240,7 @@
     }
     
 	id <UTTheme> theme = [self sharedTheme];
-    UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.frame.size.width, 40.0f)];
+    UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.frame.size.width, CGFLOAT_MIN)];
 
     CGFloat leftLabelmargin = 20.0f;
     if (Common.isIPad) {
@@ -261,6 +262,9 @@
     label.tag = 150471;
     
 	[headerView addSubview:label];
+    // some little height adjustments
+    headerView.height = label.height + 10.0f;
+
 	return headerView;
 }
 
@@ -271,7 +275,7 @@
     }
     
     id <UTTheme> theme = [self sharedTheme];
-    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(DEFAULT_MARGIN_TOP, 0, tableView.frame.size.width, DEFAULT_MARGIN_TOP + DEFAULT_MARGIN_BOTTOM)];
+    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(DEFAULT_MARGIN_TOP, 0, tableView.frame.size.width, CGFLOAT_MIN)];
     
     CGFloat leftLabelmargin = 20.0f;
     if (Common.isIPad) {
@@ -279,8 +283,9 @@
     }
     
     UIFont *labelFont = [[UTThemeManager sharedTheme]fontOfSize:14.0f];
+    CGFloat labelWidth = footerView.frame.size.width - 2 * leftLabelmargin;
     
-	UILabel *label =[[UILabel alloc] initWithFrame:CGRectMake(leftLabelmargin, 0, footerView.frame.size.width - 2 * leftLabelmargin, 50.0f)];
+	UILabel *label =[[UILabel alloc] initWithFrame:CGRectMake(leftLabelmargin, 0, labelWidth, CGFLOAT_MIN)];
 	label.text = footerText;
 	label.font = labelFont;
 	label.backgroundColor = [UIColor clearColor];
@@ -288,16 +293,17 @@
     label.textAlignment = UITextAlignmentCenter;
     label.numberOfLines = 0;
     label.lineBreakMode = UILineBreakModeWordWrap;
+    // adjust the size (we need only the right height)
     [label sizeToFit];
     
     [footerView addSubview:label];
-	return footerView;
-}
 
-+ (UIView *)backgroundViewForGroupedTableView:(UITableView *)tableView  {
-    UIView *backgroundView = [[UIView alloc] initWithFrame:tableView.frame];
-    backgroundView.backgroundColor = [UIColor whiteColor];
-	return backgroundView;
+    // re-set the width
+    label.width = labelWidth;
+    // adjust the height of the view, so that the label fit
+    footerView.height =  label.height;
+    
+	return footerView;
 }
 
 + (UIButton *)barButtonWithTitle:(NSString *)title forState:(UIControlState)state target:(id)target action:(SEL)selector frame:(CGRect)frame {

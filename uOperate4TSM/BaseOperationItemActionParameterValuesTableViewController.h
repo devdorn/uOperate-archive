@@ -18,6 +18,9 @@
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) NSMutableArray *sectionAwareActionParameterValues;
 @property (nonatomic, getter = hasNoResults) BOOL noResults;
+@property (nonatomic, strong) NSMutableDictionary *sectionHeaders;
+@property (nonatomic, strong) NSMutableDictionary *sectionFooters;
+
 
 - (void)setSelectedItem:(OperationItemActionParameterValue *)selectedItem; 
 - (OperationItemActionParameterValue *)selectedItem;

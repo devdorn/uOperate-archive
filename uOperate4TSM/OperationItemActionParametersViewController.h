@@ -30,7 +30,8 @@ didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, weak) id<OperationItemActionParametersViewControllerDelegate> delegate;
 @property (nonatomic, strong) OperationItemAction *operationItemAction;
-
+@property (nonatomic, strong) NSMutableDictionary *sectionHeaders;
+@property (nonatomic, strong) NSMutableDictionary *sectionFooters;
 
 + (UITableViewCell *)tableView:(UITableView *)tableView cellForOperationItemActionParameter:(OperationItemActionParameter *) parameter andIndexPath:(NSIndexPath *)indexPath;
 
