@@ -77,8 +77,10 @@
     CGFloat _top = 0.0;
     CGFloat _coordinate = 0.0;
     CGAffineTransform _rotation = CGAffineTransformIdentity;
-    CGFloat _border = 3.0f;
-    
+    BOOL noRetina = (self.layer.contentsScale == 1.0);
+    // don't ask. At this point we have an image wich otherwise will not work on non-retina
+    CGFloat _border = (noRetina) ? 3.8f : 3.0f;
+
     switch (self.arrowDirection) {
         case UIPopoverArrowDirectionUp:
             _top += ARROW_HEIGHT;
@@ -98,7 +100,7 @@
             _left += ARROW_HEIGHT;
             _width -= ARROW_HEIGHT;
             _coordinate = ((self.frame.size.height / 2) + self.arrowOffset) - (ARROW_HEIGHT/2);
-            // don't ask about the 1.0 here. It's the best looking version on iPad retina..
+            // don't ask about the 1.0 here. It's the best looking version on iPad...
             _arrowView.frame = CGRectMake(1.0, _coordinate, ARROW_BASE, ARROW_HEIGHT);
             _rotation = CGAffineTransformMakeRotation( -M_PI_2 );
             break;

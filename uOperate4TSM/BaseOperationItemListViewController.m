@@ -748,16 +748,25 @@
     }
     
     // header view used to display last refresh date
-    _headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 11.0f)];
+    
+// SMALL VERSION DOSN'T WOK ON NON RETINA (TO SMALL)
+//    _headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 11.0f)];
+//    _lastRefreshLabel = [[UILabel alloc] initWithFrame:CGRectMake(_headerView.frame.origin.x,
+//                                                                  _headerView.frame.origin.y + 1.5,
+//                                                                  _headerView.frame.size.width - 10.0f,
+//                                                                  8.0f)];
+    
+    _headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 15.0f)];
     _lastRefreshLabel = [[UILabel alloc] initWithFrame:CGRectMake(_headerView.frame.origin.x,
-                                                                  _headerView.frame.origin.y + 1.5,
+                                                                  _headerView.frame.origin.y + 3.0,
                                                                   _headerView.frame.size.width - 10.0f,
-                                                                  8.0f)];
+                                                                  10.0f)];
+    
     _lastRefreshLabel.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
     _lastRefreshLabel.backgroundColor = [UIColor clearColor];
     _lastRefreshLabel.textAlignment = UITextAlignmentRight;
     _lastRefreshLabel.textColor = [[UTThemeManager sharedTheme] textColorForRefreshLabel];
-    _lastRefreshLabel.font = [[UTThemeManager sharedTheme]fontOfSize:8.0f];
+    _lastRefreshLabel.font = [[UTThemeManager sharedTheme]fontOfSize:10.0f];
     [_headerView addSubview:_lastRefreshLabel];
     
     self.tableView.tableHeaderView = _headerView;
