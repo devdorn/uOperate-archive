@@ -33,7 +33,4 @@
 - (void)cancel:(id)sender;
 - (void)done:(id)sender;
 
-- (void)keyboardWillShow:(NSNotification *)notification;
-- (void)keyboardWillHide:(NSNotification *)notification;
-
 @end

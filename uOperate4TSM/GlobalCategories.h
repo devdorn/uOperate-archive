@@ -45,3 +45,7 @@ typedef void (^CancelBlock)();
 @property (nonatomic, copy) CancelBlock cancelBlock;
 
 @end
+
+@interface UIView (FindFirstResponder)
+- (UIView *)findFirstResponder;
+@end

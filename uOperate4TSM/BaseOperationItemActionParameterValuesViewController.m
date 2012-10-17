@@ -46,12 +46,12 @@
 
     // register for keyboard notifications
     [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(keyboardWillShow:)
+                                             selector:@selector(resizeViewForKeyboard:)
                                                  name:UIKeyboardWillShowNotification
                                                object:nil];
     
     [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(keyboardWillHide:)
+                                             selector:@selector(resizeViewForKeyboard:)
                                                  name:UIKeyboardWillHideNotification
                                                object:nil];
 }
@@ -64,35 +64,18 @@
 - (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
     
-    // unregister for keyboard notifications while not visible.
-    [[NSNotificationCenter defaultCenter] removeObserver:self
-                                                    name:UIKeyboardWillShowNotification
-                                                  object:nil];
-    
-    [[NSNotificationCenter defaultCenter] removeObserver:self
-                                                    name:UIKeyboardWillHideNotification
-                                                  object:nil];
+    // unregister  notifications while not visible.
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 
-- (void)keyboardWillShow:(NSNotification *)notification {
-    // TODO: implement
-//    CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
-//    CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
-//    
-//    XLog(@"frameBegin = %@", NSStringFromCGRect(frameBegin));
-//    XLog(@"frameEnd = %@", NSStringFromCGRect(frameEnd)); 
+#pragma mark - Keyboard Notification methods
+
+- (void)resizeViewForKeyboard:(NSNotification *)notification {
+    [Common resizeScrollView:self.contentView forKeyboardNotification:notification];
 }
 
-- (void)keyboardWillHide:(NSNotification *)notification {
-    // TODO: implement
-//    CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
-//    CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
-//    
-//    XLog(@"frameBegin = %@", NSStringFromCGRect(frameBegin));
-//    XLog(@"frameEnd = %@", NSStringFromCGRect(frameEnd));
-}
-
+#pragma -
 - (void)valueChanged {
     // if we have a value and subparameters with required (and therefore default) values we have to add/remove these parameters
     for (OperationItemActionParameterValue *val in self.operationItemActionParameter.visiblePossibleValues) {

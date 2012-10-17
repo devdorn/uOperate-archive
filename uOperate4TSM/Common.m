@@ -287,8 +287,7 @@
 }
 
 
-+ (NSURL *)smartURLForString:(NSString *)str
-{
++ (NSURL *)smartURLForString:(NSString *)str{
     NSURL *     result;
     NSString *  trimmedStr;
     NSRange     schemeMarkerRange;
@@ -325,6 +324,89 @@
     
     return result;
 }
+
++ (void)resizeScrollView:(UIScrollView *)view forKeyboardNotification:(NSNotification *)notification {
+    // still under development!!
+    return;
+    // TODO: calculate popop Dialog!! ON iPad the scrollheight is too height!
+    // TODO: it seems, that the view does not scroll to the start positionen, after keyboard hide. Check this!
+    
+    CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];
+    CGRect frameEnd = [[[notification userInfo] objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
+
+    XLog(@"frameBegin = %@", NSStringFromCGRect(frameBegin));
+    XLog(@"frameEnd = %@", NSStringFromCGRect(frameEnd));
+
+    NSTimeInterval animationDuration;
+    UIViewAnimationCurve animationCurve;
+
+    NSDictionary *userInfo = [notification userInfo];
+    [[userInfo objectForKey:UIKeyboardAnimationCurveUserInfoKey] getValue:&animationCurve];
+    [[userInfo objectForKey:UIKeyboardAnimationDurationUserInfoKey] getValue:&animationDuration];
+    
+    CGRect keyboardEndFrame = [[userInfo objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
+    
+    CGFloat heightForViewShift = keyboardEndFrame.size.height;
+
+    UIInterfaceOrientation orientation = [[UIDevice currentDevice] orientation];
+
+    if (UIInterfaceOrientationIsLandscape(orientation)) {
+        heightForViewShift = keyboardEndFrame.size.width;
+    }
+    
+    XLog(@"keyboardEndFrame.size.height=%f, heightForViewShift=%f",
+         keyboardEndFrame.size.height, heightForViewShift);
+    
+    
+    if ([[notification name] isEqualToString:UIKeyboardWillShowNotification]) {
+        [UIView beginAnimations:nil context:nil];
+        [UIView setAnimationDuration:animationDuration];
+        [UIView setAnimationCurve:animationCurve];
+        
+        UIEdgeInsets contentInsets = UIEdgeInsetsMake(0, 0, heightForViewShift, 0);
+        view.contentInset = contentInsets;
+        view.scrollIndicatorInsets = contentInsets;
+
+        CGRect nonKeyboardRect = view.frame;
+        nonKeyboardRect.size.height -= heightForViewShift;
+        XLog(@"Searching for a firstResponder not inside our nonKeyboardRect (%f, %f, %f, %f)",
+             nonKeyboardRect.origin.x, nonKeyboardRect.origin.y,
+             nonKeyboardRect.size.width, nonKeyboardRect.size.height);
+        
+        UIView *firstResponder = [view findFirstResponder];
+        if (firstResponder) {
+            CGRect firstResponderFrame = firstResponder.frame;
+            
+            XLog(@"Found firstResponder=%@ at (%f, %f, %f, %f)", firstResponder,
+                 firstResponderFrame.origin.x, firstResponderFrame.origin.y,
+                 firstResponderFrame.size.width, firstResponderFrame.size.width);
+            
+            if (![firstResponder.superview isEqual:view]) {
+                firstResponderFrame = [firstResponder.superview convertRect:firstResponderFrame toView:view];
+                XLog(@"firstResponder (%@) frame is not in tableView's coordinate system. Coverted to (%f, %f, %f, %f)",
+                     firstResponder, firstResponderFrame.origin.x, firstResponderFrame.origin.y,
+                     firstResponderFrame.size.width, firstResponderFrame.size.height);
+            }
+            
+            if (!CGRectContainsPoint(nonKeyboardRect, firstResponderFrame.origin)) {
+                XLog(@"firstResponder (%@) is underneath keyboard. Beginning scroll of tableView to show", firstResponder);
+                [view scrollRectToVisible:firstResponderFrame animated:YES];
+            }
+        }
+        [UIView commitAnimations];
+        
+    } else if ([[notification name] isEqualToString:UIKeyboardWillHideNotification]) {
+        [UIView beginAnimations:nil context:nil];
+        [UIView setAnimationDuration:animationDuration];
+        [UIView setAnimationCurve:animationCurve];
+        UIEdgeInsets contentInsets = UIEdgeInsetsZero;
+        view.contentInset = contentInsets;
+        view.scrollIndicatorInsets = contentInsets;
+        [UIView commitAnimations];
+    }
+
+}
+
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
                         CGColorRef  endColor) {

@@ -29,6 +29,36 @@
     [super viewWillAppear:animated];
     self.sectionAwareActionParameterValues = nil;
     [self.tableView reloadData];
+
+    // register for keyboard notifications
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(resizeViewForKeyboard:)
+                                                 name:UIKeyboardWillShowNotification
+                                               object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(resizeViewForKeyboard:)
+                                                 name:UIKeyboardWillHideNotification
+                                               object:nil];
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    [[self navigationController] setToolbarHidden:YES animated:YES];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    
+    // unregister  notifications while not visible.
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+
+#pragma mark - Keyboard Notification methods
+
+- (void)resizeViewForKeyboard:(NSNotification *)notification {
+    [Common resizeScrollView:self.contentView forKeyboardNotification:notification];
 }
 
 - (void)loadView {

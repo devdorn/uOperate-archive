@@ -41,6 +41,7 @@
 + (NSUInteger)maxSelectedItemsForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode;
 
 + (NSURL *)smartURLForString:(NSString *)str;
++ (void)resizeScrollView:(UIScrollView *)view forKeyboardNotification:(NSNotification *)notification;
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor);
