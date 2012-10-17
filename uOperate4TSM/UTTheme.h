@@ -43,8 +43,6 @@
 - (UIColor *)warningColor;
 - (UIColor *)errorColor;
 
-- (UIColor *)textColorForServerMenuSelected:(BOOL)selected;
-
 - (UIColor *)backgroundColorForOperationsMenuCell;
 - (UIColor *)textColorForOperationsMenuCell;
 - (UIColor *)borderColorForOperationsMenuCell;
@@ -126,7 +124,9 @@
 - (UIButton *)setImagesForInfoButton:(UIButton *)button;
 - (UIButton *)setImagesForSelectAllButton:(UIButton *)button;
 - (UIButton *)setImagesForDeselectAllButton:(UIButton *)button;
-- (UIButton *)setColorsForButtonStates:(UIButton *)button; 
+- (UIButton *)setColorsForButtonStates:(UIButton *)button;
+
+- (UILabel *)setColorsForServerMenuLabel:(UILabel *)label selected:(BOOL)selected;
 
 @end
 

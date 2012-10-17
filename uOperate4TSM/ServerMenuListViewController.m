@@ -438,6 +438,13 @@
     [self selectServerAtIndexPath:indexPath];
 }
 
+
+- (void)loadView {
+    [super loadView];
+    // we nedd this to get the same top space, as the OperationItemTables (see BaseOperationItemListViewController...)
+    self.tableView.tableHeaderView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 4.0f)];
+}
+
 #pragma mark -
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {

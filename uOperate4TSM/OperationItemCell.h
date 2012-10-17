@@ -7,7 +7,7 @@
 //
 #import <UIKit/UIKit.h>
 
-#define OperationItemCellHeight 70.0
+#define OperationItemCellHeight 73.0
 
 @protocol OperationItemCellDelegate <NSObject>
 

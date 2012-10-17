@@ -120,10 +120,6 @@
     return [UIColor greenColor];
 }
 
-- (UIColor *)textColorForServerMenuSelected:(BOOL)selected {
-    return (selected) ? [UIColor colorWithHex:0x2D3030] : [UIColor whiteColor];
-}
-
 - (UIColor *)backgroundColorForOperationsMenuCell {
     return [UIColor colorWithHex:0x656969];
 }
@@ -530,6 +526,18 @@
      setValue:shadowOffset forKey:UITextAttributeTextShadowOffset];
     
     return textAttributes;
+}
+
+- (UILabel *)setColorsForServerMenuLabel:(UILabel *)label selected:(BOOL)selected {
+    UIColor *textColor = (selected) ? [UIColor colorWithHex:0x2D3030] : [UIColor whiteColor];
+    UIColor *shadowColor = (selected) ? [UIColor whiteColor] : [UIColor colorWithHex:0x000000 alpha:0.35f];
+    CGSize shadowOffset = (selected) ? CGSizeMake(0.0f, 1.0f) : CGSizeMake(0.0f, -1.0f);
+    
+    label.textColor = textColor;
+    label.shadowColor = shadowColor;
+    label.shadowOffset = shadowOffset;
+    
+    return label;
 }
 
 #pragma mark - buttons

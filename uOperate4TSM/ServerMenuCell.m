@@ -53,12 +53,9 @@
 }
 
 - (void)setTextColorSelected:(BOOL)selected {
-    UIColor *textColor = [[UTThemeManager sharedTheme] textColorForServerMenuSelected:selected];
-    if (textColor) {
-        self.headlineLabel.textColor = textColor;
-        self.subline1Label.textColor = textColor;
-        self.subline2Label.textColor = textColor;
-    }
+    [[UTThemeManager sharedTheme]setColorsForServerMenuLabel:self.headlineLabel selected:selected];
+    [[UTThemeManager sharedTheme]setColorsForServerMenuLabel:self.subline1Label selected:selected];
+    [[UTThemeManager sharedTheme]setColorsForServerMenuLabel:self.subline2Label selected:selected];
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {
