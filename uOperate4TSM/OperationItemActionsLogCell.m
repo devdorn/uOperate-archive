@@ -56,11 +56,15 @@
     self.cancelButton.right = _deviderImageView.left - MARGIN;
     self.replyButton.right = self.cancelButton.right;
     
-    self.contentTextView.right = self.cancelButton.left - MARGIN;
-    self.contentTextView.width = self.contentTextView.right - MARGIN;
+    self.contentTextView.frame = CGRectMake(MARGIN,
+                                            self.contentTextView.frame.origin.y,
+                                            self.cancelButton.left - 2 * MARGIN,
+                                            self.contentTextView.frame.size.height);
 
-    self.headlineLabel.right = _deviderImageView.left - MARGIN;
-    self.headlineLabel.width = self.headlineLabel.right - MARGIN;
+    self.headlineLabel.frame = CGRectMake(MARGIN,
+                                            self.headlineLabel.frame.origin.y,
+                                            _deviderImageView.left - 2 * MARGIN,
+                                            self.headlineLabel.frame.size.height);
 }
 
 - (NSIndexPath *)indexPath {

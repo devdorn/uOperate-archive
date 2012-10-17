@@ -14,6 +14,7 @@
 #import "MessagesPanelViewController.h"
 #import "StatusPanelViewController.h"
 #import "SettingsListViewController.h"
+#import "BaseCell.h"
 
 @implementation PanelsMenuListViewController
 
@@ -81,10 +82,10 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"PanelCell"];
+    BaseCell *cell = [tableView dequeueReusableCellWithIdentifier:@"PanelCell"];
     
     if (!cell) {
-        cell = [[UITableViewCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"PanelCell"];
+        cell = [[BaseCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"PanelCell"];
         [cell setAccessoryType:UITableViewCellAccessoryDisclosureIndicator];
     }
     
