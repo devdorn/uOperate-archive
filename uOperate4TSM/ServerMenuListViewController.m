@@ -130,21 +130,6 @@
     [[OperationsStore sharedStore] saveServerListAsUserDefault:self.sourceItems];
 }
 
-
-#pragma mark - LogInViewControllerDelegate
-
-- (void)logInViewController:(AuthenticationViewController *)logInViewController didFinishLogin:(id)token {
-//    XLog();
-    [self dismissViewControllerAnimated:YES completion:^{
-        // TODO: do we need the token at this point? Better be only in login controller?
-        // TODO: check, if we have server configured / check anything we need to run the application
-        // TODO: better do this anywhere else. don't repeat yourself!
-
-        // we need to refresh the data without reloading all views. We want to preserve the current state!
-//        [self refreshView];
-    }];
-}
-
 #pragma mark -
 
 - (void)edit:(id)sender {
@@ -441,8 +426,11 @@
 
 - (void)loadView {
     [super loadView];
-    // we nedd this to get the same top space, as the OperationItemTables (see BaseOperationItemListViewController...)
-    self.tableView.tableHeaderView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 4.0f)];
+    // we need this to get the same top space, as the OperationItemTables (see BaseOperationItemListViewController...) on the right
+    // side of the split view
+    if (Common.isIPad) {
+        self.tableView.tableHeaderView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 4.0f)];
+    }
 }
 
 #pragma mark -

@@ -325,10 +325,12 @@
     return result;
 }
 
-+ (void)resizeScrollView:(UIScrollView *)view forKeyboardNotification:(NSNotification *)notification {
++ (void)resizeScrollView:(UIScrollView *)view onController:(UIViewController *)controller forKeyboardNotification:(NSNotification *)notification {
     // still under development!!
     return;
-    // TODO: calculate popop Dialog!! ON iPad the scrollheight is too height!
+    
+    // TODO: calculate popop Dialog!! ON iPad the scrollheight is toooo height!
+    // TODO: works not on every dialog (see label libvol search)
     // TODO: it seems, that the view does not scroll to the start positionen, after keyboard hide. Check this!
     
     CGRect frameBegin = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue];

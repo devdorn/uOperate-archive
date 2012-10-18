@@ -58,7 +58,7 @@
 #pragma mark - Keyboard Notification methods
 
 - (void)resizeViewForKeyboard:(NSNotification *)notification {
-    [Common resizeScrollView:self.contentView forKeyboardNotification:notification];
+    [Common resizeScrollView:self.contentView onController:self forKeyboardNotification:notification];
 }
 
 - (void)loadView {
