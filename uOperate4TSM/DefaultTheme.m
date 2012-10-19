@@ -306,6 +306,10 @@
     return [UIImage imageNamed:[self stateAwareImageName:@"deselectall_btn" forState:state]];
 }
 
+- (UIImage *)nextButtonImageForState:(UIControlState)state {
+    return [UIImage imageNamed:[self stateAwareImageName:@"next_btn" forState:state]];
+}
+
 - (UIImage *)tableBackground {
     return nil;
 }
@@ -643,6 +647,22 @@
     [button setImage:image forState:UIControlStateHighlighted];
     
     image = [self deselectAllButtonImageForState:UIControlStateDisabled];
+    [button setImage:image forState:UIControlStateDisabled];
+    
+    return button;
+}
+
+- (UIButton *)setImagesForNextButton:(UIButton *)button {
+    UIImage *image = [self nextButtonImageForState:UIControlStateNormal];
+    [button setImage:image forState:UIControlStateNormal];
+    
+    image = [self nextButtonImageForState:UIControlStateSelected];
+    [button setImage:image forState:UIControlStateSelected];
+    
+    image = [self nextButtonImageForState:UIControlStateHighlighted];
+    [button setImage:image forState:UIControlStateHighlighted];
+    
+    image = [self nextButtonImageForState:UIControlStateDisabled];
     [button setImage:image forState:UIControlStateDisabled];
     
     return button;

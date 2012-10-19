@@ -155,10 +155,6 @@
 
     if (Common.isIPad) {
         ButtonTableViewController *viewController = [[ButtonTableViewController alloc] initWithButtonTextList:buttonTitles];
-        // TODO: calculate height of buttons!
-        CGFloat height = (buttonTitles.count * viewController.cellHeight) + 35.0f; //margin?
-        
-        viewController.view.frame = CGRectMake(0, 0, 300.0f, height);
         viewController.title = title;
         viewController.onDidClickedButton = ^(ButtonTableViewController *buttonController, NSInteger buttonIndex) {
             self.currenItemIndex = buttonIndex;
@@ -190,7 +186,6 @@
         
         // dynamic build of buttons
         // Btw: cancel is only shown on iPhone. This is by design!
-        
         int maxCount = buttonTitles.count;
         for (int i = 0; i < maxCount; i++) {
             NSString *buttonTitle = [buttonTitles objectAtIndex:i];

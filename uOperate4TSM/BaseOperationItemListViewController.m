@@ -467,9 +467,6 @@
 
     if (Common.isIPad) {
         ButtonTableViewController *controller = [[ButtonTableViewController alloc] initWithButtonTextList:actionTitles];
-        CGFloat height = (actionTitles.count * controller.cellHeight) + 35.0f;
-
-        controller.view.frame = CGRectMake(0, 0, 300.0f, height);
         controller.title = title;
         controller.onDidClickedButton = ^(ButtonTableViewController *buttonController, NSInteger buttonIndex) {
             [self handleActionWithIndex:buttonIndex];

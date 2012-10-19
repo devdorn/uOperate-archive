@@ -93,6 +93,7 @@
 - (UIImage *)infoButtonImageForState:(UIControlState)state;
 - (UIImage *)selectAllButtonImageForState:(UIControlState)state;
 - (UIImage *)deselectAllButtonImageForState:(UIControlState)state;
+- (UIImage *)nextButtonImageForState:(UIControlState)state;
 
 - (UIImage *)segmentedControlDividerImageForLeftSegmentState:(UIControlState)leftState
                                            rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics;
@@ -124,6 +125,8 @@
 - (UIButton *)setImagesForInfoButton:(UIButton *)button;
 - (UIButton *)setImagesForSelectAllButton:(UIButton *)button;
 - (UIButton *)setImagesForDeselectAllButton:(UIButton *)button;
+- (UIButton *)setImagesForNextButton:(UIButton *)button;
+
 - (UIButton *)setColorsForButtonStates:(UIButton *)button;
 
 - (UILabel *)setColorsForServerMenuLabel:(UILabel *)label selected:(BOOL)selected;

@@ -303,10 +303,9 @@
    [self setVolumeSelectionModeDependendText];
  
     // set styles
-
+    [[UTThemeManager sharedTheme]setImagesForNextButton:self.volumesListButton];
+    
     self.titleLabel.font = [[UTThemeManager sharedTheme] boldFontOfSize: 17.0f];
-//    self.titleLabel.shadowColor =  [[UTThemeManager sharedTheme] shadowColor];
-//    self.titleLabel.shadowOffset = [[UTThemeManager sharedTheme] shadowOffset];
     self.titleLabel.backgroundColor = [UIColor clearColor];
     self.titleLabel.textColor = [[UTThemeManager sharedTheme] tableSectionHeaderTextColor];
     

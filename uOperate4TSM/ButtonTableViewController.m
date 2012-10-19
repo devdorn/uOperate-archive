@@ -9,6 +9,8 @@
 #import "ButtonTableViewController.h"
 #import "UIView+Positioning.h"
 
+#define MAGIC_MARGIN 37.0f
+
 @implementation ButtonTableViewController
 
 - (id)initWithStyle:(UITableViewStyle)style {
@@ -23,6 +25,8 @@
         self.tableView.rowHeight = self.cellHeight;
         self.tableView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColorButtonTable];
         self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+        CGFloat height = (self.buttonTextList.count * self.cellHeight) + MAGIC_MARGIN;
+        self.view.frame = CGRectMake(0, 0, 300.0f, height);
     }
     return self;
 }
@@ -30,6 +34,7 @@
 - (CGFloat)cellHeight {
     return 50.0f;
 }
+
 
 #pragma mark - Table view data source
 

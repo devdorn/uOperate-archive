@@ -157,7 +157,6 @@
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 						<int key="IBUIContentHorizontalAlignment">0</int>
 						<int key="IBUIContentVerticalAlignment">0</int>
-						<int key="IBUIButtonType">2</int>
 						<object class="NSColor" key="IBUIHighlightedTitleColor">
 							<int key="NSColorSpace">3</int>
 							<bytes key="NSWhite">MQA</bytes>
@@ -358,6 +357,7 @@
 				<integer value="2" key="6.IUISegmentedControlInspectorSelectedSegmentMetadataKey"/>
 				<string key="7.CustomClassName">DefaultTextField</string>
 				<string key="7.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="8.CustomClassName">DefaultButton</string>
 				<string key="8.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 			</dictionary>
 			<dictionary class="NSMutableDictionary" key="unlocalizedProperties"/>
@@ -368,6 +368,14 @@
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
+				<object class="IBPartialClassDescription">
+					<string key="className">DefaultButton</string>
+					<string key="superclassName">UIButton</string>
+					<object class="IBClassDescriptionSource" key="sourceIdentifier">
+						<string key="majorKey">IBProjectSource</string>
+						<string key="minorKey">./Classes/DefaultButton.h</string>
+					</object>
+				</object>
 				<object class="IBPartialClassDescription">
 					<string key="className">DefaultTextField</string>
 					<string key="superclassName">UITextField</string>
@@ -397,7 +405,7 @@
 						<string key="infoTextView">UITextView</string>
 						<string key="segmentedControl">UISegmentedControl</string>
 						<string key="titleLabel">UILabel</string>
-						<string key="volumesListButton">UIButton</string>
+						<string key="volumesListButton">DefaultButton</string>
 						<string key="volumesTextField">UITextField</string>
 					</dictionary>
 					<dictionary class="NSMutableDictionary" key="toOneOutletInfosByName">
@@ -415,7 +423,7 @@
 						</object>
 						<object class="IBToOneOutletInfo" key="volumesListButton">
 							<string key="name">volumesListButton</string>
-							<string key="candidateClassName">UIButton</string>
+							<string key="candidateClassName">DefaultButton</string>
 						</object>
 						<object class="IBToOneOutletInfo" key="volumesTextField">
 							<string key="name">volumesTextField</string>

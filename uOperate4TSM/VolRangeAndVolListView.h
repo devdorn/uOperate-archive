@@ -7,7 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-
+#import "DefaultButton.h"
 #define volRangeAndVolListViewHeight 187.0f
 
 @class VolRangeAndVolListView;
@@ -25,7 +25,7 @@
 @property (weak, nonatomic) IBOutlet UISegmentedControl *segmentedControl;
 @property (weak, nonatomic) IBOutlet UITextField *volumesTextField;
 @property (weak, nonatomic) IBOutlet UITextView *infoTextView;
-@property (weak, nonatomic) IBOutlet UIButton *volumesListButton;
+@property (weak, nonatomic) IBOutlet DefaultButton *volumesListButton;
 @property (nonatomic) BOOL showVolumeSelection;
 @property (nonatomic) BOOL showVolumesListButton;
 @property (nonatomic, copy) NSString *value;
