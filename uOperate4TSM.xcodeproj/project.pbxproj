@@ -133,6 +133,8 @@
 		0189D44A16314F0B00A84A2B /* next_btn_highlighted.png in Resources */ = {isa = PBXBuildFile; fileRef = 0189D44716314F0B00A84A2B /* next_btn_highlighted.png */; };
 		0189D44B16314F0B00A84A2B /* next_btn_selected.png in Resources */ = {isa = PBXBuildFile; fileRef = 0189D44816314F0B00A84A2B /* next_btn_selected.png */; };
 		0189D44C16314F0B00A84A2B /* next_btn.png in Resources */ = {isa = PBXBuildFile; fileRef = 0189D44916314F0B00A84A2B /* next_btn.png */; };
+		0189D4691631717100A84A2B /* Popup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0189D4681631717100A84A2B /* Popup.m */; };
+		0189D46C1631722E00A84A2B /* AlertView.m in Sources */ = {isa = PBXBuildFile; fileRef = 0189D46B1631722D00A84A2B /* AlertView.m */; };
 		018C424315E3D92500D620A8 /* ObjectMappings.m in Sources */ = {isa = PBXBuildFile; fileRef = 018C424215E3D92500D620A8 /* ObjectMappings.m */; };
 		01A27793159A0B8300A3E0F6 /* OperationsProcessStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */; };
 		01A27796159A0C4400A3E0F6 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27795159A0C4400A3E0F6 /* User.m */; };
@@ -539,6 +541,10 @@
 		0189D44716314F0B00A84A2B /* next_btn_highlighted.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = next_btn_highlighted.png; path = "Downsampled images/next_btn_highlighted.png"; sourceTree = "<group>"; };
 		0189D44816314F0B00A84A2B /* next_btn_selected.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = next_btn_selected.png; path = "Downsampled images/next_btn_selected.png"; sourceTree = "<group>"; };
 		0189D44916314F0B00A84A2B /* next_btn.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = next_btn.png; path = "Downsampled images/next_btn.png"; sourceTree = "<group>"; };
+		0189D4671631717100A84A2B /* Popup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Popup.h; sourceTree = "<group>"; };
+		0189D4681631717100A84A2B /* Popup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Popup.m; sourceTree = "<group>"; };
+		0189D46A1631722D00A84A2B /* AlertView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AlertView.h; sourceTree = "<group>"; };
+		0189D46B1631722D00A84A2B /* AlertView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AlertView.m; sourceTree = "<group>"; };
 		018C424115E3D92500D620A8 /* ObjectMappings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ObjectMappings.h; sourceTree = "<group>"; };
 		018C424215E3D92500D620A8 /* ObjectMappings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ObjectMappings.m; sourceTree = "<group>"; };
 		01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsProcessStore.h; sourceTree = "<group>"; };
@@ -1590,6 +1596,10 @@
 				01F89FF915F8ABCB004D7FEC /* CredentialImportViewController.xib */,
 				012AF7F61600BACD00A7D892 /* ButtonTableViewController.h */,
 				012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */,
+				0189D4671631717100A84A2B /* Popup.h */,
+				0189D4681631717100A84A2B /* Popup.m */,
+				0189D46A1631722D00A84A2B /* AlertView.h */,
+				0189D46B1631722D00A84A2B /* AlertView.m */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -2159,6 +2169,8 @@
 				01BD9C041623171400E87B04 /* BaseCell.m in Sources */,
 				013CCA74162C190500418885 /* DefaultButton.m in Sources */,
 				01AE12D8162DAC5500AA1D9B /* DefaultTextField.m in Sources */,
+				0189D4691631717100A84A2B /* Popup.m in Sources */,
+				0189D46C1631722E00A84A2B /* AlertView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

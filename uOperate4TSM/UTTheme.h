@@ -109,6 +109,8 @@
 - (UIImageView *)backgroundImageViewForServerMenu;
 - (UIImageView *)backgroundImageViewForSortView;
 - (UIImageView *)contentBackgroundView;
+- (UIImageView *)alertBackgroundImageView;
+
 - (UIView *)styledCellBackgroundView;
 - (UIView *)simpleCellBackgroundView;
 - (UIView *)accessoryViewCheckMarkBig;

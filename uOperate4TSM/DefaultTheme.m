@@ -396,6 +396,9 @@
     return [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"content_bg"]];    
 }
 
+- (UIImageView *)alertBackgroundImageView {
+   return [[UIImageView alloc] initWithImage:[[UIImage imageNamed:@"popover_border"] resizableImageWithCapInsets:UIEdgeInsetsMake(24.0f,24.0f,24.0f,24.0f)]];
+}
 - (UIView *)styledCellBackgroundView {
     UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 0.0f, 2.0f, 0.0f);
     UIImage *bgImage =  [[UIImage imageNamed:@"cell_bg_10x10"] resizableImageWithCapInsets:insets];

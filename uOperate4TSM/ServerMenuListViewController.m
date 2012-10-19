@@ -89,8 +89,38 @@
 - (void)initToolbar {
     UIBarButtonItem *settingsButton = [[UTThemeManager sharedTheme] settingsBarButtonWithTarget:self action:@selector(showSettings:)];
 
-    [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
+//    [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
+
+    // TEST!! DUMMY
+    
+    UIBarButtonItem *dummyButton = [[UIBarButtonItem alloc] initWithCustomView:
+                                    [UTThemeManager barButtonWithTitle:@"DUMMY" forState:UIControlStateNormal target:self action:@selector(alertTest:) frame:CGRectMake(0, 0, 100.0, 32.0)]
+                                    ];
+
+   [self setToolbarItems:[NSArray arrayWithObjects:settingsButton, dummyButton, nil]];
 }
+
+    // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY
+- (void)alertTest:(id)sender {
+//   UIAlertView *alert =  [UIAlertView alertViewWithTitle:@"Test" message:@"AnotherMessage" cancelButtonTitle:@"Cancel" otherButtonTitles:[NSArray arrayWithObjects:@"OK", nil] onDismiss:^(int buttonIndex) {
+//
+//       AlertView *alert = [[AlertView alloc]initWithFrame:CGRectMake(0, 0, 300, 200)];
+//       [alert show];
+//       //[self performSelector:@selector(hidePopup:) withObject:alert afterDelay:3.0];
+//    } onCancel:^{
+//        
+//    }];
+
+    AlertView *alert = [[AlertView alloc]initWithFrame:CGRectMake(0, 0, 300, 200)];
+    [alert show];
+
+}
+
+// TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY
+- (void) hidePopup:(id)sender {
+	[((AlertView *)sender) hide];
+}
+
 
 - (void)initNavigationBar {
     // Left side

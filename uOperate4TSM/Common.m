@@ -286,7 +286,6 @@
     return maxSelectedItems;
 }
 
-
 + (NSURL *)smartURLForString:(NSString *)str{
     NSURL *     result;
     NSString *  trimmedStr;
@@ -409,6 +408,32 @@
 
 }
 
+//- (void)adjustToKeyboardBounds:(CGRect)bounds {
+//    CGRect screenBounds = [[UIScreen mainScreen] bounds];
+//    CGFloat height = CGRectGetHeight(screenBounds) - CGRectGetHeight(bounds);
+//    
+//    CGRect frame = self.frame;
+//    frame.origin.y = (height - CGRectGetHeight(self.bounds)) / 2.0;
+//    
+//    if (CGRectGetMinY(frame) < 0) {
+//        NSLog(@"warning: dialog is clipped, origin negative (%f)", CGRectGetMinY(frame));
+//    }
+//    
+//    [UIView animateWithDuration:kCODialogAnimationDuration delay:0 options:UIViewAnimationOptionBeginFromCurrentState animations:^{
+//        self.frame = frame;
+//    } completion:^(BOOL finished) {
+//        // stub
+//    }];
+//}
+
+
++ (CGFloat)degreesToRadians:(CGFloat) degrees{
+    return degrees * M_PI / 180;
+}
+
++ (CGFloat)radiansToDegrees:(CGFloat) radians{
+    return radians * 180 / M_PI;
+}
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
                         CGColorRef  endColor) {

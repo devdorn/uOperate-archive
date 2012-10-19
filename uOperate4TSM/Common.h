@@ -43,6 +43,9 @@
 + (NSURL *)smartURLForString:(NSString *)str;
 + (void)resizeScrollView:(UIScrollView *)view onController:(UIViewController *)controller forKeyboardNotification:(NSNotification *)notification;
 
++ (CGFloat)degreesToRadians:(CGFloat) degrees;
++ (CGFloat)radiansToDegrees:(CGFloat) radians;
+
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor);
 @end
