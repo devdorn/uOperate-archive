@@ -44,10 +44,9 @@
     return self;
 }
 
-- (void) show {
+- (void)show {
 	[self showAnimated:YES];
 }
-
 
 - (void)showAnimated:(BOOL)animated {
 	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
@@ -66,7 +65,7 @@
 		
 		__block UIWindow *animationWindow = self.window;
 		
-		[UIView animateWithDuration:0.3f delay:0.0f options:UIViewAnimationCurveEaseIn animations:^() {
+		[UIView animateWithDuration:0.2f delay:0.0f options:UIViewAnimationCurveEaseIn animations:^() {
 			animationWindow.transform = CGAffineTransformMakeScale(1.0f, 1.0f);
 			animationWindow.alpha = 1.0f;
 		} completion:nil];
@@ -83,7 +82,7 @@
 	if (animated) {
 		__block UIWindow *animationWindow = self.window;
 		
-		[UIView animateWithDuration:0.3f delay:0.0f options:UIViewAnimationCurveEaseOut animations:^() {
+		[UIView animateWithDuration:0.2f delay:0.0f options:UIViewAnimationCurveEaseOut animations:^() {
 			animationWindow.transform = CGAffineTransformMakeScale(0.5f, 0.5f);
 			animationWindow.alpha = 0.0f;
 		} completion:^(BOOL finished) {

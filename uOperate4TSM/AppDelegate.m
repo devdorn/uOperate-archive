@@ -44,10 +44,7 @@
                                                  name:NOTIFICATION_AUTHENTICATION_NEEDED
                                                object:nil];
 
-    StartViewController *startView = [[StartViewController alloc] init];
-    startView.delegate = self;
-    self.window.rootViewController = startView;
-
+    [self initStartView];
     [self.window makeKeyAndVisible];
      
     return YES;
@@ -67,15 +64,15 @@
 }
 
 - (void)reachabilityDidChange:(NSNotification *)notification {
-    RKReachabilityObserver* observer = (RKReachabilityObserver *) [notification object];
-    RKReachabilityNetworkStatus status = [observer networkStatus];
-    if (RKReachabilityNotReachable == status) {
-        XLog(@"No network access!");
-    } else if (RKReachabilityReachableViaWiFi == status) {
-        XLog(@"Online via WiFi!");
-    } else if (RKReachabilityReachableViaWWAN == status) {
-        XLog(@"Online via Edge or 3G!");
-    }
+//    RKReachabilityObserver* observer = (RKReachabilityObserver *) [notification object];
+//    RKReachabilityNetworkStatus status = [observer networkStatus];
+//    if (RKReachabilityNotReachable == status) {
+//        XLog(@"No network access!");
+//    } else if (RKReachabilityReachableViaWiFi == status) {
+//        XLog(@"Online via WiFi!");
+//    } else if (RKReachabilityReachableViaWWAN == status) {
+//        XLog(@"Online via Edge or 3G!");
+//    }
 }
 
 - (void)globalTap:(UIGestureRecognizer *)gestureRecognizer {
@@ -104,10 +101,8 @@
             UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
             [splitViewController setViewControllers:viewControllers];
             
-            [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
             viewController = splitViewController;
         } else {
-            [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationPortrait animated:NO];
             viewController = self.masterNavigationController;
         }
         
@@ -149,7 +144,6 @@
 - (void)applicationWillEnterForeground:(UIApplication *)application {
 //     XLog();
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
-     [self initStartView];
 }
 
 - (void)applicationDidBecomeActive:(UIApplication *)application {

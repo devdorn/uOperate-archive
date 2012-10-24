@@ -298,16 +298,18 @@
 
 - (void)refreshView {
     // refresh view after get back from network call
-    if (self.sourceItems.count) {
-        self.tableView.scrollEnabled = YES;
-    } else {
-        self.tableView.scrollEnabled = NO;
-    }
-
     [self initSegmentedControl];
     [self initNavigationBar];
     
     [self setSavedServerAsSelectedItem];
+
+    if (self.sourceItems.count) {
+        self.tableView.scrollEnabled = YES;
+    } else {
+        self.tableView.scrollEnabled = NO;
+        // no server choose one!
+        [self showAddServerDialog:self];
+    }
 }
 
 - (void)showPanel:(id)sender {
