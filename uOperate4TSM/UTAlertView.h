@@ -6,15 +6,15 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "Popup.h"
+#import "UTPopup.h"
 
-typedef void (^AlertViewOkBlock)();
-typedef void (^AlertViewCancelBlock)();
+typedef void (^UTAlertViewOkBlock)();
+typedef void (^UTAlertViewCancelBlock)();
 
-@interface AlertView : Popup
+@interface UTAlertView : UTPopup
 
-@property (nonatomic, copy) AlertViewOkBlock okBlock;
-@property (nonatomic, copy) AlertViewCancelBlock cancelBlock;
+@property (nonatomic, copy) UTAlertViewOkBlock okBlock;
+@property (nonatomic, copy) UTAlertViewCancelBlock cancelBlock;
 @property(nonatomic, copy) NSString *title;
 @property(nonatomic, copy) NSString *message;
 
@@ -22,6 +22,6 @@ typedef void (^AlertViewCancelBlock)();
                             message:(NSString *)message
                   cancelButtonTitle:(NSString *)cancelButtonTitle
                   okButtonTitle:(NSString *)okButtonTitle
-                          onOk:(AlertViewOkBlock)ok
-                           onCancel:(AlertViewCancelBlock)cancel;
+                          onOk:(UTAlertViewOkBlock)ok
+                           onCancel:(UTAlertViewCancelBlock)cancel;
 @end

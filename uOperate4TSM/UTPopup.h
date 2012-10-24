@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface Popup : UIView
+@interface UTPopup : UIView
 
 @property (nonatomic, strong) UIView *backgroundView;
 

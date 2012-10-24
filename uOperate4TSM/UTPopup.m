@@ -6,16 +6,16 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "Popup.h"
+#import "UTPopup.h"
 #import <QuartzCore/QuartzCore.h>
 
-@interface Popup ()
+@interface UTPopup ()
 @property(nonatomic, strong) UIWindow *window;
 @property(nonatomic) UIDeviceOrientation currentOrientation;
 @property(nonatomic, getter = isStartOrientation) BOOL startOrientation;
 @end
 
-@implementation Popup
+@implementation UTPopup
 
 - (id)initWithFrame:(CGRect)frame {
     self = [super initWithFrame:frame];

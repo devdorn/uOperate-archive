@@ -12,7 +12,7 @@
 #import "SortView.h"
 #import "ButtonTableViewController.h"
 #import "UIView+Size.h"
-#import "AlertView.h"
+#import "UTAlertView.h"
 
 @implementation UTThemeManager
 

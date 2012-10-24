@@ -16,7 +16,7 @@
     #import "Constants.h"
     #import "GlobalCategories.h"
     #import "UTTheme.h"
-    #import "AlertView.h"
+    #import "UTAlertView.h"
 #endif
 
 #define DEBUG 1

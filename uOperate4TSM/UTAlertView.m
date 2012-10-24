@@ -6,18 +6,18 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "AlertView.h"
+#import "UTAlertView.h"
 #import "DefaultButton.h"
 #import "UIView+Size.h"
 
 #define Margin 10.0
 
-@interface AlertView()
+@interface UTAlertView()
 @property (nonatomic, copy) NSString *okButtonTitle;
 @property (nonatomic, copy) NSString *cancelButtonTitle;
 @end
 
-@implementation AlertView
+@implementation UTAlertView
 
 -(id)initWithTitle:(NSString *)title message:(NSString *)message cancelButtonTitle:(NSString *)cancelButtonTitle okButtonTitle:(NSString *)okButtonTitle onOk:(AlertViewOkBlock)ok onCancel:(AlertViewCancelBlock)cancel {
     self = [self initWithFrame:CGRectMake(0, 0, 300, 200)];
