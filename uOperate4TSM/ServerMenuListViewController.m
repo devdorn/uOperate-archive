@@ -102,18 +102,22 @@
 
     // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY
 - (void)alertTest:(id)sender {
-//   UIAlertView *alert =  [UIAlertView alertViewWithTitle:@"Test" message:@"AnotherMessage" cancelButtonTitle:@"Cancel" otherButtonTitles:[NSArray arrayWithObjects:@"OK", nil] onDismiss:^(int buttonIndex) {
-//
-//       AlertView *alert = [[AlertView alloc]initWithFrame:CGRectMake(0, 0, 300, 200)];
-//       [alert show];
-//       //[self performSelector:@selector(hidePopup:) withObject:alert afterDelay:3.0];
+//   UIAlertView *oldAlert =  [UIAlertView alertViewWithTitle:@"Test" message:@"AnotherMessage" cancelButtonTitle:@"Cancel" otherButtonTitles:[NSArray arrayWithObjects:@"OK", nil] onDismiss:^(int buttonIndex) {
 //    } onCancel:^{
 //        
 //    }];
-
-    AlertView *alert = [[AlertView alloc]initWithFrame:CGRectMake(0, 0, 300, 200)];
+//
+//    [oldAlert show];
+    
+    AlertView *alert = [[AlertView alloc] initWithTitle:@"Error" message:@"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut malesuada imperdiet mauris, quis pretium purus blandit a. Mauris ac ante vitae diam pretium fermentum. Curabitur iaculis, quam et fringilla feugiat, quam eros malesuada ipsum, in tempor libero diam et massa. Pellentesque cursus cursus nisl sed fermentum. Nam blandit, augue ut vestibulum tincidunt, diam neque molestie elit, quis hendrerit nunc odio id urna. Suspendisse at lorem et sapien consequat feugiat. Suspendisse orci massa, bibendum eget ultricies vel, porttitor quis ante. Aliquam erat volutpat. Ut in justo nisl. Pellentesque felis sapien, pulvinar ac venenatis ac, bibendum eu tellus." cancelButtonTitle:@"Abbrechen" okButtonTitle:@"Ok" onOk:^{
+            // do something
+        XLog(@"OK");
+    } onCancel:^{
+        // do something else
+        XLog(@"Cancel");
+    }];
+                        
     [alert show];
-
 }
 
 // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY

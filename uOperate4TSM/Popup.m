@@ -25,21 +25,7 @@
         [[NSNotificationCenter defaultCenter] addObserver: self selector: @selector(deviceOrientationDidChange:) name: UIDeviceOrientationDidChangeNotification object: nil];
 
         self.startOrientation = YES;
-
-        // Shadow
-        // see: http://stackoverflow.com/questions/10044227/custom-uipopoverbackgroundview-no-drop-shadow
-        
-        self.layer.shouldRasterize = YES;
-        
-        self.layer.cornerRadius = 5.0f;
-        self.layer.masksToBounds = NO;
-        self.layer.shadowColor = [UIColor whiteColor].CGColor;
-        self.layer.shadowOpacity = 0.3;
-        self.layer.shadowRadius = 60;
-        self.layer.shadowOffset = CGSizeMake(-10.0f, 10.0f);
-        
         [self setNeedsLayout];
-        
     }
     return self;
 }
@@ -82,7 +68,7 @@
 	if (animated) {
 		__block UIWindow *animationWindow = self.window;
 		
-		[UIView animateWithDuration:0.2f delay:0.0f options:UIViewAnimationCurveEaseOut animations:^() {
+		[UIView animateWithDuration:0.3f delay:0.0f options:UIViewAnimationCurveEaseOut animations:^() {
 			animationWindow.transform = CGAffineTransformMakeScale(0.5f, 0.5f);
 			animationWindow.alpha = 0.0f;
 		} completion:^(BOOL finished) {

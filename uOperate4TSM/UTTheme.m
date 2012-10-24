@@ -12,6 +12,7 @@
 #import "SortView.h"
 #import "ButtonTableViewController.h"
 #import "UIView+Size.h"
+#import "AlertView.h"
 
 @implementation UTThemeManager
 
@@ -220,11 +221,19 @@
     //
     // Textfield
     //
-    // attention, searchbar has a textfiled to and is tinted, so be careful, when changing the containment here
+    // attention, searchbar has a textfield to and is tinted. So be careful, when changing the containment here
     UITextField *textFieldAppearance = [UITextField appearance];
     textFieldAppearance.backgroundColor = [theme textFieldBackgroundColor];
     textFieldAppearance.textColor = [theme textFieldTextColor];
     textFieldAppearance.borderStyle = UITextBorderStyleLine;
+    
+    
+    //
+    // AlertView (label)
+    //
+//    UILabel *labelInAlertViewAppearance = [UILabel appearanceWhenContainedIn:[AlertView class], nil];
+//    labelInAlertViewAppearance.textColor = [theme textColorForAlertView];
+//    labelInAlertViewAppearance.backgroundColor = [UIColor clearColor];
 }
 
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel  {

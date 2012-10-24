@@ -7,6 +7,7 @@
 //
 
 #import "DefaultButton.h"
+#define MinButtonSize CGSizeMake(44.0f,44.0f)
 
 @implementation DefaultButton
 
@@ -30,10 +31,16 @@
 // this makes sure, that small buttons are still touchable by setting
 // the touchable area to 44pt each side.
 - (BOOL)pointInside:(CGPoint)point withEvent:(UIEvent *)event {
-    CGFloat widthDelta = 44.0 - self.bounds.size.width;
-    CGFloat heightDelta = 44.0 - self.bounds.size.height;
+    CGFloat widthDelta = MinButtonSize.width - self.bounds.size.width;
+    CGFloat heightDelta = MinButtonSize.height - self.bounds.size.height;
     
-    CGRect bounds = CGRectInset(self.bounds, -0.5 * widthDelta, -0.5 * heightDelta);
+    CGRect bounds;
+
+    bounds = CGRectInset(self.bounds,
+                         (self.frame.size.width >= MinButtonSize.width)?:
+                         -0.5 * widthDelta,
+                         (self.frame.size.height >= MinButtonSize.height)?:
+                         -0.5 * heightDelta);
     
     return CGRectContainsPoint(bounds, point);
 }

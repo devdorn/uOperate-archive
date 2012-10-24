@@ -64,6 +64,7 @@
 
 - (UIColor *)backgroundColorForVolRangeView;
 - (UIColor *)textColorForVolRangeView;
+- (UIColor *)textColorForAlertView;
 
 - (UIFont *)toolBarFont;
 

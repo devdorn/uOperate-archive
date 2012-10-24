@@ -183,6 +183,10 @@
     return [UIColor whiteColor];
 }
 
+- (UIColor *)textColorForAlertView {
+    return [UIColor whiteColor];
+}
+
 #pragma mark - fonts
 - (UIFont *)fontOfSize:(CGFloat)size {
     if (size == 0) {
@@ -397,7 +401,13 @@
 }
 
 - (UIImageView *)alertBackgroundImageView {
-   return [[UIImageView alloc] initWithImage:[[UIImage imageNamed:@"popover_border"] resizableImageWithCapInsets:UIEdgeInsetsMake(24.0f,24.0f,24.0f,24.0f)]];
+   UIImageView *imageView = [[UIImageView alloc] initWithImage:[[UIImage imageNamed:@"popover_border"] resizableImageWithCapInsets:UIEdgeInsetsMake(24.0f,24.0f,24.0f,24.0f)]];
+    imageView.layer.shouldRasterize = YES;
+    imageView.layer.masksToBounds = NO;
+    imageView.layer.shadowColor = [UIColor blackColor].CGColor;
+    imageView.layer.shadowOpacity = 0.8;
+    imageView.layer.shadowRadius = 60.0;
+    return imageView;
 }
 - (UIView *)styledCellBackgroundView {
     UIEdgeInsets insets = UIEdgeInsetsMake(2.0f, 0.0f, 2.0f, 0.0f);

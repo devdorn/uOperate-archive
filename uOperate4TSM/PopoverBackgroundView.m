@@ -29,14 +29,10 @@
         // see: http://stackoverflow.com/questions/10044227/custom-uipopoverbackgroundview-no-drop-shadow
         
         _borderImageView.layer.shouldRasterize = YES;
-        
-        _borderImageView.layer.cornerRadius = 5.0f;
         _borderImageView.layer.masksToBounds = NO;
         _borderImageView.layer.shadowColor = [UIColor blackColor].CGColor;
         _borderImageView.layer.shadowOpacity = 0.6;
         _borderImageView.layer.shadowRadius = 30;
-        _borderImageView.layer.shadowOffset = CGSizeMake(-10.0f, 10.0f);
-
     }
     return self;
 }
