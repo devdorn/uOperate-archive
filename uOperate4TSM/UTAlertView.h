@@ -15,8 +15,8 @@ typedef void (^UTAlertViewCancelBlock)();
 
 @property (nonatomic, copy) UTAlertViewOkBlock okBlock;
 @property (nonatomic, copy) UTAlertViewCancelBlock cancelBlock;
-@property(nonatomic, copy) NSString *title;
-@property(nonatomic, copy) NSString *message;
+@property (nonatomic, copy) NSString *title;
+@property (nonatomic, copy) NSString *message;
 
 - (id)initWithTitle:(NSString *)title
                             message:(NSString *)message
