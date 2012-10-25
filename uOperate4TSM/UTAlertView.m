@@ -86,14 +86,9 @@
     
     return (Common.isIPad)
     ?
-    (isLandscape) ? 500.0 : 600.0
+    (isLandscape) ? 400.0 : 500.0
     :
     (isLandscape) ? 200.0 : 300.0;
-}
-
-- (void)setWidth:(CGFloat)width {
-    [super setWidth:width];
-    self.height = width / ViewRation;
 }
 
 - (void)createLayout {
@@ -110,7 +105,7 @@
 - (void)createSubViews {
     CGFloat currentContentHeight = 0.0;
     
-    UILabel *titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(Margin, Margin, self.width - 2 * Margin, 0.0)];
+    UILabel *titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(Margin, Margin, self.width - 2 * Margin, 0.0f)];
     titleLabel.backgroundColor = [UIColor clearColor];
     titleLabel.textColor = [[UTThemeManager sharedTheme] textColorForAlertView];
     titleLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth;
