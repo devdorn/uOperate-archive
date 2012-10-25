@@ -58,7 +58,6 @@
 @interface ClientIdentityChallengeHandler : ChallengeHandler
 {
     ClientIdentityController *  _viewController;
-    UIAlertView *               _alertView;
     BOOL                        _didEnterIdentity;
 }
 

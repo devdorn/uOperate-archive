@@ -65,6 +65,7 @@
 - (UIColor *)backgroundColorForVolRangeView;
 - (UIColor *)textColorForVolRangeView;
 - (UIColor *)textColorForAlertView;
+- (UIColor *)backgroundColorForAlertView;
 
 - (UIFont *)toolBarFont;
 
@@ -76,7 +77,6 @@
 - (UIImage *)navigationBackgroundForBarMetrics:(UIBarMetrics)metrics;
 
 - (UIImage *)barButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
-//- (UIImage *)segmentedControlBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
 
 - (UIImage *)backBarButtonBackgroundForState:(UIControlState)state barMetrics:(UIBarMetrics)barMetrics;
 - (UIImage *)popoverButtonBackgroundForState:(UIControlState)state;

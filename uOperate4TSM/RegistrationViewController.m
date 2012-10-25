@@ -102,9 +102,7 @@
         // appropriate here (there's nowhere to put the final status in the
         // table view).
         
-        UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Get Failed" message:nil
-                                           cancelButtonTitle:@"OK" otherButtonTitles:nil
-                                                   onDismiss:^(int buttonIndex) {} onCancel:NULL];
+        UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Get Failed" message:nil onOk:^{} onCancel:^{}];
         [alert show];
     }
     [self updateStatus:statusString];
@@ -147,9 +145,7 @@
         // appropriate here (there's nowhere to put the final status in the
         // table view).
         
-        UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Get Failed" message:nil
-                                           cancelButtonTitle:@"OK" otherButtonTitles:nil
-                                                   onDismiss:^(int buttonIndex) {} onCancel:NULL];
+        UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Get Failed" message:nil onOk:^{} onCancel:^{}];
         [alert show];
     }
     [self updateStatus:statusString];
@@ -359,9 +355,7 @@
         }
         case CredentialImportStatusFailed: {
             [self updateStatus:@"Import failed"];
-            UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Import Failed" message:nil
-                                               cancelButtonTitle:@"OK" otherButtonTitles:nil
-                                                       onDismiss:^(int buttonIndex) {} onCancel:NULL];
+            UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Import Failed" message:nil onOk:^{} onCancel:^{}];
             [alert show];
             break;
         }

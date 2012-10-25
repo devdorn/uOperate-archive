@@ -11,7 +11,6 @@
 
 @interface UTPopup ()
 @property(nonatomic, strong) UIWindow *window;
-@property(nonatomic) UIDeviceOrientation currentOrientation;
 @property(nonatomic, getter = isStartOrientation) BOOL startOrientation;
 @end
 
@@ -119,7 +118,7 @@
     }
 
     // Responding only to changes in landscape or portrait
-    self.currentOrientation = orientation;
+    _currentOrientation = orientation;
     
     if (self.isStartOrientation) {
         [self rotateToInterfaceOrientation:self.currentOrientation];

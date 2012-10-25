@@ -187,6 +187,10 @@
     return [UIColor whiteColor];
 }
 
+- (UIColor *)backgroundColorForAlertView {
+    return [UIColor colorWithHex:0x454949]; //[UIColor colorWithHex:0x656969];
+}
+
 #pragma mark - fonts
 - (UIFont *)fontOfSize:(CGFloat)size {
     if (size == 0) {

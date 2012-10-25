@@ -10,11 +10,15 @@
 #import "DefaultButton.h"
 #import "UIView+Size.h"
 
-#define Margin 10.0
+#define Margin 10.0f
+#define ViewRation 1.5f
+#define With 300.0f
 
 @interface UTAlertView()
+
 @property (nonatomic, copy) NSString *okButtonTitle;
 @property (nonatomic, copy) NSString *cancelButtonTitle;
+
 @end
 
 @implementation UTAlertView
@@ -43,7 +47,7 @@
 }
 
 -(id)initWithTitle:(NSString *)title message:(NSString *)message cancelButtonTitle:(NSString *)cancelButtonTitle okButtonTitle:(NSString *)okButtonTitle onOk:(UTAlertViewOkBlock)ok onCancel:(UTAlertViewCancelBlock)cancel {
-    self = [self initWithFrame:CGRectMake(0, 0, 300, 200)];
+    self = [self initWithFrame:CGRectMake(0, 0, With, With/ViewRation)];
     if (self) {
         self.title = title;
         self.message = message;
@@ -77,17 +81,35 @@
     return self;
 }
 
-- (void)createLayout {
-    self.backgroundView = [[UTThemeManager sharedTheme] alertBackgroundImageView];
+- (CGFloat)maxHeight {
+    BOOL isLandscape = UIInterfaceOrientationIsLandscape(self.currentOrientation);
     
-    // Alternate with color and border
-    //    self.layer.borderColor = [UIColor whiteColor].CGColor;
-    //    self.layer.borderWidth = 2.0f;
-//    self.backgroundColor = [UIColor whiteColor];
+    return (Common.isIPad)
+    ?
+    (isLandscape) ? 500.0 : 600.0
+    :
+    (isLandscape) ? 200.0 : 300.0;
+}
+
+- (void)setWidth:(CGFloat)width {
+    [super setWidth:width];
+    self.height = width / ViewRation;
+}
+
+- (void)createLayout {
+    // Performance?
+    // self.backgroundView = [[UTThemeManager sharedTheme] alertBackgroundImageView];
+    
+    // color and border
+    self.layer.borderColor = [UIColor whiteColor].CGColor;
+    self.layer.borderWidth = 2.0f;
+    self.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForAlertView];
 }
 
 
 - (void)createSubViews {
+    CGFloat currentContentHeight = 0.0;
+    
     UILabel *titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(Margin, Margin, self.width - 2 * Margin, 0.0)];
     titleLabel.backgroundColor = [UIColor clearColor];
     titleLabel.textColor = [[UTThemeManager sharedTheme] textColorForAlertView];
@@ -98,11 +120,11 @@
         titleLabel.font = [[UTThemeManager sharedTheme]boldFontOfSize:20.0f];
         CGSize size = [titleLabel.text sizeWithFont:titleLabel.font
                                   constrainedToSize:CGSizeMake(titleLabel.width, 0.0f)];
-        titleLabel.height = size.height;
+        titleLabel.height = size.height + 2 * Margin;
         titleLabel.textAlignment = UITextAlignmentCenter;
+        currentContentHeight = titleLabel.height + titleLabel.frame.origin.y;
+        [self addSubview:titleLabel];
     }
-
-    [self addSubview:titleLabel];
     
     CGFloat buttonWidth = (self.width - 3 * Margin) / 2;
     
@@ -124,7 +146,7 @@
                                  buttonWidth,
                                  DEFAULT_BUTTON_HEIGHT);
     } else {
-        // rest size w/o message so we could only have a title
+        // reset size w/o message so we could only have a title
         buttonFrame = CGRectMake(Margin,
                                  titleLabel.height + 2 * Margin,
                                  buttonWidth,
@@ -134,11 +156,13 @@
 
     // OK
     DefaultButton *okButton = [[DefaultButton alloc]initWithFrame:buttonFrame];
+    okButton.autoresizingMask = UIViewAutoresizingFlexibleTopMargin;
     [[UTThemeManager sharedTheme]setColorsForButtonStates:okButton];
     if (self.okButtonTitle) {
         [okButton setTitle:self.okButtonTitle forState:UIControlStateNormal];
         [okButton addTarget:self action:@selector(ok:) forControlEvents:UIControlEventTouchUpInside];
         [self addSubview:okButton];
+
         // extend the x coordinate for the next button
         buttonFrame = CGRectMake(okButton.right + Margin,
                                  buttonFrame.origin.y,
@@ -148,6 +172,7 @@
     
     // Cancel
     DefaultButton *cancelButton = [[DefaultButton alloc] initWithFrame:buttonFrame];
+    cancelButton.autoresizingMask = UIViewAutoresizingFlexibleTopMargin;
     [[UTThemeManager sharedTheme]setColorsForButtonStates:cancelButton];
     if (self.cancelButtonTitle) {
         [cancelButton setTitle:self.cancelButtonTitle forState:UIControlStateNormal];
@@ -160,13 +185,34 @@
         UILabel *messageLabel = [[UILabel alloc] initWithFrame:CGRectMake(Margin,
                                                                           titleLabel.height + Margin,
                                                                           self.frame.size.width - 2 * Margin,
-                                                                          (cancelButton.top - titleLabel.bottom) - 2 * Margin)];
-        messageLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth;
+                                                                          (CGRectGetMinY(buttonFrame) - titleLabel.bottom) - 2 * Margin)];
+        messageLabel.font = [[UTThemeManager sharedTheme]fontOfSize:14.0f];
+        messageLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
         messageLabel.numberOfLines = 0;
         messageLabel.backgroundColor = [UIColor clearColor];
         messageLabel.textColor = [[UTThemeManager sharedTheme] textColorForAlertView];
         messageLabel.text = self.message;
         messageLabel.textAlignment = UITextAlignmentCenter;
+        
+        CGFloat buttonsSpace = buttonFrame.size.height + 2 * Margin;
+
+        CGSize messageLabelSize = [messageLabel sizeThatFits:CGSizeMake(self.width - 2 * Margin, 0)];
+        // we need to use the button frame again, since we are stretching (UIViewAutoresizingFlexibleTopMargin)
+        CGFloat virtualHeight = messageLabelSize.height + currentContentHeight + buttonsSpace;
+
+        if ((virtualHeight > self.height)) {
+            if ((virtualHeight > self.maxHeight)) {
+                // we need to use the button frame, because we are stretching (UIViewAutoresizingFlexibleTopMargin)
+                messageLabelSize.height = self.maxHeight - currentContentHeight - buttonsSpace;
+            }
+
+            messageLabel.size = messageLabelSize;
+            // we need to use the button frame, because we are stretching (UIViewAutoresizingFlexibleTopMargin)
+            currentContentHeight = messageLabel.height + messageLabel.frame.origin.y + buttonsSpace;
+            
+            self.height += (currentContentHeight - self.height);
+        }
+        
         [self addSubview:messageLabel];
     }
 }

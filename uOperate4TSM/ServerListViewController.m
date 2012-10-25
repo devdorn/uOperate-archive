@@ -39,13 +39,7 @@
              self.sourceItems = data;
             [[self tableView] reloadData];
         } else {
-            // old version just for debug!
-            UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Error" message:[error localizedDescription] cancelButtonTitle:nil
-                                               otherButtonTitles:[NSArray arrayWithObject:@"OK"] onDismiss:^(int buttonIndex) {
-                                                   // should be ok
-                                               } onCancel:^{
-                                                   
-                                               }];
+            UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Error" message:[error localizedDescription] onOk:^{} onCancel:^{}];
             [alert show];
         }
     }];

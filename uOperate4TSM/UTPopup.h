@@ -15,6 +15,7 @@ typedef void (^UTPopupAnimationBlock)(UTPopup * view);
 @property (nonatomic, strong) UIView *backgroundView;
 @property (nonatomic, copy) UTPopupAnimationBlock showAnimationBlock;
 @property (nonatomic, copy) UTPopupAnimationBlock hideAnimationBlock;
+@property (nonatomic, readonly) UIDeviceOrientation currentOrientation;
 
 - (void) show;
 - (void) showAnimated:(BOOL)animated;
