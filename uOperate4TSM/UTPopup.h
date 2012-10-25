@@ -10,12 +10,18 @@
 
 @interface UTPopup : UIView
 
+typedef void (^UTPopupAnimationBlock)(UTPopup * view);
+
 @property (nonatomic, strong) UIView *backgroundView;
+@property (nonatomic, copy) UTPopupAnimationBlock showAnimationBlock;
+@property (nonatomic, copy) UTPopupAnimationBlock hideAnimationBlock;
 
 - (void) show;
 - (void) showAnimated:(BOOL)animated;
 
 - (void) hide;
 - (void) hideAnimated:(BOOL)animated;
+
+- (void)hideWindow;
 
 @end

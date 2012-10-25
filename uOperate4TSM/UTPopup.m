@@ -25,9 +25,36 @@
         [[NSNotificationCenter defaultCenter] addObserver: self selector: @selector(deviceOrientationDidChange:) name: UIDeviceOrientationDidChangeNotification object: nil];
 
         self.startOrientation = YES;
-        [self setNeedsLayout];
+        
+        self.showAnimationBlock = ^(UTPopup *view) {
+            view.window.transform = CGAffineTransformMakeScale(0.5, 0.5);
+            view.window.alpha = 0.0f;
+            
+            __block UIWindow *animationWindow = view.window;
+            
+            [UIView animateWithDuration:0.2f delay:0.0f options:UIViewAnimationCurveEaseInOut animations:^() {
+                animationWindow.transform = CGAffineTransformMakeScale(1.0f, 1.0f);
+                animationWindow.alpha = 1.0f;
+            } completion:^(BOOL finished) {}];
+        };
+        
+        self.hideAnimationBlock = ^(UTPopup *view) {
+            __block UIWindow *animationWindow = view.window;
+            
+            [UIView animateWithDuration:0.3f delay:0.0f options:UIViewAnimationCurveEaseOut animations:^() {
+                animationWindow.transform = CGAffineTransformMakeScale(0.5f, 0.5f);
+                animationWindow.alpha = 0.0f;
+            } completion:^(BOOL finished) {
+                [view hideWindow];
+            }];
+        };
     }
     return self;
+}
+
+- (void)hideWindow {
+    self.window.hidden = YES;
+    self.window = nil;
 }
 
 - (void)show {
@@ -35,6 +62,8 @@
 }
 
 - (void)showAnimated:(BOOL)animated {
+    [self setNeedsLayout];
+    
 	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 
     self.window.windowLevel = UIWindowLevelAlert;
@@ -46,15 +75,9 @@
 	[self.window makeKeyAndVisible];
 	
 	if (animated) {
-		self.window.transform = CGAffineTransformMakeScale(0.5, 0.5);
-		self.window.alpha = 0.0f;
-		
-		__block UIWindow *animationWindow = self.window;
-		
-		[UIView animateWithDuration:0.2f delay:0.0f options:UIViewAnimationCurveEaseIn animations:^() {
-			animationWindow.transform = CGAffineTransformMakeScale(1.0f, 1.0f);
-			animationWindow.alpha = 1.0f;
-		} completion:nil];
+        if (self.showAnimationBlock) {
+            self.showAnimationBlock(self);
+        }
 	}
 }
 
@@ -65,17 +88,9 @@
 - (void)hideAnimated:(BOOL)animated {
     self.window.backgroundColor = [UIColor clearColor];
     
-	if (animated) {
-		__block UIWindow *animationWindow = self.window;
-		
-		[UIView animateWithDuration:0.3f delay:0.0f options:UIViewAnimationCurveEaseOut animations:^() {
-			animationWindow.transform = CGAffineTransformMakeScale(0.5f, 0.5f);
-			animationWindow.alpha = 0.0f;
-		} completion:^(BOOL finished) {
-            self.window.hidden = YES;
-            self.window = nil;
-        }];
-	} else {
+	if (animated && self.hideAnimationBlock) {
+        self.hideAnimationBlock(self);
+    } else {
 		self.window.hidden = YES;
 		self.window = nil;
 	}
