@@ -18,10 +18,7 @@
 
 @end
 
-@interface OperationItemActionsLogCell : UITableViewCell {
-    NSIndexPath *_indexPath;
-    UIImageView *_deviderImageView;
-}
+@interface OperationItemActionsLogCell : UITableViewCell
 
 @property (nonatomic, weak) id<OperationItemActionsLogCellDelegate> delegate;
 

@@ -17,10 +17,7 @@
 
 @end
 
-@interface OperationItemCell : UITableViewCell {
-    CGFloat _defaultLabelWidth;
-    NSIndexPath *_indexPath;
-}
+@interface OperationItemCell : UITableViewCell
 
 @property (weak, nonatomic) id controller;
 @property (nonatomic, weak) id<OperationItemCellDelegate> delegate;

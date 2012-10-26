@@ -11,6 +11,12 @@
 
 #define MARGIN 10.0f
 
+@interface OperationItemActionsLogCell () {
+    NSIndexPath *_indexPath;
+    UIImageView *_deviderImageView;
+}
+@end
+
 @implementation OperationItemActionsLogCell
 
 -(void)awakeFromNib {

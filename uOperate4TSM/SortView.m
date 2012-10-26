@@ -62,7 +62,6 @@
 }
 
 - (void)tapOut:(NSNotification *)notification {
-    _columnSortButton.selected = NO;
     UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
     CGPoint point = [gestureRecognizer locationInView:self];
     
@@ -244,8 +243,6 @@
          didSelectSortItemAtIndex:self.currenItemIndex 
                     withDirection:self.currentSortDirection];
     }
-    
-    _columnSortButton.selected = NO;
 }
 
 #pragma mark -
@@ -313,12 +310,12 @@
     if (self.popoverController && self.popoverController.isPopoverVisible) {
         [self.popoverController dismissPopoverAnimated:YES];
     }
+    _columnSortButton.selected = NO;
 }
 
 - (void)adjustLayoutToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation {
     // We don't want to reposition popover for iPad
     [self hidePopOver];
-    _columnSortButton.selected = NO;
 }
 
 - (void)drawRect:(CGRect)rect {
