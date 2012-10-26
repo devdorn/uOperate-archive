@@ -23,13 +23,17 @@
     return @"ServerMenuCell";
 }
 
+-(void)awakeFromNib {
+    [super awakeFromNib];
+    self.backgroundView = [[UIView alloc] initWithFrame:self.frame];
+    self.backgroundView.backgroundColor = [UIColor clearColor];
+    self.backgroundImageView.image = [[UTThemeManager sharedTheme] backgroundImageForServerMenuCellSelected:NO];
+    self.backgroundStructureImageView.image = [[UTThemeManager sharedTheme] backgroundImageForServerMenuCellStructured];
+}
 
 - (id)initWithCoder:(NSCoder *)coder {
     self = [super initWithCoder:coder];
     if (self) {
-        self.backgroundView = [[UIView alloc] initWithFrame:self.frame];
-        self.backgroundView.backgroundColor = [UIColor clearColor];
-        self.backgroundImageView.image = [[UTThemeManager sharedTheme] backgroundImageForServerMenuCellSelected:NO];
     }
     return self;
 }
@@ -73,9 +77,17 @@
     self.statusImageView.image = [[UTThemeManager sharedTheme]serverStatusImageForStatus:status];
 }
 
-
 - (void)layoutSubviews {
     [super layoutSubviews];
+}
+
+- (void)dealloc {
+    self.headlineLabel = nil;
+    self.subline1Label = nil;
+    self.subline2Label = nil;
+    self.statusImageView = nil;
+    self.backgroundImageView = nil;
+    self.backgroundStructureImageView = nil;
 }
 
 @end

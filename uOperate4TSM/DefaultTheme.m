@@ -336,6 +336,10 @@
     return [UIImage imageNamed:name];
 }
 
+- (UIImage *)backgroundImageForServerMenuCellStructured {
+    return [UIImage imageNamed:@"server_menu_cell_bg_structure_transparent"];
+}
+
 - (UIImage *)sortDirectionButtonImageForState:(UIControlState)state sortDirection:(SortDirection)sortDirection {
     NSString *baseName = @"btn_icon_sort";
     if (sortDirection == SortDirectionAscending) {

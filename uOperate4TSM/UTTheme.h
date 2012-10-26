@@ -100,6 +100,7 @@
                                            rightSegmentState:(UIControlState)rightState barMetrics:(UIBarMetrics)barMetrics;
 
 - (UIImage *)backgroundImageForServerMenuCellSelected:(BOOL)selected;
+- (UIImage *)backgroundImageForServerMenuCellStructured;
 
 - (UIImage *)statusImageForStatus:(NSUInteger)status;
 - (UIImage *)serverStatusImageForStatus:(NSUInteger)status;

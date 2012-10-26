@@ -23,7 +23,7 @@
 
 @implementation OperationItemCell
 
--(void)awakeFromNib {
+- (void)awakeFromNib {
     [super awakeFromNib];
     _defaultLabelWidth = self.headlineLabel.frame.size.width;
 
