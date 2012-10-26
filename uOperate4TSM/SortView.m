@@ -225,6 +225,7 @@
             [self triggerSortWithCurrentValues];
         }
      }
+    [self hidePopOver];
 }
 
 - (void)triggerSortWithCurrentValues {
@@ -302,14 +303,13 @@
         if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
             [self.delegate sortView:self didShowWithRect:self.frame];
         }
-//        XLog(@"frame with %f, height %f", self.frame.size.width, self.frame.size.height);
      }
 }
 
 - (void)hidePopOver {
     if (self.popoverController && self.popoverController.isPopoverVisible) {
         [self.popoverController dismissPopoverAnimated:YES];
-    }
+    } 
     _columnSortButton.selected = NO;
 }
 
