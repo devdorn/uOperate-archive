@@ -88,52 +88,8 @@
 
 - (void)initToolbar {
     UIBarButtonItem *settingsButton = [[UTThemeManager sharedTheme] settingsBarButtonWithTarget:self action:@selector(showSettings:)];
-
-//    [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
-
-    // TEST!! DUMMY
-    
-    UIBarButtonItem *dummyButton = [[UIBarButtonItem alloc] initWithCustomView:
-                                    [UTThemeManager barButtonWithTitle:@"DUMMY" forState:UIControlStateNormal target:self action:@selector(alertTest:) frame:CGRectMake(0, 0, 100.0, 32.0)]
-                                    ];
-
-   [self setToolbarItems:[NSArray arrayWithObjects:settingsButton, dummyButton, nil]];
+    [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
 }
-
-    // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY    // TEST!! DUMMY
-- (void)alertTest:(id)sender {
-//   UIAlertView *oldAlert =  [UIAlertView alertViewWithTitle:@"Test" message:@"AnotherMessage" cancelButtonTitle:@"Cancel" otherButtonTitles:[NSArray arrayWithObjects:@"OK", nil] onDismiss:^(int buttonIndex) {
-//    } onCancel:^{
-//        
-//    }];
-//
-//    [oldAlert show];
-
-//   UIAlertView *oldAlert =  [UIAlertView alertViewWithTitle:@"Test" message:@"AnotherMessage" cancelButtonTitle:@"Cancel" otherButtonTitles:nil onDismiss:^(int buttonIndex) {
-//    } onCancel:^{
-//
-//    }];
-//
-//    [oldAlert show];
-
-    
-//    UTAlertView *alert = [[UTAlertView alloc] initWithTitle:@"Error" message:@"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut malesuada imperdiet mauris, quis pretium purus blandit a. Mauris ac ante vitae diam pretium fermentum. Curabitur iaculis, quam et fringilla feugiat, quam eros malesuada ipsum, in tempor libero diam et massa. Pellentesque cursus cursus nisl sed fermentum. Nam blandit, augue ut vestibulum tincidunt, diam neque molestie elit, quis hendrerit nunc odio id urna. Suspendisse at lorem et sapien consequat feugiat. Suspendisse orci massa, bibendum eget ultricies vel, porttitor quis ante. Aliquam erat volutpat. Ut in justo nisl. Pellentesque felis sapien, pulvinar ac venenatis ac, bibendum eu tellus." cancelButtonTitle:@"Abbrechen" okButtonTitle:@"Ok" onOk:^{
-//            // do something
-//        XLog(@"OK");
-//    } onCancel:^{
-//        // do something else
-//        XLog(@"Cancel");
-//    }];
-    
-    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:@"Info" message:@"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut malesuada imperdiet mauris, quis pretium purus blandit a. Mauris ac ante vitae diam pretium fermentum. Curabitur iaculis, quam et fringilla feugiat, quam eros malesuada ipsum, in tempor libero diam et massa. Pellentesque cursus cursus nisl sed fermentum. Nam blandit, augue ut vestibulum tincidunt, diam neque molestie elit, quis hendrerit nunc odio id urna. Suspendisse at lorem et sapien consequat feugiat. Suspendisse orci massa, bibendum eget ultricies vel, porttitor quis ante. Aliquam erat volutpat. Ut in justo nisl. Pellentesque felis sapien, pulvinar ac venenatis ac, bibendum eu tellus. Pellentesque cursus cursus nisl sed fermentum. Nam blandit, augue ut vestibulum tincidunt, diam neque molestie elit, quis hendrerit nunc odio id urna. Suspendisse at lorem et sapien consequat feugiat. Suspendisse orci massa, bibendum eget ultricies vel, porttitor quis ante. Aliquam erat volutpat. Ut in justo nisl. Pellentesque felis sapien, pulvinar ac venenatis ac, bibendum eu tellus. Pellentesque cursus cursus nisl sed fermentum. Nam blandit, augue ut vestibulum tincidunt, diam neque molestie elit, quis hendrerit nunc odio id urna. Suspendisse at lorem et sapien consequat feugiat. Suspendisse orci massa, bibendum eget ultricies vel, porttitor quis ante. Aliquam erat volutpat. Ut in justo nisl. Pellentesque felis sapien, pulvinar ac venenatis ac, bibendum eu tellus." onOk:^{
-        
-    } onCancel:^{
-        
-    }];
-    
-    [alert show];
-}
-
 
 - (void)initNavigationBar {
     // Left side
