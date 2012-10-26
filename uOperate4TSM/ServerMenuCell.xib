@@ -42,7 +42,7 @@
 						<array class="NSMutableArray" key="NSSubviews">
 							<object class="IBUIImageView" id="399545493">
 								<reference key="NSNextResponder" ref="196227529"/>
-								<int key="NSvFlags">294</int>
+								<int key="NSvFlags">290</int>
 								<string key="NSFrameSize">{302, 71}</string>
 								<reference key="NSSuperview" ref="196227529"/>
 								<reference key="NSWindow"/>
@@ -53,7 +53,7 @@
 							</object>
 							<object class="IBUIImageView" id="999686632">
 								<reference key="NSNextResponder" ref="196227529"/>
-								<int key="NSvFlags">294</int>
+								<int key="NSvFlags">291</int>
 								<string key="NSFrameSize">{302, 71}</string>
 								<reference key="NSSuperview" ref="196227529"/>
 								<reference key="NSWindow"/>
