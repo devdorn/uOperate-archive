@@ -57,7 +57,7 @@
 - (void)enableAllButtons:(BOOL)enable;
 
 - (void)setToolbarMessage:(NSString *)message;
-- (void)dialogOKCancelWithTitle:(NSString *)title;
+- (void)dialogOKCancelWithTitle:(NSString *)title andMessage:(NSString *)message;
 - (NSArray *)operationItemActionsForSelectedOperationItems;
 - (void)refreshData:(id)sender;
 - (void)refreshData;

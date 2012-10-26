@@ -104,8 +104,9 @@
 
 - (void)createSubViews {
     CGFloat currentContentHeight = 0.0;
+    CGFloat maxContentWidth = self.width - 2 * Margin;
     
-    UILabel *titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(Margin, Margin, self.width - 2 * Margin, 0.0f)];
+    UILabel *titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(Margin, Margin, maxContentWidth, 0.0f)];
     titleLabel.backgroundColor = [UIColor clearColor];
     titleLabel.textColor = [[UTThemeManager sharedTheme] textColorForAlertView];
     titleLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth;
@@ -130,7 +131,7 @@
     
     if ((!self.cancelButtonTitle.length && self.okButtonTitle.length)
          ||(self.cancelButtonTitle.length && !self.okButtonTitle.length)) {
-        buttonWidth = (self.width - 2 * Margin);
+        buttonWidth = maxContentWidth;
     }
     
     CGRect buttonFrame;
@@ -175,13 +176,19 @@
         [self addSubview:cancelButton];
     }
 
+    CGFloat buttonsSpace = buttonFrame.size.height + 2 * Margin;
+    
     if (self.message.length) {
+        CGFloat messageBottomMargin = 2 * Margin;
+        CGFloat minMessageContentHeight = (CGRectGetMinY(buttonFrame) - titleLabel.bottom) - Margin - messageBottomMargin;
+        
+        buttonsSpace = buttonFrame.size.height + Margin + messageBottomMargin;
+        
         // Message (buttons have priority, the rest of the available space is for the message...)
         UILabel *messageLabel = [[UILabel alloc] initWithFrame:CGRectMake(Margin,
                                                                           titleLabel.height + Margin,
-                                                                          self.frame.size.width - 2 * Margin,
-                                                                          (CGRectGetMinY(buttonFrame) - titleLabel.bottom) - 2 * Margin)];
-        messageLabel.font = [[UTThemeManager sharedTheme]fontOfSize:14.0f];
+                                                                          maxContentWidth, minMessageContentHeight)];
+        messageLabel.font = [[UTThemeManager sharedTheme]fontOfSize:16.0f];
         messageLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
         messageLabel.numberOfLines = 0;
         messageLabel.backgroundColor = [UIColor clearColor];
@@ -189,9 +196,8 @@
         messageLabel.text = self.message;
         messageLabel.textAlignment = UITextAlignmentCenter;
         
-        CGFloat buttonsSpace = buttonFrame.size.height + 2 * Margin;
-
-        CGSize messageLabelSize = [messageLabel sizeThatFits:CGSizeMake(self.width - 2 * Margin, 0)];
+        CGSize messageLabelSize = [messageLabel sizeThatFits:CGSizeMake(maxContentWidth, 0)];
+        
         // we need to use the button frame again, since we are stretching (UIViewAutoresizingFlexibleTopMargin)
         CGFloat virtualHeight = messageLabelSize.height + currentContentHeight + buttonsSpace;
 
@@ -200,15 +206,21 @@
                 // we need to use the button frame, because we are stretching (UIViewAutoresizingFlexibleTopMargin)
                 messageLabelSize.height = self.maxHeight - currentContentHeight - buttonsSpace;
             }
-
-            messageLabel.size = messageLabelSize;
-            // we need to use the button frame, because we are stretching (UIViewAutoresizingFlexibleTopMargin)
-            currentContentHeight = messageLabel.height + messageLabel.frame.origin.y + buttonsSpace;
-            
-            self.height += (currentContentHeight - self.height);
         }
         
+        messageLabel.size = messageLabelSize;
+        if (messageLabel.width < maxContentWidth) {
+            messageLabel.width = maxContentWidth;
+        }
+        
+        // we need to use the button frame, because we are stretching (UIViewAutoresizingFlexibleTopMargin)
+        currentContentHeight = messageLabel.height + messageLabel.frame.origin.y + buttonsSpace;
+        self.height += (currentContentHeight - self.height);
+        
         [self addSubview:messageLabel];
+    } else {
+        currentContentHeight += buttonsSpace;
+        self.height = currentContentHeight;
     }
 }
 

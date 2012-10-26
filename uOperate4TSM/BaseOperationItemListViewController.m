@@ -395,20 +395,9 @@
 #pragma mark - Actions
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-    // Identifier the actions
     if ([actionSheet tag] == ActionsDialogTagNumber) {
         if ([actionSheet cancelButtonIndex] != buttonIndex) {
             [self handleActionWithIndex:buttonIndex];
-        }
-    } else if (buttonIndex == 0) { // OK!
-        if (self.currentOperationItemAction) {
-            XLog(@"Proceed Action %@ for %d OperationItems", 
-                 self.currentOperationItemAction.title, 
-                 [self.currentOperationItemAction.operationItems count]);
-        }
-        
-        if ([[self selectedItems] count] > 0) {
-            [self refreshData];
         }
     }
 }
@@ -421,11 +410,13 @@
     NSArray *operationItemActions = [self operationItemActionsForSelectedOperationItems];
     self.currentOperationItemAction = [operationItemActions objectAtIndex:index];
     
-    NSString *title = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
+    NSString *message = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
     if (self.currentOperationItemAction.isParameterless
         && !self.currentOperationItemAction.customPopUpController) {
-        [self dialogOKCancelWithTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.1"],
-                                       title]];
+        
+        [self dialogOKCancelWithTitle:
+         [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.title"]
+         andMessage:message];
         return;
     }
     
@@ -457,7 +448,7 @@
 - (void)chooseAction:(id)sender event:(UIEvent*)event {
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
-    NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title.2"];
+    NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title"];
 
     for (OperationItemAction *action in actions) {
         if (!action.isHidden) {
@@ -481,7 +472,6 @@
             [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
             return;
         }
-        
         _actionSheet = [[UIActionSheet alloc] initWithTitle:title
                                                    delegate:self
                                           cancelButtonTitle:nil
@@ -496,41 +486,26 @@
         }
         
         if ([_actionSheet numberOfButtons] > 0) {
-            [_actionSheet addButtonWithTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.cancelButton.title"]];
+            [_actionSheet addButtonWithTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"Simple"]];
             [_actionSheet setCancelButtonIndex:[actions count]];
             [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
         }
     }
 }
 
-- (void)dialogOKCancelWithTitle:(NSString *)title {
-    // TODO: not optimal!!
-    // Maybe we can build our own OK/Cancel Dialog View?
-    
-	// open a dialog with an OK and cancel button
-	UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:title
-                                                             delegate:self 
-                                                    cancelButtonTitle:nil 
-                                               destructiveButtonTitle:nil 
-                                                    otherButtonTitles:nil];
-    
-    // for use with iPad. Because normaly iPad didn't uses the cancel Button
-    [actionSheet addButtonWithTitle:[Common
-                                     localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.okButton.title"]];
-    [actionSheet addButtonWithTitle:[Common
-                                     localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.cancelButton.title"]];
-    [actionSheet setDestructiveButtonIndex:0];
-    // Not for iPad because cancel button disapears!
-    if(!Common.isIPad){
-        [actionSheet setCancelButtonIndex:1];
-    }
-    
-    [actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
-    
-    // See: http://stackoverflow.com/questions/1197746/uiactionsheet-cancel-button-strange-behaviour
-    //[actionSheet showInView:self.parentViewController.tabBarController.view];
-    // THIS IS A BETTER SOLUTION: WORKS EVERYWHERE
-    [actionSheet showInView:[self.view.window.subviews objectAtIndex:0]];
+- (void)dialogOKCancelWithTitle:(NSString *)title andMessage:(NSString *)message {
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:title message:message onOk:^{
+        if (self.currentOperationItemAction) {
+            XLog(@"Proceed Action %@ for %d OperationItems",
+                [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count],
+                 [self.currentOperationItemAction.operationItems count]);
+        }
+        
+        if ([[self selectedItems] count] > 0) {
+            [self refreshData];
+        }
+    } onCancel:^{}];
+    [alert show];
 }
 
 
