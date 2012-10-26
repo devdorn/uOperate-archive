@@ -499,8 +499,8 @@
                                      destructiveButtonTitle:nil
                                           otherButtonTitles:nil];
 
-        [_actionSheet setTag:ActionsDialogTagNumber];
         [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+        [_actionSheet setTag:ActionsDialogTagNumber];
         
         for (NSString *actionTitle in actionTitles) {
            [_actionSheet addButtonWithTitle:actionTitle];
