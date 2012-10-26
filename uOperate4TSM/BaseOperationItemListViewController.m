@@ -203,15 +203,17 @@
         [self enableAllButtons:NO];
     } else {
         [self enableAllButtons:YES];
+
+        // only delete selected items if refresh button was tapped
+        if (_userRefresh) {
+            [self.selectedItems removeAllObjects];
+        }
+
         //trigger sort!
         if ([self sortView]) {
             [[self sortView] triggerSortWithCurrentValues];        
         }
         
-        // only delete selected items if refresh button was tapped
-        if (_userRefresh) {
-            [self.selectedItems removeAllObjects];
-        }
         if (self.selectedItems.count == 0) {
             [self enableActionButton:NO];
         }
