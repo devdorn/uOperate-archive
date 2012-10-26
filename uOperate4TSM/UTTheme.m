@@ -226,14 +226,6 @@
     textFieldAppearance.backgroundColor = [theme textFieldBackgroundColor];
     textFieldAppearance.textColor = [theme textFieldTextColor];
     textFieldAppearance.borderStyle = UITextBorderStyleLine;
-    
-    
-    //
-    // AlertView (label)
-    //
-//    UILabel *labelInAlertViewAppearance = [UILabel appearanceWhenContainedIn:[AlertView class], nil];
-//    labelInAlertViewAppearance.textColor = [theme textColorForAlertView];
-//    labelInAlertViewAppearance.backgroundColor = [UIColor clearColor];
 }
 
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel  {

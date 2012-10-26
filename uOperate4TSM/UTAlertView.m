@@ -93,12 +93,14 @@
 
 - (void)createLayout {
     // Performance?
-    // self.backgroundView = [[UTThemeManager sharedTheme] alertBackgroundImageView];
+//    self.backgroundView = [[UTThemeManager sharedTheme] alertBackgroundImageView];
     
     // color and border
     self.layer.borderColor = [UIColor whiteColor].CGColor;
     self.layer.borderWidth = 2.0f;
-    self.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForAlertView];
+    
+    // on UTPopUp we're working with a backgroundView for the shadow effekt
+    self.backgroundView.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForAlertView];
 }
 
 

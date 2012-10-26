@@ -47,6 +47,9 @@
                 [view hideWindow];
             }];
         };
+        
+        self.backgroundView = [[UIView alloc]initWithFrame:self.frame];
+        self.backgroundView.backgroundColor = [UIColor blackColor];
     }
     return self;
 }
@@ -95,9 +98,22 @@
 	}
 }
 
+- (void)setShadowForView:(UIView *)view {
+    view.layer.shouldRasterize = YES;
+    view.layer.masksToBounds = NO;
+    view.layer.shadowColor = [UIColor blackColor].CGColor;
+    view.layer.shadowOpacity = 0.8;
+    view.layer.shadowRadius = 30;
+}
+
 - (void)setBackgroundView:(UIView *)view {
     _backgroundView = view;
-    _backgroundView.frame = self.frame;
+    _backgroundView.autoresizingMask = UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
+    
+    // don't set shadow if already set
+    if (_backgroundView.layer.shadowOpacity == 0) {
+        [self setShadowForView:_backgroundView];
+    }
     
     [self addSubview:_backgroundView];
     [self sendSubviewToBack:_backgroundView];
@@ -109,6 +125,7 @@
 
 - (void)layoutSubviews {
     [super layoutSubviews];
+    
     // Obtaining the current device orientation
     UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
     
