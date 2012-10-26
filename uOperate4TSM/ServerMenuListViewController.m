@@ -485,7 +485,7 @@
     if (Common.isIPad && !self.selectedItem) {
         return UIInterfaceOrientationIsLandscape(interfaceOrientation);
     }
-    return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];    
+    return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];
 }
 
 @end

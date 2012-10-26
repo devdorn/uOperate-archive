@@ -378,9 +378,8 @@
     XLog(@"status: %@", statusString);
 }
 
-- (void)viewDidUnload {
+- (void)dealloc {
     [self setRegisterOrCancelButton:nil];
-    [super viewDidUnload];
     
     self.serverUrlTextField = nil;
     self.startCodeTextField = nil;
@@ -393,6 +392,7 @@
     }
 }
 
+#pragma -
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     if (Common.isIPad) {
         return YES;

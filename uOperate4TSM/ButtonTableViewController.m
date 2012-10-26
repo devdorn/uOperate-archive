@@ -96,5 +96,4 @@
     }
     return interfaceOrientation == UIInterfaceOrientationPortrait;
 }
-
 @end

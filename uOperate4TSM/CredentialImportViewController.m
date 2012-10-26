@@ -156,20 +156,20 @@
     self.passwordIncorrectLabel.hidden = YES;
 }
 
-- (void)viewDidUnload {
-    [super viewDidUnload];
-    
+- (void)dealloc {
     self.descriptionLabel = nil;
     self.passwordTextField = nil;
     self.passwordIncorrectLabel = nil;
     self.delegate = nil;
 }
 
+#pragma -
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     if (Common.isIPad) {
         return YES;
     }
     return interfaceOrientation == UIInterfaceOrientationPortrait;
 }
+
 
 @end

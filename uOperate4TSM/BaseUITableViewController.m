@@ -30,11 +30,6 @@
     self.clearsSelectionOnViewWillAppear = NO;
 }
 
-- (void)viewDidUnload {
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
-}
 
 - (void)viewWillAppear:(BOOL)animated {
     [self.tableView reloadData];
@@ -139,11 +134,12 @@
     }
 }
 
-
+#pragma -
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     if (Common.isIPad) {
         return YES;
     }
-    return interfaceOrientation == UIInterfaceOrientationPortrait;    
+    return interfaceOrientation == UIInterfaceOrientationPortrait;
 }
+
 @end

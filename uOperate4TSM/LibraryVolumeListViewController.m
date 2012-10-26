@@ -544,8 +544,7 @@
     [self updateStatusBarItemStatistic];
 }
 
-- (void)viewDidUnload {
-    [super viewDidUnload];
+- (void)dealloc {
     self.delegate = nil;
 }
 

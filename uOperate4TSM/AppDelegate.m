@@ -43,6 +43,12 @@
                                              selector:@selector(authenticationNeeded:)
                                                  name:NOTIFICATION_AUTHENTICATION_NEEDED
                                                object:nil];
+    
+//    if (Common.isIPad) {
+//        [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
+//    } else {
+//        [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationPortrait animated:NO];
+//    }
 
     [self initStartView];
     [self.window makeKeyAndVisible];
@@ -100,7 +106,6 @@
                                         self.detailNavigationController, nil];
             UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
             [splitViewController setViewControllers:viewControllers];
-            
             viewController = splitViewController;
         } else {
             viewController = self.masterNavigationController;

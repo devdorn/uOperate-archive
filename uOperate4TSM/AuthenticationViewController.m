@@ -131,18 +131,17 @@
     }
 }
 
+- (void)dealloc {
+    self.delegate = nil;
+    self.passwordTextField = nil;
+    self.usernameTextField = nil;
+}
+
+#pragma -
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     if (Common.isIPad) {
         return YES;
     }
     return interfaceOrientation == UIInterfaceOrientationPortrait;
-}
-
-- (void)viewDidUnload {
-    [super viewDidUnload];
-    
-    self.passwordTextField = nil;
-    self.usernameTextField = nil;
-    self.delegate = nil;
 }
 @end

@@ -20,8 +20,8 @@
     self = [super initWithFrame:frame];
     if (self) {
         
-        [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];
         [[NSNotificationCenter defaultCenter] addObserver: self selector: @selector(deviceOrientationDidChange:) name: UIDeviceOrientationDidChangeNotification object: nil];
+        [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];
 
         self.startOrientation = YES;
         
@@ -129,12 +129,15 @@
     // Obtaining the current device orientation
     UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
     
-    // Ignoring specific orientations
-    if (orientation == UIDeviceOrientationFaceUp || orientation == UIDeviceOrientationFaceDown || orientation == UIDeviceOrientationUnknown || self.currentOrientation == orientation) {
+    if (orientation == UIDeviceOrientationUnknown) {
+        // fallback
+        orientation = [[UIApplication sharedApplication] statusBarOrientation];
+    } else if (orientation == UIDeviceOrientationFaceUp || orientation == UIDeviceOrientationFaceDown
+        || self.currentOrientation == orientation) {
+        // Ignoring specific orientations
         return;
     }
-
-    // Responding only to changes in landscape or portrait
+        
     _currentOrientation = orientation;
     
     if (self.isStartOrientation) {
@@ -146,7 +149,6 @@
         } completion:nil];
     }
 }
-
 
 - (void)rotateToInterfaceOrientation:(UIInterfaceOrientation) interfaceOrientation  {
 //        self.transform = CGAffineTransformIdentity;
@@ -162,8 +164,8 @@
 }
 
 - (void)dealloc {
-    [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];
     [[NSNotificationCenter defaultCenter]removeObserver:self];
+    [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];
 }
 
 @end
