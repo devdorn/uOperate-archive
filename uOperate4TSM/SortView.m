@@ -175,6 +175,7 @@
         UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:viewController];
         
         self.popoverController = [[UIPopoverController alloc] initWithContentViewController:navController];
+        self.popoverController.delegate = self;
         // we must reset background for the popovers with special BackgroundView
         [navController.navigationBar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
         self.popoverController.popoverBackgroundViewClass = [PopoverBackgroundView class];
@@ -244,6 +245,11 @@
          didSelectSortItemAtIndex:self.currenItemIndex 
                     withDirection:self.currentSortDirection];
     }
+}
+
+#pragma Popover Delegate
+- (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
+    _columnSortButton.selected = NO;
 }
 
 #pragma mark -

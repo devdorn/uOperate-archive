@@ -394,10 +394,11 @@
 
 #pragma -
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
-    if (Common.isIPad) {
-        return YES;
-    }
-    return interfaceOrientation == UIInterfaceOrientationPortrait;
+//    if (Common.isIPad) {
+//        return YES;
+//    }
+//    return interfaceOrientation == UIInterfaceOrientationPortrait;
+    return YES;
 }
 
 @end
