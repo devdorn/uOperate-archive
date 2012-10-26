@@ -270,7 +270,8 @@
     }
     
     id <UTTheme> theme = [self sharedTheme];
-    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(DEFAULT_MARGIN_TOP, 0, tableView.frame.size.width, CGFLOAT_MIN)];
+    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(DEFAULT_MARGIN_TOP, 0,
+                                                                  tableView.frame.size.width, CGFLOAT_MIN)];
     
     CGFloat leftLabelmargin = 20.0f;
     if (Common.isIPad) {

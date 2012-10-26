@@ -731,11 +731,12 @@
     [super loadView];
     
     self.tableView = [[UITableView alloc] initWithFrame:self.view.frame style:_style];
+    self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
     
     [[self tableView] setDelegate:self];
     [[self tableView] setDataSource:self];
     [[self tableView] setRowHeight:OperationItemCellHeight];
-    self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
+    
     if (_style == UITableViewStyleGrouped) {
          self.tableView.backgroundView = [[UTThemeManager sharedTheme]contentBackgroundView];
     } else {
@@ -744,14 +745,6 @@
     }
     
     // header view used to display last refresh date
-    
-// SMALL VERSION DOSN'T WOK ON NON RETINA (TO SMALL)
-//    _headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 11.0f)];
-//    _lastRefreshLabel = [[UILabel alloc] initWithFrame:CGRectMake(_headerView.frame.origin.x,
-//                                                                  _headerView.frame.origin.y + 1.5,
-//                                                                  _headerView.frame.size.width - 10.0f,
-//                                                                  8.0f)];
-    
     _headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 15.0f)];
     _lastRefreshLabel = [[UILabel alloc] initWithFrame:CGRectMake(_headerView.frame.origin.x,
                                                                   _headerView.frame.origin.y + 3.0,

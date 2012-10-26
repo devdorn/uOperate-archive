@@ -24,7 +24,9 @@
     CGRect contentFrame = CGRectMake(0, 0, maxFrame.size.width, roundf(maxFrame.size.height * 0.70f));
     
     self.contentView = [[UIScrollView alloc] initWithFrame:contentFrame];
-    self.contentView.backgroundColor = [UIColor clearColor]; 
+    self.contentView.autoresizingMask =  UIViewAutoresizingFlexibleWidth;
+
+    self.contentView.backgroundColor = [UIColor clearColor];
     
     [[self view] addSubview:self.contentView];
     
@@ -33,6 +35,8 @@
                                      maxFrame.size.height - contentFrame.size.height - DEFAULT_NAVIGATION_BAR_HEIGHT);
     
     self.sectionView = [[UIView alloc] initWithFrame:sectionFrame];
+    self.sectionView.autoresizingMask =  UIViewAutoresizingFlexibleWidth;
+    
     [[self view] addSubview:self.sectionView];
     
     CGFloat labelSpace = 10.0;
@@ -83,6 +87,5 @@
 - (void)setSectionInfoContent:(NSString *)infoContent {
     self.sectionInfoTextView.text = infoContent;
 }
-
 
 @end

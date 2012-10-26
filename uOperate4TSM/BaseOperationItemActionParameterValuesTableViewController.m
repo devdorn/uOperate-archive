@@ -65,6 +65,8 @@
     [super loadView];
     
     self.tableView = [[UITableView alloc] initWithFrame:self.contentView.frame style:UITableViewStyleGrouped];
+    self.tableView.autoresizingMask = (UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth);
+    
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
     // we have our own background in the baseclass
@@ -346,5 +348,15 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     return nil;
 }
+
+#pragma mark-
+
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
+    // onlo on iPhone the rotation makes a difference in the visualisation!
+    if (!Common.isIPad) {
+        [self.tableView reloadData];
+    }
+}
+
 
 @end

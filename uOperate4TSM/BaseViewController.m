@@ -32,6 +32,7 @@
     // wrong original size iPhone {{0, 20}, {320, 460}}
     // wrong original size iPad {{20, 0}, {748, 1024}}
     self.view.frame = CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height);
+    
     UIImageView *backgroundView =  [[UTThemeManager sharedTheme]contentBackgroundView];
     [self.view addSubview:backgroundView ];
     [self.view sendSubviewToBack:backgroundView ];
