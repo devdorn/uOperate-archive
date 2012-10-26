@@ -19,14 +19,7 @@
 
 @class Server;
 
-@interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate, UIPopoverControllerDelegate> {
-    
-    UITableViewStyle _style;
-    UIView *_headerView;
-    UILabel *_lastRefreshLabel;
-    UIActionSheet *_actionSheet;
-    BOOL _userRefresh;
-}
+@interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate, UIPopoverControllerDelegate>
 
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) Server *currentServer;

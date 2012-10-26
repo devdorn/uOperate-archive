@@ -66,7 +66,19 @@
     UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
     CGPoint point = [gestureRecognizer locationInView:self];
     
-    if (!CGRectContainsPoint([self frame], point)) {
+    CGRect popoverFrame = self.frame;
+    
+    if (self.popoverController && self.popoverController.isPopoverVisible) {
+        UIViewController *tmpController = self.popoverController.contentViewController;
+        CGRect tmpFrame = tmpController.view.frame;
+        
+        popoverFrame = CGRectMake(tmpFrame.origin.x, tmpFrame.origin.y, tmpController.contentSizeForViewInPopover.width, tmpController.contentSizeForViewInPopover.height);
+    }
+    
+    // ignore me and the popovercontroller
+    if (!CGRectContainsPoint([self frame], point)
+        && !CGRectContainsPoint(popoverFrame, point))
+    {
        [self setHidden:YES animated:YES];
     }
 }
@@ -142,7 +154,7 @@
 
 - (void)openSortPopUp:(id)sender event:(UIEvent *)event {
     if (self.popoverController && self.popoverController.isPopoverVisible) {
-        [self.popoverController dismissPopoverAnimated:YES];
+        [self hidePopOver];
         return;
     }
 
@@ -204,11 +216,6 @@
     }
 }
 
-- (void)adjustLayoutToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation {
-    // We don't want to reposition Actionsheet (for iPad)
-    [_sortItemsSheet dismissWithClickedButtonIndex:[_sortItemsSheet cancelButtonIndex] animated:YES];
-}
-
 #pragma mark - ActionSheet Delegate
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
 //    XLog(@"%@ Button Index: %d", NSStringFromSelector(_cmd), buttonIndex);
@@ -238,12 +245,10 @@
                     withDirection:self.currentSortDirection];
     }
     
-    if (self.popoverController && self.popoverController.isPopoverVisible) {
-        [self.popoverController dismissPopoverAnimated:YES];
-    }
-    
     _columnSortButton.selected = NO;
 }
+
+#pragma mark -
 
 - (void)setHidden:(BOOL)hidden {
     [self setHidden:hidden animated:NO];
@@ -258,6 +263,8 @@
         _hideInProgress = YES;
     }
 
+    [self hidePopOver];
+    
     if (animated) {
         [UIView animateWithDuration:0.4 animations:^{
             [UIView setAnimationCurve:UIViewAnimationCurveEaseInOut];
@@ -300,6 +307,18 @@
         }
 //        XLog(@"frame with %f, height %f", self.frame.size.width, self.frame.size.height);
      }
+}
+
+- (void)hidePopOver {
+    if (self.popoverController && self.popoverController.isPopoverVisible) {
+        [self.popoverController dismissPopoverAnimated:YES];
+    }
+}
+
+- (void)adjustLayoutToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation {
+    // We don't want to reposition popover for iPad
+    [self hidePopOver];
+    _columnSortButton.selected = NO;
 }
 
 - (void)drawRect:(CGRect)rect {

@@ -17,12 +17,20 @@
 #import "CustomActionPopUpController.h"
 #import "SettingsStoreUserDefaults.h"
 #import "BaseCell.h"
-
 #import "ButtonTableViewController.h"
-
 #import "PopoverBackgroundView.h"
 
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
+
+@interface BaseOperationItemListViewController () {
+    UITableViewStyle _style;
+    UIView *_headerView;
+    UILabel *_lastRefreshLabel;
+    UIActionSheet *_actionSheet;
+    BOOL _userRefresh;
+    BOOL _shouldClosePopoverOnInterfaceRotation;
+}
+@end
 
 @implementation BaseOperationItemListViewController
 
@@ -221,12 +229,12 @@
 - (void)showActionLog:(id)sender event:(UIEvent*)event {
     UIImage *selected = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateSelected];
     UIImage *normal = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
+
     if ([self.actionLogButton.image isEqual:normal]) {
         self.actionLogButton.image = selected;
     } else {
         self.actionLogButton.image = normal;
     }
-    
 
     // workarround, because we need a sender with "bounds", which BarButton doesn't have
     // [[event.allTouches anyObject] view]
@@ -237,11 +245,21 @@
     if (!_sortView) {
         return;
     }
+
+    [self hidePopover];
+
     if (_sortView.isHidden) {
         [_sortView setHidden:NO animated:YES];
     } else {
         [_sortView setHidden:YES animated:YES];
     }
+}
+
+- (void)hidePopover {
+    if (self.infoPopover && self.infoPopover.isPopoverVisible) {
+        [self.infoPopover dismissPopoverAnimated: YES];
+    }
+    self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
 }
 
 - (void)updateStatusBarItemStatistic {
@@ -296,7 +314,7 @@
         }
 
         if (self.infoPopover && self.infoPopover.isPopoverVisible) {
-            [self.infoPopover dismissPopoverAnimated:YES];
+            [self hidePopover];
             return;
         }
         
@@ -351,6 +369,7 @@
     OperationItemDetailViewController *detailController = [[OperationItemDetailViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
     [detailController setTitle:[detail title]];
+     _shouldClosePopoverOnInterfaceRotation = YES;
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
@@ -366,6 +385,8 @@
     OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
 
     [detailController setTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"], [detail title]]];
+    
+    _shouldClosePopoverOnInterfaceRotation = YES;
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
@@ -382,6 +403,8 @@
     OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
     [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.2"]];
+
+    _shouldClosePopoverOnInterfaceRotation = NO;
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
@@ -403,9 +426,7 @@
 }
 
 - (void)handleActionWithIndex:(NSUInteger)index {
-    if (self.infoPopover && self.infoPopover.isPopoverVisible) {
-        [self.infoPopover dismissPopoverAnimated:YES];
-    }
+    [self hidePopover];
     
     NSArray *operationItemActions = [self operationItemActionsForSelectedOperationItems];
     self.currentOperationItemAction = [operationItemActions objectAtIndex:index];
@@ -465,7 +486,7 @@
         
         // possible workarround, because we need a sender with "bounds", which BarButton doesn't have
         // [[event.allTouches anyObject] view]
-
+        _shouldClosePopoverOnInterfaceRotation = YES;
         [self presentPopoverControllerWithViewController:controller sender:sender];
     } else {
         if (_actionSheet && _actionSheet.isVisible) {
@@ -698,8 +719,11 @@
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     // we don't want to show (and of course have to manually reposition!) the popover
-    if ([self infoPopover]) {
-        [[self infoPopover] dismissPopoverAnimated:YES];
+    if (_shouldClosePopoverOnInterfaceRotation) {
+        [self hidePopover];
+    }
+    if (self.sortView) {
+        [self.sortView adjustLayoutToInterfaceOrientation:fromInterfaceOrientation];
     }
 }
 

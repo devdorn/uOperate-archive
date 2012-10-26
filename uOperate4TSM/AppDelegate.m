@@ -44,30 +44,18 @@
                                                  name:NOTIFICATION_AUTHENTICATION_NEEDED
                                                object:nil];
     
-//    if (Common.isIPad) {
-//        [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
-//    } else {
-//        [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationPortrait animated:NO];
-//    }
-
+    if (Common.isIPad) {
+        [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationLandscapeRight animated:NO];
+    } else {
+        [[UIApplication sharedApplication] setStatusBarOrientation:UIInterfaceOrientationPortrait animated:NO];
+    }
+    
     [self initStartView];
     [self.window makeKeyAndVisible];
      
     return YES;
 }
 
-- (void)authenticationNeeded:(NSNotification *)notification {
-    XLog();
-    
-    // TODO: we need a way to discard any current action and to show
-    // the startview / and or the login form to re-authenticate!
-    // The test below is not optimal!
-//    
-//    void (^block)()  =  [notification.userInfo objectForKey:kAuthenticationBlock];
-//    block();
-//    self.savedRootViewController = nil;
-//    [self initStartView];
-}
 
 - (void)reachabilityDidChange:(NSNotification *)notification {
 //    RKReachabilityObserver* observer = (RKReachabilityObserver *) [notification object];
@@ -90,6 +78,7 @@
 
 #pragma mark - StartViewControllerDelegate
 - (void)startViewControllerDidFinishStartSequence:(StartViewController *)startViewController {
+    // TODO: not optimal choose another solution! Don't save the rootController end stuff!
     if (!self.savedRootViewController) {
         EmptyPanelViewController *emptyController = [[EmptyPanelViewController alloc] init];
         
@@ -128,9 +117,36 @@
 }
 
 - (void)initStartView {
-    StartViewController *startView = [[StartViewController alloc] init];
-    startView.delegate = self;
-    self.window.rootViewController = startView;
+// not optimal. Choose another solution! Like one extra workflow for the order process!
+//    StartViewController *startView = [[StartViewController alloc] init];
+//    startView.delegate = self;
+//    self.window.rootViewController = startView;
+    
+// normal initialisation
+    BOOL registered = YES;
+    if (registered) {
+        EmptyPanelViewController *emptyController = [[EmptyPanelViewController alloc] init];
+        
+        ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] initWithStyle:UITableViewStyleGrouped];
+        [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
+        
+        UIViewController *viewController;
+        
+        // Splitview Handling for iPad
+        if (Common.isIPad) {
+            [self setDetailNavigationController:[[UINavigationController alloc] initWithRootViewController:emptyController]];
+            
+            NSArray *viewControllers = [NSArray arrayWithObjects:self.masterNavigationController,
+                                        self.detailNavigationController, nil];
+            UISplitViewController *splitViewController = [[UISplitViewController alloc] init];
+            [splitViewController setViewControllers:viewControllers];
+            viewController = splitViewController;
+        } else {
+            viewController = self.masterNavigationController;
+        }
+        
+        self.window.rootViewController = viewController;
+    }
 }
 
 #pragma mark-
