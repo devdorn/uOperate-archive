@@ -24,21 +24,47 @@
     }
 }
 
+- (void)removeBackgroundView {
+    if (_backgroundView) {
+        [_backgroundView removeFromSuperview];
+        _backgroundView = nil;
+    }
+}
 
-// Attention: works only, if ViewController is NOT assigned a nib file!
+- (void)setBackgroundView:(UIView *)backgroundView {
+    if (!backgroundView) {
+        [self removeBackgroundView];
+        return;
+    }
+
+    if (_backgroundView) {
+        [self removeBackgroundView];
+    }
+    
+    _backgroundView = backgroundView;
+    [self.view addSubview:backgroundView];
+    [self.view sendSubviewToBack:backgroundView];
+}
+
+// Remember: works only, if ViewController has NOT assigned a nib file!
 - (void)loadView {
     [super loadView];
+
+    // TODO: why did I resize the View? I can't find any Bug!
+    
     // for whatever reason, on iPhone and iPad the view is missing 20px!!
     // wrong original size iPhone {{0, 20}, {320, 460}}
     // wrong original size iPad {{20, 0}, {748, 1024}}
-    self.view.frame = CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height);
+    //    self.view.frame = CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height);
     
-    UIImageView *backgroundView =  [[UTThemeManager sharedTheme]contentBackgroundView];
-    [self.view addSubview:backgroundView ];
-    [self.view sendSubviewToBack:backgroundView ];
+    self.backgroundView =  [[UTThemeManager sharedTheme]contentBackgroundView];
 }
 
 #pragma -
+// iOS6
+- (NSUInteger)supportedInterfaceOrientations {
+    return UIInterfaceOrientationMaskAll;
+}
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
 //    if (Common.isIPad) {
 //        return YES;

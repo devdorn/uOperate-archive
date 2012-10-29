@@ -72,9 +72,9 @@
     [self setTextColorSelected:selected];
 }
 
-
 - (void)setStatusAppearanceForServerStatus:(ServerStatus) status {
     self.statusImageView.image = [[UTThemeManager sharedTheme]serverStatusImageForStatus:status];
+    self.statusImageView.hidden = NO;
 }
 
 - (void)layoutSubviews {

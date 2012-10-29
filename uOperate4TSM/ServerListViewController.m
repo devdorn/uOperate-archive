@@ -12,6 +12,11 @@
 
 #define CellIdentifier @"OperationItemCell"
 
+@interface ServerListViewController () {
+    BOOL _canAutorotate;
+}
+@end
+
 @implementation ServerListViewController
 
 - (id)initWithSelectedServers:(NSMutableArray *)selectedServers andStyle:(UITableViewCellStyle)style {
@@ -23,6 +28,8 @@
         self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 
         self.selectedItems = [[NSMutableArray alloc] initWithArray:selectedServers copyItems:YES];
+        self.doneButton.enabled =  (self.selectedItems.count > 0);
+        _canAutorotate = Common.isIPad && (self.selectedItems.count > 0);
         
         [self refreshData];
     }
@@ -73,7 +80,7 @@
     self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
                                                                     target:self
                                                                     action:@selector(done:)];
-    
+   
     [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
                                          animated:YES];
 }
@@ -149,10 +156,35 @@
     [self selectTableViewCellForCurrentItem:selectedServer
                     forMaxiumSelectionCount:[self.sourceItems count]
                                 atIndexPath:indexPath];
+
+    self.doneButton.enabled =  (self.selectedItems.count > 0);
 }
 
 - (void)dealloc {
     self.delegate = nil;
 }
+
+#pragma mark -
+// iOS6
+- (BOOL)shouldAutorotate {
+    return _canAutorotate;
+}
+
+// iOS6
+- (NSUInteger)supportedInterfaceOrientations {
+    if (!_canAutorotate) {
+        return UIInterfaceOrientationMaskLandscape;
+    }
+    return [super supportedInterfaceOrientations];
+}
+
+- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
+    // if there is no server choosen, than we don't want to see an empty detail view in Portrait mode
+    if (!_canAutorotate) {
+        return UIInterfaceOrientationIsLandscape(interfaceOrientation);
+    }
+    return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];
+}
+
 
 @end

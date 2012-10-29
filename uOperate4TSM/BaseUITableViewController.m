@@ -135,6 +135,11 @@
 }
 
 #pragma -
+// iOS6
+- (NSUInteger)supportedInterfaceOrientations {
+    return UIInterfaceOrientationMaskAll;
+}
+
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
 //    if (Common.isIPad) {
 //        return YES;

@@ -71,6 +71,11 @@
 //    }
 }
 
+// iOS6
+- (NSUInteger)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
+    return [self.masterNavigationController.visibleViewController supportedInterfaceOrientations];
+}
+
 - (void)globalTap:(UIGestureRecognizer *)gestureRecognizer {
     [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_GLOBAL_TAP 
                                                         object:self.window 

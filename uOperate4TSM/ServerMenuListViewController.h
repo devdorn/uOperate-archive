@@ -13,12 +13,7 @@
 
 @class Server;
 
-@interface ServerMenuListViewController : PullToRefreshUITableViewController<ServerListViewControllerDelegate> {
-    UIViewController<UISplitViewControllerDelegate>  *_detailsViewController;
-    BOOL _dataRefreshStarted;
-    BOOL _dataChanged;
-}
-
+@interface ServerMenuListViewController : PullToRefreshUITableViewController<ServerListViewControllerDelegate>
 @property (nonatomic, strong) UIBarButtonItem *editButton;
 @property (nonatomic, strong) UIBarButtonItem *doneButton;
 @property (nonatomic, strong) UIBarButtonItem *addButton;

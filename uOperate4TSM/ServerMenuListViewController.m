@@ -25,6 +25,17 @@
 #define kLastServerName @"LastServerName"
 #define kLastPanelIndex @"LastPanelIndex"
 
+@interface ServerMenuListViewController  () {
+    UIViewController<UISplitViewControllerDelegate>  *_detailsViewController;
+    BOOL _dataRefreshStarted;
+    BOOL _dataChanged;
+    BOOL _chooseServerDialogAlreadyOpen;
+}
+@property (nonatomic, readonly) BOOL canAutorotate;
+
+@end
+
+
 @implementation ServerMenuListViewController
 
 - (id)initWithStyle:(UITableViewStyle)style {
@@ -169,17 +180,20 @@
                                                   initWithSelectedServers:self.sourceItems
                                                   andStyle:UITableViewStylePlain];
     serverController.delegate = self;
+
+    // TODO: in iOS, the method of presenting a new Viewcontroller crashes, so we just put the
+    // Serverlist in the current NavigationController since we find a solution....
     
     // for whatever reason it's not possible to show a modal controller with currentContext,
     // if we are in the master view of a SplitViewController presented portrait
-    if (UIInterfaceOrientationIsPortrait(self.interfaceOrientation) && Common.isIPad) {
+//    if (UIInterfaceOrientationIsPortrait(self.interfaceOrientation) && Common.isIPad) {
         [self.navigationController pushViewController:serverController animated:YES];
-    } else {
-       UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
-       [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
-       [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-       [self presentViewController:navController animated:YES completion:NULL];
-    }
+//    } else {
+//       UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
+//       [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
+//       [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+//        [self presentViewController:navController animated:YES completion:NULL];
+//    }
 }
 
 - (void)initSegmentedControl {
@@ -238,7 +252,8 @@
     
     // Change button Text
     NSString *buttonText = [NSString stringWithFormat:@"%@ (%@)",
-                            self.title, ((Server *)self.selectedItem).title];
+                            self.title, (((Server *)self.selectedItem).title) ?: @"-"];
+    
     [[currentVCItem leftBarButtonItem] setTitle:buttonText];
     
     // Tell new view controller to use left bar button item of current nav item
@@ -276,8 +291,11 @@
         self.tableView.scrollEnabled = YES;
     } else {
         self.tableView.scrollEnabled = NO;
-        // no server choose one!
-        [self showAddServerDialog:self];
+        // no server, choose one!
+        if (!_chooseServerDialogAlreadyOpen) {
+            _chooseServerDialogAlreadyOpen = YES;
+            [self showAddServerDialog:self];
+        }
     }
 }
 
@@ -338,6 +356,7 @@
 
 #pragma mark - ServerListViewControllerDelegate
 - (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
+    _chooseServerDialogAlreadyOpen = NO;
     if ([self.presentedViewController isEqual:serverListViewController.navigationController]) {
         [self dismissViewControllerAnimated:YES completion:NULL];
     } else {
@@ -434,11 +453,27 @@
     }
 }
 
+- (BOOL)canAutorotate {
+    return !(Common.isIPad && !self.selectedItem);
+}
+
 #pragma mark -
+// iOS6
+- (BOOL)shouldAutorotate {
+    return self.canAutorotate;
+}
+
+// iOS6
+- (NSUInteger)supportedInterfaceOrientations {
+    if (!self.canAutorotate) {
+        return UIInterfaceOrientationMaskLandscape;
+    }
+    return [super supportedInterfaceOrientations];
+}
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     // if there is no server choosen, than we don't want to see an empty detail view in Portrait mode
-    if (Common.isIPad && !self.selectedItem) {
+    if (!self.canAutorotate) {
         return UIInterfaceOrientationIsLandscape(interfaceOrientation);
     }
     return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];

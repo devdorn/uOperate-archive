@@ -10,7 +10,7 @@
 
 @interface BaseViewController : UIViewController
 
-//- (CGRect)returnSplitViewDetailFrameSizeFromUIViewController:(UIViewController * )viewController forInterfaceOrientation:(UIInterfaceOrientation)orientation;
+@property (nonatomic, strong) UIView *backgroundView;
 
 - (void)selectCell:(UITableViewCell *)cell;
 - (void)deselectCell:(UITableViewCell *)cell;
