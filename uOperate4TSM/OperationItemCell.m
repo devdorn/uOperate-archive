@@ -20,7 +20,6 @@
 
 @end
 
-
 @implementation OperationItemCell
 
 - (void)awakeFromNib {
@@ -29,34 +28,33 @@
 
     [[UTThemeManager sharedTheme]setImagesForProcessLogButton:self.processInfoButton];
     [[UTThemeManager sharedTheme]setImagesForInfoButton:self.infoButton];
-
 }
 
 - (void)setSimpleCellStyle:(BOOL)simpleCellStyle {
     if (simpleCellStyle) {
-        self.accessoryView = [[UTThemeManager sharedTheme]accessoryViewCheckMarkSmall];
-        
+        self.accessoryView = [[UTThemeManager sharedTheme] accessoryViewCheckMarkSmall];
         self.backgroundView = [[UTThemeManager sharedTheme] simpleCellBackgroundView];
         self.backgroundColor = [UIColor clearColor];
-        
+        if (_deviderImageView) {
+            [_deviderImageView removeFromSuperview];
+        }
     } else {
-        self.accessoryView = [[UTThemeManager sharedTheme]accessoryViewCheckMarkBig];
-        self.backgroundView = [[UTThemeManager sharedTheme]styledCellBackgroundView];
+        self.accessoryView = [[UTThemeManager sharedTheme] accessoryViewCheckMarkBig];
+        self.backgroundView = [[UTThemeManager sharedTheme] styledCellBackgroundView];
+        if (!_deviderImageView) {
+            _deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme] tableDividerImage]];
+            [self.contentView addSubview:_deviderImageView];
+        }
     }
 
-    self.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
-    self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellDetailLabelTextColor];
+    self.textLabel.textColor = [[UTThemeManager sharedTheme] cellLabelTextColor];
+    self.detailTextLabel.textColor = [[UTThemeManager sharedTheme] cellDetailLabelTextColor];
 
     self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
-    self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];
+    self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme] highlightColor];
 
     self.accessoryView.hidden = YES;
     _simpleCellStyle = simpleCellStyle;
-
-    if (!_deviderImageView) {
-        _deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
-        [self.contentView addSubview:_deviderImageView];
-    }
 }
 
 - (id)initWithCoder:(NSCoder *)coder {
@@ -98,7 +96,16 @@
         }
     
         self.processInfoButton.right = processInfoButtonRight;
+        
+        _defaultLabelWidth =  self.processInfoButton.left - 2 * MARGIN - ((!self.infoButton.isHidden) ? self.infoButton.right : 0);
+        [self setLabelWidth:_defaultLabelWidth];
     }
+}
+
+- (void)setLabelWidth:(CGFloat)width {
+    self.headlineLabel.width = width;
+    self.subline1Label.width = width;
+    self.subline2Label.width = width;
 }
 
 - (void)setHideInfoButton:(BOOL)hide {
