@@ -56,6 +56,8 @@
     return YES;
 }
 
+- (void)authenticationNeeded:(NSNotification *)notification {
+}
 
 - (void)reachabilityDidChange:(NSNotification *)notification {
 //    RKReachabilityObserver* observer = (RKReachabilityObserver *) [notification object];
