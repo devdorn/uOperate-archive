@@ -13,12 +13,12 @@
 #import "LibraryVolume.h"
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
+#import "SettingsManager.h"
 
 #import <RestKit/RestKit.h>
 
-#define klocalServerList @"LoacelServerList"
+#define klocalServerList @"LocalServerList"
 
-#define BaseUrl @"http://vm-w8/api/"
 #define kAccessTokenHeader @"X-uOperate-AccessToken"
 #define kAccessToken @"AccessToken"
 
@@ -36,19 +36,31 @@
 }
 
 - (RKObjectManager *)objectManager {
+    RKObjectManager *objectManager;
+    RKURL *baseUrl = [RKURL URLWithBaseURL:[NSURL URLWithString:[[SettingsManager sharedManager] baseServerUrl]]];
+    
     if (![RKObjectManager sharedManager]) {
-        RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
+//        RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
 //        RKLogSetAppLoggingLevel(RKLogLevelDebug);
 //        RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
 
-        // TODO: BaseUrl: get from Settings / Lizense Information"
-        NSURL *baseUrl = [NSURL URLWithString:BaseUrl];
-        RKObjectManager *objectManager = [[RKObjectManager alloc] initWithBaseURL:[RKURL URLWithBaseURL:baseUrl]];
-        objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
-        return objectManager;
+        // TODO: BaseUrl: get from Settings / License Information"
+        objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
     } else {
-        return [RKObjectManager sharedManager];
+        objectManager = [RKObjectManager sharedManager];
     }
+
+    // base url changed (for what ever reason. Should only be the case in development
+    // TODO: Changing URLs at runtime doesn't work
+    // something with caching??
+    if (![baseUrl isEqual:objectManager.baseURL]) {
+        objectManager = nil;
+        objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
+    }
+    
+    objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
+    
+    return objectManager;
 }
 
 // Apple suggestion for singleton
@@ -73,12 +85,13 @@
 
 - (void)loadServersWithIdentifier:(id)identifier andBlock:(void (^)(id data, NSError * error))block {
     XLog();
+    if ([[SettingsManager sharedManager] useDummyData]) {
+        NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
+        block(data, nil);
+        return;
+    }
     // LIVE [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
-//    [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
-    
-    // DUMMY!
-    NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
-    block(data, nil);
+    [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
 }
 
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withIdentifier:(id)identifier usingBlock:(void (^)(id data, NSError * error))block

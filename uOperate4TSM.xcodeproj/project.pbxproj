@@ -66,6 +66,7 @@
 		0119243515A187D30007F253 /* BaseSettingsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243415A187D30007F253 /* BaseSettingsStore.m */; };
 		0119243815A188820007F253 /* SettingsStoreUserDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243715A188800007F253 /* SettingsStoreUserDefaults.m */; };
 		0123DEDF164025F300B39042 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0123DEDE164025F300B39042 /* Default-568h@2x.png */; };
+		0123DEE21640323500B39042 /* SettingsManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 0123DEE11640323500B39042 /* SettingsManager.m */; };
 		012AF7F81600BACD00A7D892 /* ButtonTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */; };
 		012AF8001601D2B700A7D892 /* bar_btn_selected@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7FD1601D2B600A7D892 /* bar_btn_selected@2x.png */; };
 		012AF8011601D2B700A7D892 /* bar_btn_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7FE1601D2B600A7D892 /* bar_btn_highlighted@2x.png */; };
@@ -447,6 +448,8 @@
 		0119243615A1887E0007F253 /* SettingsStoreUserDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsStoreUserDefaults.h; sourceTree = "<group>"; };
 		0119243715A188800007F253 /* SettingsStoreUserDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsStoreUserDefaults.m; sourceTree = "<group>"; };
 		0123DEDE164025F300B39042 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
+		0123DEE01640323500B39042 /* SettingsManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsManager.h; sourceTree = "<group>"; };
+		0123DEE11640323500B39042 /* SettingsManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsManager.m; sourceTree = "<group>"; };
 		012AF7F61600BACD00A7D892 /* ButtonTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ButtonTableViewController.h; sourceTree = "<group>"; };
 		012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ButtonTableViewController.m; sourceTree = "<group>"; };
 		012AF7FD1601D2B600A7D892 /* bar_btn_selected@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar_btn_selected@2x.png"; sourceTree = "<group>"; };
@@ -1404,6 +1407,8 @@
 				0119243715A188800007F253 /* SettingsStoreUserDefaults.m */,
 				0119243315A187D30007F253 /* BaseSettingsStore.h */,
 				0119243415A187D30007F253 /* BaseSettingsStore.m */,
+				0123DEE01640323500B39042 /* SettingsManager.h */,
+				0123DEE11640323500B39042 /* SettingsManager.m */,
 				01BBAAC21566496E007C0154 /* Server.h */,
 				01BBAAC31566496E007C0154 /* Server.m */,
 				01A27794159A0C4400A3E0F6 /* User.h */,
@@ -2171,6 +2176,7 @@
 				01AE12D8162DAC5500AA1D9B /* DefaultTextField.m in Sources */,
 				0189D4691631717100A84A2B /* UTPopup.m in Sources */,
 				0189D46C1631722E00A84A2B /* UTAlertView.m in Sources */,
+				0123DEE21640323500B39042 /* SettingsManager.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -181,19 +181,18 @@
                                                   andStyle:UITableViewStylePlain];
     serverController.delegate = self;
 
-    // TODO: in iOS, the method of presenting a new Viewcontroller crashes, so we just put the
-    // Serverlist in the current NavigationController since we find a solution....
-    
     // for whatever reason it's not possible to show a modal controller with currentContext,
     // if we are in the master view of a SplitViewController presented portrait
-//    if (UIInterfaceOrientationIsPortrait(self.interfaceOrientation) && Common.isIPad) {
+    if (Common.isIPad) {
+        // UIInterfaceOrientationIsPortrait(self.interfaceOrientation) &&
+        // TODO: in iOS, the method of presenting a new Viewcontroller (in UIInterfaceOrientationIsPortrait)  crashes, so we just put theServerlist in the current NavigationController since we find a solution....
         [self.navigationController pushViewController:serverController animated:YES];
-//    } else {
-//       UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
-//       [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
-//       [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-//        [self presentViewController:navController animated:YES completion:NULL];
-//    }
+    } else {
+       UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
+       [navController setModalPresentationStyle:UIModalPresentationCurrentContext];
+       [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+        [self presentViewController:navController animated:YES completion:NULL];
+    }
 }
 
 - (void)initSegmentedControl {
@@ -454,7 +453,7 @@
 }
 
 - (BOOL)canAutorotate {
-    return !(Common.isIPad && !self.selectedItem);
+    return (self.selectedItem != nil);
 }
 
 #pragma mark -
@@ -465,7 +464,7 @@
 
 // iOS6
 - (NSUInteger)supportedInterfaceOrientations {
-    if (!self.canAutorotate) {
+    if (!self.canAutorotate && Common.isIPad) {
         return UIInterfaceOrientationMaskLandscape;
     }
     return [super supportedInterfaceOrientations];
@@ -473,7 +472,7 @@
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     // if there is no server choosen, than we don't want to see an empty detail view in Portrait mode
-    if (!self.canAutorotate) {
+    if (!self.canAutorotate && Common.isIPad) {
         return UIInterfaceOrientationIsLandscape(interfaceOrientation);
     }
     return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];
