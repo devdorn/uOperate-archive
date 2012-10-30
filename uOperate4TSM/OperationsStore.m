@@ -18,7 +18,7 @@
 
 #define klocalServerList @"LoacelServerList"
 
-#define BaseUrl @"https://devdorn/api/"
+#define BaseUrl @"http://vm-w8/api/"
 #define kAccessTokenHeader @"X-uOperate-AccessToken"
 #define kAccessToken @"AccessToken"
 
@@ -74,7 +74,8 @@
 - (void)loadServersWithIdentifier:(id)identifier andBlock:(void (^)(id data, NSError * error))block {
     XLog();
     // LIVE [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
-
+//    [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
+    
     // DUMMY!
     NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
     block(data, nil);
