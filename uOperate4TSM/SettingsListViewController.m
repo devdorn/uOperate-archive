@@ -7,7 +7,12 @@
 //
 
 #import "SettingsListViewController.h"
+#import "SettingsManager.h"
 #import "BaseCell.h"
+#import "FormFieldCell.h"
+
+#define kBaseUrl @"BaseUrl"
+#define FormFieldCellIdentifier @"FormFieldCell"
 
 @implementation SettingsListViewController
 
@@ -15,6 +20,7 @@
     self = [super initWithStyle:style];
     if (self) {
         self.title = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.title"];
+        self.tableView.allowsSelection = NO;
     }
     return self;
 }
@@ -33,6 +39,11 @@
     
     [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
                                          animated:YES];
+    
+    // identifier and nibname are the same
+    UINib *nib = [UINib nibWithNibName:FormFieldCellIdentifier bundle:nil];
+    [[self tableView] registerNib:nib forCellReuseIdentifier:FormFieldCellIdentifier];
+
 }
 
 - (void)endDialog {
@@ -53,13 +64,27 @@
     [self endDialog];
 }
 
+
+#pragma mark - FormField Delegate
+- (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
+    UITextField *textField = baseFormFieldCell.textField;
+    if (textField.key == kBaseUrl) {
+        [[SettingsManager sharedManager] setBaseServerUrl:textField.text];
+    }
+    
+    [[self view] endEditing:YES];
+    
+    return YES;
+}
+
+
 #pragma mark - TableView Delegate
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return 2;
+    return 1;
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 2;
+    return 1;
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
@@ -67,24 +92,45 @@
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    return [NSString stringWithFormat:@"Headline %d", section];
+    return @""; //[NSString stringWithFormat:@"Headline %d", section];
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    SettingsListViewController *settings2 = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
-    settings2.subController = YES;
-    [[self navigationController] pushViewController:settings2 animated:YES];
-}
+// DUMMY
+//- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+//    SettingsListViewController *settings2 = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
+//    settings2.subController = YES;
+//    [[self navigationController] pushViewController:settings2 animated:YES];
+//}
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    BaseCell *cell = [tableView dequeueReusableCellWithIdentifier:@"DummyCell"];
-    
-    if (!cell) {
-        cell = [[BaseCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"DummyCell"];
-        [cell setAccessoryType:UITableViewCellAccessoryDisclosureIndicator];
-    }
 
-    [[cell textLabel] setText:[NSString stringWithFormat:@"Test %d.%d", indexPath.section, indexPath.row]];
+    UITableViewCell *cell;
+    
+    if (indexPath.section == 0) {
+        switch (indexPath.row) {
+            case 0:{
+                //
+                FormFieldCell *formFieldCell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCellIdentifier];
+                formFieldCell.label.text = @"BaseUrl";
+                formFieldCell.delegate = self;
+                
+                UITextField *textField = formFieldCell.textField;
+                textField.placeholder = NOTSET_STRING;
+                textField.key = kBaseUrl;
+                textField.text = [[SettingsManager sharedManager] baseServerUrl];
+                textField.keyboardType = UIKeyboardTypeURL;
+                
+                cell = formFieldCell;
+                break;
+            }
+            case 1:{
+                //
+                break;
+            }
+            default:
+                break;
+        }
+    }
 
     return cell;
 }

@@ -448,7 +448,7 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) {
-        NSString *filterCellIdentifier = @"FilterCell";
+        static NSString *filterCellIdentifier = @"FilterCell";
         BaseCell *cell = [tableView dequeueReusableCellWithIdentifier:filterCellIdentifier];
         if (!cell) {
             cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];

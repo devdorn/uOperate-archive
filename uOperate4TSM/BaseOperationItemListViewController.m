@@ -669,7 +669,7 @@
 }
 
 - (BaseCell * )emptyResultCell {
-    NSString *identifier = @"EmptyCell";
+    static NSString *identifier = @"EmptyCell";
     BaseCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
     if (!cell) {
         cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];

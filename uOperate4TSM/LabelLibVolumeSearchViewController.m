@@ -145,7 +145,7 @@
 
     // only section 0 is our playground. We need to get the sepcial value seperated
     if (indexPath.section == 0) {
-        NSString *identifier = @"cell";
+        static NSString *identifier = @"cell";
         BaseCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
         
         if (!cell) {

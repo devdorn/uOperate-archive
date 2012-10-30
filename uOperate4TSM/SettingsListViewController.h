@@ -7,8 +7,9 @@
 //
 
 #import "BaseUITableViewController.h"
+#import "FormFieldCellDelegate.h"
 
-@interface SettingsListViewController : BaseUITableViewController
+@interface SettingsListViewController : BaseUITableViewController <FormFieldCellDelegate>
 
 @property (nonatomic, strong)  UIBarButtonItem *cancelButton;
 @property (nonatomic, strong)  UIBarButtonItem *doneButton;

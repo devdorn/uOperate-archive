@@ -15,6 +15,7 @@
 @interface ServerListViewController () {
     BOOL _canAutorotate;
 }
+
 @end
 
 @implementation ServerListViewController
@@ -29,7 +30,7 @@
 
         self.selectedItems = [[NSMutableArray alloc] initWithArray:selectedServers copyItems:YES];
         self.doneButton.enabled =  (self.selectedItems.count > 0);
-        _canAutorotate = Common.isIPad && (self.selectedItems.count > 0);
+        _canAutorotate = (self.selectedItems.count > 0);
         
         [self refreshData];
     }
@@ -172,7 +173,7 @@
 
 // iOS6
 - (NSUInteger)supportedInterfaceOrientations {
-    if (!_canAutorotate) {
+    if (!_canAutorotate && Common.isIPad) {
         return UIInterfaceOrientationMaskLandscape;
     }
     return [super supportedInterfaceOrientations];
@@ -180,11 +181,10 @@
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
     // if there is no server choosen, than we don't want to see an empty detail view in Portrait mode
-    if (!_canAutorotate) {
+    if (!_canAutorotate && Common.isIPad) {
         return UIInterfaceOrientationIsLandscape(interfaceOrientation);
     }
     return [super shouldAutorotateToInterfaceOrientation:interfaceOrientation];
 }
-
 
 @end

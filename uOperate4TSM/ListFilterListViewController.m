@@ -163,8 +163,8 @@
     BaseCell *cell;
         
     if (self.listFilterPresentationMode == ListFilterPresentationModeFilterList) {
-        NSString *filterCellIdentifier = @"FilterCell";
-        NSString *filterCellWithTextFieldIdentifier = @"FilterCellWithTextField";
+        static NSString *filterCellIdentifier = @"FilterCell";
+        static NSString *filterCellWithTextFieldIdentifier = @"FilterCellWithTextField";
         
         ListFilterProperty *listFilterProperty = [self.sourceItems objectAtIndex:indexPath.row];
         if (listFilterProperty.possibleFilterValues.count) {
@@ -206,7 +206,7 @@
             cell = formFieldCell;
         }
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
-        NSString *filterPossibleValuesCellIdentifier = @"FilterPossibleValuesCell";
+        static NSString *filterPossibleValuesCellIdentifier = @"FilterPossibleValuesCell";
         cell = [tableView dequeueReusableCellWithIdentifier:filterPossibleValuesCellIdentifier];
         if (!cell) {
             cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterPossibleValuesCellIdentifier];

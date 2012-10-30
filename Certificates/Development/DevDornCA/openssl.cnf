@@ -23,7 +23,7 @@ basicConstraints = CA:true
 basicConstraints = CA:FALSE
 keyUsage = digitalSignature, keyEncipherment, dataEncipherment
 extendedKeyUsage = serverAuth
-subjectAltName = IP:192.168.0.25,DNS:devdorn
+subjectAltName = DNS:vm-w8
 nsCertType = server
 
 

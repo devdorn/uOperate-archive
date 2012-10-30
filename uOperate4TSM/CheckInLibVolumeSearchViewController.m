@@ -94,7 +94,7 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    NSString *identifier = @"cell";
+    static NSString *identifier = @"cell";
     BaseCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
     
     if (!cell) {
