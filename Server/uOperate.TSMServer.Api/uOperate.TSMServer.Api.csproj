@@ -207,6 +207,7 @@
     <Content Include="Content\client.p12" />
     <Content Include="Content\devdornCA.der" />
     <None Include="Content\wrongClient.p12" />
+    <None Include="Properties\PublishProfiles\UrwTec Cloud FTP - Staging .pubxml" />
     <None Include="Scripts\jquery-1.7.1.intellisense.js" />
     <Content Include="Scripts\jquery-1.7.1.js" />
     <Content Include="Scripts\jquery-1.7.1.min.js" />

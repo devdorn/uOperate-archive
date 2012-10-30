@@ -4,8 +4,10 @@ using System.Net;
 using System.Net.Http;
 using uOperate.TSMServer.Api.Models;
 
-namespace uOperate.TSMServer.Api.Controllers {
-    public class ServersController : AuthorizedApiController {
+namespace uOperate.TSMServer.Api.Controllers
+{
+    public class ServersController : AuthorizedApiController
+    {
 
         private Server[] _servers = new Server[]
             {
@@ -33,12 +35,26 @@ namespace uOperate.TSMServer.Api.Controllers {
                             Status = Enums.ServerStatus.ServerStatusWarning,
                             Version = "7.0"
                     },
+                 new Server
+                    {
+                        HostName = "TestHost1",
+                        Roles = new List<Enums.ServerRoles>
+                            {
+                                Enums.ServerRoles.ServerRoleLibraryClient,
+                                Enums.ServerRoles.ServerRoleEventServer
+                            },
+                            ServerName = "Server_3",
+                            Status = Enums.ServerStatus.ServerStatusWarning,
+                            Version = "7.0"
+                    },
                     
             };
 
-        public HttpResponseMessage GetAllServer() {
+        public HttpResponseMessage GetAllServer()
+        {
             var header = Constants.TOKEN_HEADER;
-            if (Request.Headers.Contains(header)) {
+            if (Request.Headers.Contains(header))
+            {
                 var headerValue = Request.Headers.GetValues(header).First();
                 WebApiApplication.Log.Info(string.Format("Header {0}={1}", header, headerValue));
             }
