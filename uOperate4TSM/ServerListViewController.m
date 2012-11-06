@@ -9,6 +9,7 @@
 #import "ServerListViewController.h"
 #import "OperationsStore.h"
 #import "Server.h"
+#import "SVProgressHUD.h"
 
 #define CellIdentifier @"OperationItemCell"
 
@@ -42,14 +43,17 @@
 }
 
 - (void)refreshData {
+    [SVProgressHUD show];
     [[OperationsStore sharedStore] loadServersWithIdentifier:self andBlock:^(id data, NSError *error) {
         if (!error) {
              self.sourceItems = data;
             [[self tableView] reloadData];
+            [SVProgressHUD dismiss];
         } else {
             UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Error" message:[error localizedDescription] onOk:^{
                 [self cancel:self];
             }];
+            [SVProgressHUD dismiss];
             [alert show];
         }
     }];
