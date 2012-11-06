@@ -27,6 +27,10 @@
     return [UIColor colorWithHex:0x626969];
 }
 
+- (UIColor *)switchOnTintColor {
+    return [UIColor colorWithHex:0x51B7DB];
+}
+
 - (UIColor *)tableSectionHeaderTextColor {
     // original apple color
     //return [UIColor colorWithRed: 76.0f/255.0f green: 86.0f/255.0f blue: 108.0f/255.0f alpha:1.0f];

@@ -10,6 +10,7 @@
 #import "SettingsManager.h"
 #import "BaseCell.h"
 #import "FormFieldCell.h"
+#import "UIView+Size.h"
 
 #define kBaseUrl @"BaseUrl"
 #define FormFieldCellIdentifier @"FormFieldCell"
@@ -77,10 +78,14 @@
     return YES;
 }
 
+- (void)useDummyData:(id)sender {
+	[[SettingsManager sharedManager] setUseDummyData:((UISwitch *)sender).on];
+}
+
 
 #pragma mark - TableView Delegate
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return 1;
+    return 2;
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -91,15 +96,8 @@
     return [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
 }
 
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    return @""; //[NSString stringWithFormat:@"Headline %d", section];
-}
-
-// DUMMY
-//- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-//    SettingsListViewController *settings2 = [[SettingsListViewController alloc] initWithStyle:UITableViewStyleGrouped];
-//    settings2.subController = YES;
-//    [[self navigationController] pushViewController:settings2 animated:YES];
+//- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+//    return @"";
 //}
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -109,7 +107,6 @@
     if (indexPath.section == 0) {
         switch (indexPath.row) {
             case 0:{
-                //
                 FormFieldCell *formFieldCell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCellIdentifier];
                 formFieldCell.label.text = @"BaseUrl";
                 formFieldCell.delegate = self;
@@ -124,7 +121,17 @@
                 break;
             }
             case 1:{
-                //
+                cell = [[BaseCell alloc] init];
+                CGRect frame = CGRectMake(0, 0, 94.0, 27.0);
+                UISwitch *dummySwitch = [[UISwitch alloc]initWithFrame:frame];
+                dummySwitch.center = cell.center;
+                dummySwitch.right = cell.right;
+                dummySwitch.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
+                
+                [dummySwitch addTarget:self action:@selector(useDummyData:) forControlEvents:UIControlEventValueChanged];
+                dummySwitch.on = [[SettingsManager sharedManager] useDummyData];
+                cell.textLabel.text = @"Use Dummy Data";
+                [cell.contentView addSubview:dummySwitch];
                 break;
             }
             default:

@@ -226,6 +226,13 @@
     textFieldAppearance.backgroundColor = [theme textFieldBackgroundColor];
     textFieldAppearance.textColor = [theme textFieldTextColor];
     textFieldAppearance.borderStyle = UITextBorderStyleLine;
+    
+    //
+    // Switch
+    //
+    UISwitch *switchAppearance = [UISwitch appearance];
+    switchAppearance.tintColor = [theme baseTintColor];
+    switchAppearance.onTintColor = [theme switchOnTintColor];
 }
 
 + (UIView *)tableView:(UITableView *)tableView viewForHeaderWithSectionTitle:(NSString *)sectionTitel  {

@@ -16,6 +16,7 @@
 - (UIColor *)shadowColor;
 - (UIColor *)lightShadowColor;
 - (UIColor *)baseTintColor;
+- (UIColor *)switchOnTintColor;
 
 - (UIColor *)tableSectionHeaderTextColor;
 - (UIColor *)tableFooterTextColor;

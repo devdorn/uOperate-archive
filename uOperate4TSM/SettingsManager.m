@@ -51,8 +51,6 @@
 }
 
 - (BOOL)useDummyData {
-    // DUMMY FOR DUMMY ...
-    return YES;
    return [[SettingsStoreUserDefaults sharedStore] boolForKey:kUseDummyData];
 }
 
