@@ -22,6 +22,10 @@
 #define kAccessTokenHeader @"X-uOperate-AccessToken"
 #define kAccessToken @"AccessToken"
 
+@interface OperationsStore ()
+@property (nonatomic, strong) RKObjectManager *objectManager;
+@end
+
 @implementation OperationsStore
 
 + (OperationsStore *)sharedStore {
@@ -29,38 +33,42 @@
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         operationalStore = [[super allocWithZone:NULL] init];
-        [operationalStore initObjectMappings];
         operationalStore.currentRequests = [[NSMutableDictionary alloc] init];
     });
     return operationalStore;
 }
 
 - (RKObjectManager *)objectManager {
-    RKObjectManager *objectManager;
     RKURL *baseUrl = [RKURL URLWithBaseURL:[NSURL URLWithString:[[SettingsManager sharedManager] baseServerUrl]]];
+    BOOL initMappings = YES;
     
+//    RKLogSetAppLoggingLevel(RKLogLevelDebug);
+//    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
+//    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
+
     if (![RKObjectManager sharedManager]) {
-//        RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
-//        RKLogSetAppLoggingLevel(RKLogLevelDebug);
-//        RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
 
         // TODO: BaseUrl: get from Settings / License Information"
-        objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
+        _objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
     } else {
-        objectManager = [RKObjectManager sharedManager];
-        // base url changed (for what ever reason. Should only be the case in development
-        // TODO: Changing URLs at runtime doesn't work
-        // something with caching??
-        if (![baseUrl.absoluteString isEqualToString:objectManager.baseURL.absoluteString]) {
-            objectManager = nil;
-            objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
-            [RKObjectManager setSharedManager:objectManager];
-        }
+        _objectManager = [RKObjectManager sharedManager];
+        initMappings = NO;
+    }
+    
+    // base url changed (should only be the case in development)
+    if (![baseUrl.absoluteString isEqualToString:_objectManager.baseURL.absoluteString]) {
+        _objectManager = nil;
+        _objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
+        initMappings = YES;
     }
 
-    objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
+    _objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
     
-    return objectManager;
+    if (initMappings) {
+        [[OperationsStore sharedStore] initObjectMappingsForObjectManager:_objectManager];
+    }
+    
+    return _objectManager;
 }
 
 // Apple suggestion for singleton
@@ -73,9 +81,8 @@
     return self;
 }
 
-- (void)initObjectMappings {
-    XLog();
-    [self.objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@""];
+- (void)initObjectMappingsForObjectManager:(RKObjectManager *)objectManager {
+    [objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@""];
 }
 
 - (void)cancelRequestWithIdentifier:(id)identifier {

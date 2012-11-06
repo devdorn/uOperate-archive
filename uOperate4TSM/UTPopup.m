@@ -129,11 +129,12 @@
     // Obtaining the current device orientation
     UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
     
-    if (orientation == UIDeviceOrientationUnknown) {
+    if (orientation == UIDeviceOrientationUnknown
+        || (orientation == UIDeviceOrientationFaceUp
+        || orientation == UIDeviceOrientationFaceDown)) {
         // fallback
         orientation = [[UIApplication sharedApplication] statusBarOrientation];
-    } else if (orientation == UIDeviceOrientationFaceUp || orientation == UIDeviceOrientationFaceDown
-        || self.currentOrientation == orientation) {
+    } else if (self.currentOrientation == orientation) {
         // Ignoring specific orientations
         return;
     }

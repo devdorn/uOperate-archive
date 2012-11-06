@@ -65,6 +65,9 @@
 }
 
 - (void)done:(id)sender {
+    if (!self.baseUrl.length) {
+        self.useDummyData = YES;
+    }
     [[SettingsManager sharedManager] setUseDummyData:self.useDummyData];
     [[SettingsManager sharedManager] setBaseServerUrl:self.baseUrl];
     [self endDialog];
