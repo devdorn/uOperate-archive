@@ -48,16 +48,16 @@
         objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
     } else {
         objectManager = [RKObjectManager sharedManager];
+        // base url changed (for what ever reason. Should only be the case in development
+        // TODO: Changing URLs at runtime doesn't work
+        // something with caching??
+        if (![baseUrl.absoluteString isEqualToString:objectManager.baseURL.absoluteString]) {
+            objectManager = nil;
+            objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
+            [RKObjectManager setSharedManager:objectManager];
+        }
     }
 
-    // base url changed (for what ever reason. Should only be the case in development
-    // TODO: Changing URLs at runtime doesn't work
-    // something with caching??
-    if (![baseUrl isEqual:objectManager.baseURL]) {
-        objectManager = nil;
-        objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
-    }
-    
     objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
     
     return objectManager;
@@ -90,7 +90,6 @@
         block(data, nil);
         return;
     }
-    // LIVE [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
     [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
 }
 

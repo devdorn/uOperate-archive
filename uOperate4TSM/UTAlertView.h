@@ -32,7 +32,6 @@ typedef void (^UTAlertViewCancelBlock)();
 
 - (id)initWithDefaultSingleOkButtonAndTitle:(NSString *)title
                                      message:(NSString *)message
-                                        onOk:(UTAlertViewOkBlock)ok
-                                   onCancel:(UTAlertViewCancelBlock)cancel;
+                                        onOk:(UTAlertViewOkBlock)ok;
 
 @end

@@ -9,7 +9,7 @@
 #import "SettingsListViewController.h"
 #import "SettingsManager.h"
 #import "BaseCell.h"
-#import "FormFieldCell.h"
+
 #import "UIView+Size.h"
 
 #define kBaseUrl @"BaseUrl"
@@ -44,6 +44,9 @@
     // identifier and nibname are the same
     UINib *nib = [UINib nibWithNibName:FormFieldCellIdentifier bundle:nil];
     [[self tableView] registerNib:nib forCellReuseIdentifier:FormFieldCellIdentifier];
+    
+    self.useDummyData = [[SettingsManager sharedManager] useDummyData];
+    self.baseUrl = [[SettingsManager sharedManager] baseServerUrl];
 
 }
 
@@ -62,6 +65,8 @@
 }
 
 - (void)done:(id)sender {
+    [[SettingsManager sharedManager] setUseDummyData:self.useDummyData];
+    [[SettingsManager sharedManager] setBaseServerUrl:self.baseUrl];
     [self endDialog];
 }
 
@@ -70,7 +75,14 @@
 - (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
     UITextField *textField = baseFormFieldCell.textField;
     if (textField.key == kBaseUrl) {
-        [[SettingsManager sharedManager] setBaseServerUrl:textField.text];
+        self.baseUrl = textField.text;
+        if (!textField.text.length) {
+            self.dummyDataSwitch.on = YES;
+            self.useDummyData = YES;
+            self.dummyDataSwitch.enabled = NO;
+        } else {
+            self.dummyDataSwitch.enabled = YES;
+        }
     }
     
     [[self view] endEditing:YES];
@@ -79,9 +91,21 @@
 }
 
 - (void)useDummyData:(id)sender {
-	[[SettingsManager sharedManager] setUseDummyData:((UISwitch *)sender).on];
+    self.useDummyData = ((UISwitch *)sender).on;
 }
 
+- (UISwitch *)dummyDataSwitch {
+    if (!_dummyDataSwitch) {
+        CGRect frame = CGRectMake(0, 0, 94.0, 27.0);
+        _dummyDataSwitch = [[UISwitch alloc]initWithFrame:frame];
+        _dummyDataSwitch.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
+        
+        [_dummyDataSwitch addTarget:self action:@selector(useDummyData:) forControlEvents:UIControlEventValueChanged];
+    }
+    _dummyDataSwitch.on = self.useDummyData;
+    
+    return _dummyDataSwitch;
+}
 
 #pragma mark - TableView Delegate
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -100,6 +124,7 @@
 //    return @"";
 //}
 
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
     UITableViewCell *cell;
@@ -114,24 +139,19 @@
                 UITextField *textField = formFieldCell.textField;
                 textField.placeholder = NOTSET_STRING;
                 textField.key = kBaseUrl;
-                textField.text = [[SettingsManager sharedManager] baseServerUrl];
+                textField.text = self.baseUrl;
                 textField.keyboardType = UIKeyboardTypeURL;
+                textField.autocorrectionType = UITextAutocorrectionTypeNo;
                 
                 cell = formFieldCell;
                 break;
             }
             case 1:{
                 cell = [[BaseCell alloc] init];
-                CGRect frame = CGRectMake(0, 0, 94.0, 27.0);
-                UISwitch *dummySwitch = [[UISwitch alloc]initWithFrame:frame];
-                dummySwitch.center = cell.center;
-                dummySwitch.right = cell.right;
-                dummySwitch.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
-                
-                [dummySwitch addTarget:self action:@selector(useDummyData:) forControlEvents:UIControlEventValueChanged];
-                dummySwitch.on = [[SettingsManager sharedManager] useDummyData];
+                self.dummyDataSwitch.center = cell.center;
+                self.dummyDataSwitch.right = cell.right;
                 cell.textLabel.text = @"Use Dummy Data";
-                [cell.contentView addSubview:dummySwitch];
+                [cell.contentView addSubview:self.dummyDataSwitch];
                 break;
             }
             default:

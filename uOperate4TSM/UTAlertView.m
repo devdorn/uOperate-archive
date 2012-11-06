@@ -37,12 +37,11 @@
 
 - (id)initWithDefaultSingleOkButtonAndTitle:(NSString *)title
                                     message:(NSString *)message
-                                       onOk:(UTAlertViewOkBlock)ok
-                                   onCancel:(UTAlertViewCancelBlock)cancel {
+                                       onOk:(UTAlertViewOkBlock)ok {
     return [self initWithTitle:title message:message
              cancelButtonTitle:nil
                  okButtonTitle:[Common localizedString:@"Ok" withLocalisationPrefix:@"Simple"]
-                          onOk:ok onCancel:cancel];
+                          onOk:ok onCancel:nil];
     
 }
 

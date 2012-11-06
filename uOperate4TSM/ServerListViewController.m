@@ -47,7 +47,9 @@
              self.sourceItems = data;
             [[self tableView] reloadData];
         } else {
-            UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Error" message:[error localizedDescription] onOk:^{} onCancel:^{}];
+            UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Error" message:[error localizedDescription] onOk:^{
+                [self cancel:self];
+            }];
             [alert show];
         }
     }];

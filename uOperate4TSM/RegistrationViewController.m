@@ -102,7 +102,7 @@
         // appropriate here (there's nowhere to put the final status in the
         // table view).
         
-        UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Get Failed" message:nil onOk:^{} onCancel:^{}];
+        UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Get Failed" message:nil onOk:^{}];
         [alert show];
     }
     [self updateStatus:statusString];
@@ -145,7 +145,7 @@
         // appropriate here (there's nowhere to put the final status in the
         // table view).
         
-        UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Get Failed" message:nil onOk:^{} onCancel:^{}];
+        UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Get Failed" message:nil onOk:^{}];
         [alert show];
     }
     [self updateStatus:statusString];
@@ -355,7 +355,7 @@
         }
         case CredentialImportStatusFailed: {
             [self updateStatus:@"Import failed"];
-            UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Import Failed" message:nil onOk:^{} onCancel:^{}];
+            UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Import Failed" message:nil onOk:^{}];
             [alert show];
             break;
         }
