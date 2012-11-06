@@ -141,6 +141,7 @@
 		01932DFF164965760029A480 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01932DFC164965760029A480 /* Default-568h@2x.png */; };
 		01932E02164965A20029A480 /* Default-Landscape~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 01932E00164965A20029A480 /* Default-Landscape~ipad.png */; };
 		01932E03164965A20029A480 /* Default-Portrait~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 01932E01164965A20029A480 /* Default-Portrait~ipad.png */; };
+		01932E0F1649B1C70029A480 /* LaunchImageTransition.m in Sources */ = {isa = PBXBuildFile; fileRef = 01932E0D1649AFA20029A480 /* LaunchImageTransition.m */; };
 		01A27793159A0B8300A3E0F6 /* OperationsProcessStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */; };
 		01A27796159A0C4400A3E0F6 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27795159A0C4400A3E0F6 /* User.m */; };
 		01A3B39215AB09F8005735C5 /* BaseCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A3B39115AB09F8005735C5 /* BaseCustomCell.m */; };
@@ -558,6 +559,8 @@
 		01932DFC164965760029A480 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
 		01932E00164965A20029A480 /* Default-Landscape~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default-Landscape~ipad.png"; path = "Downsampled images/Default-Landscape~ipad.png"; sourceTree = "<group>"; };
 		01932E01164965A20029A480 /* Default-Portrait~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default-Portrait~ipad.png"; path = "Downsampled images/Default-Portrait~ipad.png"; sourceTree = "<group>"; };
+		01932E0C1649AFA20029A480 /* LaunchImageTransition.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LaunchImageTransition.h; sourceTree = "<group>"; };
+		01932E0D1649AFA20029A480 /* LaunchImageTransition.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LaunchImageTransition.m; sourceTree = "<group>"; };
 		01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsProcessStore.h; sourceTree = "<group>"; };
 		01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsProcessStore.m; sourceTree = "<group>"; };
 		01A27794159A0C4400A3E0F6 /* User.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = User.h; sourceTree = "<group>"; };
@@ -1253,6 +1256,8 @@
 				017E724215A493440004210D /* BaseUOperateModel.h */,
 				01CC6A7C15BEECA5000DA159 /* ListFilterProperty.h */,
 				01CC6A7D15BEECA5000DA159 /* ListFilterProperty.m */,
+				01932E0C1649AFA20029A480 /* LaunchImageTransition.h */,
+				01932E0D1649AFA20029A480 /* LaunchImageTransition.m */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -2193,6 +2198,7 @@
 				0189D4691631717100A84A2B /* UTPopup.m in Sources */,
 				0189D46C1631722E00A84A2B /* UTAlertView.m in Sources */,
 				0123DEE21640323500B39042 /* SettingsManager.m in Sources */,
+				01932E0F1649B1C70029A480 /* LaunchImageTransition.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
