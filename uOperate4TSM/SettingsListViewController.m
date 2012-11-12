@@ -47,7 +47,6 @@
     
     self.useDummyData = [[SettingsManager sharedManager] useDummyData];
     self.baseUrl = [[SettingsManager sharedManager] baseServerUrl];
-
 }
 
 - (void)endDialog {
@@ -142,7 +141,7 @@
                 UITextField *textField = formFieldCell.textField;
                 textField.placeholder = NOTSET_STRING;
                 textField.key = kBaseUrl;
-                textField.text = self.baseUrl;
+                textField.text = (self.baseUrl) ?: @"";
                 textField.keyboardType = UIKeyboardTypeURL;
                 textField.autocorrectionType = UITextAutocorrectionTypeNo;
                 

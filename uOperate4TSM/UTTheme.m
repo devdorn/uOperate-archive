@@ -231,7 +231,6 @@
     // Switch
     //
     UISwitch *switchAppearance = [UISwitch appearance];
-    switchAppearance.tintColor = [theme baseTintColor];
     switchAppearance.onTintColor = [theme switchOnTintColor];
 }
 

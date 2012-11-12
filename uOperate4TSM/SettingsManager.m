@@ -41,8 +41,9 @@
 - (NSString *)baseServerUrl {
     // dev @"http://vm-w8/api/"
     // stg @"http://uoperate-web-01.cloudapp.net/api/"
-   XLog(@"BaseUrl : %@", [[SettingsStoreUserDefaults sharedStore] objectForKey:kBaseServerUrl]);
-   return [[SettingsStoreUserDefaults sharedStore] objectForKey:kBaseServerUrl];
+    NSString *baseUrl = [[SettingsStoreUserDefaults sharedStore] objectForKey:kBaseServerUrl];
+//   XLog(@"BaseUrl : %@", baseUrl);
+   return baseUrl;
 }
 
 - (void)setUseDummyData:(BOOL)useDummyData {
@@ -51,6 +52,10 @@
 }
 
 - (BOOL)useDummyData {
+    if (!self.baseServerUrl) {
+        [self setUseDummyData:YES];
+        return YES;
+    }
    return [[SettingsStoreUserDefaults sharedStore] boolForKey:kUseDummyData];
 }
 
