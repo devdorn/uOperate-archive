@@ -14,10 +14,10 @@
 
 @property (nonatomic, strong) UIBarButtonItem *cancelButton;
 @property (nonatomic, strong) UIBarButtonItem *doneButton;
-@property (nonatomic, strong) UISwitch *dummyDataSwitch;
+@property (nonatomic, strong) UISwitch *demoDataSwitch;
 
 @property (nonatomic, copy) NSString *baseUrl;
-@property (nonatomic) BOOL useDummyData;
+@property (nonatomic) BOOL useDemoData;
 
 @property (nonatomic, getter = isSubController) BOOL subController;
 

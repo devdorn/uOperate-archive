@@ -45,7 +45,7 @@
     UINib *nib = [UINib nibWithNibName:FormFieldCellIdentifier bundle:nil];
     [[self tableView] registerNib:nib forCellReuseIdentifier:FormFieldCellIdentifier];
     
-    self.useDummyData = [[SettingsManager sharedManager] useDummyData];
+    self.useDemoData = [[SettingsManager sharedManager] useDemoData];
     self.baseUrl = [[SettingsManager sharedManager] baseServerUrl];
 }
 
@@ -65,9 +65,9 @@
 
 - (void)done:(id)sender {
     if (!self.baseUrl.length) {
-        self.useDummyData = YES;
+        self.useDemoData = YES;
     }
-    [[SettingsManager sharedManager] setUseDummyData:self.useDummyData];
+    [[SettingsManager sharedManager] setUseDemoData:self.useDemoData];
     [[SettingsManager sharedManager] setBaseServerUrl:self.baseUrl];
     [self endDialog];
 }
@@ -79,11 +79,11 @@
     if (textField.key == kBaseUrl) {
         self.baseUrl = textField.text;
         if (!textField.text.length) {
-            self.dummyDataSwitch.on = YES;
-            self.useDummyData = YES;
-            self.dummyDataSwitch.enabled = NO;
+            self.demoDataSwitch.on = YES;
+            self.useDemoData = YES;
+            self.demoDataSwitch.enabled = NO;
         } else {
-            self.dummyDataSwitch.enabled = YES;
+            self.demoDataSwitch.enabled = YES;
         }
     }
     
@@ -93,20 +93,20 @@
 }
 
 - (void)useDummyData:(id)sender {
-    self.useDummyData = ((UISwitch *)sender).on;
+    self.useDemoData = ((UISwitch *)sender).on;
 }
 
-- (UISwitch *)dummyDataSwitch {
-    if (!_dummyDataSwitch) {
+- (UISwitch *)demoDataSwitch {
+    if (!_demoDataSwitch) {
         CGRect frame = CGRectMake(0, 0, 94.0, 27.0);
-        _dummyDataSwitch = [[UISwitch alloc]initWithFrame:frame];
-        _dummyDataSwitch.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
+        _demoDataSwitch = [[UISwitch alloc]initWithFrame:frame];
+        _demoDataSwitch.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
         
-        [_dummyDataSwitch addTarget:self action:@selector(useDummyData:) forControlEvents:UIControlEventValueChanged];
+        [_demoDataSwitch addTarget:self action:@selector(useDummyData:) forControlEvents:UIControlEventValueChanged];
     }
-    _dummyDataSwitch.on = self.useDummyData;
+    _demoDataSwitch.on = self.useDemoData;
     
-    return _dummyDataSwitch;
+    return _demoDataSwitch;
 }
 
 #pragma mark - TableView Delegate
@@ -150,10 +150,10 @@
             }
             case 1:{
                 cell = [[BaseCell alloc] init];
-                self.dummyDataSwitch.center = cell.center;
-                self.dummyDataSwitch.right = cell.right;
-                cell.textLabel.text = @"Use Dummy Data";
-                [cell.contentView addSubview:self.dummyDataSwitch];
+                self.demoDataSwitch.center = cell.center;
+                self.demoDataSwitch.right = cell.right;
+                cell.textLabel.text = @"Use Demo Data";
+                [cell.contentView addSubview:self.demoDataSwitch];
                 break;
             }
             default:

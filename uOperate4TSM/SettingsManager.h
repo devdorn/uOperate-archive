@@ -15,7 +15,7 @@
 - (void)setBaseServerUrl:(NSString *)baseServerUrl;
 - (NSString *)baseServerUrl;
 
-- (void)setUseDummyData:(BOOL)useDummyData;
-- (BOOL)useDummyData;
+- (void)setUseDemoData:(BOOL)useDemoData;
+- (BOOL)useDemoData;
 
 @end

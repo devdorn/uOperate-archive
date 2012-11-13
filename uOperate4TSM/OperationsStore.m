@@ -92,7 +92,7 @@
 
 - (void)loadServersWithIdentifier:(id)identifier andBlock:(void (^)(id data, NSError * error))block {
     XLog();
-    if ([[SettingsManager sharedManager] useDummyData]) {
+    if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
         block(data, nil);
         return;

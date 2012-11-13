@@ -10,7 +10,7 @@
 #import "SettingsStoreUserDefaults.h"
 
 #define kBaseServerUrl @"baseServerUrl"
-#define kUseDummyData @"useDummyData"
+#define kUseDemoData @"useDemoData"
 
 @implementation SettingsManager
 
@@ -46,17 +46,17 @@
    return baseUrl;
 }
 
-- (void)setUseDummyData:(BOOL)useDummyData {
-    [[SettingsStoreUserDefaults sharedStore] setBool:useDummyData forKey:kUseDummyData];
+- (void)setUseDemoData:(BOOL)useDemoData {
+    [[SettingsStoreUserDefaults sharedStore] setBool:useDemoData forKey:kUseDemoData];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
-- (BOOL)useDummyData {
+- (BOOL)useDemoData {
     if (!self.baseServerUrl) {
-        [self setUseDummyData:YES];
+        [self setUseDemoData:YES];
         return YES;
     }
-   return [[SettingsStoreUserDefaults sharedStore] boolForKey:kUseDummyData];
+   return [[SettingsStoreUserDefaults sharedStore] boolForKey:kUseDemoData];
 }
 
 @end
