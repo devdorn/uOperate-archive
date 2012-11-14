@@ -15,3 +15,6 @@
 
 @interface ServerMappings : ObjectMappings
 @end
+
+@interface ResultStatusMappings : ObjectMappings
+@end

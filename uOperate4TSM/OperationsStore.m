@@ -7,6 +7,8 @@
 //
 
 #import "OperationsStore.h"
+#import "BaseUOperateModel.h"
+#import "ResultStatus.h"
 #import "Server.h"
 #import "Drive.h"
 #import "Library.h"
@@ -82,29 +84,30 @@
 }
 
 - (void)initObjectMappingsForObjectManager:(RKObjectManager *)objectManager {
-    [objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@""];
+    [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"resultStatus"];
+    [objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@"data.servers"];
 }
 
-- (void)cancelRequestWithIdentifier:(id)identifier {
-    RKRequest *request = [self.currentRequests objectForKey:[NSNumber numberWithUnsignedInt:[identifier hash]]];
+- (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier {
+    RKRequest *request = [self.currentRequests objectForKey:[NSNumber numberWithUnsignedInt:[requestIdentifier hash]]];
     [self.objectManager.requestQueue cancelRequest:request];
 }
 
-- (void)loadServersWithIdentifier:(id)identifier andBlock:(void (^)(id data, NSError * error))block {
+- (void)loadServersWithRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
     XLog();
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
         block(data, nil);
         return;
     }
-    [self loadObjectsAtResourcePath:@"/servers" withIdentifier:identifier usingBlock:block];
+    [self loadObjectsAtResourcePath:@"/servers" withRequestIdentifier:requestIdentifier usingBlock:block];
 }
 
-- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withIdentifier:(id)identifier usingBlock:(void (^)(id data, NSError * error))block
+- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withRequestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block
 {
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
         self.currentChallenge = nil;
-        NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[identifier hash]];
+        NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[requestIdentifier hash]];
 
         // we need to cancel requests, therfore we must be save them temporary
         if (![self.currentRequests objectForKey:newIdentifier]) {
@@ -199,13 +202,41 @@
         };
 
         loader.onDidLoadObjects = ^(NSArray *objects) {
+            XLog(@"objects = %@", objects);
+            
             if (!needsAuthentication) {
-                block(objects, nil);
+                assert([[objects objectAtIndex:0] isKindOfClass:[ResultStatus class]]);
+                
+                ResultStatus *resultStatus = [objects objectAtIndex:0];
+                if (resultStatus.code != 0) {
+                    NSError *error = [NSError
+                                      errorWithDomain:ERROR_DOMAIN
+                                      code:resultStatus.code
+                                      userInfo:[NSDictionary
+                                                dictionaryWithObject:resultStatus.message
+                                                forKey:NSLocalizedDescriptionKey]];
+                
+                    block(nil, error);
+                    return;
+                }
+
+                XLog(@"resultStatus.message = %@", resultStatus.message);
+                
+                // DUMMY!!!
+                // TODO: this is not good! We need somthing mor stable!
+                // How can we make an "transfer" object with variable mappings?
+                
+                // we have to remove the first object from the array (this is the status object)
+                NSMutableArray *newData = [NSMutableArray arrayWithArray:objects];
+                [newData removeObjectAtIndex:0];
+                
+                block(newData, nil);
             }
         };
         
         loader.onDidFailLoadWithError = ^(NSError *error) {
             XLog(@"Error:%@", error);
+            block(nil, error);
         };
         
         loader.onDidFailWithError = ^(NSError *error) {
