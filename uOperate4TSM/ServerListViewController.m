@@ -44,7 +44,7 @@
 
 - (void)refreshData {
     [SVProgressHUD show];
-    [[OperationsStore sharedStore] loadServersWithIdentifier:self andBlock:^(id data, NSError *error) {
+    [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
         if (!error) {
              self.sourceItems = data;
             [[self tableView] reloadData];
@@ -60,7 +60,7 @@
 }
 
 - (void)cancelRequest {
-    [[OperationsStore sharedStore]cancelRequestWithIdentifier:self];
+    [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
