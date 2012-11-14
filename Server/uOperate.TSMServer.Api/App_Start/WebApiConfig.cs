@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Http;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Serialization;
+using System.Net.Http.Headers;
 
 // ReSharper disable CheckNamespace
 namespace uOperate.TSMServer.Api {
@@ -13,6 +14,8 @@ namespace uOperate.TSMServer.Api {
 
             var json = GlobalConfiguration.Configuration.Formatters.JsonFormatter;
             json.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
+            // to make sure, that browser request returns json to
+            json.SupportedMediaTypes.Add(new MediaTypeHeaderValue("text/html"));
             //json.SerializerSettings.Converters.Add(new StringEnumConverter());
             
             // Routes

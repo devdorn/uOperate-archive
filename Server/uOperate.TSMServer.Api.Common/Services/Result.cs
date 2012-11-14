@@ -1,0 +1,49 @@
+﻿using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace uOperate.TSMServer.Api.Common.Services {
+
+    public class Result {
+        public Status ResultStatus = new Status();
+        public object Data;
+
+        public Result() {}
+
+        public Result(string message) {
+            ResultStatus.Message = message;
+        }
+
+        public Result(ResultStatusCodes code, string message) {
+            ResultStatus.Code = code;
+            ResultStatus.Message = message;
+        }
+
+        public Result(ResultStatusCodes code, object data) {
+            ResultStatus.Code = code;
+            Data = data;
+        }
+
+        public Result(ResultStatusCodes code, string message, object data) {
+            ResultStatus.Code = code;
+            ResultStatus.Message = message;
+            Data = data;
+        }
+
+        
+    }
+
+    public enum ResultStatusCodes {
+        Ok = 0,
+        Error = 1,
+        // TBD
+    }
+
+    public class Status {
+        public ResultStatusCodes Code;
+        public string Message = string.Empty;
+    }
+}

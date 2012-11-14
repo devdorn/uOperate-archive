@@ -14,6 +14,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{A8778C
 		.nuget\NuGet.targets = .nuget\NuGet.targets
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Web Api", "Web Api", "{D01B49E4-7574-4A76-9083-A5D9FEB6B36D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -35,5 +37,10 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{14CCEDFE-2D28-4D5E-BF16-317105979D50} = {D01B49E4-7574-4A76-9083-A5D9FEB6B36D}
+		{6E1AF297-9106-4728-AA80-8D02B61DBCE7} = {D01B49E4-7574-4A76-9083-A5D9FEB6B36D}
+		{66FF986E-089C-4829-BCCE-B1AD9965EF2E} = {D01B49E4-7574-4A76-9083-A5D9FEB6B36D}
 	EndGlobalSection
 EndGlobal
