@@ -9,29 +9,12 @@
 #import "ObjectMappings.h"
 #import "ResultStatus.h"
 #import "Server.h"
+#import "Library.h"
+#import "LibraryVolume.h"
+#import "Drive.h"
 
 @implementation ObjectMappings
 + (RKObjectMapping *)RKObjectMapping{ return nil; }
-@end
-
-
-#pragma mark - ServerMappings
-
-@implementation ServerMappings
-
-+ (RKObjectMapping *)RKObjectMapping {
-    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Server class]];
-    [mapping mapAttributes:@"serverName", @"hostName", @"roles", @"status", @"version", nil];
-    
-//    [mapping mapKeyPath:@"serverName" toAttribute:@"serverName"];
-//    [mapping mapKeyPath:@"hostName" toAttribute:@"hostName"];
-//    [mapping mapKeyPath:@"roles" toAttribute:@"roles"];
-//    [mapping mapKeyPath:@"status" toAttribute:@"status"];
-//    [mapping mapKeyPath:@"version" toAttribute:@"version"];
-
-    return mapping;
-}
-
 @end
 
 #pragma mark - ResultStatusMappings
@@ -42,8 +25,58 @@
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ResultStatus class]];
     [mapping mapAttributes:@"code", @"message", nil];
     
-//    [mapping mapKeyPath:@"code" toAttribute:@"code"];
-//    [mapping mapKeyPath:@"message" toAttribute:@"message"];
+    //    [mapping mapKeyPath:@"code" toAttribute:@"code"];
+    //    [mapping mapKeyPath:@"message" toAttribute:@"message"];
+    return mapping;
+}
+
+@end
+
+
+#pragma mark - ServerMappings
+
+@implementation ServerMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Server class]];
+    [mapping mapAttributes:@"serverName", @"hostName", @"roles", @"status", @"version", nil];
+    return mapping;
+}
+
+@end
+
+#pragma mark - LibraryMappings
+
+@implementation LibraryMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Library class]];
+    [mapping mapAttributes:@"libraryName", @"libraryType", @"acsId", @"privateCategory", @"scratchCategory", @"wormscratchCat", @"externalMgr", @"shared", @"lanFree", @"obeyMountRetention", @"primaryLibMgr", @"WWNNumber", @"librarySerial", @"autolabel", @"relabelScratch", @"resetDrives", @"lastUpdateBy", @"lastUpdate", nil];
+    return mapping;
+}
+
+@end
+
+#pragma mark - LibraryVolumeMappings
+
+@implementation LibraryVolumeMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[LibraryVolume class]];
+    [mapping mapAttributes:@"libraryName", @"volumeName", @"status", @"owner", @"lastUse", @"homeElement", @"cleaningsLeft", @"devType",@"mediaType", nil];
+    return mapping;
+}
+
+@end
+
+#pragma mark - DriveMappings
+
+@implementation DriveMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Drive class]];
+    [mapping mapAttributes:
+     @"libraryName", @"driveName", @"deviceType", @"online", @"readFormats", @"writeFormats", @"elementId", @"acsDriveId", @"driveSerial", @"driveState", @"allocatedTo", @"lastUpdateBy", @"lastUpdate", @"cleaningFrequency", @"volumeName", nil];
     return mapping;
 }
 

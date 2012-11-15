@@ -84,8 +84,11 @@
 }
 
 - (void)initObjectMappingsForObjectManager:(RKObjectManager *)objectManager {
-    [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"resultStatus"];
+    [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"status"];
     [objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@"data.servers"];
+    [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
+    [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
+    [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
 }
 
 - (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier {
@@ -207,6 +210,8 @@
             if (!needsAuthentication) {
                 assert([[objects objectAtIndex:0] isKindOfClass:[ResultStatus class]]);
                 
+                // Server makes sure, that the first objwct is always the status
+                // TODO: thing about this. Do we have any other ideas?
                 ResultStatus *resultStatus = [objects objectAtIndex:0];
                 if (resultStatus.code != 0) {
                     NSError *error = [NSError
@@ -220,12 +225,8 @@
                     return;
                 }
 
-                XLog(@"resultStatus.message = %@", resultStatus.message);
-                
-                // DUMMY!!!
-                // TODO: this is not good! We need somthing mor stable!
+                // TODO: this is not good! We need somthing more stable!
                 // How can we make an "transfer" object with variable mappings?
-                
                 // we have to remove the first object from the array (this is the status object)
                 NSMutableArray *newData = [NSMutableArray arrayWithArray:objects];
                 [newData removeObjectAtIndex:0];
