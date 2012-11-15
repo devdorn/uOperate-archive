@@ -24,5 +24,10 @@ namespace uOperate.TSMServer.Api {
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
+
+        protected void Application_Error() {
+            var exception = Server.GetLastError();
+            Log.Error(null, exception);
+        }
     }
 }

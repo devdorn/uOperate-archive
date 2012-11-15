@@ -41,7 +41,7 @@ namespace uOperate.TSMServer.Api.Models {
             return servers;
         }
 
-        public static List<Drive> GetDrives() {
+        public static List<Drive> GetDrivesForServer(string serverId) {
             var drives = new List<Drive>();
 
             for (int i = 0; i < 100; i++) {
@@ -50,7 +50,7 @@ namespace uOperate.TSMServer.Api.Models {
                     AllocatedTo = "AllocatedTo",
                     CleaningFrequency = "CleaningFrequency",
                     DeviceType = "DeviceType",
-                    DriveName = "DriveName " + i,
+                    DriveName = "DriveName_" + i + "_" + serverId,
                     DriveSerial = "DriveSerial",
                     DriveState = "DriveState",
                     ElementId = "ElementId",
