@@ -13,8 +13,18 @@
 + (RKObjectMapping *)RKObjectMapping;
 @end
 
+@interface ResultStatusMappings : ObjectMappings
+@end
+
 @interface ServerMappings : ObjectMappings
 @end
 
-@interface ResultStatusMappings : ObjectMappings
+@interface LibraryMappings : ObjectMappings
 @end
+
+@interface LibraryVolumeMappings : ObjectMappings
+@end
+
+@interface DriveMappings : ObjectMappings
+@end
+
