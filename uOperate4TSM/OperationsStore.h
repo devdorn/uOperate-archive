@@ -33,6 +33,7 @@
 - (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
 
 - (void)loadServersWithRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
+- (void)loadDrivesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
 - (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier;
 
 @end

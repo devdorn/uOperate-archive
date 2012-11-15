@@ -184,11 +184,10 @@
                                                                                     : UIControlStateDisabled)];
 }
 
-- (NSMutableArray *)fetchOperationItems {
+- (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
     /*to override*/
     [NSException raise:@"Unimplemented"
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];
-    return nil;
 }
 
 - (void)refreshData {
@@ -196,33 +195,38 @@
 }
 
 - (void)refreshData:(id)sender {
-    [self setSourceItems:[self fetchOperationItems]];
-    _userRefresh = [sender isEqual:self.refreshButton];
     
-    if (self.sourceItems.count == 0) {
-        [self enableAllButtons:NO];
-    } else {
-        [self enableAllButtons:YES];
-
-        // only delete selected items if refresh button was tapped
-        if (_userRefresh) {
-            [self.selectedItems removeAllObjects];
-        }
-
-        //trigger sort!
-        if ([self sortView]) {
-            [[self sortView] triggerSortWithCurrentValues];        
+    [self fetchOperationItemsWithBlock:^(id data) {
+            [self setSourceItems:data];
+        _userRefresh = [sender isEqual:self.refreshButton];
+        
+        if (self.sourceItems.count == 0) {
+            [self enableAllButtons:NO];
+        } else {
+            [self enableAllButtons:YES];
+            
+            // only delete selected items if refresh button was tapped
+            if (_userRefresh) {
+                [self.selectedItems removeAllObjects];
+            }
+            
+            //trigger sort!
+            if ([self sortView]) {
+                [[self sortView] triggerSortWithCurrentValues];
+            }
+            
+            if (self.selectedItems.count == 0) {
+                [self enableActionButton:NO];
+            }
         }
         
-        if (self.selectedItems.count == 0) {
-            [self enableActionButton:NO];
-        }
-    }
+        [self updateLastRefreshDateViewWithCurrentDate];
+        [[self tableView] reloadData];
+        [self updateStatusBarItemStatistic];
 
-    [self updateLastRefreshDateViewWithCurrentDate];
-    [[self tableView] reloadData];
-    [self updateStatusBarItemStatistic];
-}
+    }];
+    
+    }
 
 - (BOOL)hasNoResults {
     return self.sourceItems.count == 0;
