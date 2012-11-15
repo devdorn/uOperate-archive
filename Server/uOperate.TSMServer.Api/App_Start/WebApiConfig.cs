@@ -5,10 +5,9 @@ using System.Web.Http;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Serialization;
 using System.Net.Http.Headers;
+using Newtonsoft.Json;
 
-// ReSharper disable CheckNamespace
 namespace uOperate.TSMServer.Api {
-// ReSharper restore CheckNamespace
     public static class WebApiConfig {
         public static void Register(HttpConfiguration config) {
 
@@ -16,8 +15,10 @@ namespace uOperate.TSMServer.Api {
             json.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
             // to make sure, that browser request returns json to
             json.SupportedMediaTypes.Add(new MediaTypeHeaderValue("text/html"));
-            //json.SerializerSettings.Converters.Add(new StringEnumConverter());
-            
+            //json.SerializerSettings.Converters.Add(new StringEnumConverter { CamelCaseText = true });
+            //json.SerializerSettings.NullValueHandling = NullValueHandling.Ignore;
+
+
             // Routes
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",

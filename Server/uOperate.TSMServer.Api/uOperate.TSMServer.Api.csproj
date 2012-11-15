@@ -137,7 +137,10 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\DemoData.cs" />
+    <Compile Include="Models\Drive.cs" />
     <Compile Include="Models\Enums.cs" />
+    <Compile Include="Models\Library.cs" />
+    <Compile Include="Models\LibraryVolume.cs" />
     <Compile Include="Models\Server.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

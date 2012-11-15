@@ -7,11 +7,10 @@ namespace uOperate.TSMServer.Api.Models {
     public static class DemoData {
 
         public static Servers GetServers() {
-           // throw new ApplicationException();
-            
-            Servers servers = new Servers();
-            servers.ServerList = new List<Server>
-            
+            // throw new ApplicationException();
+
+            Servers servers = new Servers {
+                ServerList =
             {
                     new Server
                         {
@@ -50,7 +49,7 @@ namespace uOperate.TSMServer.Api.Models {
                                 Version = "7.0"
                         }
         
-                
+            }
             };
 
             return servers;

@@ -12,6 +12,9 @@ namespace uOperate.TSMServer.Api.Models {
     }
 
     public class Servers {
+        public Servers() {
+            ServerList = new List<Server>();
+        }
         [JsonProperty("servers")]
         public List<Server> ServerList { get; set; }
     }
