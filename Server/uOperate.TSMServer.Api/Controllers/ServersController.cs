@@ -20,13 +20,12 @@ namespace uOperate.TSMServer.Api.Controllers {
             object result = null;
 
             try {
-                var data = DemoData.GetServers();
+                // we need anonymous type because we need a name for the collection in JSON
+                var data = new {
+                    Servers = DemoData.GetServers()
+                };
                 result = new Result {
-                    Data = data,
-                    ResultStatus = { 
-                     Code = ResultStatusCodes.Ok,
-                     Message = "Alles gut"
-                    }
+                    Data = data
                 };
 
             } catch (Exception ex) {

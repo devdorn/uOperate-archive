@@ -6,53 +6,67 @@ using System.Web;
 namespace uOperate.TSMServer.Api.Models {
     public static class DemoData {
 
-        public static Servers GetServers() {
-            // throw new ApplicationException();
+        public static List<Server> GetServers() {
+            var servers = new List<Server>();
 
-            Servers servers = new Servers {
-                ServerList =
-            {
-                    new Server
-                        {
-                            HostName = "TestHost1",
-                            Roles = new List<Enums.ServerRoles>
+            for (int i = 0; i < 20; i++) {
+                Server server = new Server {
+                    HostName = "TestHost" + i,
+                    Roles = new List<Enums.ServerRoles>
                                 {
                                     Enums.ServerRoles.ServerRoleConfigurationManager,
-                                    Enums.ServerRoles.ServerRoleLibraryClient
-                                },
-                                ServerName = "Server_1",
-                                Status = Enums.ServerStatus.ServerStatusOK,
-                                Version = "7.0"
-                        },
-                    new Server
-                        {
-                            HostName = "TestHost1",
-                            Roles = new List<Enums.ServerRoles>
-                                {
                                     Enums.ServerRoles.ServerRoleLibraryClient,
-                                    Enums.ServerRoles.ServerRoleEventServer
+                                    Enums.ServerRoles.ServerRoleEventServer,
+                                    Enums.ServerRoles.ServerRoleLibraryManager
                                 },
-                                ServerName = "Server_2",
-                                Status = Enums.ServerStatus.ServerStatusWarning,
-                                Version = "7.0"
-                        },
-                     new Server
-                        {
-                            HostName = "TestHost1",
-                            Roles = new List<Enums.ServerRoles>
-                                {
-                                    Enums.ServerRoles.ServerRoleLibraryClient,
-                                    Enums.ServerRoles.ServerRoleEventServer
-                                },
-                                ServerName = "Server_3",
-                                Status = Enums.ServerStatus.ServerStatusWarning,
-                                Version = "7.0"
-                        }
-        
-            }
-            };
+                    ServerName = "Server_" + i,
+                    Status = Enums.ServerStatus.ServerStatusOK,
+                    Version = "7.0"
+                };
 
+                if (i % 1 == 0) {
+                    server.Status = Enums.ServerStatus.ServerStatusOK;
+                }
+
+                if (i % 2 == 0) {
+                    server.Status = Enums.ServerStatus.ServerStatusWarning;
+                }
+
+                if (i % 3 == 0) {
+                    server.Status = Enums.ServerStatus.ServerStatusError;
+                }
+
+                servers.Add(server);
+            }
             return servers;
+        }
+
+        public static List<Drive> GetDrives() {
+            var drives = new List<Drive>();
+
+            for (int i = 0; i < 100; i++) {
+                Drive d = new Drive {
+                    AcsDriveId = "AcsDriveId",
+                    AllocatedTo = "AllocatedTo",
+                    CleaningFrequency = "CleaningFrequency",
+                    DeviceType = "DeviceType",
+                    DriveName = "DriveName " + i,
+                    DriveSerial = "DriveSerial",
+                    DriveState = "DriveState",
+                    ElementId = "ElementId",
+                    IsOnline = (i % 2 == 0),
+                    LastUpdate = DateTime.Now,
+                    LastUpdateBy = "LastUpdateBy",
+                    LibraryName = "LibraryName " + i,
+                    ReadFormats = "ReadFormats",
+                    VolumeName = "VolumeName " + i,
+                    WriteFormats = "WriteFormats",
+                };
+
+                drives.Add(d);
+            }
+
+            return drives;
         }
     }
 }

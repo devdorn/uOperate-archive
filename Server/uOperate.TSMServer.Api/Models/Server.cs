@@ -10,12 +10,4 @@ namespace uOperate.TSMServer.Api.Models {
         public Enums.ServerStatus Status { get; set; }
         public string Version { get; set; }
     }
-
-    public class Servers {
-        public Servers() {
-            ServerList = new List<Server>();
-        }
-        [JsonProperty("servers")]
-        public List<Server> ServerList { get; set; }
-    }
 }

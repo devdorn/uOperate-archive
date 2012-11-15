@@ -8,7 +8,11 @@ using System.Threading.Tasks;
 namespace uOperate.TSMServer.Api.Common.Services {
 
     public class Result {
+        [JsonProperty(Order = 1, PropertyName = "status")]
         public Status ResultStatus = new Status();
+        [JsonProperty(Order = 2, PropertyName = "meta")]
+        public Meta MetaInformation;
+        [JsonProperty(Order = 3)]
         public object Data;
 
         public Result() {}
@@ -46,4 +50,7 @@ namespace uOperate.TSMServer.Api.Common.Services {
         public ResultStatusCodes Code;
         public string Message = string.Empty;
     }
+
+    // TODO: do we need this?
+    public class Meta { }
 }
