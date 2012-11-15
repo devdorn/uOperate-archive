@@ -12,6 +12,7 @@
 #import "OperationItemCell.h"
 #import "KeyLabelValue.h"
 #import "Server.h"
+#import "SVProgressHUD.h"
 
 #import "OperationItemActionParametersViewController.h"
 #import "OperationItemAction.h"
@@ -31,8 +32,28 @@
     return self;
 }
 
-- (NSMutableArray *)fetchOperationItems {
-    return [[OperationsStore sharedStore]fetchDrivesForServer:self.currentServer];
+- (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
+    [SVProgressHUD show];
+    [[OperationsStore sharedStore] loadDrivesForServer:self.currentServer
+                                 withRequestIdentifier:self
+                                              andBlock:^(id data, NSError *error) {
+        if (!error) {
+            [SVProgressHUD dismiss];
+            if (block) {
+                block(data);
+            }
+        } else {
+            UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Error" message:[error localizedDescription] onOk:^{
+                if (block) {
+                    block(data);
+                }
+                            }];
+            [SVProgressHUD dismiss];
+            [alert show];
+        }
+    }];
+    
+//    return [[OperationsStore sharedStore]fetchDrivesForServer:self.currentServer];
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {

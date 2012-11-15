@@ -32,8 +32,6 @@
         self.selectedItems = [[NSMutableArray alloc] initWithArray:selectedServers copyItems:YES];
         self.doneButton.enabled =  (self.selectedItems.count > 0);
         _canAutorotate = (self.selectedItems.count > 0);
-        
-        [self refreshData];
     }
     return self;
 }
@@ -90,6 +88,8 @@
    
     [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
                                          animated:YES];
+    
+    [self refreshData];
 }
 
 - (void)endDialogWithBOOL:(BOOL)changed {

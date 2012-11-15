@@ -54,7 +54,8 @@
 - (NSArray *)operationItemActionsForSelectedOperationItems;
 - (void)refreshData:(id)sender;
 - (void)refreshData;
-- (NSMutableArray *)fetchOperationItems;
+- (void)fetchOperationItemsWithBlock:(void (^)(id data))block;
+
 - (void)updateStatusBarItemStatistic;
 
 - (void)initToolBar;

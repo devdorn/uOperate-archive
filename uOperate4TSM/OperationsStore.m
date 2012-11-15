@@ -23,6 +23,7 @@
 
 #define kAccessTokenHeader @"X-uOperate-AccessToken"
 #define kAccessToken @"AccessToken"
+#define serversRessourcePath @"/servers"
 
 @interface OperationsStore ()
 @property (nonatomic, strong) RKObjectManager *objectManager;
@@ -103,7 +104,25 @@
         block(data, nil);
         return;
     }
-    [self loadObjectsAtResourcePath:@"/servers" withRequestIdentifier:requestIdentifier usingBlock:block];
+    [self loadObjectsAtResourcePath:serversRessourcePath withRequestIdentifier:requestIdentifier usingBlock:block];
+}
+
+- (void)loadDrivesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
+    XLog();
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
+        block(data, nil);
+        return;
+    }
+
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"drives"]
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+- (NSString *)ressourcePathForServer:(Server *)server withPath:(NSString *)path {
+    NSString *result = [serversRessourcePath stringByAppendingFormat:@"/%@/%@", server.serverName, path];
+    return result;
 }
 
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withRequestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block
@@ -205,7 +224,7 @@
         };
 
         loader.onDidLoadObjects = ^(NSArray *objects) {
-            XLog(@"objects = %@", objects);
+            XLog(@"objects count = %d", objects.count);
             
             if (!needsAuthentication) {
                 assert([[objects objectAtIndex:0] isKindOfClass:[ResultStatus class]]);
