@@ -31,13 +31,4 @@ namespace uOperate.TSMServer.Api.Models {
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
     }
-
-    public class Libraries {
-        public Libraries() {
-            LibraryList = new List<Library>();
-        }
-
-        [JsonProperty("libraries")]
-        public List<Library> LibraryList { get; set; }
-    }
 }

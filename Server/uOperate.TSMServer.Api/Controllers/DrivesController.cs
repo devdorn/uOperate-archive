@@ -8,33 +8,26 @@ using uOperate.TSMServer.Api.Common.Services;
 using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Controllers {
-    public class DrivesController : ApiController {
-        public HttpResponseMessage GetDrivesForServer(string serverId) {
-            WebApiApplication.Log.Info("start");
+    public class DrivesController : AuthorizedApiController {
 
-            object result = null;
-
-            try {
-                // we need anonymous type because we need a name for the collection in JSON
-                var data = new {
+        public HttpResponseMessage GetDriveById(string serverId, string id) {
+            var result = new Result {
+                Data = new {
                     Drives = DemoData.GetDrivesForServer(serverId)
-                };
-                result = new Result {
-                    Data = data
-                };
+                    .Find(d => d.DriveName.Equals(id, StringComparison.CurrentCultureIgnoreCase))
+                }
+            };
 
-            } catch (Exception ex) {
-                WebApiApplication.Log.Error("Error getting data.", ex);
-                result = new Result {
-                    ResultStatus = {
-                        Code = ResultStatusCodes.Error,
-                        Message = ex.Message
-                    }
-                };
-            }
+            return Request.CreateResponse(HttpStatusCode.OK, result); ;
+        }
 
-            var response = Request.CreateResponse(HttpStatusCode.OK, result);
-            return response;
+        public HttpResponseMessage GetDrivesForServer(string serverId) {
+            var result = new Result {
+                Data = new {
+                    Drives = DemoData.GetDrivesForServer(serverId)
+                }
+            };
+            return Request.CreateResponse(HttpStatusCode.OK, result);;
         }
     }
 }

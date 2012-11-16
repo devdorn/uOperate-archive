@@ -68,5 +68,57 @@ namespace uOperate.TSMServer.Api.Models {
 
             return drives;
         }
+
+        public static List<Library> GetLibrariesForServer(string serverId) {
+            var libraries = new List<Library>();
+
+            for (int i = 0; i < 100; i++) {
+                Library l = new Library {
+                    AcsId = 100*i,
+                    Autolabel = "Autolabel",
+                    ExternalMgr = "ExternalMgr",
+                    IsLanFree = true,
+                    IsObeyMountRetention = true,
+                    IsRelabelScratch = true,
+                    IsResetDrives = true,
+                    IsShared = true,
+                    LastUpdate = DateTime.Now,
+                    LastUpdateBy = "LastUpdateBy",
+                    LibraryName = "LibraryName_"  + i + "_" + serverId,
+                    LibrarySerial = "LibrarySerial",
+                    LibraryType = "LibraryType",
+                    PrimaryLibMgr = "PrimaryLibMgr",
+                    PrivateCategory = i,
+                    ScratchCategory = i,
+                    WormscratchCat = i,
+                    WWNNumber = "WWNNumber" 
+                };
+
+                libraries.Add(l);
+            }
+            return libraries;
+        }
+
+        public static List<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId) {
+            // librayId should be unique, but we get the server id anyway...
+            var libraryVolumes = new List<LibraryVolume>();
+
+            for (int i = 0; i < 100; i++) {
+                LibraryVolume lv = new LibraryVolume {
+                    CleaningsLeft = i,
+                    DevType = "DevType",
+                    HomeElement = i,
+                    LastUse = "LastUse",
+                    LibraryName = libraryId,
+                    MediaType = "MediaType",
+                    Owner = serverId,
+                    Status = "Status",
+                    VolumeName = "VolumeName_" + i
+                };
+
+                libraryVolumes.Add(lv);
+            }
+            return libraryVolumes;
+        }
     }
 }

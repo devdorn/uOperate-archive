@@ -23,13 +23,4 @@ namespace uOperate.TSMServer.Api.Models {
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
     }
-
-    public class Drives {
-        public Drives() {
-            DriveList = new List<Drive>();
-        }
-
-        [JsonProperty("drives")]
-        public List<Drive> DriveList { get; set; }
-    }
 }

@@ -16,13 +16,4 @@ namespace uOperate.TSMServer.Api.Models {
         public string DevType { get; set; }
         public string MediaType { get; set; }
     }
-
-    public class LibraryVolumes {
-        public LibraryVolumes() {
-            LibraryVolumeList = new List<LibraryVolume>();
-        }
-
-        [JsonProperty("libraryVolumes")]
-        public List<LibraryVolume> LibraryVolumeList { get; set; }
-    }
 }
