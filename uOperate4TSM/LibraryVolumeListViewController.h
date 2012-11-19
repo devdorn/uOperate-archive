@@ -19,8 +19,6 @@
 @end
 
 @interface LibraryVolumeListViewController : BaseOperationItemListViewController<ListFilterListViewControllerDelegate, CustomActionPopUpController> {
-    NSMutableArray *_libVolList;
-    NSMutableArray *_filteredLibVolList;
     NSArray *_preselectedLibraryVolumeNames;
     BOOL _canPreselect;
     BOOL _allData;

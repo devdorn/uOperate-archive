@@ -8,7 +8,7 @@
 
 #import "OperationsStore.h"
 #import "BaseUOperateModel.h"
-#import "ResultStatus.h"
+#import "RequestResultStatus.h"
 #import "Server.h"
 #import "Drive.h"
 #import "Library.h"
@@ -120,8 +120,39 @@
                          usingBlock:block];
 }
 
+- (void)loadLibrariesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
+    XLog();
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        NSMutableArray *data = [[OperationsStore sharedStore] fetchLibrariesForServer:server];
+        block(data, nil);
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"libraries"]
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+- (void)loadLibraryVolumesForLibrary:(Library *)library withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
+    XLog();
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        NSMutableArray *data = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:library];
+        block(data, nil);
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:@"libraryvolumes"]
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
 - (NSString *)ressourcePathForServer:(Server *)server withPath:(NSString *)path {
     NSString *result = [serversRessourcePath stringByAppendingFormat:@"/%@/%@", server.serverName, path];
+    return result;
+}
+
+- (NSString *)ressourcePathForLibrary:(Library *)library withPath:(NSString *)path {
+    NSString *result = [[self ressourcePathForServer:library.server withPath:@"libraries"] stringByAppendingFormat:@"/%@/%@", library.libraryName, path];
     return result;
 }
 
@@ -224,14 +255,31 @@
         };
 
         loader.onDidLoadObjects = ^(NSArray *objects) {
+            XLog(@"objects = %@", objects);
             XLog(@"objects count = %d", objects.count);
             
             if (!needsAuthentication) {
-                assert([[objects objectAtIndex:0] isKindOfClass:[ResultStatus class]]);
                 
-                // Server makes sure, that the first objwct is always the status
-                // TODO: thing about this. Do we have any other ideas?
-                ResultStatus *resultStatus = [objects objectAtIndex:0];
+                __block RequestResultStatus *resultStatus;
+
+                // Server makes sure, that the first object is always the status, but
+                // we better make sure, that there is no status object elsewhere....
+                // TODO: think about this. Do we have any other ideas?
+                NSArray *data = [objects filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+                    if ([evaluatedObject isKindOfClass:[RequestResultStatus class]]) {
+                        resultStatus = evaluatedObject;
+                        return NO;
+                    }
+                    return YES;
+                }]];
+                
+                if (!resultStatus) {
+                    resultStatus = [[RequestResultStatus alloc] init];
+                    resultStatus.code = -1;
+                    resultStatus.message = @"undefined error.";
+                }
+                
+                
                 if (resultStatus.code != 0) {
                     NSError *error = [NSError
                                       errorWithDomain:ERROR_DOMAIN
@@ -244,13 +292,9 @@
                     return;
                 }
 
-                // TODO: this is not good! We need somthing more stable!
-                // How can we make an "transfer" object with variable mappings?
-                // we have to remove the first object from the array (this is the status object)
-                NSMutableArray *newData = [NSMutableArray arrayWithArray:objects];
-                [newData removeObjectAtIndex:0];
+                //XLog(@"filtered objects (data) = %@", data);
                 
-                block(newData, nil);
+                block([data mutableCopy], nil);
             }
         };
         

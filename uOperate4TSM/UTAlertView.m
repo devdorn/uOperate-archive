@@ -23,15 +23,12 @@
 
 @implementation UTAlertView
 
-- (id)initWithDefaultOkCancelButtonsAndTitle:(NSString *)title
-                                     message:(NSString *)message
-                                        onOk:(UTAlertViewOkBlock)ok
-                                    onCancel:(UTAlertViewCancelBlock)cancel {
-    
-    return [self initWithTitle:title message:message
-             cancelButtonTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"Simple"]
+- (id)initSimpleErrorDialogWithMessage:(NSString *)message
+                                       onOk:(UTAlertViewOkBlock)ok {
+    return [self initWithTitle:[Common localizedString:@"Error" withLocalisationPrefix:@"Simple"] message:message
+             cancelButtonTitle:nil
                  okButtonTitle:[Common localizedString:@"Ok" withLocalisationPrefix:@"Simple"]
-                          onOk:ok onCancel:cancel];
+                          onOk:ok onCancel:nil];
     
 }
 
@@ -42,6 +39,18 @@
              cancelButtonTitle:nil
                  okButtonTitle:[Common localizedString:@"Ok" withLocalisationPrefix:@"Simple"]
                           onOk:ok onCancel:nil];
+    
+}
+
+- (id)initWithDefaultOkCancelButtonsAndTitle:(NSString *)title
+                                     message:(NSString *)message
+                                        onOk:(UTAlertViewOkBlock)ok
+                                    onCancel:(UTAlertViewCancelBlock)cancel {
+    
+    return [self initWithTitle:title message:message
+             cancelButtonTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"Simple"]
+                 okButtonTitle:[Common localizedString:@"Ok" withLocalisationPrefix:@"Simple"]
+                          onOk:ok onCancel:cancel];
     
 }
 

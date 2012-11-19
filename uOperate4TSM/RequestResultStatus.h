@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-@interface ResultStatus : NSObject
+@interface RequestResultStatus : NSObject
 
 @property (nonatomic) NSInteger code;
 @property (nonatomic, copy) NSString *message;

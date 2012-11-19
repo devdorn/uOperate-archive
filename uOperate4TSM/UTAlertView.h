@@ -34,4 +34,7 @@ typedef void (^UTAlertViewCancelBlock)();
                                      message:(NSString *)message
                                         onOk:(UTAlertViewOkBlock)ok;
 
+- (id)initSimpleErrorDialogWithMessage:(NSString *)message
+                                  onOk:(UTAlertViewOkBlock)ok;
+
 @end

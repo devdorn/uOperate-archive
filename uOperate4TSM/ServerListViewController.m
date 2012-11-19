@@ -48,10 +48,10 @@
             [[self tableView] reloadData];
             [SVProgressHUD dismiss];
         } else {
-            UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Error" message:[error localizedDescription] onOk:^{
+            [SVProgressHUD dismiss];
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
                 [self cancel:self];
             }];
-            [SVProgressHUD dismiss];
             [alert show];
         }
     }];

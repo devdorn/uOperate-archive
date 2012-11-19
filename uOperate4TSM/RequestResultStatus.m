@@ -6,8 +6,8 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "ResultStatus.h"
+#import "RequestResultStatus.h"
 
-@implementation ResultStatus
+@implementation RequestResultStatus
 
 @end

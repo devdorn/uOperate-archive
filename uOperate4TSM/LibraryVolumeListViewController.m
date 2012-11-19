@@ -17,6 +17,8 @@
 #import "BaseCell.h"
 #import "DefaultButton.h"
 
+#import "SVProgressHUD.h"
+
 #define kEmptyResult @"EmptyResult"
 
 @implementation LibraryVolumeListViewController
@@ -54,7 +56,6 @@
             _preselectedLibraryVolumeNames = preselectedLibraryVolumeNames;
             _canPreselect = YES;
         }
-        _filteredLibVolList = [[NSMutableArray alloc] init];
     }
     return self;    
 }
@@ -169,11 +170,59 @@
     }
 }
 
+- (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
+    // DUMMY > Old version!!
+    block([self fetchOperationItems]);
+    return;
+    
+    
+    NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
+    // TODO: DUMMY, must be filtered by server
+
+    // only load all data, if the filter dictionary contains values or we explicit request all data
+    if (dict.count || _allData) {
+            [SVProgressHUD show];
+
+            [[OperationsStore sharedStore] loadLibraryVolumesForLibrary:self.currentLibrary
+                                            withRequestIdentifier:self
+                                                         andBlock:^(id data, NSError *error) {
+            NSMutableArray *filteredLibVolList = [[NSMutableArray alloc] init];
+                if (!error) {
+                     [SVProgressHUD dismiss];
+                     if (_allData) {
+                         filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:data withDictionary:nil];
+                         _allData = NO;
+                     } else {
+                         filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:data withDictionary:dict];
+                     }
+                
+                    [self preselectItems:filteredLibVolList withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
+                     
+                     if (block) {
+                         block(filteredLibVolList);
+                     }
+                 } else {
+                     [SVProgressHUD dismiss];
+                     UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                         if (block) {
+                             block(nil);
+                         }
+                     }];
+                     [alert show];
+                 }
+             }];
+    }
+}
+
+
 - (NSMutableArray *)fetchOperationItems {
     NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
     // TODO: DUMMY, must be filtered by server
     
-    // only load all data, if the fiulter dictionary contains valus or we explicit request all data
+    NSMutableArray * _libVolList;
+    NSMutableArray * _filteredLibVolList;
+    
+    // only load all data, if the filter dictionary contains valus or we explicit request all data
     if (dict.count || _allData) {
         if (!_libVolList) {
             _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
@@ -241,15 +290,17 @@
         
         [_listFilterProperties addObject:statusFilter];
         
-        NSMutableArray *serverList = [[OperationsStore sharedStore] fetchServerList];
-        NSMutableArray *serverNames = [[NSMutableArray alloc] init];
-        for (Server *server in serverList) {
-            [serverNames addObject:server.serverName];
-        }
-        // Server
-        ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"owner" filterValue:nil andPossibleFilterValues:serverNames];
-        serverFilter.title = @"Owner";
-        [_listFilterProperties addObject:serverFilter];
+//        // TODO Serverlist!!!
+//        // do it only, if requested?
+//        NSMutableArray *serverList = [[OperationsStore sharedStore] fetchServerList];
+//        NSMutableArray *serverNames = [[NSMutableArray alloc] init];
+//        for (Server *server in serverList) {
+//            [serverNames addObject:server.serverName];
+//        }
+//        // Server
+//        ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"owner" filterValue:nil andPossibleFilterValues:serverNames];
+//        serverFilter.title = @"Owner";
+//        [_listFilterProperties addObject:serverFilter];
         
         [self refreshListFilterPropertyValuesForListFilterProperties:_listFilterProperties];
     }
@@ -498,50 +549,86 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) {
-        ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:[self listFilterProperties] andStyle:UITableViewStyleGrouped];
-        filterController.delegate = self;
         
-        UINavigationController *navigationController = [[UINavigationController alloc]
-                                                        initWithRootViewController:filterController];
-        
-        [navigationController setModalPresentationStyle:UIModalPresentationCurrentContext];
-        [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-        
-        [self presentViewController:navigationController animated:YES completion: nil];
-
-        [tableView deselectRowAtIndexPath:indexPath animated:NO];
-        return;
-    }
-    
-    if (self.hasNoResults) {
-        // no results and no filter. User has the option to tap for all data
-        if (![self filterSummary]) {
-            _allData = YES;
-            [self refreshData];
-            [tableView deselectRowAtIndexPath:indexPath animated:NO];
-        } else {
-            [tableView deselectRowAtIndexPath:indexPath animated:NO];
+        // TODO Serverlist!!!
+        // do it only, if requested?
+        [SVProgressHUD show];
+        [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
+            if (!error) {
+                [SVProgressHUD dismiss];
+                
+                NSMutableArray *serverNames = [[NSMutableArray alloc] init];
+                for (Server *server in data) {
+                    [serverNames addObject:server.serverName];
+                }
+                
+                // Server
+                ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"owner" filterValue:nil andPossibleFilterValues:serverNames];
+                serverFilter.title = @"Owner";
+                
+                NSInteger index = [_listFilterProperties indexOfObject:serverFilter];
+                if (index < _listFilterProperties.count) {
+                    [_listFilterProperties removeObjectAtIndex:index];
+                }
+                
+                [_listFilterProperties addObject:serverFilter];
+                
+                [self refreshListFilterPropertyValuesForListFilterProperties:_listFilterProperties];
+                
+                ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:[self listFilterProperties] andStyle:UITableViewStyleGrouped];
+                filterController.delegate = self;
+                
+                UINavigationController *navigationController = [[UINavigationController alloc]
+                                                                initWithRootViewController:filterController];
+                
+                [navigationController setModalPresentationStyle:UIModalPresentationCurrentContext];
+                [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+                
+                [self presentViewController:navigationController animated:YES completion: nil];
+                
+                [tableView deselectRowAtIndexPath:indexPath animated:NO];
+                
+            } else {
+                [SVProgressHUD dismiss];
+                [tableView deselectRowAtIndexPath:indexPath animated:NO];
+                
+                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                    //?
+                }];
+                [alert show];
+            }
+        }];
+    } else {
+        if (self.hasNoResults) {
+            // no results and no filter. User has the option to tap for all data
+            if (![self filterSummary]) {
+                _allData = YES;
+                [self refreshData];
+                [tableView deselectRowAtIndexPath:indexPath animated:NO];
+            } else {
+                [tableView deselectRowAtIndexPath:indexPath animated:NO];
+            }
+            
+            return;
         }
         
-        return;
+        NSInteger maxSelectedItems = [Common maxSelectedItemsForLibraryVolumesSelectionMode:self.selectionMode];
+        if (maxSelectedItems == 0) {
+            [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
+            return;
+        }
+        
+        LibraryVolume *selectedLibraryVolume = [[self sourceItems] objectAtIndex:indexPath.row];
+        [self selectTableViewCellForCurrentItem:selectedLibraryVolume 
+                        forMaxiumSelectionCount:maxSelectedItems 
+                                    atIndexPath:indexPath];
+        
+        // preselection ends
+        _canPreselect = NO;
+        
+        // Update status bar
+        [self updateStatusBarItemStatistic];
     }
-    
-    NSInteger maxSelectedItems = [Common maxSelectedItemsForLibraryVolumesSelectionMode:self.selectionMode];
-    if (maxSelectedItems == 0) {
-        [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
-        return;
-    }
-    
-    LibraryVolume *selectedLibraryVolume = [[self sourceItems] objectAtIndex:indexPath.row];
-    [self selectTableViewCellForCurrentItem:selectedLibraryVolume 
-                    forMaxiumSelectionCount:maxSelectedItems 
-                                atIndexPath:indexPath];
-    
-    // preselection ends
-    _canPreselect = NO;
-    
-    // Update status bar
-    [self updateStatusBarItemStatistic];
 }
 
 - (void)dealloc {

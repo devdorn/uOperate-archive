@@ -7,7 +7,7 @@
 //
 
 #import "ObjectMappings.h"
-#import "ResultStatus.h"
+#import "RequestResultStatus.h"
 #import "Server.h"
 #import "Library.h"
 #import "LibraryVolume.h"
@@ -22,7 +22,7 @@
 @implementation ResultStatusMappings
 
 + (RKObjectMapping *)RKObjectMapping {
-    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ResultStatus class]];
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[RequestResultStatus class]];
     [mapping mapAttributes:@"code", @"message", nil];
     
     //    [mapping mapKeyPath:@"code" toAttribute:@"code"];

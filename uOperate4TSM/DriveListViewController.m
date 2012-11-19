@@ -43,12 +43,12 @@
                 block(data);
             }
         } else {
-            UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Error" message:[error localizedDescription] onOk:^{
+            [SVProgressHUD dismiss];
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
                 if (block) {
                     block(data);
                 }
-                            }];
-            [SVProgressHUD dismiss];
+             }];
             [alert show];
         }
     }];
