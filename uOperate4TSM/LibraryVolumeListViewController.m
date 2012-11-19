@@ -20,6 +20,8 @@
 #import "SVProgressHUD.h"
 
 #define kEmptyResult @"EmptyResult"
+#define kOwnerFilterName @"owner"
+#define kOwnerFilterTitle @"Owner"
 
 @implementation LibraryVolumeListViewController
 
@@ -172,8 +174,8 @@
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
     // DUMMY > Old version!!
-    block([self fetchOperationItems]);
-    return;
+//    block([self fetchOperationItems]);
+//    return;
     
     
     NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
@@ -290,17 +292,11 @@
         
         [_listFilterProperties addObject:statusFilter];
         
-//        // TODO Serverlist!!!
-//        // do it only, if requested?
-//        NSMutableArray *serverList = [[OperationsStore sharedStore] fetchServerList];
-//        NSMutableArray *serverNames = [[NSMutableArray alloc] init];
-//        for (Server *server in serverList) {
-//            [serverNames addObject:server.serverName];
-//        }
-//        // Server
-//        ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"owner" filterValue:nil andPossibleFilterValues:serverNames];
-//        serverFilter.title = @"Owner";
-//        [_listFilterProperties addObject:serverFilter];
+        // Server
+        // Values are requested if when FilterDialog opened
+        ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:kOwnerFilterName filterValue:nil];
+        serverFilter.title = kOwnerFilterTitle;
+        [_listFilterProperties addObject:serverFilter];
         
         [self refreshListFilterPropertyValuesForListFilterProperties:_listFilterProperties];
     }
@@ -465,8 +461,6 @@
         headerView = [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
     }
     
-//    XLog(@"headerView.frame = %@", NSStringFromCGRect(headerView.frame));
-    
     return headerView;
 }
 
@@ -491,7 +485,7 @@
         count = 1;
     } else {
         count = [super tableView:tableView numberOfRowsInSection:section];
-        // super call disable selection, but in this case, we need to select the empty cell
+        // super call disables selection, but in this case, we need to select the empty cell
         self.tableView.allowsSelection = YES;
     }
     return count;
@@ -563,19 +557,25 @@
                 }
                 
                 // Server
-                ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:@"owner" filterValue:nil andPossibleFilterValues:serverNames];
-                serverFilter.title = @"Owner";
+                NSUInteger index = [self.listFilterProperties indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                    if ([obj isKindOfClass:[ListFilterProperty class]]) {
+                        ListFilterProperty *prop = obj;
+                        if (prop.name == kOwnerFilterName) {
+                            *stop = YES;
+                            return YES;
+                        }
+                    }
+                    return NO;
+                }];
                 
-                NSInteger index = [_listFilterProperties indexOfObject:serverFilter];
-                if (index < _listFilterProperties.count) {
-                    [_listFilterProperties removeObjectAtIndex:index];
+                if (index < self.listFilterProperties.count) {
+                    ListFilterProperty *serverFilter = [self.listFilterProperties objectAtIndex:index];
+                    serverFilter.possibleFilterValues = serverNames;
                 }
+
+                [self refreshListFilterPropertyValuesForListFilterProperties:self.listFilterProperties];
                 
-                [_listFilterProperties addObject:serverFilter];
-                
-                [self refreshListFilterPropertyValuesForListFilterProperties:_listFilterProperties];
-                
-                ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:[self listFilterProperties] andStyle:UITableViewStyleGrouped];
+                ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:self.listFilterProperties andStyle:UITableViewStyleGrouped];
                 filterController.delegate = self;
                 
                 UINavigationController *navigationController = [[UINavigationController alloc]

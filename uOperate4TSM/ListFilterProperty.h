@@ -19,6 +19,7 @@
 
 + (NSDictionary *)dictionaryForListFilterPropertiesWithValues:(NSArray *)listFilterProperties;
 
+- (id)initWithName:(NSString *)name filterValue:(NSString *)filterValue;
 - (id)initWithName:(NSString *)name filterValue:(NSString *)filterValue andPossibleFilterValues:(NSMutableArray *)possibleFilterValues;
 
 @end

@@ -10,6 +10,18 @@
 
 @implementation ListFilterProperty
 
+- (id)initWithName:(NSString *)name filterValue:(NSString *)filterValue {
+    
+    self = [super init];
+    if (self) {
+        _name = name;
+        _title = name;
+        _filterValue = filterValue;
+        _filterValueInputInformation = name;
+    }
+    return self;
+}
+
 - (id)initWithName:(NSString *)name filterValue:(NSString *)filterValue andPossibleFilterValues:(NSMutableArray *)possibleFilterValues {
 
     self = [super init];

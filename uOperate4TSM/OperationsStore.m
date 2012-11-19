@@ -255,8 +255,8 @@
         };
 
         loader.onDidLoadObjects = ^(NSArray *objects) {
-            XLog(@"objects = %@", objects);
-            XLog(@"objects count = %d", objects.count);
+//            XLog(@"objects = %@", objects);
+//            XLog(@"objects count = %d", objects.count);
             
             if (!needsAuthentication) {
                 
@@ -292,8 +292,6 @@
                     return;
                 }
 
-                //XLog(@"filtered objects (data) = %@", data);
-                
                 block([data mutableCopy], nil);
             }
         };
