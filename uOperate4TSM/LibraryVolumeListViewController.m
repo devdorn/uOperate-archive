@@ -180,39 +180,30 @@
     // base class usually calls the HUD, but in this case, we ant to do it.
     [SVProgressHUD dismiss];
     
-    NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
+    NSDictionary *filterDict = (_allData) ? nil : [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
 
-    // TODO: DUMMY, must be filtered by server
-
-    // only load all data, if the filter dictionary contains values or we explicit request all data
-    if (dict.count || _allData) {
+    // only load data, if the filter dictionary contains values or we explicit request all data
+    if (_allData || filterDict.count) {
            [[OperationsStore sharedStore] loadLibraryVolumesForLibrary:self.currentLibrary
-                                            withRequestIdentifier:self
-                                                         andBlock:^(id data, NSError *error) {
-            NSMutableArray *filteredLibVolList = [[NSMutableArray alloc] init];
-                if (!error) {
-                     if (_allData) {
-                         filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:data withDictionary:nil];
-                         //_allData = NO;
-                     } else {
-                         filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:data withDictionary:dict];
-                     }
-                
-                    [self preselectItems:filteredLibVolList withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
+                                                            withFilter:filterDict
+                                                     requestIdentifier:self
+                                                              andBlock:^(id data, NSError *error) {
+            if (!error) {
+                [self preselectItems:data  withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
 
-                    if (block) {
-                         block(filteredLibVolList);
-                     }
-                 } else {
-                     [SVProgressHUD dismiss];
-                     UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                         if (block) {
-                             block(nil);
-                         }
-                     }];
-                     [alert show];
+                if (block) {
+                     block(data);
                  }
-             }];
+             } else {
+                 [SVProgressHUD dismiss];
+                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                     if (block) {
+                         block(nil);
+                     }
+                 }];
+                 [alert show];
+             }
+         }];
     } else {
       // just update the table and statistic
         [self.tableView reloadData];

@@ -10,4 +10,14 @@
 
 @implementation RequestResultStatus
 
+- (id)init {
+    self = [super init];
+    if (self) {
+        self.code = -1;
+    }
+    return self;
+}
+
 @end
+
+

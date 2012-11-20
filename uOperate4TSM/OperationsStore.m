@@ -16,6 +16,7 @@
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
+#import "ListFilterProperty.h"
 
 #import <RestKit/RestKit.h>
 
@@ -86,19 +87,39 @@
 }
 
 - (void)initObjectMappingsForObjectManager:(RKObjectManager *)objectManager {
+    // global error?
+    // TODO: we don't get the asp.net web.api globale error mapped!!
+    // this is how it looks:
+    // {"message":"No HTTP resource was found....."}
+    // Can't get the "root" path mapped, got always
+    // Encountered an error while attempting to map server side errors from payload: Could not find an object mapping for keyPath: ''
+    // from RestKit :(
+    
+    RKObjectMapping *globalError = [RKObjectMapping mappingForClass:[RequestResultStatus class]];
+    [globalError mapKeyPath:@"message" toAttribute:@"message"];
+    [objectManager.mappingProvider setMapping:globalError forKeyPath:@""];
+//    objectManager.mappingProvider.errorMapping = globalError;
+//    objectManager.mappingProvider.errorMapping.rootKeyPath = @""; 
+    
+    // api
     [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"status"];
     [objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@"data.servers"];
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
     [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
     [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
+    
+
 }
 
 - (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier {
-    RKRequest *request = [self.currentRequests objectForKey:[NSNumber numberWithUnsignedInt:[requestIdentifier hash]]];
+    RKRequest *request = [self.currentRequests
+                          objectForKey:[NSNumber numberWithUnsignedInt:[requestIdentifier hash]]];
     [self.objectManager.requestQueue cancelRequest:request];
 }
 
-- (void)loadServersWithRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
+- (void)loadServersWithRequestIdentifier:(id)requestIdentifier
+                                andBlock:(void (^)(id data, NSError * error))block {
+    
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
         block(data, nil);
@@ -110,7 +131,9 @@
                          usingBlock:block];
 }
 
-- (void)loadDrivesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
+- (void)loadDrivesForServer:(Server *)server
+      withRequestIdentifier:(id)requestIdentifier
+                   andBlock:(void (^)(id data, NSError * error))block {
 
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
@@ -124,7 +147,9 @@
                          usingBlock:block];
 }
 
-- (void)loadLibrariesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
+- (void)loadLibrariesForServer:(Server *)server
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError * error))block {
 
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchLibrariesForServer:server];
@@ -138,14 +163,23 @@
                          usingBlock:block];
 }
 
-- (void)loadLibraryVolumesForLibrary:(Library *)library withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
+- (void)loadLibraryVolumesForLibrary:(Library *)library
+                          withFilter:(NSDictionary *)filter
+               requestIdentifier:(id)requestIdentifier
+                            andBlock:(void (^)(id data, NSError * error))block {
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:library];
         block(data, nil);
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:@"libraryvolumes"]
+    // Request Query
+    NSString *requestPath = @"libraryvolumes";
+    if (filter) {
+       requestPath = [requestPath stringByAppendingQueryParameters:filter];
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:requestPath]
               withServer:library.server
               requestIdentifier:requestIdentifier
                          usingBlock:^(id data, NSError *error) {
@@ -172,6 +206,8 @@
 
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block
 {
+    XLog(@"ressourcePath = %@", ressourcePath);
+    
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
         self.currentChallenge = nil;
         NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[requestIdentifier hash]];
