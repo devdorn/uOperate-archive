@@ -34,12 +34,10 @@
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    [SVProgressHUD show];
     [[OperationsStore sharedStore] loadLibrariesForServer:self.currentServer
                                  withRequestIdentifier:self
                                               andBlock:^(id data, NSError *error) {
           if (!error) {
-              [SVProgressHUD dismiss];
               if (block) {
                   block(data);
               }

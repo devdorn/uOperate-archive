@@ -177,30 +177,30 @@
 //    block([self fetchOperationItems]);
 //    return;
     
+    // base class usually calls the HUD, but in this case, we ant to do it.
+    [SVProgressHUD dismiss];
     
     NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
+
     // TODO: DUMMY, must be filtered by server
 
     // only load all data, if the filter dictionary contains values or we explicit request all data
     if (dict.count || _allData) {
-            [SVProgressHUD show];
-
-            [[OperationsStore sharedStore] loadLibraryVolumesForLibrary:self.currentLibrary
+           [[OperationsStore sharedStore] loadLibraryVolumesForLibrary:self.currentLibrary
                                             withRequestIdentifier:self
                                                          andBlock:^(id data, NSError *error) {
             NSMutableArray *filteredLibVolList = [[NSMutableArray alloc] init];
                 if (!error) {
-                     [SVProgressHUD dismiss];
                      if (_allData) {
                          filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:data withDictionary:nil];
-                         _allData = NO;
+                         //_allData = NO;
                      } else {
                          filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:data withDictionary:dict];
                      }
                 
                     [self preselectItems:filteredLibVolList withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
-                     
-                     if (block) {
+
+                    if (block) {
                          block(filteredLibVolList);
                      }
                  } else {
@@ -213,35 +213,39 @@
                      [alert show];
                  }
              }];
-    }
-}
-
-
-- (NSMutableArray *)fetchOperationItems {
-    NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
-    // TODO: DUMMY, must be filtered by server
-    
-    NSMutableArray * _libVolList;
-    NSMutableArray * _filteredLibVolList;
-    
-    // only load all data, if the filter dictionary contains valus or we explicit request all data
-    if (dict.count || _allData) {
-        if (!_libVolList) {
-            _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
-        }
-    }
-    
-    if (_allData) {
-        _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:nil];
-        _allData = NO;
     } else {
-        _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
+      // just update the table and statistic
+        [self.tableView reloadData];
+        [self updateStatusBarItemStatistic];
     }
-    
-    [self preselectItems:_filteredLibVolList withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
-    
-    return _filteredLibVolList;
 }
+
+
+//- (NSMutableArray *)fetchOperationItems {
+//    NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
+//    // TODO: DUMMY, must be filtered by server
+//    
+//    NSMutableArray * _libVolList;
+//    NSMutableArray * _filteredLibVolList;
+//    
+//    // only load all data, if the filter dictionary contains valus or we explicit request all data
+//    if (dict.count || _allData) {
+//        if (!_libVolList) {
+//            _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
+//        }
+//    }
+//    
+//    if (_allData) {
+//        _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:nil];
+//        _allData = NO;
+//    } else {
+//        _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
+//    }
+//    
+//    [self preselectItems:_filteredLibVolList withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
+//    
+//    return _filteredLibVolList;
+//}
 
 
 - (void)updateStatusBarItemStatistic {
@@ -365,9 +369,10 @@
                        doneFiltering:(BOOL)done {
     if (done) {
         // save filter
-        _canPreselect = NO;
-        [self.selectedItems removeAllObjects];
         [self saveListFilterPropertiesAsUserDefault];
+        // deselect all
+        [self deselectAll:nil];
+        _allData = NO;
     }
     [self dismissModalViewControllerAnimated:YES];
 }

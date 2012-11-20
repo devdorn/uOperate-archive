@@ -12,6 +12,8 @@
 #import "OperationItemActionsLogViewController.h"
 #import "OperationItemAction.h"
 #import "OperationsProcessStore.h"
+#import "OperationsStore.h"
+#import "SVProgressHUD.h"
 #import "User.h"
 #import "Session.h"
 #import "CustomActionPopUpController.h"
@@ -195,9 +197,9 @@
 }
 
 - (void)refreshData:(id)sender {
-    
+    [SVProgressHUD show];
     [self fetchOperationItemsWithBlock:^(id data) {
-            [self setSourceItems:data];
+        [self setSourceItems:data];
         _userRefresh = [sender isEqual:self.refreshButton];
         
         if (self.sourceItems.count == 0) {
@@ -223,10 +225,15 @@
         [self updateLastRefreshDateViewWithCurrentDate];
         [[self tableView] reloadData];
         [self updateStatusBarItemStatistic];
-
+        
+        [SVProgressHUD dismiss];
     }];
-    
-    }
+}
+
+- (void)cancelRefreshData {
+   [SVProgressHUD dismiss];
+   [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
+}
 
 - (BOOL)hasNoResults {
     return self.sourceItems.count == 0;
@@ -288,6 +295,11 @@
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     [self refreshData];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    [self cancelRefreshData];
 }
 
 - (void)viewDidLoad {

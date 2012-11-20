@@ -42,7 +42,8 @@
 }
 
 - (RKObjectManager *)objectManager {
-    RKURL *baseUrl = [RKURL URLWithBaseURL:[NSURL URLWithString:[[SettingsManager sharedManager] baseServerUrl]]];
+    RKURL *baseUrl = [RKURL URLWithBaseURL:
+                      [NSURL URLWithString:[[SettingsManager sharedManager] baseServerUrl]]];
     BOOL initMappings = YES;
     
 //    RKLogSetAppLoggingLevel(RKLogLevelDebug);
@@ -98,17 +99,19 @@
 }
 
 - (void)loadServersWithRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
-    XLog();
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
         block(data, nil);
         return;
     }
-    [self loadObjectsAtResourcePath:serversRessourcePath withRequestIdentifier:requestIdentifier usingBlock:block];
+    [self loadObjectsAtResourcePath:serversRessourcePath
+                         withServer:nil
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
 }
 
 - (void)loadDrivesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
-    XLog();
+
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
         block(data, nil);
@@ -116,36 +119,45 @@
     }
 
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"drives"]
-              withRequestIdentifier:requestIdentifier
+                         withServer:server
+                  requestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
 - (void)loadLibrariesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
-    XLog();
+
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchLibrariesForServer:server];
         block(data, nil);
         return;
     }
     
-    // TODO: add current Server!!
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"libraries"]
-              withRequestIdentifier:requestIdentifier
+                         withServer:server
+                  requestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
 - (void)loadLibraryVolumesForLibrary:(Library *)library withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block {
-    XLog();
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:library];
         block(data, nil);
         return;
     }
     
-    // TODO: add current Library!!
     [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:@"libraryvolumes"]
-              withRequestIdentifier:requestIdentifier
-                         usingBlock:block];
+              withServer:library.server
+              requestIdentifier:requestIdentifier
+                         usingBlock:^(id data, NSError *error) {
+                             if (!error) {
+                                 for (id obj in data) {
+                                     if ([obj isKindOfClass:[LibraryVolume class]]) {
+                                         ((LibraryVolume *) obj).library = library;
+                                     }
+                                 }
+                             }
+                             block(data, error);
+    }];
 }
 
 - (NSString *)ressourcePathForServer:(Server *)server withPath:(NSString *)path {
@@ -158,7 +170,7 @@
     return result;
 }
 
-- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withRequestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block
+- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block
 {
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
         self.currentChallenge = nil;
@@ -264,14 +276,19 @@
                 
                 __block RequestResultStatus *resultStatus;
 
-                // Server makes sure, that the first object is always the status, but
-                // we better make sure, that there is no status object elsewhere....
+                // we had make sure, that there is no status object elsewhere....
                 // TODO: think about this. Do we have any other ideas?
                 NSArray *data = [objects filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
                     if ([evaluatedObject isKindOfClass:[RequestResultStatus class]]) {
                         resultStatus = evaluatedObject;
                         return NO;
                     }
+
+                    if ([evaluatedObject isKindOfClass:[OperationItem class]]) {
+                        ((OperationItem*)evaluatedObject).server = server;
+                        return YES;
+                    }
+                    
                     return YES;
                 }]];
                 
@@ -395,10 +412,9 @@
     return result;
 }
 
-- (NSMutableArray *)fetchServerList {    
-    // gets all available server from the webservice
-   // NSMutableArray *server = [[NSMutableArray alloc]init];
+#pragma mark - Dummy Data
 
+- (NSMutableArray *)fetchServerList {
     // Some random values
     return [self fetchDummyServerData];
 }
@@ -535,10 +551,7 @@
     return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
 }
 
-/*********** DUMMY DATA ************/
 - (NSMutableArray *)fetchDummyServerData {
-    // Dummy data
-    // TODO: delete and get real Data!
     NSMutableArray *serverList = [[NSMutableArray alloc]init];
     for (int i = 0; i < 15; i++) {
         Server *newServer = [[Server alloc]init];
@@ -585,7 +598,5 @@
     }
     return nil;
 }
-
-/*********** END DUMMY DATA ************/
 
 @end

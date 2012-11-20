@@ -58,6 +58,7 @@
 }
 
 - (void)cancelRequest {
+    [SVProgressHUD dismiss];
     [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
 }
 
