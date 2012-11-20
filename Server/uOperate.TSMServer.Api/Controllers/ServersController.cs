@@ -14,7 +14,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             // we need anonymous type because we need a name for the collection in JSON
             var data = new {
                 Servers = DemoData.GetServers()
-                .Find(s => s.ServerName.Equals(serverId, StringComparison.CurrentCultureIgnoreCase))
+                .FirstOrDefault (s => s.ServerName.Equals(serverId, StringComparison.CurrentCultureIgnoreCase))
             };
             var result = new Result {
                 Data = data

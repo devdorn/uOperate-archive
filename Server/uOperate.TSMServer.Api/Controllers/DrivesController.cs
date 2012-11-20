@@ -14,7 +14,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             var result = new Result {
                 Data = new {
                     Drives = DemoData.GetDrivesForServer(serverId)
-                    .Find(d => d.DriveName.Equals(id, StringComparison.CurrentCultureIgnoreCase))
+                    .FirstOrDefault(d => d.DriveName.Equals(id, StringComparison.CurrentCultureIgnoreCase))
                 }
             };
 

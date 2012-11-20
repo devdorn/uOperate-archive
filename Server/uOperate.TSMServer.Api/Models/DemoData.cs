@@ -6,7 +6,7 @@ using System.Web;
 namespace uOperate.TSMServer.Api.Models {
     public static class DemoData {
 
-        public static List<Server> GetServers() {
+        public static IEnumerable<Server> GetServers() {
             var servers = new List<Server>();
 
             for (int i = 0; i < 20; i++) {
@@ -41,7 +41,7 @@ namespace uOperate.TSMServer.Api.Models {
             return servers;
         }
 
-        public static List<Drive> GetDrivesForServer(string serverId) {
+        public static IEnumerable<Drive> GetDrivesForServer(string serverId) {
             var drives = new List<Drive>();
 
             for (int i = 0; i < 100; i++) {
@@ -69,7 +69,7 @@ namespace uOperate.TSMServer.Api.Models {
             return drives;
         }
 
-        public static List<Library> GetLibrariesForServer(string serverId) {
+        public static IEnumerable<Library> GetLibrariesForServer(string serverId) {
             var libraries = new List<Library>();
 
             for (int i = 0; i < 100; i++) {
@@ -99,7 +99,7 @@ namespace uOperate.TSMServer.Api.Models {
             return libraries;
         }
 
-        public static List<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId) {
+        public static IEnumerable<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId) {
             // librayId should be unique, but we get the server id anyway...
             var libraryVolumes = new List<LibraryVolume>();
 

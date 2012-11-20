@@ -14,7 +14,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             var result = new Result {
                 Data = new {
                     Libraries = DemoData.GetLibrariesForServer(serverId)
-                    .Find(l => l.LibraryName.Equals(id, StringComparison.CurrentCultureIgnoreCase))
+                    .FirstOrDefault(l => l.LibraryName.Equals(id, StringComparison.CurrentCultureIgnoreCase))
                 }
             };
 
