@@ -7,11 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "BaseCollectionRequestContainer.h"
 
 @interface Servers : NSObject
 
-@property (nonatomic, strong) NSMutableArray *servers;
-//@property (nonatomic, strong) RequestResultStatus *status;
+@property (nonatomic, strong) NSMutableArray *list;
 
 @end

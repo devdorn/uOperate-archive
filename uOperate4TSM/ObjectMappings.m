@@ -52,8 +52,8 @@
 
 + (RKObjectMapping *)RKObjectMapping {
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Servers class]];
-   // [mapping mapKeyPath:@"status" toRelationship:@"status" withMapping:ResultStatusMappings.RKObjectMapping];
-    [mapping mapKeyPath:@"servers" toRelationship:@"servers" withMapping:ServerMappings.RKObjectMapping];
+    [mapping mapKeyPath:@"servers" toRelationship:@"list" withMapping:ServerMappings.RKObjectMapping];
+
     return mapping;
 }
 
