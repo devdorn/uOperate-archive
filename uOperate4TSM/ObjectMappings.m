@@ -9,6 +9,7 @@
 #import "ObjectMappings.h"
 #import "RequestResultStatus.h"
 #import "Server.h"
+#import "Servers.h"
 #import "Library.h"
 #import "LibraryVolume.h"
 #import "Drive.h"
@@ -44,6 +45,20 @@
 }
 
 @end
+
+#pragma mark - ServersMappings
+
+@implementation ServersMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Servers class]];
+   // [mapping mapKeyPath:@"status" toRelationship:@"status" withMapping:ResultStatusMappings.RKObjectMapping];
+    [mapping mapKeyPath:@"servers" toRelationship:@"servers" withMapping:ServerMappings.RKObjectMapping];
+    return mapping;
+}
+
+@end
+
 
 #pragma mark - LibraryMappings
 

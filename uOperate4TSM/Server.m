@@ -11,6 +11,14 @@
 
 @implementation Server
 
+- (id)initWithServerName:(NSString *)serverName{
+    self = [super init];
+    if (self) {
+        self.serverName = serverName;
+    }
+    return self;
+}
+
 + (NSString *)serverRoleToString:(ServerRole)serverRole {
     NSString *result = nil;
     

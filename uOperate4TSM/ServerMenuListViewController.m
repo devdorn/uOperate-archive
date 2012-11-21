@@ -22,6 +22,8 @@
 #import "ServerListViewController.h"
 #import "EmptyPanelViewController.h"
 
+#import "SVProgressHUD.h"
+
 #define kLastServerName @"LastServerName"
 #define kLastPanelIndex @"LastPanelIndex"
 
@@ -264,19 +266,31 @@
 
 #pragma mark - Actions
 - (void)refreshData {
-    // TODO: this is actual a server call (network!) : do indicators!
-    // start indicators
-    // call async data fetch
-    
     if (!_dataRefreshStarted) {
         _dataRefreshStarted = YES;
-        [[UIApplication sharedApplication] pushNetworkActivity];
-        self.sourceItems = [[OperationsStore sharedStore] fetchLocalServerList];
-        [[self tableView] reloadData];
-        _dataChanged = NO;
-        _dataRefreshStarted = NO;
-        [[UIApplication sharedApplication] popNetworkActivity];
+        [[OperationsStore sharedStore] loadLocalServerListWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
+            if (!error) {
+                self.sourceItems = data;
+                _dataChanged = NO;
+                _dataRefreshStarted = NO;
+                [[self tableView] reloadData];
+                [self performSelector:@selector(doneLoadingTableViewData) withObject:nil afterDelay:0.0];
+            } else {
+                _dataChanged = NO;
+                _dataRefreshStarted = NO;
+                [self performSelector:@selector(doneLoadingTableViewData) withObject:nil afterDelay:0.0];
+                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                    
+                }];
+                [alert show];
+            }
+        }];
     }
+}
+
+- (void)reloadTableViewDataSource {
+    [super reloadTableViewDataSource];
+    [self refreshData];
 }
 
 - (void)refreshView {

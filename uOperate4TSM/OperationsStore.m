@@ -10,6 +10,7 @@
 #import "BaseUOperateModel.h"
 #import "RequestResultStatus.h"
 #import "Server.h"
+#import "Servers.h"
 #import "Drive.h"
 #import "Library.h"
 #import "LibraryVolume.h"
@@ -95,18 +96,27 @@
     // Encountered an error while attempting to map server side errors from payload: Could not find an object mapping for keyPath: ''
     // from RestKit :(
     
-    RKObjectMapping *globalError = [RKObjectMapping mappingForClass:[RequestResultStatus class]];
-    [globalError mapKeyPath:@"message" toAttribute:@"message"];
-    [objectManager.mappingProvider setMapping:globalError forKeyPath:@""];
+//    RKObjectMapping *globalError = [RKObjectMapping mappingForClass:[RequestResultStatus class]];
+//    [globalError mapKeyPath:@"message" toAttribute:@"message"];
+//    [objectManager.mappingProvider setMapping:globalError forKeyPath:@""];
 //    objectManager.mappingProvider.errorMapping = globalError;
 //    objectManager.mappingProvider.errorMapping.rootKeyPath = @""; 
     
-    // api
+    // mapping
     [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"status"];
     [objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@"data.servers"];
+    [objectManager.mappingProvider setSerializationMapping:[ServersMappings.RKObjectMapping inverseMapping]
+                                                  forClass:[Servers class]];
+
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
     [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
     [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
+    
+    // routing
+    RKObjectRouter *router = objectManager.router;
+    
+    // Define a default resource path for post to servers
+    [router routeClass:[Servers class] toResourcePath:serversRessourcePath forMethod:RKRequestMethodPOST];
     
 
 }
@@ -125,11 +135,52 @@
         block(data, nil);
         return;
     }
+    
     [self loadObjectsAtResourcePath:serversRessourcePath
                          withServer:nil
                   requestIdentifier:requestIdentifier
                          usingBlock:block];
 }
+
+
+- (void)loadLocalServerListWithRequestIdentifier:(id)requestIdentifier
+                                        andBlock:(void (^)(id data, NSError * error))block {
+    
+    // Dummy, as long as this doesn't work!
+    /*if ([[SettingsManager sharedManager] useDemoData]) */
+     {
+        NSMutableArray *data = [[OperationsStore sharedStore] fetchLocalServerList];
+        block(data, nil);
+        return;
+    }
+    
+    // get frozen servernames
+    NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
+                               objectForKey:klocalServerList];
+    
+    NSMutableArray *serverNames;
+    if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
+        id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
+        if ([unarchived isKindOfClass:[NSMutableArray class]]) {
+            serverNames = (NSMutableArray *) unarchived;
+        }
+    }
+    
+    Servers *servers = [[Servers alloc] init];
+    
+    // construct "empty" servers to get the latest Data from the service
+    if (serverNames) {
+        for (NSString *serverName in serverNames) {
+            Server *server = [[Server alloc] initWithServerName:serverName];
+            [servers.servers addObject:server];
+        }
+    }
+
+     XLog(@"servers.count = %d", servers.servers.count);
+    
+    [self postObject:servers withServer:nil requestIdentifier:requestIdentifier usingBlock:block];
+}
+
 
 - (void)loadDrivesForServer:(Server *)server
       withRequestIdentifier:(id)requestIdentifier
@@ -204,166 +255,178 @@
     return result;
 }
 
-- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block
-{
+- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block {
     XLog(@"ressourcePath = %@", ressourcePath);
     
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
-        self.currentChallenge = nil;
-        NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[requestIdentifier hash]];
+        [self handleServiceCallWithLoader:loader server:server requestIdentifier:requestIdentifier usingBlock:block];
+    }];
+}
 
-        // we need to cancel requests, therfore we must be save them temporary
-        if (![self.currentRequests objectForKey:newIdentifier]) {
-            [self.currentRequests setObject:loader forKey:newIdentifier];
-        }
+- (void)postObject:(NSObject *)object withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block {
 
-        loader.customAuthChallengeHandling = YES;
-//        loader.disableCertificateValidation = YES;
-        
-        __block BOOL needsAuthentication = NO;
+    [self.objectManager postObject:object usingBlock:^(RKObjectLoader *loader) {
+        [self handleServiceCallWithLoader:loader server:server requestIdentifier:requestIdentifier usingBlock:block];
+    }];
+}
+
+- (void)handleServiceCallWithLoader:(RKObjectLoader *)loader server:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block {
     
-//        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
-//        if (!token) {
-//            loader.username = @"bdorn";
-//            loader.password = @"password";
-//            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
-//        } else {
-//            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
-//        }
-
-        loader.onCanAuthenticateAgainstProtectionSpace = ^(NSURLProtectionSpace *space) {
-            XLog(@"onCanAuthenticateAgainstProtectionSpace : %@", [space authenticationMethod]);
-           
-            #if TARGET_IPHONE_SIMULATOR
-            if ([[space authenticationMethod] isEqualToString:NSURLAuthenticationMethodServerTrust]) {
-                return YES;
-            }
-            #endif
-            BOOL result = [ChallengeHandler supportsProtectionSpace:space];
-            XLog(@"%@ -> %d", [space authenticationMethod], result);
-            return result;
-        };
+    self.currentChallenge = nil;
+    NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[requestIdentifier hash]];
+    
+    // we need to cancel requests, therfore we must be save them temporary
+    if (![self.currentRequests objectForKey:newIdentifier]) {
+        [self.currentRequests setObject:loader forKey:newIdentifier];
+    }
+    
+    loader.customAuthChallengeHandling = YES;
+    //        loader.disableCertificateValidation = YES;
+    
+    __block BOOL needsAuthentication = NO;
+    
+    //        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
+    //        if (!token) {
+    //            loader.username = @"bdorn";
+    //            loader.password = @"password";
+    //            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
+    //        } else {
+    //            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
+    //        }
+    
+    loader.onCanAuthenticateAgainstProtectionSpace = ^(NSURLProtectionSpace *space) {
+        XLog(@"onCanAuthenticateAgainstProtectionSpace : %@", [space authenticationMethod]);
         
-        loader.onDidReceiveAuthenticationChallenge = ^(NSURLAuthenticationChallenge *challenge) {
-            XLog(@"onDidReceiveAuthenticationChallenge : %@", challenge);
-
-            #if TARGET_IPHONE_SIMULATOR
-            NSURLProtectionSpace *protectionSpace = [challenge protectionSpace];
-            NSString *authMethod = [protectionSpace authenticationMethod];
-            if(authMethod == NSURLAuthenticationMethodServerTrust ) {
-                [[challenge sender] useCredential:[NSURLCredential credentialForTrust:[protectionSpace serverTrust]] forAuthenticationChallenge:challenge];
+#if TARGET_IPHONE_SIMULATOR
+        if ([[space authenticationMethod] isEqualToString:NSURLAuthenticationMethodServerTrust]) {
+            return YES;
+        }
+#endif
+        BOOL result = [ChallengeHandler supportsProtectionSpace:space];
+        XLog(@"%@ -> %d", [space authenticationMethod], result);
+        return result;
+    };
+    
+    loader.onDidReceiveAuthenticationChallenge = ^(NSURLAuthenticationChallenge *challenge) {
+        XLog(@"onDidReceiveAuthenticationChallenge : %@", challenge);
+        
+#if TARGET_IPHONE_SIMULATOR
+        NSURLProtectionSpace *protectionSpace = [challenge protectionSpace];
+        NSString *authMethod = [protectionSpace authenticationMethod];
+        if(authMethod == NSURLAuthenticationMethodServerTrust ) {
+            [[challenge sender] useCredential:[NSURLCredential credentialForTrust:[protectionSpace serverTrust]] forAuthenticationChallenge:challenge];
+            return;
+        }
+#endif
+        
+        XLog(@"didReceiveAuthenticationChallenge %@ %zd", [[challenge protectionSpace] authenticationMethod], (ssize_t) [challenge previousFailureCount]);
+        
+        assert(self.currentChallenge == nil);
+        if ([challenge previousFailureCount] < 5) {
+            self.currentChallenge = [ChallengeHandler handlerForChallenge:challenge parentViewController:
+                                     [[[UIApplication sharedApplication] delegate] window].rootViewController];
+            if (self.currentChallenge == nil) {
+                [[challenge sender] continueWithoutCredentialForAuthenticationChallenge:challenge];
+            } else {
+                self.currentChallenge.delegate = self;
+                [self.currentChallenge start];
+            }
+        } else {
+            [[challenge sender] cancelAuthenticationChallenge:challenge];
+        }
+    };
+    
+    loader.onDidLoadResponse = ^(RKResponse *response) {
+        [self.currentRequests removeObjectForKey:newIdentifier];
+        
+        XLog(@"response.bodyAsString = %@", response.bodyAsString);
+        //            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
+        //            XLog(@"getting accesstoken : %@", authToken);
+        //
+        //            [[SettingsStoreUserDefaults sharedStore] setObject:authToken forKey:kAccessToken];
+        //            [[SettingsStoreUserDefaults sharedStore] synchronize];
+        
+        //            TODO: handle login dialog!
+        // call selector on Main Thread (search for correct message)!
+        //            if (response.isUnauthorized) {
+        //                // we need to auth
+        //                needsAuthentication = YES;
+        //                [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_AUTHENTICATION_NEEDED
+        //                                                                    object:nil
+        //                                                                  userInfo:
+        //                 [NSDictionary dictionaryWithObject:
+        //                  ^() {
+        //                      // retry block
+        //                      XLog(@"counter %d", _retryCounter);
+        //                      if (_retryCounter < 3) {
+        //                          _retryCounter++;
+        //                          [self loadObjectsAtResourcePath:ressourcePath usingBlock:block];
+        //                      }
+        //                  }
+        //                                             forKey:kAuthenticationBlock]];
+        //            } else {
+        //                _retryCounter = 0;
+        //            }
+    };
+    
+    loader.onDidLoadObjects = ^(NSArray *objects) {
+        //            XLog(@"objects = %@", objects);
+        //            XLog(@"objects count = %d", objects.count);
+        
+        if (!needsAuthentication) {
+            
+            __block RequestResultStatus *resultStatus;
+            
+            // we had make sure, that there is no status object elsewhere....
+            // TODO: think about this. Do we have any other ideas?
+            NSArray *data = [objects filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+                if ([evaluatedObject isKindOfClass:[RequestResultStatus class]]) {
+                    resultStatus = evaluatedObject;
+                    return NO;
+                }
+                
+                if ([evaluatedObject isKindOfClass:[OperationItem class]]) {
+                    ((OperationItem*)evaluatedObject).server = server;
+                    return YES;
+                }
+                
+                return YES;
+            }]];
+            
+            if (!resultStatus) {
+                resultStatus = [[RequestResultStatus alloc] init];
+                resultStatus.code = -1;
+                resultStatus.message = @"undefined error.";
+            }
+            
+            
+            if (resultStatus.code != 0) {
+                NSError *error = [NSError
+                                  errorWithDomain:ERROR_DOMAIN
+                                  code:resultStatus.code
+                                  userInfo:[NSDictionary
+                                            dictionaryWithObject:resultStatus.message
+                                            forKey:NSLocalizedDescriptionKey]];
+                
+                block(nil, error);
                 return;
             }
-            #endif
-          
-            XLog(@"didReceiveAuthenticationChallenge %@ %zd", [[challenge protectionSpace] authenticationMethod], (ssize_t) [challenge previousFailureCount]);
             
-            assert(self.currentChallenge == nil);
-            if ([challenge previousFailureCount] < 5) {
-                self.currentChallenge = [ChallengeHandler handlerForChallenge:challenge parentViewController:
-                                         [[[UIApplication sharedApplication] delegate] window].rootViewController];
-                if (self.currentChallenge == nil) {
-                    [[challenge sender] continueWithoutCredentialForAuthenticationChallenge:challenge];
-                } else {
-                    self.currentChallenge.delegate = self;
-                    [self.currentChallenge start];
-                }
-            } else {
-                [[challenge sender] cancelAuthenticationChallenge:challenge];
-            }
-        };
-        
-        loader.onDidLoadResponse = ^(RKResponse *response) {
+            block([data mutableCopy], nil);
+        }
+    };
+    
+    loader.onDidFailLoadWithError = ^(NSError *error) {
+        XLog(@"Error:%@", error);
+        block(nil, error);
+    };
+    
+    loader.onDidFailWithError = ^(NSError *error) {
         [self.currentRequests removeObjectForKey:newIdentifier];
-//            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
-//            XLog(@"getting accesstoken : %@", authToken);
-//            
-//            [[SettingsStoreUserDefaults sharedStore] setObject:authToken forKey:kAccessToken];
-//            [[SettingsStoreUserDefaults sharedStore] synchronize];
-
-//            TODO: handle login dialog!
-            // call selector on Main Thread (search for correct message)!
-//            if (response.isUnauthorized) {
-//                // we need to auth
-//                needsAuthentication = YES;
-//                [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_AUTHENTICATION_NEEDED
-//                                                                    object:nil
-//                                                                  userInfo:
-//                 [NSDictionary dictionaryWithObject:
-//                  ^() {
-//                      // retry block
-//                      XLog(@"counter %d", _retryCounter);
-//                      if (_retryCounter < 3) {
-//                          _retryCounter++;
-//                          [self loadObjectsAtResourcePath:ressourcePath usingBlock:block];
-//                      }
-//                  }
-//                                             forKey:kAuthenticationBlock]];
-//            } else {
-//                _retryCounter = 0;
-//            }
-        };
-
-        loader.onDidLoadObjects = ^(NSArray *objects) {
-//            XLog(@"objects = %@", objects);
-//            XLog(@"objects count = %d", objects.count);
-            
-            if (!needsAuthentication) {
-                
-                __block RequestResultStatus *resultStatus;
-
-                // we had make sure, that there is no status object elsewhere....
-                // TODO: think about this. Do we have any other ideas?
-                NSArray *data = [objects filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
-                    if ([evaluatedObject isKindOfClass:[RequestResultStatus class]]) {
-                        resultStatus = evaluatedObject;
-                        return NO;
-                    }
-
-                    if ([evaluatedObject isKindOfClass:[OperationItem class]]) {
-                        ((OperationItem*)evaluatedObject).server = server;
-                        return YES;
-                    }
-                    
-                    return YES;
-                }]];
-                
-                if (!resultStatus) {
-                    resultStatus = [[RequestResultStatus alloc] init];
-                    resultStatus.code = -1;
-                    resultStatus.message = @"undefined error.";
-                }
-                
-                
-                if (resultStatus.code != 0) {
-                    NSError *error = [NSError
-                                      errorWithDomain:ERROR_DOMAIN
-                                      code:resultStatus.code
-                                      userInfo:[NSDictionary
-                                                dictionaryWithObject:resultStatus.message
-                                                forKey:NSLocalizedDescriptionKey]];
-                
-                    block(nil, error);
-                    return;
-                }
-
-                block([data mutableCopy], nil);
-            }
-        };
-        
-        loader.onDidFailLoadWithError = ^(NSError *error) {
-            XLog(@"Error:%@", error);
+        if (!needsAuthentication) {
             block(nil, error);
-        };
-        
-        loader.onDidFailWithError = ^(NSError *error) {
-            [self.currentRequests removeObjectForKey:newIdentifier];
-            if (!needsAuthentication) {
-                block(nil, error);    
-            }
-        };
-
-    }];
+        }
+    };
 }
 
 
@@ -410,6 +473,9 @@
     [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
+
+#pragma mark - Dummy Data
+
 - (NSMutableArray *)fetchLocalServerList {
     NSMutableArray *result;
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
@@ -447,8 +513,6 @@
     
     return result;
 }
-
-#pragma mark - Dummy Data
 
 - (NSMutableArray *)fetchServerList {
     // Some random values
