@@ -74,7 +74,7 @@ namespace uOperate.TSMServer.Api.Models {
 
             for (int i = 0; i < 100; i++) {
                 Library l = new Library {
-                    AcsId = 100*i,
+                    AcsId = 100 * i,
                     Autolabel = "Autolabel",
                     ExternalMgr = "ExternalMgr",
                     IsLanFree = true,
@@ -84,15 +84,37 @@ namespace uOperate.TSMServer.Api.Models {
                     IsShared = true,
                     LastUpdate = DateTime.Now,
                     LastUpdateBy = "LastUpdateBy",
-                    LibraryName = "LibraryName_"  + i + "_" + serverId,
+                    LibraryName = "LibraryName_" + i + "_" + serverId,
                     LibrarySerial = "LibrarySerial",
-                    LibraryType = "LibraryType",
+                    /* LibraryType = "LibraryType",*/
                     PrimaryLibMgr = "PrimaryLibMgr",
                     PrivateCategory = i,
                     ScratchCategory = i,
                     WormscratchCat = i,
-                    WWNNumber = "WWNNumber" 
+                    WWNNumber = "WWNNumber"
                 };
+
+                if (i % 3 == 0) {
+                    l.LibraryType = "ACSLS";
+                } else if (i % 4 == 0) {
+                    l.LibraryType = "MANUAL";
+                } else if (i % 5 == 0) {
+                    l.LibraryType = "349X";
+                } else {
+                    l.LibraryType = "SCSI";
+                }
+
+                if (i % 3 == 0) {
+                    l.IsShared = true;
+                    l.IsLanFree = false;
+                    l.IsObeyMountRetention = true;
+                    l.IsRelabelScratch = true;
+                } else {
+                    l.IsShared = false;
+                    l.IsLanFree = true;
+                    l.IsObeyMountRetention = false;
+                    l.IsRelabelScratch = false;
+                }
 
                 libraries.Add(l);
             }
@@ -119,6 +141,28 @@ namespace uOperate.TSMServer.Api.Models {
                 libraryVolumes.Add(lv);
             }
             return libraryVolumes;
+        }
+
+        public static IEnumerable<Server> UpdateServers(IEnumerable<Server> servers) {
+
+            foreach (var server in servers) {
+                switch (server.Status) {
+                    case Enums.ServerStatus.ServerStatusError:
+                        server.Status = Enums.ServerStatus.ServerStatusOK;
+                        break;
+                    case Enums.ServerStatus.ServerStatusOK:
+                        server.Status = Enums.ServerStatus.ServerStatusWarning;
+                        break;
+                    case Enums.ServerStatus.ServerStatusWarning:
+                        server.Status = Enums.ServerStatus.ServerStatusError;
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+
+            return servers;
         }
     }
 }

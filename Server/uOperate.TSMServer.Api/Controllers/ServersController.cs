@@ -38,28 +38,20 @@ namespace uOperate.TSMServer.Api.Controllers {
                 Data = data
             };
 
-            return Request.CreateResponse(HttpStatusCode.OK, result); ;
+            return Request.CreateResponse(HttpStatusCode.OK, result);
         }
 
         [HttpPost]
-        public HttpResponseMessage GetServerStatusForLocalServer(bool status,
-            List<Server> localServers) {
+        public HttpResponseMessage GetServerStatus(IEnumerable<Server> servers) {
 
-            var result = new Result();
+            var data = new {
+                Servers = DemoData.UpdateServers(servers)
+            };
+            var result = new Result {
+                Data = data
+            };
 
-            // DUMMY!!
-            //result.ResultStatus.Code = ResultStatusCodes.Error;
-
-            //try {
-            // TEST! 
-            // throw new ApplicationException("whatever");
-            //} catch (Exception ex) {
-            //    WebApiApplication.Log.Error("Error getting data.", ex);
-            //    //throw (ex);
-            //}
-
-            var response = Request.CreateResponse(HttpStatusCode.OK, result);
-            return response;
+            return Request.CreateResponse(HttpStatusCode.OK, result);
         }
     }
 }
