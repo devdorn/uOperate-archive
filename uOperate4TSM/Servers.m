@@ -13,8 +13,7 @@
 - (id)init {
     self = [super init];
     if (self) {
-        self.servers = [[NSMutableArray alloc] init];
-        //  self.status = [[RequestResultStatus alloc] init];
+        self.list = [[NSMutableArray alloc] init];
     }
     return self;
 }

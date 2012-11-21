@@ -320,7 +320,6 @@
 		01E40C0D15A765A800ADD71B /* CheckInLibVolumeSearchViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E40C0C15A765A800ADD71B /* CheckInLibVolumeSearchViewController.m */; };
 		01E7127615BAA22D00CFF9F0 /* LibraryVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E7127515BAA22D00CFF9F0 /* LibraryVolume.m */; };
 		01E7127915BAC0B500CFF9F0 /* LibraryVolumeListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E7127815BAC0B500CFF9F0 /* LibraryVolumeListViewController.m */; };
-		01E9BA35165CFA9400A113B5 /* BaseCollectionRequestContainer.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E9BA34165CFA9200A113B5 /* BaseCollectionRequestContainer.m */; };
 		01E9BA38165CFB7500A113B5 /* Servers.m in Sources */ = {isa = PBXBuildFile; fileRef = 01E9BA37165CFB7400A113B5 /* Servers.m */; };
 		01EB557315A2E2FE00B08532 /* SoftwareVersionRange.m in Sources */ = {isa = PBXBuildFile; fileRef = 01EB557215A2E2FE00B08532 /* SoftwareVersionRange.m */; };
 		01ED0B1C156E35D40066214D /* BaseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B1B156E35D40066214D /* BaseViewController.m */; };
@@ -801,8 +800,6 @@
 		01E7127515BAA22D00CFF9F0 /* LibraryVolume.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LibraryVolume.m; sourceTree = "<group>"; };
 		01E7127715BAC0B400CFF9F0 /* LibraryVolumeListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LibraryVolumeListViewController.h; sourceTree = "<group>"; };
 		01E7127815BAC0B500CFF9F0 /* LibraryVolumeListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LibraryVolumeListViewController.m; sourceTree = "<group>"; };
-		01E9BA33165CFA9100A113B5 /* BaseCollectionRequestContainer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseCollectionRequestContainer.h; sourceTree = "<group>"; };
-		01E9BA34165CFA9200A113B5 /* BaseCollectionRequestContainer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseCollectionRequestContainer.m; sourceTree = "<group>"; };
 		01E9BA36165CFB7300A113B5 /* Servers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Servers.h; sourceTree = "<group>"; };
 		01E9BA37165CFB7400A113B5 /* Servers.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Servers.m; sourceTree = "<group>"; };
 		01EB557115A2E2FE00B08532 /* SoftwareVersionRange.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SoftwareVersionRange.h; sourceTree = "<group>"; };
@@ -1458,8 +1455,6 @@
 				01687AED15E7CC6C004DFBFC /* Session.m */,
 				01A86A5F165A2EDB003F8412 /* RequestResultStatus.h */,
 				01F3E2B21653E52D005BE3F0 /* RequestResultStatus.m */,
-				01E9BA33165CFA9100A113B5 /* BaseCollectionRequestContainer.h */,
-				01E9BA34165CFA9200A113B5 /* BaseCollectionRequestContainer.m */,
 				018C424115E3D92500D620A8 /* ObjectMappings.h */,
 				018C424215E3D92500D620A8 /* ObjectMappings.m */,
 				01ABBFDF1576585500FDD481 /* Common */,
@@ -2233,7 +2228,6 @@
 				01932E0F1649B1C70029A480 /* LaunchImageTransition.m in Sources */,
 				01932E191649B5000029A480 /* SVProgressHUD.m in Sources */,
 				01F3E2B31653E52E005BE3F0 /* RequestResultStatus.m in Sources */,
-				01E9BA35165CFA9400A113B5 /* BaseCollectionRequestContainer.m in Sources */,
 				01E9BA38165CFB7500A113B5 /* Servers.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

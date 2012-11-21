@@ -10,6 +10,7 @@
 #import "ChallengeHandler.h"
 
 @class Server;
+@class Servers;
 @class Library;
 
 @interface OperationsStore : NSObject <ChallengeHandlerDelegate>
@@ -43,6 +44,8 @@
                           withFilter:(NSDictionary *)filter
                    requestIdentifier:(id)requestIdentifier
                             andBlock:(void (^)(id data, NSError * error))block;
+
+- (Servers *)loadLocalServers;
 
 - (void)loadDrivesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
 - (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier;

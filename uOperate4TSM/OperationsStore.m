@@ -69,6 +69,7 @@
     }
 
     _objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
+    _objectManager.serializationMIMEType = RKMIMETypeJSON;
     
     if (initMappings) {
         [[OperationsStore sharedStore] initObjectMappingsForObjectManager:_objectManager];
@@ -115,9 +116,8 @@
     // routing
     RKObjectRouter *router = objectManager.router;
     
-    // Define a default resource path for post to servers
+    // Define a default resource path for HTTPPost to service
     [router routeClass:[Servers class] toResourcePath:serversRessourcePath forMethod:RKRequestMethodPOST];
-    
 
 }
 
@@ -147,13 +147,21 @@
                                         andBlock:(void (^)(id data, NSError * error))block {
     
     // Dummy, as long as this doesn't work!
-    /*if ([[SettingsManager sharedManager] useDemoData]) */
+    /**/
+     if ([[SettingsManager sharedManager] useDemoData])
      {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchLocalServerList];
         block(data, nil);
         return;
     }
+
+    Servers *servers = [self loadLocalServers];
     
+    [self postObject:servers withServer:nil requestIdentifier:requestIdentifier usingBlock:block];
+}
+
+
+- (Servers *)loadLocalServers {
     // get frozen servernames
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
                                objectForKey:klocalServerList];
@@ -172,15 +180,12 @@
     if (serverNames) {
         for (NSString *serverName in serverNames) {
             Server *server = [[Server alloc] initWithServerName:serverName];
-            [servers.servers addObject:server];
+            [servers.list addObject:server];
         }
     }
-
-     XLog(@"servers.count = %d", servers.servers.count);
     
-    [self postObject:servers withServer:nil requestIdentifier:requestIdentifier usingBlock:block];
+    return servers;
 }
-
 
 - (void)loadDrivesForServer:(Server *)server
       withRequestIdentifier:(id)requestIdentifier
@@ -266,6 +271,7 @@
 - (void)postObject:(NSObject *)object withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block {
 
     [self.objectManager postObject:object usingBlock:^(RKObjectLoader *loader) {
+        loader.targetObject = nil;
         [self handleServiceCallWithLoader:loader server:server requestIdentifier:requestIdentifier usingBlock:block];
     }];
 }
@@ -339,7 +345,8 @@
     loader.onDidLoadResponse = ^(RKResponse *response) {
         [self.currentRequests removeObjectForKey:newIdentifier];
         
-        XLog(@"response.bodyAsString = %@", response.bodyAsString);
+       // XLog(@"response.bodyAsString = %@", response.bodyAsString);
+        
         //            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
         //            XLog(@"getting accesstoken : %@", authToken);
         //
