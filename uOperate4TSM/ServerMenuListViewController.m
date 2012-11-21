@@ -270,18 +270,32 @@
     [currentVCItem setLeftBarButtonItem:nil animated:YES];
 }
 
+- (void)showProgressHud:(BOOL)show {
+    if (_initView) {
+        if (show) {
+            [SVProgressHUD show];
+        } else {
+            [SVProgressHUD dismiss];
+        }
+    } else {
+        [SVProgressHUD dismiss];
+    }
+}
+
 #pragma mark - Actions
 - (void)refreshData {
     if (_initView) {
-      Servers *servers = [[OperationsStore sharedStore] loadLocalServers];
+        Servers *servers = [[OperationsStore sharedStore] loadLocalServers];
         self.sourceItems = servers.list;
         [[self tableView] reloadData];
     }
     
     if (!_dataRefreshStarted) {
         _dataRefreshStarted = YES;
+        [self showProgressHud:YES];
         [[OperationsStore sharedStore] loadLocalServerListWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
             if (!error) {
+                [self showProgressHud:NO];
                 [self doneLoadingTableViewData];
                 self.sourceItems = data;
                 _dataChanged = NO;
@@ -289,6 +303,7 @@
                 [[self tableView] reloadData];
                 [self refreshView];
             } else {
+                [self showProgressHud:NO];
                 [self doneLoadingTableViewData];
                 _dataChanged = NO;
                 _dataRefreshStarted = NO;
