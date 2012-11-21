@@ -34,13 +34,12 @@ namespace uOperate.TSMServer.Api.Controllers {
             var data = new {
                 Servers = DemoData.GetServers()
             };
+
             var result = new Result {
                 Data = data
             };
 
-            //return Request.CreateResponse(HttpStatusCode.OK, result);
-            // DUMMY!
-            return Request.CreateResponse(HttpStatusCode.OK, DemoData.GetServers());
+            return Request.CreateResponse(HttpStatusCode.OK, result);
         }
 
         [HttpPost]
@@ -55,11 +54,9 @@ namespace uOperate.TSMServer.Api.Controllers {
             var newdata = new {
                 Servers = DemoData.UpdateServers(servers.ServerList)
             };
-            //var result = new Result {
-            //    Data = newdata
-            //};
-
-            var result = newdata;
+            var result = new Result {
+                Data = newdata
+            };
 
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }

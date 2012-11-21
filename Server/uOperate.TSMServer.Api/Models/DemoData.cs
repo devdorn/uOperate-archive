@@ -153,23 +153,15 @@ namespace uOperate.TSMServer.Api.Models {
 
             List<Server> serverListUpdated = new List<Server>();
 
-
+            var counter = 0;
+            var rand = new Random();
             foreach (var server in servers) {
+                counter = rand.Next(3);
                 var updatedServer = serverListComplete.FirstOrDefault(s => s.ServerName.Equals(server.ServerName, StringComparison.CurrentCultureIgnoreCase));
 
-                switch (server.Status) {
-                    case Enums.ServerStatus.ServerStatusError:
-                        updatedServer.Status = Enums.ServerStatus.ServerStatusOK;
-                        break;
-                    case Enums.ServerStatus.ServerStatusOK:
-                        updatedServer.Status = Enums.ServerStatus.ServerStatusWarning;
-                        break;
-                    case Enums.ServerStatus.ServerStatusWarning:
-                        updatedServer.Status = Enums.ServerStatus.ServerStatusError;
-                        break;
-                    default:
-                        break;
-                }
+                server.Status = (Enums.ServerStatus) Enum.Parse(typeof(Enums.ServerStatus), counter.ToString());
+                
+                //WebApiApplication.Log.Info(string.Format("counter : {0}", counter));
 
                 serverListUpdated.Add(updatedServer);
             }
