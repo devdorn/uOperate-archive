@@ -159,7 +159,7 @@ namespace uOperate.TSMServer.Api.Models {
                 counter = rand.Next(3);
                 var updatedServer = serverListComplete.FirstOrDefault(s => s.ServerName.Equals(server.ServerName, StringComparison.CurrentCultureIgnoreCase));
 
-                server.Status = (Enums.ServerStatus) Enum.Parse(typeof(Enums.ServerStatus), counter.ToString());
+                updatedServer.Status = (Enums.ServerStatus)Enum.Parse(typeof(Enums.ServerStatus), counter.ToString());
                 
                 //WebApiApplication.Log.Info(string.Format("counter : {0}", counter));
 
