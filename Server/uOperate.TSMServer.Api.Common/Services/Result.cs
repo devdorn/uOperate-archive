@@ -10,8 +10,8 @@ namespace uOperate.TSMServer.Api.Common.Services {
     public class Result {
         [JsonProperty(Order = 1, PropertyName = "status")]
         public Status ResultStatus = new Status();
-        [JsonProperty(Order = 2, PropertyName = "meta")]
-        public Meta MetaInformation;
+        //[JsonProperty(Order = 2, PropertyName = "meta")]
+        //public Meta MetaInformation;
         [JsonProperty(Order = 3)]
         public object Data;
 
@@ -36,8 +36,6 @@ namespace uOperate.TSMServer.Api.Common.Services {
             ResultStatus.Message = message;
             Data = data;
         }
-
-        
     }
 
     public enum ResultStatusCodes {

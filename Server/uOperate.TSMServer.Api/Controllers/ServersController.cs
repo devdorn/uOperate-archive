@@ -38,18 +38,28 @@ namespace uOperate.TSMServer.Api.Controllers {
                 Data = data
             };
 
-            return Request.CreateResponse(HttpStatusCode.OK, result);
+            //return Request.CreateResponse(HttpStatusCode.OK, result);
+            // DUMMY!
+            return Request.CreateResponse(HttpStatusCode.OK, DemoData.GetServers());
         }
 
         [HttpPost]
-        public HttpResponseMessage GetServerStatus(IEnumerable<Server> servers) {
+        public HttpResponseMessage GetServerStatus(Servers servers) {
 
-            var data = new {
-                Servers = DemoData.UpdateServers(servers)
+            //if (Request.Content != null) {
+            //    var byteResponse = Request.Content.ReadAsByteArrayAsync().Result;
+            //    var content = System.Text.UTF8Encoding.UTF8.GetString(byteResponse);
+            //    WebApiApplication.Log.Info(string.Format("Content = '{0}'", content));
+            //}
+           
+            var newdata = new {
+                Servers = DemoData.UpdateServers(servers.ServerList)
             };
-            var result = new Result {
-                Data = data
-            };
+            //var result = new Result {
+            //    Data = newdata
+            //};
+
+            var result = newdata;
 
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }

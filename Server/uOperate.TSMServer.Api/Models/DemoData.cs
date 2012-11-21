@@ -145,6 +145,10 @@ namespace uOperate.TSMServer.Api.Models {
 
         public static IEnumerable<Server> UpdateServers(IEnumerable<Server> servers) {
 
+            if (servers == null) {
+                return new List<Server>();
+            }
+
             foreach (var server in servers) {
                 switch (server.Status) {
                     case Enums.ServerStatus.ServerStatusError:
