@@ -9,6 +9,7 @@
 #import "ServerMenuListViewController.h"
 #import "OperationsStore.h"
 #import "Server.h"
+#import "Servers.h"
 #import "ServerMenuCell.h"
 
 #import "OperationsMenu.h"
@@ -32,6 +33,7 @@
     BOOL _dataRefreshStarted;
     BOOL _dataChanged;
     BOOL _chooseServerDialogAlreadyOpen;
+    BOOL _initView;
 }
 @property (nonatomic, readonly) BOOL canAutorotate;
 
@@ -56,8 +58,12 @@
     UINib *nib = [UINib nibWithNibName:ServerMenuCell.nibName bundle:nil];
     [[self tableView] registerNib:nib forCellReuseIdentifier:ServerMenuCell.cellIdentifier];
     
+    _initView = YES;
+    
     [self initToolbar];
     [self refreshData];
+    
+    _initView = NO;
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -266,21 +272,28 @@
 
 #pragma mark - Actions
 - (void)refreshData {
+    if (_initView) {
+      Servers *servers = [[OperationsStore sharedStore] loadLocalServers];
+        self.sourceItems = servers.list;
+        [[self tableView] reloadData];
+    }
+    
     if (!_dataRefreshStarted) {
         _dataRefreshStarted = YES;
         [[OperationsStore sharedStore] loadLocalServerListWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
             if (!error) {
+                [self doneLoadingTableViewData];
                 self.sourceItems = data;
                 _dataChanged = NO;
                 _dataRefreshStarted = NO;
                 [[self tableView] reloadData];
-                [self performSelector:@selector(doneLoadingTableViewData) withObject:nil afterDelay:0.0];
+                [self refreshView];
             } else {
+                [self doneLoadingTableViewData];
                 _dataChanged = NO;
                 _dataRefreshStarted = NO;
-                [self performSelector:@selector(doneLoadingTableViewData) withObject:nil afterDelay:0.0];
                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                    
+                    [self refreshView];
                 }];
                 [alert show];
             }

@@ -154,7 +154,14 @@
         block(data, nil);
         return;
     }
+
+    Servers *servers = [self loadLocalServers];
     
+    [self postObject:servers withServer:nil requestIdentifier:requestIdentifier usingBlock:block];
+}
+
+
+- (Servers *)loadLocalServers {
     // get frozen servernames
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
                                objectForKey:klocalServerList];
@@ -176,10 +183,9 @@
             [servers.list addObject:server];
         }
     }
-
-    [self postObject:servers withServer:nil requestIdentifier:requestIdentifier usingBlock:block];
+    
+    return servers;
 }
-
 
 - (void)loadDrivesForServer:(Server *)server
       withRequestIdentifier:(id)requestIdentifier
@@ -339,7 +345,7 @@
     loader.onDidLoadResponse = ^(RKResponse *response) {
         [self.currentRequests removeObjectForKey:newIdentifier];
         
-        XLog(@"response.bodyAsString = %@", response.bodyAsString);
+       // XLog(@"response.bodyAsString = %@", response.bodyAsString);
         
         //            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
         //            XLog(@"getting accesstoken : %@", authToken);
