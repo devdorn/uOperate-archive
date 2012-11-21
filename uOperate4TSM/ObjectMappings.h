@@ -19,6 +19,9 @@
 @interface ServerMappings : ObjectMappings
 @end
 
+@interface ServersMappings : ObjectMappings
+@end
+
 @interface LibraryMappings : ObjectMappings
 @end
 
