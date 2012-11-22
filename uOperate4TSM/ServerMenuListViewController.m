@@ -33,12 +33,9 @@
     BOOL _dataRefreshStarted;
     BOOL _dataChanged;
     BOOL _chooseServerDialogAlreadyOpen;
-    BOOL _initView;
 }
 @property (nonatomic, readonly) BOOL canAutorotate;
-
 @end
-
 
 @implementation ServerMenuListViewController
 
@@ -58,19 +55,15 @@
     UINib *nib = [UINib nibWithNibName:ServerMenuCell.nibName bundle:nil];
     [[self tableView] registerNib:nib forCellReuseIdentifier:ServerMenuCell.cellIdentifier];
     
-    _initView = YES;
-    
     [self initToolbar];
-    [self refreshData];
-    
-    _initView = NO;
+    [self refreshDataWithPull:NO];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [[self navigationController] setToolbarHidden:NO animated:YES];
     if (self.sourceItems.count == 0) {
-        [self refreshData];
+        [self refreshDataWithPull:NO];
     }
     [self refreshView];
 }
@@ -160,16 +153,16 @@
     [self setEditing:NO animated:YES];
     if (_dataChanged) {
         [self saveServerList];
-        // TODO: if we use real network access to get the data, this must be solved in another way!
-        // little delay to get animations time to end .....
-        [self performSelector: @selector(refreshData) withObject:nil afterDelay: 0.3f];
-        [self performSelector: @selector(refreshView) withObject:nil afterDelay: 0.5f];
+//        [self performSelector: @selector(refreshDataWithPull:) withObject:nil afterDelay: 0.3f];
+//        [self performSelector: @selector(refreshView) withObject:nil afterDelay: 0.5f];
+        [self refreshView];
     } else {
         // re-select
         [self setSavedServerAsSelectedItem];
     }
-     [self.navigationItem setLeftBarButtonItem:self.editButton animated:NO];
-     [self.navigationItem setRightBarButtonItem:self.addButton animated:YES];
+    
+    [self.navigationItem setLeftBarButtonItem:self.editButton animated:NO];
+    [self.navigationItem setRightBarButtonItem:self.addButton animated:YES];
 }
 
 - (void)showSettings:(id)sender {
@@ -270,21 +263,9 @@
     [currentVCItem setLeftBarButtonItem:nil animated:YES];
 }
 
-- (void)showProgressHud:(BOOL)show {
-    if (_initView) {
-        if (show) {
-            [SVProgressHUD show];
-        } else {
-            [SVProgressHUD dismiss];
-        }
-    } else {
-        [SVProgressHUD dismiss];
-    }
-}
-
 #pragma mark - Actions
-- (void)refreshData {
-    if (_initView) {
+- (void)refreshDataWithPull:(BOOL)pullToRefresh {
+    if (!pullToRefresh) {
         Servers *servers = [[OperationsStore sharedStore] loadLocalServers];
         self.sourceItems = servers.list;
         [[self tableView] reloadData];
@@ -292,19 +273,27 @@
     
     if (!_dataRefreshStarted) {
         _dataRefreshStarted = YES;
-        [self showProgressHud:YES];
+        if (!pullToRefresh) {
+            [SVProgressHUD show];
+        }
         [[OperationsStore sharedStore] loadLocalServerListWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
             if (!error) {
-                [self showProgressHud:NO];
-                [self doneLoadingTableViewData];
+                if (pullToRefresh) {
+                    [self doneLoadingTableViewData];
+                } else {
+                    [SVProgressHUD dismiss];
+                }
                 self.sourceItems = data;
                 _dataChanged = NO;
                 _dataRefreshStarted = NO;
                 [[self tableView] reloadData];
                 [self refreshView];
             } else {
-                [self showProgressHud:NO];
-                [self doneLoadingTableViewData];
+                if (pullToRefresh) {
+                    [self doneLoadingTableViewData];
+                } else {
+                    [SVProgressHUD dismiss];
+                }
                 _dataChanged = NO;
                 _dataRefreshStarted = NO;
                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
@@ -318,7 +307,7 @@
 
 - (void)reloadTableViewDataSource {
     [super reloadTableViewDataSource];
-    [self refreshData];
+    [self refreshDataWithPull:YES];
 }
 
 - (void)refreshView {
@@ -405,7 +394,7 @@
     }
     
     if (changed) {
-        [self refreshData];
+        [self refreshDataWithPull:NO];
         [self refreshView];
     }
 }
