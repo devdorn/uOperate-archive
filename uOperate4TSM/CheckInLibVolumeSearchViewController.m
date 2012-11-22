@@ -49,7 +49,7 @@
     return [currentLibray.libraryType isEqualToString:@"SCSI"];
 }
 
-- (NSArray *)additionalDataSourceItems {
+- (NSArray *)additionalSourceItems {
     NSMutableArray *result = [NSMutableArray arrayWithObjects:
                               [self.operationItemActionParameter operationItemActionValueWithContent:kYes],
                               [self.operationItemActionParameter operationItemActionValueWithContent:kNo],
@@ -101,7 +101,7 @@
         cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
     }
     
-    OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
+    OperationItemActionParameterValue *possibleValue = [self sourceItemAtIndexPath:indexPath];
 
     NSString *comparableValue;
     
@@ -143,7 +143,7 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
+    OperationItemActionParameterValue *possibleValue = [self sourceItemAtIndexPath:indexPath];
 
      self.volumesView.enabled = YES;
 

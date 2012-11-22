@@ -501,13 +501,11 @@
     }
 
     if (self.hasNoResults) {
-        BaseCell *cell = self.emptyResultCell;
+        BaseCell *cell = [BaseUITableViewController emptyCellforTableView:self.tableView];
         
         // no results and no filter. User has the option to tap for all data
         if (![self filterSummary]) {
-            cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"LibraryVolumeListViewController.emptyResultCell.textLabel.text.1"];
-        } else {
-            cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"LibraryVolumeListViewController.emptyResultCell.textLabel.text.2"];
+            cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"LibraryVolumeListViewController.emptyResultCell.textLabel.text"];
         }
         return cell;
     }

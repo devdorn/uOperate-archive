@@ -37,6 +37,7 @@
 @property (nonatomic, strong) NSArray *currentActions;
 @property (nonatomic, strong) NSArray *sortItems;
 @property (nonatomic, getter = hasNoResults) BOOL noResults;
+@property (nonatomic, getter = isLoading) BOOL loading;
 
 - (id)initWithStyle:(UITableViewStyle)style;
 
@@ -56,6 +57,8 @@
 - (void)refreshData;
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block;
 
+- (UITableViewCell *)handleMessageCell;
+
 - (void)updateStatusBarItemStatistic;
 
 - (void)initToolBar;
@@ -65,6 +68,5 @@
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectTableViewCellForCurrentItem:(id)currentItem forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath;
-- (BaseCell * )emptyResultCell;
 
 @end

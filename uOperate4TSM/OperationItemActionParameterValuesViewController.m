@@ -15,6 +15,7 @@
 #import "BaseCustomCell.h"
 #import "OperationsStore.h"
 #import "Server.h"
+#import "BaseUITableViewController.h"
 
 #import "OperationItemActionParametersViewController.h"
 
@@ -197,25 +198,39 @@
     return cell;
 }
 
-- (NSArray *)dataSourceItems {
+- (NSArray *)sourceItems {
 //    XLog(@"_isSearching=%@", [Common localizedBoolean:_isSearching]);
     if (_isSearching) {
         return _filteredItems;
     } else {
-        return [super dataSourceItems];
+        return [super sourceItems];
     }
 }
 
-- (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
+- (id)sourceItemAtIndexPath:(NSIndexPath *)indexPath {
 //    XLog(@"_isSearching=%@", [Common localizedBoolean:_isSearching]);
     if (_isSearching) {
-        return [[self dataSourceItems] objectAtIndex:indexPath.row];
+        return [[self sourceItems] objectAtIndex:indexPath.row];
     } else {
-        return [super dataSourceItemAtIndexPath:indexPath];
+        return [super sourceItemAtIndexPath:indexPath];
     }
 }
 
 #pragma mark - TableViewDelegate
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    NSInteger count = self.sourceItems.count;
+    
+    if (count == 0) {
+        // we need one row for cell for the "Empty message"
+        self.noResults = YES;
+        self.tableView.allowsSelection = NO;
+        count = 1;
+    } else {
+        self.noResults = NO;
+        self.tableView.allowsSelection = YES;
+    }
+    return count;
+}
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     CGFloat result = tableView.rowHeight;
@@ -226,7 +241,7 @@
     }
     
     // little weired but sadly only the cell should know it's height for sure
-    id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
+    id currentItem  = [self sourceItemAtIndexPath:indexPath];
     if ([currentItem isKindOfClass:[OperationItemActionParameterValue class]]) {
         OperationItemActionParameterValue *paramValue = (OperationItemActionParameterValue *)currentItem;
         if (paramValue.customCellName) {
@@ -253,15 +268,17 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (self.hasNoResults) {
-        return self.emptyResultCell;
+    UITableViewCell *messageCell = [self handleMessageCell];
+    if (messageCell) {
+        return messageCell;
     }
+
     
     NSString *cellType = [[self operationItemActionParameter] type];
     UITableViewCell *cell;
     OperationItemActionParameterValue *possibleValue;
     
-    id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
+    id currentItem  = [self sourceItemAtIndexPath:indexPath];
     
     if (currentItem) {
         // parameter in value
@@ -309,7 +326,7 @@
                                                                 indexPath, kSelectedCellIndexPath,
                                                                 tableView, kSelectedCellTableView, nil]];
     
-    id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
+    id currentItem  = [self sourceItemAtIndexPath:indexPath];
     
     // "Param as value?"
     if ([currentItem isKindOfClass:[OperationItemActionParameter class]]) {

@@ -13,6 +13,7 @@
 #import "KeyLabelValue.h"
 #import "Server.h"
 #import "SVProgressHUD.h"
+#import "BaseUITableViewController.h"
 
 #import "OperationItemActionParametersViewController.h"
 #import "OperationItemAction.h"
@@ -103,8 +104,10 @@
 #pragma mark - TableView
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (self.hasNoResults) {
-        return self.emptyResultCell;
+    
+    UITableViewCell *messageCell = [self handleMessageCell];
+    if (messageCell) {
+        return messageCell;
     }
 
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];

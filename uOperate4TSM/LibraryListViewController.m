@@ -240,8 +240,10 @@
 #pragma mark - TableView
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (self.hasNoResults) {
-        return self.emptyResultCell;
+   
+    UITableViewCell *messageCell = [self handleMessageCell];
+    if (messageCell) {
+        return messageCell;
     }
     
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];

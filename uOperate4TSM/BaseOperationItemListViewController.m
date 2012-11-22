@@ -193,12 +193,14 @@
 }
 
 - (void)refreshData {
+    self.loading = YES;
     [self refreshData:nil];
 }
 
 - (void)refreshData:(id)sender {
     [SVProgressHUD show];
     [self fetchOperationItemsWithBlock:^(id data) {
+        self.loading = NO;
         [self setSourceItems:data];
         _userRefresh = [sender isEqual:self.refreshButton];
         
@@ -231,12 +233,20 @@
 }
 
 - (void)cancelRefreshData {
+    self.loading = NO;
    [SVProgressHUD dismiss];
    [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
 }
 
-- (BOOL)hasNoResults {
-    return self.sourceItems.count == 0;
+- (UITableViewCell *)handleMessageCell {
+    if (self.hasNoResults) {
+        if (self.isLoading) {
+            return [BaseUITableViewController loadingCellforTableView:self.tableView];
+        } else {
+            return [BaseUITableViewController emptyCellforTableView:self.tableView];
+        }
+    }
+    return nil;
 }
 
 - (void)showActionLog:(id)sender event:(UIEvent*)event {
@@ -682,19 +692,6 @@
     
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
     [self setSelectedItem:[self.sourceItems objectAtIndex:indexPath.row]];
-}
-
-- (BaseCell * )emptyResultCell {
-    static NSString *identifier = @"EmptyCell";
-    BaseCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
-    if (!cell) {
-        cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
-        cell.textLabel.textAlignment = UITextAlignmentCenter;
-        cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:17.0];
-        cell.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
-        cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.emptyResultCell.textLabel.text"];
-    }
-    return cell;
 }
 
 #pragma mark - TableViewDelegate
