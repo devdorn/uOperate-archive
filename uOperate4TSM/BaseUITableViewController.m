@@ -9,8 +9,6 @@
 #import "BaseUITableViewController.h"
 
 @implementation BaseUITableViewController
-@synthesize sourceItems = _sourceItems;
-@synthesize selectedItems = _selectedItems;
 
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
@@ -30,12 +28,21 @@
     self.clearsSelectionOnViewWillAppear = NO;
 }
 
-
 - (void)viewWillAppear:(BOOL)animated {
     [self.tableView reloadData];
 }
 
 #pragma mark - TableViewHelper
+- (UITableViewCell *)handleMessageCell {
+    if (self.hasNoResults) {
+        if (self.isLoading) {
+            return [BaseUITableViewController loadingCellforTableView:self.tableView];
+        } else {
+            return [BaseUITableViewController emptyCellforTableView:self.tableView];
+        }
+    }
+    return nil;
+}
 
 - (NSMutableArray *)selectedItems {
     if (!_selectedItems) {
@@ -117,6 +124,22 @@
     [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
 }
 
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    NSInteger count = self.sourceItems.count;
+    
+    if (count == 0) {
+        // we need one row for cell for the "Empty message"
+        self.noResults = YES;
+        self.tableView.allowsSelection = NO;
+        count = 1;
+    } else {
+        self.noResults = NO;
+        self.tableView.allowsSelection = YES;
+    }
+    return count;
+}
+
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (self.showAlternateCellColoring) {
         // no background changes for "selected" cells
@@ -133,6 +156,29 @@
         }
     }
 }
+
++ (BaseCell *)loadingCellforTableView:(UITableView *)tableView {
+    return [BaseUITableViewController tableView:tableView messageCellWithText:[Common localizedStringWithLocalisationPrefix:@"MessageCell.Loading"]];
+}
+
++ (BaseCell *)emptyCellforTableView:(UITableView *)tableView {
+    return [BaseUITableViewController tableView:tableView messageCellWithText:[Common localizedStringWithLocalisationPrefix:@"MessageCell.NothingFound"]];
+}
+
++ (BaseCell *)tableView:(UITableView *)tableView messageCellWithText:(NSString *)text {
+    static NSString *identifier = @"MessageCell";
+    BaseCell *cell = [tableView dequeueReusableCellWithIdentifier:identifier];
+    if (!cell) {
+        cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+        cell.textLabel.textAlignment = UITextAlignmentCenter;
+        cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:17.0f];
+        cell.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+    }
+
+    cell.textLabel.text = text;
+    return cell;
+}
+
 
 #pragma -
 // iOS6

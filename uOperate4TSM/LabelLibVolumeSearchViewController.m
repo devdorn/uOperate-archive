@@ -111,7 +111,7 @@
 }
 
 
-- (NSArray *)additionalDataSourceItems {
+- (NSArray *)additionalSourceItems {
     return [NSArray arrayWithObjects:
             [self.operationItemActionParameter operationItemActionValueWithContent:kYes],
             [self.operationItemActionParameter operationItemActionValueWithContent:kBulk],
@@ -152,7 +152,7 @@
             cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
         }
         
-        OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
+        OperationItemActionParameterValue *possibleValue = [self sourceItemAtIndexPath:indexPath];
         
         NSString *comparableValue;
         
@@ -191,7 +191,7 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     // we only want to interfere for section 0
     if (indexPath.section == 0) {
-        OperationItemActionParameterValue *possibleValue = [self dataSourceItemAtIndexPath:indexPath];
+        OperationItemActionParameterValue *possibleValue = [self sourceItemAtIndexPath:indexPath];
         
         self.volumesView.enabled = YES;
         

@@ -7,13 +7,22 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "BaseCell.h"
 
 @interface BaseUITableViewController : UITableViewController
 
 @property (nonatomic, strong) NSMutableArray *sourceItems;
 @property (nonatomic, strong) NSMutableArray *selectedItems;
 @property (nonatomic) BOOL showAlternateCellColoring;
+@property (nonatomic, getter = hasNoResults) BOOL noResults;
+@property (nonatomic, getter = isLoading) BOOL loading;
 
+
++ (BaseCell *)loadingCellforTableView:(UITableView *)tableView;
++ (BaseCell *)emptyCellforTableView:(UITableView *)tableView;
++ (BaseCell *)tableView:(UITableView *)tableView messageCellWithText:(NSString *)text;
+
+- (UITableViewCell *)handleMessageCell;
 - (void)setSelectedItem:(id)selectedItem;
 - (id)selectedItem;
 

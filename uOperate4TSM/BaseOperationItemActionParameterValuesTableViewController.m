@@ -11,6 +11,7 @@
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
 #import "BaseUOperateModel.h"
+#import "BaseUITableViewController.h"
 
 @implementation BaseOperationItemActionParameterValuesTableViewController
 
@@ -89,7 +90,6 @@
 }
 
 #pragma mark - TableViewHelper
-
 - (void)setCellValueForTableViewCell:(UITableViewCell *)cell withOpertionItemActionParameterValue:(OperationItemActionParameterValue *)possibleValue forParameterType:(NSString *)parameterType{
     
     // we have values to select
@@ -142,11 +142,11 @@
     return NO;
 }
 
-- (NSArray *)dataSourceItems {
+- (NSArray *)sourceItems {
     return [[self operationItemActionParameter] visiblePossibleValues];
 }
 
-- (NSArray *)additionalDataSourceItems {
+- (NSArray *)additionalSourceItems {
     return nil;
 }
 
@@ -157,7 +157,7 @@
         NSMutableArray *section0 = [[NSMutableArray alloc] init];
         
         NSMutableArray *section1;
-        for (id val in [self dataSourceItems]) {
+        for (id val in [self sourceItems]) {
             if ([val isKindOfClass:[OperationItemActionParameterValue class]]) {
                 OperationItemActionParameterValue *paramVal = (OperationItemActionParameterValue *) val;
                 if ([paramVal.content isKindOfClass:[OperationItemActionParameter class]]) {
@@ -177,8 +177,8 @@
             }
         }
         
-        if (self.additionalDataSourceItems) {
-            [section0 addObjectsFromArray:self.additionalDataSourceItems];
+        if (self.additionalSourceItems) {
+            [section0 addObjectsFromArray:self.additionalSourceItems];
         }
         
         if (section0.count || self.operationItemActionParameter.isManualParameterType) {
@@ -188,7 +188,7 @@
     return _sectionAwareActionParameterValues;
 }
 
-- (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
+- (id)sourceItemAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionParameterValue *paramValue;
     if (!self.operationItemActionParameter.isManualParameterType) {
         paramValue = [[[self sectionAwareActionParameterValues] objectAtIndex:indexPath.section] objectAtIndex:indexPath.row];
@@ -233,7 +233,7 @@
     [self deselectCellAtIndexPath:oldPath];
 
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
-    [self setSelectedItem:[self dataSourceItemAtIndexPath:indexPath]];
+    [self setSelectedItem:[self sourceItemAtIndexPath:indexPath]];
 }
 
 - (NSIndexPath *)indexPathForCurrentSelectedItem {
@@ -241,19 +241,6 @@
             [[[self sectionAwareActionParameterValues] objectAtIndex:0]
              indexOfObject:[self selectedItem]]
                               inSection:0];
-}
-
-- (BaseCell * )emptyResultCell {
-    static NSString *identifier = @"EmptyCell";
-    BaseCell *cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
-    if (!cell) {
-        cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
-        cell.textLabel.textAlignment = UITextAlignmentCenter;
-        cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:17.0f];
-        cell.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
-        cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesTableViewController.emptyResultCell.textLabel.text"];
-    }
-    return cell;
 }
 
 - (NSString *)titleForSectionHeader {
@@ -275,6 +262,17 @@
         description = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesTableViewController.titleForSectionFooter"];
     }
     return description; 
+}
+
+- (UITableViewCell *)handleMessageCell {
+    if (self.hasNoResults) {
+        if (self.isLoading) {
+            return [BaseUITableViewController loadingCellforTableView:self.tableView];
+        } else {
+            return [BaseUITableViewController emptyCellforTableView:self.tableView];
+        }
+    }
+    return nil;
 }
 
 #pragma mark - TableView Delegates

@@ -16,7 +16,6 @@
 @interface ServerListViewController () {
     BOOL _canAutorotate;
 }
-
 @end
 
 @implementation ServerListViewController
@@ -42,12 +41,15 @@
 
 - (void)refreshData {
     [SVProgressHUD show];
+    self.loading = YES;
     [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
         if (!error) {
-             self.sourceItems = data;
+            self.loading = NO;
+            self.sourceItems = data;
             [[self tableView] reloadData];
             [SVProgressHUD dismiss];
         } else {
+            self.loading = NO;
             [SVProgressHUD dismiss];
             UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
                 [self cancel:self];
@@ -58,6 +60,7 @@
 }
 
 - (void)cancelRequest {
+    self.loading = NO;
     [SVProgressHUD dismiss];
     [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
 }
@@ -125,11 +128,13 @@
 - (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {}
 
 #pragma mark - Table view data source
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [self.sourceItems count];
-}
-
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    
+    UITableViewCell *messageCell = [self handleMessageCell];
+    if (messageCell) {
+        return messageCell;
+    }
+    
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     [cell setHideInfoButton:YES];

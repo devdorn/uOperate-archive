@@ -15,11 +15,21 @@
 #import "BaseCustomCell.h"
 #import "OperationsStore.h"
 #import "Server.h"
+#import "BaseUITableViewController.h"
+#import "SVProgressHUD.h"
 
 #import "OperationItemActionParametersViewController.h"
 
 #define kEmptyResult @"EmptyResult"
 #define kFormFieldCellIdentifier @"FormFieldCell"
+
+@interface OperationItemActionParameterValuesViewController()
+{
+    BOOL _isSearching;
+    NSMutableArray *_filteredItems;
+    NSMutableArray *_dynamicListDataSourceItems;
+}
+@end
 
 @implementation OperationItemActionParameterValuesViewController
 
@@ -28,9 +38,23 @@
     
     // dynamic value handling
     if ([self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
+        
         if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-            NSArray *serverList = [[OperationsStore sharedStore] fetchServerList];
-            self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:serverList];
+
+            [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
+                if (!error) {
+                    self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
+                    _dynamicListDataSourceItems = data;
+                    [self reloadTableData];
+                    [SVProgressHUD dismiss];
+                } else {
+                    [SVProgressHUD dismiss];
+                    UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                        [self cancel:self];
+                    }];
+                    [alert show];
+                }
+            }];
         }
         
         UISearchBar *searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 45)];
@@ -117,14 +141,15 @@
         return;
     }
     
-    _isSearching = YES;
-    
-    NSArray *searchResult; 
+    NSArray *searchResult;
     if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-        searchResult = [[OperationsStore sharedStore] searchForServerWithServerName:searchText];
+        searchResult = [[OperationsStore sharedStore] searchForServerWithServerName:searchText
+                                                                             inList:_dynamicListDataSourceItems];
     }
-    
+  
+    _isSearching = YES;
     _filteredItems = [self operationItemActionParameterValuesForList:searchResult];
+
     [self reloadTableData];
 }
 
@@ -135,7 +160,6 @@
 }
 
 - (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText {
-    // TODO: Check performance of this!!
     [self filterItemsWithSearchText:searchText];
 }
 
@@ -197,21 +221,21 @@
     return cell;
 }
 
-- (NSArray *)dataSourceItems {
+- (NSArray *)sourceItems {
 //    XLog(@"_isSearching=%@", [Common localizedBoolean:_isSearching]);
     if (_isSearching) {
         return _filteredItems;
     } else {
-        return [super dataSourceItems];
+        return [super sourceItems];
     }
 }
 
-- (id)dataSourceItemAtIndexPath:(NSIndexPath *)indexPath {
+- (id)sourceItemAtIndexPath:(NSIndexPath *)indexPath {
 //    XLog(@"_isSearching=%@", [Common localizedBoolean:_isSearching]);
     if (_isSearching) {
-        return [[self dataSourceItems] objectAtIndex:indexPath.row];
+        return [[self sourceItems] objectAtIndex:indexPath.row];
     } else {
-        return [super dataSourceItemAtIndexPath:indexPath];
+        return [super sourceItemAtIndexPath:indexPath];
     }
 }
 
@@ -226,7 +250,7 @@
     }
     
     // little weired but sadly only the cell should know it's height for sure
-    id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
+    id currentItem  = [self sourceItemAtIndexPath:indexPath];
     if ([currentItem isKindOfClass:[OperationItemActionParameterValue class]]) {
         OperationItemActionParameterValue *paramValue = (OperationItemActionParameterValue *)currentItem;
         if (paramValue.customCellName) {
@@ -253,15 +277,17 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (self.hasNoResults) {
-        return self.emptyResultCell;
+    UITableViewCell *messageCell = [self handleMessageCell];
+    if (messageCell) {
+        return messageCell;
     }
+
     
     NSString *cellType = [[self operationItemActionParameter] type];
     UITableViewCell *cell;
     OperationItemActionParameterValue *possibleValue;
     
-    id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
+    id currentItem  = [self sourceItemAtIndexPath:indexPath];
     
     if (currentItem) {
         // parameter in value
@@ -309,7 +335,7 @@
                                                                 indexPath, kSelectedCellIndexPath,
                                                                 tableView, kSelectedCellTableView, nil]];
     
-    id currentItem  = [self dataSourceItemAtIndexPath:indexPath];
+    id currentItem  = [self sourceItemAtIndexPath:indexPath];
     
     // "Param as value?"
     if ([currentItem isKindOfClass:[OperationItemActionParameter class]]) {
