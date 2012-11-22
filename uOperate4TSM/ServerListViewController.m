@@ -44,13 +44,13 @@
     self.loading = YES;
     [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
         if (!error) {
+            self.loading = NO;
             self.sourceItems = data;
             [[self tableView] reloadData];
             [SVProgressHUD dismiss];
-            self.loading = NO;
         } else {
-            [SVProgressHUD dismiss];
             self.loading = NO;
+            [SVProgressHUD dismiss];
             UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
                 [self cancel:self];
             }];
