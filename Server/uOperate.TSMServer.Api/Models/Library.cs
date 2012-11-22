@@ -21,6 +21,7 @@ namespace uOperate.TSMServer.Api.Models {
         [JsonProperty("obeyMountRetention")]
         public bool IsObeyMountRetention { get; set; }
         public string PrimaryLibMgr { get; set; }
+        [JsonProperty("WWNNumber")]
         public string WWNNumber { get; set; }
         public string LibrarySerial { get; set; }
         public string Autolabel { get; set; }
