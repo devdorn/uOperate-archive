@@ -90,22 +90,6 @@
 }
 
 #pragma mark - TableViewHelper
-
-- (BOOL)hasNoResults {
-    return self.sourceItems.count == 0;
-}
-
-- (UITableViewCell *)handleMessageCell {
-    if (self.hasNoResults) {
-        if (self.isLoading) {
-            return [BaseUITableViewController loadingCellforTableView:self.tableView];
-        } else {
-            return [BaseUITableViewController emptyCellforTableView:self.tableView];
-        }
-    }
-    return nil;
-}
-
 - (void)setCellValueForTableViewCell:(UITableViewCell *)cell withOpertionItemActionParameterValue:(OperationItemActionParameterValue *)possibleValue forParameterType:(NSString *)parameterType{
     
     // we have values to select

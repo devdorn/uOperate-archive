@@ -217,20 +217,6 @@
 }
 
 #pragma mark - TableViewDelegate
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSInteger count = self.sourceItems.count;
-    
-    if (count == 0) {
-        // we need one row for cell for the "Empty message"
-        self.noResults = YES;
-        self.tableView.allowsSelection = NO;
-        count = 1;
-    } else {
-        self.noResults = NO;
-        self.tableView.allowsSelection = YES;
-    }
-    return count;
-}
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     CGFloat result = tableView.rowHeight;
@@ -268,9 +254,8 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    UITableViewCell *messageCell = [self handleMessageCell];
-    if (messageCell) {
-        return messageCell;
+    if (self.hasNoResults) {
+        return [BaseUITableViewController emptyCellforTableView:self.tableView];
     }
 
     
