@@ -6,6 +6,8 @@ using System.Web;
 namespace uOperate.TSMServer.Api.Models {
     public static class DemoData {
 
+        static string LongDummyText = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
+
         public static IEnumerable<Server> GetServers() {
             var servers = new List<Server>();
 
@@ -86,7 +88,6 @@ namespace uOperate.TSMServer.Api.Models {
                     LastUpdateBy = "LastUpdateBy",
                     LibraryName = "LibraryName_" + i + "_" + serverId,
                     LibrarySerial = "LibrarySerial",
-                    /* LibraryType = "LibraryType",*/
                     PrimaryLibMgr = "PrimaryLibMgr",
                     PrivateCategory = i,
                     ScratchCategory = i,
@@ -134,7 +135,6 @@ namespace uOperate.TSMServer.Api.Models {
                     LibraryName = libraryId,
                     MediaType = "MediaType",
                     Owner = serverId,
-                    //Status = "Status",
                     VolumeName = "VolumeName_" + i
                 };
 
@@ -150,13 +150,11 @@ namespace uOperate.TSMServer.Api.Models {
         }
 
         public static IEnumerable<Server> UpdateServers(IEnumerable<Server> servers) {
-
             if (servers == null) {
                 return new List<Server>();
             }
 
             IEnumerable<Server> serverListComplete = DemoData.GetServers();
-
             List<Server> serverListUpdated = new List<Server>();
 
             var counter = 0;
@@ -164,15 +162,41 @@ namespace uOperate.TSMServer.Api.Models {
             foreach (var server in servers) {
                 counter = rand.Next(3);
                 var updatedServer = serverListComplete.FirstOrDefault(s => s.ServerName.Equals(server.ServerName, StringComparison.CurrentCultureIgnoreCase));
-
                 updatedServer.Status = (Enums.ServerStatus)Enum.Parse(typeof(Enums.ServerStatus), counter.ToString());
                 
                 //WebApiApplication.Log.Info(string.Format("counter : {0}", counter));
-
-                serverListUpdated.Add(updatedServer);
+                serverListUpdated.Add(updatedServer);                    
             }
 
             return serverListUpdated;
+        }
+
+        public static IEnumerable<ActionLogEntry> GetActionLogEntriesForServer(string serverId) {
+            var logEntries = new List<ActionLogEntry>();
+            for (int i = 0; i < 10; i++) {
+                var processId = string.Format("{0:0000}",i);
+                var logEntry = new ActionLogEntry {
+                    ProcessDescription = string.Format("Process called at Server = {0}", serverId),
+                    ProcessId = processId,
+                    ProcessItemTitle = processId,
+                    RequestId = i.ToString(),
+                    ProcessStatusText = LongDummyText
+                };
+
+                if (i % 3 == 0) {
+                    logEntry.ProcessStatus = Enums.ProcessStatus.ProcessStatusWaiting;
+                    logEntry.OperationType = Enums.OperationItemType.OperationItemTypeLibrary;
+                    logEntry.OperationItemId = "LibraryName_" + i + "_" + serverId;
+                } else {
+                    logEntry.ProcessStatus = Enums.ProcessStatus.ProcessStatusRunning;
+                    logEntry.OperationType = Enums.OperationItemType.OperationItemTypeDrive;
+                    logEntry.OperationItemId = "DriveName_" + i + "_" + serverId;
+                }
+
+                logEntries.Add(logEntry);
+            }
+
+            return logEntries;
         }
     }
 }

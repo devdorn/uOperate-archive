@@ -130,6 +130,7 @@
     <Compile Include="Constants.cs" />
     <Compile Include="Controllers\AuthorizedApiController.cs" />
     <Compile Include="Controllers\CertificatesController.cs" />
+    <Compile Include="Controllers\ProcessesController.cs" />
     <Compile Include="Controllers\LibraryVolumesController.cs" />
     <Compile Include="Controllers\LibrariesController.cs" />
     <Compile Include="Controllers\DrivesController.cs" />
@@ -140,6 +141,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\ActionLogEntry.cs" />
     <Compile Include="Models\DemoData.cs" />
     <Compile Include="Models\Drive.cs" />
     <Compile Include="Models\Enums.cs" />

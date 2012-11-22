@@ -13,6 +13,20 @@
             ServerStatusOK = 1,
             ServerStatusWarning = 2
         }
+
+        public enum ProcessStatus {
+            ProcessStatusCompletedError = 0,
+            ProcessStatusRunning = 1,
+            ProcessStatusWaiting = 2
+        }
+
+        public enum OperationItemType {
+            OperationItemTypeNotSet = -1,
+            OperationItemTypeUnknown,
+            OperationItemTypeLibrary,
+            OperationItemTypeDrive,
+            OperationItemTypeLibraryVolume
+        }
     }
 }
 
