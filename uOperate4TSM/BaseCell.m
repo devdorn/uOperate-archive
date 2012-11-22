@@ -36,9 +36,11 @@
 - (void)initStyles {
     UIView *bgView = [[UTThemeManager sharedTheme] simpleCellBackgroundView];
     self.backgroundView = bgView;
-    self.backgroundColor = [UIColor clearColor];
+    self.backgroundColor = [[UTThemeManager sharedTheme]cellBackgroundColor];
     
     self.textLabel.textColor = [[UTThemeManager sharedTheme]cellLabelTextColor];
+    self.textLabel.backgroundColor = [UIColor redColor];
+    
     self.detailTextLabel.textColor = [[UTThemeManager sharedTheme]cellDetailLabelTextColor];
     self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
     self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme]highlightColor];

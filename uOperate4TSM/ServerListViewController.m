@@ -44,7 +44,7 @@
     self.loading = YES;
     [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
         if (!error) {
-             self.sourceItems = data;
+            // self.sourceItems = data;
             [[self tableView] reloadData];
             [SVProgressHUD dismiss];
             self.loading = NO;
