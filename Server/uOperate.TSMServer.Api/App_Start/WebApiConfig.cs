@@ -9,6 +9,7 @@ using Newtonsoft.Json;
 using uOperate.TSMServer.Api.Controllers;
 using uOperate.TSMServer.Api.Filters;
 using System.Web.Http.Controllers;
+using uOperate.TSMServer.Api.Common.Utils;
 
 namespace uOperate.TSMServer.Api {
     public static class WebApiConfig {
@@ -16,7 +17,7 @@ namespace uOperate.TSMServer.Api {
 
             config.Filters.Add(new ServiceResultExceptionFilter());
             
-#if !RELEASE
+#if RELEASE
            config.IncludeErrorDetailPolicy = IncludeErrorDetailPolicy.Never;
 #endif
             var json = GlobalConfiguration.Configuration.Formatters.JsonFormatter;
