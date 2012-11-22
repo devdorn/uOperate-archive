@@ -134,9 +134,15 @@ namespace uOperate.TSMServer.Api.Models {
                     LibraryName = libraryId,
                     MediaType = "MediaType",
                     Owner = serverId,
-                    Status = "Status",
+                    //Status = "Status",
                     VolumeName = "VolumeName_" + i
                 };
+
+                if (i % 2 == 0) {
+                    lv.Status = "private";
+                } else {
+                    lv.Status = "scratch";
+                }
 
                 libraryVolumes.Add(lv);
             }
