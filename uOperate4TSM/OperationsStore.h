@@ -40,13 +40,4 @@
 // Drives
 - (void)loadDrivesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
 
-// Dummydata
-- (NSMutableArray *)fetchLocalServerList;
-- (NSMutableArray *)fetchServerList;
-- (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library;
-- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters;
-- (NSMutableArray *)fetchDrivesForServer:(Server *)server;
-- (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
-
-
 @end

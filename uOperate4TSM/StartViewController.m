@@ -9,6 +9,7 @@
 #import "StartViewController.h"
 #import "OperationsStore.h"
 #import "SettingsStoreUserDefaults.h"
+#import "Servers.h"
 
 // DUMMY
 #import "CredentialStore.h"
@@ -68,7 +69,7 @@
 }
 
 - (void)checkServer {
-    NSMutableArray *localServers = [[OperationsStore sharedStore]fetchLocalServerList];
+    NSMutableArray *localServers = ((Servers *)[[OperationsStore sharedStore]loadLocalServers]).list;
     
     if (localServers.count == 0) {
         ServerListViewController *serverController = [[ServerListViewController alloc]
@@ -128,7 +129,7 @@
 #pragma mark - ServerListViewControllerDelegate
 
 - (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
-    NSMutableArray *localServers = [[OperationsStore sharedStore]fetchLocalServerList];
+    NSMutableArray *localServers = ((Servers *)[[OperationsStore sharedStore]loadLocalServers]).list;
     
     if (localServers.count > 0) {
         [self dismissViewControllerAnimated:YES completion:^{
