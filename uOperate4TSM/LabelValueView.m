@@ -81,10 +81,8 @@
     // no we have to adjust the value labels again to left align 
     CGFloat horizontalAdjustment = 0.0;
     
-    for(UIView *view in self.subviews)
-    {
-        if([view isKindOfClass:[UILabel class]])
-        {
+    for(UIView *view in self.subviews) {
+        if([view isKindOfClass:[UILabel class]]) {
             UILabel *label = (UILabel *)view;
 //            XLog(@"*******%@********", label.text);
 //            XLog(@"%f == %f",label.frame.origin.x, ignorePosition);
@@ -140,8 +138,7 @@
     
 }
 
-- (id)initWithFrame:(CGRect)frame
-{
+- (id)initWithFrame:(CGRect)frame {
     @throw [NSException exceptionWithName:@"Wrong initialize" 
                                    reason:@"Use initWithLabelAndValueCollection:" 
                                  userInfo:nil];
