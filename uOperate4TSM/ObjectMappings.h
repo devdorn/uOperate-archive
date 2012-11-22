@@ -22,6 +22,9 @@
 @interface ServersMappings : ObjectMappings
 @end
 
+@interface OperationItemActionLogEntryMappings : ObjectMappings
+@end
+
 @interface LibraryMappings : ObjectMappings
 @end
 

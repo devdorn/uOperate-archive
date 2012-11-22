@@ -144,7 +144,6 @@
 		01932E0F1649B1C70029A480 /* LaunchImageTransition.m in Sources */ = {isa = PBXBuildFile; fileRef = 01932E0D1649AFA20029A480 /* LaunchImageTransition.m */; };
 		01932E181649B5000029A480 /* SVProgressHUD.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 01932E151649B5000029A480 /* SVProgressHUD.bundle */; };
 		01932E191649B5000029A480 /* SVProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 01932E171649B5000029A480 /* SVProgressHUD.m */; };
-		01A27793159A0B8300A3E0F6 /* OperationsProcessStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */; };
 		01A27796159A0C4400A3E0F6 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27795159A0C4400A3E0F6 /* User.m */; };
 		01A3B39215AB09F8005735C5 /* BaseCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A3B39115AB09F8005735C5 /* BaseCustomCell.m */; };
 		01A3B3A315AB294D005735C5 /* VolListTextFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A3B3A115AB294C005735C5 /* VolListTextFieldCell.m */; };
@@ -568,8 +567,6 @@
 		01932E151649B5000029A480 /* SVProgressHUD.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = SVProgressHUD.bundle; sourceTree = "<group>"; };
 		01932E161649B5000029A480 /* SVProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SVProgressHUD.h; sourceTree = "<group>"; };
 		01932E171649B5000029A480 /* SVProgressHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SVProgressHUD.m; sourceTree = "<group>"; };
-		01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsProcessStore.h; sourceTree = "<group>"; };
-		01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsProcessStore.m; sourceTree = "<group>"; };
 		01A27794159A0C4400A3E0F6 /* User.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = User.h; sourceTree = "<group>"; };
 		01A27795159A0C4400A3E0F6 /* User.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = User.m; sourceTree = "<group>"; };
 		01A3B39015AB09F8005735C5 /* BaseCustomCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseCustomCell.h; sourceTree = "<group>"; };
@@ -1437,8 +1434,6 @@
 				01687AF015EBB9EF004DFBFC /* CredentialStore.m */,
 				01BBAABF156648D3007C0154 /* OperationsStore.h */,
 				01BBAAC0156648D3007C0154 /* OperationsStore.m */,
-				01A27791159A0B8300A3E0F6 /* OperationsProcessStore.h */,
-				01A27792159A0B8300A3E0F6 /* OperationsProcessStore.m */,
 				0119243615A1887E0007F253 /* SettingsStoreUserDefaults.h */,
 				0119243715A188800007F253 /* SettingsStoreUserDefaults.m */,
 				0119243315A187D30007F253 /* BaseSettingsStore.h */,
@@ -2176,7 +2171,6 @@
 				01D8990D15984E1200D3C775 /* RoundedRectView.m in Sources */,
 				017BD3D11599D7CC00846200 /* OperationItemActionsLogViewController.m in Sources */,
 				017BD3D51599D9B400846200 /* OperationItemActionsLogCell.m in Sources */,
-				01A27793159A0B8300A3E0F6 /* OperationsProcessStore.m in Sources */,
 				01A27796159A0C4400A3E0F6 /* User.m in Sources */,
 				0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */,
 				0119242A159C4EFF0007F253 /* OperationItemActionsReader.m in Sources */,
