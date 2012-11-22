@@ -264,6 +264,17 @@
     return description; 
 }
 
+- (UITableViewCell *)handleMessageCell {
+    if (self.hasNoResults) {
+        if (self.isLoading) {
+            return [BaseUITableViewController loadingCellforTableView:self.tableView];
+        } else {
+            return [BaseUITableViewController emptyCellforTableView:self.tableView];
+        }
+    }
+    return nil;
+}
+
 #pragma mark - TableView Delegates
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {

@@ -33,11 +33,6 @@
 }
 
 #pragma mark - TableViewHelper
-
-- (BOOL)hasNoResults {
-    return self.sourceItems.count == 0;
-}
-
 - (UITableViewCell *)handleMessageCell {
     if (self.hasNoResults) {
         if (self.isLoading) {

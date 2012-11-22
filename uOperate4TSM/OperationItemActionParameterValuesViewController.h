@@ -13,8 +13,6 @@
 @class OperationItemActionParameterValue;
 
 @interface OperationItemActionParameterValuesViewController : BaseOperationItemActionParameterValuesTableViewController <FormFieldCellDelegate, UISearchBarDelegate> {
-    BOOL _isSearching;
-    NSMutableArray *_filteredItems;
 }
 
 @end

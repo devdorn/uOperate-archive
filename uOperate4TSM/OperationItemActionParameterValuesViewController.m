@@ -16,11 +16,20 @@
 #import "OperationsStore.h"
 #import "Server.h"
 #import "BaseUITableViewController.h"
+#import "SVProgressHUD.h"
 
 #import "OperationItemActionParametersViewController.h"
 
 #define kEmptyResult @"EmptyResult"
 #define kFormFieldCellIdentifier @"FormFieldCell"
+
+@interface OperationItemActionParameterValuesViewController()
+{
+    BOOL _isSearching;
+    NSMutableArray *_filteredItems;
+    NSMutableArray *_dynamicListDataSourceItems;
+}
+@end
 
 @implementation OperationItemActionParameterValuesViewController
 
@@ -29,9 +38,23 @@
     
     // dynamic value handling
     if ([self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
+        
         if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-            NSArray *serverList = [[OperationsStore sharedStore] fetchServerList];
-            self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:serverList];
+
+            [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
+                if (!error) {
+                    self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
+                    _dynamicListDataSourceItems = data;
+                    [self reloadTableData];
+                    [SVProgressHUD dismiss];
+                } else {
+                    [SVProgressHUD dismiss];
+                    UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                        [self cancel:self];
+                    }];
+                    [alert show];
+                }
+            }];
         }
         
         UISearchBar *searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 45)];
@@ -118,14 +141,15 @@
         return;
     }
     
-    _isSearching = YES;
-    
-    NSArray *searchResult; 
+    NSArray *searchResult;
     if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-        searchResult = [[OperationsStore sharedStore] searchForServerWithServerName:searchText];
+        searchResult = [[OperationsStore sharedStore] searchForServerWithServerName:searchText
+                                                                             inList:_dynamicListDataSourceItems];
     }
-    
+  
+    _isSearching = YES;
     _filteredItems = [self operationItemActionParameterValuesForList:searchResult];
+
     [self reloadTableData];
 }
 
@@ -136,7 +160,6 @@
 }
 
 - (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText {
-    // TODO: Check performance of this!!
     [self filterItemsWithSearchText:searchText];
 }
 
@@ -254,8 +277,9 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (self.hasNoResults) {
-        return [BaseUITableViewController emptyCellforTableView:self.tableView];
+    UITableViewCell *messageCell = [self handleMessageCell];
+    if (messageCell) {
+        return messageCell;
     }
 
     

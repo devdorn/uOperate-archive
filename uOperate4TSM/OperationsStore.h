@@ -19,35 +19,34 @@
 @property (nonatomic, strong) NSMutableDictionary *currentRequests;
 
 + (OperationsStore *)sharedStore;
+- (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier;
+
+// Servers
 + (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;
-
-- (NSMutableArray *)fetchLocalServerList;
+- (Servers *)loadLocalServers;
+- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList;
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList;
-    
-- (NSMutableArray *)fetchServerList;
-- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName;
-
-- (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library;
-- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters;
-
-- (NSMutableArray *)fetchDrivesForServer:(Server *)server;
-- (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
-
-//- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block;
-//- (void)postObject:(NSObject *)object withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block;
-
 - (void)loadServersWithRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
 - (void)loadLocalServerListWithRequestIdentifier:(id)requestIdentifier
                                         andBlock:(void (^)(id data, NSError * error))block;
+
+// Libraries
 - (void)loadLibrariesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
 - (void)loadLibraryVolumesForLibrary:(Library *)library
                           withFilter:(NSDictionary *)filter
                    requestIdentifier:(id)requestIdentifier
                             andBlock:(void (^)(id data, NSError * error))block;
 
-- (Servers *)loadLocalServers;
-
+// Drives
 - (void)loadDrivesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
-- (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier;
+
+// Dummydata
+- (NSMutableArray *)fetchLocalServerList;
+- (NSMutableArray *)fetchServerList;
+- (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library;
+- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters;
+- (NSMutableArray *)fetchDrivesForServer:(Server *)server;
+- (NSMutableArray *)fetchLibrariesForServer:(Server *)server;
+
 
 @end

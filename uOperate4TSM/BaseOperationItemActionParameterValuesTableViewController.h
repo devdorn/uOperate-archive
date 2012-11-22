@@ -18,6 +18,7 @@
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) NSMutableArray *sectionAwareActionParameterValues;
 @property (nonatomic, getter = hasNoResults) BOOL noResults;
+@property (nonatomic, getter = isLoading) BOOL loading;
 @property (nonatomic, strong) NSMutableDictionary *sectionHeaders;
 @property (nonatomic, strong) NSMutableDictionary *sectionFooters;
 
@@ -37,7 +38,9 @@
 - (id)sourceItemAtIndexPath:(NSIndexPath *)indexPath;
 
 - (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list;
+
 - (NSString *)titleForSectionHeader;
 - (NSString *)titleForSectionFooter;
+- (UITableViewCell *)handleMessageCell;
 
 @end

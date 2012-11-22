@@ -480,6 +480,9 @@
     [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
+- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList{
+    return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
+}
 
 #pragma mark - Dummy Data
 
@@ -650,12 +653,6 @@
 
 - (NSString *)stringWithString:(NSString *)string andCounter:(int)counter {
    return [NSString stringWithFormat:[string stringByAppendingString:@"_%d"], counter];
-}
-
-- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName {
-    // decide, where to filter / search: server or client?
-    NSArray *serverList = [self fetchServerList];
-    return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
 }
 
 - (NSMutableArray *)fetchDummyServerData {
