@@ -140,6 +140,10 @@
     return count;
 }
 
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return [BaseUITableViewController emptyCellforTableView:self.tableView];
+}
+
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (self.showAlternateCellColoring) {
         // no background changes for "selected" cells
