@@ -255,7 +255,7 @@
 
     if ([self.actionLogButton.image isEqual:normal]) {
         if (Common.isIPad) {
-            // iPhone don't need a "selected state, because the screens are fullscreen size...
+            // iPhone don't need a "selected state", because the screens are fullscreen size...
             self.actionLogButton.image = selected;
         }
      
