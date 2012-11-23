@@ -18,6 +18,7 @@
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
 #import "ListFilterProperty.h"
+#import "OperationItemActionLogEntry.h"
 
 #import <RestKit/RestKit.h>
 
@@ -32,6 +33,8 @@
 @end
 
 @implementation OperationsStore
+
+#pragma mark - Init
 
 + (OperationsStore *)sharedStore {
     static OperationsStore *operationalStore = nil;
@@ -109,9 +112,12 @@
     [objectManager.mappingProvider setSerializationMapping:[ServersMappings.RKObjectMapping inverseMapping]
                                                   forClass:[Servers class]];
 
+    [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
+    
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
     [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
     [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
+    
     
     // routing
     RKObjectRouter *router = objectManager.router;
@@ -121,11 +127,7 @@
 
 }
 
-- (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier {
-    RKRequest *request = [self.currentRequests
-                          objectForKey:[NSNumber numberWithUnsignedInt:[requestIdentifier hash]]];
-    [self.objectManager.requestQueue cancelRequest:request];
-}
+#pragma mark - Servers
 
 - (void)loadServersWithRequestIdentifier:(id)requestIdentifier
                                 andBlock:(void (^)(id data, NSError * error))block {
@@ -187,22 +189,81 @@
     return servers;
 }
 
-- (void)loadDrivesForServer:(Server *)server
-      withRequestIdentifier:(id)requestIdentifier
-                   andBlock:(void (^)(id data, NSError * error))block {
++ (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource{
+    
+    for (Server *server in dataSource) {
+        if ([[server serverName] isEqualToString:serverName]) {
+            return server;
+        }
+    }
+    return nil;
+}
 
+- (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {
+    // only save server names! We don't want to save status or anything else
+    NSMutableArray *serverNames = [[NSMutableArray alloc] init];
+    
+    for (Server *server in serverList) {
+        [serverNames addObject:server.serverName];
+    }
+    
+    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:serverNames];
+    [[SettingsStoreUserDefaults sharedStore]
+     setObject:myEncodedObject forKey:klocalServerList];
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
+}
+
+- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList{
+    return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
+}
+
+
+#pragma mark - Processes
+- (void)loadCurrentProcessesForOperationItem:(OperationItem *)operationItem
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError * error))block {
+    
     if ([[SettingsManager sharedManager] useDemoData]) {
-        NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
+        NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItem:operationItem];
+        block(data, nil);
+        return;
+    }
+    
+    NSString *requestPath = @"processes";
+    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"filter",operationItem.title, nil];
+    requestPath = [requestPath stringByAppendingQueryParameters:filter];
+
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:operationItem.server withPath:requestPath]
+                         withServer:operationItem.server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+- (void)loadCurrentProcessesForServer:(Server *)server
+                 andOperationItemType:(OperationItemType)operationItemType
+                       withRequestIdentifier:(id)requestIdentifier
+                                    andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItemType:operationItemType];
         block(data, nil);
         return;
     }
 
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"drives"]
+    NSString *requestPath = @"processes";
+    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"type",
+                            [[NSNumber numberWithInt:operationItemType] stringValue]
+                            , nil];
+    requestPath = [requestPath stringByAppendingQueryParameters:filter];
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:server
                   requestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
+
+#pragma mark - Libraries
 - (void)loadLibrariesForServer:(Server *)server
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError * error))block {
@@ -248,6 +309,33 @@
                              }
                              block(data, error);
     }];
+}
+
+#pragma mark - Drives
+
+- (void)loadDrivesForServer:(Server *)server
+      withRequestIdentifier:(id)requestIdentifier
+                   andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
+        block(data, nil);
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"drives"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+
+#pragma mark - Request handling
+
+- (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier {
+    RKRequest *request = [self.currentRequests
+                          objectForKey:[NSNumber numberWithUnsignedInt:[requestIdentifier hash]]];
+    [self.objectManager.requestQueue cancelRequest:request];
 }
 
 - (NSString *)ressourcePathForServer:(Server *)server withPath:(NSString *)path {
@@ -466,24 +554,6 @@
 }
 
 
-- (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {
-    // only save server names! We don't want to save status or anything else
-    NSMutableArray *serverNames = [[NSMutableArray alloc] init];
-    
-    for (Server *server in serverList) {
-        [serverNames addObject:server.serverName];
-    }
-    
-    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:serverNames];
-    [[SettingsStoreUserDefaults sharedStore]
-     setObject:myEncodedObject forKey:klocalServerList];
-    [[SettingsStoreUserDefaults sharedStore] synchronize];
-}
-
-- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList{
-    return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
-}
-
 #pragma mark - Dummy Data
 
 - (NSMutableArray *)fetchLocalServerList {
@@ -646,7 +716,6 @@
     return result;
 }
 
-// TODO: this must be done on server side!
 - (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters {
     return [[Common filterArray:libraryVolumes withDictionary:filters withOR:NO andExactMatch:YES] mutableCopy];
 }
@@ -693,14 +762,50 @@
     return serverList;
 }
 
-+ (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource{
-    
-    for (Server *server in dataSource) {
-        if ([[server serverName] isEqualToString:serverName]) {
-            return server;
+- (NSString *)dummyProcessEntryDescription {
+    return @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
+}
+
+- (NSMutableArray *)dummyProcessEntriesWithOperationItemType:(OperationItemType)operationItemType {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 5; i++) {
+        OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
+        
+        entry.processId = [NSString stringWithFormat:@"37%d00", i];
+        entry.processItemTitle = entry.processId;
+        entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
+        entry.processStatusText = [self dummyProcessEntryDescription];
+        
+        if (i % 2 == 0) {
+            entry.processStatus = ProcessStatusWaiting;
+        } else {
+            entry.processStatus = ProcessStatusRunning;
         }
+        
+        [result addObject:entry];
     }
-    return nil;
+    return result;
+}
+
+
+- (NSMutableArray *)dummyProcessEntriesWithOperationItem:(OperationItem *)operationItem {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 5; i++) {
+        OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
+        entry.processItemTitle = operationItem.title;
+        entry.processDescription = [NSString stringWithFormat:@"audit library %d", i];
+        entry.processStatusText = [self dummyProcessEntryDescription];
+        
+        if (i % 2 == 0) {
+            entry.processStatus = ProcessStatusWaiting;
+        } else {
+            entry.processStatus = ProcessStatusRunning;
+        }
+        
+        [result addObject:entry];
+    }
+    return result;
 }
 
 @end

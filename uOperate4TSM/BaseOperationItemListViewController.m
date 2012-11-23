@@ -11,7 +11,6 @@
 #import "OperationItemDetailViewController.h"
 #import "OperationItemActionsLogViewController.h"
 #import "OperationItemAction.h"
-#import "OperationsProcessStore.h"
 #import "OperationsStore.h"
 #import "SVProgressHUD.h"
 #import "User.h"
@@ -255,13 +254,13 @@
 
     if ([self.actionLogButton.image isEqual:normal]) {
         self.actionLogButton.image = selected;
+        // workarround, because we need a sender with "bounds", which BarButton doesn't have
+        // [[event.allTouches anyObject] view]
+        [self showItemProcessesInfoForCurrentOperationItemType:sender];
     } else {
         self.actionLogButton.image = normal;
+        [self hidePopover];
     }
-
-    // workarround, because we need a sender with "bounds", which BarButton doesn't have
-    // [[event.allTouches anyObject] view]
-    [self showItemProcessesInfoForCurrentOperationItemType:sender];
 }
 
 - (void)toggleSortBar:(id)sender {
@@ -381,12 +380,10 @@
 #pragma mark - OperationItemCellDelegate
 
 - (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell {
-//    XLog(@"%@", NSStringFromSelector(_cmd));  
     return [[self tableView] indexPathForCell:cell];
 }
 
 - (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-//    XLog(@"%@", NSStringFromSelector(_cmd));  
     // get the item for the index path
     OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
     
@@ -407,15 +404,26 @@
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
-    NSMutableArray *logEntries =  [[OperationsProcessStore sharedStore] fetchCurrentProcessesForOperationItem:detail];
+    // TODO: Load Entries after opened Detail Controller!!
+    [[OperationsStore sharedStore] loadCurrentProcessesForOperationItem:detail
+                                 withRequestIdentifier:self
+                                              andBlock:^(id data, NSError *error) {
+              if (!error) {
+                  // Create a new DetailViewController and set its item
+                  OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:data andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+                  
+                  [detailController setTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"], [detail title]]];
+                  
+                  _shouldClosePopoverOnInterfaceRotation = YES;
+                  [self presentPopoverControllerWithViewController:detailController sender:sender];
 
-    // Create a new DetailViewController and set its item
-    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-
-    [detailController setTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"], [detail title]]];
-    
-    _shouldClosePopoverOnInterfaceRotation = YES;
-    [self presentPopoverControllerWithViewController:detailController sender:sender];
+              } else {
+                  [SVProgressHUD dismiss];
+                  UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                  }];
+                  [alert show];
+              }
+    }];
 }
 
 - (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
@@ -424,18 +432,26 @@
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
-    
-    NSMutableArray *logEntries =  [[OperationsProcessStore sharedStore] fetchCurrentProcessesForOperationItemType:detail.operationItemType startedByUser:[Session sharedSession].currentUser];
-    
-    // Create a new DetailViewController and set its item
-    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:logEntries andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-    
-    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.2"]];
-
-    _shouldClosePopoverOnInterfaceRotation = NO;
-    [self presentPopoverControllerWithViewController:detailController sender:sender];
+    // TODO: Load Entries after opened Detail Controller!!
+    [[OperationsStore sharedStore] loadCurrentProcessesForServer:self.currentServer andOperationItemType:detail.operationItemType withRequestIdentifier:self andBlock:^(id data, NSError *error) {
+        
+        if (!error) {
+            // Create a new DetailViewController and set its item
+            OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:data andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+            
+            [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.2"]];
+            
+            _shouldClosePopoverOnInterfaceRotation = NO;
+            [self presentPopoverControllerWithViewController:detailController sender:sender];
+            
+        } else {
+            [SVProgressHUD dismiss];
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+            }];
+            [alert show];
+        }
+    }];
 }
-
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
     [NSException raise:@"Unimplemented"

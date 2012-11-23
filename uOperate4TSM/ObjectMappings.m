@@ -10,6 +10,7 @@
 #import "RequestResultStatus.h"
 #import "Server.h"
 #import "Servers.h"
+#import "OperationItemActionLogEntry.h"
 #import "Library.h"
 #import "LibraryVolume.h"
 #import "Drive.h"
@@ -32,7 +33,6 @@
 }
 
 @end
-
 
 #pragma mark - ServerMappings
 
@@ -59,6 +59,17 @@
 
 @end
 
+#pragma mark - OperationItemActionLogEntryMappings
+
+@implementation OperationItemActionLogEntryMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[OperationItemActionLogEntry class]];
+    [mapping mapAttributes:@"processItemTitle", @"processDescription", @"processStatusText", @"processStatus", @"processId", @"requestId", nil];
+    return mapping;
+}
+
+@end
 
 #pragma mark - LibraryMappings
 
