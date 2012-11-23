@@ -46,6 +46,10 @@ namespace uOperate.TSMServer.Api.Models {
         public static IEnumerable<Drive> GetDrivesForServer(string serverId) {
             var drives = new List<Drive>();
 
+            if (string.IsNullOrWhiteSpace(serverId)) {
+                return drives;
+            }
+
             for (int i = 0; i < 100; i++) {
                 Drive d = new Drive {
                     AcsDriveId = "AcsDriveId",
@@ -73,6 +77,10 @@ namespace uOperate.TSMServer.Api.Models {
 
         public static IEnumerable<Library> GetLibrariesForServer(string serverId) {
             var libraries = new List<Library>();
+
+            if (string.IsNullOrWhiteSpace(serverId)) {
+                return libraries;
+            }
 
             for (int i = 0; i < 100; i++) {
                 Library l = new Library {
@@ -125,6 +133,11 @@ namespace uOperate.TSMServer.Api.Models {
         public static IEnumerable<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId) {
             // librayId should be unique, but we get the server id anyway...
             var libraryVolumes = new List<LibraryVolume>();
+            
+            if (string.IsNullOrWhiteSpace(serverId)
+                || string.IsNullOrWhiteSpace(libraryId)) {
+                return libraryVolumes;
+            }
 
             for (int i = 0; i < 100; i++) {
                 LibraryVolume lv = new LibraryVolume {
@@ -173,6 +186,10 @@ namespace uOperate.TSMServer.Api.Models {
 
         public static IEnumerable<ActionLogEntry> GetActionLogEntriesForServer(string serverId) {
             var logEntries = new List<ActionLogEntry>();
+            if (string.IsNullOrWhiteSpace(serverId)) {
+                return logEntries;
+            }
+            
             for (int i = 0; i < 10; i++) {
                 var processId = string.Format("{0:0000}",i);
                 var logEntry = new ActionLogEntry {
