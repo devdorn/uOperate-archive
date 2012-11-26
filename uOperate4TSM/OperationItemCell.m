@@ -148,10 +148,8 @@
 
 
 - (NSIndexPath *)indexPath {
-    if (!_indexPath) {
-        if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemCellDelegate)]) {
-            _indexPath  = [self.delegate indexPathForCell:self];
-        }
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemCellDelegate)]) {
+        _indexPath  = [self.delegate indexPathForCell:self];
     }
     return _indexPath;
 }

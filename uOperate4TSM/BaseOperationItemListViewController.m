@@ -30,6 +30,7 @@
     UIActionSheet *_actionSheet;
     BOOL _userRefresh;
     BOOL _shouldClosePopoverOnInterfaceRotation;
+    BOOL _isInit;
 }
 @end
 
@@ -253,13 +254,19 @@
     UIImage *normal = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
 
     if ([self.actionLogButton.image isEqual:normal]) {
-        self.actionLogButton.image = selected;
+        if (Common.isIPad) {
+            // iPhone don't need a "selected state", because the screens are fullscreen size...
+            self.actionLogButton.image = selected;
+        }
+     
         // workarround, because we need a sender with "bounds", which BarButton doesn't have
         // [[event.allTouches anyObject] view]
         [self showItemProcessesInfoForCurrentOperationItemType:sender];
     } else {
-        self.actionLogButton.image = normal;
-        [self hidePopover];
+        if (Common.isIPad) {
+            self.actionLogButton.image = normal;
+            [self hidePopover];
+        }
     }
 }
 
@@ -303,7 +310,13 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    [self refreshData];
+    // for iPhone, because every dialog causes
+    // this event after closing (like Info Dialog, Processes,...)
+    if (_isInit) {
+        [self refreshData];
+    }
+    
+    _isInit = NO;
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
@@ -314,6 +327,8 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
+    _isInit = YES;
+    
     // Load the NIB files
     UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
     
