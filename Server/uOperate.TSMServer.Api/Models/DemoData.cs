@@ -50,13 +50,16 @@ namespace uOperate.TSMServer.Api.Models {
                 return drives;
             }
 
+            var processes = DemoData.GetActionLogEntriesForServer(serverId);
+
             for (int i = 0; i < 100; i++) {
+                var driveName = "DriveName_" + i + "_" + serverId;
                 Drive d = new Drive {
                     AcsDriveId = "AcsDriveId",
                     AllocatedTo = "AllocatedTo",
                     CleaningFrequency = "CleaningFrequency",
                     DeviceType = "DeviceType",
-                    DriveName = "DriveName_" + i + "_" + serverId,
+                    DriveName = driveName,
                     DriveSerial = "DriveSerial",
                     DriveState = "DriveState",
                     ElementId = "ElementId",
@@ -68,6 +71,9 @@ namespace uOperate.TSMServer.Api.Models {
                     VolumeName = "VolumeName " + i,
                     WriteFormats = "WriteFormats",
                 };
+
+                d.HasRunningProcesses = 
+                    (processes.FirstOrDefault(p => p.OperationItemId == d.DriveName) != null);
 
                 drives.Add(d);
             }
@@ -82,7 +88,10 @@ namespace uOperate.TSMServer.Api.Models {
                 return libraries;
             }
 
+            var processes = DemoData.GetActionLogEntriesForServer(serverId);
+
             for (int i = 0; i < 100; i++) {
+                var libraryName = "LibraryName_" + i + "_" + serverId;
                 Library l = new Library {
                     AcsId = 100 * i,
                     Autolabel = "Autolabel",
@@ -94,7 +103,7 @@ namespace uOperate.TSMServer.Api.Models {
                     IsShared = true,
                     LastUpdate = DateTime.Now,
                     LastUpdateBy = "LastUpdateBy",
-                    LibraryName = "LibraryName_" + i + "_" + serverId,
+                    LibraryName = libraryName,
                     LibrarySerial = "LibrarySerial",
                     PrimaryLibMgr = "PrimaryLibMgr",
                     PrivateCategory = i,
@@ -124,6 +133,10 @@ namespace uOperate.TSMServer.Api.Models {
                     l.IsObeyMountRetention = false;
                     l.IsRelabelScratch = false;
                 }
+
+                l.HasRunningProcesses =
+                   (processes.FirstOrDefault(p => p.OperationItemId == l.LibraryName) != null);
+
 
                 libraries.Add(l);
             }
@@ -177,8 +190,7 @@ namespace uOperate.TSMServer.Api.Models {
                 var updatedServer = serverListComplete.FirstOrDefault(s => s.ServerName.Equals(server.ServerName, StringComparison.CurrentCultureIgnoreCase));
                 updatedServer.Status = (Enums.ServerStatus)Enum.Parse(typeof(Enums.ServerStatus), counter.ToString());
                 
-                //WebApiApplication.Log.Info(string.Format("counter : {0}", counter));
-                serverListUpdated.Add(updatedServer);                    
+                 serverListUpdated.Add(updatedServer);                    
             }
 
             return serverListUpdated;
@@ -190,7 +202,7 @@ namespace uOperate.TSMServer.Api.Models {
                 return logEntries;
             }
             
-            for (int i = 0; i < 10; i++) {
+            for (int i = 0; i < 50; i++) {
                 var processId = string.Format("{0:0000}",i);
                 var logEntry = new ActionLogEntry {
                     ProcessDescription = string.Format("Process called at Server = {0}", serverId),
