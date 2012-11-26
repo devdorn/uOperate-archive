@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace uOperate.TSMServer.Api.Models { 
-    public class LibraryVolume {
+namespace uOperate.TSMServer.Api.Models {
+    public class LibraryVolume : BaseOperationItem {
         public string LibraryName { get; set; }
         public string VolumeName { get; set; }
         public string Status { get; set; }

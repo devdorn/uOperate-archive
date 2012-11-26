@@ -9,11 +9,11 @@ namespace uOperate.TSMServer.Api.Models {
         public string ProcessItemTitle { get; set; }
         public string ProcessDescription { get; set; }
         public string ProcessStatusText { get; set; }
-        public Enums.ProcessStatus ProcessStatus { get; set; }
+        public ProcessStatus ProcessStatus { get; set; }
         public string ProcessId { get; set; }
         public string RequestId { get; set; }
         [JsonIgnore]
-        public Enums.OperationItemType OperationType { get; set; }
+        public OperationItemTypes OperationType { get; set; }
         [JsonIgnore]
         public string OperationItemId { get; set; }
     }

@@ -18,7 +18,7 @@ namespace uOperate.TSMServer.Api.Controllers {
                 }
             };
 
-            return Request.CreateResponse(HttpStatusCode.OK, result); ;
+            return Request.CreateResponse(HttpStatusCode.OK, result);
         }
 
         public HttpResponseMessage GetDrivesForServer(string serverId) {
@@ -27,7 +27,8 @@ namespace uOperate.TSMServer.Api.Controllers {
                     Drives = DemoData.GetDrivesForServer(serverId)
                 }
             };
-            return Request.CreateResponse(HttpStatusCode.OK, result);;
+            
+            return Request.CreateResponse(HttpStatusCode.OK, result);
         }
     }
 }

@@ -5,7 +5,7 @@ using System.Linq;
 using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
-    public class Drive {
+    public class Drive : BaseOperationItem {
         public string LibraryName { get; set; }
         public string DriveName { get; set; }
         public string DeviceType { get; set; }

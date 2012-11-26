@@ -39,14 +39,18 @@ namespace uOperate.TSMServer.Api.Common.Services {
     }
 
     public enum ResultStatusCodes {
-        Ok = 0,
-        Error = 1,
+        Error = 0,
+        Ok = 1,
         // TBD
     }
 
     public class Status {
         public ResultStatusCodes Code;
         public string Message = string.Empty;
+
+        public Status() {
+            this.Code = ResultStatusCodes.Ok;
+        }
     }
 
     // TODO: do we need this?

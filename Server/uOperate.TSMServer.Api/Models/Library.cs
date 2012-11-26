@@ -5,8 +5,7 @@ using System.Linq;
 using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
-
-    public class Library {
+    public class Library : BaseOperationItem {
         public string LibraryName { get; set; }
         public string LibraryType { get; set; }
         public int AcsId { get; set; }

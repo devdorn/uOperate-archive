@@ -14,28 +14,28 @@ namespace uOperate.TSMServer.Api.Models {
             for (int i = 0; i < 20; i++) {
                 Server server = new Server {
                     HostName = "TestHost" + i,
-                    Roles = new List<Enums.ServerRoles>
+                    Roles = new List<ServerRoles>
                                 {
-                                    Enums.ServerRoles.ServerRoleConfigurationManager,
-                                    Enums.ServerRoles.ServerRoleLibraryClient,
-                                    Enums.ServerRoles.ServerRoleEventServer,
-                                    Enums.ServerRoles.ServerRoleLibraryManager
+                                    ServerRoles.ConfigurationManager,
+                                    ServerRoles.LibraryClient,
+                                    ServerRoles.EventServer,
+                                    ServerRoles.LibraryManager
                                 },
                     ServerName = "Server_" + i,
-                    Status = Enums.ServerStatus.ServerStatusOK,
+                    Status = ServerStatus.Ok,
                     Version = "7.0"
                 };
 
                 if (i % 1 == 0) {
-                    server.Status = Enums.ServerStatus.ServerStatusOK;
+                    server.Status = ServerStatus.Ok;
                 }
 
                 if (i % 2 == 0) {
-                    server.Status = Enums.ServerStatus.ServerStatusWarning;
+                    server.Status = ServerStatus.Warning;
                 }
 
                 if (i % 3 == 0) {
-                    server.Status = Enums.ServerStatus.ServerStatusError;
+                    server.Status = ServerStatus.Error;
                 }
 
                 servers.Add(server);
@@ -50,13 +50,16 @@ namespace uOperate.TSMServer.Api.Models {
                 return drives;
             }
 
+            var processes = DemoData.GetActionLogEntriesForServer(serverId);
+
             for (int i = 0; i < 100; i++) {
+                var driveName = "DriveName_" + i + "_" + serverId;
                 Drive d = new Drive {
                     AcsDriveId = "AcsDriveId",
                     AllocatedTo = "AllocatedTo",
                     CleaningFrequency = "CleaningFrequency",
                     DeviceType = "DeviceType",
-                    DriveName = "DriveName_" + i + "_" + serverId,
+                    DriveName = driveName,
                     DriveSerial = "DriveSerial",
                     DriveState = "DriveState",
                     ElementId = "ElementId",
@@ -68,6 +71,9 @@ namespace uOperate.TSMServer.Api.Models {
                     VolumeName = "VolumeName " + i,
                     WriteFormats = "WriteFormats",
                 };
+
+                d.HasRunningProcesses = 
+                    (processes.FirstOrDefault(p => p.OperationItemId == d.DriveName) != null);
 
                 drives.Add(d);
             }
@@ -82,7 +88,10 @@ namespace uOperate.TSMServer.Api.Models {
                 return libraries;
             }
 
+            var processes = DemoData.GetActionLogEntriesForServer(serverId);
+
             for (int i = 0; i < 100; i++) {
+                var libraryName = "LibraryName_" + i + "_" + serverId;
                 Library l = new Library {
                     AcsId = 100 * i,
                     Autolabel = "Autolabel",
@@ -94,7 +103,7 @@ namespace uOperate.TSMServer.Api.Models {
                     IsShared = true,
                     LastUpdate = DateTime.Now,
                     LastUpdateBy = "LastUpdateBy",
-                    LibraryName = "LibraryName_" + i + "_" + serverId,
+                    LibraryName = libraryName,
                     LibrarySerial = "LibrarySerial",
                     PrimaryLibMgr = "PrimaryLibMgr",
                     PrivateCategory = i,
@@ -124,6 +133,10 @@ namespace uOperate.TSMServer.Api.Models {
                     l.IsObeyMountRetention = false;
                     l.IsRelabelScratch = false;
                 }
+
+                l.HasRunningProcesses =
+                   (processes.FirstOrDefault(p => p.OperationItemId == l.LibraryName) != null);
+
 
                 libraries.Add(l);
             }
@@ -175,10 +188,9 @@ namespace uOperate.TSMServer.Api.Models {
             foreach (var server in servers) {
                 counter = rand.Next(3);
                 var updatedServer = serverListComplete.FirstOrDefault(s => s.ServerName.Equals(server.ServerName, StringComparison.CurrentCultureIgnoreCase));
-                updatedServer.Status = (Enums.ServerStatus)Enum.Parse(typeof(Enums.ServerStatus), counter.ToString());
+                updatedServer.Status = (ServerStatus)Enum.Parse(typeof(ServerStatus), counter.ToString());
                 
-                //WebApiApplication.Log.Info(string.Format("counter : {0}", counter));
-                serverListUpdated.Add(updatedServer);                    
+                 serverListUpdated.Add(updatedServer);                    
             }
 
             return serverListUpdated;
@@ -190,7 +202,7 @@ namespace uOperate.TSMServer.Api.Models {
                 return logEntries;
             }
             
-            for (int i = 0; i < 10; i++) {
+            for (int i = 0; i < 50; i++) {
                 var processId = string.Format("{0:0000}",i);
                 var logEntry = new ActionLogEntry {
                     ProcessDescription = string.Format("Process called at Server = {0}", serverId),
@@ -201,12 +213,12 @@ namespace uOperate.TSMServer.Api.Models {
                 };
 
                 if (i % 3 == 0) {
-                    logEntry.ProcessStatus = Enums.ProcessStatus.ProcessStatusWaiting;
-                    logEntry.OperationType = Enums.OperationItemType.OperationItemTypeLibrary;
+                    logEntry.ProcessStatus = ProcessStatus.Waiting;
+                    logEntry.OperationType = OperationItemTypes.Library;
                     logEntry.OperationItemId = "LibraryName_" + i + "_" + serverId;
                 } else {
-                    logEntry.ProcessStatus = Enums.ProcessStatus.ProcessStatusRunning;
-                    logEntry.OperationType = Enums.OperationItemType.OperationItemTypeDrive;
+                    logEntry.ProcessStatus = ProcessStatus.Running;
+                    logEntry.OperationType = OperationItemTypes.Drive;
                     logEntry.OperationItemId = "DriveName_" + i + "_" + serverId;
                 }
 
