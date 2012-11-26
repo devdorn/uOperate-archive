@@ -8,7 +8,7 @@
 
     public enum ServerStatus {
         Error = 0,
-        OK = 1,
+        Ok = 1,
         Warning = 2
     }
 

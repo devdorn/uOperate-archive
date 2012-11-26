@@ -18,7 +18,7 @@ namespace uOperate.TSMServer.Api.Controllers {
                 }
             };
 
-            return Request.CreateResponse(HttpStatusCode.OK, result); ;
+            return Request.CreateResponse(HttpStatusCode.OK, result);
         }
 
         public HttpResponseMessage GetLibrariesForServer(string serverId) {
@@ -27,7 +27,7 @@ namespace uOperate.TSMServer.Api.Controllers {
                     Libraries = DemoData.GetLibrariesForServer(serverId)
                 }
             };
-            return Request.CreateResponse(HttpStatusCode.OK, result);;
+            return Request.CreateResponse(HttpStatusCode.OK, result);
         }
     }
 }

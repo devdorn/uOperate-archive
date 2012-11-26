@@ -22,12 +22,12 @@ namespace uOperate.TSMServer.Api.Models {
                                     ServerRoles.LibraryManager
                                 },
                     ServerName = "Server_" + i,
-                    Status = ServerStatus.OK,
+                    Status = ServerStatus.Ok,
                     Version = "7.0"
                 };
 
                 if (i % 1 == 0) {
-                    server.Status = ServerStatus.OK;
+                    server.Status = ServerStatus.Ok;
                 }
 
                 if (i % 2 == 0) {

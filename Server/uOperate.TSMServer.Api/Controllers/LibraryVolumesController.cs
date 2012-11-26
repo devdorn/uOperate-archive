@@ -19,7 +19,7 @@ namespace uOperate.TSMServer.Api.Controllers {
                 }
             };
 
-            return Request.CreateResponse(HttpStatusCode.OK, result); ;
+            return Request.CreateResponse(HttpStatusCode.OK, result);
         }
 
         public HttpResponseMessage GetLibraryVolumesForLibrary(string serverId, string libraryId,
@@ -44,7 +44,8 @@ namespace uOperate.TSMServer.Api.Controllers {
                     LibraryVolumes = data
                 }
             };
-            return Request.CreateResponse(HttpStatusCode.OK, result);;
+         
+            return Request.CreateResponse(HttpStatusCode.OK, result);
         }
     }
 }
