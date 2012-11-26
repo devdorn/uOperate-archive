@@ -14,28 +14,28 @@ namespace uOperate.TSMServer.Api.Models {
             for (int i = 0; i < 20; i++) {
                 Server server = new Server {
                     HostName = "TestHost" + i,
-                    Roles = new List<Enums.ServerRoles>
+                    Roles = new List<ServerRoles>
                                 {
-                                    Enums.ServerRoles.ServerRoleConfigurationManager,
-                                    Enums.ServerRoles.ServerRoleLibraryClient,
-                                    Enums.ServerRoles.ServerRoleEventServer,
-                                    Enums.ServerRoles.ServerRoleLibraryManager
+                                    ServerRoles.ConfigurationManager,
+                                    ServerRoles.LibraryClient,
+                                    ServerRoles.EventServer,
+                                    ServerRoles.LibraryManager
                                 },
                     ServerName = "Server_" + i,
-                    Status = Enums.ServerStatus.ServerStatusOK,
+                    Status = ServerStatus.OK,
                     Version = "7.0"
                 };
 
                 if (i % 1 == 0) {
-                    server.Status = Enums.ServerStatus.ServerStatusOK;
+                    server.Status = ServerStatus.OK;
                 }
 
                 if (i % 2 == 0) {
-                    server.Status = Enums.ServerStatus.ServerStatusWarning;
+                    server.Status = ServerStatus.Warning;
                 }
 
                 if (i % 3 == 0) {
-                    server.Status = Enums.ServerStatus.ServerStatusError;
+                    server.Status = ServerStatus.Error;
                 }
 
                 servers.Add(server);
@@ -188,7 +188,7 @@ namespace uOperate.TSMServer.Api.Models {
             foreach (var server in servers) {
                 counter = rand.Next(3);
                 var updatedServer = serverListComplete.FirstOrDefault(s => s.ServerName.Equals(server.ServerName, StringComparison.CurrentCultureIgnoreCase));
-                updatedServer.Status = (Enums.ServerStatus)Enum.Parse(typeof(Enums.ServerStatus), counter.ToString());
+                updatedServer.Status = (ServerStatus)Enum.Parse(typeof(ServerStatus), counter.ToString());
                 
                  serverListUpdated.Add(updatedServer);                    
             }
@@ -213,12 +213,12 @@ namespace uOperate.TSMServer.Api.Models {
                 };
 
                 if (i % 3 == 0) {
-                    logEntry.ProcessStatus = Enums.ProcessStatus.ProcessStatusWaiting;
-                    logEntry.OperationType = Enums.OperationItemType.OperationItemTypeLibrary;
+                    logEntry.ProcessStatus = ProcessStatus.Waiting;
+                    logEntry.OperationType = OperationItemTypes.Library;
                     logEntry.OperationItemId = "LibraryName_" + i + "_" + serverId;
                 } else {
-                    logEntry.ProcessStatus = Enums.ProcessStatus.ProcessStatusRunning;
-                    logEntry.OperationType = Enums.OperationItemType.OperationItemTypeDrive;
+                    logEntry.ProcessStatus = ProcessStatus.Running;
+                    logEntry.OperationType = OperationItemTypes.Drive;
                     logEntry.OperationItemId = "DriveName_" + i + "_" + serverId;
                 }
 

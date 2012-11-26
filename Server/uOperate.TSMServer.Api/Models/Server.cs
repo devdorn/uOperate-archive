@@ -6,8 +6,8 @@ namespace uOperate.TSMServer.Api.Models {
     public class Server {
         public string ServerName { get; set; }
         public string HostName { get; set; }
-        public List<Enums.ServerRoles> Roles { get; set; }
-        public Enums.ServerStatus Status { get; set; }
+        public List<ServerRoles> Roles { get; set; }
+        public ServerStatus Status { get; set; }
         public string Version { get; set; }
     }
 
