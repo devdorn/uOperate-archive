@@ -32,13 +32,22 @@
                                         andBlock:(void (^)(id data, NSError * error))block;
 
 // Processes
-- (void)loadCurrentProcessesForOperationItem:(OperationItem *)operationItem
-                       withRequestIdentifier:(id)requestIdentifier
-                                    andBlock:(void (^)(id data, NSError * error))block;
+- (void)loadCurrentProcessesForServer:(Server *)server
+                     andOperationItem:(OperationItem *)operationItem
+                withRequestIdentifier:(id)requestIdentifier
+                             andBlock:(void (^)(id data, NSError * error))block;
 - (void)loadCurrentProcessesForServer:(Server *)server
                  andOperationItemType:(OperationItemType)operationItemType
                 withRequestIdentifier:(id)requestIdentifier
                              andBlock:(void (^)(id data, NSError * error))block;
+
+- (void)cancelProcessForServer:(Server *)server andProcessId:(NSString *)processId
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError * error))block;
+
+- (void)replyProcessForServer:(Server *)server andProcessId:(NSString *)processId
+        withRequestIdentifier:(id)requestIdentifier
+                     andBlock:(void (^)(id data, NSError * error))block;
 
 // Libraries
 - (void)loadLibrariesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;

@@ -9,45 +9,108 @@
 #import "OperationItemActionsLogViewController.h"
 #import "OperationItemActionsLogCell.h"
 #import "OperationItemActionLogEntry.h"
+#import "OperationsStore.h"
+#import "UIView+Size.h"
 
-#define CellIdentifier @"OperationItemActionsLogCell"
+@interface OperationItemActionsLogViewController() {
+    BOOL _isItemMode;
+}
+@end
 
 @implementation OperationItemActionsLogViewController
 
-- (id)initWithOperationItemLogItems:(NSMutableArray *)operationItemLogItems andFrame:(CGRect)frame {
-    self = [super initWithStyle:UITableViewStylePlain];
+- (id)initWithServer:(Server *)server andOperationItem:(OperationItem *)operationItem andFrame:(CGRect)frame {
+    self = [self initWithStyle:UITableViewStylePlain];
     if (self) {
-        _operationItemLogItems = operationItemLogItems;
+        self.currentServer = server;
+        _isItemMode = YES;
+        self.currentOperationItem = operationItem;
         self.view.frame = frame;
+        [self refreshData];
+    }
+    return self;
+}
+
+- (id)initWithServer:(Server *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame {
+    self = [self initWithStyle:UITableViewStylePlain];
+    if (self) {
+        self.currentServer = server;
+        _isItemMode = NO;
+        self.currentOperationItemType = operationItemType;
+        self.view.frame = frame;
+        [self refreshData];
+    }
+    return self;
+}
+
+- (id)initWithStyle:(UITableViewStyle)style {
+    self = [super initWithStyle:style];
+    if (self) {
         // iPhones need "done" Button
         if (!Common.isIPad) {
             UIBarButtonItem *doneItem = [[UIBarButtonItem alloc]initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
             [[self navigationItem] setLeftBarButtonItem:doneItem];
         }
-        self.tableView.allowsSelection = NO;
         self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
-        self.tableView.rowHeight = ActionsLogCellHeight;
+        self.tableView.rowHeight = OperationItemActionsLogCell.rowHeight;
         self.showAlternateCellColoring = YES;
     }
     return self;
 }
 
-- (id)initWithOperationItemLogItems:(NSMutableArray *)operationItemLogItems {
-    return [self initWithOperationItemLogItems:[NSMutableArray array] andFrame:self.view.frame];
-}
-
-- (id)init {
-    return [self initWithOperationItemLogItems:[NSMutableArray array]];
-}
 
 - (void)viewDidLoad {
     [super viewDidLoad];
     
     // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"OperationItemActionsLogCell" bundle:nil];
+    UINib *nib = [UINib nibWithNibName:OperationItemActionsLogCell.nibName bundle:nil];
     
     // Register this NIB which contains the cell
-    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+    [[self tableView] registerNib:nib forCellReuseIdentifier:OperationItemActionsLogCell.cellIdentifier];
+}
+
+- (void)refreshData {
+    if (_isItemMode) {
+        [self refreshDataForItem];
+    } else {
+        [self refreshDataForItemType];
+    }
+}
+
+- (void)refreshDataForItem {
+    self.loading = YES;
+    [[OperationsStore sharedStore] loadCurrentProcessesForServer:self.currentServer
+                                                andOperationItem:self.currentOperationItem
+                                                  withRequestIdentifier:self andBlock:^(id data, NSError *error) {
+        self.loading = NO;
+        if (!error) {
+            self.sourceItems = data;
+            [self.tableView reloadData];
+        } else {
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+            }];
+            [alert show];
+        }
+    }];
+}
+
+- (void)refreshDataForItemType {
+    self.loading = YES;
+    [[OperationsStore sharedStore] loadCurrentProcessesForServer:self.currentServer
+                                            andOperationItemType:self.currentOperationItemType
+                                           withRequestIdentifier:self
+                                                        andBlock:^(id data, NSError *error) {
+        self.loading = NO;        
+        if (!error) {
+            self.sourceItems = data;
+            [self.tableView reloadData];
+        } else {
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+           
+            }];
+            [alert show];
+        }
+    }];
 }
 
 - (void)done:(id)sender {
@@ -62,33 +125,79 @@
 }
 
 - (void)cancelProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.row];
-    XLog(@"cancel process for entry: %@", logEntry.processItemTitle);      
+    OperationItemActionLogEntry *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
+    XLog(@"cancel process for entry: %@", logEntry.processItemTitle);
+    
+    OperationItemActionsLogCell *cell = (OperationItemActionsLogCell *) [self.tableView cellForRowAtIndexPath:indexPath];
+    [cell showActivity:YES];
+    
+    [[OperationsStore sharedStore]cancelProcessForServer:self.currentServer
+                                            andProcessId:logEntry.processId
+                                   withRequestIdentifier:self andBlock:^(id data, NSError *error) {
+        [cell showActivity:NO];
+        [self.tableView reloadData];
+        if (error) {
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+            }];
+            [alert show];
+        }
+    }];
 }
 
 - (void)replyProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.row];
-    XLog(@"reply process for entry: %@", logEntry.processItemTitle);      
+    OperationItemActionLogEntry *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
+    XLog(@"reply process for entry: %@", logEntry.processItemTitle);
+    
+    OperationItemActionsLogCell *cell = (OperationItemActionsLogCell *) [self.tableView cellForRowAtIndexPath:indexPath];
+    [cell showActivity:YES];
+    
+    [[OperationsStore sharedStore]replyProcessForServer:self.currentServer
+                                            andProcessId:logEntry.processId
+                                   withRequestIdentifier:self andBlock:^(id data, NSError *error) {
+       [cell showActivity:NO];
+       [self.tableView reloadData];
+        if (error) {
+           UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+               
+           }];
+           [alert show];
+       }
+   }];
 }
 
 #pragma mark - TableViewDelegate
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return self.operationItemLogItems.count;
-}
-
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItemActionsLogCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    UITableViewCell *messageCell = [self handleMessageCell];
+    if (messageCell) {
+        return messageCell;
+    }
+    
+    OperationItemActionsLogCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemActionsLogCell.cellIdentifier];
     cell.delegate = self;
     
-    OperationItemActionLogEntry *logEntry = [[self operationItemLogItems] objectAtIndex:indexPath.row];
+    OperationItemActionLogEntry *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.processItemTitle, logEntry.processDescription];
     cell.contentTextView.text = logEntry.processStatusText;
     
     UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:logEntry.processStatus];
     [cell.statusImageView setImage:statusImage];
-    if (logEntry.processStatus == ProcessStatusWaiting) {
-        cell.replyButton.hidden = NO;
+    cell.cancelButton.hidden = NO;
+    cell.replyButton.hidden = NO;
+    
+    switch (logEntry.processStatus) {
+        case ProcessStatusRunning: {
+            cell.replyButton.hidden = YES;
+            break;
+        }
+        case ProcessStatusWaiting: {
+            cell.replyButton.hidden = NO;
+            break;
+        }
+        case ProcessStatusCompletedError: {
+            cell.replyButton.hidden = YES;
+            cell.cancelButton.hidden = YES;
+            break;
+        }
     }
     
     return cell;

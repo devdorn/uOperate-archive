@@ -51,17 +51,14 @@
               [alert show];
           }
       }];
-    
-    //return [[OperationsStore sharedStore]fetchLibrariesForServer:self.currentServer];
 }
 
-
 - (NSArray *)operationItemActionsForSelectedOperationItems {
-    if (!self.currentActions) {
+//    if (!self.currentActions) {
         self.currentActions = [[NSArray alloc] init];
         self.currentActions = [Library operationItemActionsForOperationItems:[self selectedItems] 
                                                                 andVersion:[[self currentServer] version]];
-    }
+//    }
     return self.currentActions;
 } 
 
@@ -246,19 +243,13 @@
         return messageCell;
     }
     
-    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     [cell setDelegate:self];
-    
-    // DUMMY!!
-    if (indexPath.row % 2 == 0) {
-       [cell setHideProcessIndicatorButton:YES]; 
-    } else {
-       [cell setHideProcessIndicatorButton:NO];  
-    }
     
     Library *library = [[self sourceItems] objectAtIndex:[indexPath row]];
     [[cell headlineLabel]setText:[library libraryName]];
-    
+    [cell setHideProcessIndicatorButton:!library.hasRunningProcesses];
+
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:[library libraryType], [library primaryLibMgr], [library externalMgr], nil];
     [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
     

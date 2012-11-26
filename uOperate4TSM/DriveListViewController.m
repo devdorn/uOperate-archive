@@ -51,16 +51,14 @@
             [alert show];
         }
     }];
-    
-//    return [[OperationsStore sharedStore]fetchDrivesForServer:self.currentServer];
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
-    if (!self.currentActions) {
+//    if (!self.currentActions) {
         self.currentActions = [[NSArray alloc] init];
         self.currentActions = [Drive operationItemActionsForOperationItems:[self selectedItems] 
                                                      andVersion:[[self currentServer] version]];
-    }
+//    }
     return self.currentActions;
 } 
 
@@ -110,7 +108,7 @@
         return messageCell;
     }
 
-    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     
     [cell setDelegate:self];
     [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
@@ -119,13 +117,7 @@
 
     UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:drive.isOnline];
     [[cell rightImageView] setImage:statusImage];
-    
-    // DUMMY!!
-    if (indexPath.row % 2 == 0) {
-        [cell setHideProcessIndicatorButton:YES]; 
-    } else {
-        [cell setHideProcessIndicatorButton:NO]; 
-    }
+    [cell setHideProcessIndicatorButton:!drive.hasRunningProcesses];
     
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];

@@ -9,11 +9,15 @@
 #import <Foundation/Foundation.h>
 #import "BaseUITableViewController.h"
 #import "OperationItemActionsLogCell.h"
+#import "OperationItem.h"
 
 @interface OperationItemActionsLogViewController : BaseUITableViewController <OperationItemActionsLogCellDelegate> 
 
-@property (nonatomic, strong) NSMutableArray *operationItemLogItems;
+@property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) OperationItem *currentOperationItem;
+@property (nonatomic) OperationItemType currentOperationItemType;
 
-- (id)initWithOperationItemLogItems:(NSMutableArray *)operationItemLogItems andFrame:(CGRect)frame;
+- (id)initWithServer:(Server *)server andOperationItem:(OperationItem *)operationItem andFrame:(CGRect)frame;
+- (id)initWithServer:(Server *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame;
 
 @end

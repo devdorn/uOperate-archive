@@ -14,7 +14,6 @@
 #import "SortView.h"
 #import "BaseCell.h"
 
-#define CellIdentifier @"OperationItemCell"
 #define ActionsDialogTagNumber 1000
 
 @class Server;

@@ -12,6 +12,7 @@
 @implementation OperationItem
 @synthesize title = _title;
 @synthesize server = _server;
+@synthesize runningProcesses = _runningProcesses;
 
 + (NSArray *)entitySortColumnTitles {
     [NSException raise:@"Unimplemented"

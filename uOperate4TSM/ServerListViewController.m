@@ -11,8 +11,6 @@
 #import "Server.h"
 #import "SVProgressHUD.h"
 
-#define CellIdentifier @"OperationItemCell"
-
 @interface ServerListViewController () {
     BOOL _canAutorotate;
 }
@@ -24,7 +22,7 @@
     self = [super initWithStyle:style];
     if (self) {
         self.title = [Common localizedStringWithLocalisationPrefix:@"ServerListViewController.title"];
-        self.tableView.rowHeight = OperationItemCellHeight;
+        self.tableView.rowHeight = OperationItemCell.rowHeight;
         self.showAlternateCellColoring = YES;
         self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 
@@ -76,10 +74,10 @@
     [super viewDidLoad];
     
     // We use the "OperationItemCell"
-    UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
+    UINib *nib = [UINib nibWithNibName:OperationItemCell.nibName bundle:nil];
     
     // Register this NIB which contains the cell
-    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+    [[self tableView] registerNib:nib forCellReuseIdentifier:OperationItemCell.cellIdentifier];
     
     self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
                                                                       target:self
@@ -135,7 +133,7 @@
         return messageCell;
     }
     
-    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     [cell setHideInfoButton:YES];
     [cell setHideProcessIndicatorButton:YES];

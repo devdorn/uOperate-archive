@@ -22,6 +22,18 @@
 
 @implementation OperationItemCell
 
++ (CGFloat)rowHeight {
+    return 73.0;
+}
+
++ (NSString *)cellIdentifier {
+    return @"OperationItemCell";
+}
+
++ (NSString *)nibName {
+    return @"OperationItemCell";
+}
+
 - (void)awakeFromNib {
     [super awakeFromNib];
     _defaultLabelWidth = self.headlineLabel.frame.size.width;

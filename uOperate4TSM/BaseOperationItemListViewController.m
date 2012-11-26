@@ -330,10 +330,10 @@
     _isInit = YES;
     
     // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:@"OperationItemCell" bundle:nil];
+    UINib *nib = [UINib nibWithNibName:OperationItemCell.nibName bundle:nil];
     
     // Register this NIB which contains the cell
-    [[self tableView] registerNib:nib forCellReuseIdentifier:CellIdentifier];
+    [[self tableView] registerNib:nib forCellReuseIdentifier:OperationItemCell.cellIdentifier];
 }
 
 - (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender  {
@@ -419,26 +419,13 @@
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
-    // TODO: Load Entries after opened Detail Controller!!
-    [[OperationsStore sharedStore] loadCurrentProcessesForOperationItem:detail
-                                 withRequestIdentifier:self
-                                              andBlock:^(id data, NSError *error) {
-              if (!error) {
-                  // Create a new DetailViewController and set its item
-                  OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:data andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-                  
-                  [detailController setTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"], [detail title]]];
-                  
-                  _shouldClosePopoverOnInterfaceRotation = YES;
-                  [self presentPopoverControllerWithViewController:detailController sender:sender];
-
-              } else {
-                  [SVProgressHUD dismiss];
-                  UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                  }];
-                  [alert show];
-              }
-    }];
+    // Create a new DetailViewController and set its item
+    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithServer:self.currentServer andOperationItem:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    
+    [detailController setTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"], [detail title]]];
+    
+    _shouldClosePopoverOnInterfaceRotation = YES;
+    [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
 - (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
@@ -447,25 +434,13 @@
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
-    // TODO: Load Entries after opened Detail Controller!!
-    [[OperationsStore sharedStore] loadCurrentProcessesForServer:self.currentServer andOperationItemType:detail.operationItemType withRequestIdentifier:self andBlock:^(id data, NSError *error) {
-        
-        if (!error) {
-            // Create a new DetailViewController and set its item
-            OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithOperationItemLogItems:data andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-            
-            [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.2"]];
-            
-            _shouldClosePopoverOnInterfaceRotation = NO;
-            [self presentPopoverControllerWithViewController:detailController sender:sender];
-            
-        } else {
-            [SVProgressHUD dismiss];
-            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-            }];
-            [alert show];
-        }
-    }];
+    // Create a new DetailViewController and set its item
+    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithServer:self.currentServer andOperationItemType:detail.operationItemType andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    
+    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.2"]];
+    
+    _shouldClosePopoverOnInterfaceRotation = NO;
+    [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
@@ -781,7 +756,7 @@
     
     [[self tableView] setDelegate:self];
     [[self tableView] setDataSource:self];
-    [[self tableView] setRowHeight:OperationItemCellHeight];
+    [[self tableView] setRowHeight:OperationItemCell.rowHeight];
     
     if (_style == UITableViewStyleGrouped) {
          self.tableView.backgroundView = [[UTThemeManager sharedTheme]contentBackgroundView];

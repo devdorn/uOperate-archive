@@ -7,8 +7,6 @@
 //
 #import <UIKit/UIKit.h>
 
-#define OperationItemCellHeight 73.0
-
 @protocol OperationItemCellDelegate <NSObject>
 
 - (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
@@ -37,5 +35,9 @@
 - (void)setSelectedStyle:(id)selected;
 - (BOOL)isCheckmarked;
 - (void)setIsCheckmarked:(BOOL)check;
+
++ (CGFloat)rowHeight;
++ (NSString *)cellIdentifier;
++ (NSString *)nibName;
 
 @end

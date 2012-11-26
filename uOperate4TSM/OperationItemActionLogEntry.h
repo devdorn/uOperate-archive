@@ -14,6 +14,11 @@ typedef enum {
     ProcessStatusWaiting = 2
 } ProcessStatus;
 
+typedef enum {
+    ProcessHandlingTypeCancel = 0,
+    ProcessHandlingTypeReply = 1
+} ProcessHandlingType;
+
 @interface OperationItemActionLogEntry : NSObject
 
 @property (nonatomic, copy) NSString *processItemTitle;

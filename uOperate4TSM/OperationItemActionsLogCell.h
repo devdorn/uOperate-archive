@@ -8,8 +8,6 @@
 
 #import <UIKit/UIKit.h>
 
-#define ActionsLogCellHeight 119.0
-
 @protocol OperationItemActionsLogCellDelegate <NSObject>
 
 - (void)cancelProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
@@ -24,12 +22,18 @@
 
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
 @property (weak, nonatomic) IBOutlet UITextView *contentTextView;
-@property (weak, nonatomic) IBOutlet UIActivityIndicatorView *activityIndicatorView;
 @property (weak, nonatomic) IBOutlet UIButton *replyButton;
 @property (weak, nonatomic) IBOutlet UIButton *cancelButton;
 @property (weak, nonatomic) IBOutlet UIImageView *statusImageView;
+@property (weak, nonatomic) IBOutlet UIActivityIndicatorView *activityIndicatorView;
 
 - (IBAction)cancel:(id)sender;
 - (IBAction)reply:(id)sender;
+
+- (void)showActivity:(BOOL)show;
+
++ (CGFloat)rowHeight;
++ (NSString *)cellIdentifier;
++ (NSString *)nibName;
 
 @end

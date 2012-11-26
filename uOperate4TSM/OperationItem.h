@@ -22,6 +22,7 @@ typedef enum OperationItemType{
 
 @property (nonatomic, weak) Server *server;
 @property (nonatomic, copy) NSString *title;
+@property (nonatomic, getter = hasRunningProcesses) BOOL runningProcesses;
 
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
 + (NSArray *)entitySortColumnTitles;

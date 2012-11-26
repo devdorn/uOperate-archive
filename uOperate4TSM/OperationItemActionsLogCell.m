@@ -15,13 +15,26 @@
     NSIndexPath *_indexPath;
     UIImageView *_deviderImageView;
 }
+
 @end
 
 @implementation OperationItemActionsLogCell
 
++ (CGFloat)rowHeight {
+    return 119.0;
+}
+
++ (NSString *)cellIdentifier {
+    return @"OperationItemActionsLogCell";
+}
+
++ (NSString *)nibName {
+    return @"OperationItemActionsLogCell";
+}
+
 -(void)awakeFromNib {
     [super awakeFromNib];   
-    // Only Libraries use reply
+    // only for Libraries
     self.replyButton.hidden = YES;
     self.replyButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.replyButton.titleLabel.text"];
     self.cancelButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogCell.cancelButton.titleLabel.text"];
@@ -29,7 +42,7 @@
     self.backgroundView = [[UTThemeManager sharedTheme] styledCellBackgroundView];
     self.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForOperationItemCell];
     self.accessoryType = UITableViewCellAccessoryNone;
-    
+
     self.headlineLabel.textColor = [[UTThemeManager sharedTheme] textColorForProcessLogHeadline];
     self.contentTextView.textColor = [[UTThemeManager sharedTheme] textColorForProcessLog];
     self.contentTextView.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForProcessLogContent];
@@ -42,6 +55,8 @@
     [self.replyButton setTitle:[Common localizedString:@"Reply" withLocalisationPrefix:@"OperationItemActionsLogCell"] forState:UIControlStateNormal];
     
     _deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
+    
+    [self showActivity:NO];
 }
 
 - (id)initWithCoder:(NSCoder *)coder {
@@ -71,6 +86,7 @@
                                             self.headlineLabel.frame.origin.y,
                                             _deviderImageView.left - 2 * MARGIN,
                                             self.headlineLabel.frame.size.height);
+    
 }
 
 - (NSIndexPath *)indexPath {
@@ -78,6 +94,17 @@
         _indexPath  = [self.delegate indexPathForCell:self];
     }
     return _indexPath;
+}
+
+- (void)showActivity:(BOOL)show {
+    self.activityIndicatorView.hidden = !show;
+    if (show) {
+        self.cancelButton.hidden = YES;
+        self.replyButton.hidden = YES;
+        [self.activityIndicatorView startAnimating];
+    } else {
+        [self.activityIndicatorView stopAnimating];
+    }
 }
 
 - (IBAction)cancel:(id)sender {
@@ -91,6 +118,7 @@
         [self.delegate replyProcess:self forCellAtIndexPath:[self indexPath]];
     }
 }
+
 
 - (void)dealloc {
     [self.activityIndicatorView stopAnimating];

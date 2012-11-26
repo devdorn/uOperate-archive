@@ -173,10 +173,6 @@
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    // DUMMY > Old version!!
-//    block([self fetchOperationItems]);
-//    return;
-    
     // base class usually calls the HUD, but in this case, we ant to do it.
     [SVProgressHUD dismiss];
     
@@ -210,34 +206,6 @@
         [self updateStatusBarItemStatistic];
     }
 }
-
-
-//- (NSMutableArray *)fetchOperationItems {
-//    NSDictionary *dict = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
-//    // TODO: DUMMY, must be filtered by server
-//    
-//    NSMutableArray * _libVolList;
-//    NSMutableArray * _filteredLibVolList;
-//    
-//    // only load all data, if the filter dictionary contains valus or we explicit request all data
-//    if (dict.count || _allData) {
-//        if (!_libVolList) {
-//            _libVolList = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:self.currentLibrary];
-//        }
-//    }
-//    
-//    if (_allData) {
-//        _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:nil];
-//        _allData = NO;
-//    } else {
-//        _filteredLibVolList = [[OperationsStore sharedStore] filterLibraryVolumes:_libVolList withDictionary:dict];
-//    }
-//    
-//    [self preselectItems:_filteredLibVolList withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
-//    
-//    return _filteredLibVolList;
-//}
-
 
 - (void)updateStatusBarItemStatistic {
     NSString *message;;
@@ -396,7 +364,7 @@
     if (indexPath.section == 0) {
         return DEFAULT_TABLEVIEW_CELL_HEIGHT;
     } else {
-        return OperationItemCellHeight;  
+        return OperationItemCell.rowHeight;
     }
 }
 
@@ -510,8 +478,8 @@
         return cell;
     }
     
-    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
-    // little style changes, because this list shows in a popup, so style is little less..
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
+    // little style changes, because this list shows in a popup, so style is little less...
     cell.simpleCellStyle = YES;
     cell.delegate = self;
     

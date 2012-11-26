@@ -219,7 +219,8 @@
 
 
 #pragma mark - Processes
-- (void)loadCurrentProcessesForOperationItem:(OperationItem *)operationItem
+- (void)loadCurrentProcessesForServer:(Server *)server
+                     andOperationItem:(OperationItem *)operationItem
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError * error))block {
     
@@ -233,7 +234,7 @@
     NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"filter",operationItem.title, nil];
     requestPath = [requestPath stringByAppendingQueryParameters:filter];
 
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:operationItem.server withPath:requestPath]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:operationItem.server
                   requestIdentifier:requestIdentifier
                          usingBlock:block];
@@ -253,6 +254,60 @@
     NSString *requestPath = @"processes";
     NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"type",
                             [[NSNumber numberWithInt:operationItemType] stringValue]
+                            , nil];
+    requestPath = [requestPath stringByAppendingQueryParameters:filter];
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+- (void)cancelProcessForServer:(Server *)server andProcessId:(NSString *)processId
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError * error))block{
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        RequestResultStatus *status = [[RequestResultStatus alloc]init];
+        status.code = 0;
+        
+        block(status, nil);
+        return;
+    }
+    
+    [self handleProcessRequestForServer:server
+                           andProcessId:processId
+                    withProcessHandling:ProcessHandlingTypeCancel
+                  withRequestIdentifier:self andBlock:block];
+    
+}
+
+- (void)replyProcessForServer:(Server *)server andProcessId:(NSString *)processId
+        withRequestIdentifier:(id)requestIdentifier
+                     andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        RequestResultStatus *status = [[RequestResultStatus alloc]init];
+        status.code = 0;
+        
+        block(status, nil);
+        return;
+    }
+    
+    [self handleProcessRequestForServer:server
+                           andProcessId:processId
+                    withProcessHandling:ProcessHandlingTypeReply
+                  withRequestIdentifier:self andBlock:block];
+}
+
+- (void)handleProcessRequestForServer:(Server *)server andProcessId:(NSString *)processId
+                  withProcessHandling:(ProcessHandlingType)processHandling
+                withRequestIdentifier:(id)requestIdentifier
+                             andBlock:(void (^)(id data, NSError * error))block {
+    
+    // /servers/processes/[pid]?request=(0/1)
+    NSString *requestPath = [NSString stringWithFormat:@"processes/%@", processId];
+    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"request",
+                            [[NSNumber numberWithInt:processHandling] stringValue]
                             , nil];
     requestPath = [requestPath stringByAppendingQueryParameters:filter];
     
@@ -495,7 +550,7 @@
             }
             
             
-            if (resultStatus.code != 0) {
+            if (resultStatus.code != 1) {
                 NSError *error = [NSError
                                   errorWithDomain:ERROR_DOMAIN
                                   code:resultStatus.code
