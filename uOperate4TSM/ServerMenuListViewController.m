@@ -345,10 +345,9 @@
         
         switch (selectedIndex) {
             case 0:{
-                OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer: self.selectedItem];
-                OperationsPanelViewController *operationsViewController = [[OperationsPanelViewController alloc] 
-                                                                               initWithOperationsMenu:operationsMenu 
-                                                                               andStyle:UITableViewStyleGrouped];    
+                OperationsPanelViewController *operationsViewController = [[OperationsPanelViewController alloc]
+                                  initWithServer:self.selectedItem andStyle:UITableViewStyleGrouped];
+
                 [[operationsViewController navigationItem] setTitleView:_segmentedControl];
                 [_segmentedControl setSelectedSegmentIndex:0];
                 _detailsViewController = operationsViewController;

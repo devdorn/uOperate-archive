@@ -11,6 +11,7 @@
 #import "RequestResultStatus.h"
 #import "Server.h"
 #import "Servers.h"
+#import "Capability.h"
 #import "Drive.h"
 #import "Library.h"
 #import "LibraryVolume.h"
@@ -19,6 +20,7 @@
 #import "SettingsManager.h"
 #import "ListFilterProperty.h"
 #import "OperationItemActionLogEntry.h"
+#import "ActionCommand.h"
 
 #import <RestKit/RestKit.h>
 
@@ -111,13 +113,14 @@
     [objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@"data.servers"];
     [objectManager.mappingProvider setSerializationMapping:[ServersMappings.RKObjectMapping inverseMapping]
                                                   forClass:[Servers class]];
-
-    [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
+    [objectManager.mappingProvider setSerializationMapping:[ActionCommandMappings.RKObjectMapping inverseMapping]
+                                                  forClass:[ActionCommand class]];
     
+    [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
+    [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
     [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
     [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
-    
     
     // routing
     RKObjectRouter *router = objectManager.router;
@@ -148,10 +151,7 @@
 - (void)loadLocalServerListWithRequestIdentifier:(id)requestIdentifier
                                         andBlock:(void (^)(id data, NSError * error))block {
     
-    // Dummy, as long as this doesn't work!
-    /**/
-     if ([[SettingsManager sharedManager] useDemoData])
-     {
+    if ([[SettingsManager sharedManager] useDemoData]){
         NSMutableArray *data = [[OperationsStore sharedStore] fetchLocalServerList];
         block(data, nil);
         return;
@@ -215,6 +215,48 @@
 
 - (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList{
     return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
+}
+
+- (void)executeCommand:(ActionCommand *)actionCommand
+          forServer:(Server*)server
+withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        block(nil);
+        return;
+    }
+    
+    RKObjectRouter *router = self.objectManager.router;
+    
+    // Define a default resource path for HTTPPost to service
+    [router routeClass:[ActionCommand class]
+        toResourcePath:[self ressourcePathForServer:server withPath:@"execute"] forMethod:RKRequestMethodPOST];
+    
+    [self postObject:actionCommand withServer:nil
+   requestIdentifier:requestIdentifier
+          usingBlock:^(id data, NSError *error) {
+        block(error);
+    }];
+}
+
+
+#pragma mark - Capabilities
+- (void)loadCapabilityIdentifiersForServer:(Server *)server
+                withRequestIdentifier:(id)requestIdentifier
+                             andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        NSMutableArray *data = [[NSMutableArray alloc]init];
+        [data addObject:[[Capability alloc] initWithIdentifier:10100]];
+        [data addObject:[[Capability alloc] initWithIdentifier:10200]];
+        block(data, nil);
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"capabilities"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
 }
 
 
@@ -488,7 +530,7 @@
     loader.onDidLoadResponse = ^(RKResponse *response) {
         [self.currentRequests removeObjectForKey:newIdentifier];
         
-       // XLog(@"response.bodyAsString = %@", response.bodyAsString);
+        XLog(@"response.bodyAsString = %@", response.bodyAsString);
         
         //            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
         //            XLog(@"getting accesstoken : %@", authToken);

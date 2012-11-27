@@ -12,20 +12,20 @@
 #import "MenuOperation.h"
 #import "Server.h"
 #import "OperationsMenuCell.h"
+#import "SVProgressHUD.h"
+#import "OperationsStore.h"
 
 @implementation OperationsPanelViewController
 
-@synthesize operationsMenu = _operationsMenu;
-
-- (id)initWithOperationsMenu:(OperationsMenu *)operationsMenu andStyle:(UITableViewStyle)style {
-    self = [super initWithServer:[operationsMenu currentServer] andStyle:style];
+- (id)initWithServer:(Server *)server andStyle:(UITableViewStyle)style {
+    self = [super initWithServer:server andStyle:style];
     if (self) {
-        [self setOperationsMenu:operationsMenu];
+        
     }
     return self;
 }
 
--(void)viewWillAppear:(BOOL)animated {
+- (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     
     // shorter Headline for iPhone
@@ -36,11 +36,38 @@
     NSString *headline = [NSString stringWithFormat:@"%@ (%@)", serverName, mainTitle];
     
    [self setTitle:headline];
+    
+    [self refreshData];
 }
 
-- (void)setOperationsMenu:(OperationsMenu *)operationsMenu {
-    _operationsMenu = operationsMenu;
-    [[self tableView] reloadData];
+- (void)viewDidLoad {
+    [super viewDidLoad];
+}
+
+- (void)refreshData {
+    if (self.isLoading) return;
+    
+    [SVProgressHUD show];
+    self.loading = YES;
+    [[OperationsStore sharedStore] loadCapabilityIdentifiersForServer:self.currentServer
+                                                withRequestIdentifier:self
+                                                             andBlock:^(id data, NSError *error) {
+        if (!error) {
+            self.loading = NO;
+            self.sourceItems = data;
+            self.operationsMenu = [[OperationsMenu alloc] initWithServer:self.currentServer
+                                                andCapabilityIdentifiers:data];
+            [[self tableView] reloadData];
+            [SVProgressHUD dismiss];
+        } else {
+            self.loading = NO;
+            [SVProgressHUD dismiss];
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                
+            }];
+            [alert show];
+        }
+    }];
 }
 
 #pragma mark - Table view data source

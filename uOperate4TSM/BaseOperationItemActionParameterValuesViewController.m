@@ -35,6 +35,7 @@
     _doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
                                                                 target:self
                                                                 action:@selector(done:)];
+    
     _doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
     
     [[self navigationItem] setRightBarButtonItem:_doneButton animated:YES];

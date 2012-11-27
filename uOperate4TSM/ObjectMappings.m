@@ -10,10 +10,12 @@
 #import "RequestResultStatus.h"
 #import "Server.h"
 #import "Servers.h"
+#import "Capability.h"
 #import "OperationItemActionLogEntry.h"
 #import "Library.h"
 #import "LibraryVolume.h"
 #import "Drive.h"
+#import "ActionCommand.h"
 
 @implementation ObjectMappings
 + (RKObjectMapping *)RKObjectMapping{ return nil; }
@@ -58,6 +60,32 @@
 }
 
 @end
+
+#pragma mark - ActionCommandMappings
+@implementation ActionCommandMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ActionCommand class]];
+    [mapping mapKeyPath:@"serverId" toAttribute:@"serverId"];
+    [mapping mapKeyPath:@"command" toAttribute:@"commandString"];
+    return mapping;
+}
+
+@end
+
+
+#pragma mark - CapabilityMappings
+
+@implementation CapabilityMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Capability class]];
+    [mapping mapKeyPath:@"id" toAttribute:@"identifier"];
+    return mapping;
+}
+
+@end
+
 
 #pragma mark - OperationItemActionLogEntryMappings
 

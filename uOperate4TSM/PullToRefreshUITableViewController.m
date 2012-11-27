@@ -33,19 +33,15 @@
 #pragma mark Data Source Loading / Reloading Methods
 
 - (void)reloadTableViewDataSource {
-	
-	//  should be calling your tableviews data source model to reload
-	//  put here just for demo
 	_reloading = YES;
-	
 }
 
 - (void)doneLoadingTableViewData {
-	
 	//  model should call this when its done loading
 	_reloading = NO;
-	[_refreshHeaderView egoRefreshScrollViewDataSourceDidFinishedLoading:self.tableView];
-	
+    // we need to call performSelector, because we need another loop in the run-Loop
+    // with the usual method call, the header will not hide correctly, if the data comes back fast
+    [_refreshHeaderView performSelector:@selector(egoRefreshScrollViewDataSourceDidFinishedLoading:)withObject:self.tableView afterDelay:0];
 }
 
 #pragma mark - EGORefreshTableHeaderDelegate Methods

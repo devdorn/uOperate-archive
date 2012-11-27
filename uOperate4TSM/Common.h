@@ -45,6 +45,7 @@
 
 + (CGFloat)degreesToRadians:(CGFloat) degrees;
 + (CGFloat)radiansToDegrees:(CGFloat) radians;
++ (int)getPart:(int)part fromOperationIdentifier:(int)identifier;
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor, 
                         CGColorRef  endColor);
