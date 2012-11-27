@@ -15,6 +15,7 @@
 #import "Library.h"
 #import "LibraryVolume.h"
 #import "Drive.h"
+#import "ActionCommand.h"
 
 @implementation ObjectMappings
 + (RKObjectMapping *)RKObjectMapping{ return nil; }
@@ -59,6 +60,19 @@
 }
 
 @end
+
+#pragma mark - ActionCommandMappings
+@implementation ActionCommandMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ActionCommand class]];
+    [mapping mapKeyPath:@"serverId" toAttribute:@"serverId"];
+    [mapping mapKeyPath:@"command" toAttribute:@"commandString"];
+    return mapping;
+}
+
+@end
+
 
 #pragma mark - CapabilityMappings
 

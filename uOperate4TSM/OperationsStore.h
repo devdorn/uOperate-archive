@@ -13,6 +13,7 @@
 @class Server;
 @class Servers;
 @class Library;
+@class ActionCommand;
 
 @interface OperationsStore : NSObject <ChallengeHandlerDelegate>
 
@@ -35,6 +36,11 @@
 - (void)loadCapabilityIdentifiersForServer:(Server *)server
                      withRequestIdentifier:(id)requestIdentifier
                                   andBlock:(void (^)(id data, NSError * error))block;
+
+// Command
+- (void)executeCommand:(ActionCommand *)actionCommand
+          forServer:(Server*)server
+withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))block;
 
 // Processes
 - (void)loadCurrentProcessesForServer:(Server *)server

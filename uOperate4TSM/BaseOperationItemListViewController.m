@@ -20,6 +20,7 @@
 #import "BaseCell.h"
 #import "ButtonTableViewController.h"
 #import "PopoverBackgroundView.h"
+#import "ActionCommand.h"
 
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
@@ -471,10 +472,7 @@
     NSString *message = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
     if (self.currentOperationItemAction.isParameterless
         && !self.currentOperationItemAction.customPopUpController) {
-        
-        [self dialogOKCancelWithTitle:
-         [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.title"]
-         andMessage:message];
+        [self postCommandWithMessage:message];
         return;
     }
     
@@ -551,21 +549,41 @@
     }
 }
 
-- (void)dialogOKCancelWithTitle:(NSString *)title andMessage:(NSString *)message {
-    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:title message:message onOk:^{
-        if (self.currentOperationItemAction) {
-            XLog(@"Proceed Action %@ for %d OperationItems",
-                [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count],
-                 [self.currentOperationItemAction.operationItems count]);
-        }
-        
-        if ([[self selectedItems] count] > 0) {
-            [self refreshData];
-        }
+- (void)postCommandWithMessage:(NSString *)message {
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.title"]
+                                                                        message:message
+    onOk:^{
+        [self postCommand];
     } onCancel:^{}];
+    
     [alert show];
 }
 
+- (void)postCommand {
+    if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {
+        [SVProgressHUD show];
+        //            XLog(@"Proceed Action %@ for %d OperationItems",
+        //                [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count],
+        //                 [self.currentOperationItemAction.operationItems count]);
+        
+        ActionCommand *command = [[ActionCommand alloc] init];
+        command.serverId = self.currentServer.serverName;
+        command.commandString = self.currentOperationItemAction.executionCommand;
+        
+        [[OperationsStore sharedStore] executeCommand:command forServer:self.currentServer withRequestIdentifier:self andBlock:^(NSError *error) {
+            [SVProgressHUD dismiss];
+            
+            if (error) {
+                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+                [alert show];
+            } else {
+                if ([[self selectedItems] count] > 0) {
+                    [self refreshData];
+                }
+            }
+        }];
+    }
+}
 
 - (OperationItem *)operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
     return [self operationItemForIndex:[indexPath row]];

@@ -13,10 +13,10 @@
 #import "OperationItemCell.h"
 #import "SortView.h"
 #import "BaseCell.h"
+#import "Server.h"
 
 #define ActionsDialogTagNumber 1000
 
-@class Server;
 
 @interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate, UIPopoverControllerDelegate>
 
@@ -50,7 +50,6 @@
 - (void)enableAllButtons:(BOOL)enable;
 
 - (void)setToolbarMessage:(NSString *)message;
-- (void)dialogOKCancelWithTitle:(NSString *)title andMessage:(NSString *)message;
 - (NSArray *)operationItemActionsForSelectedOperationItems;
 - (void)refreshData:(id)sender;
 - (void)refreshData;
