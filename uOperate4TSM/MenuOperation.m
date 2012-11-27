@@ -10,23 +10,17 @@
 
 @implementation MenuOperation
 
-@synthesize identifier = _identifier;
-@synthesize sectionIdentifier = _sectionIdentifier;
-@synthesize sortOrder = _sortOrder;
-@synthesize title = _title;
-@synthesize viewControllerClassName = _viewControllerClassName;
-
 #pragma mark - Init
 - (id)init {
     return [self initWithIdentifier:-1 
-                  sectionIdentifier:-1 
+                  groupIdentifier:-1 
                               title:@"undefined" 
                           sortOrder:0
             andViewControllerClassName:nil];
 }
 
 - (id)initWithIdentifier:(int)identifier
-       sectionIdentifier:(int)sectionIdentifier
+       groupIdentifier:(int)groupIdentifier
                    title:(NSString *)operationTitle 
                sortOrder:(float)order 
 andViewControllerClassName:(NSString *)className {
@@ -35,7 +29,7 @@ andViewControllerClassName:(NSString *)className {
     
     if (self) {
         [self setIdentifier:identifier];
-        [self setSectionIdentifier:sectionIdentifier];
+        [self setGroupIdentifier:groupIdentifier];
         [self setTitle:operationTitle];
         [self setSortOrder:order];
         [self setViewControllerClassName:className];

@@ -10,12 +10,9 @@
 #import "BasePanelViewController.h"
 
 @class OperationsMenu;
-@class Server; 
 
 @interface OperationsPanelViewController : BasePanelViewController
 
 @property (nonatomic, strong) OperationsMenu *operationsMenu;
-
-- (id)initWithOperationsMenu:(OperationsMenu *)operationsMenu andStyle:(UITableViewStyle)style;
 
 @end

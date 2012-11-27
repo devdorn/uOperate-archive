@@ -10,6 +10,7 @@
 #import "RequestResultStatus.h"
 #import "Server.h"
 #import "Servers.h"
+#import "Capability.h"
 #import "OperationItemActionLogEntry.h"
 #import "Library.h"
 #import "LibraryVolume.h"
@@ -58,6 +59,19 @@
 }
 
 @end
+
+#pragma mark - CapabilityMappings
+
+@implementation CapabilityMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Capability class]];
+    [mapping mapKeyPath:@"id" toAttribute:@"identifier"];
+    return mapping;
+}
+
+@end
+
 
 #pragma mark - OperationItemActionLogEntryMappings
 

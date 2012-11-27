@@ -185,9 +185,6 @@
         param.hidden = YES;
     }
     
-        
-    // TODO: check processes for current operationItem(s)
-    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
     return result;

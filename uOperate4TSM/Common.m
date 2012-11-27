@@ -427,6 +427,24 @@
 //}
 
 
++ (int)getPart:(int)part fromOperationIdentifier:(int)identifier {
+    int digit;
+    int n = identifier;
+    int count = -1;
+    int result = -1;
+    
+    while (count < part || n) {
+        digit = n % 100;
+        n /= 100;
+        count++;
+        if (part == count) {
+            result =  digit;
+            break;
+        }
+    }
+    return result;
+}
+
 + (CGFloat)degreesToRadians:(CGFloat) degrees{
     return degrees * M_PI / 180;
 }

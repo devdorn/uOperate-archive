@@ -57,19 +57,16 @@
     
     switch (indexPath.row) {
         case 0: {
-             OperationsMenu *operationsMenu = [[OperationsMenu alloc] initWithServer:[self currentServer]];
-             
-             viewController = [[OperationsPanelViewController alloc] 
-                                initWithOperationsMenu:operationsMenu 
-                                andStyle:UITableViewStyleGrouped];
+            viewController = [[OperationsPanelViewController alloc]
+                              initWithServer:self.currentServer andStyle:UITableViewStyleGrouped];
              break;
          }
          case 1: {
-             viewController = [[MessagesPanelViewController alloc] initWithServer: [self currentServer]];
+             viewController = [[MessagesPanelViewController alloc] initWithServer:self.currentServer];
              break;
          }
          case 2: {
-             viewController = [[StatusPanelViewController alloc] initWithServer: [self currentServer]];
+             viewController = [[StatusPanelViewController alloc] initWithServer:self.currentServer];
              break;
          }
         default:

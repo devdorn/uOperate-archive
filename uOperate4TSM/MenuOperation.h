@@ -13,13 +13,13 @@
 @interface MenuOperation : NSObject
 
 @property (nonatomic) int identifier;
-@property (nonatomic) int sectionIdentifier;
+@property (nonatomic) int groupIdentifier;
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic) float sortOrder;
 @property (nonatomic, copy) NSString *viewControllerClassName;
 
 - (id)initWithIdentifier:(int)identifier
-       sectionIdentifier:(int)sectionIdentifier
+       groupIdentifier:(int)groupIdentifier
                    title:(NSString *)operationTitle 
                sortOrder:(float)order
 andViewControllerClassName:(NSString *) className;

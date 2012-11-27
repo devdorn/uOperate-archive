@@ -10,21 +10,40 @@
 #import "Server.h"
 #import "MenuGroup.h"
 #import "MenuOperation.h"
+#import "Capability.h"
 
 @implementation OperationsMenu
 
-@synthesize menuGroups = _menuGroups;
-@synthesize currentServer = _currentServer;
-
 #pragma mark - Init
-- (id)initWithServer:(Server *)server {
+- (id)initWithServer:(Server *)server andCapabilityIdentifiers:(NSMutableArray *)capabilityIdentifiers {
     self = [super init];
     if (self) {
-        // TODO: get the allowed operations information from webservice
-        [self setCurrentServer:server];
-        [self setMenuGroups:[self fetchMenuFromFile]];
+        self.currentServer = server;
+        self.capabilityIdentifiers = capabilityIdentifiers;
+        self.menuGroups = [self fetchMenuFromFile];
     }
     return self;
+}
+
+-(BOOL)isValidOperationIdentifier:(int)operationIdentifier forPart:(int)part {
+    // get part of identifier
+    int identifierPart = [Common getPart:part fromOperationIdentifier:operationIdentifier];
+    if (identifierPart < 0) {
+        return NO;
+    }
+    
+    // find part in capabilityIdentifiers
+    NSUInteger idx = [self.capabilityIdentifiers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+        if ([obj isKindOfClass:[Capability class]]) {
+            int compareIdentifierPart = [Common getPart:part fromOperationIdentifier: ((Capability *)obj).identifier];
+            if (compareIdentifierPart == identifierPart) {
+                *stop = YES;
+                return YES;
+            }
+        }
+        return NO;
+    }];
+    return (idx < self.capabilityIdentifiers.count);
 }
 
 - (NSMutableArray *)fetchMenuFromFile {
@@ -37,7 +56,11 @@
     // menuGroups
     for (NSDictionary *group in menuDic) {
         int groupIdentifier = [[group objectForKey:@"Identifier"] intValue];
-
+        
+        if (![self isValidOperationIdentifier:groupIdentifier forPart:2]) {
+            continue;
+        }
+        
         NSMutableArray *menuOperations = [NSMutableArray array];
         
         // Operations
@@ -48,9 +71,15 @@
                                         [operation objectForKey:@"Title"]
                                         withLocalisationPrefix:@"OperationsMenu.Operation.title"];
             
+            int operationIdentifier = [[operation objectForKey:@"Identifier"] intValue];
+            
+            if (![self isValidOperationIdentifier:operationIdentifier forPart:1]) {
+                continue;
+            }
+
             MenuOperation *menuOperation = [[MenuOperation alloc] 
-                                            initWithIdentifier:[[operation objectForKey:@"Identifier"] intValue] 
-                                            sectionIdentifier:groupIdentifier 
+                                            initWithIdentifier:operationIdentifier 
+                                            groupIdentifier:groupIdentifier 
                                             title:localizedTitle
                                             sortOrder:[[operation objectForKey:@"SortOrder"] floatValue] 
                                             andViewControllerClassName:[operation objectForKey:@"ViewController"]];

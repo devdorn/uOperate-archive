@@ -111,13 +111,11 @@
     [objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@"data.servers"];
     [objectManager.mappingProvider setSerializationMapping:[ServersMappings.RKObjectMapping inverseMapping]
                                                   forClass:[Servers class]];
-
+    [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
     [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
-    
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
     [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
     [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
-    
     
     // routing
     RKObjectRouter *router = objectManager.router;
@@ -215,6 +213,26 @@
 
 - (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList{
     return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
+}
+
+
+#pragma mark - Capabilities
+- (void)loadCapabilityIdentifiersForServer:(Server *)server
+                withRequestIdentifier:(id)requestIdentifier
+                             andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        NSMutableArray *data = [[NSMutableArray alloc]init];
+        [data addObject:@10100];
+        [data addObject:@10200];
+        block(data, nil);
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"capabilities"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
 }
 
 

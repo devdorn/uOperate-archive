@@ -16,8 +16,9 @@
 
 @property (nonatomic, strong) NSMutableArray *menuGroups;
 @property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) NSMutableArray *capabilityIdentifiers;
 
-- (id)initWithServer:(Server *)server;
+- (id)initWithServer:(Server *)server andCapabilityIdentifiers:(NSMutableArray *)capabilityIdentifiers;
 - (UIViewController *)viewControllerForMenuOperation:(MenuOperation *)menuOperation;
 - (MenuGroup *)menuGroupForSectionIndex:(NSInteger)section;
 - (MenuOperation *)menuOperationForIndexPath:(NSIndexPath *)indexPath;

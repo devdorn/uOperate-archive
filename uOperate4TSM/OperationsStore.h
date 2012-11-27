@@ -31,6 +31,11 @@
 - (void)loadLocalServerListWithRequestIdentifier:(id)requestIdentifier
                                         andBlock:(void (^)(id data, NSError * error))block;
 
+// Capabilities
+- (void)loadCapabilityIdentifiersForServer:(Server *)server
+                     withRequestIdentifier:(id)requestIdentifier
+                                  andBlock:(void (^)(id data, NSError * error))block;
+
 // Processes
 - (void)loadCurrentProcessesForServer:(Server *)server
                      andOperationItem:(OperationItem *)operationItem
