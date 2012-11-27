@@ -12,4 +12,6 @@
 
 @property (nonatomic) int identifier;
 
+- (id)initWithIdentifier:(int)identifier;
+
 @end

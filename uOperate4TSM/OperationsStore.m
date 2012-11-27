@@ -11,6 +11,7 @@
 #import "RequestResultStatus.h"
 #import "Server.h"
 #import "Servers.h"
+#import "Capability.h"
 #import "Drive.h"
 #import "Library.h"
 #import "LibraryVolume.h"
@@ -146,10 +147,7 @@
 - (void)loadLocalServerListWithRequestIdentifier:(id)requestIdentifier
                                         andBlock:(void (^)(id data, NSError * error))block {
     
-    // Dummy, as long as this doesn't work!
-    /**/
-     if ([[SettingsManager sharedManager] useDemoData])
-     {
+    if ([[SettingsManager sharedManager] useDemoData]){
         NSMutableArray *data = [[OperationsStore sharedStore] fetchLocalServerList];
         block(data, nil);
         return;
@@ -223,8 +221,8 @@
     
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[NSMutableArray alloc]init];
-        [data addObject:@10100];
-        [data addObject:@10200];
+        [data addObject:[[Capability alloc] initWithIdentifier:10100]];
+        [data addObject:[[Capability alloc] initWithIdentifier:10200]];
         block(data, nil);
         return;
     }

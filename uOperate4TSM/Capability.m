@@ -10,4 +10,12 @@
 
 @implementation Capability
 
+- (id)initWithIdentifier:(int)identifier{
+    self = [super init];
+    if (self) {
+        self.identifier = identifier;
+    }
+    return self;
+}
+
 @end
