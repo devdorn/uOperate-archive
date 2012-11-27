@@ -193,11 +193,14 @@
 }
 
 - (void)refreshData {
-    self.loading = YES;
     [self refreshData:nil];
 }
 
 - (void)refreshData:(id)sender {
+    if (self.isLoading) {
+        return;
+    }
+     self.loading = YES;
     [SVProgressHUD show];
     [self fetchOperationItemsWithBlock:^(id data) {
         self.loading = NO;

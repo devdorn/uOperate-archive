@@ -45,6 +45,8 @@
 }
 
 - (void)refreshData {
+    if (self.isLoading) return;
+    
     [SVProgressHUD show];
     self.loading = YES;
     [[OperationsStore sharedStore] loadCapabilityIdentifiersForServer:self.currentServer
