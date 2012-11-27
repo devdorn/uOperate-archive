@@ -131,6 +131,7 @@
     <Compile Include="Controllers\AuthorizedApiController.cs" />
     <Compile Include="Controllers\CertificatesController.cs" />
     <Compile Include="Controllers\CapabilitiesController.cs" />
+    <Compile Include="Controllers\ExecuteController.cs" />
     <Compile Include="Controllers\ProcessesController.cs" />
     <Compile Include="Controllers\LibraryVolumesController.cs" />
     <Compile Include="Controllers\LibrariesController.cs" />
@@ -148,6 +149,7 @@
     <Compile Include="Models\DemoData.cs" />
     <Compile Include="Models\Drive.cs" />
     <Compile Include="Models\Enums.cs" />
+    <Compile Include="Models\ExecutionCommand.cs" />
     <Compile Include="Models\Library.cs" />
     <Compile Include="Models\LibraryVolume.cs" />
     <Compile Include="Models\Server.cs" />
