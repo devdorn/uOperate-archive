@@ -1,0 +1,468 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArgumentExceptionInvalidType" xml:space="preserve">
+    <value>Invalid type. {0} expected.</value>
+    <comment>ArgumentException</comment>
+  </data>
+  <data name="ConverterTxtDsmOpt" xml:space="preserve">
+    <value>(aus dsm.opt)</value>
+    <comment>TypeConverter</comment>
+  </data>
+  <data name="ConverterTxtInteractive" xml:space="preserve">
+    <value>(interaktiv)</value>
+    <comment>TypeConverter</comment>
+  </data>
+  <data name="DsmadmcConfigDefaultName" xml:space="preserve">
+    <value>Standard</value>
+    <comment>DsmCommandProcessorConfig</comment>
+  </data>
+  <data name="DsmadmcConfigFormFmtGridErrMsg" xml:space="preserve">
+    <value>'{0}' ist kein gültiger Wert für Option '{1}' (siehe Beschreibung).</value>
+    <comment>DsmCommandProcessorConfigForm</comment>
+  </data>
+  <data name="DsmadmcConfigFormMnuTxtUndoLast" xml:space="preserve">
+    <value>letzte Änderung ({0})</value>
+    <comment>Menu DsmCommandProcessorConfigForm</comment>
+  </data>
+  <data name="DsmadmcConfigFormMnuTxtUndoLastDefault" xml:space="preserve">
+    <value>letzte Änderung</value>
+    <comment>Menu DsmCommandProcessorConfigForm</comment>
+  </data>
+  <data name="DsmadmcConfigFormMsgConfirmClose" xml:space="preserve">
+    <value>Die vorgenommenen Änderungen wurden noch nicht gespeichert und gehen verloren.
+
+Möchten Sie den Dialog trotzdem beenden?</value>
+    <comment>DsmCommandProcessorConfigForm</comment>
+  </data>
+  <data name="DsmadmcConfigFormTitleConfirmClose" xml:space="preserve">
+    <value>Änderungen speichern?</value>
+    <comment>DsmCommandProcessorConfigForm</comment>
+  </data>
+  <data name="DsmadmcOptionConsoleMode" xml:space="preserve">
+    <value>-con</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="DsmadmcOptionId" xml:space="preserve">
+    <value>-id={0}</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="DsmadmcOptionPassword" xml:space="preserve">
+    <value>-pa={0}</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="DsmadmcOptionServerAddress" xml:space="preserve">
+    <value>-se={0}</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="DsmadmcOptionTcpPort" xml:space="preserve">
+    <value>-tcpp={0}</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="DsmadmcOptionTcpServerAddress" xml:space="preserve">
+    <value>-tcps={0}</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="FmtTsmAdminClientFileName" xml:space="preserve">
+    <value>"{0}\dsmadmc.exe"</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="MsgMissingTsmClient" xml:space="preserve">
+    <value>It seems that the Tivoli Storage Manager Administrative Client Software (Part of the Tivoli Storage Manager Backup-Archive Client Software) is not intalled on this system.</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="MsgProcessAlreadyRunning" xml:space="preserve">
+    <value>The dsmadmc process is already running.</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="MsgProcessNotRunning" xml:space="preserve">
+    <value>The dsmadmc process is not running.</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="MsgRunningProcessSetPropertyFailed" xml:space="preserve">
+    <value>The dsmadmc process is already running. Cannot set property '{0}' because of its usage as command line option of the already running process.</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="PrpCatDsmCommandProcessorAppearanceError" xml:space="preserve">
+    <value>Darstellung - Fehlermeldungen</value>
+    <comment>PropertyGrid: Kategorie</comment>
+  </data>
+  <data name="PrpCatDsmCommandProcessorAppearanceInformation" xml:space="preserve">
+    <value>Darstellung - Informative Meldungen</value>
+    <comment>PropertyGrid: Kategorie</comment>
+  </data>
+  <data name="PrpCatDsmCommandProcessorAppearanceInput" xml:space="preserve">
+    <value>Darstellung - Benutzereingaben</value>
+    <comment>PropertyGrid: Kategorie</comment>
+  </data>
+  <data name="PrpCatDsmCommandProcessorAppearanceOutput" xml:space="preserve">
+    <value>Darstellung - Ausgabe</value>
+    <comment>PropertyGrid: Kategorie</comment>
+  </data>
+  <data name="PrpCatDsmCommandProcessorAppearanceWarning" xml:space="preserve">
+    <value>Darstellung - Warnmeldungen</value>
+    <comment>PropertyGrid: Kategorie</comment>
+  </data>
+  <data name="PrpCatDsmCommandProcessorConnection" xml:space="preserve">
+    <value>Verbindungsinformationen</value>
+    <comment>PropertyGrid: Kategorie</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorBgError" xml:space="preserve">
+    <value>Hintergrundfarbe für Meldungen vom Typ E (Error), S (Severe) und D (Diagnostics).
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Farbangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorBgInformation" xml:space="preserve">
+    <value>Hintergrundfarbe für Meldungen vom Typ I (Information).
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Farbangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorBgInput" xml:space="preserve">
+    <value>Hintergrundfarbe für Benutzereingaben.
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Farbangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorBgOutput" xml:space="preserve">
+    <value>Hintergrundfarbe für Ausgaben des administrativen Clients dsmadmc.
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Farbangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorBgWarning" xml:space="preserve">
+    <value>Hintergrundfarbe für Meldungen vom Typ W (Warning).
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Farbangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorFgError" xml:space="preserve">
+    <value>Vordergrundfarbe für Meldungen vom Typ E (Error), S (Severe) und D (Diagnostics).
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Farbangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorFgInformation" xml:space="preserve">
+    <value>Vordergrundfarbe für Meldungen vom Typ I (Information).
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Farbangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorFgInput" xml:space="preserve">
+    <value>Vordergrundfarbe für Benutzereingaben.
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Farbangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorFgOutput" xml:space="preserve">
+    <value>Vordergrundfarbe für Ausgaben des administrativen Clients dsmadmc.
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Farbangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorFgWarning" xml:space="preserve">
+    <value>Vordergrundfarbe für Meldungen vom Typ W (Warning).
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Farbangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorFontError" xml:space="preserve">
+    <value>Font für Meldungen vom Typ E (Error), S (Severe) und D (Diagnostics).
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Fontangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorFontInformation" xml:space="preserve">
+    <value>Font für Meldungen vom Typ I (Information).
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Fontangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorFontInput" xml:space="preserve">
+    <value>Font für Benutzereingaben.
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Fontangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorFontOutput" xml:space="preserve">
+    <value>Font für Ausgaben des administrativen Clients dsmadmc.
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Fontangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorFontWarning" xml:space="preserve">
+    <value>Font für Meldungen vom Typ W (Warning).
+
+Die angebotene Auswahl stellt mögliche Werte, die als gültige Fontangaben erkannt werden, zur Verfügung.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorName" xml:space="preserve">
+    <value>Name, unter der die Konfiguration für diese Verbindung gespeichert wird.
+
+Die Angabe eines Namens ist zwingend.Es darf sich dabei um eine beliebige Zeichenkette handeln, die jedoch eindeutig sein muss.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorPassword" xml:space="preserve">
+    <value>Passwort der administrativen Benutzerkennung (entspricht der Kommandozeilenoption -PAssword).
+
+Fehlt die Angabe wird die Verbindung erst nach der Eingabe einer Benutzerkennung und eines Passwortes aufgebaut.
+
+Die Speicherung des Passwortes erfolgt verschlüsselt.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorServerAddress" xml:space="preserve">
+    <value>Name der Tivoli Storage Manager Server Instanz (entspricht der Kommandozeilenoption -SErveraddress).
+
+Der Name muss den Namenskonventionen des Tivoli Storage Managers für Konfigurationseinträge folgen und entspricht dem Eintrag SErvername in der Konfigurationsdatei dsm.opt.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorTcpPort" xml:space="preserve">
+    <value>TCP/IP Port der Tivoli Storage Manager Server Instanz (entspricht der Kommandoazeilenoption -TCPPort).
+
+Die Eingabe muss eine gültige TCP/IP Port-Angabe (numerischer Wert zwischen 1 und 65535) entsprechen. Fehlt die Angabe, wird der entsprechende Eintrag aus der Konfigurationsdatei dsm.opt (bzw. der Tivoli Storage Manager Standardwert) verwendet.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorTcpServerName" xml:space="preserve">
+    <value>TCP/IP Adresse (oder DNS Name) der Tivoli Storage Manager Server Instanz (entspricht der Kommandoazeilenoption -TCPServer).
+
+Die Eingabe muss einer gültige IP-Adresse oder einem gültigen DNS Namen entsprechen. Fehlt die Angabe, wird der entsprechende Eintrag aus der Konfigurationsdatei dsm.opt (bzw. der Tivoli Storage Manager Standardwert) verwendet.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDescrDsmCommandProcessorUserId" xml:space="preserve">
+    <value>Administrative Benutzerkennung der Verbindung (entspricht der Kommandozeilenoption -ID).
+
+Fehlt die Angabe wird die Verbindung erst nach der Eingabe einer Benutzerkennung und eines Passwortes aufgebaut.</value>
+    <comment>PropertyGrid: Beschreibung</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorBgError" xml:space="preserve">
+    <value>Hintergrundfarbe Fehlermeldungen</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorBgInformation" xml:space="preserve">
+    <value>Hintergrundfarbe informative Meldungen</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorBgInput" xml:space="preserve">
+    <value>Hintergrundfarbe Benutzereingaben</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorBgOutput" xml:space="preserve">
+    <value>Hintergrundfarbe Ausgaben dsmadmc</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorBgWarning" xml:space="preserve">
+    <value>Hintergrundfarbe Warnmeldungen</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorFgError" xml:space="preserve">
+    <value>Vordergrundfarbe Fehlermeldungen</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorFgInformation" xml:space="preserve">
+    <value>Vordergrundfarbe informative Meldungen</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorFgInput" xml:space="preserve">
+    <value>Vordergrundfarbe Benutzereingaben</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorFgOutput" xml:space="preserve">
+    <value>Vordergrundfarbe Ausgaben dsmadmc</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorFgWarning" xml:space="preserve">
+    <value>Vordergrundfarbe Warnmeldungen</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorFontError" xml:space="preserve">
+    <value>Font Fehlermeldungen</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorFontInformation" xml:space="preserve">
+    <value>Font informative Meldungen</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorFontInput" xml:space="preserve">
+    <value>Font Benutzereingaben</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorFontOutput" xml:space="preserve">
+    <value>Font Ausgaben dsmadmc</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorFontWarning" xml:space="preserve">
+    <value>Font Warnmeldungen</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorName" xml:space="preserve">
+    <value>Name der Konfiguration</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorPassword" xml:space="preserve">
+    <value>Passwort</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorServerAddress" xml:space="preserve">
+    <value>Servername (Name TSM-Instanz)</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorTcpPort" xml:space="preserve">
+    <value>TCP/IP Port</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorTcpServerName" xml:space="preserve">
+    <value>TCP/IP Adresse oder DNS-Name</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="PrpDisplNameDsmCommandProcessorUserId" xml:space="preserve">
+    <value>Benutzerkennung</value>
+    <comment>PropertyGrid: Anzeigename</comment>
+  </data>
+  <data name="RegKeyTsmAdminClient" xml:space="preserve">
+    <value>SOFTWARE\IBM\ADSM\CurrentVersion\AdminClient</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <data name="RegValueTsmAdminClientPath" xml:space="preserve">
+    <value>Path</value>
+    <comment>DsmCommandProcessor</comment>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="StatusbarWarning" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Statusbar.Warning.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ToolbarClose" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Toolbar.Close.bmp;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ToolbarDelete" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Toolbar.Delete.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ToolbarNew" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Toolbar.New.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ToolbarSave" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Toolbar.Save.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ToolbarSaveAll" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Toolbar.SaveAll.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ToolbarUndo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Toolbar.Undo.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+</root>
