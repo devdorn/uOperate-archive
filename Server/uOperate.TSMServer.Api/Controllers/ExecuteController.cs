@@ -20,7 +20,6 @@ namespace uOperate.TSMServer.Api.Controllers {
             }
             WebApiApplication.Log.Info(string.Format("Command {0} on Server {1}", commandString, serverId));
             return Request.CreateResponse(HttpStatusCode.OK, result);
-            // whatever is done with TSM, do it async!
         }
     }
 }
