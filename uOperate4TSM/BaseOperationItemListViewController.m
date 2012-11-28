@@ -549,17 +549,30 @@
     }
 }
 
+
+- (void)postCommandForPropertyDialogWithBlock:(void (^)(NSError * error))block {
+    if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {
+    
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.title"]
+                                                                            message:self.currentOperationItemAction.executionCommand
+       onOk:^{
+           [self postCommandWithBlock:block];
+       } onCancel:^{}];
+    [alert show];
+    }
+}
+
 - (void)postCommandWithMessage:(NSString *)message {
     UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.title"]
                                                                         message:message
     onOk:^{
-        [self postCommand];
+        [self postCommandWithBlock:nil];
     } onCancel:^{}];
     
     [alert show];
 }
 
-- (void)postCommand {
+- (void)postCommandWithBlock:(void (^)(NSError * error))block {
     if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {
         [SVProgressHUD show];
         //            XLog(@"Proceed Action %@ for %d OperationItems",
@@ -574,11 +587,18 @@
             [SVProgressHUD dismiss];
             
             if (error) {
-                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
-                [alert show];
+                if (block) {
+                    block(error);
+                } else {
+                    UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+                    [alert show];
+                }
             } else {
                 if ([[self selectedItems] count] > 0) {
                     [self refreshData];
+                }
+                if (block) {
+                    block(nil);
                 }
             }
         }];
@@ -652,7 +672,23 @@
 }
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-    // values are set, in this method we have to call the real process
+    // values are set, in this method we have to call the real process (execute!)
+    // override/re-implement, if you want something special....
+    if (operationItemAction) {
+        [operationItemAction saveChoosenParameterValuesAsUserDefault];
+//        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
+        [self postCommandForPropertyDialogWithBlock:^(NSError *error) {
+            if (error) {
+                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+                [alert show];
+            } else {
+                [self dismissModalViewControllerAnimated:NO];
+            }
+        }];
+    } else {
+//        XLog(@"Cancel");
+        [self dismissModalViewControllerAnimated:NO];
+    }
 }
 
 #pragma mark - Table Helper

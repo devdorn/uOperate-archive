@@ -220,20 +220,6 @@
     return result;
 }
 
-- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-    
-    if (operationItemAction) {
-        [operationItemAction saveChoosenParameterValuesAsUserDefault];
-        // DO something
-        //        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
-    } else {
-        //        XLog(@"Cancel");
-    }
-    
-    [self dismissModalViewControllerAnimated:YES];
-}
-
-
 #pragma mark - TableView
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
