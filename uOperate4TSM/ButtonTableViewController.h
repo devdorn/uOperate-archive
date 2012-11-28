@@ -11,13 +11,16 @@
 @class ButtonTableViewController;
 
 typedef void(^ButtonTableViewControllerClickedButtonBlock)(ButtonTableViewController *buttonController, NSInteger buttonIndex);
+typedef void(^ButtonTableViewControllerResizedBlock)(ButtonTableViewController *buttonController, CGRect frame);
 
 @interface ButtonTableViewController : UITableViewController
 
 - (id)initWithButtonTextList:(NSArray *)buttonTextList;
+- (void)resizeView;
 
 @property (nonatomic, strong) NSArray *buttonTextList;
 @property (nonatomic, copy) ButtonTableViewControllerClickedButtonBlock onDidClickedButton;
+@property (nonatomic, copy) ButtonTableViewControllerResizedBlock onDidResized;
 @property (nonatomic, readonly) CGFloat cellHeight;
 
 @end

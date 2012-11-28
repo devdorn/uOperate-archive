@@ -9,8 +9,30 @@
 #import "OperationItemAction.h"
 #import "OperationItemActionParameterGroup.h"
 #import "OperationItem.h"
+#import "Capability.h"
 
 @implementation OperationItemAction
+
++ (NSMutableArray *)actionTitlesForSelectedItem:(NSArray *)selectedItems andPossibleActions:(NSArray *)actions andCapabilityList:(NSArray *)capabilities {
+    NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
+    // filter capabilities
+    for (OperationItemAction *action in actions) {
+        BOOL addAction = NO;
+        if (!action.isHidden) {
+            // find actionIdentifier
+            //action.identifier
+            if ([Common isValidOperationIdentifier:action.identifier
+                                           forPart:CapabilityPartAction inIdentifiersList:capabilities]) {
+                addAction = YES;
+            }
+        }
+        if (addAction) {
+            [actionTitles addObject:[NSString stringWithFormat:action.title, selectedItems.count]];
+        }
+    }
+    
+    return actionTitles;
+}
 
 - (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems andIdentifier:(NSInteger)indentifier {
     self = [super init];
@@ -127,5 +149,6 @@
     }];
     return [[_parameterGroups filteredArrayUsingPredicate:predicate] mutableCopy];
 }
+
 
 @end

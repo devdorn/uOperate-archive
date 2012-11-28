@@ -19,6 +19,7 @@
 #import "SettingsStoreUserDefaults.h"
 #import "BaseCell.h"
 #import "ButtonTableViewController.h"
+#import "ActionsTableViewController.h"
 #import "PopoverBackgroundView.h"
 #import "ActionCommand.h"
 #import "Capability.h"
@@ -502,82 +503,66 @@
     [self presentViewController:navigationController animated:YES completion: nil];
 }
 
-- (void)chooseAction:(id)sender event:(UIEvent*)event {
-    [SVProgressHUD show];
+- (void)chooseAction:(id)sender event:(UIEvent *)event {
+    // possible workarround, because we need a sender with "bounds", which BarButton doesn't have
+    // [[event.allTouches anyObject] view]
+
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
     if (!actions.count) {
         [self.tableView reloadData];
         return;
     }
     
-    // TODO: open Views and load Actions async!!! Don't let the user wait for the dialog!
-    
-    // load capabilities from server
-    [[OperationsStore sharedStore]loadCapabilityIdentifiersForServer:self.currentServer andOperationItems:self.selectedItems withRequestIdentifier:self andBlock:^(id data, NSError *error) {
-        [SVProgressHUD dismiss];
-        if (!error) {
-             NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
-            // filter capabilities
-            for (OperationItemAction *action in actions) {
-                BOOL addAction = NO;
-                if (!action.isHidden) {
-                    // find actionIdentifier
-                    //action.identifier
-                    if ([Common isValidOperationIdentifier:action.identifier
-                                                   forPart:CapabilityPartAction inIdentifiersList:data]) {
-                        addAction = YES;
-                    }
-                }
-                if (addAction) {
-                    [actionTitles addObject:[NSString stringWithFormat:action.title, self.selectedItems.count]];
-                }
-            }
-            [self showActionsWithTitles:actionTitles sender:sender];
-        } else {
-            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
-            [alert show];
-        }
-    }];
-}
-
-
-- (void)showActionsWithTitles:(NSMutableArray *)actionTitles sender:(id)sender{
     NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title"];
     
     if (Common.isIPad) {
-        ButtonTableViewController *controller = [[ButtonTableViewController alloc] initWithButtonTextList:actionTitles];
-        controller.title = title;
+        ActionsTableViewController *controller = [[ActionsTableViewController alloc] initWithTitle:title currentServer:self.currentServer currentSelectedItems:self.selectedItems andOperationItemActionsForSelectedOperationItems:actions];
         controller.onDidClickedButton = ^(ButtonTableViewController *buttonController, NSInteger buttonIndex) {
             [self handleActionWithIndex:buttonIndex];
         };
-        
-        // possible workarround, because we need a sender with "bounds", which BarButton doesn't have
-        // [[event.allTouches anyObject] view]
+        controller.onDidResized = ^(ButtonTableViewController *buttonController, CGRect frame) {
+            if (self.infoPopover && self.infoPopover.popoverVisible) {
+                [[self infoPopover] setPopoverContentSize:CGSizeMake(MAX(self.infoPopover.popoverContentSize.width, frame.size.width),frame.size.height)];
+            }
+        };
+
         _shouldClosePopoverOnInterfaceRotation = YES;
-        [self presentPopoverControllerWithViewController:controller sender:sender];
+         [self presentPopoverControllerWithViewController:controller sender:sender];
     } else {
-        if (_actionSheet && _actionSheet.isVisible) {
-            [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
-            return;
-        }
-        _actionSheet = [[UIActionSheet alloc] initWithTitle:title
-                                                   delegate:self
-                                          cancelButtonTitle:nil
-                                     destructiveButtonTitle:nil
-                                          otherButtonTitles:nil];
-        
-        [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
-        [_actionSheet setTag:ActionsDialogTagNumber];
-        
-        for (NSString *actionTitle in actionTitles) {
-            [_actionSheet addButtonWithTitle:actionTitle];
-        }
-        
-        if ([_actionSheet numberOfButtons] > 0) {
-            [_actionSheet addButtonWithTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"Simple"]];
-            [_actionSheet setCancelButtonIndex:[actionTitles count]];
-            [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
-        }
+        // load capabilities from server
+        [SVProgressHUD show];
+        [[OperationsStore sharedStore]loadCapabilityIdentifiersForServer:self.currentServer andOperationItems:self.selectedItems withRequestIdentifier:self andBlock:^(id data, NSError *error) {
+            [SVProgressHUD dismiss];
+            if (!error) {
+                NSMutableArray *actionTitles = [OperationItemAction actionTitlesForSelectedItem:self.selectedItems andPossibleActions:actions andCapabilityList:data];
+                if (_actionSheet && _actionSheet.isVisible) {
+                    [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
+                    return;
+                }
+                _actionSheet = [[UIActionSheet alloc] initWithTitle:title
+                                                           delegate:self
+                                                  cancelButtonTitle:nil
+                                             destructiveButtonTitle:nil
+                                                  otherButtonTitles:nil];
+                
+                [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+                [_actionSheet setTag:ActionsDialogTagNumber];
+                
+                for (NSString *actionTitle in actionTitles) {
+                    [_actionSheet addButtonWithTitle:actionTitle];
+                }
+                
+                if ([_actionSheet numberOfButtons] > 0) {
+                    [_actionSheet addButtonWithTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"Simple"]];
+                    [_actionSheet setCancelButtonIndex:[actionTitles count]];
+                    [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
+                }
+            } else {
+                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+                [alert show];
+            }
+        }];
+
     }
 }
 

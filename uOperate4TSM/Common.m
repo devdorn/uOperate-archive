@@ -448,7 +448,7 @@
 
 
 + (BOOL)isValidOperationIdentifier:(int)operationIdentifier forPart:(int)part
-                 inIdentifiersList:(NSMutableArray *)capabilityIdentifiers {
+                 inIdentifiersList:(NSArray *)capabilityIdentifiers {
     // get part of identifier
     int identifierPart = [Common getPart:part fromOperationIdentifier:operationIdentifier];
     if (identifierPart < 0) {

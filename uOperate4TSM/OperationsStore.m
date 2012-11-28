@@ -264,7 +264,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
 
 - (void)loadCapabilityIdentifiersForServer:(Server *)server
-                     andOperationItems:(NSMutableArray *)operationItems
+                     andOperationItems:(NSArray *)operationItems
                      withRequestIdentifier:(id)requestIdentifier
                                   andBlock:(void (^)(id data, NSError * error))block {
     
