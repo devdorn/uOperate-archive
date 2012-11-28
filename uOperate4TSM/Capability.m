@@ -19,3 +19,28 @@
 }
 
 @end
+
+@implementation CapabilityPostRequestWrapper
+
+- (id)init {
+    self = [super init];
+    if (self) {
+        self.list = [[NSMutableArray alloc] init];
+    }
+    return self;
+}
+
+@end
+
+@implementation CapabilityPostRequest
+
+- (id)initWithTitle:(NSString *)title andType:(OperationItemType)type {
+    self = [super init];
+    if (self) {
+        self.title = title;
+        self.operationItemType = type;
+    }
+    return self;
+}
+@end
+

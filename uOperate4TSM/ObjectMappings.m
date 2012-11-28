@@ -86,6 +86,29 @@
 
 @end
 
+#pragma mark - CapabilityPostRequestMappings
+
+@implementation CapabilityPostRequestMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[CapabilityPostRequest class]];
+    [mapping mapAttributes:@"title", @"operationItemType", nil];
+    return mapping;
+}
+
+@end
+
+#pragma mark - CapabilityPostRequestWrapperMappings
+
+@implementation CapabilityPostRequestWrapperMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[CapabilityPostRequestWrapper class]];
+    [mapping mapKeyPath:@"operationItems" toRelationship:@"list" withMapping:CapabilityPostRequestMappings.RKObjectMapping];
+    return mapping;
+}
+@end
+
 
 #pragma mark - OperationItemActionLogEntryMappings
 

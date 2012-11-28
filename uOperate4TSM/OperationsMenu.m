@@ -25,27 +25,6 @@
     return self;
 }
 
--(BOOL)isValidOperationIdentifier:(int)operationIdentifier forPart:(int)part {
-    // get part of identifier
-    int identifierPart = [Common getPart:part fromOperationIdentifier:operationIdentifier];
-    if (identifierPart < 0) {
-        return NO;
-    }
-    
-    // find part in capabilityIdentifiers
-    NSUInteger idx = [self.capabilityIdentifiers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-        if ([obj isKindOfClass:[Capability class]]) {
-            int compareIdentifierPart = [Common getPart:part fromOperationIdentifier: ((Capability *)obj).identifier];
-            if (compareIdentifierPart == identifierPart) {
-                *stop = YES;
-                return YES;
-            }
-        }
-        return NO;
-    }];
-    return (idx < self.capabilityIdentifiers.count);
-}
-
 - (NSMutableArray *)fetchMenuFromFile {
     NSMutableArray *menuItems = [[NSMutableArray alloc] init];
 
@@ -57,7 +36,7 @@
     for (NSDictionary *group in menuDic) {
         int groupIdentifier = [[group objectForKey:@"Identifier"] intValue];
         
-        if (![self isValidOperationIdentifier:groupIdentifier forPart:2]) {
+        if (![Common isValidOperationIdentifier:groupIdentifier forPart:CapabilityPartMenuGroup inIdentifiersList:self.capabilityIdentifiers]) {
             continue;
         }
         
@@ -73,7 +52,7 @@
             
             int operationIdentifier = [[operation objectForKey:@"Identifier"] intValue];
             
-            if (![self isValidOperationIdentifier:operationIdentifier forPart:1]) {
+            if (![Common isValidOperationIdentifier:operationIdentifier forPart:CapabilityPartMenuItem inIdentifiersList:self.capabilityIdentifiers]) {
                 continue;
             }
 

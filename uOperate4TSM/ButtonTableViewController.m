@@ -13,28 +13,39 @@
 
 @implementation ButtonTableViewController
 
+- (id)init {
+    return [self initWithButtonTextList:[[NSMutableArray alloc] init]];
+}
+
 - (id)initWithStyle:(UITableViewStyle)style {
-    return [self initWithButtonTextList:nil];
+    return [self init];
 }
 
 - (id)initWithButtonTextList:(NSArray *)buttonTextList {
     self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
-        _buttonTextList = buttonTextList;
+        self.buttonTextList = buttonTextList;
         self.tableView.bounces = NO;
         self.tableView.rowHeight = self.cellHeight;
         self.tableView.backgroundColor = [[UTThemeManager sharedTheme]backgroundColorButtonTable];
         self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
-        CGFloat height = (self.buttonTextList.count * self.cellHeight) + MAGIC_MARGIN;
-        self.view.frame = CGRectMake(0, 0, 300.0f, height);
+        
+        [self resizeView];
     }
     return self;
+}
+
+- (void)resizeView {
+    CGFloat height = (self.buttonTextList.count * self.cellHeight) + MAGIC_MARGIN;
+    self.view.frame = CGRectMake(0, 0, 300.0f, MAX(height, self.cellHeight));
+    if (self.onDidResized) {
+        self.onDidResized (self, self.view.frame);
+    }
 }
 
 - (CGFloat)cellHeight {
     return 50.0f;
 }
-
 
 #pragma mark - Table view data source
 
@@ -76,8 +87,6 @@
         [button centerVerticallyInRect:frame];
         [cell  addSubview:button];
     }
-
-//    XLog(@"%@", NSStringFromCGRect(cell.frame));
     
     if (!button) {
         button = (UIButton *)[cell viewWithTag:tag];
@@ -91,10 +100,6 @@
 
 #pragma -
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation {
-//    if (Common.isIPad) {
-//        return YES;
-//    }
-//    return interfaceOrientation == UIInterfaceOrientationPortrait;
     return YES;
 }
 @end

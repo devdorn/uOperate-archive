@@ -19,8 +19,10 @@
 #import "SettingsStoreUserDefaults.h"
 #import "BaseCell.h"
 #import "ButtonTableViewController.h"
+#import "ActionsTableViewController.h"
 #import "PopoverBackgroundView.h"
 #import "ActionCommand.h"
+#import "Capability.h"
 
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
@@ -501,54 +503,68 @@
     [self presentViewController:navigationController animated:YES completion: nil];
 }
 
-- (void)chooseAction:(id)sender event:(UIEvent*)event {
+- (void)chooseAction:(id)sender event:(UIEvent *)event {
+    // possible workarround, because we need a sender with "bounds", which BarButton doesn't have
+    // [[event.allTouches anyObject] view]
+
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
-    NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
-    NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title"];
-
-    for (OperationItemAction *action in actions) {
-        if (!action.isHidden) {
-            [actionTitles addObject:[NSString stringWithFormat:action.title, self.selectedItems.count]];
-        }
+    if (!actions.count) {
+        [self.tableView reloadData];
+        return;
     }
-
+    
+    NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title"];
+    
     if (Common.isIPad) {
-        ButtonTableViewController *controller = [[ButtonTableViewController alloc] initWithButtonTextList:actionTitles];
-        controller.title = title;
+        ActionsTableViewController *controller = [[ActionsTableViewController alloc] initWithTitle:title currentServer:self.currentServer currentSelectedItems:self.selectedItems andOperationItemActionsForSelectedOperationItems:actions];
         controller.onDidClickedButton = ^(ButtonTableViewController *buttonController, NSInteger buttonIndex) {
             [self handleActionWithIndex:buttonIndex];
         };
-        
-        // possible workarround, because we need a sender with "bounds", which BarButton doesn't have
-        // [[event.allTouches anyObject] view]
-        _shouldClosePopoverOnInterfaceRotation = YES;
-        [self presentPopoverControllerWithViewController:controller sender:sender];
-    } else {
-        if (_actionSheet && _actionSheet.isVisible) {
-            [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
-            return;
-        }
-        _actionSheet = [[UIActionSheet alloc] initWithTitle:title
-                                                   delegate:self
-                                          cancelButtonTitle:nil
-                                     destructiveButtonTitle:nil
-                                          otherButtonTitles:nil];
+        controller.onDidResized = ^(ButtonTableViewController *buttonController, CGRect frame) {
+            if (self.infoPopover && self.infoPopover.popoverVisible) {
+                [[self infoPopover] setPopoverContentSize:CGSizeMake(MAX(self.infoPopover.popoverContentSize.width, frame.size.width),frame.size.height)];
+            }
+        };
 
-        [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
-        [_actionSheet setTag:ActionsDialogTagNumber];
-        
-        for (NSString *actionTitle in actionTitles) {
-           [_actionSheet addButtonWithTitle:actionTitle];
-        }
-        
-        if ([_actionSheet numberOfButtons] > 0) {
-            [_actionSheet addButtonWithTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"Simple"]];
-            [_actionSheet setCancelButtonIndex:[actions count]];
-            [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
-        }
+        _shouldClosePopoverOnInterfaceRotation = YES;
+         [self presentPopoverControllerWithViewController:controller sender:sender];
+    } else {
+        // load capabilities from server
+        [SVProgressHUD show];
+        [[OperationsStore sharedStore]loadCapabilityIdentifiersForServer:self.currentServer andOperationItems:self.selectedItems withRequestIdentifier:self andBlock:^(id data, NSError *error) {
+            [SVProgressHUD dismiss];
+            if (!error) {
+                NSMutableArray *actionTitles = [OperationItemAction actionTitlesForSelectedItem:self.selectedItems andPossibleActions:actions andCapabilityList:data];
+                if (_actionSheet && _actionSheet.isVisible) {
+                    [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
+                    return;
+                }
+                _actionSheet = [[UIActionSheet alloc] initWithTitle:title
+                                                           delegate:self
+                                                  cancelButtonTitle:nil
+                                             destructiveButtonTitle:nil
+                                                  otherButtonTitles:nil];
+                
+                [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+                [_actionSheet setTag:ActionsDialogTagNumber];
+                
+                for (NSString *actionTitle in actionTitles) {
+                    [_actionSheet addButtonWithTitle:actionTitle];
+                }
+                
+                if ([_actionSheet numberOfButtons] > 0) {
+                    [_actionSheet addButtonWithTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"Simple"]];
+                    [_actionSheet setCancelButtonIndex:[actionTitles count]];
+                    [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
+                }
+            } else {
+                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+                [alert show];
+            }
+        }];
+
     }
 }
-
 
 - (void)postCommandForPropertyDialogWithBlock:(void (^)(NSError * error))block {
     if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {

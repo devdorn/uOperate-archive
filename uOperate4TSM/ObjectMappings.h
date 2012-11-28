@@ -28,6 +28,13 @@
 @interface CapabilityMappings : ObjectMappings
 @end
 
+@interface CapabilityPostRequestMappings : ObjectMappings
+@end
+
+@interface CapabilityPostRequestWrapperMappings : ObjectMappings
+@end
+
+
 @interface OperationItemActionLogEntryMappings : ObjectMappings
 @end
 

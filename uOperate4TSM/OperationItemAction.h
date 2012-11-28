@@ -24,6 +24,8 @@
 @property (nonatomic, copy) NSString *executionCommand;
 @property (nonatomic, copy) NSString *customPopUpController;
 
++ (NSMutableArray *)actionTitlesForSelectedItem:(NSArray *)selectedItems andPossibleActions:(NSArray *)actions andCapabilityList:(NSArray *)capabilities;
+
 - (id)initWithName:(NSString *)name title:(NSString *)title operationItems:(NSArray *)operationItems andIdentifier:(NSInteger)indentifier;
 
 - (BOOL)isParameterless;
