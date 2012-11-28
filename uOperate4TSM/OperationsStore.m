@@ -530,7 +530,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     loader.onDidLoadResponse = ^(RKResponse *response) {
         [self.currentRequests removeObjectForKey:newIdentifier];
         
-        XLog(@"response.bodyAsString = %@", response.bodyAsString);
+        //XLog(@"response.bodyAsString = %@", response.bodyAsString);
         
         //            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
         //            XLog(@"getting accesstoken : %@", authToken);
