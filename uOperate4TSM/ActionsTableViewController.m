@@ -42,10 +42,10 @@
             [self resizeView];
         } else {
             UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+            // saidly, we cannot do anything here (like clos), because we are in a UIPopUpController which has no dissmiss (?)
             [alert show];
         }
     }];
 }
-
 
 @end
