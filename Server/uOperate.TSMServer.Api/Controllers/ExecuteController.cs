@@ -11,9 +11,13 @@ namespace uOperate.TSMServer.Api.Controllers {
     public class ExecuteController : AuthorizedApiController {
 
         // POST api/servers/[serverId]/execute
-        public HttpResponseMessage Post(string serverId, [FromBody] ExecutionCommand command) {
-            // do some quick(!) validation and back to client!
-            var result = new Result {};
+        public HttpResponseMessage PostCommand(string serverId, [FromBody] ExecutionCommand command) {
+            var result = new Result {
+                //ResultStatus = new Status {
+                //    Code = ResultStatusCodes.Error,
+                //    Message = "huhuhuhuhuhuuuuuuuu Errrorrrrr!!!!!"
+                //}
+            };
             var commandString = "";
             if (command != null) {
                 commandString = command.Command;

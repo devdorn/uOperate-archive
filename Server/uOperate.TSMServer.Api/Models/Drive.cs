@@ -22,5 +22,10 @@ namespace uOperate.TSMServer.Api.Models {
         public string VolumeName { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
+
+        public Drive() {
+            this.OperationItemType = OperationItemTypes.Drive;
+            this.Title = DriveName;
+        }
     }
 }

@@ -30,5 +30,10 @@ namespace uOperate.TSMServer.Api.Models {
         public bool IsResetDrives { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
+
+        public Library() {
+            this.OperationItemType = OperationItemTypes.Library;
+            this.Title = this.LibraryName;
+        }
     }
 }
