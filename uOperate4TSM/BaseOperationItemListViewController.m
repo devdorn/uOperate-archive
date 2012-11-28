@@ -21,6 +21,7 @@
 #import "ButtonTableViewController.h"
 #import "PopoverBackgroundView.h"
 #import "ActionCommand.h"
+#import "Capability.h"
 
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
@@ -502,16 +503,47 @@
 }
 
 - (void)chooseAction:(id)sender event:(UIEvent*)event {
+    [SVProgressHUD show];
     NSArray *actions = [self operationItemActionsForSelectedOperationItems];
-    NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
-    NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title"];
-
-    for (OperationItemAction *action in actions) {
-        if (!action.isHidden) {
-            [actionTitles addObject:[NSString stringWithFormat:action.title, self.selectedItems.count]];
-        }
+    if (!actions.count) {
+        [self.tableView reloadData];
+        return;
     }
+    
+    // TODO: open Views and load Actions async!!! Don't let the user wait for the dialog!
+    
+    // load capabilities from server
+    [[OperationsStore sharedStore]loadCapabilityIdentifiersForServer:self.currentServer andOperationItems:self.selectedItems withRequestIdentifier:self andBlock:^(id data, NSError *error) {
+        [SVProgressHUD dismiss];
+        if (!error) {
+             NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
+            // filter capabilities
+            for (OperationItemAction *action in actions) {
+                BOOL addAction = NO;
+                if (!action.isHidden) {
+                    // find actionIdentifier
+                    //action.identifier
+                    if ([Common isValidOperationIdentifier:action.identifier
+                                                   forPart:CapabilityPartAction inIdentifiersList:data]) {
+                        addAction = YES;
+                    }
+                }
+                if (addAction) {
+                    [actionTitles addObject:[NSString stringWithFormat:action.title, self.selectedItems.count]];
+                }
+            }
+            [self showActionsWithTitles:actionTitles sender:sender];
+        } else {
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+            [alert show];
+        }
+    }];
+}
 
+
+- (void)showActionsWithTitles:(NSMutableArray *)actionTitles sender:(id)sender{
+    NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title"];
+    
     if (Common.isIPad) {
         ButtonTableViewController *controller = [[ButtonTableViewController alloc] initWithButtonTextList:actionTitles];
         controller.title = title;
@@ -533,22 +565,21 @@
                                           cancelButtonTitle:nil
                                      destructiveButtonTitle:nil
                                           otherButtonTitles:nil];
-
+        
         [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
         [_actionSheet setTag:ActionsDialogTagNumber];
         
         for (NSString *actionTitle in actionTitles) {
-           [_actionSheet addButtonWithTitle:actionTitle];
+            [_actionSheet addButtonWithTitle:actionTitle];
         }
         
         if ([_actionSheet numberOfButtons] > 0) {
             [_actionSheet addButtonWithTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"Simple"]];
-            [_actionSheet setCancelButtonIndex:[actions count]];
+            [_actionSheet setCancelButtonIndex:[actionTitles count]];
             [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
         }
     }
 }
-
 
 - (void)postCommandForPropertyDialogWithBlock:(void (^)(NSError * error))block {
     if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {

@@ -36,6 +36,10 @@
 - (void)loadCapabilityIdentifiersForServer:(Server *)server
                      withRequestIdentifier:(id)requestIdentifier
                                   andBlock:(void (^)(id data, NSError * error))block;
+- (void)loadCapabilityIdentifiersForServer:(Server *)server
+                         andOperationItems:(NSMutableArray *)operationItems
+                     withRequestIdentifier:(id)requestIdentifier
+                                  andBlock:(void (^)(id data, NSError * error))block;
 
 // Command
 - (void)executeCommand:(ActionCommand *)actionCommand

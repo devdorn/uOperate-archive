@@ -115,6 +115,9 @@
                                                   forClass:[Servers class]];
     [objectManager.mappingProvider setSerializationMapping:[ActionCommandMappings.RKObjectMapping inverseMapping]
                                                   forClass:[ActionCommand class]];
+    [objectManager.mappingProvider setSerializationMapping:[CapabilityPostRequestWrapperMappings.RKObjectMapping inverseMapping]
+                                                  forClass:[CapabilityPostRequestWrapper class]];
+    
     
     [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
     [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
@@ -259,6 +262,34 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                          usingBlock:block];
 }
 
+
+- (void)loadCapabilityIdentifiersForServer:(Server *)server
+                     andOperationItems:(NSMutableArray *)operationItems
+                     withRequestIdentifier:(id)requestIdentifier
+                                  andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        NSMutableArray *data = [[NSMutableArray alloc]init];
+        [data addObject:[[Capability alloc] initWithIdentifier:10101]];
+        [data addObject:[[Capability alloc] initWithIdentifier:10201]];
+        block(data, nil);
+        return;
+    }
+    
+    CapabilityPostRequestWrapper *wrapper = [[CapabilityPostRequestWrapper alloc] init];
+    for (OperationItem *item in operationItems) {
+        CapabilityPostRequest *req = [[CapabilityPostRequest alloc] initWithTitle:item.title andType:item.operationItemType];
+        [wrapper.list addObject:req];
+    }
+    
+    RKObjectRouter *router = self.objectManager.router;
+    
+    // Define a default resource path for HTTPPost to service
+    [router routeClass:[CapabilityPostRequestWrapper class]
+        toResourcePath:[self ressourcePathForServer:server withPath:@"capabilities"] forMethod:RKRequestMethodPOST];
+    
+    [self postObject:wrapper withServer:nil requestIdentifier:requestIdentifier  usingBlock:block];
+}
 
 #pragma mark - Processes
 - (void)loadCurrentProcessesForServer:(Server *)server

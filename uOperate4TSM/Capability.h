@@ -6,6 +6,13 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 #import <Foundation/Foundation.h>
+#import "OperationItem.h"
+
+typedef enum {
+    CapabilityPartAction = 0,
+    CapabilityPartMenuItem = 1,
+    CapabilityPartMenuGroup = 2
+}CapabilityPart;
 
 @interface Capability : NSObject
 
@@ -13,4 +20,16 @@
 
 - (id)initWithIdentifier:(int)identifier;
 
+@end
+
+
+@interface CapabilityPostRequestWrapper : NSObject
+@property (nonatomic, strong) NSMutableArray *list;
+@end
+
+@interface CapabilityPostRequest : NSObject
+@property (nonatomic, copy) NSString *title;
+@property (nonatomic) OperationItemType operationItemType;
+
+- (id)initWithTitle:(NSString *)title andType:(OperationItemType) type;
 @end

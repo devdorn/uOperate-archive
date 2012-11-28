@@ -8,6 +8,7 @@
 
 #import "Common.h"
 #import <QuartzCore/QuartzCore.h>
+#import "Capability.h"
 
 @implementation Common
 
@@ -444,6 +445,30 @@
     }
     return result;
 }
+
+
++ (BOOL)isValidOperationIdentifier:(int)operationIdentifier forPart:(int)part
+                 inIdentifiersList:(NSMutableArray *)capabilityIdentifiers {
+    // get part of identifier
+    int identifierPart = [Common getPart:part fromOperationIdentifier:operationIdentifier];
+    if (identifierPart < 0) {
+        return NO;
+    }
+    
+    // find part in capabilityIdentifiers
+    NSUInteger idx = [capabilityIdentifiers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+        if ([obj isKindOfClass:[Capability class]]) {
+            int compareIdentifierPart = [Common getPart:part fromOperationIdentifier: ((Capability *)obj).identifier];
+            if (compareIdentifierPart == identifierPart) {
+                *stop = YES;
+                return YES;
+            }
+        }
+        return NO;
+    }];
+    return (idx < capabilityIdentifiers.count);
+}
+
 
 + (CGFloat)degreesToRadians:(CGFloat) degrees{
     return degrees * M_PI / 180;

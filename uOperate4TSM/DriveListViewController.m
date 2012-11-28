@@ -54,11 +54,9 @@
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
-//    if (!self.currentActions) {
-        self.currentActions = [[NSArray alloc] init];
-        self.currentActions = [Drive operationItemActionsForOperationItems:[self selectedItems] 
-                                                     andVersion:[[self currentServer] version]];
-//    }
+    self.currentActions = [[NSArray alloc] init];
+    self.currentActions = [Drive operationItemActionsForOperationItems:[self selectedItems] 
+                                                 andVersion:[[self currentServer] version]];
     return self.currentActions;
 } 
 
@@ -131,8 +129,6 @@
     // Update status bar
     [self updateStatusBarItemStatistic];
 
-    // TODO: Async!
-    self.currentActions = nil;
     self.currentActions = [self operationItemActionsForSelectedOperationItems];
     [self enableActionButton:([self.currentActions count] > 0)];
 }
