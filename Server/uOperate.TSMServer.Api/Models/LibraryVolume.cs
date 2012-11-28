@@ -15,5 +15,12 @@ namespace uOperate.TSMServer.Api.Models {
         public int CleaningsLeft { get; set; }
         public string DevType { get; set; }
         public string MediaType { get; set; }
+
+        public LibraryVolume() {
+            this.OperationItemType = OperationItemTypes.LibraryVolume;
+            this.Title = this.VolumeName;
+        }
+
+    
     }
 }

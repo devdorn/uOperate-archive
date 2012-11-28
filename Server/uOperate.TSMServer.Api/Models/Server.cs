@@ -13,10 +13,10 @@ namespace uOperate.TSMServer.Api.Models {
 
     public class Servers {
         [JsonProperty("servers")]
-        public IEnumerable<Server> ServerList;
+        public IEnumerable<Server> List;
 
         public Servers() {
-            this.ServerList = new List<Server>();
+            this.List = new List<Server>();
         }
     }
 }

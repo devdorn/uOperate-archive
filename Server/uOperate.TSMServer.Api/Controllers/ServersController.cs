@@ -52,7 +52,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             //}
            
             var newdata = new {
-                Servers = DemoData.UpdateServers(servers.ServerList)
+                Servers = DemoData.UpdateServers(servers.List)
             };
             var result = new Result {
                 Data = newdata
