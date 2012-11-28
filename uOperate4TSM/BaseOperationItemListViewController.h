@@ -49,6 +49,8 @@
 - (void)enableSortButton:(BOOL)enable;
 - (void)enableAllButtons:(BOOL)enable;
 
+- (void)postCommandForPropertyDialogWithBlock:(void (^)(NSError * error))block;
+
 - (void)setToolbarMessage:(NSString *)message;
 - (NSArray *)operationItemActionsForSelectedOperationItems;
 - (void)refreshData:(id)sender;

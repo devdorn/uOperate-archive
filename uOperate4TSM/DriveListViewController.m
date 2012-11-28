@@ -83,22 +83,6 @@
     return YES;
 }
 
-- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
-//    XLog();
-    // values are set, in this method we have to call the real process
-    
-    if (operationItemAction) {
-        // DO something
-        [operationItemAction saveChoosenParameterValuesAsUserDefault];
-//        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
-    } else {
-//        XLog(@"Cancel");
-    }
-    
-    [self dismissModalViewControllerAnimated:YES];
-}
-
-
 #pragma mark - TableView
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

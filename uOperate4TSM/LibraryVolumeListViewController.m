@@ -173,17 +173,20 @@
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    // base class usually calls the HUD, but in this case, we ant to do it.
+    // base class usually calls the HUD and sets status, but in this case, we want to do it.
     [SVProgressHUD dismiss];
+    self.loading = NO;
     
     NSDictionary *filterDict = (_allData) ? nil : [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
 
     // only load data, if the filter dictionary contains values or we explicit request all data
     if (_allData || filterDict.count) {
+            self.loading = YES;
            [[OperationsStore sharedStore] loadLibraryVolumesForLibrary:self.currentLibrary
                                                             withFilter:filterDict
                                                      requestIdentifier:self
                                                               andBlock:^(id data, NSError *error) {
+            self.loading = NO;
             if (!error) {
                 [self preselectItems:data  withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
 
@@ -201,7 +204,8 @@
              }
          }];
     } else {
-      // just update the table and statistic
+        // just update the table and statistic
+        self.sourceItems = nil;
         [self.tableView reloadData];
         [self updateStatusBarItemStatistic];
     }
@@ -327,11 +331,11 @@
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
                        doneFiltering:(BOOL)done {
     if (done) {
+        _allData = NO;
         // save filter
         [self saveListFilterPropertiesAsUserDefault];
         // deselect all
         [self deselectAll:nil];
-        _allData = NO;
     }
     [self dismissModalViewControllerAnimated:YES];
 }
