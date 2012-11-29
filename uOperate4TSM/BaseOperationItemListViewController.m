@@ -516,18 +516,26 @@
     NSString *title = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.ActionSheet.title"];
     
     if (Common.isIPad) {
-        ActionsTableViewController *controller = [[ActionsTableViewController alloc] initWithTitle:title currentServer:self.currentServer currentSelectedItems:self.selectedItems andOperationItemActionsForSelectedOperationItems:actions];
-        controller.onDidClickedButton = ^(ButtonTableViewController *buttonController, NSInteger buttonIndex) {
+        ActionsTableViewController *actionsController = [[ActionsTableViewController alloc] initWithTitle:title currentServer:self.currentServer currentSelectedItems:self.selectedItems andOperationItemActionsForSelectedOperationItems:actions];
+        actionsController.onDidClickedButton = ^(ButtonTableViewController *buttonController, NSInteger buttonIndex) {
             [self handleActionWithIndex:buttonIndex];
         };
-        controller.onDidResized = ^(ButtonTableViewController *buttonController, CGRect frame) {
+        actionsController.onDidResized = ^(ButtonTableViewController *buttonController, CGRect frame) {
             if (self.infoPopover && self.infoPopover.popoverVisible) {
                 [[self infoPopover] setPopoverContentSize:CGSizeMake(MAX(self.infoPopover.popoverContentSize.width, frame.size.width),frame.size.height)];
             }
         };
-
+        actionsController.onError = ^(ButtonTableViewController *buttonController, NSError *error) {
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                if (self.infoPopover && self.infoPopover.popoverVisible) {
+                    [self.infoPopover dismissPopoverAnimated:NO];
+                }
+            }];
+            [alert show];
+        };
+        
         _shouldClosePopoverOnInterfaceRotation = YES;
-         [self presentPopoverControllerWithViewController:controller sender:sender];
+         [self presentPopoverControllerWithViewController:actionsController sender:sender];
     } else {
         // load capabilities from server
         [SVProgressHUD show];

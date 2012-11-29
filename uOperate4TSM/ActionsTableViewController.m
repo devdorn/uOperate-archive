@@ -31,9 +31,8 @@
     return self;
 }
 
--(void)refreshData {
-    // load capabilities from server
-        [[OperationsStore sharedStore]loadCapabilityIdentifiersForServer:self.currentServer andOperationItems:self.currentSelectedItems withRequestIdentifier:self andBlock:^(id data, NSError *error) {
+- (void)refreshData {
+    [[OperationsStore sharedStore]loadCapabilityIdentifiersForServer:self.currentServer andOperationItems:self.currentSelectedItems withRequestIdentifier:self andBlock:^(id data, NSError *error) {
         self.title = _backupTitle;
         if (!error) {
             self.buttonTextList = [OperationItemAction
@@ -41,9 +40,9 @@
             [self.tableView reloadData];
             [self resizeView];
         } else {
-            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
-            // saidly, we cannot do anything here (like clos), because we are in a UIPopUpController which has no dissmiss (?)
-            [alert show];
+            if (self.onError) {
+                self.onError(self, error);
+            }
         }
     }];
 }

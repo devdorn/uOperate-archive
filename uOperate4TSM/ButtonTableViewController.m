@@ -9,7 +9,8 @@
 #import "ButtonTableViewController.h"
 #import "UIView+Positioning.h"
 
-#define MAGIC_MARGIN 37.0f
+#define MARGIN_HEIGHT 37.0f
+#define WIDTH 300.0f
 
 @implementation ButtonTableViewController
 
@@ -24,6 +25,7 @@
 - (id)initWithButtonTextList:(NSArray *)buttonTextList {
     self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
+        self.width = WIDTH;
         self.buttonTextList = buttonTextList;
         self.tableView.bounces = NO;
         self.tableView.rowHeight = self.cellHeight;
@@ -36,8 +38,8 @@
 }
 
 - (void)resizeView {
-    CGFloat height = (self.buttonTextList.count * self.cellHeight) + MAGIC_MARGIN;
-    self.view.frame = CGRectMake(0, 0, 300.0f, MAX(height, self.cellHeight));
+    CGFloat height = (self.buttonTextList.count * self.cellHeight) + MARGIN_HEIGHT;
+    self.view.frame = CGRectMake(0, 0, self.width, MAX(height, self.cellHeight));
     if (self.onDidResized) {
         self.onDidResized (self, self.view.frame);
     }
@@ -45,6 +47,11 @@
 
 - (CGFloat)cellHeight {
     return 50.0f;
+}
+
+- (void)setWidth:(CGFloat)width {
+    _width = width;
+    [self resizeView];
 }
 
 #pragma mark - Table view data source
@@ -62,7 +69,6 @@
     
     NSInteger row = [path row];
 
-    // and a nice block call
     if (self.onDidClickedButton) {
         self.onDidClickedButton (self, row);
     }
