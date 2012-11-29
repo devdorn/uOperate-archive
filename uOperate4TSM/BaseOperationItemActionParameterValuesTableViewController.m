@@ -18,7 +18,7 @@
 - (NSMutableArray *)operationItemActionParameterValuesForList:(NSArray *)list {
     NSMutableArray *result = [[NSMutableArray alloc] init];
     
-    for (id<BaseUOperateModel> item in list) {
+    for (BaseUOperateModel *item in list) {
         OperationItemActionParameterValue *value = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:[item title] andOperationItemActionParameter:self.operationItemActionParameter];
         
         [result addObject:value];

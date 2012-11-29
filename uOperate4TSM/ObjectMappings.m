@@ -29,7 +29,6 @@
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[RequestResultStatus class]];
     [mapping mapAttributes:@"code", @"message", nil];
     
-    //    [mapping mapKeyPath:@"code" toAttribute:@"code"];
     //    [mapping mapKeyPath:@"message" toAttribute:@"message"];
     return mapping;
 }
@@ -42,7 +41,8 @@
 
 + (RKObjectMapping *)RKObjectMapping {
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Server class]];
-    [mapping mapAttributes:@"serverName", @"hostName", @"roles", @"status", @"version", nil];
+    [mapping mapAttributes:@"itemId", @"serverName", @"hostName", @"roles", @"status", @"version", nil];
+    
     return mapping;
 }
 
@@ -92,7 +92,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[CapabilityPostRequest class]];
-    [mapping mapAttributes:@"title", @"operationItemType", nil];
+    [mapping mapAttributes:@"itemId", @"operationItemType", nil];
     return mapping;
 }
 
@@ -128,7 +128,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Library class]];
-    [mapping mapAttributes:@"libraryName", @"libraryType", @"acsId", @"privateCategory", @"scratchCategory", @"wormscratchCat", @"externalMgr", @"shared", @"lanFree", @"obeyMountRetention", @"primaryLibMgr",  @"librarySerial", @"autolabel", @"relabelScratch", @"resetDrives", @"lastUpdateBy", @"lastUpdate", @"runningProcesses", nil];
+    [mapping mapAttributes:@"itemId", @"libraryName", @"libraryType", @"acsId", @"privateCategory", @"scratchCategory", @"wormscratchCat", @"externalMgr", @"shared", @"lanFree", @"obeyMountRetention", @"primaryLibMgr",  @"librarySerial", @"autolabel", @"relabelScratch", @"resetDrives", @"lastUpdateBy", @"lastUpdate", @"runningProcesses", nil];
     // we always get camelCase from service!
     [mapping mapKeyPath:@"wWNNumber" toAttribute:@"WWNNumber"];
     return mapping;
@@ -142,7 +142,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[LibraryVolume class]];
-    [mapping mapAttributes:@"libraryName", @"volumeName", @"status", @"owner", @"lastUse", @"homeElement", @"cleaningsLeft", @"devType",@"mediaType", @"runningProcesses", nil];
+    [mapping mapAttributes:@"itemId", @"libraryName", @"volumeName", @"status", @"owner", @"lastUse", @"homeElement", @"cleaningsLeft", @"devType",@"mediaType", @"runningProcesses", nil];
     return mapping;
 }
 
@@ -155,9 +155,8 @@
 + (RKObjectMapping *)RKObjectMapping {
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Drive class]];
     [mapping mapAttributes:
-     @"libraryName", @"driveName", @"deviceType", @"online", @"readFormats", @"writeFormats", @"elementId", @"acsDriveId", @"driveSerial", @"driveState", @"allocatedTo", @"lastUpdateBy", @"lastUpdate", @"cleaningFrequency", @"volumeName", @"runningProcesses", nil];
+     @"itemId", @"libraryName", @"driveName", @"deviceType", @"online", @"readFormats", @"writeFormats", @"elementId", @"acsDriveId", @"driveSerial", @"driveState", @"allocatedTo", @"lastUpdateBy", @"lastUpdate", @"cleaningFrequency", @"volumeName", @"runningProcesses", nil];
     return mapping;
 }
-
 @end
 

@@ -15,12 +15,9 @@
     return OperationItemTypeLibraryVolume;
 }
 
-- (NSString *)title {
-    return [self volumeName];
-}
-
-- (void)setTitel:(NSString *)titel {
-    [self setVolumeName:titel];
+- (void)setVolumeName:(NSString *)volumeName {
+    _volumeName = volumeName;
+    self.title = volumeName;
 }
 
 - (NSArray *)labelValueListFromObject {
@@ -73,18 +70,6 @@
         [result addObject:baseDescriptor];
     }
     
-    return result;
-}
-
-#pragma mark -
-- (BOOL)isEqual:(id)object {
-    if (![object isKindOfClass:[LibraryVolume class]]) {
-        return NO;
-    }
-    
-    LibraryVolume *item = object;
-    
-    BOOL result = [self.volumeName isEqualToString:item.volumeName];
     return result;
 }
 

@@ -19,6 +19,11 @@
     return self;
 }
 
+-(void)setServerName:(NSString *)serverName {
+    _serverName = serverName;
+    self.title = serverName;
+}
+
 + (NSString *)serverRoleToString:(ServerRole)serverRole {
     NSString *result = nil;
     
@@ -42,13 +47,6 @@
     return result;
 }
 
-- (NSString *)title {
-    if (!_title) {
-        return self.serverName;
-    }
-    
-    return _title;
-}
 
 - (void)setVersion:(NSString *)version {
     _version = [SoftwareVersionRange adjustVersionString:version];
@@ -66,20 +64,9 @@
         [copy setStatus:self.status];
         [copy setVersion:self.version];
         [copy setTitle:self.title];
+        [copy setItemId:self.itemId];
     }
     return copy;
 }
 
-#pragma mark -
-
-- (BOOL)isEqual:(id)object {
-    if (![object isKindOfClass:[Server class]]) {
-        return NO;
-    }
-    
-    Server *server = object;
-    
-    BOOL result = [self.serverName isEqualToString:server.serverName];
-    return result;
-}
 @end
