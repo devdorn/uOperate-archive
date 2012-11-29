@@ -9,22 +9,17 @@ using System.Web;
 using uOperate.TSMServer.Api.Common.Services;
 
 namespace uOperate.TSMServer.Api.Handlers {
-
-    /*
-        TODO: handle header:
-     *  User-Agent = uOperate/1.0 
-        X-uOperate-AccessToken = 11/29/12, 1:46 PM 
-        X-uOperate-AppVersion = 1.0 
-        X-uOperate-SystemVersion = 6.0 
-    */
-
-    public class RequestMessageHandler : DelegatingHandler {
+    public class RequestLogingMessageHandler : DelegatingHandler {
 
         protected async override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, System.Threading.CancellationToken cancellationToken) {
-            LogRequest(request);
-            var response = await base.SendAsync(request, cancellationToken);
-            LogResponse(response);
-            return response;
+            if (WebApiApplication.Log.IsDebugEnabled) {
+                LogRequest(request);
+                var response = await base.SendAsync(request, cancellationToken);
+                LogResponse(response);
+                return response;
+            }
+
+            return await base.SendAsync(request, cancellationToken);
         }
 
         private void LogRequest(HttpRequestMessage request) {
