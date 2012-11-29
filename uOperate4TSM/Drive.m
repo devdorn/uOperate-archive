@@ -12,16 +12,13 @@
 
 @implementation Drive
 
+- (void)setDriveName:(NSString *)driveName {
+    _driveName = driveName;
+    self.title = driveName;
+}
+
 - (OperationItemType)operationItemType {
     return OperationItemTypeDrive;
-}
-
-- (NSString *)title {
-    return [self driveName];
-}
-
-- (void)setTitel:(NSString *)titel {
-    [self setDriveName:titel];
 }
 
 - (NSArray *)labelValueListFromObject {
@@ -101,18 +98,6 @@
 
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
-    return result;
-}
-
-#pragma mark -
-- (BOOL)isEqual:(id)object {
-    if (![object isKindOfClass:[Drive class]]) {
-        return NO;
-    }
-    
-    Drive *item = object;
-    
-    BOOL result = [self.driveName isEqualToString:item.driveName];
     return result;
 }
 

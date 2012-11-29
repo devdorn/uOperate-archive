@@ -8,9 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-@protocol BaseUOperateModel <NSObject>
-
-@required
+@interface BaseUOperateModel : NSObject
 @property (nonatomic, copy) NSString *title;
-
+@property (nonatomic, strong) id itemId;
 @end

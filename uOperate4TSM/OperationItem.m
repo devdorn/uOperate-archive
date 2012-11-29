@@ -10,9 +10,6 @@
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationItemDetail."
 
 @implementation OperationItem
-@synthesize title = _title;
-@synthesize server = _server;
-@synthesize runningProcesses = _runningProcesses;
 
 + (NSArray *)entitySortColumnTitles {
     [NSException raise:@"Unimplemented"
@@ -51,7 +48,7 @@
     
     OperationItem *operationItem = object;
     
-    BOOL result = [self.title isEqualToString:operationItem.title];
+    BOOL result = [self.itemId isEqualToString:operationItem.itemId];
     return result;
 }
 

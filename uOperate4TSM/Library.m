@@ -21,6 +21,11 @@
     return OperationItemTypeLibrary;
 }
 
+- (void)setLibraryName:(NSString *)libraryName {
+    _libraryName = libraryName;
+    self.title = libraryName;
+}
+
 - (NSString *)title {
     return [self libraryName];
 }
@@ -187,19 +192,6 @@
     
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
-    return result;
-}
-
-
-#pragma mark -
-- (BOOL)isEqual:(id)object {
-    if (![object isKindOfClass:[Library class]]) {
-        return NO;
-    }
-    
-    Library *item = object;
-    
-    BOOL result = [self.libraryName isEqualToString:item.libraryName];
     return result;
 }
 

@@ -18,9 +18,10 @@ typedef enum OperationItemType{
     OperationItemTypeLibraryVolume
 }OperationItemType;
 
-@protocol OperationItem <NSObject, BaseUOperateModel>
+@interface OperationItem : BaseUOperateModel
 
 @property (nonatomic, weak) Server *server;
+@property (nonatomic, strong) id itemId;
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, getter = hasRunningProcesses) BOOL runningProcesses;
 
@@ -31,7 +32,4 @@ typedef enum OperationItemType{
 - (NSArray *)labelValueListFromObject;
 - (OperationItemType)operationItemType;
 
-@end
-
-@interface OperationItem : NSObject<OperationItem>
 @end

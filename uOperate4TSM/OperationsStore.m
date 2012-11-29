@@ -7,7 +7,6 @@
 //
 
 #import "OperationsStore.h"
-#import "BaseUOperateModel.h"
 #import "RequestResultStatus.h"
 #import "Server.h"
 #import "Servers.h"
@@ -277,7 +276,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     
     CapabilityPostRequestWrapper *wrapper = [[CapabilityPostRequestWrapper alloc] init];
     for (OperationItem *item in operationItems) {
-        CapabilityPostRequest *req = [[CapabilityPostRequest alloc] initWithTitle:item.title andType:item.operationItemType];
+        CapabilityPostRequest *req = [[CapabilityPostRequest alloc] initWithItemIdentifier:item.itemId andType:item.operationItemType];
         [wrapper.list addObject:req];
     }
     
@@ -303,7 +302,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }
     
     NSString *requestPath = @"processes";
-    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"filter",operationItem.title, nil];
+    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"filter", operationItem.itemId, nil];
     requestPath = [requestPath stringByAppendingQueryParameters:filter];
 
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
