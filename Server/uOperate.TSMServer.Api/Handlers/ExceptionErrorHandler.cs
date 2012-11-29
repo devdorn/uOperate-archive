@@ -17,12 +17,12 @@ namespace uOperate.TSMServer.Api.Handlers {
             if (response.StatusCode != HttpStatusCode.OK) {
 
                 var info = BuildLogEntry(request);
-                var content = await response.Content.ReadAsAsync(typeof(ErrorMessage));
+                var content = response.Content.ReadAsStringAsync().Result;
                 var exception = new ApplicationException(string.Format("{0} Message= '{1}'", info, content));
                 LogError(exception);
 
                 Result result = new Result(ResultStatusCodes.Error, Resource.Error_Unexpected);
-                response = request.CreateResponse(HttpStatusCode.OK, result);
+                response = request.CreateResponse(response.StatusCode, result);
             }
             return response;
         }

@@ -16,12 +16,13 @@ namespace uOperate.TSMServer.Api {
     public static class WebApiConfig {
         public static void Register(HttpConfiguration config) {
 
+            // logs request and response if log4net is debug enabled
+            config.MessageHandlers.Add(new RequestLogingMessageHandler());
+            // handles session dependend data (like header values,...)
+            config.MessageHandlers.Add(new SessionMessageHandler());
             // logs "global" exceptions
             config.MessageHandlers.Add(new ExceptionErrorHandler());
-#if DEBUG
-            config.MessageHandlers.Add(new RequestMessageHandler());
-#endif
-            
+
             // logs Action dependend exceptions
             config.Filters.Add(new ServiceResultExceptionFilter());
             
