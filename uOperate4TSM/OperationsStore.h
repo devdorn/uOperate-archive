@@ -24,7 +24,7 @@
 - (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier;
 
 // Servers
-+ (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource;
++ (Server *)serverWithId:(NSString *)itemId fromDataSource:(NSArray *)dataSource;
 - (Servers *)loadLocalServers;
 - (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList;
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList;

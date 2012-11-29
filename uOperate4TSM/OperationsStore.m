@@ -169,20 +169,21 @@
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
                                objectForKey:klocalServerList];
     
-    NSMutableArray *serverNames;
+    NSMutableArray *serverIds;
     if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
         id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
         if ([unarchived isKindOfClass:[NSMutableArray class]]) {
-            serverNames = (NSMutableArray *) unarchived;
+            serverIds = (NSMutableArray *) unarchived;
         }
     }
     
     Servers *servers = [[Servers alloc] init];
     
     // construct "empty" servers to get the latest Data from the service
-    if (serverNames) {
-        for (NSString *serverName in serverNames) {
-            Server *server = [[Server alloc] initWithServerName:serverName];
+    if (serverIds) {
+        for (NSString *serverId in serverIds) {
+            Server *server = [[Server alloc] initWithServerId:serverId];
+            server.serverName = serverId;
             [servers.list addObject:server];
         }
     }
@@ -190,10 +191,10 @@
     return servers;
 }
 
-+ (Server *)serverWithName:(NSString *)serverName fromDataSource:(NSArray *)dataSource{
++ (Server *)serverWithId:(NSString *)itemId fromDataSource:(NSArray *)dataSource{
     
     for (Server *server in dataSource) {
-        if ([[server serverName] isEqualToString:serverName]) {
+        if ([[server itemId] isEqualToString:itemId]) {
             return server;
         }
     }
@@ -202,13 +203,13 @@
 
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {
     // only save server names! We don't want to save status or anything else
-    NSMutableArray *serverNames = [[NSMutableArray alloc] init];
+    NSMutableArray *serverIds = [[NSMutableArray alloc] init];
     
     for (Server *server in serverList) {
-        [serverNames addObject:server.serverName];
+        [serverIds addObject:server.itemId];
     }
     
-    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:serverNames];
+    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:serverIds];
     [[SettingsStoreUserDefaults sharedStore]
      setObject:myEncodedObject forKey:klocalServerList];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
@@ -465,7 +466,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 }
 
 - (NSString *)ressourcePathForServer:(Server *)server withPath:(NSString *)path {
-    NSString *result = [serversRessourcePath stringByAppendingFormat:@"/%@/%@", server.serverName, path];
+    NSString *result = [serversRessourcePath stringByAppendingFormat:@"/%@/%@", server.itemId, path];
     return result;
 }
 
@@ -688,31 +689,31 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
                                objectForKey:klocalServerList];
 
-    NSMutableArray *serverNames;
+    NSMutableArray *serverIds;
     if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
         id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
         if ([unarchived isKindOfClass:[NSMutableArray class]]) {
-            serverNames = (NSMutableArray *) unarchived;
+            serverIds = (NSMutableArray *) unarchived;
         }
     }
     
-    if (serverNames) {
+    if (serverIds) {
         // we have to get the real data from our server for these serverNames
-        result = [self fetchServerListForServerNames:serverNames];
+        result = [self fetchServerListForServerIds:serverIds];
     }
 
     return result;
 }
 
-- (NSMutableArray *)fetchServerListForServerNames:(NSMutableArray *)serverNames {
+- (NSMutableArray *)fetchServerListForServerIds:(NSMutableArray *)serverIds {
     // DUMMY, at this point we must call our data server!
     NSMutableArray *serverList = [self fetchDummyServerData];
     NSMutableArray *result = [[NSMutableArray alloc] init];
 
-    // we have to go with servernames here, because we need the same order as before
-    for (NSString *serverName in serverNames) {
+    // we have to go with serverIds here, because we need the same order as before
+    for (NSString *serverId in serverIds) {
         for (Server *server in serverList) {
-            if ([server.serverName isEqualToString:serverName]) {
+            if ([server.itemId isEqualToString:serverId]) {
                 [result addObject:server];
             }
         }
