@@ -18,12 +18,6 @@
 
 // Session should be started from LoginDialog, so we need some kind of callback
 
-- (void)commonInit {
-    // dummy
-    self.currentUser = [[User alloc] init];
-    self.currentUser.username = @"urwer.h";
-}
-
 #pragma mark - Singelton
 + (Session *)sharedSession {
     static Session *sharedSession;
@@ -43,6 +37,54 @@
 // we don't want to generate multiple copies of the singleton.
 - (id)copyWithZone:(NSZone *)zone {
     return self;
+}
+
+- (void)commonInit {
+    // dummy
+    self.currentUser = [[User alloc] init];
+    self.currentUser.username = @"urwer.h";
+    self.accessToken = [Common convertToString:[NSDate date]];
+}
+
+- (NSString *)currentLanguageLocale {
+    NSString * language = [[NSLocale preferredLanguages] objectAtIndex:0];
+    XLog(@"Language = %@", language);
+    return language;
+}
+
+- (NSString *)appVersion {
+    NSDictionary *infoDictionary = [[NSBundle mainBundle] infoDictionary];
+    NSString *majorVersion = [infoDictionary objectForKey:@"CFBundleShortVersionString"];
+//    NSString *minorVersion = [infoDictionary objectForKey:@"CFBundleVersion"];
+    XLog(@"Version = %@", majorVersion);
+    return majorVersion;
+}
+
+- (NSString *)systemVersion {
+    NSString *version = [[UIDevice currentDevice] systemVersion];
+    XLog(@"Version = %@", version);
+    return version;
+}
+
+- (NSString *)userAgent{
+    NSDictionary *infoDictionary = [[NSBundle mainBundle] infoDictionary];
+    NSString *majorVersion = [infoDictionary objectForKey:@"CFBundleShortVersionString"];
+    NSString *appName = [infoDictionary objectForKey:@"CFBundleDisplayName"];
+    NSString * userAgent = [NSString stringWithFormat:@"%@/%@", appName, majorVersion];
+    XLog(@"User-Agent = %@", userAgent);
+    return userAgent;
+}
+
+- (NSDictionary *)httpHeaders{
+    NSDictionary *headers =
+    [[NSDictionary alloc] initWithObjectsAndKeys:
+     self.currentLanguageLocale, @"Accept-Language",
+     self.userAgent, @"User-Agent",
+     self.accessToken,@"X-uOperate-AccessToken",
+     self.appVersion, @"X-uOperate-AppVersion",
+     self.systemVersion, @"X-uOperate-SystemVersion",
+     nil];
+    return  headers;
 }
 
 @end

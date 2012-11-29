@@ -21,12 +21,11 @@
 #import "ListFilterProperty.h"
 #import "OperationItemActionLogEntry.h"
 #import "ActionCommand.h"
-
+#import "Session.h"
 #import <RestKit/RestKit.h>
 
 #define klocalServerList @"LocalServerList"
 
-#define kAccessTokenHeader @"X-uOperate-AccessToken"
 #define kAccessToken @"AccessToken"
 #define serversRessourcePath @"/servers"
 
@@ -502,6 +501,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [self.currentRequests setObject:loader forKey:newIdentifier];
     }
     
+    loader.additionalHTTPHeaders = [[Session sharedSession] httpHeaders];
     loader.customAuthChallengeHandling = YES;
     //        loader.disableCertificateValidation = YES;
     

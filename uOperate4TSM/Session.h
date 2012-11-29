@@ -11,8 +11,12 @@
 
 @interface Session : NSObject
 
-@property (nonatomic, strong) id sessionToken;
+@property (nonatomic, strong) id accessToken;
 @property (nonatomic, strong) User *currentUser;
+@property (nonatomic, readonly) NSString *currentLanguageLocale;
+@property (nonatomic, readonly) NSString *appVersion;
+@property (nonatomic, readonly) NSString *systemVersion;
+@property (nonatomic, readonly) NSDictionary *httpHeaders;
 
 + (Session *)sharedSession;
 
