@@ -38,7 +38,7 @@ namespace uOperate.TSMServer.Api.Handlers {
             WebApiApplication.Log.Debug("Response Headers");
             LogHeaders(response.Headers);
             var responseContent = response.Content.ReadAsStringAsync().Result;
-            WebApiApplication.Log.Debug(string.Format("Request Content = {0}", responseContent));
+            WebApiApplication.Log.Debug(string.Format("Response Content = {0}", responseContent));
         }
 
         private void LogHeaders(HttpHeaders headers) {

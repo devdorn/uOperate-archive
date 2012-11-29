@@ -33,7 +33,6 @@ namespace uOperate.TSMServer.Api.Models {
 
         public Library() {
             this.OperationItemType = OperationItemTypes.Library;
-            this.Title = this.LibraryName;
         }
     }
 }

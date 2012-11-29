@@ -38,6 +38,8 @@ namespace uOperate.TSMServer.Api.Models {
                     server.Status = ServerStatus.Error;
                 }
 
+                server.Id = server.ServerName;
+
                 servers.Add(server);
             }
             return servers;
@@ -74,6 +76,8 @@ namespace uOperate.TSMServer.Api.Models {
 
                 d.HasRunningProcesses = 
                     (processes.FirstOrDefault(p => p.OperationItemId == d.DriveName) != null);
+
+                d.Id = d.DriveName;
 
                 drives.Add(d);
             }
@@ -137,6 +141,7 @@ namespace uOperate.TSMServer.Api.Models {
                 l.HasRunningProcesses =
                    (processes.FirstOrDefault(p => p.OperationItemId == l.LibraryName) != null);
 
+                l.Id = l.LibraryName;
 
                 libraries.Add(l);
             }
@@ -169,6 +174,8 @@ namespace uOperate.TSMServer.Api.Models {
                 } else {
                     lv.Status = "scratch";
                 }
+
+                lv.Id = lv.VolumeName;
 
                 libraryVolumes.Add(lv);
             }

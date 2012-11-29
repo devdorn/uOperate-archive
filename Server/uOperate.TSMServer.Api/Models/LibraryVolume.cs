@@ -18,9 +18,6 @@ namespace uOperate.TSMServer.Api.Models {
 
         public LibraryVolume() {
             this.OperationItemType = OperationItemTypes.LibraryVolume;
-            this.Title = this.VolumeName;
         }
-
-    
     }
 }
