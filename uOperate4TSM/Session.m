@@ -66,6 +66,10 @@
     return version;
 }
 
+- (NSString *)clientIdentifier {
+    return @"TBD!";
+}
+
 - (NSString *)userAgent{
     NSDictionary *infoDictionary = [[NSBundle mainBundle] infoDictionary];
     NSString *majorVersion = [infoDictionary objectForKey:@"CFBundleShortVersionString"];
@@ -83,6 +87,7 @@
      self.accessToken,@"X-uOperate-AccessToken",
      self.appVersion, @"X-uOperate-AppVersion",
      self.systemVersion, @"X-uOperate-SystemVersion",
+     self.clientIdentifier, @"X-uOperate-ClientIdentifier",
      nil];
     return  headers;
 }

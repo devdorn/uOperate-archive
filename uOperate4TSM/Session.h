@@ -16,6 +16,7 @@
 @property (nonatomic, readonly) NSString *currentLanguageLocale;
 @property (nonatomic, readonly) NSString *appVersion;
 @property (nonatomic, readonly) NSString *systemVersion;
+@property (nonatomic, readonly) NSString *clientIdentifier;
 @property (nonatomic, readonly) NSDictionary *httpHeaders;
 
 + (Session *)sharedSession;
