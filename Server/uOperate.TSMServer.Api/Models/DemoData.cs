@@ -194,10 +194,14 @@ namespace uOperate.TSMServer.Api.Models {
             var rand = new Random();
             foreach (var server in servers) {
                 counter = rand.Next(3);
-                var updatedServer = serverListComplete.FirstOrDefault(s => s.ServerName.Equals(server.ServerName, StringComparison.CurrentCultureIgnoreCase));
-                updatedServer.Status = (ServerStatus)Enum.Parse(typeof(ServerStatus), counter.ToString());
-                
-                 serverListUpdated.Add(updatedServer);                    
+                //if (string.IsNullOrWhiteSpace(server.Id)) {
+                //    server.Id = string.Empty;
+                //}
+                var updatedServer = serverListComplete.FirstOrDefault(s => s.Id.Equals(server.Id, StringComparison.CurrentCultureIgnoreCase));
+                if (updatedServer != null) {
+                    updatedServer.Status = (ServerStatus)Enum.Parse(typeof(ServerStatus), counter.ToString());
+                    serverListUpdated.Add(updatedServer); 
+                }
             }
 
             return serverListUpdated;
