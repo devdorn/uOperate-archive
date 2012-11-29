@@ -10,16 +10,21 @@ using uOperate.TSMServer.Api.Controllers;
 using uOperate.TSMServer.Api.Filters;
 using System.Web.Http.Controllers;
 using uOperate.TSMServer.Api.Common.Utils;
+using uOperate.TSMServer.Api.Handlers;
 
 namespace uOperate.TSMServer.Api {
     public static class WebApiConfig {
         public static void Register(HttpConfiguration config) {
 
+            // logs "global" exceptions
+            config.MessageHandlers.Add(new ExceptionErrorHandler());
+#if DEBUG
+            config.MessageHandlers.Add(new RequestMessageHandler());
+#endif
+            
+            // logs Action dependend exceptions
             config.Filters.Add(new ServiceResultExceptionFilter());
             
-#if RELEASE
-           config.IncludeErrorDetailPolicy = IncludeErrorDetailPolicy.Never;
-#endif
             var json = GlobalConfiguration.Configuration.Formatters.JsonFormatter;
             json.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
             // to make sure, that browser request returns json to

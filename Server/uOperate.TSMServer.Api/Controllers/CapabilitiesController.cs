@@ -48,7 +48,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             }
 
             var result = new Result {
-               /* ResultStatus = new Status {Code = ResultStatusCodes.Error},*/
+                ResultStatus = new Status {Code = ResultStatusCodes.Error},
                 Data = new {
                     Capabilities = data
                 }
