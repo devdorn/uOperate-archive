@@ -25,7 +25,6 @@ namespace uOperate.TSMServer.Api.Models {
 
         public Drive() {
             this.OperationItemType = OperationItemTypes.Drive;
-            this.Title = DriveName;
         }
     }
 }

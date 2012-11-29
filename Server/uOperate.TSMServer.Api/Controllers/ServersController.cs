@@ -14,7 +14,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             // we need anonymous type because we need a name for the collection in JSON
             var data = new {
                 Servers = DemoData.GetServers()
-                .FirstOrDefault (s => s.ServerName.Equals(serverId, StringComparison.CurrentCultureIgnoreCase))
+                .FirstOrDefault (s => s.Id.Equals(serverId, StringComparison.CurrentCultureIgnoreCase))
             };
             var result = new Result {
                 Data = data
@@ -24,12 +24,6 @@ namespace uOperate.TSMServer.Api.Controllers {
         }
 
         public HttpResponseMessage GetAllServers() {
-            //var header = Constants.TOKEN_HEADER;
-            //if (Request.Headers.Contains(header)) {
-            //    var headerValue = Request.Headers.GetValues(header).First();
-            //    WebApiApplication.Log.Info(string.Format("Header {0}={1}", header, headerValue));
-            //}
-
             // we need anonymous type because we need a name for the collection in JSON
             var data = new {
                 Servers = DemoData.GetServers()
@@ -44,13 +38,6 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         [HttpPost]
         public HttpResponseMessage GetServerStatus(Servers servers) {
-
-            //if (Request.Content != null) {
-            //    var byteResponse = Request.Content.ReadAsByteArrayAsync().Result;
-            //    var content = System.Text.UTF8Encoding.UTF8.GetString(byteResponse);
-            //    WebApiApplication.Log.Info(string.Format("Content = '{0}'", content));
-            //}
-           
             var newdata = new {
                 Servers = DemoData.UpdateServers(servers.List)
             };

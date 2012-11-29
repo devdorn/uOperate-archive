@@ -9,6 +9,7 @@ namespace uOperate.TSMServer.Api.Models {
         public List<ServerRoles> Roles { get; set; }
         public ServerStatus Status { get; set; }
         public string Version { get; set; }
+        public string Id { get; set; }
     }
 
     public class Servers {

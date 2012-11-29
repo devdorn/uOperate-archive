@@ -9,7 +9,8 @@ namespace uOperate.TSMServer.Api.Models {
         [JsonProperty("runningProcesses")]
         public bool HasRunningProcesses { get; set; }
         public OperationItemTypes OperationItemType { get; set; }
-        public string Title { get; set; }
+        [JsonProperty("itemId")]
+        public string Id { get; set; }
     }
 
     public class BaseOperationItems {
