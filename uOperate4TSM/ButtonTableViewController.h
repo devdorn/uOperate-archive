@@ -12,6 +12,7 @@
 
 typedef void(^ButtonTableViewControllerClickedButtonBlock)(ButtonTableViewController *buttonController, NSInteger buttonIndex);
 typedef void(^ButtonTableViewControllerResizedBlock)(ButtonTableViewController *buttonController, CGRect frame);
+typedef void(^ButtonTableViewControllerErrorBlock)(ButtonTableViewController *buttonController, NSError *error);
 
 @interface ButtonTableViewController : UITableViewController
 
@@ -21,6 +22,8 @@ typedef void(^ButtonTableViewControllerResizedBlock)(ButtonTableViewController *
 @property (nonatomic, strong) NSArray *buttonTextList;
 @property (nonatomic, copy) ButtonTableViewControllerClickedButtonBlock onDidClickedButton;
 @property (nonatomic, copy) ButtonTableViewControllerResizedBlock onDidResized;
+@property (nonatomic, copy) ButtonTableViewControllerErrorBlock onError;
 @property (nonatomic, readonly) CGFloat cellHeight;
+@property (nonatomic) CGFloat width;
 
 @end
