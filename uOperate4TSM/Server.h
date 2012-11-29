@@ -29,7 +29,8 @@ typedef enum {
 @property (nonatomic) ServerStatus status;
 @property (nonatomic, copy) NSString *version;
 
-- (id)initWithServerName:(NSString *)serverName;
+- (id)initWithServerId:(NSString *)serverId;
+//- (id)initWithServerName:(NSString *)serverName;
 
 + (NSString *)serverRoleToString:(ServerRole)serverRole;
 

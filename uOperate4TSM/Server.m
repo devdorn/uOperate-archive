@@ -11,10 +11,10 @@
 
 @implementation Server
 
-- (id)initWithServerName:(NSString *)serverName{
+- (id)initWithServerId:(NSString *)serverId {
     self = [super init];
     if (self) {
-        self.serverName = serverName;
+        self.itemId = serverId;
     }
     return self;
 }
@@ -58,7 +58,7 @@
     
     if (copy) {
         // Set primitives
-        [copy setServerName:self.serverName];
+//        [copy setServerName:self.serverName];
         [copy setHostName:self.hostName];
         [copy setRoles:[[NSMutableArray alloc] initWithArray:self.roles copyItems:YES]];
         [copy setStatus:self.status];
@@ -67,6 +67,19 @@
         [copy setItemId:self.itemId];
     }
     return copy;
+}
+
+#pragma mark -
+
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[Server class]]) {
+        return NO;
+    }
+    
+    Server *server = object;
+    
+    BOOL result = [self.itemId isEqualToString:server.itemId];
+    return result;
 }
 
 @end

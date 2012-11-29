@@ -25,7 +25,7 @@
 
 #import "SVProgressHUD.h"
 
-#define kLastServerName @"LastServerName"
+#define kLastServerId @"LastServerId"
 #define kLastPanelIndex @"LastPanelIndex"
 
 @interface ServerMenuListViewController  () {
@@ -74,9 +74,9 @@
         Server *savedServer;
         
         if(self.sourceItems.count) {
-            NSString *lastServerName = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerName];
-            if (lastServerName) {
-                savedServer = [OperationsStore serverWithName:lastServerName fromDataSource:self.sourceItems];
+            NSString *lastServerId = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerId];
+            if (lastServerId) {
+                savedServer = [OperationsStore serverWithId:lastServerId fromDataSource:self.sourceItems];
             }
             
             if (!savedServer) {
@@ -406,9 +406,9 @@
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         Server *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
-        NSString *lastServerName = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerName];
-        if ([selectedServer.serverName isEqualToString:lastServerName]) {
-            [[SettingsStoreUserDefaults sharedStore] setObject:nil forKey:kLastServerName];
+        NSString *lastServerId = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerId];
+        if ([selectedServer.itemId isEqualToString:lastServerId]) {
+            [[SettingsStoreUserDefaults sharedStore] setObject:nil forKey:kLastServerId];
             [[SettingsStoreUserDefaults sharedStore] synchronize];
         }
         
@@ -457,7 +457,7 @@
     Server *currentServer = [self.sourceItems objectAtIndex:[indexPath row]]; 
     self.selectedItem = currentServer;
 
-    [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer serverName] forKey:kLastServerName];
+    [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
     
     if (![self splitViewController]){
