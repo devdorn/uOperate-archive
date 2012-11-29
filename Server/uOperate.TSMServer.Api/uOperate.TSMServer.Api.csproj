@@ -143,6 +143,8 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Handlers\RequestMessageHandler.cs" />
+    <Compile Include="Handlers\ExceptionErrorHandler.cs" />
     <Compile Include="Models\ActionLogEntry.cs" />
     <Compile Include="Models\BaseOperationItem.cs" />
     <Compile Include="Models\Capability.cs" />
