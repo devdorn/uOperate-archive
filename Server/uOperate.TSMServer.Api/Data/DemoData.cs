@@ -2,8 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using uOperate.TSMServer.Api.Models;
 
-namespace uOperate.TSMServer.Api.Models {
+namespace uOperate.TSMServer.Api.Data {
     public static class DemoData {
 
         static string LongDummyText = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
@@ -43,6 +44,63 @@ namespace uOperate.TSMServer.Api.Models {
                 servers.Add(server);
             }
             return servers;
+        }
+
+        public static IEnumerable<Server> GetUpdatedServers(IEnumerable<Server> servers) {
+            if (servers == null) {
+                return new List<Server>();
+            }
+
+            IEnumerable<Server> serverListComplete = DemoData.GetServers();
+            List<Server> serverListUpdated = new List<Server>();
+
+            var counter = 0;
+            var rand = new Random();
+            foreach (var server in servers) {
+                counter = rand.Next(3);
+                //if (string.IsNullOrWhiteSpace(server.Id)) {
+                //    server.Id = string.Empty;
+                //}
+                var updatedServer = serverListComplete.FirstOrDefault(s => s.Id.Equals(server.Id, StringComparison.CurrentCultureIgnoreCase));
+                if (updatedServer != null) {
+                    updatedServer.Status = (ServerStatus)Enum.Parse(typeof(ServerStatus), counter.ToString());
+                    serverListUpdated.Add(updatedServer);
+                }
+            }
+
+            return serverListUpdated;
+        }
+
+        public static IEnumerable<ActionLogEntry> GetActionLogEntriesForServer(string serverId) {
+            var logEntries = new List<ActionLogEntry>();
+            if (string.IsNullOrWhiteSpace(serverId)) {
+                return logEntries;
+            }
+
+            for (int i = 0; i < 50; i++) {
+                var processId = string.Format("{0:0000}", i);
+                var logEntry = new ActionLogEntry {
+                    ProcessDescription = string.Format("Process called at Server = {0}", serverId),
+                    ProcessId = processId,
+                    ProcessItemTitle = processId,
+                    RequestId = i.ToString(),
+                    ProcessStatusText = LongDummyText
+                };
+
+                if (i % 3 == 0) {
+                    logEntry.ProcessStatus = ServerProcessStatus.Waiting;
+                    logEntry.OperationType = OperationItemTypes.Library;
+                    logEntry.OperationItemId = "LibraryName_" + i + "_" + serverId;
+                } else {
+                    logEntry.ProcessStatus = ServerProcessStatus.Running;
+                    logEntry.OperationType = OperationItemTypes.Drive;
+                    logEntry.OperationItemId = "DriveName_" + i + "_" + serverId;
+                }
+
+                logEntries.Add(logEntry);
+            }
+
+            return logEntries;
         }
 
         public static IEnumerable<Drive> GetDrivesForServer(string serverId) {
@@ -182,61 +240,32 @@ namespace uOperate.TSMServer.Api.Models {
             return libraryVolumes;
         }
 
-        public static IEnumerable<Server> UpdateServers(IEnumerable<Server> servers) {
-            if (servers == null) {
-                return new List<Server>();
-            }
+        public static IEnumerable<Capability> GetCapabilitiesForServer(string serverId) {
+            var data = new List<Capability>();
 
-            IEnumerable<Server> serverListComplete = DemoData.GetServers();
-            List<Server> serverListUpdated = new List<Server>();
-
-            var counter = 0;
-            var rand = new Random();
-            foreach (var server in servers) {
-                counter = rand.Next(3);
-                //if (string.IsNullOrWhiteSpace(server.Id)) {
-                //    server.Id = string.Empty;
-                //}
-                var updatedServer = serverListComplete.FirstOrDefault(s => s.Id.Equals(server.Id, StringComparison.CurrentCultureIgnoreCase));
-                if (updatedServer != null) {
-                    updatedServer.Status = (ServerStatus)Enum.Parse(typeof(ServerStatus), counter.ToString());
-                    serverListUpdated.Add(updatedServer); 
-                }
-            }
-
-            return serverListUpdated;
+            data.Add(new Capability(10100));
+            data.Add(new Capability(10200));
+            return data;
         }
 
-        public static IEnumerable<ActionLogEntry> GetActionLogEntriesForServer(string serverId) {
-            var logEntries = new List<ActionLogEntry>();
-            if (string.IsNullOrWhiteSpace(serverId)) {
-                return logEntries;
-            }
-            
-            for (int i = 0; i < 50; i++) {
-                var processId = string.Format("{0:0000}",i);
-                var logEntry = new ActionLogEntry {
-                    ProcessDescription = string.Format("Process called at Server = {0}", serverId),
-                    ProcessId = processId,
-                    ProcessItemTitle = processId,
-                    RequestId = i.ToString(),
-                    ProcessStatusText = LongDummyText
-                };
+        public static IEnumerable<Capability> GetCapabilitiesForOperationItems(string serverId, BaseOperationItems operationItems) {
+            var data = new List<Capability>();
 
-                if (i % 3 == 0) {
-                    logEntry.ProcessStatus = ProcessStatus.Waiting;
-                    logEntry.OperationType = OperationItemTypes.Library;
-                    logEntry.OperationItemId = "LibraryName_" + i + "_" + serverId;
-                } else {
-                    logEntry.ProcessStatus = ProcessStatus.Running;
-                    logEntry.OperationType = OperationItemTypes.Drive;
-                    logEntry.OperationItemId = "DriveName_" + i + "_" + serverId;
+            foreach (BaseOperationItem item in operationItems.List) {
+    
+                if (item.OperationItemType == OperationItemTypes.Library) {
+                    for (int i = 10100; i < 10106; ) {
+                        data.Add(new Capability(10100 + ++i));
+                    }
                 }
 
-                logEntries.Add(logEntry);
+                if (item.OperationItemType == OperationItemTypes.Drive) {
+                    for (int i = 10200; i < 10204; ) {
+                        data.Add(new Capability(10200 + ++i));
+                    }
+                }
             }
-
-            return logEntries;
+            return data;
         }
     }
 }

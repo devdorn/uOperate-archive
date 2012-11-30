@@ -139,6 +139,7 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\RegistrationController.cs" />
     <Compile Include="Controllers\ServersController.cs" />
+    <Compile Include="Data\Repository.cs" />
     <Compile Include="Filters\ServiceResultExceptionFilter.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -149,7 +150,7 @@
     <Compile Include="Models\ActionLogEntry.cs" />
     <Compile Include="Models\BaseOperationItem.cs" />
     <Compile Include="Models\Capability.cs" />
-    <Compile Include="Models\DemoData.cs" />
+    <Compile Include="Data\DemoData.cs" />
     <Compile Include="Models\Drive.cs" />
     <Compile Include="Models\Enums.cs" />
     <Compile Include="Models\ExecutionCommand.cs" />

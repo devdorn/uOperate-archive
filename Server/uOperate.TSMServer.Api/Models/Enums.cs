@@ -12,13 +12,13 @@
         Warning = 2
     }
 
-    public enum ProcessStatus {
+    public enum ServerProcessStatus {
         Error = 0,
         Running = 1,
         Waiting = 2
     }
 
-    public enum ProcessHandlingType {
+    public enum ServerProcessHandlingType {
         NotSet = -1,
         Cancel = 0,
         Reply = 1
@@ -31,6 +31,5 @@
         Drive,
         LibraryVolume
     }
-
 }
 

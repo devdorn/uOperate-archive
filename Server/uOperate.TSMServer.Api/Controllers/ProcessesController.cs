@@ -5,47 +5,36 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using uOperate.TSMServer.Api.Common.Services;
+using uOperate.TSMServer.Api.Data;
 using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Controllers {
     public class ProcessesController : AuthorizedApiController {
 
-        public HttpResponseMessage GetProcessById(string serverId, string id, ProcessHandlingType request = ProcessHandlingType.NotSet) {
-            Result result;
-            if (request != ProcessHandlingType.NotSet) {
-                result = new Result { ResultStatus = new Status { Code = ResultStatusCodes.Ok } };
-                return Request.CreateResponse(HttpStatusCode.OK, result);
+        [HttpGet]
+        public HttpResponseMessage HandleProcess(string serverId, string id, ServerProcessHandlingType request = ServerProcessHandlingType.NotSet) {
+            object result = null;
+            using (var repo = new Repository()) {
+                result = new Result {
+                    Data = new {
+                        OperationItemActionLogEntries = repo.HandleProcessEntryForServer(serverId, id, request)
+                    }
+                };
             }
-
-            result = new Result {
-                Data = new {
-                    OperationItemActionLogEntries = DemoData.GetActionLogEntriesForServer(serverId)
-                    .FirstOrDefault(p => p.ProcessId.Equals(id, StringComparison.CurrentCultureIgnoreCase))
-                }
-            };
-
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
 
         public HttpResponseMessage GetProcessesForServer(string serverId,
-            OperationItemTypes type = OperationItemTypes.NotSet, string filter = "") {
+            OperationItemTypes type = OperationItemTypes.NotSet, string id = "") {
 
-            var data = DemoData.GetActionLogEntriesForServer(serverId);
-
-            if (type != OperationItemTypes.NotSet) {
-                data = data.Where(al => al.OperationType == type);
+            object result = null;
+            using (var repo = new Repository()) {
+                result = new Result {
+                    Data = new {
+                        OperationItemActionLogEntries = repo.GetProcessEntriesForServer(serverId, type, id)
+                    }
+                };
             }
-
-            if (!string.IsNullOrWhiteSpace(filter)) {
-                data = data.Where(al => al.OperationItemId.Equals(filter, StringComparison.CurrentCultureIgnoreCase));
-            }
-
-            var result = new Result {
-                Data = new {
-                    OperationItemActionLogEntries = data
-                }
-            };
-
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
     }
