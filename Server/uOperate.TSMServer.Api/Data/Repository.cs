@@ -39,22 +39,25 @@ namespace uOperate.TSMServer.Api.Data {
             return result;
         }
 
-        public IEnumerable<ActionLogEntry> GetProcessEntriesForServer(string serverId, OperationItemTypes type, string id) {
+        #endregion
+
+        #region Processes
+
+        public IEnumerable<ActionLogEntry> GetProcessesForServerWithFilter(string serverId, OperationItemTypes type, string itemId) {
             var data = DemoData.GetActionLogEntriesForServer(serverId);
 
             if (type != OperationItemTypes.NotSet) {
                 data = data.Where(al => al.OperationType == type);
             }
 
-            if (!string.IsNullOrWhiteSpace(id)) {
-                data = data.Where(al => al.OperationItemId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
+            if (!string.IsNullOrWhiteSpace(itemId)) {
+                data = data.Where(al => al.OperationItemId.Equals(itemId, StringComparison.CurrentCultureIgnoreCase));
             }
 
             return data;
         }
 
-        public ActionLogEntry HandleProcessEntryForServer(string serverId, string id, ServerProcessHandlingType type) {
-            
+        public ActionLogEntry HandleProcessForServer(string serverId, string id, ServerProcessHandlingType type) {
             switch (type) {
                 case ServerProcessHandlingType.NotSet:
                     break;
@@ -68,8 +71,16 @@ namespace uOperate.TSMServer.Api.Data {
 
             var data = DemoData.GetActionLogEntriesForServer(serverId)
                     .FirstOrDefault(p => p.ProcessId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
-            
+
             return data;
+        }
+
+        public IEnumerable<ActionLogEntry> GetProcessesForServer(string serverId) {
+            return DemoData.GetActionLogEntriesForServer(serverId);
+        }
+
+        public ActionLogEntry GetProcessById(string serverId, string id) {
+            return DemoData.GetActionLogEntriesForServer(serverId).FirstOrDefault(ae => ae.ProcessId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
         }
 
         #endregion
