@@ -31,6 +31,14 @@ namespace uOperate.TSMServer.Api.Data {
             return DemoData.GetUpdatedServers(servers.List);
         }
 
+        public string ExecuteCommandOnServer(string serverId, ExecutionCommand command) {
+            var result = string.Empty;
+
+            // if Error, than the error message is the result
+
+            return result;
+        }
+
         public IEnumerable<ActionLogEntry> GetProcessEntriesForServer(string serverId, OperationItemTypes type, string id) {
             var data = DemoData.GetActionLogEntriesForServer(serverId);
 
