@@ -9,7 +9,7 @@ namespace uOperate.TSMServer.Api.Models {
         public string ProcessItemTitle { get; set; }
         public string ProcessDescription { get; set; }
         public string ProcessStatusText { get; set; }
-        public ProcessStatus ProcessStatus { get; set; }
+        public ServerProcessStatus ProcessStatus { get; set; }
         public string ProcessId { get; set; }
         public string RequestId { get; set; }
         [JsonIgnore]

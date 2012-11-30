@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using uOperate.TSMServer.Api.Common.Services;
+using uOperate.TSMServer.Api.Data;
 using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Controllers {
@@ -12,17 +13,20 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         // POST api/servers/[serverId]/execute
         public HttpResponseMessage PostCommand(string serverId, [FromBody] ExecutionCommand command) {
-            var result = new Result {
-                //ResultStatus = new Status {
-                //    Code = ResultStatusCodes.Error,
-                //    Message = "huhuhuhuhuhuuuuuuuu Errrorrrrr!!!!!"
-                //}
-            };
             var commandString = "";
             if (command != null) {
                 commandString = command.Command;
             }
             WebApiApplication.Log.Info(string.Format("Command {0} on Server {1}", commandString, serverId));
+
+            var result = new Result();
+            using (var repo = new Repository()) {
+                var errorString = repo.ExecuteCommandOnServer(serverId, command);
+                if (!string.IsNullOrWhiteSpace(errorString)) {
+                    var status = new Status { Code = ResultStatusCodes.Error, Message = errorString };
+                    result.ResultStatus = status;
+                }
+            }
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
     }
