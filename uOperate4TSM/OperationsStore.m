@@ -303,7 +303,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }
     
     NSString *requestPath = @"processes";
-    NSDictionary *itemId = [NSDictionary dictionaryWithKeysAndObjects:@"id", operationItem.itemId, nil];
+    NSDictionary *itemId = [NSDictionary dictionaryWithKeysAndObjects:@"itemId", operationItem.itemId, nil];
     requestPath = [requestPath stringByAppendingQueryParameters:itemId];
 
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
