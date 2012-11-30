@@ -120,7 +120,7 @@ namespace uOperate.TSMServer.Api.Data {
                 data = data.Where(lv => lv.Owner.Equals(owner, StringComparison.CurrentCultureIgnoreCase));
             }
 
-            return DemoData.GetLibraryVolumesForLibrary(serverId, libraryId);
+            return data;
         }
 
         public LibraryVolume GetLibraryVolumeById(string serverId, string libraryId, string id) {
