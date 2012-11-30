@@ -51,7 +51,6 @@ namespace uOperate.TSMServer.Api.Controllers {
                     }
                 };
             }
-            result.Data = request.ToString("g");
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
 
