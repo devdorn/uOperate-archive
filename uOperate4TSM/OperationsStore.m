@@ -302,9 +302,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         return;
     }
     
-    NSString *requestPath = @"processes";
-    NSDictionary *itemId = [NSDictionary dictionaryWithKeysAndObjects:@"itemId", operationItem.itemId, nil];
-    requestPath = [requestPath stringByAppendingQueryParameters:itemId];
+    NSString *requestPath = [NSString stringWithFormat:@"processes/item/%@", operationItem.itemId];
+//    NSDictionary *itemId = [NSDictionary dictionaryWithKeysAndObjects:@"itemId", operationItem.itemId, nil];
+//    requestPath = [requestPath stringByAppendingQueryParameters:itemId];
 
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:operationItem.server
@@ -323,11 +323,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         return;
     }
 
-    NSString *requestPath = @"processes";
-    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"type",
-                            [[NSNumber numberWithInt:operationItemType] stringValue]
-                            , nil];
-    requestPath = [requestPath stringByAppendingQueryParameters:filter];
+    NSString *requestPath = [NSString stringWithFormat:@"processes/type/%@", [[NSNumber numberWithInt:operationItemType] stringValue]];
+//    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"type",
+//                            [[NSNumber numberWithInt:operationItemType] stringValue]
+//                            , nil];
+//    requestPath = [requestPath stringByAppendingQueryParameters:filter];
     
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:server
@@ -376,12 +376,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                 withRequestIdentifier:(id)requestIdentifier
                              andBlock:(void (^)(id data, NSError * error))block {
     
-    // /servers/processes/[pid]?request=(0/1)
-    NSString *requestPath = [NSString stringWithFormat:@"processes/%@", processId];
-    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"request",
-                            [[NSNumber numberWithInt:processHandling] stringValue]
-                            , nil];
-    requestPath = [requestPath stringByAppendingQueryParameters:filter];
+    // /servers/processes/[pid]/request/(0/1)
+    NSString *requestPath = [NSString stringWithFormat:@"processes/%@/request/%@", processId, [[NSNumber numberWithInt:processHandling] stringValue]];
+//    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"request",
+//                            [[NSNumber numberWithInt:processHandling] stringValue]
+//                            , nil];
+//    requestPath = [requestPath stringByAppendingQueryParameters:filter];
     
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:server
