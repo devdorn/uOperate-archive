@@ -135,11 +135,13 @@
                                             andProcessId:logEntry.processId
                                    withRequestIdentifier:self andBlock:^(id data, NSError *error) {
         [cell showActivity:NO];
-        [self.tableView reloadData];
+
         if (error) {
             UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
             }];
             [alert show];
+        } else {
+            [self refreshData];
         }
     }];
 }
@@ -155,13 +157,14 @@
                                             andProcessId:logEntry.processId
                                    withRequestIdentifier:self andBlock:^(id data, NSError *error) {
        [cell showActivity:NO];
-       [self.tableView reloadData];
         if (error) {
            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
                
            }];
            [alert show];
-       }
+        } else {
+            [self refreshData];
+        }
    }];
 }
 
