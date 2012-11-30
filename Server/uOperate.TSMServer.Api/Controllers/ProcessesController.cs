@@ -1,4 +1,6 @@
-﻿using System;
+﻿using AttributeRouting;
+using AttributeRouting.Web.Http;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -9,22 +11,12 @@ using uOperate.TSMServer.Api.Data;
 using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Controllers {
+    [RoutePrefix("api/servers/{serverId}/processes")]
     public class ProcessesController : AuthorizedApiController {
 
-        public HttpResponseMessage GetProcessById(string serverId, string id) {
-            object result = null;
-            using (var repo = new Repository()) {
-                result = new Result {
-                    Data = new {
-                        OperationItemActionLogEntries = repo.GetProcessById(serverId, id)
-                    }
-                };
-            }
-            return Request.CreateResponse(HttpStatusCode.OK, result);
-        }
-
+        [GET("")]
         public HttpResponseMessage GetProcessesForServer(string serverId) {
-            object result = null;
+            Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
@@ -35,37 +27,54 @@ namespace uOperate.TSMServer.Api.Controllers {
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
 
-        //[HttpGet]
-        //public HttpResponseMessage HandleProcess(string serverId, string id, ServerProcessHandlingType request) {
-        //    object result = null;
-        //    using (var repo = new Repository()) {
-        //        result = new Result {
-        //            Data = new {
-        //                OperationItemActionLogEntries = repo.HandleProcessForServer(serverId, id, request)
-        //            }
-        //        };
-        //    }
-        //    return Request.CreateResponse(HttpStatusCode.OK, result);
-        //}
-
-        //public HttpResponseMessage GetProcessesForServerAndOperationItemType(string serverId, OperationItemTypes type) {
-        //    object result = null;
-        //    using (var repo = new Repository()) {
-        //        result = new Result {
-        //            Data = new {
-        //                OperationItemActionLogEntries = repo.GetProcessesForServerWithFilter(serverId, type, null)
-        //            }
-        //        };
-        //    }
-        //    return Request.CreateResponse(HttpStatusCode.OK, result);
-        //}
-
-        public HttpResponseMessage GetProcessesForServerAndOperationItem(string serverId, string itemId, OperationItemTypes type) {
-            object result = null;
+        [GET("{id}")]
+        public HttpResponseMessage GetProcessById(string serverId, string id) {
+            Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
-                        OperationItemActionLogEntries = repo.GetProcessesForServerWithFilter(serverId, type, itemId)
+                        OperationItemActionLogEntries = repo.GetProcessById(serverId, id)
+                    }
+                };
+            }
+            return Request.CreateResponse(HttpStatusCode.OK, result);
+        }
+
+        [GET("{id}/request/{request}")]
+        [HttpGet]
+        public HttpResponseMessage HandleProcess(string serverId, string id, ServerProcessHandlingType request) {
+            Result result = null;
+            using (var repo = new Repository()) {
+                result = new Result {
+                    Data = new {
+                        OperationItemActionLogEntries = repo.HandleProcessForServer(serverId, id, request)
+                    }
+                };
+            }
+            result.Data = request.ToString("g");
+            return Request.CreateResponse(HttpStatusCode.OK, result);
+        }
+
+        [GET("type/{type}")]
+        public HttpResponseMessage GetProcessesForServerAndOperationItemType(string serverId, OperationItemTypes type) {
+            Result result = null;
+            using (var repo = new Repository()) {
+                result = new Result {
+                    Data = new {
+                        OperationItemActionLogEntries = repo.GetProcessesForServerWithFilter(serverId, type, null)
+                    }
+                };
+            }
+            return Request.CreateResponse(HttpStatusCode.OK, result);
+        }
+
+        [GET("item/{itemId}")]
+        public HttpResponseMessage GetProcessesForServerAndOperationItem(string serverId, string itemId) {
+            Result result = null;
+            using (var repo = new Repository()) {
+                result = new Result {
+                    Data = new {
+                        OperationItemActionLogEntries = repo.GetProcessesForServerWithFilter(serverId, OperationItemTypes.NotSet, itemId)
                     }
                 };
             }

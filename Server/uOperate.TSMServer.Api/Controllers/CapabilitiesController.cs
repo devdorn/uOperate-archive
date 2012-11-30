@@ -12,7 +12,7 @@ namespace uOperate.TSMServer.Api.Controllers {
     public class CapabilitiesController : AuthorizedApiController {
 
         public HttpResponseMessage GetCapabilitiesForServer(string serverId) {
-            object result = null;
+            Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
@@ -30,7 +30,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             //        item.Id, item.OperationItemType.ToString("g"), serverId));
             //}
 
-            object result = null;
+            Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
