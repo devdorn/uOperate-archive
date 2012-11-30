@@ -135,7 +135,9 @@
                                             andProcessId:logEntry.processId
                                    withRequestIdentifier:self andBlock:^(id data, NSError *error) {
         [cell showActivity:NO];
-        [self.tableView reloadData];
+
+        // TODO: get data back in Cell
+
         if (error) {
             UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
             }];
@@ -155,7 +157,8 @@
                                             andProcessId:logEntry.processId
                                    withRequestIdentifier:self andBlock:^(id data, NSError *error) {
        [cell showActivity:NO];
-       [self.tableView reloadData];
+        // TODO: get data back in Cell
+
         if (error) {
            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
                
