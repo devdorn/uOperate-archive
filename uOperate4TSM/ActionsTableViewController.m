@@ -47,4 +47,10 @@
     }];
 }
 
+- (void)viewDidDisappear:(BOOL)animated{
+    [super viewDidDisappear:animated];
+    // since we are a popUp with no "close"
+    [[OperationsStore sharedStore] cancelRequestWithRequestIdentifier:self];
+}
+
 @end

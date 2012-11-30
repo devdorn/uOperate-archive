@@ -77,6 +77,12 @@
     }
 }
 
+- (void)viewDidDisappear:(BOOL)animated{
+    [super viewDidDisappear:animated];
+    // since we are a popUp with no "close"
+    [[OperationsStore sharedStore] cancelRequestWithRequestIdentifier:self];
+}
+
 - (void)refreshDataForItem {
     self.loading = YES;
     [[OperationsStore sharedStore] loadCurrentProcessesForServer:self.currentServer
