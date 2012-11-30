@@ -12,7 +12,7 @@ namespace uOperate.TSMServer.Api.Controllers {
     public class LibrariesController : AuthorizedApiController {
 
         public HttpResponseMessage GetLibraryById(string serverId, string id) {
-            object result = null;
+            Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
@@ -24,7 +24,7 @@ namespace uOperate.TSMServer.Api.Controllers {
         }
 
         public HttpResponseMessage GetLibrariesForServer(string serverId) {
-            object result = null;
+            Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {

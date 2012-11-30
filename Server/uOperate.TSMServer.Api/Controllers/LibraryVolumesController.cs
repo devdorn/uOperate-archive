@@ -13,7 +13,7 @@ namespace uOperate.TSMServer.Api.Controllers {
     public class LibraryVolumesController : AuthorizedApiController {
 
         public HttpResponseMessage GetLibraryVolumeById(string serverId, string libraryId, string id) {
-            object result = null;
+            Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
@@ -27,7 +27,7 @@ namespace uOperate.TSMServer.Api.Controllers {
         public HttpResponseMessage GetLibraryVolumesForLibrary(string serverId, string libraryId,
             string volumeName="", string status="", string owner="") {
 
-            object result = null;
+            Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
