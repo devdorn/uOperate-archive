@@ -577,7 +577,7 @@
 - (void)postCommandForPropertyDialogWithBlock:(void (^)(NSError * error))block {
     if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {
     
-    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.title"]
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.ActionExecute.title"]
                                                                             message:self.currentOperationItemAction.executionCommand
        onOk:^{
            [self postCommandWithBlock:block];
@@ -587,7 +587,7 @@
 }
 
 - (void)postCommandWithMessage:(NSString *)message {
-    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.title"]
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.ActionExecute.title"]
                                                                         message:message
     onOk:^{
         [self postCommandWithBlock:nil];
