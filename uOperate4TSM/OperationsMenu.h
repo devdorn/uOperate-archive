@@ -8,17 +8,17 @@
 
 #import <UIKit/UIKit.h>
 
-@class Server;
+@class TsmServer;
 @class MenuOperation;
 @class MenuGroup;
 
 @interface OperationsMenu : NSObject
 
 @property (nonatomic, strong) NSMutableArray *menuGroups;
-@property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) TsmServer *currentServer;
 @property (nonatomic, strong) NSMutableArray *capabilityIdentifiers;
 
-- (id)initWithServer:(Server *)server andCapabilityIdentifiers:(NSMutableArray *)capabilityIdentifiers;
+- (id)initWithServer:(TsmServer *)server andCapabilityIdentifiers:(NSMutableArray *)capabilityIdentifiers;
 - (UIViewController *)viewControllerForMenuOperation:(MenuOperation *)menuOperation;
 - (MenuGroup *)menuGroupForSectionIndex:(NSInteger)section;
 - (MenuOperation *)menuOperationForIndexPath:(NSIndexPath *)indexPath;

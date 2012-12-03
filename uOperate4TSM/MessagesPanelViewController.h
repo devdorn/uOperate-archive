@@ -9,10 +9,10 @@
 #import <UIKit/UIKit.h>
 #import "BasePanelViewController.h"
 
-@class Server;
+@class TsmServer;
 
 @interface MessagesPanelViewController : BasePanelViewController
 
-- (id)initWithServer:(Server *)server;
+- (id)initWithServer:(TsmServer *)server;
 
 @end

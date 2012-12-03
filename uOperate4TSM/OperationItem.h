@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "BaseUOperateModel.h"
 
-@class Server;
+@class TsmServer;
 
 typedef enum OperationItemType{
     OperationItemTypeUnknown,
@@ -20,16 +20,17 @@ typedef enum OperationItemType{
 
 @interface OperationItem : BaseUOperateModel
 
-@property (nonatomic, weak) Server *server;
+@property (nonatomic, weak) TsmServer *server;
 @property (nonatomic, strong) id itemId;
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, getter = hasRunningProcesses) BOOL runningProcesses;
+@property (nonatomic, readonly) OperationItemType operationItemType;
 
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
 + (NSArray *)entitySortColumnTitles;
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version;
++ (OperationItemType)operationItemTypeForClass;
 
 - (NSArray *)labelValueListFromObject;
-- (OperationItemType)operationItemType;
 
 @end

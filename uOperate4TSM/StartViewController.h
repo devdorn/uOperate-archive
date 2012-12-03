@@ -8,7 +8,7 @@
 
 #import "BaseViewController.h"
 #import "AuthenticationViewController.h"
-#import "ServerListViewController.h"
+#import "TsmServerListViewController.h"
 #import "RegistrationViewController.h"
 
 @class StartViewController;

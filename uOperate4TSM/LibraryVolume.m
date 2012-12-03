@@ -12,7 +12,7 @@
 @implementation LibraryVolume
 
 - (OperationItemType)operationItemType {
-    return OperationItemTypeLibraryVolume;
+    return [LibraryVolume operationItemTypeForClass];
 }
 
 - (void)setVolumeName:(NSString *)volumeName {
@@ -71,6 +71,10 @@
     }
     
     return result;
+}
+
++ (OperationItemType)operationItemTypeForClass {
+    return OperationItemTypeLibraryVolume;
 }
 
 @end

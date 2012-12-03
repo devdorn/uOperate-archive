@@ -9,13 +9,13 @@
 #import "BaseUITableViewController.h"
 #import "OperationItemCell.h"
 
-@class ServerListViewController;
+@class TsmServerListViewController;
 
 @protocol ServerListViewControllerDelegate <NSObject>
-- (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed;
+- (void)serverlistViewController:(TsmServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed;
 @end
 
-@interface ServerListViewController : BaseUITableViewController <OperationItemCellDelegate>
+@interface TsmServerListViewController : BaseUITableViewController <OperationItemCellDelegate>
 
 @property (nonatomic, strong) UIBarButtonItem *cancelButton;
 @property (nonatomic, strong) UIBarButtonItem *doneButton;

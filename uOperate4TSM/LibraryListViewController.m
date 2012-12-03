@@ -10,8 +10,7 @@
 #import "OperationsStore.h"
 #import "Library.h"
 #import "OperationItemCell.h"
-#import "KeyLabelValue.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "SVProgressHUD.h"
 
 #import "OperationItemActionParametersViewController.h"
@@ -26,53 +25,12 @@
 - (id)init {
     self = [super init];
     if (self) {
+        self.sourceItemClass = [Library class];
         self.title = [Common localizedString:@"Libraries" withLocalisationPrefix:@"LibraryListViewController"];
         self.sortItems = [Library entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
     }
     return self;
-}
-
-- (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    [[OperationsStore sharedStore] loadLibrariesForServer:self.currentServer
-                                 withRequestIdentifier:self
-                                              andBlock:^(id data, NSError *error) {
-          if (!error) {
-              if (block) {
-                  block(data);
-              }
-          } else {
-              [SVProgressHUD dismiss];
-              UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                  if (block) {
-                      block(data);
-                  }
-              }];
-              [alert show];
-          }
-      }];
-}
-
-- (NSArray *)operationItemActionsForSelectedOperationItems {
-    self.currentActions = [[NSArray alloc] init];
-    self.currentActions = [Library operationItemActionsForOperationItems:[self selectedItems] 
-                                                            andVersion:[[self currentServer] version]];
-    return self.currentActions;
-} 
-
-#pragma mark - SortViewDelegate
-
-- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
-    [super sortView:sortView didSelectSortItemAtIndex:index withDirection:sortDirection];
-    KeyLabelValue *item = [self.sortItems objectAtIndex:index];
-    if (item) {
-        [[self sourceItems] sortUsingDescriptors:[Library sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
-        [[self tableView] reloadData];
-    }       
-}
-
-- (NSString *)keyPrefixForSavedSortParameters {
-    return @"Library";
 }
 
 #pragma mark - Validation
@@ -250,16 +208,15 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    //    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
     Library *selectedLibrary = [[self sourceItems] objectAtIndex:indexPath.row];
     
-    [self selectTableViewCellForCurrentItem:selectedLibrary forMaxiumSelectionCount:1 atIndexPath:indexPath];
+    [self selectTableViewCellForCurrentItem:selectedLibrary
+                    forMaxiumSelectionCount:1
+                                atIndexPath:indexPath];
     
     // Update status bar
     [self updateStatusBarItemStatistic];
 
-    // TODO: Async!
-    self.currentActions = nil;
     self.currentActions = [self operationItemActionsForSelectedOperationItems];
     [self enableActionButton:([self.currentActions count] > 0)];
 }

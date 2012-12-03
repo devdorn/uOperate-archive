@@ -4,7 +4,7 @@
 <array>
 	<dict>
 		<key>Identifier</key>
-		<integer>010000</integer>
+		<integer>10000</integer>
 		<key>Title</key>
 		<string>Hardware</string>
 		<key>SortOrder</key>
@@ -13,7 +13,7 @@
 		<array>
 			<dict>
 				<key>Identifier</key>
-				<integer>010100</integer>
+				<integer>10100</integer>
 				<key>SortOrder</key>
 				<integer>0</integer>
 				<key>Title</key>
@@ -23,7 +23,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>010200</integer>
+				<integer>10200</integer>
 				<key>SortOrder</key>
 				<integer>1</integer>
 				<key>Title</key>
@@ -33,7 +33,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>010300</integer>
+				<integer>10300</integer>
 				<key>SortOrder</key>
 				<integer>2</integer>
 				<key>Title</key>
@@ -43,7 +43,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>010400</integer>
+				<integer>10400</integer>
 				<key>SortOrder</key>
 				<integer>3</integer>
 				<key>Title</key>
@@ -55,7 +55,7 @@
 	</dict>
 	<dict>
 		<key>Identifier</key>
-		<integer>020000</integer>
+		<integer>20000</integer>
 		<key>Title</key>
 		<string>Volumes and Storagepools</string>
 		<key>SortOrder</key>
@@ -64,7 +64,7 @@
 		<array>
 			<dict>
 				<key>Identifier</key>
-				<integer>020100</integer>
+				<integer>20100</integer>
 				<key>SortOrder</key>
 				<integer>0</integer>
 				<key>Title</key>
@@ -74,19 +74,19 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>020200</integer>
+				<integer>20200</integer>
 				<key>SortOrder</key>
 				<integer>1</integer>
 				<key>Title</key>
 				<string>Storagepools</string>
 				<key>ViewController</key>
-				<string>DatamoverListViewController</string>
+				<string>StoragePoolListViewController</string>
 			</dict>
 		</array>
 	</dict>
 	<dict>
 		<key>Identifier</key>
-		<integer>030000</integer>
+		<integer>30000</integer>
 		<key>Title</key>
 		<string>Server Operations</string>
 		<key>SortOrder</key>
@@ -95,7 +95,7 @@
 		<array>
 			<dict>
 				<key>Identifier</key>
-				<integer>030100</integer>
+				<integer>30100</integer>
 				<key>SortOrder</key>
 				<integer>0</integer>
 				<key>Title</key>
@@ -105,7 +105,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>030200</integer>
+				<integer>30200</integer>
 				<key>SortOrder</key>
 				<integer>1</integer>
 				<key>Title</key>
@@ -115,7 +115,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>030300</integer>
+				<integer>30300</integer>
 				<key>SortOrder</key>
 				<integer>2</integer>
 				<key>Title</key>
@@ -125,7 +125,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>030400</integer>
+				<integer>30400</integer>
 				<key>SortOrder</key>
 				<integer>3</integer>
 				<key>Title</key>
@@ -135,7 +135,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>030500</integer>
+				<integer>30500</integer>
 				<key>SortOrder</key>
 				<integer>4</integer>
 				<key>Title</key>
@@ -147,7 +147,7 @@
 	</dict>
 	<dict>
 		<key>Identifier</key>
-		<integer>040000</integer>
+		<integer>40000</integer>
 		<key>Title</key>
 		<string>Policy Domain</string>
 		<key>SortOrder</key>
@@ -156,7 +156,7 @@
 		<array>
 			<dict>
 				<key>Identifier</key>
-				<integer>040100</integer>
+				<integer>40100</integer>
 				<key>SortOrder</key>
 				<integer>0</integer>
 				<key>Title</key>
@@ -166,7 +166,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>040200</integer>
+				<integer>40200</integer>
 				<key>SortOrder</key>
 				<integer>1</integer>
 				<key>Title</key>
@@ -176,7 +176,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>040300</integer>
+				<integer>40300</integer>
 				<key>SortOrder</key>
 				<integer>2</integer>
 				<key>Title</key>
@@ -186,7 +186,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>040400</integer>
+				<integer>40400</integer>
 				<key>SortOrder</key>
 				<integer>3</integer>
 				<key>Title</key>
@@ -198,7 +198,7 @@
 	</dict>
 	<dict>
 		<key>Identifier</key>
-		<integer>050000</integer>
+		<integer>50000</integer>
 		<key>Title</key>
 		<string>Client</string>
 		<key>SortOrder</key>
@@ -207,7 +207,7 @@
 		<array>
 			<dict>
 				<key>Identifier</key>
-				<integer>050100</integer>
+				<integer>50100</integer>
 				<key>SortOrder</key>
 				<integer>0</integer>
 				<key>Title</key>
@@ -217,7 +217,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>050200</integer>
+				<integer>50200</integer>
 				<key>SortOrder</key>
 				<integer>1</integer>
 				<key>Title</key>
@@ -227,7 +227,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>050300</integer>
+				<integer>50300</integer>
 				<key>SortOrder</key>
 				<integer>2</integer>
 				<key>Title</key>
@@ -237,7 +237,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>050400</integer>
+				<integer>50400</integer>
 				<key>SortOrder</key>
 				<integer>3</integer>
 				<key>Title</key>
@@ -247,7 +247,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>050500</integer>
+				<integer>50500</integer>
 				<key>SortOrder</key>
 				<integer>4</integer>
 				<key>Title</key>
@@ -259,7 +259,7 @@
 	</dict>
 	<dict>
 		<key>Identifier</key>
-		<integer>060000</integer>
+		<integer>60000</integer>
 		<key>Title</key>
 		<string>Processes and Sessions</string>
 		<key>SortOrder</key>
@@ -268,7 +268,7 @@
 		<array>
 			<dict>
 				<key>Identifier</key>
-				<integer>060100</integer>
+				<integer>60100</integer>
 				<key>SortOrder</key>
 				<integer>0</integer>
 				<key>Title</key>
@@ -278,7 +278,7 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>060200</integer>
+				<integer>60200</integer>
 				<key>SortOrder</key>
 				<integer>1</integer>
 				<key>Title</key>

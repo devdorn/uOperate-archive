@@ -7,7 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "Server.h"
+#import "TsmServer.h"
 
 @interface ServerMenuCell : UITableViewCell
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;

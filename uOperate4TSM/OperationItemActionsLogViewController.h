@@ -13,11 +13,11 @@
 
 @interface OperationItemActionsLogViewController : BaseUITableViewController <OperationItemActionsLogCellDelegate> 
 
-@property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) TsmServer *currentServer;
 @property (nonatomic, strong) OperationItem *currentOperationItem;
 @property (nonatomic) OperationItemType currentOperationItemType;
 
-- (id)initWithServer:(Server *)server andOperationItem:(OperationItem *)operationItem andFrame:(CGRect)frame;
-- (id)initWithServer:(Server *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame;
+- (id)initWithServer:(TsmServer *)server andOperationItem:(OperationItem *)operationItem andFrame:(CGRect)frame;
+- (id)initWithServer:(TsmServer *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame;
 
 @end

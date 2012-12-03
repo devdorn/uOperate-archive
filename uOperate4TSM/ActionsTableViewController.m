@@ -17,7 +17,7 @@
 
 @implementation ActionsTableViewController
 
-- (id)initWithTitle:(NSString *)title currentServer:(Server *)server currentSelectedItems:(NSArray *)currentSelectedItems andOperationItemActionsForSelectedOperationItems:(NSArray *)operationItemActionsForSelectedOperationItems {
+- (id)initWithTitle:(NSString *)title currentServer:(TsmServer *)server currentSelectedItems:(NSArray *)currentSelectedItems andOperationItemActionsForSelectedOperationItems:(NSArray *)operationItemActionsForSelectedOperationItems {
     self = [super init];
     if (self) {
         _backupTitle = title;
@@ -45,6 +45,12 @@
             }
         }
     }];
+}
+
+- (void)viewDidDisappear:(BOOL)animated{
+    [super viewDidDisappear:animated];
+    // since we are a popUp with no "close"
+    [[OperationsStore sharedStore] cancelRequestWithRequestIdentifier:self];
 }
 
 @end

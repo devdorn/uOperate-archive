@@ -8,12 +8,12 @@
 
 #import <UIKit/UIKit.h>
 #import "PullToRefreshUITableViewController.h"
-#import "ServerListViewController.h"
+#import "TsmServerListViewController.h"
 #import "AuthenticationViewController.h"
 
-@class Server;
+@class TsmServer;
 
-@interface ServerMenuListViewController : PullToRefreshUITableViewController<ServerListViewControllerDelegate>
+@interface TsmServerMenuListViewController : PullToRefreshUITableViewController<ServerListViewControllerDelegate>
 @property (nonatomic, strong) UIBarButtonItem *editButton;
 @property (nonatomic, strong) UIBarButtonItem *doneButton;
 @property (nonatomic, strong) UIBarButtonItem *addButton;

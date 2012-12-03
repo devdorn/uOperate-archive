@@ -6,9 +6,9 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "Servers.h"
+#import "TsmServers.h"
 
-@implementation Servers
+@implementation TsmServers
 
 - (id)init {
     self = [super init];

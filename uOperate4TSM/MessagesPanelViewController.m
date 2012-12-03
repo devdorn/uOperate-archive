@@ -7,11 +7,11 @@
 //
 
 #import "MessagesPanelViewController.h"
-#import "Server.h"
+#import "TsmServer.h"
 
 @implementation MessagesPanelViewController
 
-- (id)initWithServer:(Server *)server {
+- (id)initWithServer:(TsmServer *)server {
     self = [super initWithServer:server andStyle:UITableViewStylePlain];
     if (self) {
         [[self view] setBackgroundColor:[UIColor magentaColor]];

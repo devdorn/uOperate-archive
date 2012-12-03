@@ -109,7 +109,7 @@
 							<object class="IBUIButton" id="24396629">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">265</int>
-								<string key="NSFrame">{{196, 79}, {82, 30}}</string>
+								<string key="NSFrame">{{196, 78}, {82, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="698283501"/>
@@ -142,7 +142,7 @@
 							<object class="IBUIButton" id="60475586">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">265</int>
-								<string key="NSFrame">{{196, 42}, {82, 30}}</string>
+								<string key="NSFrame">{{196, 29}, {82, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="24396629"/>
@@ -181,6 +181,7 @@
 								<string key="NSFrame">{{290, 49}, {20, 20}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
+								<reference key="NSNextKeyView"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<int key="IBUIContentMode">8</int>
 								<bool key="IBUIUserInteractionEnabled">NO</bool>

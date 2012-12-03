@@ -104,7 +104,14 @@
 
 - (void)cancel:(id)sender {
     // set backup
-    self.listFilterProperties = [[NSMutableArray alloc] initWithArray:_previousListFilterProperties copyItems:YES];
+    for (ListFilterProperty *prop in self.listFilterProperties) {
+        for (ListFilterProperty *backupProp in _previousListFilterProperties) {
+            if ([prop isEqual:backupProp]) {
+                prop.filterValue = backupProp.filterValue;
+                break;
+            }
+        }
+    }
     [self doneWithBool:NO];
 }
 

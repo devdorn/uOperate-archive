@@ -14,7 +14,7 @@
 #import "BaseCell.h"
 #import "BaseCustomCell.h"
 #import "OperationsStore.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "BaseUITableViewController.h"
 #import "SVProgressHUD.h"
 

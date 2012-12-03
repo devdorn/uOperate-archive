@@ -6,17 +6,17 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "ServerListViewController.h"
+#import "TsmServerListViewController.h"
 #import "OperationsStore.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "SVProgressHUD.h"
 
-@interface ServerListViewController () {
+@interface TsmServerListViewController () {
     BOOL _canAutorotate;
 }
 @end
 
-@implementation ServerListViewController
+@implementation TsmServerListViewController
 
 - (id)initWithSelectedServers:(NSMutableArray *)selectedServers andStyle:(UITableViewCellStyle)style {
     self = [super initWithStyle:style];
@@ -141,14 +141,14 @@
     [cell setHideProcessIndicatorButton:YES];
     cell.delegate = self;
     
-    Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
+    TsmServer *server = [self.sourceItems objectAtIndex:[indexPath row]];
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
     
     NSMutableArray *roleTexts = [NSMutableArray array];
     for (id obj in [server roles]) {
         ServerRole role = [obj intValue];
-        [roleTexts addObject:[Server serverRoleToString:role]];
+        [roleTexts addObject:[TsmServer serverRoleToString:role]];
     }
     
     [[cell subline2Label] setText:[roleTexts componentsJoinedByString:@", "]];
@@ -164,7 +164,7 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    Server *selectedServer = [[self sourceItems] objectAtIndex:indexPath.row];
+    TsmServer *selectedServer = [[self sourceItems] objectAtIndex:indexPath.row];
     
     [self selectTableViewCellForCurrentItem:selectedServer
                     forMaxiumSelectionCount:[self.sourceItems count]

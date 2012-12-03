@@ -16,8 +16,8 @@
     self.appDelegate =  AppDelegate.sharedAppDelegate;
 }
 
-- (Server *)setUpServerWithVersion:(NSString *)version {
-    self.currentServer = [[Server alloc] init];
+- (TsmServer *)setUpServerWithVersion:(NSString *)version {
+    self.currentServer = [[TsmServer alloc] init];
     self.currentServer.serverName = @"TestServer";
     self.currentServer.version = version;
     

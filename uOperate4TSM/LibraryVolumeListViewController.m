@@ -10,7 +10,7 @@
 #import "LibraryVolume.h"
 #import "OperationsStore.h"
 #import "KeyLabelValue.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "Library.h"
 #import "ListFilterProperty.h"
 #import "SettingsStoreUserDefaults.h"
@@ -28,12 +28,13 @@
 - (id)initWithOperationItem:(OperationItem *)operationItem {
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
+         self.sourceItemClass = [LibraryVolume class];
         // we are only shown in the context of a Library, therefore we are shown in a popUp an ther, we have
         // a simpler table layout. So reset the baseclass stuff
         self.tableView.separatorColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
         self.tableView.backgroundColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
 
-        self.currentLibrary = (Library*) operationItem;
+        self.currentLibrary = (Library *) operationItem;
         self.title = [Common localizedString:@"Library Volumes" withLocalisationPrefix:@"LibraryVolumeListViewController"];
         self.sortItems = [LibraryVolume entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
@@ -509,16 +510,13 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) {
-        
-        // TODO Serverlist!!!
-        // do it only, if requested?
         [SVProgressHUD show];
         [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
             if (!error) {
                 [SVProgressHUD dismiss];
                 
                 NSMutableArray *serverNames = [[NSMutableArray alloc] init];
-                for (Server *server in data) {
+                for (TsmServer *server in data) {
                     [serverNames addObject:server.serverName];
                 }
                 
@@ -558,9 +556,7 @@
                 [SVProgressHUD dismiss];
                 [tableView deselectRowAtIndexPath:indexPath animated:NO];
                 
-                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                    //?
-                }];
+                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
                 [alert show];
             }
         }];

@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-@interface Servers : NSObject
+@interface TsmServers : NSObject
 
 @property (nonatomic, strong) NSMutableArray *list;
 

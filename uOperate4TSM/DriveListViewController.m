@@ -10,8 +10,7 @@
 #import "OperationsStore.h"
 #import "Drive.h"
 #import "OperationItemCell.h"
-#import "KeyLabelValue.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "SVProgressHUD.h"
 #import "BaseUITableViewController.h"
 
@@ -26,53 +25,12 @@
 - (id)init {
     self = [super init];
     if (self) {
+        self.sourceItemClass = [Drive class];
         self.title = [Common localizedString:@"Drives" withLocalisationPrefix:@"DriveListViewController"];
-        self.sortItems = [Drive entitySortColumnTitles];
+        self.sortItems = [self.sourceItemClass entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
     }
     return self;
-}
-
-- (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    [[OperationsStore sharedStore] loadDrivesForServer:self.currentServer
-                                 withRequestIdentifier:self
-                                              andBlock:^(id data, NSError *error) {
-        if (!error) {
-            if (block) {
-                block(data);
-            }
-        } else {
-            [SVProgressHUD dismiss];
-            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                if (block) {
-                    block(data);
-                }
-             }];
-            [alert show];
-        }
-    }];
-}
-
-- (NSArray *)operationItemActionsForSelectedOperationItems {
-    self.currentActions = [[NSArray alloc] init];
-    self.currentActions = [Drive operationItemActionsForOperationItems:[self selectedItems] 
-                                                 andVersion:[[self currentServer] version]];
-    return self.currentActions;
-} 
-
-#pragma mark - SortViewDelegate
-
-- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
-    [super sortView:sortView didSelectSortItemAtIndex:index withDirection:sortDirection];
-    KeyLabelValue *item = [self.sortItems objectAtIndex:index];
-    if (item) {
-        [[self sourceItems] sortUsingDescriptors:[Drive sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
-        [[self tableView] reloadData];
-    }       
-}
-
-- (NSString *)keyPrefixForSavedSortParameters {
-    return @"Drives";
 }
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate

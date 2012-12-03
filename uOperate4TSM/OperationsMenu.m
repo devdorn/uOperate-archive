@@ -7,7 +7,7 @@
 //
 
 #import "OperationsMenu.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "MenuGroup.h"
 #import "MenuOperation.h"
 #import "Capability.h"
@@ -15,7 +15,7 @@
 @implementation OperationsMenu
 
 #pragma mark - Init
-- (id)initWithServer:(Server *)server andCapabilityIdentifiers:(NSMutableArray *)capabilityIdentifiers {
+- (id)initWithServer:(TsmServer *)server andCapabilityIdentifiers:(NSMutableArray *)capabilityIdentifiers {
     self = [super init];
     if (self) {
         self.currentServer = server;

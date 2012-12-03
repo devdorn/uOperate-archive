@@ -14,12 +14,13 @@
 
 @interface OperationItemActionsLogViewController() {
     BOOL _isItemMode;
+    UTAlertView *_alertView;
 }
 @end
 
 @implementation OperationItemActionsLogViewController
 
-- (id)initWithServer:(Server *)server andOperationItem:(OperationItem *)operationItem andFrame:(CGRect)frame {
+- (id)initWithServer:(TsmServer *)server andOperationItem:(OperationItem *)operationItem andFrame:(CGRect)frame {
     self = [self initWithStyle:UITableViewStylePlain];
     if (self) {
         self.currentServer = server;
@@ -31,7 +32,7 @@
     return self;
 }
 
-- (id)initWithServer:(Server *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame {
+- (id)initWithServer:(TsmServer *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame {
     self = [self initWithStyle:UITableViewStylePlain];
     if (self) {
         self.currentServer = server;
@@ -77,6 +78,15 @@
     }
 }
 
+- (void)viewDidDisappear:(BOOL)animated{
+    [super viewDidDisappear:animated];
+    if (_alertView) {
+        [_alertView hide];
+    }
+    // since we are a popUp with no "close"
+    [[OperationsStore sharedStore] cancelRequestWithRequestIdentifier:self];
+}
+
 - (void)refreshDataForItem {
     self.loading = YES;
     [[OperationsStore sharedStore] loadCurrentProcessesForServer:self.currentServer
@@ -87,9 +97,9 @@
             self.sourceItems = data;
             [self.tableView reloadData];
         } else {
-            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+            _alertView = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
             }];
-            [alert show];
+            [_alertView show];
         }
     }];
 }
@@ -105,10 +115,8 @@
             self.sourceItems = data;
             [self.tableView reloadData];
         } else {
-            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-           
-            }];
-            [alert show];
+            _alertView = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+            [_alertView show];
         }
     }];
 }
@@ -126,46 +134,59 @@
 
 - (void)cancelProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionLogEntry *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
-    XLog(@"cancel process for entry: %@", logEntry.processItemTitle);
+//    XLog(@"cancel process for entry: %@", logEntry.processItemTitle);
     
-    OperationItemActionsLogCell *cell = (OperationItemActionsLogCell *) [self.tableView cellForRowAtIndexPath:indexPath];
-    [cell showActivity:YES];
+    _alertView = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogViewController.AlertView.CancelProcess.title"]
+                                                                            message:logEntry.processItemTitle
+       onOk:^{
+           OperationItemActionsLogCell *cell = (OperationItemActionsLogCell *) [self.tableView cellForRowAtIndexPath:indexPath];
+           [cell showActivity:YES];
+           
+           [[OperationsStore sharedStore]cancelProcessForServer:self.currentServer
+                                                   andProcessId:logEntry.processId
+                                          withRequestIdentifier:self
+                                                       andBlock:^(id data, NSError *error) {
+              [cell showActivity:NO];
+              
+              if (error) {
+                  _alertView = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+                  [_alertView show];
+              } else {
+                  [self refreshData];
+              }
+          }];
+       } onCancel:^{}];
     
-    [[OperationsStore sharedStore]cancelProcessForServer:self.currentServer
-                                            andProcessId:logEntry.processId
-                                   withRequestIdentifier:self andBlock:^(id data, NSError *error) {
-        [cell showActivity:NO];
-
-        if (error) {
-            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-            }];
-            [alert show];
-        } else {
-            [self refreshData];
-        }
-    }];
+    [_alertView show];
 }
 
 - (void)replyProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
     OperationItemActionLogEntry *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
-    XLog(@"reply process for entry: %@", logEntry.processItemTitle);
+//    XLog(@"reply process for entry: %@", logEntry.processItemTitle);
     
-    OperationItemActionsLogCell *cell = (OperationItemActionsLogCell *) [self.tableView cellForRowAtIndexPath:indexPath];
-    [cell showActivity:YES];
+    _alertView = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"OperationItemActionsLogViewController.AlertView.ReplyProcess.title"]
+                                                                            message:logEntry.processItemTitle
+                                                                               onOk:^{
+       OperationItemActionsLogCell *cell = (OperationItemActionsLogCell *) [self.tableView cellForRowAtIndexPath:indexPath];
+       [cell showActivity:YES];
+       
+       [[OperationsStore sharedStore]replyProcessForServer:self.currentServer
+                                               andProcessId:logEntry.processId
+                                      withRequestIdentifier:self
+                                                   andBlock:^(id data, NSError *error) {
+           [cell showActivity:NO];
+           
+           if (error) {
+               _alertView = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+               [_alertView show];
+           } else {
+               [self refreshData];
+           }
+       }];
     
-    [[OperationsStore sharedStore]replyProcessForServer:self.currentServer
-                                            andProcessId:logEntry.processId
-                                   withRequestIdentifier:self andBlock:^(id data, NSError *error) {
-       [cell showActivity:NO];
-        if (error) {
-           UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-               
-           }];
-           [alert show];
-        } else {
-            [self refreshData];
-        }
-   }];
+    } onCancel:^{}];
+    
+    [_alertView show];
 }
 
 #pragma mark - TableViewDelegate
