@@ -8,8 +8,8 @@
 
 #import "OperationsStore.h"
 #import "RequestResultStatus.h"
-#import "Server.h"
-#import "Servers.h"
+#import "TsmServer.h"
+#import "TsmServers.h"
 #import "Capability.h"
 #import "Drive.h"
 #import "Library.h"
@@ -26,7 +26,7 @@
 #define klocalServerList @"LocalServerList"
 
 #define kAccessToken @"AccessToken"
-#define serversRessourcePath @"/servers"
+#define serversRessourcePath @"/tsmservers"
 
 @interface OperationsStore ()
 @property (nonatomic, strong) RKObjectManager *objectManager;
@@ -108,9 +108,9 @@
     
     // mapping
     [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"status"];
-    [objectManager.mappingProvider setMapping:ServerMappings.RKObjectMapping forKeyPath:@"data.servers"];
-    [objectManager.mappingProvider setSerializationMapping:[ServersMappings.RKObjectMapping inverseMapping]
-                                                  forClass:[Servers class]];
+    [objectManager.mappingProvider setMapping:TsmServerMappings.RKObjectMapping forKeyPath:@"data.tsmServers"];
+    [objectManager.mappingProvider setSerializationMapping:[TsmServersMappings.RKObjectMapping inverseMapping]
+                                                  forClass:[TsmServers class]];
     [objectManager.mappingProvider setSerializationMapping:[ActionCommandMappings.RKObjectMapping inverseMapping]
                                                   forClass:[ActionCommand class]];
     [objectManager.mappingProvider setSerializationMapping:[CapabilityPostRequestWrapperMappings.RKObjectMapping inverseMapping]
@@ -127,7 +127,7 @@
     RKObjectRouter *router = objectManager.router;
     
     // Define a default resource path for HTTPPost to service
-    [router routeClass:[Servers class] toResourcePath:serversRessourcePath forMethod:RKRequestMethodPOST];
+    [router routeClass:[TsmServers class] toResourcePath:serversRessourcePath forMethod:RKRequestMethodPOST];
 
 }
 
@@ -158,13 +158,13 @@
         return;
     }
 
-    Servers *servers = [self loadLocalServers];
+    TsmServers *servers = [self loadLocalServers];
     
     [self postObject:servers withServer:nil requestIdentifier:requestIdentifier usingBlock:block];
 }
 
 
-- (Servers *)loadLocalServers {
+- (TsmServers *)loadLocalServers {
     // get frozen servernames
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
                                objectForKey:klocalServerList];
@@ -177,12 +177,12 @@
         }
     }
     
-    Servers *servers = [[Servers alloc] init];
+    TsmServers *servers = [[TsmServers alloc] init];
     
     // construct "empty" servers to get the latest Data from the service
     if (serverIds) {
         for (NSString *serverId in serverIds) {
-            Server *server = [[Server alloc] initWithServerId:serverId];
+            TsmServer *server = [[TsmServer alloc] initWithServerId:serverId];
             server.serverName = serverId;
             [servers.list addObject:server];
         }
@@ -191,9 +191,9 @@
     return servers;
 }
 
-+ (Server *)serverWithId:(NSString *)itemId fromDataSource:(NSArray *)dataSource{
++ (TsmServer *)serverWithId:(NSString *)itemId fromDataSource:(NSArray *)dataSource{
     
-    for (Server *server in dataSource) {
+    for (TsmServer *server in dataSource) {
         if ([[server itemId] isEqualToString:itemId]) {
             return server;
         }
@@ -205,7 +205,7 @@
     // only save server names! We don't want to save status or anything else
     NSMutableArray *serverIds = [[NSMutableArray alloc] init];
     
-    for (Server *server in serverList) {
+    for (TsmServer *server in serverList) {
         [serverIds addObject:server.itemId];
     }
     
@@ -220,7 +220,7 @@
 }
 
 - (void)executeCommand:(ActionCommand *)actionCommand
-          forServer:(Server*)server
+          forServer:(TsmServer*)server
 withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
@@ -243,7 +243,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
 
 #pragma mark - Capabilities
-- (void)loadCapabilityIdentifiersForServer:(Server *)server
+- (void)loadCapabilityIdentifiersForServer:(TsmServer *)server
                 withRequestIdentifier:(id)requestIdentifier
                              andBlock:(void (^)(id data, NSError * error))block {
     
@@ -262,7 +262,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 }
 
 
-- (void)loadCapabilityIdentifiersForServer:(Server *)server
+- (void)loadCapabilityIdentifiersForServer:(TsmServer *)server
                      andOperationItems:(NSArray *)operationItems
                      withRequestIdentifier:(id)requestIdentifier
                                   andBlock:(void (^)(id data, NSError * error))block {
@@ -291,7 +291,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 }
 
 #pragma mark - Processes
-- (void)loadCurrentProcessesForServer:(Server *)server
+- (void)loadCurrentProcessesForServer:(TsmServer *)server
                      andOperationItem:(OperationItem *)operationItem
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError * error))block {
@@ -312,7 +312,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                          usingBlock:block];
 }
 
-- (void)loadCurrentProcessesForServer:(Server *)server
+- (void)loadCurrentProcessesForServer:(TsmServer *)server
                  andOperationItemType:(OperationItemType)operationItemType
                        withRequestIdentifier:(id)requestIdentifier
                                     andBlock:(void (^)(id data, NSError * error))block {
@@ -335,7 +335,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                          usingBlock:block];
 }
 
-- (void)cancelProcessForServer:(Server *)server andProcessId:(NSString *)processId
+- (void)cancelProcessForServer:(TsmServer *)server andProcessId:(NSString *)processId
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError * error))block{
     if ([[SettingsManager sharedManager] useDemoData]) {
@@ -353,7 +353,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     
 }
 
-- (void)replyProcessForServer:(Server *)server andProcessId:(NSString *)processId
+- (void)replyProcessForServer:(TsmServer *)server andProcessId:(NSString *)processId
         withRequestIdentifier:(id)requestIdentifier
                      andBlock:(void (^)(id data, NSError * error))block {
     
@@ -371,7 +371,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                   withRequestIdentifier:self andBlock:block];
 }
 
-- (void)handleProcessRequestForServer:(Server *)server andProcessId:(NSString *)processId
+- (void)handleProcessRequestForServer:(TsmServer *)server andProcessId:(NSString *)processId
                   withProcessHandling:(ProcessHandlingType)processHandling
                 withRequestIdentifier:(id)requestIdentifier
                              andBlock:(void (^)(id data, NSError * error))block {
@@ -390,7 +390,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 }
 
 #pragma mark - Global OperationItem loading
-- (void)loadOperationItemsForServer:(Server *)server
+- (void)loadOperationItemsForServer:(TsmServer *)server
                withOperationItemTyp:(OperationItemType)operationItemType
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError *error))block {
@@ -418,7 +418,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
 
 #pragma mark - Libraries
-- (void)loadLibrariesForServer:(Server *)server
+- (void)loadLibrariesForServer:(TsmServer *)server
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError *error))block {
 
@@ -467,7 +467,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
 #pragma mark - Drives
 
-- (void)loadDrivesForServer:(Server *)server
+- (void)loadDrivesForServer:(TsmServer *)server
       withRequestIdentifier:(id)requestIdentifier
                    andBlock:(void (^)(id data, NSError *error))block {
     
@@ -492,7 +492,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self.objectManager.requestQueue cancelRequest:request];
 }
 
-- (NSString *)ressourcePathForServer:(Server *)server withPath:(NSString *)path {
+- (NSString *)ressourcePathForServer:(TsmServer *)server withPath:(NSString *)path {
     NSString *result = [serversRessourcePath stringByAppendingFormat:@"/%@/%@", server.itemId, path];
     return result;
 }
@@ -502,7 +502,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
-- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
+- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
     XLog(@"ressourcePath = %@", ressourcePath);
     
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
@@ -510,7 +510,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }];
 }
 
-- (void)postObject:(NSObject *)object withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
+- (void)postObject:(NSObject *)object withServer:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
 
     [self.objectManager postObject:object usingBlock:^(RKObjectLoader *loader) {
         loader.targetObject = nil;
@@ -518,7 +518,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }];
 }
 
-- (void)handleServiceCallWithLoader:(RKObjectLoader *)loader server:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block {
+- (void)handleServiceCallWithLoader:(RKObjectLoader *)loader server:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block {
     
     self.currentChallenge = nil;
     NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[requestIdentifier hash]];
@@ -739,7 +739,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
     // we have to go with serverIds here, because we need the same order as before
     for (NSString *serverId in serverIds) {
-        for (Server *server in serverList) {
+        for (TsmServer *server in serverList) {
             if ([server.itemId isEqualToString:serverId]) {
                 [result addObject:server];
             }
@@ -785,7 +785,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
-- (NSMutableArray *)fetchDrivesForServer:(Server *)server {
+- (NSMutableArray *)fetchDrivesForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
@@ -820,7 +820,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
-- (NSMutableArray *)fetchLibrariesForServer:(Server *)server {
+- (NSMutableArray *)fetchLibrariesForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 50; i++) {
         Library *library = [[Library alloc] init];
@@ -882,7 +882,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 - (NSMutableArray *)fetchDummyServerData {
     NSMutableArray *serverList = [[NSMutableArray alloc]init];
     for (int i = 0; i < 15; i++) {
-        Server *newServer = [[Server alloc]init];
+        TsmServer *newServer = [[TsmServer alloc]init];
         [newServer setServerName:[NSString stringWithFormat:@"Server_%d", i]];
         [newServer setHostName:[NSString stringWithFormat:@"Host_%d", i]];
         

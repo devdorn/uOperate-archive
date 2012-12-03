@@ -8,7 +8,7 @@
 
 #import <SenTestingKit/SenTestingKit.h>
 #import "BaseOperationItemListViewController.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "AppDelegate.h"
 
 @interface SecurityTests : SenTestCase

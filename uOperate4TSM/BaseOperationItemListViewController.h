@@ -13,7 +13,7 @@
 #import "OperationItemCell.h"
 #import "SortView.h"
 #import "BaseCell.h"
-#import "Server.h"
+#import "TsmServer.h"
 
 #define ActionsDialogTagNumber 1000
 
@@ -22,7 +22,7 @@
 
 @property (nonatomic, strong) Class sourceItemClass;
 @property (nonatomic, strong) UITableView *tableView;
-@property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) TsmServer *currentServer;
 @property (nonatomic, strong) UIBarButtonItem *refreshButton;
 @property (nonatomic, strong) UIBarButtonItem *actionLogButton;
 @property (nonatomic, strong) UIBarButtonItem *sortButton;

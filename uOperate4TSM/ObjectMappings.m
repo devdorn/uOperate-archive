@@ -8,8 +8,8 @@
 
 #import "ObjectMappings.h"
 #import "RequestResultStatus.h"
-#import "Server.h"
-#import "Servers.h"
+#import "TsmServer.h"
+#import "TsmServers.h"
 #import "Capability.h"
 #import "OperationItemActionLogEntry.h"
 #import "Library.h"
@@ -35,12 +35,12 @@
 
 @end
 
-#pragma mark - ServerMappings
+#pragma mark - TsmServerMappings
 
-@implementation ServerMappings
+@implementation TsmServerMappings
 
 + (RKObjectMapping *)RKObjectMapping {
-    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Server class]];
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmServer class]];
     [mapping mapAttributes:@"itemId", @"serverName", @"hostName", @"roles", @"status", @"version", nil];
     
     return mapping;
@@ -48,13 +48,13 @@
 
 @end
 
-#pragma mark - ServersMappings
+#pragma mark - TsmServersMappings
 
-@implementation ServersMappings
+@implementation TsmServersMappings
 
 + (RKObjectMapping *)RKObjectMapping {
-    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Servers class]];
-    [mapping mapKeyPath:@"servers" toRelationship:@"list" withMapping:ServerMappings.RKObjectMapping];
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmServers class]];
+    [mapping mapKeyPath:@"tsmservers" toRelationship:@"list" withMapping:TsmServerMappings.RKObjectMapping];
 
     return mapping;
 }

@@ -20,7 +20,7 @@
 
 @implementation OperationItemActionsLogViewController
 
-- (id)initWithServer:(Server *)server andOperationItem:(OperationItem *)operationItem andFrame:(CGRect)frame {
+- (id)initWithServer:(TsmServer *)server andOperationItem:(OperationItem *)operationItem andFrame:(CGRect)frame {
     self = [self initWithStyle:UITableViewStylePlain];
     if (self) {
         self.currentServer = server;
@@ -32,7 +32,7 @@
     return self;
 }
 
-- (id)initWithServer:(Server *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame {
+- (id)initWithServer:(TsmServer *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame {
     self = [self initWithStyle:UITableViewStylePlain];
     if (self) {
         self.currentServer = server;

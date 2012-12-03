@@ -7,12 +7,12 @@
 //
 
 #import "BasePanelViewController.h"
-#import "Server.h"
+#import "TsmServer.h"
 
 @implementation BasePanelViewController
 @synthesize currentServer = _currentServer;
 
-- (id)initWithServer:(Server *)server andStyle:(UITableViewStyle)style {
+- (id)initWithServer:(TsmServer *)server andStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
     if (self) {
         [self setCurrentServer:server];

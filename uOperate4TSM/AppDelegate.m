@@ -8,7 +8,7 @@
 
 #import "AppDelegate.h"
 
-#import "ServerMenuListViewController.h"
+#import "TsmServerMenuListViewController.h"
 #import "EmptyPanelViewController.h"
 #import "UTTheme.h"
 
@@ -89,7 +89,7 @@
     if (!self.savedRootViewController) {
         EmptyPanelViewController *emptyController = [[EmptyPanelViewController alloc] init];
         
-        ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] initWithStyle:UITableViewStyleGrouped];
+        TsmServerMenuListViewController *serverListController = [[TsmServerMenuListViewController alloc] initWithStyle:UITableViewStyleGrouped];
         [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
         
         UIViewController *viewController;
@@ -134,7 +134,7 @@
     if (registered) {
         EmptyPanelViewController *emptyController = [[EmptyPanelViewController alloc] init];
         
-        ServerMenuListViewController *serverListController = [[ServerMenuListViewController alloc] initWithStyle:UITableViewStyleGrouped];
+        TsmServerMenuListViewController *serverListController = [[TsmServerMenuListViewController alloc] initWithStyle:UITableViewStyleGrouped];
         [self setMasterNavigationController:[[UINavigationController alloc] initWithRootViewController:serverListController]];
         
         UIViewController *viewController;

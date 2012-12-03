@@ -16,10 +16,10 @@
 @interface ResultStatusMappings : ObjectMappings
 @end
 
-@interface ServerMappings : ObjectMappings
+@interface TsmServerMappings : ObjectMappings
 @end
 
-@interface ServersMappings : ObjectMappings
+@interface TsmServersMappings : ObjectMappings
 @end
 
 @interface ActionCommandMappings : ObjectMappings

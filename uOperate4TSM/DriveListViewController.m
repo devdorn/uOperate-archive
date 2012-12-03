@@ -10,7 +10,7 @@
 #import "OperationsStore.h"
 #import "Drive.h"
 #import "OperationItemCell.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "SVProgressHUD.h"
 #import "BaseUITableViewController.h"
 

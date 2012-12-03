@@ -9,14 +9,14 @@
 #import <UIKit/UIKit.h>
 #import "BaseUITableViewController.h"
 
-@class Server;
+@class TsmServer;
 
 @interface PanelsMenuListViewController : BaseUITableViewController {
     NSMutableArray *_panelNames;
 }
 
-@property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) TsmServer *currentServer;
 
-- (id)initWithServer:(Server *)server andStyle:(UITableViewStyle)style;
+- (id)initWithServer:(TsmServer *)server andStyle:(UITableViewStyle)style;
 
 @end

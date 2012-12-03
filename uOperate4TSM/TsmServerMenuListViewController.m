@@ -6,10 +6,10 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "ServerMenuListViewController.h"
+#import "TsmServerMenuListViewController.h"
 #import "OperationsStore.h"
-#import "Server.h"
-#import "Servers.h"
+#import "TsmServer.h"
+#import "TsmServers.h"
 #import "ServerMenuCell.h"
 
 #import "OperationsMenu.h"
@@ -20,7 +20,7 @@
 #import "PanelsMenuListViewController.h"
 
 #import "SettingsStoreUserDefaults.h"
-#import "ServerListViewController.h"
+#import "TsmServerListViewController.h"
 #import "EmptyPanelViewController.h"
 
 #import "SVProgressHUD.h"
@@ -28,7 +28,7 @@
 #define kLastServerId @"LastServerId"
 #define kLastPanelIndex @"LastPanelIndex"
 
-@interface ServerMenuListViewController  () {
+@interface TsmServerMenuListViewController  () {
     UIViewController<UISplitViewControllerDelegate>  *_detailsViewController;
     BOOL _dataRefreshStarted;
     BOOL _dataChanged;
@@ -37,7 +37,7 @@
 @property (nonatomic, readonly) BOOL canAutorotate;
 @end
 
-@implementation ServerMenuListViewController
+@implementation TsmServerMenuListViewController
 
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
@@ -71,7 +71,7 @@
 - (void)setSavedServerAsSelectedItem {
     // select the current saved server in the table
     if (Common.isIPad) {
-        Server *savedServer;
+        TsmServer *savedServer;
         
         if(self.sourceItems.count) {
             NSString *lastServerId = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerId];
@@ -177,7 +177,7 @@
 }
 
 - (void)showAddServerDialog:(id)sender {
-    ServerListViewController *serverController = [[ServerListViewController alloc]
+    TsmServerListViewController *serverController = [[TsmServerListViewController alloc]
                                                   initWithSelectedServers:self.sourceItems
                                                   andStyle:UITableViewStylePlain];
     serverController.delegate = self;
@@ -204,11 +204,11 @@
     if (self.sourceItems.count) {
         _segmentedControl = [[UISegmentedControl alloc] 
                              initWithItems:[NSArray arrayWithObjects:
-                                            [Common localizedString:@"Operational Panel" withLocalisationPrefix:@"ServerMenuListViewController"],
+                                            [Common localizedString:@"Operational Panel" withLocalisationPrefix:@"TsmServerMenuListViewController"],
                                             [Common localizedString:@"Messages Panel"
-                                             withLocalisationPrefix:@"ServerMenuListViewController"],
+                                             withLocalisationPrefix:@"TsmServerMenuListViewController"],
                                             [Common localizedString:@"Status Panel"
-                                             withLocalisationPrefix:@"ServerMenuListViewController"]
+                                             withLocalisationPrefix:@"TsmServerMenuListViewController"]
                                             , nil]];
         [_segmentedControl setSegmentedControlStyle:UISegmentedControlStyleBar];
         [_segmentedControl addTarget:self
@@ -252,7 +252,7 @@
     
     // Change button Text
     NSString *buttonText = [NSString stringWithFormat:@"%@ (%@)",
-                            self.title, (((Server *)self.selectedItem).title) ?: @"-"];
+                            self.title, (((TsmServer *)self.selectedItem).title) ?: @"-"];
     
     [[currentVCItem leftBarButtonItem] setTitle:buttonText];
     
@@ -266,7 +266,7 @@
 #pragma mark - Actions
 - (void)refreshDataWithPull:(BOOL)pullToRefresh {
     if (!pullToRefresh) {
-        Servers *servers = [[OperationsStore sharedStore] loadLocalServers];
+        TsmServers *servers = [[OperationsStore sharedStore] loadLocalServers];
         self.sourceItems = servers.list;
         [[self tableView] reloadData];
     }
@@ -384,7 +384,7 @@
 }
 
 #pragma mark - ServerListViewControllerDelegate
-- (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
+- (void)serverlistViewController:(TsmServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
     _chooseServerDialogAlreadyOpen = NO;
     if ([self.presentedViewController isEqual:serverListViewController.navigationController]) {
         [self dismissViewControllerAnimated:YES completion:NULL];
@@ -405,7 +405,7 @@
 
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (editingStyle == UITableViewCellEditingStyleDelete) {
-        Server *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
+        TsmServer *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
         NSString *lastServerId = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerId];
         if ([selectedServer.itemId isEqualToString:lastServerId]) {
             [[SettingsStoreUserDefaults sharedStore] setObject:nil forKey:kLastServerId];
@@ -436,7 +436,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     ServerMenuCell *cell = [tableView dequeueReusableCellWithIdentifier:ServerMenuCell.cellIdentifier];
     
-    Server *server = [self.sourceItems objectAtIndex:[indexPath row]];
+    TsmServer *server = [self.sourceItems objectAtIndex:[indexPath row]];
     [cell setStatusAppearanceForServerStatus:server.status];
     
     [[cell headlineLabel] setText:[server title]];
@@ -445,7 +445,7 @@
     NSMutableArray *roleTexts = [NSMutableArray array];
     for (id obj in [server roles]) {
         ServerRole role = [obj intValue];
-        [roleTexts addObject:[Server serverRoleToString:role]];
+        [roleTexts addObject:[TsmServer serverRoleToString:role]];
     }
     
     [[cell subline2Label] setText:[roleTexts componentsJoinedByString:@", "]];
@@ -454,7 +454,7 @@
 }
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
-    Server *currentServer = [self.sourceItems objectAtIndex:[indexPath row]]; 
+    TsmServer *currentServer = [self.sourceItems objectAtIndex:[indexPath row]]; 
     self.selectedItem = currentServer;
 
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];

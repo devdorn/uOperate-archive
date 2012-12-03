@@ -6,10 +6,10 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "Server.h"
+#import "TsmServer.h"
 #import "SoftwareVersionRange.h"
 
-@implementation Server
+@implementation TsmServer
 
 - (id)initWithServerId:(NSString *)serverId {
     self = [super init];
@@ -72,11 +72,11 @@
 #pragma mark -
 
 - (BOOL)isEqual:(id)object {
-    if (![object isKindOfClass:[Server class]]) {
+    if (![object isKindOfClass:[TsmServer class]]) {
         return NO;
     }
     
-    Server *server = object;
+    TsmServer *server = object;
     
     BOOL result = [self.itemId isEqualToString:server.itemId];
     return result;

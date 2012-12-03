@@ -10,7 +10,7 @@
 #import "LibraryVolume.h"
 #import "OperationsStore.h"
 #import "KeyLabelValue.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "Library.h"
 #import "ListFilterProperty.h"
 #import "SettingsStoreUserDefaults.h"
@@ -516,7 +516,7 @@
                 [SVProgressHUD dismiss];
                 
                 NSMutableArray *serverNames = [[NSMutableArray alloc] init];
-                for (Server *server in data) {
+                for (TsmServer *server in data) {
                     [serverNames addObject:server.serverName];
                 }
                 

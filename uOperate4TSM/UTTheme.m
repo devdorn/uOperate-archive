@@ -8,7 +8,7 @@
 
 #import "UTTheme.h"
 #import "DefaultTheme.h"
-#import "ServerMenuListViewController.h"
+#import "TsmServerMenuListViewController.h"
 #import "SortView.h"
 #import "ButtonTableViewController.h"
 #import "UIView+Size.h"

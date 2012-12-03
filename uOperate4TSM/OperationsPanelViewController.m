@@ -10,14 +10,14 @@
 #import "OperationsMenu.h"
 #import "MenuGroup.h"
 #import "MenuOperation.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "OperationsMenuCell.h"
 #import "SVProgressHUD.h"
 #import "OperationsStore.h"
 
 @implementation OperationsPanelViewController
 
-- (id)initWithServer:(Server *)server andStyle:(UITableViewStyle)style {
+- (id)initWithServer:(TsmServer *)server andStyle:(UITableViewStyle)style {
     self = [super initWithServer:server andStyle:style];
     if (self) {
         

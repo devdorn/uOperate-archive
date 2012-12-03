@@ -7,7 +7,7 @@
 //
 
 #import "PanelsMenuListViewController.h"
-#import "Server.h"
+#import "TsmServer.h"
 
 #import "OperationsMenu.h"
 #import "OperationsPanelViewController.h"
@@ -18,7 +18,7 @@
 
 @implementation PanelsMenuListViewController
 
-- (id)initWithServer:(Server *)server andStyle:(UITableViewStyle)style {
+- (id)initWithServer:(TsmServer *)server andStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
     if (self) {
         [self setCurrentServer:server];

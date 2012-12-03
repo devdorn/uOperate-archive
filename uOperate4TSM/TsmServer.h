@@ -22,7 +22,7 @@ typedef enum {
     ServerStatusWarning = 2
 }ServerStatus;
 
-@interface Server : BaseUOperateModel <NSCopying>
+@interface TsmServer : BaseUOperateModel <NSCopying>
 @property (nonatomic, copy) NSString *serverName;
 @property (nonatomic, copy) NSString *hostName;
 @property (nonatomic, copy) NSArray *roles;

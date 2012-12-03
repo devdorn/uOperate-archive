@@ -9,7 +9,7 @@
 #import "StartViewController.h"
 #import "OperationsStore.h"
 #import "SettingsStoreUserDefaults.h"
-#import "Servers.h"
+#import "TsmServers.h"
 
 // DUMMY
 #import "CredentialStore.h"
@@ -69,10 +69,10 @@
 }
 
 - (void)checkServer {
-    NSMutableArray *localServers = ((Servers *)[[OperationsStore sharedStore]loadLocalServers]).list;
+    NSMutableArray *localServers = ((TsmServers *)[[OperationsStore sharedStore]loadLocalServers]).list;
     
     if (localServers.count == 0) {
-        ServerListViewController *serverController = [[ServerListViewController alloc]
+        TsmServerListViewController *serverController = [[TsmServerListViewController alloc]
                                                       initWithSelectedServers:localServers
                                                       andStyle:UITableViewStylePlain];
         serverController.delegate = self;
@@ -128,8 +128,8 @@
 
 #pragma mark - ServerListViewControllerDelegate
 
-- (void)serverlistViewController:(ServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
-    NSMutableArray *localServers = ((Servers *)[[OperationsStore sharedStore]loadLocalServers]).list;
+- (void)serverlistViewController:(TsmServerListViewController *)serverListViewController changedServerSelection:(BOOL)changed {
+    NSMutableArray *localServers = ((TsmServers *)[[OperationsStore sharedStore]loadLocalServers]).list;
     
     if (localServers.count > 0) {
         [self dismissViewControllerAnimated:YES completion:^{

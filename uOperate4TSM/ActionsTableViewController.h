@@ -7,14 +7,14 @@
 //
 
 #import "ButtonTableViewController.h"
-@class Server;
+@class TsmServer;
 
 @interface ActionsTableViewController : ButtonTableViewController
 
-@property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) TsmServer *currentServer;
 @property (nonatomic, strong) NSArray *currentSelectedItems;
 @property (nonatomic, strong) NSArray *operationItemActionsForSelectedOperationItems;
 
-- (id)initWithTitle:(NSString *)title currentServer:(Server *)server currentSelectedItems:(NSArray *)currentSelectedItems andOperationItemActionsForSelectedOperationItems:(NSArray *)operationItemActionsForSelectedOperationItems;
+- (id)initWithTitle:(NSString *)title currentServer:(TsmServer *)server currentSelectedItems:(NSArray *)currentSelectedItems andOperationItemActionsForSelectedOperationItems:(NSArray *)operationItemActionsForSelectedOperationItems;
 
 @end

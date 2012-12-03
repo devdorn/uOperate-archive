@@ -8,17 +8,17 @@
 
 #import <SenTestingKit/SenTestingKit.h>
 #import "BaseOperationItemListViewController.h"
-#import "Server.h"
+#import "TsmServer.h"
 #import "AppDelegate.h"
 
 @interface BaseOperationItemTests : SenTestCase
 
-@property (nonatomic, strong) Server *currentServer;
+@property (nonatomic, strong) TsmServer *currentServer;
 @property (nonatomic, strong) NSMutableArray *operationItems;
 @property (nonatomic, strong) BaseOperationItemListViewController *operationItemsViewController;
 @property (nonatomic, strong) AppDelegate *appDelegate;
 
-- (Server *)setUpServerWithVersion:(NSString *)version;
+- (TsmServer *)setUpServerWithVersion:(NSString *)version;
 - (NSArray *)setUpActionsWithOperationItems:(NSArray *)operationItems;
 - (NSArray *)setUpOperationItems;
 - (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName;

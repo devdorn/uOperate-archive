@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "BaseUOperateModel.h"
 
-@class Server;
+@class TsmServer;
 
 typedef enum OperationItemType{
     OperationItemTypeUnknown,
@@ -20,7 +20,7 @@ typedef enum OperationItemType{
 
 @interface OperationItem : BaseUOperateModel
 
-@property (nonatomic, weak) Server *server;
+@property (nonatomic, weak) TsmServer *server;
 @property (nonatomic, strong) id itemId;
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, getter = hasRunningProcesses) BOOL runningProcesses;
