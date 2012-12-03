@@ -54,7 +54,6 @@
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
-    self.currentActions = [[NSArray alloc] init];
     self.currentActions = [Library operationItemActionsForOperationItems:[self selectedItems] 
                                                             andVersion:[[self currentServer] version]];
     return self.currentActions;
