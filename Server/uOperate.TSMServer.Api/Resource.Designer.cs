@@ -61,11 +61,20 @@ namespace uOperate.TSMServer.Api {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The server is down, and cannot provide any data for this request..
+        /// </summary>
+        internal static string Error_Capability_Server_Error {
+            get {
+                return ResourceManager.GetString("Error_Capability_Server_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to An unexpected error has occurred..
         /// </summary>
         internal static string Error_Unexpected {
             get {
-                return ResourceManager.GetString("Error.Unexpected", resourceCulture);
+                return ResourceManager.GetString("Error_Unexpected", resourceCulture);
             }
         }
     }
