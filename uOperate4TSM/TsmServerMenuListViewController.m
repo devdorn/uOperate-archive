@@ -444,7 +444,7 @@
     
     NSMutableArray *roleTexts = [NSMutableArray array];
     for (id obj in [server roles]) {
-        ServerRole role = [obj intValue];
+        TsmServerRole role = [obj intValue];
         [roleTexts addObject:[TsmServer serverRoleToString:role]];
     }
     
@@ -459,6 +459,10 @@
 
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
+    
+    if (currentServer.status == TsmServerStatusError) {
+        return;
+    }
     
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
