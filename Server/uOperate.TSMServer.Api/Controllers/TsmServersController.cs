@@ -9,14 +9,14 @@ using uOperate.TSMServer.Api.Data;
 using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Controllers {
-    public class ServersController : AuthorizedApiController {
+    public class TsmServersController : AuthorizedApiController {
 
         public HttpResponseMessage GetServerById(string serverId) {
             Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
-                        Servers = repo.GetServerById(serverId)
+                        TsmServers = repo.GetTsmServerById(serverId)
                     }
                 };
             }
@@ -28,7 +28,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
-                        Servers = repo.GetServers()
+                        TsmServers = repo.GetTsmServers()
                     }
                 };
             }
@@ -36,12 +36,12 @@ namespace uOperate.TSMServer.Api.Controllers {
         }
 
         [HttpPost]
-        public HttpResponseMessage GetServerStatus(Servers servers) {
+        public HttpResponseMessage GetServerStatus(TsmServers servers) {
             Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
-                        Servers = repo.GetUpdatedServers(servers)
+                        TsmServers = repo.GetUpdatedTsmServers(servers)
                     }
                 };
             }

@@ -17,11 +17,11 @@ namespace uOperate.TSMServer.Api.Controllers {
             if (command != null) {
                 commandString = command.Command;
             }
-            WebApiApplication.Log.Info(string.Format("Command {0} on Server {1}", commandString, serverId));
+            WebApiApplication.Log.Info(string.Format("Command {0} on TsmServer {1}", commandString, serverId));
 
             var result = new Result();
             using (var repo = new Repository()) {
-                var errorString = repo.ExecuteCommandOnServer(serverId, command);
+                var errorString = repo.ExecuteCommandOnTsmServer(serverId, command);
                 if (!string.IsNullOrWhiteSpace(errorString)) {
                     var status = new Status { Code = ResultStatusCodes.Error, Message = errorString };
                     result.ResultStatus = status;

@@ -1,24 +1,24 @@
 ﻿namespace uOperate.TSMServer.Api.Models {
-    public enum ServerRoles {
+    public enum TsmServerRoles {
         LibraryManager = 1,
         LibraryClient = 2,
         ConfigurationManager = 3,
         EventServer = 4
     }
 
-    public enum ServerStatus {
+    public enum TsmServerStatus {
         Error = 0,
         Ok = 1,
         Warning = 2
     }
 
-    public enum ServerProcessStatus {
+    public enum TsmServerProcessStatus {
         Error = 0,
         Running = 1,
         Waiting = 2
     }
 
-    public enum ServerProcessHandlingType {
+    public enum TsmServerProcessHandlingType {
         NotSet = -1,
         Cancel = 0,
         Reply = 1

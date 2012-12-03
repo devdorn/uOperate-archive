@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace uOperate.TSMServer.Api.Models {
+    /*
+DATAMOVERS	MOVER_NAME	1	D	VARCHAR	64	0	FALSE	Data Mover Name                                                                 
+DATAMOVERS	TYPE			VARCHAR	15	0	FALSE	Data Mover Type                                                                 
+DATAMOVERS	HL_ADDRESS			VARCHAR	1024	0	FALSE	IP Address                                                                      
+DATAMOVERS	LL_ADDRESS			VARCHAR	1024	0	FALSE	TCP/IP Port Number                                                              
+DATAMOVERS	USER_NAME			VARCHAR	64	0	FALSE	User Name                                                                       
+DATAMOVERS	DATA_FORMAT			VARCHAR	30	0	FALSE	Storage Pool Data Format                                                        
+DATAMOVERS	ONLINE			VARCHAR	40	0	FALSE	On-Line                                                                         
+DATAMOVERS	LAST_UPDATE_BY			VARCHAR	64	0	FALSE	Last Update by (administrator)                                                  
+DATAMOVERS	LAST_UPDATE			TIMESTAMP	0	0	FALSE	Last Update Date/Time           
+     * */
+    public class Datamover : BaseOperationItem {
+
+    }
+}

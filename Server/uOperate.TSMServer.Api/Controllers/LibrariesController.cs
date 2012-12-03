@@ -28,7 +28,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
-                        Libraries = repo.GetLibrariesForServer(serverId)
+                        Libraries = repo.GetLibrariesForTsmServer(serverId)
                     }
                 };
             }

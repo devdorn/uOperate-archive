@@ -36,13 +36,13 @@ namespace uOperate.TSMServer.Api {
 
             config.Routes.MapHttpRoute(
                    name: "SubRouteLibraryVolumes",
-                   routeTemplate: "api/servers/{serverId}/libraries/{libraryId}/libraryvolumes/{id}",
+                   routeTemplate: "api/tsmservers/{serverId}/libraries/{libraryId}/libraryvolumes/{id}",
                    defaults: new { id = RouteParameter.Optional, Controller = "LibraryVolumes" }
             );
             
             config.Routes.MapHttpRoute(
                    name: "SubRouteGlobal",
-                   routeTemplate: "api/servers/{serverId}/{controller}/{id}",
+                   routeTemplate: "api/tsmservers/{serverId}/{controller}/{id}",
                    defaults: new { id = RouteParameter.Optional }
             );
 

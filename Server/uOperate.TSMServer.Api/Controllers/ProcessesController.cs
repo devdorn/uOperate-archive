@@ -11,7 +11,7 @@ using uOperate.TSMServer.Api.Data;
 using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Controllers {
-    [RoutePrefix("api/servers/{serverId}/processes")]
+    [RoutePrefix("api/tsmservers/{serverId}/processes")]
     public class ProcessesController : AuthorizedApiController {
 
         [GET("")]
@@ -20,7 +20,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
-                        OperationItemActionLogEntries = repo.GetProcessesForServer(serverId)
+                        OperationItemActionLogEntries = repo.GetProcessesForTsmServer(serverId)
                     }
                 };
             }
@@ -42,12 +42,12 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         [GET("{id}/request/{request}")]
         [HttpGet]
-        public HttpResponseMessage HandleProcess(string serverId, string id, ServerProcessHandlingType request) {
+        public HttpResponseMessage HandleProcess(string serverId, string id, TsmServerProcessHandlingType request) {
             Result result = null;
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
-                        OperationItemActionLogEntries = repo.HandleProcessForServer(serverId, id, request)
+                        OperationItemActionLogEntries = repo.HandleProcessForTsmServer(serverId, id, request)
                     }
                 };
             }
@@ -60,7 +60,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
-                        OperationItemActionLogEntries = repo.GetProcessesForServerWithFilter(serverId, type, null)
+                        OperationItemActionLogEntries = repo.GetProcessesForTsmServerWithFilter(serverId, type, null)
                     }
                 };
             }
@@ -73,7 +73,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             using (var repo = new Repository()) {
                 result = new Result {
                     Data = new {
-                        OperationItemActionLogEntries = repo.GetProcessesForServerWithFilter(serverId, OperationItemTypes.NotSet, itemId)
+                        OperationItemActionLogEntries = repo.GetProcessesForTsmServerWithFilter(serverId, OperationItemTypes.NotSet, itemId)
                     }
                 };
             }

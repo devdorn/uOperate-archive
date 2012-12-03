@@ -14,8 +14,8 @@ namespace uOperate.TSMServer.Api.Controllers {
         public HttpResponseMessage GetCapabilitiesForServer(string serverId) {
             Result result = null;
             using (var repo = new Repository()) {
-                var server = repo.GetServerById(serverId);
-                if (server.Status == ServerStatus.Error) {
+                var server = repo.GetTsmServerById(serverId);
+                if (server.Status == TsmServerStatus.Error) {
                     result = new Result {
                         ResultStatus = new Status {
                             Code = ResultStatusCodes.Error,
@@ -25,7 +25,7 @@ namespace uOperate.TSMServer.Api.Controllers {
                 } else {
                     result = new Result {
                         Data = new {
-                            Capabilities = repo.GetCapabilitiesForServer(serverId)
+                            Capabilities = repo.GetCapabilitiesForTsmServer(serverId)
                         }
                     };
                 }
