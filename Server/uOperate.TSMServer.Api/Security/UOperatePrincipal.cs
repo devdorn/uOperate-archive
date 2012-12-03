@@ -4,7 +4,7 @@ using System.Linq;
 using System.Security.Principal;
 using System.Web;
 
-namespace UOperate.TSMServer.Api.Security {
+namespace uOperate.TSMServer.Api.Security {
     public class UOperatePrincipal : System.Security.Principal.IPrincipal {
 
         public UOperatePrincipal(UOperateIdentity identity) {

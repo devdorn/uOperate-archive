@@ -6,13 +6,13 @@ using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Serialization;
 using System.Net.Http.Headers;
 using Newtonsoft.Json;
-using UOperate.TSMServer.Api.Controllers;
-using UOperate.TSMServer.Api.Filters;
+using uOperate.TSMServer.Api.Controllers;
+using uOperate.TSMServer.Api.Filters;
 using System.Web.Http.Controllers;
-using UOperate.TSMServer.Api.Common.Utils;
-using UOperate.TSMServer.Api.Handlers;
+using uOperate.TSMServer.Api.Common.Utils;
+using uOperate.TSMServer.Api.Handlers;
 
-namespace UOperate.TSMServer.Api {
+namespace uOperate.TSMServer.Api {
     public static class WebApiConfig {
         public static void Register(HttpConfiguration config) {
 

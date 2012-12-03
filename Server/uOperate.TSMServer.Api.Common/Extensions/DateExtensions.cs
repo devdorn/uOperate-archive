@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace UOperate.TSMServer.Api.Common.Extensions {
+namespace uOperate.TSMServer.Api.Common.Extensions {
     public static class DateExtensions {
         /// <summary>
         /// Liefert einen TimeStamp im Format

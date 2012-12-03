@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace UOperate.TSMServer.Api.Models {
+namespace uOperate.TSMServer.Api.Models {
     public class Capability {
         [JsonProperty("id")]
         public int Identifier { get; set; }

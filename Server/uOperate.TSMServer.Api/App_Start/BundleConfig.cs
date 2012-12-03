@@ -2,7 +2,7 @@
 using System.Web.Optimization;
 
 // ReSharper disable CheckNamespace
-namespace UOperate.TSMServer.Api {
+namespace uOperate.TSMServer.Api {
 // ReSharper restore CheckNamespace
     public class BundleConfig {
         // For more information on Bundling, visit http://go.microsoft.com/fwlink/?LinkId=254725

@@ -3,9 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using UOperate.TSMServer.Api.Models;
+using uOperate.TSMServer.Api.Models;
 
-namespace UOperate.TSMServer.Api.Data {
+namespace uOperate.TSMServer.Api.Data {
     public class Repository : IDisposable {
         protected ILog Logger;
 

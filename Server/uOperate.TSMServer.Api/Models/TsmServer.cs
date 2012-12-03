@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 using System.Collections.Generic;
 
-namespace UOperate.TSMServer.Api.Models {
+namespace uOperate.TSMServer.Api.Models {
 
     public class TsmServer {
         public string ServerName { get; set; }

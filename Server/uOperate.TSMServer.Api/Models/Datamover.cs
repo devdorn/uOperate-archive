@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace UOperate.TSMServer.Api.Models {
+namespace uOperate.TSMServer.Api.Models {
     /*
 TABNAME	    COLNAME	    IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
 DATAMOVERS	MOVER_NAME	1	D	VARCHAR	64	0	FALSE	Data Mover Name                                                                 

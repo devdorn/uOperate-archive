@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace UOperate.TSMServer.Api.Models {
+namespace uOperate.TSMServer.Api.Models {
     /*
      * VOLUMES	VOLUME_NAME	1	A	VARCHAR	1025	0	FALSE	Volume Name                                                                     
 VOLUMES	STGPOOL_NAME			VARCHAR	31	0	FALSE	Storage Pool Name                                                               

@@ -6,9 +6,9 @@ using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using UOperate.TSMServer.Api.Security;
+using uOperate.TSMServer.Api.Security;
 
-namespace UOperate.TSMServer.Api.Tests {
+namespace uOperate.TSMServer.Api.Tests {
     [TestClass]
     public class SecurityTests {
 

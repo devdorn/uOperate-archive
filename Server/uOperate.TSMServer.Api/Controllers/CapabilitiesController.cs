@@ -4,11 +4,11 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
-using UOperate.TSMServer.Api.Common.Services;
-using UOperate.TSMServer.Api.Data;
-using UOperate.TSMServer.Api.Models;
+using uOperate.TSMServer.Api.Common.Services;
+using uOperate.TSMServer.Api.Data;
+using uOperate.TSMServer.Api.Models;
 
-namespace UOperate.TSMServer.Api.Controllers {
+namespace uOperate.TSMServer.Api.Controllers {
     public class CapabilitiesController : AuthorizedApiController {
 
         public HttpResponseMessage GetCapabilitiesForServer(string serverId) {

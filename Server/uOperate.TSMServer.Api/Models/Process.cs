@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace UOperate.TSMServer.Api.Models {
+namespace uOperate.TSMServer.Api.Models {
     /*
 PROCESSES	PROCESS_NUM	1	A	INTEGER	0	0	FALSE	Process Number                                                                  
 PROCESSES	PROCESS			VARCHAR	64	0	FALSE	Process Description                                                             

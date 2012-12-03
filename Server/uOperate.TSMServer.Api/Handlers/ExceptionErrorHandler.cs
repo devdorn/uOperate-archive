@@ -5,9 +5,9 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web;
-using UOperate.TSMServer.Api.Common.Services;
+using uOperate.TSMServer.Api.Common.Services;
 
-namespace UOperate.TSMServer.Api.Handlers {
+namespace uOperate.TSMServer.Api.Handlers {
 
     public class ExceptionErrorHandler : DelegatingHandler {
         protected async override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, System.Threading.CancellationToken cancellationToken) {

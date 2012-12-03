@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("UOperate.TSMServer.Api")]
+[assembly: AssemblyTitle("uOperate.TSMServer.Api")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("UrwTec GmbH")]
-[assembly: AssemblyProduct("UOperate.TSMServer.Api")]
+[assembly: AssemblyProduct("uOperate.TSMServer.Api")]
 [assembly: AssemblyCopyright("Copyright ©  2012")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

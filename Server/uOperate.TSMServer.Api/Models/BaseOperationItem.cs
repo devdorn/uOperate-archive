@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace UOperate.TSMServer.Api.Models {
+namespace uOperate.TSMServer.Api.Models {
     public class BaseOperationItem {
         [JsonProperty("runningProcesses")]
         public bool HasRunningProcesses { get; set; }

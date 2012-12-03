@@ -6,7 +6,7 @@ using System.Xml.Serialization;
 using Newtonsoft.Json;
 
 
-namespace UOperate.TSMServer.Api.Common.Utils {
+namespace uOperate.TSMServer.Api.Common.Utils {
     public class CommonHelper {
 
         public static string ObjectToXml<T>(T theObject) where T : class {

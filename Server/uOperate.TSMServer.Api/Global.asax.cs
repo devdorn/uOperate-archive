@@ -10,7 +10,7 @@ using log4net;
 using System.Globalization;
 using System.Threading;
 
-namespace UOperate.TSMServer.Api {
+namespace uOperate.TSMServer.Api {
     // Note: For instructions on enabling IIS6 or IIS7 classic mode, 
     // visit http://go.microsoft.com/?LinkId=9394801
 

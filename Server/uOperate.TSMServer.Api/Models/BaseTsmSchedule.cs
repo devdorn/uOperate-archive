@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace UOperate.TSMServer.Api.Models {
+namespace uOperate.TSMServer.Api.Models {
     public class BaseTsmSchedule : BaseOperationItem {
         public string ScheduleName { get; set; }
         public string Description { get; set; }
