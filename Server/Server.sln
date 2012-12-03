@@ -1,11 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UOperate.TSMServer.Api", "uOperate.TSMServer.Api\UOperate.TSMServer.Api.csproj", "{14CCEDFE-2D28-4D5E-BF16-317105979D50}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api", "uOperate.TSMServer.Api\uOperate.TSMServer.Api.csproj", "{14CCEDFE-2D28-4D5E-BF16-317105979D50}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UOperate.TSMServer.Api.Tests", "uOperate.TSMServer.Api.Tests\UOperate.TSMServer.Api.Tests.csproj", "{66FF986E-089C-4829-BCCE-B1AD9965EF2E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api.Tests", "uOperate.TSMServer.Api.Tests\uOperate.TSMServer.Api.Tests.csproj", "{66FF986E-089C-4829-BCCE-B1AD9965EF2E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UOperate.TSMServer.Api.Common", "uOperate.TSMServer.Api.Common\UOperate.TSMServer.Api.Common.csproj", "{6E1AF297-9106-4728-AA80-8D02B61DBCE7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api.Common", "uOperate.TSMServer.Api.Common\uOperate.TSMServer.Api.Common.csproj", "{6E1AF297-9106-4728-AA80-8D02B61DBCE7}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{A8778CE6-65B1-494A-91AB-3023734E4D4D}"
 	ProjectSection(SolutionItems) = preProject
