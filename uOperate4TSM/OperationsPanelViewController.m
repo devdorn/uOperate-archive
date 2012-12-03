@@ -17,14 +17,6 @@
 
 @implementation OperationsPanelViewController
 
-- (id)initWithServer:(TsmServer *)server andStyle:(UITableViewStyle)style {
-    self = [super initWithServer:server andStyle:style];
-    if (self) {
-        
-    }
-    return self;
-}
-
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     
@@ -46,6 +38,9 @@
 
 - (void)refreshData {
     if (self.isLoading) return;
+    if (self.currentServer.status == TsmServerStatusError) {
+        return;
+    }
     
     [SVProgressHUD show];
     self.loading = YES;

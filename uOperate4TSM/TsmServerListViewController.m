@@ -147,7 +147,7 @@
     
     NSMutableArray *roleTexts = [NSMutableArray array];
     for (id obj in [server roles]) {
-        ServerRole role = [obj intValue];
+        TsmServerRole role = [obj intValue];
         [roleTexts addObject:[TsmServer serverRoleToString:role]];
     }
     

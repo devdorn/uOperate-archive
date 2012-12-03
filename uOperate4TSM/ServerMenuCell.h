@@ -21,6 +21,6 @@
 + (NSString *)cellIdentifier;
 + (NSString *)nibName;
 
-- (void)setStatusAppearanceForServerStatus:(ServerStatus)status;
+- (void)setStatusAppearanceForServerStatus:(TsmServerStatus)status;
 
 @end

@@ -24,20 +24,20 @@
     self.title = serverName;
 }
 
-+ (NSString *)serverRoleToString:(ServerRole)serverRole {
++ (NSString *)serverRoleToString:(TsmServerRole)serverRole {
     NSString *result = nil;
     
     switch(serverRole) {
-        case ServerRoleConfigurationManager:
+        case TsmServerRoleConfigurationManager:
             result = @"CM"; // @"Configuration Manager";
             break;
-        case ServerRoleLibraryClient:
+        case TsmServerRoleLibraryClient:
             result = @"LC"; // @"Library Client";
             break;
-        case ServerRoleEventServer:
+        case TsmServerRoleEventServer:
             result = @"ES"; //@"Event Server";
             break;
-        case ServerRoleLibraryManager:
+        case TsmServerRoleLibraryManager:
             result = @"LM"; //@"Library Manager";
             break;
         default:

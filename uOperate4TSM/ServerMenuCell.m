@@ -72,7 +72,7 @@
     [self setTextColorSelected:selected];
 }
 
-- (void)setStatusAppearanceForServerStatus:(ServerStatus) status {
+- (void)setStatusAppearanceForServerStatus:(TsmServerStatus) status {
     self.statusImageView.image = [[UTThemeManager sharedTheme]serverStatusImageForStatus:status];
     self.statusImageView.hidden = NO;
 }

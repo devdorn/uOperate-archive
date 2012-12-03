@@ -893,21 +893,21 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             [newServer setRoles:[NSArray arrayWithObjects:[NSNumber numberWithInt:randomServerRole], nil]];
         }else {
             [newServer setRoles:[NSArray arrayWithObjects:
-                                 [NSNumber numberWithInt:ServerRoleConfigurationManager],
-                                 [NSNumber numberWithInt:ServerRoleEventServer],
-                                 [NSNumber numberWithInt:ServerRoleLibraryManager], nil]];
+                                 [NSNumber numberWithInt:TsmServerRoleConfigurationManager],
+                                 [NSNumber numberWithInt:TsmServerRoleEventServer],
+                                 [NSNumber numberWithInt:TsmServerRoleLibraryManager], nil]];
         }
         
         if (i % 1 == 0) {
-            [newServer setStatus:ServerStatusOK];        
+            [newServer setStatus:TsmServerStatusOK];        
         }
         
         if (i % 2 == 0) {
-            [newServer setStatus:ServerStatusWarning];        
+            [newServer setStatus:TsmServerStatusWarning];        
         }
 
         if (i % 3 == 0) {
-               [newServer setStatus:ServerStatusError];        
+               [newServer setStatus:TsmServerStatusError];        
         }
         
         [newServer setVersion:@"10"];

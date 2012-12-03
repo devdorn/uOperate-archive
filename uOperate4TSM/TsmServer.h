@@ -10,28 +10,27 @@
 #import "BaseUOperateModel.h"
 
 typedef enum {
-    ServerRoleLibraryManager = 1,
-    ServerRoleLibraryClient = 2,
-    ServerRoleConfigurationManager = 3,
-    ServerRoleEventServer = 4
-}ServerRole;
+    TsmServerRoleLibraryManager = 1,
+    TsmServerRoleLibraryClient = 2,
+    TsmServerRoleConfigurationManager = 3,
+    TsmServerRoleEventServer = 4
+}TsmServerRole;
 
 typedef enum {
-    ServerStatusError = 0,
-    ServerStatusOK = 1,
-    ServerStatusWarning = 2
-}ServerStatus;
+    TsmServerStatusError = 0,
+    TsmServerStatusOK = 1,
+    TsmServerStatusWarning = 2
+}TsmServerStatus;
 
 @interface TsmServer : BaseUOperateModel <NSCopying>
 @property (nonatomic, copy) NSString *serverName;
 @property (nonatomic, copy) NSString *hostName;
 @property (nonatomic, copy) NSArray *roles;
-@property (nonatomic) ServerStatus status;
+@property (nonatomic) TsmServerStatus status;
 @property (nonatomic, copy) NSString *version;
 
 - (id)initWithServerId:(NSString *)serverId;
-//- (id)initWithServerName:(NSString *)serverName;
 
-+ (NSString *)serverRoleToString:(ServerRole)serverRole;
++ (NSString *)serverRoleToString:(TsmServerRole)serverRole;
 
 @end
