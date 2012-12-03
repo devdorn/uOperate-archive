@@ -21,6 +21,11 @@
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
+
++ (OperationItemType)operationItemTypeForClass {
+    return OperationItemTypeUnknown;
+}
+
 - (NSArray *)labelValueListFromObject {
     [NSException raise:@"Unimplemented"
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];

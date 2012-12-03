@@ -389,11 +389,38 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                          usingBlock:block];
 }
 
+#pragma mark - Global OperationItem loading
+- (void)loadOperationItemsForServer:(Server *)server
+               withOperationItemTyp:(OperationItemType)operationItemType
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError *error))block {
+
+    switch (operationItemType) {
+        case OperationItemTypeDrive: {
+            [self loadDrivesForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+        case OperationItemTypeLibrary: {
+            [self loadLibrariesForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+        case OperationItemTypeLibraryVolume: {
+            // ignore
+            break;
+        }
+        case OperationItemTypeUnknown:{
+            // ignore
+            break;
+        }
+    }
+}
+
+
 
 #pragma mark - Libraries
 - (void)loadLibrariesForServer:(Server *)server
          withRequestIdentifier:(id)requestIdentifier
-                      andBlock:(void (^)(id data, NSError * error))block {
+                      andBlock:(void (^)(id data, NSError *error))block {
 
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchLibrariesForServer:server];
@@ -410,7 +437,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 - (void)loadLibraryVolumesForLibrary:(Library *)library
                           withFilter:(NSDictionary *)filter
                requestIdentifier:(id)requestIdentifier
-                            andBlock:(void (^)(id data, NSError * error))block {
+                            andBlock:(void (^)(id data, NSError *error))block {
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:library];
         block(data, nil);
@@ -442,7 +469,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
 - (void)loadDrivesForServer:(Server *)server
       withRequestIdentifier:(id)requestIdentifier
-                   andBlock:(void (^)(id data, NSError * error))block {
+                   andBlock:(void (^)(id data, NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
@@ -475,7 +502,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
-- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block {
+- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
     XLog(@"ressourcePath = %@", ressourcePath);
     
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
@@ -483,7 +510,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }];
 }
 
-- (void)postObject:(NSObject *)object withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block {
+- (void)postObject:(NSObject *)object withServer:(Server *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
 
     [self.objectManager postObject:object usingBlock:^(RKObjectLoader *loader) {
         loader.targetObject = nil;

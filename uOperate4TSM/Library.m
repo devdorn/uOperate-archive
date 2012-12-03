@@ -18,7 +18,7 @@
 @implementation Library
 
 - (OperationItemType)operationItemType {
-    return OperationItemTypeLibrary;
+    return [Library operationItemTypeForClass];
 }
 
 - (void)setLibraryName:(NSString *)libraryName {
@@ -194,5 +194,10 @@
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
     return result;
 }
+
++ (OperationItemType)operationItemTypeForClass {
+    return OperationItemTypeLibrary;
+}
+
 
 @end

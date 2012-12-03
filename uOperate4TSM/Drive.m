@@ -18,7 +18,7 @@
 }
 
 - (OperationItemType)operationItemType {
-    return OperationItemTypeDrive;
+    return [Drive operationItemTypeForClass];
 }
 
 - (NSArray *)labelValueListFromObject {
@@ -99,6 +99,10 @@
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
     return result;
+}
+
++ (OperationItemType)operationItemTypeForClass {
+    return OperationItemTypeDrive;
 }
 
 @end

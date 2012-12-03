@@ -64,6 +64,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         withRequestIdentifier:(id)requestIdentifier
                      andBlock:(void (^)(id data, NSError * error))block;
 
+// global OperationItems loading
+- (void)loadOperationItemsForServer:(Server *)server
+               withOperationItemTyp:(OperationItemType)operationItemType
+              withRequestIdentifier:(id)requestIdentifier
+                           andBlock:(void (^)(id data, NSError * error))block;
+
 // Libraries
 - (void)loadLibrariesForServer:(Server *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
 - (void)loadLibraryVolumesForLibrary:(Library *)library

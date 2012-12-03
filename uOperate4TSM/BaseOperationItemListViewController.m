@@ -8,6 +8,7 @@
 
 #import "BaseOperationItemListViewController.h"
 #import "SortView.h"
+#import "KeyLabelValue.h"
 #import "OperationItemDetailViewController.h"
 #import "OperationItemActionsLogViewController.h"
 #import "OperationItemAction.h"
@@ -190,9 +191,22 @@
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    /*to override*/
-    [NSException raise:@"Unimplemented"
-                format:ERROR_STRING, NSStringFromSelector(_cmd)];
+    [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass] withRequestIdentifier:self
+                                                      andBlock:^(id data, NSError *error) {
+      if (!error) {
+          if (block) {
+              block(data);
+          }
+      } else {
+          [SVProgressHUD dismiss];
+          UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+              if (block) {
+                  block(data);
+              }
+          }];
+          [alert show];
+      }
+  }];
 }
 
 - (void)refreshData {
@@ -450,9 +464,9 @@
 }
 
 - (NSArray *)operationItemActionsForSelectedOperationItems {
-    [NSException raise:@"Unimplemented"
-                format:ERROR_STRING, NSStringFromSelector(_cmd)];
-    return [NSArray array];
+    self.currentActions = [self.sourceItemClass operationItemActionsForOperationItems:[self selectedItems]
+                                                                           andVersion:[[self currentServer] version]];
+    return self.currentActions;
 }
 
 #pragma mark - Actions
@@ -639,8 +653,7 @@
     
 
 #pragma mark - SortViewDelegate
-
-- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection {
+- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
     // scrolls back to the top only, when not refreshed!
     if (!_userRefresh) {
         if (self.tableView.contentOffset.y > 0.0f) {
@@ -648,13 +661,17 @@
         }
     }
     _userRefresh = NO;
+    KeyLabelValue *item = [self.sortItems objectAtIndex:index];
+    if (item) {
+        [[self sourceItems] sortUsingDescriptors:[self.sourceItemClass sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
+        [[self tableView] reloadData];
+    }
 }
 
+
 - (NSString *)keyPrefixForSavedSortParameters {
-    [NSException raise:@"Unimplemented"
-                format:ERROR_STRING, NSStringFromSelector(_cmd)];
-    
-    return @"";
+    XLog(@"%@", NSStringFromClass(self.sourceItemClass));
+    return NSStringFromClass(self.sourceItemClass);
 }
 
 - (void)sortView:(SortView *)sortView didHide:(BOOL)hide {
