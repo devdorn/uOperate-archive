@@ -1,10 +1,12 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
     /*
+TABNAME	    COLNAME	    IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
 ADMIN_SCHEDULES	SCHEDULE_NAME	1	A	VARCHAR	30	0	FALSE	Schedule Name                                                                   
 ADMIN_SCHEDULES	DESCRIPTION			VARCHAR	255	0	TRUE	Description                                                                     
 ADMIN_SCHEDULES	COMMAND			VARCHAR	512	0	TRUE	Command                                                                         
@@ -26,6 +28,9 @@ ADMIN_SCHEDULES	ENH_MONTH			VARCHAR	50	0	TRUE	Month
 ADMIN_SCHEDULES	DAYOFMONTH			VARCHAR	255	0	TRUE	Day of Month                                                                    
 ADMIN_SCHEDULES	WEEKOFMONTH			VARCHAR	50	0	TRUE	Week of Month                                                                   
      */
-    public class AdminSchedule :BaseOperationItem {
+    public class AdminSchedule : BaseTsmSchedule {
+        public string Command { get; set; }
+        [JsonProperty("active")]
+        public bool isActive { get; set;}
     }
 }

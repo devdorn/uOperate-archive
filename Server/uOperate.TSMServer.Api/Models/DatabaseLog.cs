@@ -5,6 +5,7 @@ using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
     /*
+TABNAME	    COLNAME	    IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
 LOG	AVAIL_SPACE_MB			INTEGER	0	0	FALSE	Available Space (MB)                                                            
 LOG	CAPACITY_MB			INTEGER	0	0	FALSE	Assigned Capacity (MB)                                                          
 LOG	MAX_EXTENSION_MB			INTEGER	0	0	FALSE	Maximum Extension (MB)                                                          
