@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace uOperate.TSMServer.Api.Models {
+namespace UOperate.TSMServer.Api.Models {
     /*
 SCRIPTS	NAME	1	A	VARCHAR	30	0	FALSE	Name                                                                            
 SCRIPTS	LINE	2	A	INTEGER	0	0	FALSE	Line Number                                                                     

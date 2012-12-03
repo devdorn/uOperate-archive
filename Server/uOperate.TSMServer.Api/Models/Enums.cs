@@ -1,4 +1,4 @@
-﻿namespace uOperate.TSMServer.Api.Models {
+﻿namespace UOperate.TSMServer.Api.Models {
     public enum TsmServerRoles {
         LibraryManager = 1,
         LibraryClient = 2,

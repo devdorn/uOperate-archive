@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace uOperate.TSMServer.Api.Security {
+namespace UOperate.TSMServer.Api.Security {
     public class AuthenticationToken {
 
         public AuthenticationToken(string username) {

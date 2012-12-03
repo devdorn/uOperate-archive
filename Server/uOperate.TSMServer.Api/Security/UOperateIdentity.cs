@@ -1,7 +1,7 @@
 ﻿using System;
-using uOperate.TSMServer.Api.Models;
+using UOperate.TSMServer.Api.Models;
 
-namespace uOperate.TSMServer.Api.Security {
+namespace UOperate.TSMServer.Api.Security {
     public class UOperateIdentity : System.Security.Principal.IIdentity {
 
         public UOperateIdentity(User user) {

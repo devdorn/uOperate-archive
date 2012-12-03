@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace uOperate.TSMServer.Api.Models {
+namespace UOperate.TSMServer.Api.Models {
     public class ActionLogEntry {
         public string ProcessItemTitle { get; set; }
         public string ProcessDescription { get; set; }

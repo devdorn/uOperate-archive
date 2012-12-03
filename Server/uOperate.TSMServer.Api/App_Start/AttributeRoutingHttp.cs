@@ -1,9 +1,9 @@
 using System.Web.Http;
 using AttributeRouting.Web.Http.WebHost;
 
-[assembly: WebActivator.PreApplicationStartMethod(typeof(uOperate.TSMServer.Api.App_Start.AttributeRoutingHttp), "Start")]
+[assembly: WebActivator.PreApplicationStartMethod(typeof(UOperate.TSMServer.Api.App_Start.AttributeRoutingHttp), "Start")]
 
-namespace uOperate.TSMServer.Api.App_Start {
+namespace UOperate.TSMServer.Api.App_Start {
     public static class AttributeRoutingHttp {
 		public static void RegisterRoutes(HttpRouteCollection routes) {
             

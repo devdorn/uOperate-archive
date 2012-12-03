@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace uOperate.TSMServer.Api.Models {
+namespace UOperate.TSMServer.Api.Models {
 
     public class User {
         public string Username { get; set; }

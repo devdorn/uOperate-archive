@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace uOperate.TSMServer.Api.Models {
+namespace UOperate.TSMServer.Api.Models {
     /*
 PATHS	SOURCE_NAME	1	D	VARCHAR	64	0	FALSE	Source Name                                                                     
 PATHS	SOURCE_TYPE	2	A	VARCHAR	15	0	FALSE	Source Type                                                                     

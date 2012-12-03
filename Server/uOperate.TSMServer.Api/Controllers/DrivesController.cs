@@ -4,11 +4,11 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
-using uOperate.TSMServer.Api.Common.Services;
-using uOperate.TSMServer.Api.Data;
-using uOperate.TSMServer.Api.Models;
+using UOperate.TSMServer.Api.Common.Services;
+using UOperate.TSMServer.Api.Data;
+using UOperate.TSMServer.Api.Models;
 
-namespace uOperate.TSMServer.Api.Controllers {
+namespace UOperate.TSMServer.Api.Controllers {
     public class DrivesController : AuthorizedApiController {
 
         public HttpResponseMessage GetDriveById(string serverId, string id) {

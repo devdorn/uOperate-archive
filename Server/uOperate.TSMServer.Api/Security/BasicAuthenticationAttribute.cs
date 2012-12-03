@@ -5,10 +5,10 @@ using System.Net.Http;
 using System.Text;
 using System.Web;
 using System.Web.Http.Controllers;
-using uOperate.TSMServer.Api.Common.Utils;
-using uOperate.TSMServer.Api.Models;
+using UOperate.TSMServer.Api.Common.Utils;
+using UOperate.TSMServer.Api.Models;
 
-namespace uOperate.TSMServer.Api.Security {
+namespace UOperate.TSMServer.Api.Security {
     public class BasicAuthenticationAttribute : System.Web.Http.Filters.ActionFilterAttribute {
 
         private bool AuthorizeRequest(HttpActionContext actionContext) {

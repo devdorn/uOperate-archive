@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace uOperate.TSMServer.Api.Models {
+namespace UOperate.TSMServer.Api.Models {
     /*
 MGMTCLASSES	DOMAIN_NAME	1	A	VARCHAR	30	0	FALSE	Policy Domain Name                                                              
 MGMTCLASSES	SET_NAME	2	A	VARCHAR	30	0	FALSE	Policy Set Name                                                                 

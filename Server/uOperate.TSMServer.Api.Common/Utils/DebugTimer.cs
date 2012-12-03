@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace uOperate.TSMServer.Api.Common.Utils {
+namespace UOperate.TSMServer.Api.Common.Utils {
     // url: http://weblogs.asp.net/avnerk/archive/2005/09/28/426150.aspx   
     /*
      public void SomeMethod ()

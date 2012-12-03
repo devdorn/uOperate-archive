@@ -54,9 +54,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\uOperate.TSMServer.Api\uOperate.TSMServer.Api.csproj">
+    <ProjectReference Include="..\uOperate.TSMServer.Api\UOperate.TSMServer.Api.csproj">
       <Project>{14ccedfe-2d28-4d5e-bf16-317105979d50}</Project>
-      <Name>uOperate.TSMServer.Api</Name>
+      <Name>UOperate.TSMServer.Api</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

@@ -11,8 +11,8 @@
     <ProjectTypeGuids>{E3E379DF-F4C6-4180-9B81-6769533ABE47};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>uOperate.TSMServer.Api</RootNamespace>
-    <AssemblyName>uOperate.TSMServer.Api</AssemblyName>
+    <RootNamespace>UOperate.TSMServer.Api</RootNamespace>
+    <AssemblyName>UOperate.TSMServer.Api</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
@@ -320,9 +320,9 @@
     <Content Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\uOperate.TSMServer.Api.Common\uOperate.TSMServer.Api.Common.csproj">
+    <ProjectReference Include="..\uOperate.TSMServer.Api.Common\UOperate.TSMServer.Api.Common.csproj">
       <Project>{6e1af297-9106-4728-aa80-8d02b61dbce7}</Project>
-      <Name>uOperate.TSMServer.Api.Common</Name>
+      <Name>UOperate.TSMServer.Api.Common</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

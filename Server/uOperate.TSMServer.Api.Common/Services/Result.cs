@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace uOperate.TSMServer.Api.Common.Services {
+namespace UOperate.TSMServer.Api.Common.Services {
 
     public class Result {
         [JsonProperty(Order = 1, PropertyName = "status")]

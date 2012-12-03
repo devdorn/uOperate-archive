@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 
-namespace uOperate.TSMServer.Api.Controllers {
+namespace UOperate.TSMServer.Api.Controllers {
     public class HomeController : Controller {
         public ActionResult Index() {
             return View();

@@ -2,7 +2,7 @@
 using System.Web.Mvc;
 
 // ReSharper disable CheckNamespace
-namespace uOperate.TSMServer.Api {
+namespace UOperate.TSMServer.Api {
 // ReSharper restore CheckNamespace
     public class FilterConfig {
         public static void RegisterGlobalFilters(GlobalFilterCollection filters) {

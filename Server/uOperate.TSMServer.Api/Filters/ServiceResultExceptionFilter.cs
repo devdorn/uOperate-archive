@@ -4,9 +4,9 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http.Controllers;
 using System.Web.Http.Filters;
-using uOperate.TSMServer.Api.Common.Services;
+using UOperate.TSMServer.Api.Common.Services;
 
-namespace uOperate.TSMServer.Api.Filters {
+namespace UOperate.TSMServer.Api.Filters {
     public class ServiceResultExceptionFilter : ExceptionFilterAttribute {
 
         public override void OnException(HttpActionExecutedContext context) {

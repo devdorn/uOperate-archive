@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace uOperate.TSMServer.Api.Models {
+namespace UOperate.TSMServer.Api.Models {
     /*
 SERVERS	SERVER_NAME	1	A	VARCHAR	64	0	FALSE	Server Name                                                                     
 SERVERS	COMMMETH			VARCHAR	8	0	TRUE	Comm. Method                                                                    
