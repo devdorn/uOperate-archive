@@ -14,11 +14,21 @@ namespace uOperate.TSMServer.Api.Controllers {
         public HttpResponseMessage GetCapabilitiesForServer(string serverId) {
             Result result = null;
             using (var repo = new Repository()) {
-                result = new Result {
-                    Data = new {
-                        Capabilities = repo.GetCapabilitiesForServer(serverId)
-                    }
-                };
+                var server = repo.GetTsmServerById(serverId);
+                if (server.Status == TsmServerStatus.Error) {
+                    result = new Result {
+                        ResultStatus = new Status {
+                            Code = ResultStatusCodes.Error,
+                            Message = Resource.Error_Capability_Server_Error
+                        }
+                    };
+                } else {
+                    result = new Result {
+                        Data = new {
+                            Capabilities = repo.GetCapabilitiesForTsmServer(serverId)
+                        }
+                    };
+                }
             }
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }

@@ -17,21 +17,21 @@ namespace uOperate.TSMServer.Api.Data {
         public Repository() {
             InitLogger();
         }
-        #region Server
-        public IEnumerable<Server> GetServers() {
-            return DemoData.GetServers();
+        #region TsmServer
+        public IEnumerable<TsmServer> GetTsmServers() {
+            return DemoData.GetTsmServers();
         }
 
-        public Server GetServerById(string id) {
-            return DemoData.GetServers()
+        public TsmServer GetTsmServerById(string id) {
+            return DemoData.GetTsmServers()
                     .FirstOrDefault(s => s.Id.Equals(id, StringComparison.CurrentCultureIgnoreCase));
         }
 
-        public IEnumerable<Server> GetUpdatedServers(Servers servers) {
-            return DemoData.GetUpdatedServers(servers.List);
+        public IEnumerable<TsmServer> GetUpdatedTsmServers(TsmServers servers) {
+            return DemoData.GetUpdatedTsmServers(servers.List);
         }
 
-        public string ExecuteCommandOnServer(string serverId, ExecutionCommand command) {
+        public string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand command) {
             var result = string.Empty;
 
             // if Error, than the error message is the result
@@ -43,8 +43,8 @@ namespace uOperate.TSMServer.Api.Data {
 
         #region Processes
 
-        public IEnumerable<ActionLogEntry> GetProcessesForServerWithFilter(string serverId, OperationItemTypes type, string itemId) {
-            var data = DemoData.GetActionLogEntriesForServer(serverId);
+        public IEnumerable<ActionLogEntry> GetProcessesForTsmServerWithFilter(string serverId, OperationItemTypes type, string itemId) {
+            var data = DemoData.GetActionLogEntriesForTsmServer(serverId);
 
             if (type != OperationItemTypes.NotSet) {
                 data = data.Where(al => al.OperationType == type);
@@ -57,37 +57,37 @@ namespace uOperate.TSMServer.Api.Data {
             return data;
         }
 
-        public ActionLogEntry HandleProcessForServer(string serverId, string id, ServerProcessHandlingType type) {
+        public ActionLogEntry HandleProcessForTsmServer(string serverId, string id, TsmServerProcessHandlingType type) {
             switch (type) {
-                case ServerProcessHandlingType.NotSet:
+                case TsmServerProcessHandlingType.NotSet:
                     break;
-                case ServerProcessHandlingType.Cancel:
+                case TsmServerProcessHandlingType.Cancel:
                     break;
-                case ServerProcessHandlingType.Reply:
+                case TsmServerProcessHandlingType.Reply:
                     break;
                 default:
                     break;
             }
 
-            var data = DemoData.GetActionLogEntriesForServer(serverId)
+            var data = DemoData.GetActionLogEntriesForTsmServer(serverId)
                     .FirstOrDefault(p => p.ProcessId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
 
             return data;
         }
 
-        public IEnumerable<ActionLogEntry> GetProcessesForServer(string serverId) {
-            return DemoData.GetActionLogEntriesForServer(serverId);
+        public IEnumerable<ActionLogEntry> GetProcessesForTsmServer(string serverId) {
+            return DemoData.GetActionLogEntriesForTsmServer(serverId);
         }
 
         public ActionLogEntry GetProcessById(string serverId, string id) {
-            return DemoData.GetActionLogEntriesForServer(serverId).FirstOrDefault(ae => ae.ProcessId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
+            return DemoData.GetActionLogEntriesForTsmServer(serverId).FirstOrDefault(ae => ae.ProcessId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
         }
 
         #endregion
 
         #region Capabilites
-        public IEnumerable<Capability> GetCapabilitiesForServer(string serverId) {
-            return DemoData.GetCapabilitiesForServer(serverId);
+        public IEnumerable<Capability> GetCapabilitiesForTsmServer(string serverId) {
+            return DemoData.GetCapabilitiesForTsmServer(serverId);
         }
 
         public IEnumerable<Capability> GetCapabilitiesForOperationItems(string serverId, BaseOperationItems operationItems) {
@@ -96,12 +96,12 @@ namespace uOperate.TSMServer.Api.Data {
         #endregion
 
         #region Libraries
-        public IEnumerable<Library> GetLibrariesForServer(string serverId) {
-            return DemoData.GetLibrariesForServer(serverId);
+        public IEnumerable<Library> GetLibrariesForTsmServer(string serverId) {
+            return DemoData.GetLibrariesForTsmServer(serverId);
         }
 
         public Library GetLibraryById(string serverId, string id) {
-            return DemoData.GetLibrariesForServer(serverId)
+            return DemoData.GetLibrariesForTsmServer(serverId)
                     .FirstOrDefault(l => l.Id.Equals(id, StringComparison.CurrentCultureIgnoreCase));
         }
 
@@ -131,12 +131,12 @@ namespace uOperate.TSMServer.Api.Data {
         #endregion
 
         #region Drives
-        public IEnumerable<Drive> GetDrivesForServer(string serverId) {
-            return DemoData.GetDrivesForServer(serverId);
+        public IEnumerable<Drive> GetDrivesForTsmServer(string serverId) {
+            return DemoData.GetDrivesForTsmServer(serverId);
         }
 
         public Drive GetDriveById(string serverId, string id) {
-            return DemoData.GetDrivesForServer(serverId)
+            return DemoData.GetDrivesForTsmServer(serverId)
                        .FirstOrDefault(d => d.Id.Equals(id, StringComparison.CurrentCultureIgnoreCase));
         }
 

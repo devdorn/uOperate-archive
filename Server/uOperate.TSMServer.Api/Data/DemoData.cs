@@ -9,34 +9,34 @@ namespace uOperate.TSMServer.Api.Data {
 
         static string LongDummyText = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
 
-        public static IEnumerable<Server> GetServers() {
-            var servers = new List<Server>();
+        public static IEnumerable<TsmServer> GetTsmServers() {
+            var servers = new List<TsmServer>();
 
             for (int i = 0; i < 20; i++) {
-                Server server = new Server {
+                TsmServer server = new TsmServer {
                     HostName = "TestHost" + i,
-                    Roles = new List<ServerRoles>
+                    Roles = new List<TsmServerRoles>
                                 {
-                                    ServerRoles.ConfigurationManager,
-                                    ServerRoles.LibraryClient,
-                                    ServerRoles.EventServer,
-                                    ServerRoles.LibraryManager
+                                    TsmServerRoles.ConfigurationManager,
+                                    TsmServerRoles.LibraryClient,
+                                    TsmServerRoles.EventServer,
+                                    TsmServerRoles.LibraryManager
                                 },
                     ServerName = "Server_" + i,
-                    Status = ServerStatus.Ok,
+                    Status = TsmServerStatus.Ok,
                     Version = "7.0"
                 };
 
                 if (i % 1 == 0) {
-                    server.Status = ServerStatus.Ok;
+                    server.Status = TsmServerStatus.Ok;
                 }
 
                 if (i % 2 == 0) {
-                    server.Status = ServerStatus.Warning;
+                    server.Status = TsmServerStatus.Warning;
                 }
 
                 if (i % 3 == 0) {
-                    server.Status = ServerStatus.Error;
+                    server.Status = TsmServerStatus.Error;
                 }
 
                 server.Id = server.ServerName;
@@ -46,13 +46,13 @@ namespace uOperate.TSMServer.Api.Data {
             return servers;
         }
 
-        public static IEnumerable<Server> GetUpdatedServers(IEnumerable<Server> servers) {
+        public static IEnumerable<TsmServer> GetUpdatedTsmServers(IEnumerable<TsmServer> servers) {
             if (servers == null) {
-                return new List<Server>();
+                return new List<TsmServer>();
             }
 
-            IEnumerable<Server> serverListComplete = DemoData.GetServers();
-            List<Server> serverListUpdated = new List<Server>();
+            IEnumerable<TsmServer> serverListComplete = DemoData.GetTsmServers();
+            List<TsmServer> serverListUpdated = new List<TsmServer>();
 
             var counter = 0;
             var rand = new Random();
@@ -63,7 +63,7 @@ namespace uOperate.TSMServer.Api.Data {
                 //}
                 var updatedServer = serverListComplete.FirstOrDefault(s => s.Id.Equals(server.Id, StringComparison.CurrentCultureIgnoreCase));
                 if (updatedServer != null) {
-                    updatedServer.Status = (ServerStatus)Enum.Parse(typeof(ServerStatus), counter.ToString());
+                    updatedServer.Status = (TsmServerStatus)Enum.Parse(typeof(TsmServerStatus), counter.ToString());
                     serverListUpdated.Add(updatedServer);
                 }
             }
@@ -71,7 +71,7 @@ namespace uOperate.TSMServer.Api.Data {
             return serverListUpdated;
         }
 
-        public static IEnumerable<ActionLogEntry> GetActionLogEntriesForServer(string serverId) {
+        public static IEnumerable<ActionLogEntry> GetActionLogEntriesForTsmServer(string serverId) {
             var logEntries = new List<ActionLogEntry>();
             if (string.IsNullOrWhiteSpace(serverId)) {
                 return logEntries;
@@ -80,7 +80,7 @@ namespace uOperate.TSMServer.Api.Data {
             for (int i = 0; i < 50; i++) {
                 var processId = string.Format("{0:0000}", i);
                 var logEntry = new ActionLogEntry {
-                    ProcessDescription = string.Format("Process called at Server = {0}", serverId),
+                    ProcessDescription = string.Format("Process called at TsmServer = {0}", serverId),
                     ProcessId = processId,
                     ProcessItemTitle = processId,
                     RequestId = i.ToString(),
@@ -88,11 +88,11 @@ namespace uOperate.TSMServer.Api.Data {
                 };
 
                 if (i % 3 == 0) {
-                    logEntry.ProcessStatus = ServerProcessStatus.Waiting;
+                    logEntry.ProcessStatus = TsmServerProcessStatus.Waiting;
                     logEntry.OperationType = OperationItemTypes.Library;
                     logEntry.OperationItemId = "LibraryName_" + i + "_" + serverId;
                 } else {
-                    logEntry.ProcessStatus = ServerProcessStatus.Running;
+                    logEntry.ProcessStatus = TsmServerProcessStatus.Running;
                     logEntry.OperationType = OperationItemTypes.Drive;
                     logEntry.OperationItemId = "DriveName_" + i + "_" + serverId;
                 }
@@ -103,14 +103,14 @@ namespace uOperate.TSMServer.Api.Data {
             return logEntries;
         }
 
-        public static IEnumerable<Drive> GetDrivesForServer(string serverId) {
+        public static IEnumerable<Drive> GetDrivesForTsmServer(string serverId) {
             var drives = new List<Drive>();
 
             if (string.IsNullOrWhiteSpace(serverId)) {
                 return drives;
             }
 
-            var processes = DemoData.GetActionLogEntriesForServer(serverId);
+            var processes = DemoData.GetActionLogEntriesForTsmServer(serverId);
 
             for (int i = 0; i < 100; i++) {
                 var driveName = "DriveName_" + i + "_" + serverId;
@@ -143,14 +143,14 @@ namespace uOperate.TSMServer.Api.Data {
             return drives;
         }
 
-        public static IEnumerable<Library> GetLibrariesForServer(string serverId) {
+        public static IEnumerable<Library> GetLibrariesForTsmServer(string serverId) {
             var libraries = new List<Library>();
 
             if (string.IsNullOrWhiteSpace(serverId)) {
                 return libraries;
             }
 
-            var processes = DemoData.GetActionLogEntriesForServer(serverId);
+            var processes = DemoData.GetActionLogEntriesForTsmServer(serverId);
 
             for (int i = 0; i < 100; i++) {
                 var libraryName = "LibraryName_" + i + "_" + serverId;
@@ -240,7 +240,7 @@ namespace uOperate.TSMServer.Api.Data {
             return libraryVolumes;
         }
 
-        public static IEnumerable<Capability> GetCapabilitiesForServer(string serverId) {
+        public static IEnumerable<Capability> GetCapabilitiesForTsmServer(string serverId) {
             var data = new List<Capability>();
 
             data.Add(new Capability(10100));
