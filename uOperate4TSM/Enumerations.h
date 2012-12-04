@@ -17,3 +17,9 @@ typedef enum {
     SortDirectionAscending,
     SortDirectionDescending
 } SortDirection;
+
+typedef enum {
+    No,
+    Yes,
+    Uncertain
+} YesNoType;
