@@ -58,8 +58,8 @@ namespace uOperate.TSMServer.Api.Data {
             var rand = new Random();
             foreach (var server in servers) {
                 counter = rand.Next(3);
-                //if (string.IsNullOrWhiteSpace(server.Id)) {
-                //    server.Id = string.Empty;
+                //if (string.IsNullOrWhiteSpace(server.ItemId)) {
+                //    server.ItemId = string.Empty;
                 //}
                 var updatedServer = serverListComplete.FirstOrDefault(s => s.Id.Equals(server.Id, StringComparison.CurrentCultureIgnoreCase));
                 if (updatedServer != null) {
@@ -135,7 +135,7 @@ namespace uOperate.TSMServer.Api.Data {
                 d.HasRunningProcesses =
                     (processes.FirstOrDefault(p => p.OperationItemId == d.DriveName) != null);
 
-                d.Id = d.DriveName;
+                d.ItemId = d.DriveName;
 
                 drives.Add(d);
             }
@@ -189,7 +189,7 @@ namespace uOperate.TSMServer.Api.Data {
                 l.HasRunningProcesses =
                    (processes.FirstOrDefault(p => p.OperationItemId == l.LibraryName) != null);
 
-                l.Id = l.LibraryName;
+                l.ItemId = l.LibraryName;
 
                 libraries.Add(l);
             }
@@ -223,7 +223,7 @@ namespace uOperate.TSMServer.Api.Data {
                     lv.Status = "scratch";
                 }
 
-                lv.Id = lv.VolumeName;
+                lv.ItemId = lv.VolumeName;
 
                 libraryVolumes.Add(lv);
             }
