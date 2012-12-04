@@ -25,6 +25,24 @@ ADMINS	PROFILE			    VARCHAR	500	0	TRUE	Managing profile
 ADMINS	PASSEXP			    INTEGER	0	0	FALSE	Password Expiration Period                                                      
 ADMINS	EMAIL_ADDRESS		VARCHAR	512	0	FALSE	Email Address                                                                   
      */
-    public class TsmAdministrator :BaseOperationItem {
+    public class TsmAdministrator : BaseOperationItem {
+        public string AdministratorName { get; set; }
+        public DateTime LastAccessDate { get; set; }
+        public DateTime PasswordSetDate { get; set; }
+        public string Contact { get; set; }
+        public YesNoTypes Locked { get; set; }
+        public byte InvalidSignOnCount { get; set; }
+        public string SystemPrivilege { get; set; }
+        public string PolicyPrivilege { get; set; }
+        public string StoragePrivilege { get; set; }
+        public string AnalystPrivilege { get; set; }
+        public string OperatorPrivilege { get; set; }
+        public string ClientAccessPrivilege { get; set; }
+        public string ClientOwnerPrivilege { get; set; }
+        public DateTime RegistrationDate { get; set; }
+        public string RegisteringAdmin { get; set; }
+        public string Profile { get; set; }
+        public int PasswordExpirationPeriod { get; set; }
+        public string EmailAddress { get; set; }
     }
 }

@@ -165,6 +165,7 @@
     <Compile Include="Handlers\ExceptionErrorHandler.cs" />
     <Compile Include="Handlers\SessionMessageHandler.cs" />
     <Compile Include="Models\ActionLogEntry.cs" />
+    <Compile Include="Models\BaseNode.cs" />
     <Compile Include="Models\BaseTsmSchedule.cs" />
     <Compile Include="Models\TsmAdministrator.cs" />
     <Compile Include="Models\AdminSchedule.cs" />
@@ -189,11 +190,11 @@
     <Compile Include="Models\Path.cs" />
     <Compile Include="Models\PolicySet.cs" />
     <Compile Include="Models\Process.cs" />
-    <Compile Include="Models\Server.cs" />
+    <Compile Include="Models\ServerNode.cs" />
     <Compile Include="Models\TsmServer.cs" />
     <Compile Include="Models\ServerScript.cs" />
-    <Compile Include="Models\Storagepool.cs" />
-    <Compile Include="Models\StoragepoolVolume.cs" />
+    <Compile Include="Models\StoragePool.cs" />
+    <Compile Include="Models\StoragePoolVolume.cs" />
     <Compile Include="Models\TsmSession.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

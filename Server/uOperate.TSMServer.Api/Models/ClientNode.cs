@@ -54,27 +54,11 @@ NODES	PROXY_TARGET			    VARCHAR	512	0	FALSE	Proxynode Target
 NODES	PROXY_AGENT			        VARCHAR	512	0	FALSE	Proxynode Agent                                                                 
 NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address                                                                   
      */
-    public class ClientNode : BaseOperationItem {
-        public string NodeName { get; set; }
+    public class ClientNode : BaseNode {
         public string PlatformName { get; set; }
         public string DomainName { get; set; }
-        public DateTime PasswordSetDate { get; set; }
-        public byte InvalidSignOnCount { get; set; }
         public string Contact { get; set; }
-        public CompressTypes Compression { get; set; }
-        public YesNoTypes ArchiveDeleteAllowed { get; set; }
         public YesNoTypes BackupDeleteAllowed { get; set; }
-        public YesNoTypes Locked { get; set; }
-        public DateTime LastAccessDate { get; set; }
-        public DateTime RegistrationDate { get; set; }
-        public string RegisteringAdmin { get; set; }
-        public string CommunicationMethodLastSession { get; set; }
-        public decimal BytesReceivedLastSession { get; set; }
-        public decimal BytesSendLastSession { get; set; }
-        public float DurationOfLastSession { get; set; }
-        public float IdleWaitLastSession { get; set; }
-        public float CommunicationWaitLastSession { get; set; }
-        public float MediaWaitLastSession { get; set; }
         public byte ClientVersion { get; set; }
         public byte ClientRelease { get; set; }
         public byte ClientLevel { get; set; }
@@ -82,7 +66,6 @@ NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address
         public string ClientOSLevel { get; set; }
         public string OptionSet { get; set; }
         public YesNoTypes Aggregation { get; set; }
-        public string Url { get; set; }
         public string NodeType { get; set; }
         public int PasswordExpirationPeriod { get; set; }
         public YesNoTypes KeepMountPoint { get; set; }
@@ -96,8 +79,6 @@ NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address
         public string DataWritePath { get; set; }
         public string DataReadPath { get; set; }
         public string SessionInitiation { get; set; }
-        public string ClientHLAddress { get; set; }
-        public string ClientLLAddress { get; set; }
         public string CollocationGroupName { get; set; }
         public string ProxyNodeTarget { get; set; }
         public string ProxyNodeAgent { get; set; }

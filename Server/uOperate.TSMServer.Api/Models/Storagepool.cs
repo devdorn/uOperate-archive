@@ -47,6 +47,45 @@ STGPOOLS	OFFSITERCLMLIMIT		VARCHAR	8	0	TRUE	Offsite Reclamation Limit
 STGPOOLS	RECLAMATIONTYPE			VARCHAR	9	0	FALSE	Reclamation Type                                                                
 STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT                                                                     
 */
-    public class Storagepool : BaseOperationItem {
+    public class StoragePool : BaseOperationItem {
+        public string StoragePoolName { get; set; }
+        public string StoragePoolType { get; set; }
+        public string DeviceClassName { get; set; }
+        public decimal EstimatedCapacity { get; set; }
+        public decimal SpaceTriggerUtil { get; set; }
+        public decimal PctUtil { get; set; }
+        public decimal PctMigr { get; set; }
+        public decimal PctLogical { get; set; }
+        public byte HighMigPct { get; set; }
+        public byte LowMigPct { get; set; }
+        public byte MigrationProcesses { get; set; }
+        public string NextStoragePool { get; set; }
+        public decimal MaximumSizeThreshold { get; set; }
+        public string Access { get; set; }
+        public string Description { get; set; }
+        public string OverflowLocation { get; set; }
+        public string Collate { get; set; }
+        public byte ReclamationThreshold { get; set; }
+        public int MaximumScratchVolumesAllowed { get; set; }
+        public int NumberOfScratchColumesUsed { get; set; }
+        public byte DelayPeriodForVolumeReuse { get; set; }
+        public string MigrationInProgess { get; set; }
+        public decimal AmountMigrated { get; set; }
+        public int ElapsedMigrationTime { get; set; }
+        public string ReclamationInProgress { get; set; }
+        public string LastUpdateBy { get; set; }
+        public DateTime LastUpdate { get; set; }
+        public string ReclaimStoragePool { get; set; }
+        public int MigrationDelay { get; set; }
+        public string MigrationContinue { get; set; }
+        public string StoragePoolDataFormat { get; set; }
+        public string CopyStoragePools { get; set; }
+        public string ActiveDataPools { get; set; }
+        public string ContinueCopyOnError { get; set; }
+        public string CRCData { get; set; }
+        public byte ReclamationProcess { get; set; }
+        public string OffsiteReclamationLimit { get; set; }
+        public string ReclamationType { get; set; }
+        public int ShredCount { get; set; }
     }
 }

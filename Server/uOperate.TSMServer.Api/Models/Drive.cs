@@ -5,7 +5,6 @@ using System.Linq;
 using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
-
 /*
 TABNAME	    COLNAME	    IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
     

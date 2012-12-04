@@ -32,12 +32,33 @@ VOLUMES	CHG_ADMIN			VARCHAR	30	0	FALSE	Last Update by (administrator)
 VOLUMES	BEGIN_RCLM_DATE		TIMESTAMP	0	0	TRUE	Begin Reclaim Period                                                            
 VOLUMES	END_RCLM_DATE		TIMESTAMP	0	0	TRUE	End Reclaim Period                                                              
 VOLUMES	VOL_ENCR_KEYMGR		VARCHAR	30	0	TRUE	Drive Encryption Key Manager                                                    
-     
      */
-    public class StoragepoolVolume : BaseOperationItem {
-
+    public class StoragePoolVolume : BaseOperationItem {
+        public string VolumeName { get; set; }
+        public string StoragePoolName { get; set; }
+        public string DeviceClassName { get; set; }
+        public decimal EstimatedCapacity { get; set; }
+        public int ScaledCapacityApplied { get; set; }
+        public decimal PctUtil { get; set; }
+        public string VolumeStatus { get; set; }
+        public string Access { get; set; }
+        public decimal PctReclaimableSpace { get; set; }
+        public string ScratchVolume { get; set; }
+        public string InErrorState { get; set; }
+        public byte NumberOfWritableSides { get; set; }
+        public int NumberOfTimesMounted { get; set; }
+        public int WritePassNumber { get; set; }
+        public DateTime DateLastWritten { get; set; }
+        public DateTime DateLastRead { get; set; }
+        public DateTime DateBecamePending { get; set; }
+        public int NumberOfWriteErrors { get; set; }
+        public int NumberOfReadErrors { get; set; }
+        public string VolumeLocation { get; set; }
+        public string MvsLanfreeCapable { get; set; }
+        public DateTime BeginReclaimPeriod { get; set; }
+        public DateTime EndReclaimPeriod { get; set; }
+        public string DriveEncryptionKeyManager { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
-
     }
 }
