@@ -153,8 +153,6 @@
     [self setEditing:NO animated:YES];
     if (_dataChanged) {
         [self saveServerList];
-//        [self performSelector: @selector(refreshDataWithPull:) withObject:nil afterDelay: 0.3f];
-//        [self performSelector: @selector(refreshView) withObject:nil afterDelay: 0.5f];
         [self refreshView];
     } else {
         // re-select
@@ -399,6 +397,7 @@
 }
 
 #pragma mark - Table view data source
+
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [self.sourceItems count];
 }
@@ -438,6 +437,8 @@
     
     TsmServer *server = [self.sourceItems objectAtIndex:[indexPath row]];
     [cell setStatusAppearanceForServerStatus:server.status];
+    // TODO: what todo with offline Server?
+    //cell.userInteractionEnabled = (server.status != TsmServerStatusError);
     
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
@@ -460,10 +461,6 @@
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
     
-    if (currentServer.status == TsmServerStatusError) {
-        return;
-    }
-    
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
         [[self navigationController] pushViewController:panelsMenuController animated:YES];
@@ -475,7 +472,6 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [self selectServerAtIndexPath:indexPath];
 }
-
 
 - (void)loadView {
     [super loadView];
