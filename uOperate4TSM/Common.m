@@ -148,6 +148,26 @@
     return [f numberFromString:string];
 }
 
++ (NSString *)stringFromYesNoType:(YesNoType)yesNoType {
+    NSString *result = @"";
+    switch (yesNoType) {
+        case No: {
+            result = @"No";
+            break;
+        }
+        case Yes: {
+            result = @"Yes";
+            break;
+        }
+        case Uncertain: {
+            result = @"Uncertain";
+            break;
+        }
+    }
+    
+    return result;
+}
+
 + (BOOL)isIPad {
     return ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad);
 }
