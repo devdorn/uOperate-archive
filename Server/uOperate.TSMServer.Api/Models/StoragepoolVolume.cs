@@ -33,7 +33,6 @@ VOLUMES	BEGIN_RCLM_DATE		TIMESTAMP	0	0	TRUE	Begin Reclaim Period
 VOLUMES	END_RCLM_DATE		TIMESTAMP	0	0	TRUE	End Reclaim Period                                                              
 VOLUMES	VOL_ENCR_KEYMGR		VARCHAR	30	0	TRUE	Drive Encryption Key Manager                                                    
      */
-    
     public class StoragePoolVolume : BaseOperationItem {
         public string VolumeName { get; set; }
         public string StoragePoolName { get; set; }

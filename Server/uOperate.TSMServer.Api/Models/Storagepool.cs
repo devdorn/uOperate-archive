@@ -47,7 +47,6 @@ STGPOOLS	OFFSITERCLMLIMIT		VARCHAR	8	0	TRUE	Offsite Reclamation Limit
 STGPOOLS	RECLAMATIONTYPE			VARCHAR	9	0	FALSE	Reclamation Type                                                                
 STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT                                                                     
 */
-    
     public class StoragePool : BaseOperationItem {
         public string StoragePoolName { get; set; }
         public string StoragePoolType { get; set; }
