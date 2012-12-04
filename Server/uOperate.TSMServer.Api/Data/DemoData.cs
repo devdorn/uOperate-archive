@@ -132,7 +132,7 @@ namespace uOperate.TSMServer.Api.Data {
                     WriteFormats = "WriteFormats",
                 };
 
-                d.HasRunningProcesses = 
+                d.HasRunningProcesses =
                     (processes.FirstOrDefault(p => p.OperationItemId == d.DriveName) != null);
 
                 d.Id = d.DriveName;
@@ -158,11 +158,6 @@ namespace uOperate.TSMServer.Api.Data {
                     AcsId = 100 * i,
                     Autolabel = "Autolabel",
                     ExternalMgr = "ExternalMgr",
-                    IsLanFree = true,
-                    IsObeyMountRetention = true,
-                    IsRelabelScratch = true,
-                    IsResetDrives = true,
-                    IsShared = true,
                     LastUpdate = DateTime.Now,
                     LastUpdateBy = "LastUpdateBy",
                     LibraryName = libraryName,
@@ -184,17 +179,12 @@ namespace uOperate.TSMServer.Api.Data {
                     l.LibraryType = "SCSI";
                 }
 
-                if (i % 3 == 0) {
-                    l.IsShared = true;
-                    l.IsLanFree = false;
-                    l.IsObeyMountRetention = true;
-                    l.IsRelabelScratch = true;
-                } else {
-                    l.IsShared = false;
-                    l.IsLanFree = true;
-                    l.IsObeyMountRetention = false;
-                    l.IsRelabelScratch = false;
-                }
+                YesNoTypes yesNo = (i % 3 == 0) ? YesNoTypes.Yes : YesNoTypes.No;
+
+                l.Shared = yesNo;
+                l.LanFree = yesNo;
+                l.ObeyMountRetention = yesNo;
+                l.RelabelScratch = yesNo;
 
                 l.HasRunningProcesses =
                    (processes.FirstOrDefault(p => p.OperationItemId == l.LibraryName) != null);
@@ -209,7 +199,7 @@ namespace uOperate.TSMServer.Api.Data {
         public static IEnumerable<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId) {
             // librayId should be unique, but we get the server id anyway...
             var libraryVolumes = new List<LibraryVolume>();
-            
+
             if (string.IsNullOrWhiteSpace(serverId)
                 || string.IsNullOrWhiteSpace(libraryId)) {
                 return libraryVolumes;
@@ -252,7 +242,7 @@ namespace uOperate.TSMServer.Api.Data {
             var data = new List<Capability>();
 
             foreach (BaseOperationItem item in operationItems.List) {
-    
+
                 if (item.OperationItemType == OperationItemTypes.Library) {
                     for (int i = 10100; i < 10106; ) {
                         data.Add(new Capability(10100 + ++i));

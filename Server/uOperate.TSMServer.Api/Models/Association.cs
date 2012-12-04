@@ -5,13 +5,18 @@ using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
     /*
-TABNAME	    COLNAME	    IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
-ASSOCIATIONS	DOMAIN_NAME	1	A	VARCHAR	30	0	FALSE	Policy Domain Name                                                              
+TABNAME	        COLNAME	     IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
+ASSOCIATIONS	DOMAIN_NAME	    1	A	VARCHAR	30	0	FALSE	Policy Domain Name                                                              
 ASSOCIATIONS	SCHEDULE_NAME	2	A	VARCHAR	30	0	FALSE	Schedule Name                                                                   
-ASSOCIATIONS	NODE_NAME			VARCHAR	64	0	FALSE	Associated Nodes                                                                
-ASSOCIATIONS	CHG_TIME			TIMESTAMP	0	0	FALSE	Last Update Date/Time                                                           
-ASSOCIATIONS	CHG_ADMIN			VARCHAR	30	0	FALSE	Last Update by (administrator)                                                   
+ASSOCIATIONS	NODE_NAME			    VARCHAR	64	0	FALSE	Associated Nodes                                                                
+ASSOCIATIONS	CHG_TIME			    TIMESTAMP	0	0	FALSE	Last Update Date/Time                                                           
+ASSOCIATIONS	CHG_ADMIN			    VARCHAR	30	0	FALSE	Last Update by (administrator)                                                   
      */
     public class Association : BaseOperationItem {
+        public string DomainName { get; set; }
+        public string ScheduleName { get; set; }
+        public string NodeName { get; set; }
+        public string LastUpdateBy { get; set; }
+        public DateTime LastUpdate { get; set; }
     }
 }

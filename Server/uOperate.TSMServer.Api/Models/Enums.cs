@@ -31,5 +31,53 @@
         Drive,
         LibraryVolume
     }
+
+    public enum YesNoTypes {
+        No,
+        Yes,
+        Uncertain
+    }
+
+    public enum RetentionInitiations {
+        Creation,
+        Event
+    }
+
+    public enum BackupStates {
+        ActiveVersion,
+        InactiveVersion,
+        Unknown
+    }
+
+    public enum ObjectTypes {
+        Dir,
+        File,
+        Image,
+        BackupSetFull,
+        ImageBase,
+        ImageDelta,
+        ImageVolExtent,
+        ImageVolData,
+        ImageObfExtent,
+        ImageObgData,
+        Unknown,
+        GroupBase,
+        GroupDiff,
+        GroupList,
+        Toc,
+        BackupSetDiff
+    }
+
+    public enum CompressTypes { 
+        No,
+        Yes,
+        Client
+    }
+
+    public enum FilespaceRenameTypes {
+        No,
+        Yes,
+        Client
+    }
 }
 
