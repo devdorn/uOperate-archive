@@ -177,7 +177,7 @@
     <Compile Include="Models\ClientNode.cs" />
     <Compile Include="Models\ClientOptionSet.cs" />
     <Compile Include="Models\ClientSchedule.cs" />
-    <Compile Include="Models\CollationGroup.cs" />
+    <Compile Include="Models\CollocationGroup.cs" />
     <Compile Include="Models\DatabaseLog.cs" />
     <Compile Include="Models\Datamover.cs" />
     <Compile Include="Models\Drive.cs" />
