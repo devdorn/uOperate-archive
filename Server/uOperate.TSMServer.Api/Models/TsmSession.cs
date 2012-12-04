@@ -5,27 +5,48 @@ using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
     /*
+TABNAME	    COLNAME	    IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
 SESSIONS	SESSION_ID	1	A	INTEGER	0	0	FALSE	Sess Number                                                                     
 SESSIONS	START_TIME			TIMESTAMP	0	0	FALSE	Start Date/Time                                                                 
 SESSIONS	COMMMETHOD			VARCHAR	30	0	FALSE	Comm. Method                                                                    
-SESSIONS	STATE			VARCHAR	30	0	FALSE	Sess State                                                                      
-SESSIONS	WAIT_SECONDS			INTEGER	0	0	FALSE	Wait Time                                                                       
+SESSIONS	STATE			    VARCHAR	30	0	FALSE	Sess State                                                                      
+SESSIONS	WAIT_SECONDS		INTEGER	0	0	FALSE	Wait Time                                                                       
 SESSIONS	BYTES_SENT			DECIMAL	18	0	FALSE	Bytes Sent                                                                      
-SESSIONS	BYTES_RECEIVED			DECIMAL	18	0	FALSE	Bytes Recvd                                                                     
-SESSIONS	SESSION_TYPE			VARCHAR	20	0	FALSE	Sess Type                                                                       
-SESSIONS	CLIENT_PLATFORM			VARCHAR	20	0	FALSE	Platform                                                                        
+SESSIONS	BYTES_RECEIVED		DECIMAL	18	0	FALSE	Bytes Recvd                                                                     
+SESSIONS	SESSION_TYPE		VARCHAR	20	0	FALSE	Sess Type                                                                       
+SESSIONS	CLIENT_PLATFORM		VARCHAR	20	0	FALSE	Platform                                                                        
 SESSIONS	CLIENT_NAME			VARCHAR	64	0	FALSE	Client Name                                                                     
 SESSIONS	OWNER_NAME			VARCHAR	30	0	TRUE	User Name                                                                       
-SESSIONS	MOUNT_POINT_WAIT			VARCHAR	1024	0	TRUE	Waiting for mount point(s)                                                      
-SESSIONS	INPUT_MOUNT_WAIT			VARCHAR	1024	0	TRUE	Waiting for mount of input volume(s)                                            
-SESSIONS	INPUT_VOL_WAIT			VARCHAR	1024	0	TRUE	Waiting for input volume(s)                                                     
-SESSIONS	INPUT_VOL_ACCESS			VARCHAR	1024	0	TRUE	Waiting for mount of input volume(s)                                            
-SESSIONS	OUTPUT_MOUNT_WAIT			VARCHAR	1024	0	TRUE	Waiting for mount of output volume(s)                                           
-SESSIONS	OUTPUT_VOL_WAIT			VARCHAR	1024	0	TRUE	Waiting for output volume(s)                                                    
-SESSIONS	OUTPUT_VOL_ACCESS			VARCHAR	1024	0	TRUE	Current output volume(s)                                                        
+SESSIONS	MOUNT_POINT_WAIT	VARCHAR	1024	0	TRUE	Waiting for mount point(s)                                                      
+SESSIONS	INPUT_MOUNT_WAIT	VARCHAR	1024	0	TRUE	Waiting for mount of input volume(s)                                            
+SESSIONS	INPUT_VOL_WAIT		VARCHAR	1024	0	TRUE	Waiting for input volume(s)                                                     
+SESSIONS	INPUT_VOL_ACCESS	VARCHAR	1024	0	TRUE	Waiting for mount of input volume(s)                                            
+SESSIONS	OUTPUT_MOUNT_WAIT	VARCHAR	1024	0	TRUE	Waiting for mount of output volume(s)                                           
+SESSIONS	OUTPUT_VOL_WAIT		VARCHAR	1024	0	TRUE	Waiting for output volume(s)                                                    
+SESSIONS	OUTPUT_VOL_ACCESS	VARCHAR	1024	0	TRUE	Current output volume(s)                                                        
 SESSIONS	LAST_VERB			VARCHAR	30	0	TRUE	Last Verb                                                                       
 SESSIONS	VERB_STATE			VARCHAR	20	0	TRUE	Verb State                                                                      
      */
     public class TsmSession : BaseOperationItem {
+        public int SessionId { get; set; }
+        public DateTime StartDate { get; set; }
+        public string CommunicationMethod { get; set; }
+        public string SessionState { get; set; }
+        public int WaitTime { get; set; }
+        public decimal BytesSent { get; set; }
+        public decimal BytesReceived { get; set; }
+        public string SessionType { get; set; }
+        public string ClientPlatform { get; set; }
+        public string ClientName { get; set; }
+        public string OwnerName { get; set; }
+        public string MountPointWait { get; set; }
+        public string InputMountWait { get; set; }
+        public string InputVolWait { get; set; }
+        public string InputVolAccess { get; set; }
+        public string OutputMountWait { get; set; }
+        public string OutputVolWait { get; set; }
+        public string OutputVolAccess { get; set; }
+        public string LastVerb { get; set; }
+        public string VerbState { get; set; }
     }
 }

@@ -15,7 +15,7 @@ namespace uOperate.TSMServer.Api.Models {
         public string PeriodUnits { get; set; }
         public string DayOfWeek { get; set; }
         public DateTime Expiration { get; set; }
-        public long ChangeTime { get; set; }
+        public DateTime ChangeTime { get; set; }
         public string ChangeAdmin { get; set; }
         public string Profile { get; set; }
         public string ScheduleStyle { get; set; }
