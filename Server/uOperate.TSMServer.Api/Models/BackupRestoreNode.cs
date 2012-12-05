@@ -23,7 +23,7 @@ BACKUPS	    CLASS_NAME			    VARCHAR	30	0	FALSE	Mgmt Class Name
         public string NodeName { get; set; }
         public string FilespaceName { get; set; }
         public int FilespaceId { get; set; }
-        public BackupStates FileState { get; set; }
+        public BackupStatus FileState { get; set; }
         public ObjectTypes ObjectType { get; set; }
         public string HLName { get; set; }
         public string LLName { get; set; }

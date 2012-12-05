@@ -54,21 +54,21 @@ NODES	PROXY_TARGET			    VARCHAR	512	0	FALSE	Proxynode Target
 NODES	PROXY_AGENT			        VARCHAR	512	0	FALSE	Proxynode Agent                                                                 
 NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address                                                                   
      */
-    public class ClientNode : BaseNode {
+    public class ClientNode : BaseOperationItem {
         public string PlatformName { get; set; }
         public string DomainName { get; set; }
         public string Contact { get; set; }
-        public YesNoTypes BackupDeleteAllowed { get; set; }
+        public YesNoType BackupDeleteAllowed { get; set; }
         public byte ClientVersion { get; set; }
         public byte ClientRelease { get; set; }
         public byte ClientLevel { get; set; }
         public byte ClientSubLevel { get; set; }
         public string ClientOSLevel { get; set; }
         public string OptionSet { get; set; }
-        public YesNoTypes Aggregation { get; set; }
+        public YesNoType Aggregation { get; set; }
         public string NodeType { get; set; }
         public int PasswordExpirationPeriod { get; set; }
-        public YesNoTypes KeepMountPoint { get; set; }
+        public YesNoType KeepMountPoint { get; set; }
         public int MaximumMountPointsAllowed { get; set; }
         public FilespaceRenameTypes AutoFilespaceRename { get; set; }
         public string ValidateProtocol { get; set; }
@@ -83,5 +83,27 @@ NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address
         public string ProxyNodeTarget { get; set; }
         public string ProxyNodeAgent { get; set; }
         public string EmailAddress { get; set; }
+
+        /* shared Properties with ClientNode (just in case, we want to make a "base class")*/
+        public string NodeName { get; set; }
+        public CompressTypes Compression { get; set; }
+        public string HLAddress { get; set; }
+        public string LLAddress { get; set; }
+        public YesNoType Locked { get; set; }
+        public DateTime LastAccessDate { get; set; }
+        public YesNoType ArchiveDeleteAllowed { get; set; }
+        public string Url { get; set; }
+        public DateTime RegistrationDate { get; set; }
+        public string RegisteringAdmin { get; set; }
+        public string CommunicationMethodLastSession { get; set; }
+        public decimal BytesReceivedLastSession { get; set; }
+        public decimal BytesSendLastSession { get; set; }
+        public float DurationOfLastSession { get; set; }
+        public float IdleWaitLastSession { get; set; }
+        public float CommunicationWaitLastSession { get; set; }
+        public float MediaWaitLastSession { get; set; }
+        public DateTime PasswordSetDate { get; set; }
+        public byte InvalidSignOnCount { get; set; }
+        /* shared Properties with ClientNode (just in case, we want to make a "base class")*/
     }
 }

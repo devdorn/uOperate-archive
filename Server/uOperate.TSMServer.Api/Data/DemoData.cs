@@ -15,12 +15,12 @@ namespace uOperate.TSMServer.Api.Data {
             for (int i = 0; i < 20; i++) {
                 TsmServer server = new TsmServer {
                     HostName = "TestHost" + i,
-                    Roles = new List<TsmServerRoles>
+                    Roles = new List<TsmServerRole>
                                 {
-                                    TsmServerRoles.ConfigurationManager,
-                                    TsmServerRoles.LibraryClient,
-                                    TsmServerRoles.EventServer,
-                                    TsmServerRoles.LibraryManager
+                                    TsmServerRole.ConfigurationManager,
+                                    TsmServerRole.LibraryClient,
+                                    TsmServerRole.EventServer,
+                                    TsmServerRole.LibraryManager
                                 },
                     ServerName = "Server_" + i,
                     Status = TsmServerStatus.Ok,
@@ -89,11 +89,11 @@ namespace uOperate.TSMServer.Api.Data {
 
                 if (i % 3 == 0) {
                     logEntry.ProcessStatus = TsmServerProcessStatus.Waiting;
-                    logEntry.OperationType = OperationItemTypes.Library;
+                    logEntry.OperationType = OperationItemType.Library;
                     logEntry.OperationItemId = "LibraryName_" + i + "_" + serverId;
                 } else {
                     logEntry.ProcessStatus = TsmServerProcessStatus.Running;
-                    logEntry.OperationType = OperationItemTypes.Drive;
+                    logEntry.OperationType = OperationItemType.Drive;
                     logEntry.OperationItemId = "DriveName_" + i + "_" + serverId;
                 }
 
@@ -165,7 +165,7 @@ namespace uOperate.TSMServer.Api.Data {
                     PrimaryLibMgr = "PrimaryLibMgr",
                     PrivateCategory = i,
                     ScratchCategory = i,
-                    WormscratchCat = i,
+                    WormScratchCat = i,
                     WWNNumber = "WWNNumber"
                 };
 
@@ -179,7 +179,7 @@ namespace uOperate.TSMServer.Api.Data {
                     l.LibraryType = "SCSI";
                 }
 
-                YesNoTypes yesNo = (i % 3 == 0) ? YesNoTypes.Yes : YesNoTypes.No;
+                YesNoType yesNo = (i % 3 == 0) ? YesNoType.Yes : YesNoType.No;
 
                 l.Shared = yesNo;
                 l.LanFree = yesNo;
@@ -243,13 +243,13 @@ namespace uOperate.TSMServer.Api.Data {
 
             foreach (BaseOperationItem item in operationItems.List) {
 
-                if (item.OperationItemType == OperationItemTypes.Library) {
+                if (item.OperationItemType == OperationItemType.Library) {
                     for (int i = 10100; i < 10106; ) {
                         data.Add(new Capability(10100 + ++i));
                     }
                 }
 
-                if (item.OperationItemType == OperationItemTypes.Drive) {
+                if (item.OperationItemType == OperationItemType.Drive) {
                     for (int i = 10200; i < 10204; ) {
                         data.Add(new Capability(10200 + ++i));
                     }

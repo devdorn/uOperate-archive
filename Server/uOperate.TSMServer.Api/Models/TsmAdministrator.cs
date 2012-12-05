@@ -30,7 +30,7 @@ ADMINS	EMAIL_ADDRESS		VARCHAR	512	0	FALSE	Email Address
         public DateTime LastAccessDate { get; set; }
         public DateTime PasswordSetDate { get; set; }
         public string Contact { get; set; }
-        public YesNoTypes Locked { get; set; }
+        public YesNoType Locked { get; set; }
         public byte InvalidSignOnCount { get; set; }
         public string SystemPrivilege { get; set; }
         public string PolicyPrivilege { get; set; }

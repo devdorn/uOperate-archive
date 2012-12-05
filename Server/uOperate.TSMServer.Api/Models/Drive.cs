@@ -43,7 +43,7 @@ DRIVES	VOLUME_NAME			    VARCHAR	1024	0	TRUE	Volume Name
         public DateTime LastUpdate { get; set; }
 
         public Drive() {
-            this.OperationItemType = OperationItemTypes.Drive;
+            this.OperationItemType = OperationItemType.Drive;
         }
     }
 }

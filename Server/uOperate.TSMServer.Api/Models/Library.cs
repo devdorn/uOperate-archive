@@ -31,23 +31,23 @@ LIBRARIES	RELABELSCRATCH			ENUMERATED(YESNO_TYPE)	9	0	TRUE	Relabel Scratch
         public int AcsId { get; set; }
         public int PrivateCategory { get; set; }
         public int ScratchCategory { get; set; }
-        public int WormscratchCat { get; set; }
+        public int WormScratchCat { get; set; }
         public string ExternalMgr { get; set; }
-        public YesNoTypes Shared { get; set; }
-        public YesNoTypes LanFree { get; set; }
-        public YesNoTypes ObeyMountRetention { get; set; }
+        public YesNoType Shared { get; set; }
+        public YesNoType LanFree { get; set; }
+        public YesNoType ObeyMountRetention { get; set; }
         public string PrimaryLibMgr { get; set; }
         [JsonProperty("WWNNumber")]
         public string WWNNumber { get; set; }
         public string LibrarySerial { get; set; }
         public string Autolabel { get; set; }
-        public YesNoTypes RelabelScratch { get; set; }
-        public YesNoTypes ResetDrives { get; set; }
+        public YesNoType RelabelScratch { get; set; }
+        public YesNoType ResetDrives { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
 
         public Library() {
-            this.OperationItemType = OperationItemTypes.Library;
+            this.OperationItemType = OperationItemType.Library;
         }
     }
 }

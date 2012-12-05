@@ -20,7 +20,7 @@ CLIENTOPTS	WHEN_OBSOLETE			VARCHAR	10	0	FALSE	When Obsolete?
         public int SequenceNumber { get; set; }
         public string OptionValue { get; set; }
         public string Force { get; set; }
-        public YesNoTypes Obsolete { get; set; }
+        public YesNoType Obsolete { get; set; }
         public string WhenObsolete { get; set; }
     }
 }

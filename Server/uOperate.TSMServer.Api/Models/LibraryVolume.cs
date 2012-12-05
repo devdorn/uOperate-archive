@@ -30,7 +30,7 @@ LIBVOLUMES	MEDIATYPE			    VARCHAR	16	0	TRUE	Media Type
         public string MediaType { get; set; }
 
         public LibraryVolume() {
-            this.OperationItemType = OperationItemTypes.LibraryVolume;
+            this.OperationItemType = OperationItemType.LibraryVolume;
         }
     }
 }

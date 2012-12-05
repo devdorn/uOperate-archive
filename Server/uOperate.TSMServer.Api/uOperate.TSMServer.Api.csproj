@@ -165,7 +165,6 @@
     <Compile Include="Handlers\ExceptionErrorHandler.cs" />
     <Compile Include="Handlers\SessionMessageHandler.cs" />
     <Compile Include="Models\ActionLogEntry.cs" />
-    <Compile Include="Models\BaseNode.cs" />
     <Compile Include="Models\BaseTsmSchedule.cs" />
     <Compile Include="Models\TsmAdministrator.cs" />
     <Compile Include="Models\AdminSchedule.cs" />

@@ -13,7 +13,7 @@ namespace uOperate.TSMServer.Api.Models {
         public string ProcessId { get; set; }
         public string RequestId { get; set; }
         [JsonIgnore]
-        public OperationItemTypes OperationType { get; set; }
+        public OperationItemType OperationType { get; set; }
         [JsonIgnore]
         public string OperationItemId { get; set; }
     }

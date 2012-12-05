@@ -1,5 +1,6 @@
 ﻿namespace uOperate.TSMServer.Api.Models {
-    public enum TsmServerRoles {
+    
+    public enum TsmServerRole {
         LibraryManager = 1,
         LibraryClient = 2,
         ConfigurationManager = 3,
@@ -24,7 +25,7 @@
         Reply = 1
     }
 
-    public enum OperationItemTypes {
+    public enum OperationItemType {
         NotSet = -1,
         Unknown,
         Library,
@@ -32,18 +33,18 @@
         LibraryVolume
     }
 
-    public enum YesNoTypes {
+    public enum YesNoType {
         No,
         Yes,
         Uncertain
     }
 
-    public enum RetentionInitiations {
+    public enum RetentionInitiation {
         Creation,
         Event
     }
 
-    public enum BackupStates {
+    public enum BackupStatus {
         ActiveVersion,
         InactiveVersion,
         Unknown

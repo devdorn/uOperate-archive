@@ -30,7 +30,7 @@ AR_COPYGROUPS	RETMIN			        INTEGER	0	0	TRUE	Retain Minimum Days
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
         public string Profile { get; set; }
-        public RetentionInitiations RetentionInitiation { get; set; }
+        public RetentionInitiation RetentionInitiation { get; set; }
         public int RetainMinimumDays { get; set; }
     }
 }

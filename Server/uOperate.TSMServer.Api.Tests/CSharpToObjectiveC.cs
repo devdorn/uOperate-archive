@@ -14,13 +14,25 @@ namespace uOperate.TSMServer.Api.Tests {
 
         [TestMethod]
         public void GenerateProperties() {
-            Type[] typelist = GetTypesInNamespace(Assembly.GetExecutingAssembly(), "uOperate.TSMServer.Api.Models");
-            for (int i = 0; i < typelist.Length; i++) {
-                Debug.WriteLine(typelist[i].Name);
-            }
+            Assembly assembly = Assembly.Load("uOperate.TSMServer.Api");
+            Type[] typelist = GetTypesInNamespace(assembly, "uOperate.TSMServer.Api.Models");
+            var result = new StringBuilder();
 
-            var res = GetObjCPropertiesFormType(typeof(ConnectedServer));
-           // Debug.WriteLine(res);
+            for (int i = 0; i < typelist.Length; i++) {
+                var type = typelist[i]; 
+                if (type.IsEnum) {
+                    continue;
+                }
+
+                if (!type.IsSubclassOf(typeof(BaseOperationItem))) {
+                    continue;
+                }
+                result.AppendFormat("\n{0}\n\n", "#import \"OperationItem.h\"");
+                result.AppendFormat("@interface {0} : OperationItem\n\n", type.Name);
+                result.AppendFormat("{0}\n", GetObjCPropertiesFormType(type));
+                result.Append("@end\n");
+            }
+            Debug.WriteLine(result);
         }
 
         private Type[] GetTypesInNamespace(Assembly assembly, string nameSpace) {
@@ -33,35 +45,44 @@ namespace uOperate.TSMServer.Api.Tests {
             propertyInfos = type.GetProperties();
             // sort properties by name
             Array.Sort(propertyInfos,
-                    delegate(PropertyInfo propertyInfo1, PropertyInfo propertyInfo2) { 
-                        return propertyInfo1.Name.CompareTo(propertyInfo2.Name); 
+                    delegate(PropertyInfo propertyInfo1, PropertyInfo propertyInfo2) {
+                        return propertyInfo1.Name.CompareTo(propertyInfo2.Name);
                     });
 
-            // write property names
-            foreach (PropertyInfo propertyInfo in propertyInfos) {
-                result.AppendFormat("{0}\n", GetObjCPropertieDeklaration(propertyInfo));
+            PropertyInfo[] baseClassProperties = typeof(BaseOperationItem).GetProperties();
 
+            // write property names (not from BaseOperationItem!)
+            foreach (PropertyInfo propertyInfo in propertyInfos) {
+                if (baseClassProperties.FirstOrDefault(bcpi => bcpi == propertyInfo) != null) {
+                    continue;
+                }
+                result.AppendFormat("{0}\n", GetObjCPropertieDeklaration(propertyInfo));
             }
             return result.ToString();
         }
 
         private string GetObjCPropertieDeklaration(PropertyInfo info) {
-            var propertyTemplate = "@property (nonatomic{0}) {1} {2}";
+            var propertyTemplate = "@property (nonatomic{0}) {1} {2};";
             var pointerHandling = "";
             var objCTyp = CSharpToObjCType(info.PropertyType);
 
             var propertyName = ConvertToFirstCharLower(info.Name);
 
-            if (info.PropertyType.IsPrimitive) {
+            if (info.PropertyType.IsPrimitive ||
+                info.PropertyType.IsEnum) {
                 pointerHandling = "";
+                if (info.PropertyType == typeof(Boolean)) {
+                    pointerHandling = ", getter = " + propertyName;
+                    propertyName = "TBD " + propertyName;
+                }
             } else {
-                objCTyp += " *";
-
                 if (info.PropertyType == typeof(String)) {
                     pointerHandling = ", copy";
                 } else {
                     pointerHandling = ", strong";
                 }
+
+                propertyName = "*" + propertyName;
             }
 
             return string.Format(propertyTemplate, pointerHandling, objCTyp, propertyName);
@@ -73,39 +94,45 @@ namespace uOperate.TSMServer.Api.Tests {
         }
 
         private string CSharpToObjCType(Type type) {
-            if (type == typeof(int)
-                || type == typeof(byte)) {
+            if (type.IsEnum) {
+                return type.Name;
+            }
+
+            if (type == typeof(Decimal)) {
+                return "NSDecimal";
+            }
+
+            if (type == typeof(float)) {
+                return "float";
+            }
+
+            if (type == typeof(int)) {
                 return "NSInteger";
             }
+
+            if (type == typeof(Single)
+                || type == typeof(Byte)) {
+                return "UInt8";
+            }
+
+            if (type == typeof(Boolean)) {
+                return "BOOL";
+            }
+
             if (type == typeof(DateTime)) {
                 return "NSDate";
             }
 
-            return "NSString";
-        }
-
-        enum Case {
-            PascalCase,
-            CamelCase
-        }
-        private string ConvertCaseString(string phrase, Case cases) {
-            string[] splittedPhrase = phrase.Split(' ', '-', '.');
-            var sb = new StringBuilder();
-
-            if (cases == Case.CamelCase) {
-                sb.Append(splittedPhrase[0].ToLower());
-                splittedPhrase[0] = string.Empty;
-            } else if (cases == Case.PascalCase)
-                sb = new StringBuilder();
-
-            foreach (String s in splittedPhrase) {
-                char[] splittedPhraseChars = s.ToCharArray();
-                if (splittedPhraseChars.Length > 0) {
-                    splittedPhraseChars[0] = ((new String(splittedPhraseChars[0], 1)).ToUpper().ToCharArray())[0];
-                }
-                sb.Append(new String(splittedPhraseChars));
+            if (type == typeof(string)) {
+                return "NSString";
             }
-            return sb.ToString();
+
+            if (type.IsGenericType 
+                && type.GetGenericTypeDefinition() == typeof(List<>)) {
+                    return "NSMutableArray";
+            }
+
+            return "TBD: " + type.Name;
         }
     }
 }

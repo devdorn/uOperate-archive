@@ -43,10 +43,10 @@ namespace uOperate.TSMServer.Api.Data {
 
         #region Processes
 
-        public IEnumerable<ActionLogEntry> GetProcessesForTsmServerWithFilter(string serverId, OperationItemTypes type, string itemId) {
+        public IEnumerable<ActionLogEntry> GetProcessesForTsmServerWithFilter(string serverId, OperationItemType type, string itemId) {
             var data = DemoData.GetActionLogEntriesForTsmServer(serverId);
 
-            if (type != OperationItemTypes.NotSet) {
+            if (type != OperationItemType.NotSet) {
                 data = data.Where(al => al.OperationType == type);
             }
 
