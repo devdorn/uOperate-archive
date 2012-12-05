@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
-    public class BaseNode :BaseOperationItem {
+    public class BaseNode : BaseOperationItem {
         public string NodeName { get; set; }
         public CompressTypes Compression { get; set; }
         public string HLAddress { get; set; }

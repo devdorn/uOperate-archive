@@ -102,7 +102,7 @@ namespace uOperate.TSMServer.Api.Data {
 
         public Library GetLibraryById(string serverId, string id) {
             return DemoData.GetLibrariesForTsmServer(serverId)
-                    .FirstOrDefault(l => l.Id.Equals(id, StringComparison.CurrentCultureIgnoreCase));
+                    .FirstOrDefault(l => l.ItemId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
         }
 
         public IEnumerable<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId, string volumeName, string status, string owner) {
@@ -125,7 +125,7 @@ namespace uOperate.TSMServer.Api.Data {
 
         public LibraryVolume GetLibraryVolumeById(string serverId, string libraryId, string id) {
             return DemoData.GetLibraryVolumesForLibrary(serverId, libraryId)
-                    .FirstOrDefault(lv => lv.Id.Equals(id, StringComparison.CurrentCultureIgnoreCase));
+                    .FirstOrDefault(lv => lv.ItemId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
         }
 
         #endregion
@@ -137,7 +137,7 @@ namespace uOperate.TSMServer.Api.Data {
 
         public Drive GetDriveById(string serverId, string id) {
             return DemoData.GetDrivesForTsmServer(serverId)
-                       .FirstOrDefault(d => d.Id.Equals(id, StringComparison.CurrentCultureIgnoreCase));
+                       .FirstOrDefault(d => d.ItemId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
         }
 
         #endregion

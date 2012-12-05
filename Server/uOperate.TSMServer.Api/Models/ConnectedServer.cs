@@ -36,7 +36,7 @@ SERVERS	VVNODE_PWSET_TIME	TIMESTAMP	0	0	FALSE	Virtual Volume Password Set Date/T
 SERVERS	VVNODE_INVALID_PWC	SMALLINT	0	0	FALSE	Invalid Sign-on Count for Virtual Volume Node                                   
 SERVERS	VALIDATEPROTOCOL	VARCHAR	8	0	FALSE	Validate Protocol                                                               
      */
-    public class ServerNode : BaseOperationItem {
+    public class ConnectedServer : BaseNode {
         public string ServerName { get; set; }
         public string Description { get; set; }
         public YesNoTypes AllowReplacement { get; set; }
