@@ -128,7 +128,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Library class]];
-    [mapping mapAttributes:@"itemId", @"libraryName", @"libraryType", @"acsId", @"privateCategory", @"scratchCategory", @"wormscratchCat", @"externalMgr", @"shared", @"lanFree", @"obeyMountRetention", @"primaryLibMgr",  @"librarySerial", @"autolabel", @"relabelScratch", @"resetDrives", @"lastUpdateBy", @"lastUpdate", @"runningProcesses", nil];
+    [mapping mapAttributes:@"itemId", @"libraryName", @"libraryType", @"acsId", @"privateCategory", @"scratchCategory", @"wormScratchCat", @"externalMgr", @"shared", @"lanFree", @"obeyMountRetention", @"primaryLibMgr",  @"librarySerial", @"autolabel", @"relabelScratch", @"resetDrives", @"lastUpdateBy", @"lastUpdate", @"runningProcesses", nil];
     // we always get "camelCase" from service!
     [mapping mapKeyPath:@"wwnNumber" toAttribute:@"WWNNumber"];
     return mapping;

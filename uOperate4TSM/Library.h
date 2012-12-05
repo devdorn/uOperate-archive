@@ -16,7 +16,7 @@
 @property (nonatomic) NSInteger acsId;
 @property (nonatomic) NSInteger privateCategory;
 @property (nonatomic) NSInteger scratchCategory;
-@property (nonatomic) NSInteger wormscratchCat;
+@property (nonatomic) NSInteger wormScratchCat;
 @property (nonatomic, copy) NSString *externalMgr;
 @property (nonatomic) YesNoType shared;
 @property (nonatomic) YesNoType lanFree;
