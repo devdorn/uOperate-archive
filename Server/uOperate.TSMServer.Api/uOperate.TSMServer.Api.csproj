@@ -41,6 +41,9 @@
     <Reference Include="AttributeRouting.Web.Http.SelfHost">
       <HintPath>..\packages\AttributeRouting.WebApi.Hosted.3.3\lib\net40\AttributeRouting.Web.Http.SelfHost.dll</HintPath>
     </Reference>
+    <Reference Include="AttributeRouting.Web.Http.WebHost">
+      <HintPath>..\packages\AttributeRouting.WebApi.3.2\lib\net40\AttributeRouting.Web.Http.WebHost.dll</HintPath>
+    </Reference>
     <Reference Include="log4net">
       <HintPath>..\packages\log4net.2.0.0\lib\net40-full\log4net.dll</HintPath>
     </Reference>
@@ -72,7 +75,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AttributeRouting.cs" />
+    <Compile Include="AttributeRouting.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Constants.cs" />
     <Compile Include="Controllers\AuthorizedApiController.cs" />
     <Compile Include="Controllers\CapabilitiesController.cs" />

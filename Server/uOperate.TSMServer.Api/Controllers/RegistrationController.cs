@@ -3,7 +3,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 
-namespace uOperate.TSMServer.Api.Web.Controllers {
+namespace uOperate.TSMServer.Api.Controllers {
     public class RegistrationController : ApiController {
         public HttpResponseMessage GetRegistrationDummy() {
 

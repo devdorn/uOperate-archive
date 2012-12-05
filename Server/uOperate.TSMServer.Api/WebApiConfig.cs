@@ -6,10 +6,9 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Http;
-using uOperate.TSMServer.Api.Web.Filters;
-using uOperate.TSMServer.Api.Web.Handlers;
+using uOperate.TSMServer.Api.Filters;
+using uOperate.TSMServer.Api.Handlers;
 using AttributeRouting.Web.Http;
-using AttributeRouting.Web.Http.SelfHost;
 
 namespace uOperate.TSMServer.Api {
     public static class WebApiConfig {
@@ -30,8 +29,6 @@ namespace uOperate.TSMServer.Api {
             // to make sure, that browser request returns json to
             json.SupportedMediaTypes.Add(new MediaTypeHeaderValue("text/html"));
 
-            RegisterRoutes(config.Routes);
-
             config.Routes.MapHttpRoute(
                    name: "SubRouteGlobal",
                    routeTemplate: "api/tsmservers/{serverId}/{controller}/{id}",
@@ -43,12 +40,6 @@ namespace uOperate.TSMServer.Api {
                 routeTemplate: "api/{controller}/{serverId}",
                 defaults: new { serverId = RouteParameter.Optional }
             );
-        }
-
-        private static void RegisterRoutes(HttpRouteCollection routes) {
-            // See http://github.com/mccalltd/AttributeRouting/wiki for more options.
-            // To debug routes locally using the built in ASP.NET development server, go to /routes.axd
-            routes.MapHttpAttributeRoutes();
         }
     }
 }

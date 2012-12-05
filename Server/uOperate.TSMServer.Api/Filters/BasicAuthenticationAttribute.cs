@@ -11,7 +11,7 @@ using uOperate.TSMServer.Api.Common.Utils;
 using uOperate.TSMServer.Api.Models;
 using uOperate.TSMServer.Api.Security;
 
-namespace uOperate.TSMServer.Api.Web.Filters {
+namespace uOperate.TSMServer.Api.Filters {
     public class BasicAuthenticationAttribute : ActionFilterAttribute {
 
         private bool AuthorizeRequest(HttpActionContext actionContext) {

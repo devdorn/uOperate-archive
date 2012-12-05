@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Web;
 using uOperate.TSMServer.Api.Common;
 
-namespace uOperate.TSMServer.Api.Web.Handlers {
+namespace uOperate.TSMServer.Api.Handlers {
 
     /*
         TODO: handle headers:

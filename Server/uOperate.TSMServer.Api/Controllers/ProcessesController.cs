@@ -10,7 +10,7 @@ using uOperate.TSMServer.Api.Common.Services;
 using uOperate.TSMServer.Api.Data;
 using uOperate.TSMServer.Api.Models;
 
-namespace uOperate.TSMServer.Api.Web.Controllers {
+namespace uOperate.TSMServer.Api.Controllers {
     [RoutePrefix("api/tsmservers/{serverId}/processes")]
     public class ProcessesController : AuthorizedApiController {
 
