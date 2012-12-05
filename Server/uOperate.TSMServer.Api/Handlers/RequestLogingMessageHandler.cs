@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Web;
 using uOperate.TSMServer.Api.Common.Services;
 
-namespace uOperate.TSMServer.Api.Handlers {
+namespace uOperate.TSMServer.Api.Web.Handlers {
     public class RequestLogingMessageHandler : DelegatingHandler {
 
         protected async override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, System.Threading.CancellationToken cancellationToken) {

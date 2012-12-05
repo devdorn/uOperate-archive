@@ -6,7 +6,7 @@ using System.Net.Http.Headers;
 using System.Web;
 using System.Web.Http;
 
-namespace uOperate.TSMServer.Api.Controllers {
+namespace uOperate.TSMServer.Api.Web.Controllers {
     public class CertificatesController : ApiController {
         public HttpResponseMessage GetClientCertificate(string id) {
             // DUMMY!!!!

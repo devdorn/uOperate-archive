@@ -6,7 +6,7 @@ using System.Web.Http.Controllers;
 using System.Web.Http.Filters;
 using uOperate.TSMServer.Api.Common.Services;
 
-namespace uOperate.TSMServer.Api.Filters {
+namespace uOperate.TSMServer.Api.Web.Filters {
     public class ServiceResultExceptionFilter : ExceptionFilterAttribute {
 
         public override void OnException(HttpActionExecutedContext context) {
