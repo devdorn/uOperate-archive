@@ -30,15 +30,6 @@ namespace uOperate.TSMServer.Api {
             json.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
             // to make sure, that browser request returns json to
             json.SupportedMediaTypes.Add(new MediaTypeHeaderValue("text/html"));
-            //json.SerializerSettings.Converters.Add(new StringEnumConverter { CamelCaseText = true });
-            //json.SerializerSettings.NullValueHandling = NullValueHandling.Ignore;
-
-
-            config.Routes.MapHttpRoute(
-                   name: "SubRouteLibraryVolumes",
-                   routeTemplate: "api/tsmservers/{serverId}/libraries/{libraryId}/libraryvolumes/{id}",
-                   defaults: new { id = RouteParameter.Optional, Controller = "LibraryVolumes" }
-            );
             
             config.Routes.MapHttpRoute(
                    name: "SubRouteGlobal",
