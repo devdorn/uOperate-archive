@@ -156,7 +156,6 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\RegistrationController.cs" />
     <Compile Include="Controllers\TsmServersController.cs" />
-    <Compile Include="Data\Repository.cs" />
     <Compile Include="Filters\BasicAuthenticationAttribute.cs" />
     <Compile Include="Filters\ServiceResultExceptionFilter.cs" />
     <Compile Include="Global.asax.cs">
@@ -165,7 +164,6 @@
     <Compile Include="Handlers\RequestLogingMessageHandler.cs" />
     <Compile Include="Handlers\ExceptionErrorHandler.cs" />
     <Compile Include="Handlers\SessionMessageHandler.cs" />
-    <Compile Include="Data\DemoData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Resource.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -288,6 +286,10 @@
     <ProjectReference Include="..\uOperate.TSMServer.Api.Common\uOperate.TSMServer.Api.Common.csproj">
       <Project>{6e1af297-9106-4728-aa80-8d02b61dbce7}</Project>
       <Name>uOperate.TSMServer.Api.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\uOperate.TSMServer.Api.Data\uOperate.TSMServer.Api.Data.csproj">
+      <Project>{6b6b0f7e-ca45-42ba-b79b-90606f6d89eb}</Project>
+      <Name>uOperate.TSMServer.Api.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\uOperate.TSMServer.Api.Models\uOperate.TSMServer.Api.Models.csproj">
       <Project>{0b22b97b-032f-4ba5-b8b5-e91c8ddbce91}</Project>
