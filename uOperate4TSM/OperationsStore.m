@@ -844,7 +844,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [library setAcsId:(10 * i)];
         [library setPrivateCategory:(20 * i)];
         [library setScratchCategory:(30 * i)];
-        [library setWormscratchCat:(40 * i)];
+        [library setWormScratchCat:(40 * i)];
         [library setWWNNumber:[self stringWithString:@"WWN" andCounter:50 * i]];
         [library setAutolabel:[self stringWithString:@"Autolabel" andCounter:50 * i]];
         

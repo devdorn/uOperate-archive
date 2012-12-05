@@ -41,7 +41,7 @@
                               [[KeyLabelValue alloc]initWithLabel:@"ACS Id" andValue:[NSNumber numberWithInt:self.acsId]],
                               [[KeyLabelValue alloc]initWithLabel:@"Private Category" andValue:[NSNumber numberWithInt:self.privateCategory]],
                               [[KeyLabelValue alloc]initWithLabel:@"Scratch Category" andValue:[NSNumber numberWithInt:self.scratchCategory]],
-                              [[KeyLabelValue alloc]initWithLabel:@"WORM Scratch Category" andValue:[NSNumber numberWithInt:self.wormscratchCat]],
+                              [[KeyLabelValue alloc]initWithLabel:@"WORM Scratch Category" andValue:[NSNumber numberWithInt:self.wormScratchCat]],
                               [[KeyLabelValue alloc]initWithLabel:@"External Manager" andValue:self.externalMgr],
                               [[KeyLabelValue alloc]initWithLabel:@"Shared" andValue:[Common stringFromYesNoType:self.shared]],
                               [[KeyLabelValue alloc]initWithLabel:@"LanFree" andValue:[Common stringFromYesNoType:self.lanFree]],
