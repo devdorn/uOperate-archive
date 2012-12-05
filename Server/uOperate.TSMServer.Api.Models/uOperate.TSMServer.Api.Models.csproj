@@ -56,6 +56,7 @@
     <Compile Include="ClientOptionSet.cs" />
     <Compile Include="ClientSchedule.cs" />
     <Compile Include="CollocationGroup.cs" />
+    <Compile Include="ConnectedComputer.cs" />
     <Compile Include="ConnectedServer.cs" />
     <Compile Include="DatabaseLog.cs" />
     <Compile Include="Datamover.cs" />

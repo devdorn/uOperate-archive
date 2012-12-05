@@ -54,7 +54,7 @@ NODES	PROXY_TARGET			    VARCHAR	512	0	FALSE	Proxynode Target
 NODES	PROXY_AGENT			        VARCHAR	512	0	FALSE	Proxynode Agent                                                                 
 NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address                                                                   
      */
-    public class ClientNode : BaseOperationItem {
+    public class ClientNode : ConnectedComputer {
         public string PlatformName { get; set; }
         public string DomainName { get; set; }
         public string Contact { get; set; }
@@ -83,27 +83,5 @@ NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address
         public string ProxyNodeTarget { get; set; }
         public string ProxyNodeAgent { get; set; }
         public string EmailAddress { get; set; }
-
-        /* shared Properties with ClientNode (just in case, we want to make a "base class")*/
-        public string NodeName { get; set; }
-        public CompressTypes Compression { get; set; }
-        public string HLAddress { get; set; }
-        public string LLAddress { get; set; }
-        public YesNoType Locked { get; set; }
-        public DateTime LastAccessDate { get; set; }
-        public YesNoType ArchiveDeleteAllowed { get; set; }
-        public string Url { get; set; }
-        public DateTime RegistrationDate { get; set; }
-        public string RegisteringAdmin { get; set; }
-        public string CommunicationMethodLastSession { get; set; }
-        public decimal BytesReceivedLastSession { get; set; }
-        public decimal BytesSendLastSession { get; set; }
-        public float DurationOfLastSession { get; set; }
-        public float IdleWaitLastSession { get; set; }
-        public float CommunicationWaitLastSession { get; set; }
-        public float MediaWaitLastSession { get; set; }
-        public DateTime PasswordSetDate { get; set; }
-        public byte InvalidSignOnCount { get; set; }
-        /* shared Properties with ClientNode (just in case, we want to make a "base class")*/
     }
 }
