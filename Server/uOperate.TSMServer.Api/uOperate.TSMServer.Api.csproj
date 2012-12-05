@@ -95,6 +95,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resource.resx</DependentUpon>
     </Compile>
+    <Compile Include="WebApiConfig.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\uOperate.TSMServer.Api.Common\uOperate.TSMServer.Api.Common.csproj">
