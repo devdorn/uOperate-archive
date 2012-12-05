@@ -14,8 +14,17 @@ namespace uOperate.TSMServer.Api.Tests {
 
         [TestMethod]
         public void GenerateProperties() {
-            var res = GetObjCPropertiesFormType(typeof(ServerNode));
-            Debug.WriteLine(res);
+            Type[] typelist = GetTypesInNamespace(Assembly.GetExecutingAssembly(), "uOperate.TSMServer.Api.Models");
+            for (int i = 0; i < typelist.Length; i++) {
+                Debug.WriteLine(typelist[i].Name);
+            }
+
+            var res = GetObjCPropertiesFormType(typeof(ConnectedServer));
+           // Debug.WriteLine(res);
+        }
+
+        private Type[] GetTypesInNamespace(Assembly assembly, string nameSpace) {
+            return assembly.GetTypes().Where(t => String.Equals(t.Namespace, nameSpace, StringComparison.Ordinal)).ToArray();
         }
 
         private string GetObjCPropertiesFormType(Type type) {
