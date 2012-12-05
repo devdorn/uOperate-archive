@@ -22,6 +22,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api.Secu
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api.Data", "uOperate.TSMServer.Api.Data\uOperate.TSMServer.Api.Data.csproj", "{6B6B0F7E-CA45-42BA-B79B-90606F6D89EB}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "shared", "shared", "{E4BE7256-F51D-4024-BBD3-841C8CB618CB}"
+	ProjectSection(SolutionItems) = preProject
+		shared\uOperate.TSMServer.Api.snk = shared\uOperate.TSMServer.Api.snk
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
