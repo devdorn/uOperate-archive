@@ -6,6 +6,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Web;
+using uOperate.TSMServer.Api.Common;
 using uOperate.TSMServer.Api.Common.Services;
 
 namespace uOperate.TSMServer.Api.Web.Handlers {
@@ -21,7 +22,7 @@ namespace uOperate.TSMServer.Api.Web.Handlers {
 
     public class SessionMessageHandler : DelegatingHandler {
         protected async override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, System.Threading.CancellationToken cancellationToken) {
-            WebApiApplication.Log.Info("");
+            Logging.Log.Info("");
             var response = await base.SendAsync(request, cancellationToken);
             return response;
         }

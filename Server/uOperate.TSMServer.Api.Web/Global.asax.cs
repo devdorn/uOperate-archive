@@ -6,16 +6,15 @@ using System.Web.Http;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
-using log4net;
 using System.Globalization;
 using System.Threading;
+using uOperate.TSMServer.Api.Common;
 
 namespace uOperate.TSMServer.Api.Web {
     // Note: For instructions on enabling IIS6 or IIS7 classic mode, 
     // visit http://go.microsoft.com/?LinkId=9394801
 
     public class WebApiApplication : System.Web.HttpApplication {
-        public static readonly ILog Log = LogManager.GetLogger(typeof(WebApiApplication));
 
         public WebApiApplication() {
             BeginRequest += OnBeginRequest;
@@ -27,7 +26,7 @@ namespace uOperate.TSMServer.Api.Web {
                 try {
                     cultureInfo = new CultureInfo(Request.UserLanguages[0]);
                 } catch (CultureNotFoundException cnf) {
-                    Log.Error("Language Exception. System changed language to default 'en'.", cnf);
+                    Logging.Log.Error("Language Exception. System changed language to default 'en'.", cnf);
                     cultureInfo = new CultureInfo("en");
                 }
                 Thread.CurrentThread.CurrentUICulture = cultureInfo;
@@ -45,7 +44,7 @@ namespace uOperate.TSMServer.Api.Web {
 
         protected void Application_Error() {
             var exception = Server.GetLastError();
-            Log.Error(null, exception);
+            Logging.Log.Error(null, exception);
         }
     }
 }

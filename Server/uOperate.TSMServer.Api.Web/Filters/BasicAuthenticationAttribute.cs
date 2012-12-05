@@ -6,6 +6,7 @@ using System.Text;
 using System.Web;
 using System.Web.Http.Controllers;
 using System.Web.Http.Filters;
+using uOperate.TSMServer.Api.Common;
 using uOperate.TSMServer.Api.Common.Utils;
 using uOperate.TSMServer.Api.Models;
 using uOperate.TSMServer.Api.Security;
@@ -86,12 +87,12 @@ namespace uOperate.TSMServer.Api.Web.Filters {
         private void LogCertRequest(HttpRequest request) {
 
             if (request.ClientCertificate.IsPresent == false) {
-                WebApiApplication.Log.Info("No Certificate!");
+                Logging.Log.Info("No Certificate!");
             } else {
-                WebApiApplication.Log.Info(string.Format("Issure{0}", request.ClientCertificate.Issuer));
-                WebApiApplication.Log.Info(string.Format("Issure{0}", request.ClientCertificate.Issuer));
-                WebApiApplication.Log.Info(string.Format("Subject{0}", request.ClientCertificate.Subject));
-                WebApiApplication.Log.Info(string.Format("SerialNumber{0}", request.ClientCertificate.SerialNumber));
+                Logging.Log.Info(string.Format("Issure{0}", request.ClientCertificate.Issuer));
+                Logging.Log.Info(string.Format("Issure{0}", request.ClientCertificate.Issuer));
+                Logging.Log.Info(string.Format("Subject{0}", request.ClientCertificate.Subject));
+                Logging.Log.Info(string.Format("SerialNumber{0}", request.ClientCertificate.SerialNumber));
             }
         }
     }
