@@ -157,6 +157,7 @@
     <Compile Include="Controllers\RegistrationController.cs" />
     <Compile Include="Controllers\TsmServersController.cs" />
     <Compile Include="Data\Repository.cs" />
+    <Compile Include="Filters\BasicAuthenticationAttribute.cs" />
     <Compile Include="Filters\ServiceResultExceptionFilter.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -164,49 +165,13 @@
     <Compile Include="Handlers\RequestLogingMessageHandler.cs" />
     <Compile Include="Handlers\ExceptionErrorHandler.cs" />
     <Compile Include="Handlers\SessionMessageHandler.cs" />
-    <Compile Include="Models\ActionLogEntry.cs" />
-    <Compile Include="Models\BaseTsmSchedule.cs" />
-    <Compile Include="Models\TsmAdministrator.cs" />
-    <Compile Include="Models\AdminSchedule.cs" />
-    <Compile Include="Models\Association.cs" />
-    <Compile Include="Models\BackupRestoreNode.cs" />
-    <Compile Include="Models\BaseOperationItem.cs" />
-    <Compile Include="Models\Capability.cs" />
     <Compile Include="Data\DemoData.cs" />
-    <Compile Include="Models\ArCopyGroup.cs" />
-    <Compile Include="Models\ClientNode.cs" />
-    <Compile Include="Models\ClientOptionSet.cs" />
-    <Compile Include="Models\ClientSchedule.cs" />
-    <Compile Include="Models\CollocationGroup.cs" />
-    <Compile Include="Models\DatabaseLog.cs" />
-    <Compile Include="Models\Datamover.cs" />
-    <Compile Include="Models\Drive.cs" />
-    <Compile Include="Models\Enums.cs" />
-    <Compile Include="Models\ExecutionCommand.cs" />
-    <Compile Include="Models\Library.cs" />
-    <Compile Include="Models\LibraryVolume.cs" />
-    <Compile Include="Models\ManagementClass.cs" />
-    <Compile Include="Models\Path.cs" />
-    <Compile Include="Models\PolicySet.cs" />
-    <Compile Include="Models\Process.cs" />
-    <Compile Include="Models\ConnectedServer.cs" />
-    <Compile Include="Models\TsmServer.cs" />
-    <Compile Include="Models\ServerScript.cs" />
-    <Compile Include="Models\StoragePool.cs" />
-    <Compile Include="Models\StoragePoolVolume.cs" />
-    <Compile Include="Models\TsmSession.cs" />
-    <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Resource.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Resource.resx</DependentUpon>
     </Compile>
-    <Compile Include="Security\AuthenticationToken.cs" />
-    <Compile Include="Security\BasicAuthenticationAttribute.cs" />
-    <Compile Include="Security\RSAHelper.cs" />
-    <Compile Include="Security\UOperateIdentity.cs" />
-    <Compile Include="Security\UOperatePrincipal.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
@@ -323,6 +288,14 @@
     <ProjectReference Include="..\uOperate.TSMServer.Api.Common\uOperate.TSMServer.Api.Common.csproj">
       <Project>{6e1af297-9106-4728-aa80-8d02b61dbce7}</Project>
       <Name>uOperate.TSMServer.Api.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\uOperate.TSMServer.Api.Models\uOperate.TSMServer.Api.Models.csproj">
+      <Project>{0b22b97b-032f-4ba5-b8b5-e91c8ddbce91}</Project>
+      <Name>uOperate.TSMServer.Api.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\uOperate.TSMServer.Api.Security\uOperate.TSMServer.Api.Security.csproj">
+      <Project>{781edca0-6226-4088-9036-775ea0280cf7}</Project>
+      <Name>uOperate.TSMServer.Api.Security</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
