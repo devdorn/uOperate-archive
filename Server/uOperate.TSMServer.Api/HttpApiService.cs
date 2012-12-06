@@ -29,6 +29,9 @@ namespace uOperate.TSMServer.Api {
         public void Start() {
             //EventLog.WriteEntry(EventSource, "Opening HttpApiService server.");
             try {
+                if (_server != null) {
+                   _server.CloseAsync().Wait();
+                }
                 _server.OpenAsync().Wait();
             } catch (Exception ex) {
                 Console.WriteLine("\n\nError: " + ex.GetBaseException().Message);
@@ -39,8 +42,10 @@ namespace uOperate.TSMServer.Api {
         }
 
         public void Stop() {
-            _server.CloseAsync().Wait();
-            _server.Dispose();
+            if (_server != null) {
+                _server.CloseAsync().Wait();
+                _server.Dispose();
+            }
         }
     }
 }
