@@ -78,6 +78,7 @@
     <Compile Include="AttributeRouting.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="AttributeRoutingHttp.cs" />
     <Compile Include="Constants.cs" />
     <Compile Include="Controllers\AuthorizedApiController.cs" />
     <Compile Include="Controllers\CapabilitiesController.cs" />

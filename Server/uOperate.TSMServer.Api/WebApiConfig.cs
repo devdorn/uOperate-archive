@@ -29,6 +29,13 @@ namespace uOperate.TSMServer.Api {
             // to make sure, that browser request returns json to
             json.SupportedMediaTypes.Add(new MediaTypeHeaderValue("text/html"));
 
+            // Routes
+            if (config is System.Web.Http.SelfHost.HttpSelfHostConfiguration) {
+                AttributeRouting.RegisterRoutes((System.Web.Http.SelfHost.HttpSelfHostConfiguration)config);
+            } else {
+                AttributeRoutingHttp.RegisterRoutes(config);
+            }
+
             config.Routes.MapHttpRoute(
                    name: "SubRouteGlobal",
                    routeTemplate: "api/tsmservers/{serverId}/{controller}/{id}",
