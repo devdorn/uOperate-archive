@@ -19,12 +19,15 @@ namespace uOperate.TSMServer.Api.Handlers {
                 LogResponse(response);
                 return response;
             }
-
             return await base.SendAsync(request, cancellationToken);
         }
 
         private void LogRequest(HttpRequestMessage request) {
-            var route = request.GetRouteData().Route.RouteTemplate;
+            var routeData = request.GetRouteData();
+            var route = "can't get route information.";
+            if (routeData != null) {
+                route = routeData.Route.RouteTemplate;
+            }
             var method = request.Method.Method;
             var url = request.RequestUri.AbsoluteUri;
              Logging.Log.Debug(string.Format("Request: {0} {1}, route: {2}", method, url,

@@ -75,6 +75,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="HttpApiService.cs" />
     <Compile Include="AttributeRouting.cs">
       <SubType>Code</SubType>
     </Compile>
