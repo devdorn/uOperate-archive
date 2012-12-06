@@ -92,20 +92,6 @@
 }
 
 - (void)initObjectMappingsForObjectManager:(RKObjectManager *)objectManager {
-    // global error?
-    // TODO: we don't get the asp.net web.api globale error mapped!!
-    // this is how it looks:
-    // {"message":"No HTTP resource was found....."}
-    // Can't get the "root" path mapped, got always
-    // Encountered an error while attempting to map server side errors from payload: Could not find an object mapping for keyPath: ''
-    // from RestKit :(
-    
-//    RKObjectMapping *globalError = [RKObjectMapping mappingForClass:[RequestResultStatus class]];
-//    [globalError mapKeyPath:@"message" toAttribute:@"message"];
-//    [objectManager.mappingProvider setMapping:globalError forKeyPath:@""];
-//    objectManager.mappingProvider.errorMapping = globalError;
-//    objectManager.mappingProvider.errorMapping.rootKeyPath = @""; 
-    
     // mapping
     [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"status"];
     [objectManager.mappingProvider setMapping:TsmServerMappings.RKObjectMapping forKeyPath:@"data.tsmServers"];
@@ -533,6 +519,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     //        loader.disableCertificateValidation = YES;
     
     __block BOOL needsAuthentication = NO;
+    __block BOOL isErrorHandled = NO;
     
     //        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
     //        if (!token) {
@@ -667,14 +654,21 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     };
     
     loader.onDidFailLoadWithError = ^(NSError *error) {
-        XLog(@"Error:%@", error);
-        block(nil, error);
+        if (!isErrorHandled) {
+//            XLog(@"Error:%@", error);
+            block(nil, error);
+            isErrorHandled = YES;
+        }
     };
     
     loader.onDidFailWithError = ^(NSError *error) {
         [self.currentRequests removeObjectForKey:newIdentifier];
         if (!needsAuthentication) {
-            block(nil, error);
+            if (!isErrorHandled) {
+//                XLog(@"Error:%@", error);
+                block(nil, error);
+                isErrorHandled = YES;
+            }
         }
     };
 }
