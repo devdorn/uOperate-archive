@@ -9,7 +9,7 @@ using System.Web.Http.SelfHost;
 namespace uOperate.TSMServer.Api {
     public class HttpApiService {
 
-        private readonly HttpSelfHostServer _server;
+        private readonly HttpSelfHostServer server;
         private const string EventSource = "uOperate TSMServer Api";
 
         public HttpApiService(Uri address) {
@@ -21,22 +21,23 @@ namespace uOperate.TSMServer.Api {
             //    String.Format("Creating server at {0}",
             //    address.ToString()));
 
-            var config = new HttpSelfHostConfiguration(address);
+            var config = new UOperateHttpSelfHostingConfiguration(address);
             // TODO: Test with Certificates!
+            // http://pfelix.wordpress.com/2012/02/26/enabling-https-with-self-hosted-asp-net-web-api/
             //config.ClientCredentialType = 
             //    System.ServiceModel.HttpClientCredentialType.Certificate;
             
             WebApiConfig.Register(config);
-            _server = new HttpSelfHostServer(config);
+            server = new HttpSelfHostServer(config);
         }
 
         public void Start() {
             //EventLog.WriteEntry(EventSource, "Opening HttpApiService server.");
             try {
-                if (_server != null) {
-                   _server.CloseAsync().Wait();
+                if (server != null) {
+                   server.CloseAsync().Wait();
                 }
-                _server.OpenAsync().Wait();
+                server.OpenAsync().Wait();
             } catch (Exception ex) {
                 Console.WriteLine("\n\nError: " + ex.GetBaseException().Message);
                 Console.WriteLine("\nPress any key to return.");
@@ -46,9 +47,9 @@ namespace uOperate.TSMServer.Api {
         }
 
         public void Stop() {
-            if (_server != null) {
-                _server.CloseAsync().Wait();
-                _server.Dispose();
+            if (server != null) {
+                server.CloseAsync().Wait();
+                server.Dispose();
             }
         }
     }
