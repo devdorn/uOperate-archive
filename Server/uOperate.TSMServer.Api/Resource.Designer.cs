@@ -22,7 +22,7 @@ namespace uOperate.TSMServer.Api {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Resource {
+    public class Resource {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace uOperate.TSMServer.Api {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("uOperate.TSMServer.Api.Resource", typeof(Resource).Assembly);
@@ -51,7 +51,7 @@ namespace uOperate.TSMServer.Api {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,7 @@ namespace uOperate.TSMServer.Api {
         /// <summary>
         ///   Looks up a localized string similar to The server is down, and cannot provide any data for this request..
         /// </summary>
-        internal static string Error_Capability_Server_Error {
+        public static string Error_Capability_Server_Error {
             get {
                 return ResourceManager.GetString("Error_Capability_Server_Error", resourceCulture);
             }
@@ -72,7 +72,7 @@ namespace uOperate.TSMServer.Api {
         /// <summary>
         ///   Looks up a localized string similar to An unexpected error has occurred..
         /// </summary>
-        internal static string Error_Unexpected {
+        public static string Error_Unexpected {
             get {
                 return ResourceManager.GetString("Error_Unexpected", resourceCulture);
             }

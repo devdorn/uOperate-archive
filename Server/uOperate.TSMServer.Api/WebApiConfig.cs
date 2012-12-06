@@ -1,16 +1,14 @@
-﻿using System;
+﻿using Newtonsoft.Json.Serialization;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Http;
-using Newtonsoft.Json.Converters;
-using Newtonsoft.Json.Serialization;
 using System.Net.Http.Headers;
-using Newtonsoft.Json;
-using uOperate.TSMServer.Api.Controllers;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web.Http;
 using uOperate.TSMServer.Api.Filters;
-using System.Web.Http.Controllers;
-using uOperate.TSMServer.Api.Common.Utils;
 using uOperate.TSMServer.Api.Handlers;
+using AttributeRouting.Web.Http;
 
 namespace uOperate.TSMServer.Api {
     public static class WebApiConfig {
@@ -25,12 +23,12 @@ namespace uOperate.TSMServer.Api {
 
             // logs Action dependend exceptions
             config.Filters.Add(new ServiceResultExceptionFilter());
-            
-            var json = GlobalConfiguration.Configuration.Formatters.JsonFormatter;
+
+            var json = config.Formatters.JsonFormatter;
             json.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
             // to make sure, that browser request returns json to
             json.SupportedMediaTypes.Add(new MediaTypeHeaderValue("text/html"));
-            
+
             config.Routes.MapHttpRoute(
                    name: "SubRouteGlobal",
                    routeTemplate: "api/tsmservers/{serverId}/{controller}/{id}",

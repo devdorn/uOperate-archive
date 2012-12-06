@@ -6,7 +6,7 @@ using System.Web.Mvc;
 using System.Web.Routing;
 
 // ReSharper disable CheckNamespace
-namespace uOperate.TSMServer.Api {
+namespace uOperate.TSMServer.Api.Web {
 // ReSharper restore CheckNamespace
     public class RouteConfig {
         public static void RegisterRoutes(RouteCollection routes) {

@@ -36,7 +36,7 @@ SERVERS	VVNODE_PWSET_TIME	TIMESTAMP	0	0	FALSE	Virtual Volume Password Set Date/T
 SERVERS	VVNODE_INVALID_PWC	SMALLINT	0	0	FALSE	Invalid Sign-on Count for Virtual Volume Node                                   
 SERVERS	VALIDATEPROTOCOL	VARCHAR	8	0	FALSE	Validate Protocol                                                               
      */
-    public class ConnectedServer : BaseOperationItem {
+    public class ConnectedServer : ConnectedComputer {
         public string ServerName { get; set; }
         public string Description { get; set; }
         public YesNoType AllowReplacement { get; set; }
@@ -47,28 +47,5 @@ SERVERS	VALIDATEPROTOCOL	VARCHAR	8	0	FALSE	Validate Protocol
         public DateTime VirtualVolumePasswordSetDate { get; set; }
         public byte VirtualVolumeInvalidSignOnCount { get; set; }
         public string ValidateProtocol { get; set; }
-
-        /* shared Properties with ClientNode (just in case, we want to make a "base class")*/
-        public string NodeName { get; set; }
-        public CompressTypes Compression { get; set; }
-        public string HLAddress { get; set; }
-        public string LLAddress { get; set; }
-        public YesNoType Locked { get; set; }
-        public DateTime LastAccessDate { get; set; }
-        public YesNoType ArchiveDeleteAllowed { get; set; }
-        public string Url { get; set; }
-        public DateTime RegistrationDate { get; set; }
-        public string RegisteringAdmin { get; set; }
-        public string CommunicationMethodLastSession { get; set; }
-        public decimal BytesReceivedLastSession { get; set; }
-        public decimal BytesSendLastSession { get; set; }
-        public float DurationOfLastSession { get; set; }
-        public float IdleWaitLastSession { get; set; }
-        public float CommunicationWaitLastSession { get; set; }
-        public float MediaWaitLastSession { get; set; }
-        public DateTime PasswordSetDate { get; set; }
-        public byte InvalidSignOnCount { get; set; }
-        /* shared Properties with ClientNode (just in case, we want to make a "base class")*/
-
     }
 }

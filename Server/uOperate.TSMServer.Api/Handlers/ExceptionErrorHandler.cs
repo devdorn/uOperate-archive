@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web;
+using uOperate.TSMServer.Api.Common;
 using uOperate.TSMServer.Api.Common.Services;
 
 namespace uOperate.TSMServer.Api.Handlers {
@@ -28,7 +29,7 @@ namespace uOperate.TSMServer.Api.Handlers {
         }
 
         private void LogError(Exception ex){
-            WebApiApplication.Log.Error(ex);
+            Logging.Log.Error(ex);
         }
 
         private string BuildLogEntry(HttpRequestMessage request) {
