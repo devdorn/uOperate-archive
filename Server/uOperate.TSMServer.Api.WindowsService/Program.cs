@@ -17,7 +17,8 @@ namespace uOperate.TSMServer.Api.WindowsService {
                     s.WhenStopped(tc => tc.Stop());
                 });
                 x.RunAsLocalSystem();
-                x.StartManually();
+                //x.StartManually();
+                x.StartAutomatically();
                 x.SetDescription("uOperate Web API Windows service");
                 x.SetDisplayName("uOperate.TSMServer.Api");
                 x.SetServiceName("uOperate.TSMServer.Api");

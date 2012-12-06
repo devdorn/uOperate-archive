@@ -22,6 +22,10 @@ namespace uOperate.TSMServer.Api {
             //    address.ToString()));
 
             var config = new HttpSelfHostConfiguration(address);
+            // TODO: Test with Certificates!
+            //config.ClientCredentialType = 
+            //    System.ServiceModel.HttpClientCredentialType.Certificate;
+            
             WebApiConfig.Register(config);
             _server = new HttpSelfHostServer(config);
         }
