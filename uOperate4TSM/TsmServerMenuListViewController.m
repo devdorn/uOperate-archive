@@ -437,8 +437,6 @@
     
     TsmServer *server = [self.sourceItems objectAtIndex:[indexPath row]];
     [cell setStatusAppearanceForServerStatus:server.status];
-    // TODO: what todo with offline Server?
-    //cell.userInteractionEnabled = (server.status != TsmServerStatusError);
     
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
@@ -460,6 +458,10 @@
 
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
+    
+    if (currentServer.status == TsmServerStatusError) {
+        return;
+    }
     
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];

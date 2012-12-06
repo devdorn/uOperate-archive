@@ -48,7 +48,7 @@
 
 - (NSString *)currentLanguageLocale {
     NSString * language = [[NSLocale preferredLanguages] objectAtIndex:0];
-    XLog(@"Language = %@", language);
+//    XLog(@"Language = %@", language);
     return language;
 }
 
@@ -56,13 +56,13 @@
     NSDictionary *infoDictionary = [[NSBundle mainBundle] infoDictionary];
     NSString *majorVersion = [infoDictionary objectForKey:@"CFBundleShortVersionString"];
 //    NSString *minorVersion = [infoDictionary objectForKey:@"CFBundleVersion"];
-    XLog(@"Version = %@", majorVersion);
+//    XLog(@"Version = %@", majorVersion);
     return majorVersion;
 }
 
 - (NSString *)systemVersion {
     NSString *version = [[UIDevice currentDevice] systemVersion];
-    XLog(@"Version = %@", version);
+//    XLog(@"Version = %@", version);
     return version;
 }
 
@@ -75,7 +75,7 @@
     NSString *majorVersion = [infoDictionary objectForKey:@"CFBundleShortVersionString"];
     NSString *appName = [infoDictionary objectForKey:@"CFBundleDisplayName"];
     NSString * userAgent = [NSString stringWithFormat:@"%@/%@", appName, majorVersion];
-    XLog(@"User-Agent = %@", userAgent);
+//    XLog(@"User-Agent = %@", userAgent);
     return userAgent;
 }
 
