@@ -89,10 +89,10 @@ namespace uOperate.TSMServer.Api.Filters {
             if (request.ClientCertificate.IsPresent == false) {
                 Logging.Log.Info("No Certificate!");
             } else {
-                Logging.Log.Info(string.Format("Issure{0}", request.ClientCertificate.Issuer));
-                Logging.Log.Info(string.Format("Issure{0}", request.ClientCertificate.Issuer));
-                Logging.Log.Info(string.Format("Subject{0}", request.ClientCertificate.Subject));
-                Logging.Log.Info(string.Format("SerialNumber{0}", request.ClientCertificate.SerialNumber));
+                Logging.Log.InfoFormat("Issure{0}", request.ClientCertificate.Issuer);
+                Logging.Log.InfoFormat("Issure{0}", request.ClientCertificate.Issuer);
+                Logging.Log.InfoFormat("Subject{0}", request.ClientCertificate.Subject);
+                Logging.Log.InfoFormat("SerialNumber{0}", request.ClientCertificate.SerialNumber);
             }
         }
     }

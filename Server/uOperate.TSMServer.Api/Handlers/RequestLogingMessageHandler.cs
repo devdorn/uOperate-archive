@@ -30,19 +30,19 @@ namespace uOperate.TSMServer.Api.Handlers {
             }
             var method = request.Method.Method;
             var url = request.RequestUri.AbsoluteUri;
-             Logging.Log.Debug(string.Format("Request: {0} {1}, route: {2}", method, url,
-                route));
+             Logging.Log.DebugFormat("Request: {0} {1}, route: {2}", method, url,
+                route);
             Logging.Log.Debug("Request Headers");
             LogHeaders(request.Headers);
             var requestContent = request.Content.ReadAsStringAsync().Result;
-            Logging.Log.Debug(string.Format("Request Content = {0}", requestContent));
+            Logging.Log.DebugFormat("Request Content = {0}", requestContent);
         }
 
         private void LogResponse(HttpResponseMessage response) {
             Logging.Log.Debug("Response Headers");
             LogHeaders(response.Headers);
             var responseContent = response.Content.ReadAsStringAsync().Result;
-            Logging.Log.Debug(string.Format("Response Content = {0}", responseContent));
+            Logging.Log.DebugFormat("Response Content = {0}", responseContent);
         }
 
         private void LogHeaders(HttpHeaders headers) {

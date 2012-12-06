@@ -61,7 +61,7 @@ namespace uOperate.TSMServer.Api {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server is down, and cannot provide any data for this request..
+        ///   Looks up a localized string similar to The server is down and cannot provide any data for this request..
         /// </summary>
         public static string Error_Capability_Server_Error {
             get {

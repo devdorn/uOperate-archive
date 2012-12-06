@@ -18,7 +18,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             if (command != null) {
                 commandString = command.Command;
             }
-            Logging.Log.Info(string.Format("Command {0} on TsmServer {1}", commandString, serverId));
+            Logging.Log.InfoFormat("Command {0} on TsmServer {1}", commandString, serverId);
 
             var result = new Result();
             using (var repo = new Repository()) {

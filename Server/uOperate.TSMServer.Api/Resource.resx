@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Error_Capability_Server_Error" xml:space="preserve">
-    <value>The server is down, and cannot provide any data for this request.</value>
+    <value>The server is down and cannot provide any data for this request.</value>
   </data>
   <data name="Error_Unexpected" xml:space="preserve">
     <value>An unexpected error has occurred.</value>
