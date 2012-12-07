@@ -37,6 +37,11 @@
 - (void)awakeFromNib {
     [super awakeFromNib];
     _defaultLabelWidth = self.headlineLabel.frame.size.width;
+    
+    self.symbolLabel.hidden = YES;
+    UIFont *urwTecSymbol = [UIFont fontWithName:@"UrwTec Symbol" size:24.0];
+    self.symbolLabel.backgroundColor = [UIColor clearColor];
+    [self.symbolLabel setFont:urwTecSymbol];
 
     [[UTThemeManager sharedTheme]setImagesForProcessLogButton:self.processInfoButton];
     [[UTThemeManager sharedTheme]setImagesForInfoButton:self.infoButton];
@@ -61,7 +66,7 @@
 
     self.textLabel.textColor = [[UTThemeManager sharedTheme] cellLabelTextColor];
     self.detailTextLabel.textColor = [[UTThemeManager sharedTheme] cellDetailLabelTextColor];
-
+    
     self.selectedBackgroundView = [[UIView alloc] initWithFrame:self.frame];
     self.selectedBackgroundView.backgroundColor = [[UTThemeManager sharedTheme] highlightColor];
 
@@ -107,9 +112,14 @@
             processInfoButtonRight = _statusDeviderImageView.left - MARGIN;
         }
     
+        CGFloat maxLeft = self.processInfoButton.left;
         self.processInfoButton.right = processInfoButtonRight;
+        if (!self.symbolLabel.hidden) {
+            self.symbolLabel.right = self.processInfoButton.left - 5.0;
+            maxLeft = self.symbolLabel.left;
+        }
         
-        _defaultLabelWidth =  self.processInfoButton.left - 2 * MARGIN - ((!self.infoButton.isHidden) ? self.infoButton.right : 0);
+        _defaultLabelWidth =  maxLeft - 2 * MARGIN - ((!self.infoButton.isHidden) ? self.infoButton.right : 0);
         [self setLabelWidth:_defaultLabelWidth];
     }
 }
@@ -232,6 +242,7 @@
     } else {
         self.backgroundColor = backgroundColor;
     }
+    
     self.headlineLabel.textColor = textColor;
     self.subline1Label.textColor = textColor;
     self.subline2Label.textColor = textColor;
@@ -271,6 +282,7 @@
     self.rightImageView = nil;
     self.infoButton = nil;
     self.processInfoButton = nil;
+    self.symbolLabel = nil;
     self.delegate = nil;
 }
 

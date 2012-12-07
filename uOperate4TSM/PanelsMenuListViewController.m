@@ -55,9 +55,7 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     UIViewController *viewController = nil;
     
-    if (self.currentServer.status == TsmServerStatusError) {
-        return;
-    }
+    if (self.currentServer.status == TsmServerStatusError) return;
     
     switch (indexPath.row) {
         case 0: {

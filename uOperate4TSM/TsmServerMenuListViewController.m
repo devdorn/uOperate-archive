@@ -42,7 +42,7 @@
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
     if (self) {
-        self.title = @"TSM Server";
+        self.title = [Common localizedString:@"title" withLocalisationPrefix:@"TsmServerMenuListViewController"];
         self.tableView.rowHeight = ServerMenuCell.rowHeight;
         self.tableView.backgroundView = [[UTThemeManager sharedTheme] backgroundImageViewForServerMenu];
     }
@@ -85,7 +85,7 @@
         }
 
         // reopen panels if the selection changed or we haven't init our segmented control yet
-        BOOL reopenPanels =  ![self.selectedItem isEqual:savedServer] || !_segmentedControl;
+        BOOL reopenPanels = YES; // TODO: WTF >> ? ![self.selectedItem isEqual:savedServer] || !_segmentedControl;
         self.selectedItem = savedServer;
 
         if (self.selectedItem) {
@@ -458,10 +458,6 @@
 
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
-    
-    if (currentServer.status == TsmServerStatusError) {
-        return;
-    }
     
     if (![self splitViewController]){
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];

@@ -256,7 +256,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]) {
         NSMutableArray *data = [[NSMutableArray alloc]init];
         [data addObject:[[Capability alloc] initWithIdentifier:10101]];
+        [data addObject:[[Capability alloc] initWithIdentifier:10102]];
+        [data addObject:[[Capability alloc] initWithIdentifier:10103]];
+        [data addObject:[[Capability alloc] initWithIdentifier:10104]];
+        [data addObject:[[Capability alloc] initWithIdentifier:10105]];
         [data addObject:[[Capability alloc] initWithIdentifier:10201]];
+        [data addObject:[[Capability alloc] initWithIdentifier:10202]];
+        [data addObject:[[Capability alloc] initWithIdentifier:10203]];
         block(data, nil);
         return;
     }
@@ -773,6 +779,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [libVol setVolumeName:[self stringWithString:@"VolumeName" andCounter:10 * i]];                
         
         libVol.library = library;
+        libVol.itemId = libVol.title;
+        
         [result addObject:libVol];
     }
     
@@ -800,14 +808,17 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [drive setLastUpdateBy:[self stringWithString:@"L_Last Updated by" andCounter:120 *i]];
         [drive setLastUpdate:[NSDate date]];        
         [drive setCleaningFrequency:[self stringWithString:@"M_Cleaning Frequency" andCounter:130 * i]];        
-        [drive setVolumeName:[self stringWithString:@"N_Volume Name" andCounter:140 * i]];
         
         if (i % 3 == 0) {
+            [drive setVolumeName:[self stringWithString:@"N_Volume Name" andCounter:140 * i]];
             [drive setOnline:YES];        
-        }else {
+        } else {
             [drive setOnline:NO];        
         }
+        
         drive.server = server;
+        drive.itemId = drive.title;
+        drive.runningProcesses = (i % 4);
         
         [result addObject:drive];
     }
@@ -820,6 +831,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         Library *library = [[Library alloc] init];
         // list
         [library setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
+        
         if (i % 3 == 0) {
             [library setLibraryType:@"ACSLS"];
         } else if (i % 4 == 0){
@@ -858,6 +870,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [library setLastUpdate:[NSDate date]];        
 
         library.server = server;
+        library.itemId = library.title;
+        library.runningProcesses = (i % 4);
         
         [result addObject:library];
     }
@@ -905,6 +919,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         }
         
         [newServer setVersion:@"10"];
+        newServer.itemId = newServer.title;
         [serverList addObject:newServer];
     }
 
@@ -935,7 +950,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }
     return result;
 }
-
 
 - (NSMutableArray *)dummyProcessEntriesWithOperationItem:(OperationItem *)operationItem {
     NSMutableArray *result = [[NSMutableArray alloc]init];

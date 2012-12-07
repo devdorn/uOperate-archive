@@ -330,6 +330,7 @@
 		01F3E2B31653E52E005BE3F0 /* RequestResultStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F3E2B21653E52D005BE3F0 /* RequestResultStatus.m */; };
 		01F6326E1670BBDD0039B671 /* Default-Landscape@2x~iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 01F6326C1670BBDD0039B671 /* Default-Landscape@2x~iphone.png */; };
 		01F6326F1670BBDD0039B671 /* Default@2x~iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 01F6326D1670BBDD0039B671 /* Default@2x~iphone.png */; };
+		01F632711672265D0039B671 /* UrwTec Symbol.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 01F632701672265D0039B671 /* UrwTec Symbol.ttf */; };
 		01F89F8B15F4F86C004D7FEC /* SecurityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89F8A15F4F86C004D7FEC /* SecurityTests.m */; };
 		01F89F8C15F4F99E004D7FEC /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52315DD5927004EDFB1 /* Security.framework */; };
 		01F89FD615F77358004D7FEC /* RegistrationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89FD415F77357004D7FEC /* RegistrationViewController.m */; };
@@ -821,6 +822,7 @@
 		01F3E2B21653E52D005BE3F0 /* RequestResultStatus.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RequestResultStatus.m; sourceTree = "<group>"; };
 		01F6326C1670BBDD0039B671 /* Default-Landscape@2x~iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Landscape@2x~iphone.png"; sourceTree = "<group>"; };
 		01F6326D1670BBDD0039B671 /* Default@2x~iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x~iphone.png"; sourceTree = "<group>"; };
+		01F632701672265D0039B671 /* UrwTec Symbol.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "UrwTec Symbol.ttf"; sourceTree = "<group>"; };
 		01F89F8915F4F86C004D7FEC /* SecurityTests.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SecurityTests.h; sourceTree = "<group>"; };
 		01F89F8A15F4F86C004D7FEC /* SecurityTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SecurityTests.m; sourceTree = "<group>"; };
 		01F89FD315F77356004D7FEC /* RegistrationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegistrationViewController.h; sourceTree = "<group>"; };
@@ -1506,6 +1508,7 @@
 		01BBAAD71566698F007C0154 /* Ressources */ = {
 			isa = PBXGroup;
 			children = (
+				01F632701672265D0039B671 /* UrwTec Symbol.ttf */,
 				01F8A00015FA12F9004D7FEC /* images */,
 				01687B2615EE8661004DFBFC /* devdornCA.der */,
 				01DE541015D6782400F0D3CB /* Localizable.strings */,
@@ -2082,6 +2085,7 @@
 				01932E181649B5000029A480 /* SVProgressHUD.bundle in Resources */,
 				01F6326E1670BBDD0039B671 /* Default-Landscape@2x~iphone.png in Resources */,
 				01F6326F1670BBDD0039B671 /* Default@2x~iphone.png in Resources */,
+				01F632711672265D0039B671 /* UrwTec Symbol.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
