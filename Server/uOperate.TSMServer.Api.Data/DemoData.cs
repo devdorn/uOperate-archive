@@ -35,7 +35,7 @@ namespace uOperate.TSMServer.Api.Data {
                     server.Status = TsmServerStatus.Warning;
                 }
 
-                if (i % 3 == 0) {
+                if (i % 8 == 0) {
                     server.Status = TsmServerStatus.Error;
                 }
 
@@ -64,6 +64,10 @@ namespace uOperate.TSMServer.Api.Data {
                 var updatedServer = serverListComplete.FirstOrDefault(s => s.Id.Equals(server.Id, StringComparison.CurrentCultureIgnoreCase));
                 if (updatedServer != null) {
                     updatedServer.Status = (TsmServerStatus)Enum.Parse(typeof(TsmServerStatus), counter.ToString());
+                    if (updatedServer.Status == TsmServerStatus.Error) {
+                        // to annoing while developing stuff
+                        updatedServer.Status = TsmServerStatus.Warning;
+                    }
                     serverListUpdated.Add(updatedServer);
                 }
             }
@@ -128,7 +132,6 @@ namespace uOperate.TSMServer.Api.Data {
                     LastUpdateBy = "LastUpdateBy",
                     LibraryName = "LibraryName " + i,
                     ReadFormats = "ReadFormats",
-                    VolumeName = "VolumeName " + i,
                     WriteFormats = "WriteFormats",
                 };
 
@@ -136,6 +139,10 @@ namespace uOperate.TSMServer.Api.Data {
                     (processes.FirstOrDefault(p => p.OperationItemId == d.DriveName) != null);
 
                 d.ItemId = d.DriveName;
+
+                if (i % 4 == 0) {
+                    d.VolumeName = "VolumeName " + i;
+                }
 
                 drives.Add(d);
             }
