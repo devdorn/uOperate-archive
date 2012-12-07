@@ -495,7 +495,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 }
 
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
-    XLog(@"ressourcePath = %@", ressourcePath);
+//    XLog(@"ressourcePath = %@", ressourcePath);
     
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
         [self handleServiceCallWithLoader:loader server:server requestIdentifier:requestIdentifier usingBlock:block];

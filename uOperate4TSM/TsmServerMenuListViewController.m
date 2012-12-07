@@ -33,6 +33,7 @@
     BOOL _dataRefreshStarted;
     BOOL _dataChanged;
     BOOL _chooseServerDialogAlreadyOpen;
+    BOOL _panelLoaded;
 }
 @property (nonatomic, readonly) BOOL canAutorotate;
 @end
@@ -62,10 +63,9 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [[self navigationController] setToolbarHidden:NO animated:YES];
-    if (self.sourceItems.count == 0) {
-        [self refreshDataWithPull:NO];
+    if (self.selectedItem) {
+        [self selectCurrentServerTableViewCell];
     }
-    [self refreshView];
 }
 
 - (void)setSavedServerAsSelectedItem {
@@ -84,8 +84,8 @@
             }
         }
 
-        // reopen panels if the selection changed or we haven't init our segmented control yet
-        BOOL reopenPanels = YES; // TODO: WTF >> ? ![self.selectedItem isEqual:savedServer] || !_segmentedControl;
+        // reopen panels if the selection changed
+        BOOL reopenPanels = ![self.selectedItem isEqual:savedServer];
         self.selectedItem = savedServer;
 
         if (self.selectedItem) {
@@ -328,6 +328,7 @@
 }
 
 - (void)showPanel:(id)sender {
+    _panelLoaded = NO;
     if (!self.sourceItems.count) {
         EmptyPanelViewController *emptyPanel = [[EmptyPanelViewController alloc] init];
         _detailsViewController = emptyPanel;
@@ -378,6 +379,7 @@
         NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, navigationController, nil];        
         [[self splitViewController] setViewControllers:viewControllers];        
         [[self splitViewController] setDelegate:_detailsViewController];
+        _panelLoaded = YES;
     }
 }
 
@@ -392,7 +394,6 @@
     
     if (changed) {
         [self refreshDataWithPull:NO];
-        [self refreshView];
     }
 }
 

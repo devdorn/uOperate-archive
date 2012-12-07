@@ -670,7 +670,7 @@
 
 
 - (NSString *)keyPrefixForSavedSortParameters {
-    XLog(@"%@", NSStringFromClass(self.sourceItemClass));
+//    XLog(@"%@", NSStringFromClass(self.sourceItemClass));
     return NSStringFromClass(self.sourceItemClass);
 }
 
