@@ -62,26 +62,13 @@
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
 
-    // DUMMY > Test to show Volume Symbol if Volume in Drive!
-//    NSInteger tag = 815;
-//    UILabel *volumeSymbolLabel  = (UILabel *)[cell viewWithTag:tag];
-//    if (volumeSymbolLabel) {
-//        [volumeSymbolLabel removeFromSuperview];
-//        volumeSymbolLabel = nil;
-//    }
-//
-//    if (drive.volumeName) {
-//        volumeSymbolLabel = [[UILabel alloc] init];
-//        volumeSymbolLabel.tag = tag;
-//        volumeSymbolLabel.text = @"v";
-//        UIFont *urwTecSymbol = [UIFont fontWithName:@"UrwTec Symbol" size:36.0];
-//        volumeSymbolLabel.backgroundColor = [UIColor clearColor];
-//        [volumeSymbolLabel setFont:urwTecSymbol];
-////        volumeSymbolLabel.textColor = [UIColor blueColor];
-////        volumeSymbolLabel.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
-//        volumeSymbolLabel.frame = CGRectMake(cell.frame.origin.x, cell.frame.origin.y, 18.0, 15.0);
-//        [cell addSubview:volumeSymbolLabel];
-//    }
+    if (drive.volumeName) {
+        cell.symbolLabel.hidden = NO;
+        cell.symbolLabel.text = @"v";
+        cell.symbolLabel.textColor = [[UTThemeManager sharedTheme] highlightColor];
+    } else {
+        cell.symbolLabel.hidden = YES;
+    }
     
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:[drive deviceType], [drive elementId], [drive acsDriveId], nil];
     [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];

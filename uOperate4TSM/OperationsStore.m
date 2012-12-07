@@ -808,9 +808,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [drive setLastUpdateBy:[self stringWithString:@"L_Last Updated by" andCounter:120 *i]];
         [drive setLastUpdate:[NSDate date]];        
         [drive setCleaningFrequency:[self stringWithString:@"M_Cleaning Frequency" andCounter:130 * i]];        
-        [drive setVolumeName:[self stringWithString:@"N_Volume Name" andCounter:140 * i]];
         
         if (i % 3 == 0) {
+            [drive setVolumeName:[self stringWithString:@"N_Volume Name" andCounter:140 * i]];
             [drive setOnline:YES];        
         } else {
             [drive setOnline:NO];        
@@ -818,6 +818,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         
         drive.server = server;
         drive.itemId = drive.title;
+        drive.runningProcesses = (i % 4);
         
         [result addObject:drive];
     }
@@ -870,6 +871,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
         library.server = server;
         library.itemId = library.title;
+        library.runningProcesses = (i % 4);
         
         [result addObject:library];
     }
