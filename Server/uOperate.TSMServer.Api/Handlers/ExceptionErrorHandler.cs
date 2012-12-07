@@ -13,7 +13,7 @@ namespace uOperate.TSMServer.Api.Handlers {
     public class ExceptionErrorHandler : DelegatingHandler {
         protected async override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, System.Threading.CancellationToken cancellationToken) {
 
-           // Call the inner handler.
+            // Call the inner handler.
             var response = await base.SendAsync(request, cancellationToken);
             if (response.StatusCode != HttpStatusCode.OK) {
 
@@ -28,12 +28,17 @@ namespace uOperate.TSMServer.Api.Handlers {
             return response;
         }
 
-        private void LogError(Exception ex){
+        private void LogError(Exception ex) {
             Logging.Log.Error(ex);
         }
 
         private string BuildLogEntry(HttpRequestMessage request) {
-            var route = request.GetRouteData().Route.RouteTemplate;
+            var routeData = request.GetRouteData();
+            var route = "can't get route information.";
+            if (routeData != null) {
+                route = routeData.Route.RouteTemplate;
+            }
+
             var method = request.Method.Method;
             var url = request.RequestUri.AbsoluteUri;
             return string.Format("{0} {1}, route: {2}", method, url,

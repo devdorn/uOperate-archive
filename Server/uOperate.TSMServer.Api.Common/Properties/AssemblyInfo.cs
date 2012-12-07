@@ -8,9 +8,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("uOperate.TSMServer.Api.Common")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
+[assembly: AssemblyCompany("UrwTec IT-Beratung und IT-Dienstleistungen GmbH")]
+[assembly: AssemblyCopyright("© Copyright 2012. UrwTec GmbH")]
 [assembly: AssemblyProduct("uOperate.TSMServer.Api.Common")]
-[assembly: AssemblyCopyright("Copyright ©  2012")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
