@@ -70,7 +70,7 @@ NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address
         public int PasswordExpirationPeriod { get; set; }
         public YesNoType KeepMountPoint { get; set; }
         public int MaximumMountPointsAllowed { get; set; }
-        public FilespaceRenameTypes AutoFilespaceRename { get; set; }
+        public FilespaceRenameType AutoFilespaceRename { get; set; }
         public string ValidateProtocol { get; set; }
         public string TcpName { get; set; }
         public string TcpAddress { get; set; }

@@ -50,7 +50,7 @@
         Unknown
     }
 
-    public enum ObjectTypes {
+    public enum ObjectType {
         Dir,
         File,
         Image,
@@ -69,13 +69,13 @@
         BackupSetDiff
     }
 
-    public enum CompressTypes { 
+    public enum CompressType { 
         No,
         Yes,
         Client
     }
 
-    public enum FilespaceRenameTypes {
+    public enum FilespaceRenameType {
         No,
         Yes,
         Client

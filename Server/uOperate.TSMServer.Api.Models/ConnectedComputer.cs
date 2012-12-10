@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace uOperate.TSMServer.Api.Models {
     public class ConnectedComputer : BaseOperationItem {
         public string NodeName { get; set; }
-        public CompressTypes Compression { get; set; }
+        public CompressType Compression { get; set; }
         public string HLAddress { get; set; }
         public string LLAddress { get; set; }
         public YesNoType Locked { get; set; }
