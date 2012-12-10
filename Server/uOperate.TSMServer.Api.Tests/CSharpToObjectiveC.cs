@@ -14,7 +14,7 @@ namespace uOperate.TSMServer.Api.Tests {
 
         [TestMethod]
         public void GenerateProperties() {
-            Assembly assembly = Assembly.Load("uOperate.TSMServer.Api");
+            Assembly assembly = Assembly.Load("uOperate.TSMServer.Api.Models");
             Type[] typelist = GetTypesInNamespace(assembly, "uOperate.TSMServer.Api.Models");
             var result = new StringBuilder();
 
@@ -53,7 +53,7 @@ namespace uOperate.TSMServer.Api.Tests {
 
             // write property names (not from BaseOperationItem!)
             foreach (PropertyInfo propertyInfo in propertyInfos) {
-                if (baseClassProperties.FirstOrDefault(bcpi => bcpi == propertyInfo) != null) {
+                if (baseClassProperties.FirstOrDefault(bcpi => bcpi.Name == propertyInfo.Name) != null) {
                     continue;
                 }
                 result.AppendFormat("{0}\n", GetObjCPropertieDeklaration(propertyInfo));
