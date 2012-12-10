@@ -11,20 +11,20 @@
 
 @interface Drive : OperationItem
 
-@property (nonatomic, copy) NSString *libraryName;
-@property (nonatomic, copy) NSString *driveName;
-@property (nonatomic, copy) NSString *deviceType;
-@property (nonatomic, getter = isOnline) BOOL online;
-@property (nonatomic, copy) NSString *readFormats;
-@property (nonatomic, copy) NSString *writeFormats;
-@property (nonatomic, copy) NSString *elementId;
 @property (nonatomic, copy) NSString *acsDriveId;
+@property (nonatomic, copy) NSString *allocatedTo;
+@property (nonatomic, copy) NSString *cleaningFrequency;
+@property (nonatomic, copy) NSString *deviceType;
+@property (nonatomic, copy) NSString *driveName;
 @property (nonatomic, copy) NSString *driveSerial;
 @property (nonatomic, copy) NSString *driveState;
-@property (nonatomic, copy) NSString *allocatedTo;
-@property (nonatomic, copy) NSString *lastUpdateBy;
+@property (nonatomic, copy) NSString *elementId;
+@property (nonatomic, getter = isOnline) BOOL online;
 @property (nonatomic, strong) NSDate *lastUpdate;
-@property (nonatomic, copy) NSString *cleaningFrequency;
+@property (nonatomic, copy) NSString *lastUpdateBy;
+@property (nonatomic, copy) NSString *libraryName;
+@property (nonatomic, copy) NSString *readFormats;
 @property (nonatomic, copy) NSString *volumeName;
+@property (nonatomic, copy) NSString *writeFormats;
 
 @end

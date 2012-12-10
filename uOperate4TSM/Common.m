@@ -151,15 +151,15 @@
 + (NSString *)stringFromYesNoType:(YesNoType)yesNoType {
     NSString *result = @"";
     switch (yesNoType) {
-        case No: {
+        case YesNoTypeNo: {
             result = @"No";
             break;
         }
-        case Yes: {
+        case YesNoTypeYes: {
             result = @"Yes";
             break;
         }
-        case Uncertain: {
+        case YesNoTypeUncertain: {
             result = @"Uncertain";
             break;
         }

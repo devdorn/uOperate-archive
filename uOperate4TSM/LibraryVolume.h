@@ -13,15 +13,15 @@
 
 @interface LibraryVolume : OperationItem
 
-@property (nonatomic, copy) NSString *libraryName;
-@property (nonatomic, copy) NSString *volumeName;
-@property (nonatomic, copy) NSString *status;
-@property (nonatomic, copy) NSString *owner;
-@property (nonatomic, copy) NSString *lastUse;
-@property (nonatomic) NSInteger homeElement;
 @property (nonatomic) NSInteger cleaningsLeft;
 @property (nonatomic, copy) NSString *devType;
+@property (nonatomic) NSInteger homeElement;
+@property (nonatomic, copy) NSString *lastUse;
+@property (nonatomic, copy) NSString *libraryName;
 @property (nonatomic, copy) NSString *mediaType;
+@property (nonatomic, copy) NSString *owner;
+@property (nonatomic, copy) NSString *status;
+@property (nonatomic, copy) NSString *volumeName;
 
 @property (nonatomic, weak) Library *library;
 
