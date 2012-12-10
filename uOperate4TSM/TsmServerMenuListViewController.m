@@ -63,9 +63,7 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [[self navigationController] setToolbarHidden:NO animated:YES];
-    if (self.selectedItem) {
-        [self selectCurrentServerTableViewCell];
-    }
+    [self selectCurrentServerTableViewCell];
 }
 
 - (void)setSavedServerAsSelectedItem {
@@ -223,13 +221,16 @@
 }
 
 - (void)selectCurrentServerTableViewCell {
+    if (!self.selectedItem || !self.sourceItems.count) {
+        return;
+    }
+    
     NSInteger idx = [self.sourceItems indexOfObject:self.selectedItem];
     
     NSIndexPath *indexPath = [NSIndexPath indexPathForRow:idx inSection:0];
     // show the selection
     [[self tableView] selectRowAtIndexPath:indexPath animated:NO
                             scrollPosition:UITableViewScrollPositionNone];
-//    XLog(@"%@ > indexpath: %@", NSStringFromSelector(_cmd), indexPath);
 }
 
 - (void)transferBarButtonToViewController:(UIViewController *)viewController {
@@ -455,7 +456,6 @@
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
     TsmServer *currentServer = [self.sourceItems objectAtIndex:[indexPath row]]; 
-    self.selectedItem = currentServer;
 
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
@@ -464,6 +464,7 @@
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
         [[self navigationController] pushViewController:panelsMenuController animated:YES];
     } else {
+        self.selectedItem = currentServer;
         [self showPanel:nil];
     }
 }
