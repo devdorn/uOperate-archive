@@ -19,7 +19,7 @@ namespace uOperate.TSMServer.Api.Tests {
             var result = new StringBuilder();
 
             for (int i = 0; i < typelist.Length; i++) {
-                var type = typelist[i]; 
+                var type = typelist[i];
                 if (type.IsEnum) {
                     continue;
                 }
@@ -33,6 +33,103 @@ namespace uOperate.TSMServer.Api.Tests {
                 result.Append("@end\n");
             }
             Debug.WriteLine(result);
+        }
+
+        [TestMethod]
+        public void GenerateMappings() {
+            Assembly assembly = Assembly.Load("uOperate.TSMServer.Api.Models");
+            Type[] typelist = GetTypesInNamespace(assembly, "uOperate.TSMServer.Api.Models");
+            var result = new StringBuilder();
+
+            for (int i = 0; i < typelist.Length; i++) {
+                var type = typelist[i];
+                if (type.IsEnum) {
+                    continue;
+                }
+
+                if (!type.IsSubclassOf(typeof(BaseOperationItem))) {
+                    continue;
+                }
+                result.AppendFormat("#import \"{0}.h\"\n", type.Name);
+            }
+
+            result.Append("\n\n");
+
+            for (int i = 0; i < typelist.Length; i++) {
+                var type = typelist[i];
+                if (type.IsEnum) {
+                    continue;
+                }
+
+                if (!type.IsSubclassOf(typeof(BaseOperationItem))) {
+                    continue;
+                }
+                var mappingName = string.Format("{0}Mappings", type.Name);
+                result.AppendFormat("\n#pragma mark - {0}\n\n", mappingName);
+                result.AppendFormat("@implementation {0}\n\n", mappingName);
+                result.Append("+ (RKObjectMapping *)RKObjectMapping {\n");
+                result.AppendFormat("\tRKObjectMapping *mapping = [RKObjectMapping mappingForClass:[{0} class]];\n", type.Name);
+
+                result.AppendFormat("\t{0}\n", GetRestKitMappingFormType(type));
+
+                result.Append("\treturn mapping;\n");
+                result.Append("}\n");
+                result.Append("@end\n");
+            }
+
+            result.Append("\n\n\n");
+
+            for (int i = 0; i < typelist.Length; i++) {
+                var type = typelist[i];
+                if (type.IsEnum) {
+                    continue;
+                }
+
+                if (!type.IsSubclassOf(typeof(BaseOperationItem))) {
+                    continue;
+                }
+                var mappingName = string.Format("{0}Mappings", type.Name);
+                result.AppendFormat("@interface {0} : ObjectMappings @end\n\n", mappingName);
+            }
+
+            result.Append("\n\n\n");
+
+            for (int i = 0; i < typelist.Length; i++) {
+                var type = typelist[i];
+                if (type.IsEnum) {
+                    continue;
+                }
+
+                if (!type.IsSubclassOf(typeof(BaseOperationItem))) {
+                    continue;
+                }
+                var mappingName = string.Format("{0}Mappings", type.Name);
+                //[objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
+                result.AppendFormat("[objectManager.mappingProvider setMapping:{0}.RKObjectMapping forKeyPath:@\"data.{1}s\"];\n", mappingName, ConvertToFirstCharLower(type.Name));
+            }
+
+
+            Debug.WriteLine(result);
+        }
+
+        private string GetRestKitMappingFormType(Type type) {
+            ////[mapping mapAttributes:@"itemId", @"serverName", @"hostName", @"roles", @"status", @"version", nil];
+            var result = new StringBuilder();
+            PropertyInfo[] propertyInfos;
+            propertyInfos = type.GetProperties();
+            // sort properties by name
+            Array.Sort(propertyInfos,
+                    delegate(PropertyInfo propertyInfo1, PropertyInfo propertyInfo2) {
+                        return propertyInfo1.Name.CompareTo(propertyInfo2.Name);
+                    });
+
+            result.Append("[mapping mapAttributes:");
+            foreach (PropertyInfo propertyInfo in propertyInfos) {
+                result.AppendFormat("@\"{0}\", ", ConvertToFirstCharLower(propertyInfo.Name));
+            }
+
+            result.Append("nil];");
+            return result.ToString();
         }
 
         private Type[] GetTypesInNamespace(Assembly assembly, string nameSpace) {
@@ -56,12 +153,12 @@ namespace uOperate.TSMServer.Api.Tests {
                 if (baseClassProperties.FirstOrDefault(bcpi => bcpi.Name == propertyInfo.Name) != null) {
                     continue;
                 }
-                result.AppendFormat("{0}\n", GetObjCPropertieDeklaration(propertyInfo));
+                result.AppendFormat("{0}\n", GetObjCPropertyDeklaration(propertyInfo));
             }
             return result.ToString();
         }
 
-        private string GetObjCPropertieDeklaration(PropertyInfo info) {
+        private string GetObjCPropertyDeklaration(PropertyInfo info) {
             var propertyTemplate = "@property (nonatomic{0}) {1} {2};";
             var pointerHandling = "";
             var objCTyp = CSharpToObjCType(info.PropertyType);
@@ -127,9 +224,9 @@ namespace uOperate.TSMServer.Api.Tests {
                 return "NSString";
             }
 
-            if (type.IsGenericType 
+            if (type.IsGenericType
                 && type.GetGenericTypeDefinition() == typeof(List<>)) {
-                    return "NSMutableArray";
+                return "NSMutableArray";
             }
 
             return "TBD: " + type.Name;
