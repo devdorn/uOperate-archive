@@ -6,6 +6,35 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
+typedef enum OperationItemType {
+	OperationItemTypeUnknown,
+	OperationItemTypeBaseTsmSchedule,
+	OperationItemTypeAdminSchedule,
+	OperationItemTypeArCopyGroup,
+	OperationItemTypeAssociation,
+	OperationItemTypeBackupRestoreNode,
+	OperationItemTypeConnectedComputer,
+	OperationItemTypeClientNode,
+	OperationItemTypeClientOptionSet,
+	OperationItemTypeClientSchedule,
+	OperationItemTypeCollocationGroup,
+	OperationItemTypeConnectedServer,
+	OperationItemTypeDatabaseLog,
+	OperationItemTypeDatamover,
+	OperationItemTypeDrive,
+	OperationItemTypeLibrary,
+	OperationItemTypeLibraryVolume,
+	OperationItemTypeManagementClass,
+	OperationItemTypePath,
+	OperationItemTypePolicySet,
+	OperationItemTypeTsmProcess,
+	OperationItemTypeServerScript,
+	OperationItemTypeStoragePool,
+	OperationItemTypeStoragePoolVolume,
+	OperationItemTypeTsmAdministrator,
+	OperationItemTypeTsmSession
+} OperationItemType;
+
 typedef enum LibraryVolumesSelectionMode{
     LibraryVolumesSelectionModeNone = -1,
     LibraryVolumesSelectionModeVolumeName = 0,

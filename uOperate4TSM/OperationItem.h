@@ -11,13 +11,6 @@
 
 @class TsmServer;
 
-typedef enum OperationItemType{
-    OperationItemTypeUnknown,
-    OperationItemTypeLibrary,
-    OperationItemTypeDrive,
-    OperationItemTypeLibraryVolume
-}OperationItemType;
-
 @interface OperationItem : BaseUOperateModel
 
 @property (nonatomic, weak) TsmServer *server;
