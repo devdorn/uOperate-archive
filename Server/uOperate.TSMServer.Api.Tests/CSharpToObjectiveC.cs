@@ -36,6 +36,48 @@ namespace uOperate.TSMServer.Api.Tests {
         }
 
         [TestMethod]
+        public void GenerateOperationTypeEnum() {
+            Assembly assembly = Assembly.Load("uOperate.TSMServer.Api.Models");
+            Type[] typelist = GetTypesInNamespace(assembly, "uOperate.TSMServer.Api.Models");
+            var result = new StringBuilder();
+
+            result.Append("\n****** C# ********\n");
+            result.Append("public enum OperationItemType {\n");
+            result.Append("\tNotSet = -1,\n");
+            result.Append("\tUnknown,\n");
+            for (int i = 0; i < typelist.Length; i++) {
+                var type = typelist[i];
+                if (type.IsEnum) {
+                    continue;
+                }
+
+                if (!type.IsSubclassOf(typeof(BaseOperationItem))) {
+                    continue;
+                }
+                result.AppendFormat("\t{0},\n", type.Name);
+            }
+            result.Append("}\n");
+
+            result.Append("\n****** ObjC ********\n");
+            result.Append("typedef enum OperationItemType {\n");
+            result.Append("\tOperationItemTypeUnknown,\n");
+            for (int i = 0; i < typelist.Length; i++) {
+                var type = typelist[i];
+                if (type.IsEnum) {
+                    continue;
+                }
+
+                if (!type.IsSubclassOf(typeof(BaseOperationItem))) {
+                    continue;
+                }
+                result.AppendFormat("\tOperationItemType{0},\n", type.Name);
+            }
+            result.Append("} OperationItemType;\n");
+
+            Debug.WriteLine(result);
+        }
+
+        [TestMethod]
         public void GenerateMappings() {
             Assembly assembly = Assembly.Load("uOperate.TSMServer.Api.Models");
             Type[] typelist = GetTypesInNamespace(assembly, "uOperate.TSMServer.Api.Models");
