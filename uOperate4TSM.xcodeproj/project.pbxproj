@@ -119,8 +119,6 @@
 		015B5802166516C000150723 /* ActionCommand.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B5801166516C000150723 /* ActionCommand.m */; };
 		015B58051666705500150723 /* ActionsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B58041666705400150723 /* ActionsTableViewController.m */; };
 		015B580A1667BB7200150723 /* BaseUOperateModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B58091667BB7200150723 /* BaseUOperateModel.m */; };
-		015B58191667D21D00150723 /* Default-Landscape@2x~iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 015B58181667D21D00150723 /* Default-Landscape@2x~iphone.png */; };
-		015B581B1667D23900150723 /* Default@2x~iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 015B581A1667D23900150723 /* Default@2x~iphone.png */; };
 		01636335163053FB002CFA54 /* server_menu_bg~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 01636333163053FB002CFA54 /* server_menu_bg~ipad.png */; };
 		01636336163053FB002CFA54 /* server_menu_bg~iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 01636334163053FB002CFA54 /* server_menu_bg~iphone.png */; };
 		0163633A16313F80002CFA54 /* next_btn_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0163633716313F80002CFA54 /* next_btn_highlighted@2x.png */; };
@@ -257,6 +255,28 @@
 		01B0EBB115935B17001836C9 /* FormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B0EBB015935B17001836C9 /* FormFieldCell.m */; };
 		01B0EBB315935B8B001836C9 /* FormFieldCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01B0EBB215935B8A001836C9 /* FormFieldCell.xib */; };
 		01B1852315DBAD5D0025CF1D /* StartViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B1852215DBAD5D0025CF1D /* StartViewController.m */; };
+		01B46A2316760B1200BA09C9 /* BaseTsmSchedule.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A2216760B1200BA09C9 /* BaseTsmSchedule.m */; };
+		01B46A2616760B4900BA09C9 /* AdminSchedule.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A2516760B4900BA09C9 /* AdminSchedule.m */; };
+		01B46A2916760B7800BA09C9 /* ArCopyGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A2816760B7800BA09C9 /* ArCopyGroup.m */; };
+		01B46A2C16760CC500BA09C9 /* Association.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A2B16760CC500BA09C9 /* Association.m */; };
+		01B46A2F16760CEB00BA09C9 /* BackupRestoreNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A2E16760CEB00BA09C9 /* BackupRestoreNode.m */; };
+		01B46A3216760DC700BA09C9 /* ConnectedComputer.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A3116760DC700BA09C9 /* ConnectedComputer.m */; };
+		01B46A3516760E0100BA09C9 /* ClientNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A3416760E0100BA09C9 /* ClientNode.m */; };
+		01B46A3816760E3100BA09C9 /* ClientOptionSet.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A3716760E3100BA09C9 /* ClientOptionSet.m */; };
+		01B46A3B16760EAD00BA09C9 /* ClientSchedule.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A3A16760EAC00BA09C9 /* ClientSchedule.m */; };
+		01B46A3E16760EDE00BA09C9 /* CollocationGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A3D16760EDE00BA09C9 /* CollocationGroup.m */; };
+		01B46A4116760F4F00BA09C9 /* ConnectedServer.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4016760F4F00BA09C9 /* ConnectedServer.m */; };
+		01B46A4416760F7A00BA09C9 /* DatabaseLog.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4316760F7900BA09C9 /* DatabaseLog.m */; };
+		01B46A4716760FBA00BA09C9 /* Datamover.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4616760FB900BA09C9 /* Datamover.m */; };
+		01B46A4A167613D900BA09C9 /* ManagementClass.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A49167613D800BA09C9 /* ManagementClass.m */; };
+		01B46A4D1676140100BA09C9 /* Path.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4C167613FF00BA09C9 /* Path.m */; };
+		01B46A501676142A00BA09C9 /* PolicySet.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4F1676142700BA09C9 /* PolicySet.m */; };
+		01B46A531676146600BA09C9 /* TsmProcess.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A521676146200BA09C9 /* TsmProcess.m */; };
+		01B46A561676149900BA09C9 /* ServerScript.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A551676149500BA09C9 /* ServerScript.m */; };
+		01B46A59167614E900BA09C9 /* StoragePool.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A58167614E600BA09C9 /* StoragePool.m */; };
+		01B46A5C1676154200BA09C9 /* StoragePoolVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A5B1676153F00BA09C9 /* StoragePoolVolume.m */; };
+		01B46A5F1676157E00BA09C9 /* TsmAdministrator.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A5E1676157900BA09C9 /* TsmAdministrator.m */; };
+		01B46A62167615AE00BA09C9 /* TsmSession.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A61167615AB00BA09C9 /* TsmSession.m */; };
 		01B8611615ADB2810016A101 /* OperationItemActionParameterComplexValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B8611515ADB2810016A101 /* OperationItemActionParameterComplexValue.m */; };
 		01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
 		01BBAAA6156646BD007C0154 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
@@ -330,6 +350,8 @@
 		01ED0B1C156E35D40066214D /* BaseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B1B156E35D40066214D /* BaseViewController.m */; };
 		01ED0B24156E36CD0066214D /* SettingsListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0B23156E36CD0066214D /* SettingsListViewController.m */; };
 		01F3E2B31653E52E005BE3F0 /* RequestResultStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F3E2B21653E52D005BE3F0 /* RequestResultStatus.m */; };
+		01F6326F1670BBDD0039B671 /* Default@2x~iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 01F6326D1670BBDD0039B671 /* Default@2x~iphone.png */; };
+		01F632711672265D0039B671 /* UrwTec Symbol.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 01F632701672265D0039B671 /* UrwTec Symbol.ttf */; };
 		01F89F8B15F4F86C004D7FEC /* SecurityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89F8A15F4F86C004D7FEC /* SecurityTests.m */; };
 		01F89F8C15F4F99E004D7FEC /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52315DD5927004EDFB1 /* Security.framework */; };
 		01F89FD615F77358004D7FEC /* RegistrationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F89FD415F77357004D7FEC /* RegistrationViewController.m */; };
@@ -537,8 +559,6 @@
 		015B58031666705200150723 /* ActionsTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionsTableViewController.h; sourceTree = "<group>"; };
 		015B58041666705400150723 /* ActionsTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ActionsTableViewController.m; sourceTree = "<group>"; };
 		015B58091667BB7200150723 /* BaseUOperateModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseUOperateModel.m; sourceTree = "<group>"; };
-		015B58181667D21D00150723 /* Default-Landscape@2x~iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default-Landscape@2x~iphone.png"; path = "../../../../Default-Landscape@2x~iphone.png"; sourceTree = "<group>"; };
-		015B581A1667D23900150723 /* Default@2x~iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default@2x~iphone.png"; path = "../../../../Default@2x~iphone.png"; sourceTree = "<group>"; };
 		01636333163053FB002CFA54 /* server_menu_bg~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "server_menu_bg~ipad.png"; path = "Downsampled images/server_menu_bg~ipad.png"; sourceTree = "<group>"; };
 		01636334163053FB002CFA54 /* server_menu_bg~iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "server_menu_bg~iphone.png"; path = "Downsampled images/server_menu_bg~iphone.png"; sourceTree = "<group>"; };
 		0163633716313F80002CFA54 /* next_btn_highlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "next_btn_highlighted@2x.png"; sourceTree = "<group>"; };
@@ -710,6 +730,50 @@
 		01B0EBB215935B8A001836C9 /* FormFieldCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FormFieldCell.xib; sourceTree = "<group>"; };
 		01B1852115DBAD5D0025CF1D /* StartViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StartViewController.h; sourceTree = "<group>"; };
 		01B1852215DBAD5D0025CF1D /* StartViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StartViewController.m; sourceTree = "<group>"; };
+		01B46A2116760B1200BA09C9 /* BaseTsmSchedule.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseTsmSchedule.h; sourceTree = "<group>"; };
+		01B46A2216760B1200BA09C9 /* BaseTsmSchedule.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseTsmSchedule.m; sourceTree = "<group>"; };
+		01B46A2416760B4900BA09C9 /* AdminSchedule.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AdminSchedule.h; sourceTree = "<group>"; };
+		01B46A2516760B4900BA09C9 /* AdminSchedule.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AdminSchedule.m; sourceTree = "<group>"; };
+		01B46A2716760B7800BA09C9 /* ArCopyGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ArCopyGroup.h; sourceTree = "<group>"; };
+		01B46A2816760B7800BA09C9 /* ArCopyGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ArCopyGroup.m; sourceTree = "<group>"; };
+		01B46A2A16760CC500BA09C9 /* Association.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Association.h; sourceTree = "<group>"; };
+		01B46A2B16760CC500BA09C9 /* Association.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Association.m; sourceTree = "<group>"; };
+		01B46A2D16760CEB00BA09C9 /* BackupRestoreNode.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BackupRestoreNode.h; sourceTree = "<group>"; };
+		01B46A2E16760CEB00BA09C9 /* BackupRestoreNode.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BackupRestoreNode.m; sourceTree = "<group>"; };
+		01B46A3016760DC600BA09C9 /* ConnectedComputer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConnectedComputer.h; sourceTree = "<group>"; };
+		01B46A3116760DC700BA09C9 /* ConnectedComputer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConnectedComputer.m; sourceTree = "<group>"; };
+		01B46A3316760E0100BA09C9 /* ClientNode.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClientNode.h; sourceTree = "<group>"; };
+		01B46A3416760E0100BA09C9 /* ClientNode.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClientNode.m; sourceTree = "<group>"; };
+		01B46A3616760E3100BA09C9 /* ClientOptionSet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClientOptionSet.h; sourceTree = "<group>"; };
+		01B46A3716760E3100BA09C9 /* ClientOptionSet.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClientOptionSet.m; sourceTree = "<group>"; };
+		01B46A3916760EAC00BA09C9 /* ClientSchedule.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClientSchedule.h; sourceTree = "<group>"; };
+		01B46A3A16760EAC00BA09C9 /* ClientSchedule.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClientSchedule.m; sourceTree = "<group>"; };
+		01B46A3C16760EDD00BA09C9 /* CollocationGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CollocationGroup.h; sourceTree = "<group>"; };
+		01B46A3D16760EDE00BA09C9 /* CollocationGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CollocationGroup.m; sourceTree = "<group>"; };
+		01B46A3F16760F4E00BA09C9 /* ConnectedServer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConnectedServer.h; sourceTree = "<group>"; };
+		01B46A4016760F4F00BA09C9 /* ConnectedServer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConnectedServer.m; sourceTree = "<group>"; };
+		01B46A4216760F7800BA09C9 /* DatabaseLog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DatabaseLog.h; sourceTree = "<group>"; };
+		01B46A4316760F7900BA09C9 /* DatabaseLog.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DatabaseLog.m; sourceTree = "<group>"; };
+		01B46A4516760FB800BA09C9 /* Datamover.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Datamover.h; sourceTree = "<group>"; };
+		01B46A4616760FB900BA09C9 /* Datamover.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Datamover.m; sourceTree = "<group>"; };
+		01B46A48167613D600BA09C9 /* ManagementClass.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ManagementClass.h; sourceTree = "<group>"; };
+		01B46A49167613D800BA09C9 /* ManagementClass.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ManagementClass.m; sourceTree = "<group>"; };
+		01B46A4B167613FD00BA09C9 /* Path.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Path.h; sourceTree = "<group>"; };
+		01B46A4C167613FF00BA09C9 /* Path.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Path.m; sourceTree = "<group>"; };
+		01B46A4E1676142500BA09C9 /* PolicySet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PolicySet.h; sourceTree = "<group>"; };
+		01B46A4F1676142700BA09C9 /* PolicySet.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolicySet.m; sourceTree = "<group>"; };
+		01B46A511676146000BA09C9 /* TsmProcess.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmProcess.h; sourceTree = "<group>"; };
+		01B46A521676146200BA09C9 /* TsmProcess.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TsmProcess.m; sourceTree = "<group>"; };
+		01B46A541676149400BA09C9 /* ServerScript.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerScript.h; sourceTree = "<group>"; };
+		01B46A551676149500BA09C9 /* ServerScript.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerScript.m; sourceTree = "<group>"; };
+		01B46A57167614E300BA09C9 /* StoragePool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePool.h; sourceTree = "<group>"; };
+		01B46A58167614E600BA09C9 /* StoragePool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePool.m; sourceTree = "<group>"; };
+		01B46A5A1676153C00BA09C9 /* StoragePoolVolume.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolVolume.h; sourceTree = "<group>"; };
+		01B46A5B1676153F00BA09C9 /* StoragePoolVolume.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolVolume.m; sourceTree = "<group>"; };
+		01B46A5D1676157500BA09C9 /* TsmAdministrator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmAdministrator.h; sourceTree = "<group>"; };
+		01B46A5E1676157900BA09C9 /* TsmAdministrator.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TsmAdministrator.m; sourceTree = "<group>"; };
+		01B46A60167615A700BA09C9 /* TsmSession.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmSession.h; sourceTree = "<group>"; };
+		01B46A61167615AB00BA09C9 /* TsmSession.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TsmSession.m; sourceTree = "<group>"; };
 		01B8611415ADB2810016A101 /* OperationItemActionParameterComplexValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParameterComplexValue.h; sourceTree = "<group>"; };
 		01B8611515ADB2810016A101 /* OperationItemActionParameterComplexValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterComplexValue.m; sourceTree = "<group>"; };
 		01BBAA9F156646BD007C0154 /* uOperate4TSM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = uOperate4TSM.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -821,6 +885,8 @@
 		01ED0B22156E36CD0066214D /* SettingsListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsListViewController.h; sourceTree = "<group>"; };
 		01ED0B23156E36CD0066214D /* SettingsListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsListViewController.m; sourceTree = "<group>"; };
 		01F3E2B21653E52D005BE3F0 /* RequestResultStatus.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RequestResultStatus.m; sourceTree = "<group>"; };
+		01F6326D1670BBDD0039B671 /* Default@2x~iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x~iphone.png"; sourceTree = "<group>"; };
+		01F632701672265D0039B671 /* UrwTec Symbol.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "UrwTec Symbol.ttf"; sourceTree = "<group>"; };
 		01F89F8915F4F86C004D7FEC /* SecurityTests.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SecurityTests.h; sourceTree = "<group>"; };
 		01F89F8A15F4F86C004D7FEC /* SecurityTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SecurityTests.m; sourceTree = "<group>"; };
 		01F89FD315F77356004D7FEC /* RegistrationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegistrationViewController.h; sourceTree = "<group>"; };
@@ -1172,16 +1238,60 @@
 			isa = PBXGroup;
 			children = (
 				013B9280158F64A000F43568 /* OperationItemAction */,
+				01157E7015751DF600253664 /* OperationItem.h */,
+				01B05706158E2C1600837375 /* OperationItem.m */,
+				015B5800166516C000150723 /* ActionCommand.h */,
+				015B5801166516C000150723 /* ActionCommand.m */,
+				01B46A2116760B1200BA09C9 /* BaseTsmSchedule.h */,
+				01B46A2216760B1200BA09C9 /* BaseTsmSchedule.m */,
+				01B46A2416760B4900BA09C9 /* AdminSchedule.h */,
+				01B46A2516760B4900BA09C9 /* AdminSchedule.m */,
+				01B46A2716760B7800BA09C9 /* ArCopyGroup.h */,
+				01B46A2816760B7800BA09C9 /* ArCopyGroup.m */,
+				01B46A2A16760CC500BA09C9 /* Association.h */,
+				01B46A2B16760CC500BA09C9 /* Association.m */,
+				01B46A2D16760CEB00BA09C9 /* BackupRestoreNode.h */,
+				01B46A2E16760CEB00BA09C9 /* BackupRestoreNode.m */,
+				01B46A3016760DC600BA09C9 /* ConnectedComputer.h */,
+				01B46A3116760DC700BA09C9 /* ConnectedComputer.m */,
+				01B46A3316760E0100BA09C9 /* ClientNode.h */,
+				01B46A3416760E0100BA09C9 /* ClientNode.m */,
+				01B46A3616760E3100BA09C9 /* ClientOptionSet.h */,
+				01B46A3716760E3100BA09C9 /* ClientOptionSet.m */,
+				01B46A3916760EAC00BA09C9 /* ClientSchedule.h */,
+				01B46A3A16760EAC00BA09C9 /* ClientSchedule.m */,
+				01B46A3C16760EDD00BA09C9 /* CollocationGroup.h */,
+				01B46A3D16760EDE00BA09C9 /* CollocationGroup.m */,
+				01B46A3F16760F4E00BA09C9 /* ConnectedServer.h */,
+				01B46A4016760F4F00BA09C9 /* ConnectedServer.m */,
+				01B46A4216760F7800BA09C9 /* DatabaseLog.h */,
+				01B46A4316760F7900BA09C9 /* DatabaseLog.m */,
+				01B46A4516760FB800BA09C9 /* Datamover.h */,
+				01B46A4616760FB900BA09C9 /* Datamover.m */,
 				0136C861156B92B20085118A /* Drive.h */,
 				0136C862156B92B20085118A /* Drive.m */,
 				01B056FA158E188C00837375 /* Library.h */,
 				01B056FB158E188C00837375 /* Library.m */,
 				01E7127415BAA22D00CFF9F0 /* LibraryVolume.h */,
 				01E7127515BAA22D00CFF9F0 /* LibraryVolume.m */,
-				01157E7015751DF600253664 /* OperationItem.h */,
-				01B05706158E2C1600837375 /* OperationItem.m */,
-				015B5800166516C000150723 /* ActionCommand.h */,
-				015B5801166516C000150723 /* ActionCommand.m */,
+				01B46A48167613D600BA09C9 /* ManagementClass.h */,
+				01B46A49167613D800BA09C9 /* ManagementClass.m */,
+				01B46A4B167613FD00BA09C9 /* Path.h */,
+				01B46A4C167613FF00BA09C9 /* Path.m */,
+				01B46A4E1676142500BA09C9 /* PolicySet.h */,
+				01B46A4F1676142700BA09C9 /* PolicySet.m */,
+				01B46A511676146000BA09C9 /* TsmProcess.h */,
+				01B46A521676146200BA09C9 /* TsmProcess.m */,
+				01B46A541676149400BA09C9 /* ServerScript.h */,
+				01B46A551676149500BA09C9 /* ServerScript.m */,
+				01B46A57167614E300BA09C9 /* StoragePool.h */,
+				01B46A58167614E600BA09C9 /* StoragePool.m */,
+				01B46A5A1676153C00BA09C9 /* StoragePoolVolume.h */,
+				01B46A5B1676153F00BA09C9 /* StoragePoolVolume.m */,
+				01B46A5D1676157500BA09C9 /* TsmAdministrator.h */,
+				01B46A5E1676157900BA09C9 /* TsmAdministrator.m */,
+				01B46A60167615A700BA09C9 /* TsmSession.h */,
+				01B46A61167615AB00BA09C9 /* TsmSession.m */,
 			);
 			name = OperationItems;
 			sourceTree = "<group>";
@@ -1506,6 +1616,7 @@
 		01BBAAD71566698F007C0154 /* Ressources */ = {
 			isa = PBXGroup;
 			children = (
+				01F632701672265D0039B671 /* UrwTec Symbol.ttf */,
 				01F8A00015FA12F9004D7FEC /* images */,
 				01687B2615EE8661004DFBFC /* devdornCA.der */,
 				01DE541015D6782400F0D3CB /* Localizable.strings */,
@@ -1571,8 +1682,7 @@
 				0118EAE916086DE70061F325 /* backgrounds */,
 				0118EAE816086DCD0061F325 /* buttons */,
 				012AF81C160214AA00A7D892 /* appIcons */,
-				015B581A1667D23900150723 /* Default@2x~iphone.png */,
-				015B58181667D21D00150723 /* Default-Landscape@2x~iphone.png */,
+				01F6326D1670BBDD0039B671 /* Default@2x~iphone.png */,
 				01932DFA164965760029A480 /* Default-Landscape@2x~ipad.png */,
 				01932DFB164965760029A480 /* Default-Portrait@2x~ipad.png */,
 				01932DFC164965760029A480 /* Default-568h@2x.png */,
@@ -2080,8 +2190,8 @@
 				01932E02164965A20029A480 /* Default-Landscape~ipad.png in Resources */,
 				01932E03164965A20029A480 /* Default-Portrait~ipad.png in Resources */,
 				01932E181649B5000029A480 /* SVProgressHUD.bundle in Resources */,
-				015B58191667D21D00150723 /* Default-Landscape@2x~iphone.png in Resources */,
-				015B581B1667D23900150723 /* Default@2x~iphone.png in Resources */,
+				01F6326F1670BBDD0039B671 /* Default@2x~iphone.png in Resources */,
+				01F632711672265D0039B671 /* UrwTec Symbol.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2253,6 +2363,28 @@
 				015B58051666705500150723 /* ActionsTableViewController.m in Sources */,
 				015B580A1667BB7200150723 /* BaseUOperateModel.m in Sources */,
 				0173253A166CE9EB0084A598 /* TsmServerMenuListViewController.m in Sources */,
+				01B46A2316760B1200BA09C9 /* BaseTsmSchedule.m in Sources */,
+				01B46A2616760B4900BA09C9 /* AdminSchedule.m in Sources */,
+				01B46A2916760B7800BA09C9 /* ArCopyGroup.m in Sources */,
+				01B46A2C16760CC500BA09C9 /* Association.m in Sources */,
+				01B46A2F16760CEB00BA09C9 /* BackupRestoreNode.m in Sources */,
+				01B46A3216760DC700BA09C9 /* ConnectedComputer.m in Sources */,
+				01B46A3516760E0100BA09C9 /* ClientNode.m in Sources */,
+				01B46A3816760E3100BA09C9 /* ClientOptionSet.m in Sources */,
+				01B46A3B16760EAD00BA09C9 /* ClientSchedule.m in Sources */,
+				01B46A3E16760EDE00BA09C9 /* CollocationGroup.m in Sources */,
+				01B46A4116760F4F00BA09C9 /* ConnectedServer.m in Sources */,
+				01B46A4416760F7A00BA09C9 /* DatabaseLog.m in Sources */,
+				01B46A4716760FBA00BA09C9 /* Datamover.m in Sources */,
+				01B46A4A167613D900BA09C9 /* ManagementClass.m in Sources */,
+				01B46A4D1676140100BA09C9 /* Path.m in Sources */,
+				01B46A501676142A00BA09C9 /* PolicySet.m in Sources */,
+				01B46A531676146600BA09C9 /* TsmProcess.m in Sources */,
+				01B46A561676149900BA09C9 /* ServerScript.m in Sources */,
+				01B46A59167614E900BA09C9 /* StoragePool.m in Sources */,
+				01B46A5C1676154200BA09C9 /* StoragePoolVolume.m in Sources */,
+				01B46A5F1676157E00BA09C9 /* TsmAdministrator.m in Sources */,
+				01B46A62167615AE00BA09C9 /* TsmSession.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -33,6 +33,7 @@
     BOOL _dataRefreshStarted;
     BOOL _dataChanged;
     BOOL _chooseServerDialogAlreadyOpen;
+    BOOL _panelLoaded;
 }
 @property (nonatomic, readonly) BOOL canAutorotate;
 @end
@@ -42,7 +43,7 @@
 - (id)initWithStyle:(UITableViewStyle)style {
     self = [super initWithStyle:style];
     if (self) {
-        self.title = @"TSM Server";
+        self.title = [Common localizedString:@"title" withLocalisationPrefix:@"TsmServerMenuListViewController"];
         self.tableView.rowHeight = ServerMenuCell.rowHeight;
         self.tableView.backgroundView = [[UTThemeManager sharedTheme] backgroundImageViewForServerMenu];
     }
@@ -62,10 +63,7 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [[self navigationController] setToolbarHidden:NO animated:YES];
-    if (self.sourceItems.count == 0) {
-        [self refreshDataWithPull:NO];
-    }
-    [self refreshView];
+    [self selectCurrentServerTableViewCell];
 }
 
 - (void)setSavedServerAsSelectedItem {
@@ -84,8 +82,8 @@
             }
         }
 
-        // reopen panels if the selection changed or we haven't init our segmented control yet
-        BOOL reopenPanels =  ![self.selectedItem isEqual:savedServer] || !_segmentedControl;
+        // reopen panels if the selection changed
+        BOOL reopenPanels = ![self.selectedItem isEqual:savedServer];
         self.selectedItem = savedServer;
 
         if (self.selectedItem) {
@@ -223,13 +221,16 @@
 }
 
 - (void)selectCurrentServerTableViewCell {
+    if (!self.selectedItem || !self.sourceItems.count) {
+        return;
+    }
+    
     NSInteger idx = [self.sourceItems indexOfObject:self.selectedItem];
     
     NSIndexPath *indexPath = [NSIndexPath indexPathForRow:idx inSection:0];
     // show the selection
     [[self tableView] selectRowAtIndexPath:indexPath animated:NO
                             scrollPosition:UITableViewScrollPositionNone];
-//    XLog(@"%@ > indexpath: %@", NSStringFromSelector(_cmd), indexPath);
 }
 
 - (void)transferBarButtonToViewController:(UIViewController *)viewController {
@@ -328,6 +329,7 @@
 }
 
 - (void)showPanel:(id)sender {
+    _panelLoaded = NO;
     if (!self.sourceItems.count) {
         EmptyPanelViewController *emptyPanel = [[EmptyPanelViewController alloc] init];
         _detailsViewController = emptyPanel;
@@ -378,6 +380,7 @@
         NSArray *viewControllers = [NSArray arrayWithObjects:self.navigationController, navigationController, nil];        
         [[self splitViewController] setViewControllers:viewControllers];        
         [[self splitViewController] setDelegate:_detailsViewController];
+        _panelLoaded = YES;
     }
 }
 
@@ -392,7 +395,6 @@
     
     if (changed) {
         [self refreshDataWithPull:NO];
-        [self refreshView];
     }
 }
 
@@ -437,8 +439,6 @@
     
     TsmServer *server = [self.sourceItems objectAtIndex:[indexPath row]];
     [cell setStatusAppearanceForServerStatus:server.status];
-    // TODO: what todo with offline Server?
-    //cell.userInteractionEnabled = (server.status != TsmServerStatusError);
     
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
@@ -456,7 +456,6 @@
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
     TsmServer *currentServer = [self.sourceItems objectAtIndex:[indexPath row]]; 
-    self.selectedItem = currentServer;
 
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
@@ -465,6 +464,7 @@
         PanelsMenuListViewController *panelsMenuController = [[PanelsMenuListViewController alloc] initWithServer:currentServer andStyle:UITableViewStyleGrouped];
         [[self navigationController] pushViewController:panelsMenuController animated:YES];
     } else {
+        self.selectedItem = currentServer;
         [self showPanel:nil];
     }
 }

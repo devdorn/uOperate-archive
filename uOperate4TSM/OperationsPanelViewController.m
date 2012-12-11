@@ -37,6 +37,7 @@
 
 - (void)refreshData {
     if (self.isLoading) return;
+    if (self.currentServer.status == TsmServerStatusError) return;
     
     [SVProgressHUD show];
     self.loading = YES;

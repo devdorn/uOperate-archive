@@ -9,6 +9,7 @@
 #import "SettingsListViewController.h"
 #import "SettingsManager.h"
 #import "BaseCell.h"
+#import "Session.h"
 
 #import "UIView+Size.h"
 
@@ -122,10 +123,21 @@
     return [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
 }
 
-//- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-//    return @"";
-//}
+- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
+    UIView *view = nil;
+    NSString *text = [self tableView:tableView titleForFooterInSection:section];
+    if (text) {
+        view = [UTThemeManager tableView:self.tableView viewForFooterWithText:text];
+    }
+    return view;
+}
 
+- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
+    if (section == [self numberOfSectionsInTableView:tableView] -1) {
+        return [NSString stringWithFormat:@"Version: %@", [[Session sharedSession]appVersion]];
+    }
+    return nil;
+}
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 

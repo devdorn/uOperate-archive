@@ -55,11 +55,13 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     UIViewController *viewController = nil;
     
+    if (self.currentServer.status == TsmServerStatusError) return;
+    
     switch (indexPath.row) {
         case 0: {
             viewController = [[OperationsPanelViewController alloc]
                               initWithServer:self.currentServer andStyle:UITableViewStyleGrouped];
-             break;
+            break;
          }
          case 1: {
              viewController = [[MessagesPanelViewController alloc] initWithServer:self.currentServer];
@@ -69,8 +71,6 @@
              viewController = [[StatusPanelViewController alloc] initWithServer:self.currentServer];
              break;
          }
-        default:
-            break;
     }
 
     if (viewController) {

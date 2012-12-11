@@ -6,20 +6,91 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-typedef enum {
+typedef enum OperationItemType {
+	OperationItemTypeUnknown,
+	OperationItemTypeBaseTsmSchedule,
+	OperationItemTypeAdminSchedule,
+	OperationItemTypeArCopyGroup,
+	OperationItemTypeAssociation,
+	OperationItemTypeBackupRestoreNode,
+	OperationItemTypeConnectedComputer,
+	OperationItemTypeClientNode,
+	OperationItemTypeClientOptionSet,
+	OperationItemTypeClientSchedule,
+	OperationItemTypeCollocationGroup,
+	OperationItemTypeConnectedServer,
+	OperationItemTypeDatabaseLog,
+	OperationItemTypeDatamover,
+	OperationItemTypeDrive,
+	OperationItemTypeLibrary,
+	OperationItemTypeLibraryVolume,
+	OperationItemTypeManagementClass,
+	OperationItemTypePath,
+	OperationItemTypePolicySet,
+	OperationItemTypeTsmProcess,
+	OperationItemTypeServerScript,
+	OperationItemTypeStoragePool,
+	OperationItemTypeStoragePoolVolume,
+	OperationItemTypeTsmAdministrator,
+	OperationItemTypeTsmSession
+} OperationItemType;
+
+typedef enum LibraryVolumesSelectionMode{
     LibraryVolumesSelectionModeNone = -1,
     LibraryVolumesSelectionModeVolumeName = 0,
     LibraryVolumesSelectionModeVOLRange = 1,
     LibraryVolumesSelectionModeVOLList = 2
 } LibraryVolumesSelectionMode;
 
-typedef enum {
+typedef enum SortDirection{
     SortDirectionAscending,
     SortDirectionDescending
 } SortDirection;
 
-typedef enum {
-    No,
-    Yes,
-    Uncertain
+typedef enum YesNoType{
+    YesNoTypeNo,
+    YesNoTypeYes,
+    YesNoTypeUncertain
 } YesNoType;
+
+typedef enum RetentionInitiation{
+    RetentionInitiationCreation,
+    RetentionInitiationEvent
+} RetentionInitiation;
+
+typedef enum BackupStatus{
+    BackupStatusActiveVersion,
+    BackupStatusInactiveVersion,
+    BackupStatusUnknown
+} BackupStatus;
+
+typedef enum ObjectType{
+    ObjectTypeDir,
+    ObjectTypeFile,
+    ObjectTypeImage,
+    ObjectTypeBackupSetFull,
+    ObjectTypeImageBase,
+    ObjectTypeImageDelta,
+    ObjectTypeImageVolExtent,
+    ObjectTypeImageVolData,
+    ObjectTypeImageObfExtent,
+    ObjectTypeImageObgData,
+    ObjectTypeUnknown,
+    ObjectTypeGroupBase,
+    ObjectTypeGroupDiff,
+    ObjectTypeGroupList,
+    ObjectTypeToc,
+    ObjectTypeBackupSetDiff
+} ObjectType;
+
+typedef enum CompressType{
+    CompressTypeNo,
+    CompressTypeYes,
+    CompressTypeClient
+} CompressType;
+
+typedef enum FilespaceRenameType{
+    FilespaceRenameTypeNo,
+    FilespaceRenameTypeYes,
+    FilespaceRenameTypeClient
+} FilespaceRenameType;

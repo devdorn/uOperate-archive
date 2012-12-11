@@ -55,13 +55,17 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\uOperate.TSMServer.Api\uOperate.TSMServer.Api.csproj">
-      <Project>{14ccedfe-2d28-4d5e-bf16-317105979d50}</Project>
-      <Name>uOperate.TSMServer.Api</Name>
-    </ProjectReference>
+    <None Include="client.p12" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="client.p12" />
+    <ProjectReference Include="..\uOperate.TSMServer.Api.Models\uOperate.TSMServer.Api.Models.csproj">
+      <Project>{0b22b97b-032f-4ba5-b8b5-e91c8ddbce91}</Project>
+      <Name>uOperate.TSMServer.Api.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\uOperate.TSMServer.Api.Security\uOperate.TSMServer.Api.Security.csproj">
+      <Project>{781edca0-6226-4088-9036-775ea0280cf7}</Project>
+      <Name>uOperate.TSMServer.Api.Security</Name>
+    </ProjectReference>
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

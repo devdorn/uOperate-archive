@@ -4,7 +4,6 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
-using uOperate.TSMServer.Api.Common.Services;
 using uOperate.TSMServer.Api.Data;
 using uOperate.TSMServer.Api.Models;
 
@@ -12,9 +11,9 @@ namespace uOperate.TSMServer.Api.Controllers {
     public class DrivesController : AuthorizedApiController {
 
         public HttpResponseMessage GetDriveById(string serverId, string id) {
-            Result result = null;
+            ApiResult result = null;
             using (var repo = new Repository()) {
-                result = new Result {
+                result = new ApiResult {
                     Data = new {
                         Drives = repo.GetDriveById(serverId, id)
                     }
@@ -24,9 +23,9 @@ namespace uOperate.TSMServer.Api.Controllers {
         }
 
         public HttpResponseMessage GetDrivesForServer(string serverId) {
-            Result result = null;
+            ApiResult result = null;
             using (var repo = new Repository()) {
-                result = new Result {
+                result = new ApiResult {
                     Data = new {
                         Drives = repo.GetDrivesForTsmServer(serverId)
                     }

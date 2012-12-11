@@ -4,7 +4,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http.Controllers;
 using System.Web.Http.Filters;
-using uOperate.TSMServer.Api.Common.Services;
+using uOperate.TSMServer.Api.Common;
 
 namespace uOperate.TSMServer.Api.Filters {
     public class ServiceResultExceptionFilter : ExceptionFilterAttribute {
@@ -15,9 +15,9 @@ namespace uOperate.TSMServer.Api.Filters {
        
             var info = BuildLogEntry(context.ActionContext);
 
-            WebApiApplication.Log.Error(string.Format("\n{0}\n", info), context.Exception);
+            Logging.Log.Error(string.Format("\n{0}\n", info), context.Exception);
 
-            Result result = new Result(ResultStatusCodes.Error, Resource.Error_Unexpected);
+            ApiResult result = new ApiResult(ResultStatusCodes.Error, Resource.Error_Unexpected);
             context.Response =  context.Request.CreateResponse(HttpStatusCode.OK, result);
             base.OnException(context);
         }

@@ -62,6 +62,14 @@
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
 
+    if (drive.volumeName) {
+        cell.symbolLabel.hidden = NO;
+        cell.symbolLabel.text = @"v";
+        cell.symbolLabel.textColor = [[UTThemeManager sharedTheme] highlightColor];
+    } else {
+        cell.symbolLabel.hidden = YES;
+    }
+    
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:[drive deviceType], [drive elementId], [drive acsDriveId], nil];
     [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
 

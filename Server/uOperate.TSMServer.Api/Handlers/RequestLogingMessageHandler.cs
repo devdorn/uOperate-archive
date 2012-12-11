@@ -6,44 +6,47 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Web;
-using uOperate.TSMServer.Api.Common.Services;
+using uOperate.TSMServer.Api.Common;
 
 namespace uOperate.TSMServer.Api.Handlers {
     public class RequestLogingMessageHandler : DelegatingHandler {
 
         protected async override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, System.Threading.CancellationToken cancellationToken) {
-            if (WebApiApplication.Log.IsDebugEnabled) {
+            if (Logging.Log.IsDebugEnabled) {
                 LogRequest(request);
                 var response = await base.SendAsync(request, cancellationToken);
                 LogResponse(response);
                 return response;
             }
-
             return await base.SendAsync(request, cancellationToken);
         }
 
         private void LogRequest(HttpRequestMessage request) {
-            var route = request.GetRouteData().Route.RouteTemplate;
+            var routeData = request.GetRouteData();
+            var route = "can't get route information.";
+            if (routeData != null) {
+                route = routeData.Route.RouteTemplate;
+            }
             var method = request.Method.Method;
             var url = request.RequestUri.AbsoluteUri;
-             WebApiApplication.Log.Debug(string.Format("Request: {0} {1}, route: {2}", method, url,
-                route));
-            WebApiApplication.Log.Debug("Request Headers");
+             Logging.Log.DebugFormat("Request: {0} {1}, route: {2}", method, url,
+                route);
+            Logging.Log.Debug("Request Headers");
             LogHeaders(request.Headers);
             var requestContent = request.Content.ReadAsStringAsync().Result;
-            WebApiApplication.Log.Debug(string.Format("Request Content = {0}", requestContent));
+            Logging.Log.DebugFormat("Request Content = {0}", requestContent);
         }
 
         private void LogResponse(HttpResponseMessage response) {
-            WebApiApplication.Log.Debug("Response Headers");
+            Logging.Log.Debug("Response Headers");
             LogHeaders(response.Headers);
             var responseContent = response.Content.ReadAsStringAsync().Result;
-            WebApiApplication.Log.Debug(string.Format("Response Content = {0}", responseContent));
+            Logging.Log.DebugFormat("Response Content = {0}", responseContent);
         }
 
         private void LogHeaders(HttpHeaders headers) {
             foreach (var header in extractHeaders(headers)) {
-                WebApiApplication.Log.Debug(string.Format("{0} = {1}", header.Key, header.Value));
+                Logging.Log.Debug(string.Format("{0} = {1}", header.Key, header.Value));
             }
         }
 

@@ -50,5 +50,9 @@
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>UrwTec Symbol.ttf</string>
+	</array>
 </dict>
 </plist>
