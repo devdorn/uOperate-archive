@@ -1,5 +1,5 @@
 ﻿namespace uOperate.TSMServer.Api.Models {
-    
+
     public enum TsmServerRole {
         LibraryManager = 1,
         LibraryClient = 2,
@@ -28,9 +28,31 @@
     public enum OperationItemType {
         NotSet = -1,
         Unknown,
-        Library,
+        BaseTsmSchedule,
+        AdminSchedule,
+        ArCopyGroup,
+        Association,
+        BackupRestoreNode,
+        ConnectedComputer,
+        ClientNode,
+        ClientOptionSet,
+        ClientSchedule,
+        CollocationGroup,
+        ConnectedServer,
+        DatabaseLog,
+        Datamover,
         Drive,
-        LibraryVolume
+        Library,
+        LibraryVolume,
+        ManagementClass,
+        Path,
+        PolicySet,
+        TsmProcess,
+        ServerScript,
+        StoragePool,
+        StoragePoolVolume,
+        TsmAdministrator,
+        TsmSession
     }
 
     public enum YesNoType {
@@ -69,7 +91,7 @@
         BackupSetDiff
     }
 
-    public enum CompressType { 
+    public enum CompressType {
         No,
         Yes,
         Client
