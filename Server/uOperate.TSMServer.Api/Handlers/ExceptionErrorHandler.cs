@@ -6,7 +6,6 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web;
 using uOperate.TSMServer.Api.Common;
-using uOperate.TSMServer.Api.Common.Services;
 
 namespace uOperate.TSMServer.Api.Handlers {
 
@@ -22,7 +21,7 @@ namespace uOperate.TSMServer.Api.Handlers {
                 var exception = new ApplicationException(string.Format("{0} Message= '{1}'", info, content));
                 LogError(exception);
 
-                Result result = new Result(ResultStatusCodes.Error, Resource.Error_Unexpected);
+                ApiResult result = new ApiResult(ResultStatusCodes.Error, Resource.Error_Unexpected);
                 response = request.CreateResponse(response.StatusCode, result);
             }
             return response;

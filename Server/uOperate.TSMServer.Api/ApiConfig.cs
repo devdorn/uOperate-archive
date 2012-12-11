@@ -11,7 +11,7 @@ using uOperate.TSMServer.Api.Handlers;
 using AttributeRouting.Web.Http;
 
 namespace uOperate.TSMServer.Api {
-    public static class WebApiConfig {
+    public static class ApiConfig {
         public static void Register(HttpConfiguration config) {
 
             // logs request and response if log4net is debug enabled

@@ -5,33 +5,31 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace uOperate.TSMServer.Api.Common.Services {
+namespace uOperate.TSMServer.Api {
 
-    public class Result {
+    public class ApiResult {
         [JsonProperty(Order = 1, PropertyName = "status")]
-        public Status ResultStatus = new Status();
-        //[JsonProperty(Order = 2, PropertyName = "meta")]
-        //public Meta MetaInformation;
-        [JsonProperty(Order = 3)]
+        public ResultStatus ResultStatus = new ResultStatus();
+        [JsonProperty(Order = 2)]
         public object Data;
 
-        public Result() {}
+        public ApiResult() {}
 
-        public Result(string message) {
+        public ApiResult(string message) {
             ResultStatus.Message = message;
         }
 
-        public Result(ResultStatusCodes code, string message) {
+        public ApiResult(ResultStatusCodes code, string message) {
             ResultStatus.Code = code;
             ResultStatus.Message = message;
         }
 
-        public Result(ResultStatusCodes code, object data) {
+        public ApiResult(ResultStatusCodes code, object data) {
             ResultStatus.Code = code;
             Data = data;
         }
 
-        public Result(ResultStatusCodes code, string message, object data) {
+        public ApiResult(ResultStatusCodes code, string message, object data) {
             ResultStatus.Code = code;
             ResultStatus.Message = message;
             Data = data;
@@ -44,15 +42,12 @@ namespace uOperate.TSMServer.Api.Common.Services {
         // TBD
     }
 
-    public class Status {
+    public class ResultStatus {
         public ResultStatusCodes Code;
         public string Message = string.Empty;
 
-        public Status() {
+        public ResultStatus() {
             this.Code = ResultStatusCodes.Ok;
         }
     }
-
-    // TODO: do we need this?
-    public class Meta { }
 }

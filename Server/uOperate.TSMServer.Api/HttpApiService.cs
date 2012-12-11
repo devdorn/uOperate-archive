@@ -27,7 +27,7 @@ namespace uOperate.TSMServer.Api {
             //config.ClientCredentialType = 
             //    System.ServiceModel.HttpClientCredentialType.Certificate;
             
-            WebApiConfig.Register(config);
+            ApiConfig.Register(config);
             server = new HttpSelfHostServer(config);
         }
 

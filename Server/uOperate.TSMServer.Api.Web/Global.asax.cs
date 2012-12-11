@@ -19,7 +19,7 @@ namespace uOperate.TSMServer.Api.Web {
             AreaRegistration.RegisterAllAreas();
 
             // Default WebApi
-            WebApiConfig.Register(GlobalConfiguration.Configuration);
+            ApiConfig.Register(GlobalConfiguration.Configuration);
             // MVC
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);

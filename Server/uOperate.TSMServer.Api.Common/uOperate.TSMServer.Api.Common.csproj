@@ -60,7 +60,6 @@
     <Compile Include="Extensions\DateExtensions.cs" />
     <Compile Include="Logging.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Services\Result.cs" />
     <Compile Include="Utils\CommonHelper.cs" />
     <Compile Include="Utils\DebugTimer.cs" />
   </ItemGroup>

@@ -76,6 +76,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ApiResult.cs" />
     <Compile Include="HttpApiService.cs" />
     <Compile Include="AttributeRouting.cs">
       <SubType>Code</SubType>
@@ -109,7 +110,7 @@
       <DependentUpon>Resource.resx</DependentUpon>
     </Compile>
     <Compile Include="UOperateHttpSelfHostingConfiguration.cs" />
-    <Compile Include="WebApiConfig.cs" />
+    <Compile Include="ApiConfig.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\uOperate.TSMServer.Api.Common\uOperate.TSMServer.Api.Common.csproj">

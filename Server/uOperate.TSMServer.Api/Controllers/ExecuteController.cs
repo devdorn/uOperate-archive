@@ -5,7 +5,6 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using uOperate.TSMServer.Api.Common;
-using uOperate.TSMServer.Api.Common.Services;
 using uOperate.TSMServer.Api.Data;
 using uOperate.TSMServer.Api.Models;
 
@@ -20,11 +19,11 @@ namespace uOperate.TSMServer.Api.Controllers {
             }
             Logging.Log.InfoFormat("Command {0} on TsmServer {1}", commandString, serverId);
 
-            var result = new Result();
+            var result = new ApiResult();
             using (var repo = new Repository()) {
                 var errorString = repo.ExecuteCommandOnTsmServer(serverId, command);
                 if (!string.IsNullOrWhiteSpace(errorString)) {
-                    var status = new Status { Code = ResultStatusCodes.Error, Message = errorString };
+                    var status = new ResultStatus { Code = ResultStatusCodes.Error, Message = errorString };
                     result.ResultStatus = status;
                 }
             }
