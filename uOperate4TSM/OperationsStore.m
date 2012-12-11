@@ -101,13 +101,36 @@
                                                   forClass:[ActionCommand class]];
     [objectManager.mappingProvider setSerializationMapping:[CapabilityPostRequestWrapperMappings.RKObjectMapping inverseMapping]
                                                   forClass:[CapabilityPostRequestWrapper class]];
-    
-    
     [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
     [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
+
+    /* OperationItems */
+    [objectManager.mappingProvider setMapping:BaseTsmScheduleMappings.RKObjectMapping forKeyPath:@"data.baseTsmSchedules"];
+    [objectManager.mappingProvider setMapping:AdminScheduleMappings.RKObjectMapping forKeyPath:@"data.adminSchedules"];
+    [objectManager.mappingProvider setMapping:ArCopyGroupMappings.RKObjectMapping forKeyPath:@"data.arCopyGroups"];
+    [objectManager.mappingProvider setMapping:AssociationMappings.RKObjectMapping forKeyPath:@"data.associations"];
+    [objectManager.mappingProvider setMapping:BackupRestoreNodeMappings.RKObjectMapping forKeyPath:@"data.backupRestoreNodes"];
+    [objectManager.mappingProvider setMapping:ConnectedComputerMappings.RKObjectMapping forKeyPath:@"data.connectedComputers"];
+    [objectManager.mappingProvider setMapping:ClientNodeMappings.RKObjectMapping forKeyPath:@"data.clientNodes"];
+    [objectManager.mappingProvider setMapping:ClientOptionSetMappings.RKObjectMapping forKeyPath:@"data.clientOptionSets"];
+    [objectManager.mappingProvider setMapping:ClientScheduleMappings.RKObjectMapping forKeyPath:@"data.clientSchedules"];
+    [objectManager.mappingProvider setMapping:CollocationGroupMappings.RKObjectMapping forKeyPath:@"data.collocationGroups"];
+    [objectManager.mappingProvider setMapping:ConnectedServerMappings.RKObjectMapping forKeyPath:@"data.connectedServers"];
+    [objectManager.mappingProvider setMapping:DatabaseLogMappings.RKObjectMapping forKeyPath:@"data.databaseLogs"];
+    [objectManager.mappingProvider setMapping:DatamoverMappings.RKObjectMapping forKeyPath:@"data.datamovers"];
+    [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
     [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
-    [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
+    [objectManager.mappingProvider setMapping:ManagementClassMappings.RKObjectMapping forKeyPath:@"data.managementClasss"];
+    [objectManager.mappingProvider setMapping:PathMappings.RKObjectMapping forKeyPath:@"data.paths"];
+    [objectManager.mappingProvider setMapping:PolicySetMappings.RKObjectMapping forKeyPath:@"data.policySets"];
+    [objectManager.mappingProvider setMapping:TsmProcessMappings.RKObjectMapping forKeyPath:@"data.tsmProcesss"];
+    [objectManager.mappingProvider setMapping:ServerScriptMappings.RKObjectMapping forKeyPath:@"data.serverScripts"];
+    [objectManager.mappingProvider setMapping:StoragePoolMappings.RKObjectMapping forKeyPath:@"data.storagePools"];
+    [objectManager.mappingProvider setMapping:StoragePoolVolumeMappings.RKObjectMapping forKeyPath:@"data.storagePoolVolumes"];
+    [objectManager.mappingProvider setMapping:TsmAdministratorMappings.RKObjectMapping forKeyPath:@"data.tsmAdministrators"];
+    [objectManager.mappingProvider setMapping:TsmSessionMappings.RKObjectMapping forKeyPath:@"data.tsmSessions"];
+    
     
     // routing
     RKObjectRouter *router = objectManager.router;
@@ -123,8 +146,11 @@
                                 andBlock:(void (^)(id data, NSError * error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]) {
-        NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
-        block(data, nil);
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
+            block(data, nil);
+        }];
         return;
     }
     
@@ -139,8 +165,11 @@
                                         andBlock:(void (^)(id data, NSError * error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
-        NSMutableArray *data = [[OperationsStore sharedStore] fetchLocalServerList];
-        block(data, nil);
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] fetchLocalServerList];
+            block(data, nil);
+        }];
         return;
     }
 
@@ -210,7 +239,10 @@
 withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
-        block(nil);
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            block(nil);
+        }];
         return;
     }
     
@@ -232,12 +264,15 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 - (void)loadCapabilityIdentifiersForServer:(TsmServer *)server
                 withRequestIdentifier:(id)requestIdentifier
                              andBlock:(void (^)(id data, NSError * error))block {
-    
-    if ([[SettingsManager sharedManager] useDemoData]) {
-        NSMutableArray *data = [[NSMutableArray alloc]init];
-        [data addObject:[[Capability alloc] initWithIdentifier:10100]];
-        [data addObject:[[Capability alloc] initWithIdentifier:10200]];
-        block(data, nil);
+
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[NSMutableArray alloc]init];
+            [data addObject:[[Capability alloc] initWithIdentifier:10100]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10200]];
+            block(data, nil);
+        }];
         return;
     }
     
@@ -253,17 +288,20 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                      withRequestIdentifier:(id)requestIdentifier
                                   andBlock:(void (^)(id data, NSError * error))block {
     
-    if ([[SettingsManager sharedManager] useDemoData]) {
-        NSMutableArray *data = [[NSMutableArray alloc]init];
-        [data addObject:[[Capability alloc] initWithIdentifier:10101]];
-        [data addObject:[[Capability alloc] initWithIdentifier:10102]];
-        [data addObject:[[Capability alloc] initWithIdentifier:10103]];
-        [data addObject:[[Capability alloc] initWithIdentifier:10104]];
-        [data addObject:[[Capability alloc] initWithIdentifier:10105]];
-        [data addObject:[[Capability alloc] initWithIdentifier:10201]];
-        [data addObject:[[Capability alloc] initWithIdentifier:10202]];
-        [data addObject:[[Capability alloc] initWithIdentifier:10203]];
-        block(data, nil);
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[NSMutableArray alloc]init];
+            [data addObject:[[Capability alloc] initWithIdentifier:10101]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10102]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10103]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10104]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10105]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10201]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10202]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10203]];
+            block(data, nil);
+        }];
         return;
     }
     
@@ -288,9 +326,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError * error))block {
     
-    if ([[SettingsManager sharedManager] useDemoData]) {
-        NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItem:operationItem];
-        block(data, nil);
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItem:operationItem];
+            block(data, nil);
+        }];
         return;
     }
     
@@ -309,9 +351,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                        withRequestIdentifier:(id)requestIdentifier
                                     andBlock:(void (^)(id data, NSError * error))block {
     
-    if ([[SettingsManager sharedManager] useDemoData]) {
-        NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItemType:operationItemType];
-        block(data, nil);
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItemType:operationItemType];
+            block(data, nil);
+        }];
         return;
     }
 
@@ -330,14 +375,18 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 - (void)cancelProcessForServer:(TsmServer *)server andProcessId:(NSString *)processId
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError * error))block{
-    if ([[SettingsManager sharedManager] useDemoData]) {
-        RequestResultStatus *status = [[RequestResultStatus alloc]init];
-        status.code = 0;
-        
-        block(status, nil);
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            RequestResultStatus *status = [[RequestResultStatus alloc]init];
+            status.code = 0;
+            
+            block(status, nil);
+        }];
         return;
     }
-    
+
     [self handleProcessRequestForServer:server
                            andProcessId:processId
                     withProcessHandling:ProcessHandlingTypeCancel
@@ -349,11 +398,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         withRequestIdentifier:(id)requestIdentifier
                      andBlock:(void (^)(id data, NSError * error))block {
     
-    if ([[SettingsManager sharedManager] useDemoData]) {
-        RequestResultStatus *status = [[RequestResultStatus alloc]init];
-        status.code = 0;
-        
-        block(status, nil);
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            RequestResultStatus *status = [[RequestResultStatus alloc]init];
+            status.code = 0;
+            
+            block(status, nil);
+        }];
         return;
     }
     
@@ -404,6 +456,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             // ignore
             break;
         }
+           
+//        default:{
+//            break;
+//        }
     }
 }
 
@@ -414,9 +470,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError *error))block {
 
-    if ([[SettingsManager sharedManager] useDemoData]) {
-        NSMutableArray *data = [[OperationsStore sharedStore] fetchLibrariesForServer:server];
-        block(data, nil);
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] fetchLibrariesForServer:server];
+            block(data, nil);
+        }];
         return;
     }
     
@@ -430,12 +489,16 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                           withFilter:(NSDictionary *)filter
                requestIdentifier:(id)requestIdentifier
                             andBlock:(void (^)(id data, NSError *error))block {
-    if ([[SettingsManager sharedManager] useDemoData]) {
-        NSMutableArray *data = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:library];
-        block(data, nil);
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:library];
+            block(data, nil);
+        }];
         return;
     }
-    
+
     // Request Query
     NSString *requestPath = @"libraryvolumes";
     if (filter) {
@@ -463,9 +526,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
       withRequestIdentifier:(id)requestIdentifier
                    andBlock:(void (^)(id data, NSError *error))block {
     
-    if ([[SettingsManager sharedManager] useDemoData]) {
-        NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
-        block(data, nil);
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
+            block(data, nil);
+        }];
         return;
     }
     
