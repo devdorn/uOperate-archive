@@ -7,7 +7,6 @@ using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Web;
 using uOperate.TSMServer.Api.Common;
-using uOperate.TSMServer.Api.Common.Services;
 
 namespace uOperate.TSMServer.Api.Handlers {
     public class RequestLogingMessageHandler : DelegatingHandler {
