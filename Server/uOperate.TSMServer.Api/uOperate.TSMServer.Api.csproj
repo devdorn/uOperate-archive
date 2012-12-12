@@ -58,6 +58,7 @@
       <HintPath>..\packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -87,6 +88,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApiResult.cs" />
+    <Compile Include="Configuration\TsmServerConfigurationElement.cs" />
+    <Compile Include="Configuration\TsmServerConfigurationElementCollection.cs" />
+    <Compile Include="Configuration\UOperateConfigurationSection.cs" />
+    <Compile Include="Configuration\WindowsServiceConfigurationElement.cs" />
     <Compile Include="HttpApiService.cs" />
     <Compile Include="Configuration\AttributeRouting.cs">
       <SubType>Code</SubType>
