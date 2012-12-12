@@ -1,7 +1,7 @@
 using System.Web.Http.SelfHost;
 using AttributeRouting.Web.Http.SelfHost;
 
-namespace uOperate.TSMServer.Api {
+namespace uOperate.TSMServer.Api.Configuration {
     public static class AttributeRouting {
         // Call this static method from a start up class in your applicaton (e.g.Program.cs)
         // Pass in the configuration you're using for your self-hosted Web API

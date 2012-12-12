@@ -88,10 +88,10 @@
   <ItemGroup>
     <Compile Include="ApiResult.cs" />
     <Compile Include="HttpApiService.cs" />
-    <Compile Include="AttributeRouting.cs">
+    <Compile Include="Configuration\AttributeRouting.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="AttributeRoutingHttp.cs" />
+    <Compile Include="Configuration\AttributeRoutingHttp.cs" />
     <Compile Include="Constants.cs" />
     <Compile Include="Controllers\AuthorizedApiController.cs" />
     <Compile Include="Controllers\CapabilitiesController.cs" />
@@ -120,7 +120,7 @@
       <DependentUpon>Resource.resx</DependentUpon>
     </Compile>
     <Compile Include="UOperateHttpSelfHostingConfiguration.cs" />
-    <Compile Include="ApiConfig.cs" />
+    <Compile Include="Configuration\ApiConfig.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\uOperate.TSMServer.Api.Common\uOperate.TSMServer.Api.Common.csproj">
@@ -153,6 +153,7 @@
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\nuget.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

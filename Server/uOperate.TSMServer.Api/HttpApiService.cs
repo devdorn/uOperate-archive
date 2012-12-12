@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Http.SelfHost;
+using uOperate.TSMServer.Api.Configuration;
 
 namespace uOperate.TSMServer.Api {
     public class HttpApiService {

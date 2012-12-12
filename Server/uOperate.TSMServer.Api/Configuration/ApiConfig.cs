@@ -10,7 +10,7 @@ using uOperate.TSMServer.Api.Filters;
 using uOperate.TSMServer.Api.Handlers;
 using AttributeRouting.Web.Http;
 
-namespace uOperate.TSMServer.Api {
+namespace uOperate.TSMServer.Api.Configuration {
     public static class ApiConfig {
         public static void Register(HttpConfiguration config) {
 
