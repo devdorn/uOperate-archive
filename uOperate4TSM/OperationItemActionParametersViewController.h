@@ -24,7 +24,7 @@ didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction
 
 @interface OperationItemActionParametersViewController : ViewWithInfoSectionViewController<UITableViewDataSource, UITableViewDelegate> {
     UIBarButtonItem *_cancelButton;
-    UIBarButtonItem *_doneButton;
+    UIBarButtonItem *_executeButton;
 }
 
 @property (nonatomic, strong) UITableView *tableView;

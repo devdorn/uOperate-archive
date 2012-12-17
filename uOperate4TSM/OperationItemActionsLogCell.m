@@ -119,6 +119,11 @@
     }
 }
 
+- (void)setAccessibilityLabel:(NSString *)accessibilityLabel {
+    [super setAccessibilityLabel:accessibilityLabel];
+    self.cancelButton.accessibilityLabel = [NSString stringWithFormat:@"Cancel process %@", accessibilityLabel];
+    self.replyButton.accessibilityLabel = [NSString stringWithFormat:@"Reply process %@", accessibilityLabel];
+}
 
 - (void)dealloc {
     [self.activityIndicatorView stopAnimating];

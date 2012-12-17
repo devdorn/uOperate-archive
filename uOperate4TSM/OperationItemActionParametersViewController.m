@@ -44,12 +44,14 @@
                                                                   target:self
                                                                   action:@selector(cancel:)];
     [[self navigationItem] setLeftBarButtonItem:_cancelButton animated:YES];
+    _cancelButton.accessibilityLabel = @"Cancel parameter editing";
     
-    _doneButton = [[UIBarButtonItem alloc] initWithTitle:
-                   [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.doneButton.text"] style:UIBarButtonItemStylePlain target:self action:@selector(done:)];
+    _executeButton = [[UIBarButtonItem alloc] initWithTitle:
+                   [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.executeButton.text"] style:UIBarButtonItemStylePlain target:self action:@selector(done:)];
+    _executeButton.accessibilityLabel = @"Execute action";
     
-    [_doneButton setEnabled:NO];
-    [[self navigationItem] setRightBarButtonItem:_doneButton animated:YES];
+    [_executeButton setEnabled:NO];
+    [[self navigationItem] setRightBarButtonItem:_executeButton animated:YES];
 }
 
 - (void)viewDidLoad {
@@ -128,9 +130,9 @@
     }
     
     if (isValid) {
-        [_doneButton setEnabled:YES];
+        [_executeButton setEnabled:YES];
     } else {
-        [_doneButton setEnabled:NO];
+        [_executeButton setEnabled:NO];
     }
 }
 
@@ -216,6 +218,7 @@
     NSString *cellType = [parameter type];
     UITableViewCell *cell = [OperationItemActionParametersViewController tableView:tableView dequeueReusableCellWithIdentifier:cellType];
     cell.textLabel.text = [parameter name];
+    cell.accessibilityLabel = [parameter name];
     
     if ([cellType isEqualToString:kDynamicListParameter]) {
         cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValues] count] > 0 
@@ -228,6 +231,7 @@
     } else {
         cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValue] content] ?: NOTSET_STRING;
     }
+    cell.accessibilityValue = cell.detailTextLabel.text;
     
     if (parameter.isDisabled) {
         [cell setAccessoryType:UITableViewCellAccessoryNone];

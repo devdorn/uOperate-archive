@@ -50,6 +50,7 @@
         // iPhones need "done" Button
         if (!Common.isIPad) {
             UIBarButtonItem *doneItem = [[UIBarButtonItem alloc]initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
+            doneItem.accessibilityLabel = @"Done";
             [[self navigationItem] setLeftBarButtonItem:doneItem];
         }
         self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
@@ -200,6 +201,8 @@
     cell.delegate = self;
     
     OperationItemActionLogEntry *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
+    cell.accessibilityLabel = logEntry.processId;
+    
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.processItemTitle, logEntry.processDescription];
     cell.contentTextView.text = logEntry.processStatusText;
     

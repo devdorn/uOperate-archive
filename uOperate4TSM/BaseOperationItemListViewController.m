@@ -67,19 +67,21 @@
                           style:UIBarButtonItemStylePlain
                           target:self
                           action:@selector(refreshData:)];
+    self.refreshButton.accessibilityLabel = @"Refresh";
     
     self.actionLogButton = [[UIBarButtonItem alloc]
                           initWithImage:[[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal]
                           style:UIBarButtonItemStylePlain
                           target:self
                           action:@selector(showActionLog:event:)];
+    self.actionLogButton.accessibilityLabel = @"Action log";
 
     self.sortButton = [[UIBarButtonItem alloc]
                             initWithImage:[[UTThemeManager sharedTheme]sortBarButtonImageForState:UIControlStateNormal]
                             style:UIBarButtonItemStylePlain
                             target:self
                        action:@selector(toggleSortBar:)];
-    
+    self.sortButton.accessibilityLabel = @"Sort";
     
     [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
                                                    [self refreshButton], 
@@ -92,6 +94,8 @@
     // action Button
     self.actionButton = [[UTThemeManager sharedTheme]actionBarButtonWithTarget:self action:@selector(chooseAction:event:)];
 
+    self.actionButton.accessibilityLabel = @"action";
+    
     [self enableActionButton:NO];
     
     [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];

@@ -54,7 +54,8 @@
     [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     
     Drive *drive = [[self sourceItems] objectAtIndex:[indexPath row]];
-
+    cell.accessibilityLabel = drive.title;
+    
     UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:drive.isOnline];
     [[cell rightImageView] setImage:statusImage];
     [cell setHideProcessIndicatorButton:!drive.hasRunningProcesses];

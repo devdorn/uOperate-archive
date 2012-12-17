@@ -84,12 +84,14 @@
     self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
                                                                       target:self
                                                                       action:@selector(cancel:)];
+    self.cancelButton.accessibilityLabel = @"Cancel adding server";
     [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
     
     self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
                                                                     target:self
                                                                     action:@selector(done:)];
-   
+    self.doneButton.accessibilityLabel = @"Done adding server";
+    
     [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
                                          animated:YES];
     
@@ -142,6 +144,8 @@
     cell.delegate = self;
     
     TsmServer *server = [self.sourceItems objectAtIndex:[indexPath row]];
+    cell.accessibilityLabel = server.title;
+    
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
     

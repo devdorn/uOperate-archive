@@ -14,6 +14,10 @@
 
 #import <RestKit/RestKit.h>
 
+#if RUN_KIF_TESTS
+#import "TestController.h"
+#endif
+
 @implementation AppDelegate
 
 + (AppDelegate *)sharedAppDelegate {
@@ -52,7 +56,14 @@
     
     [self initStartView];
     [self.window makeKeyAndVisible];
-     
+
+#if RUN_KIF_TESTS
+    [[TestController sharedInstance] startTestingWithCompletionBlock:^{
+        // Exit after the tests complete so that CI knows we're done
+        exit([[TestController sharedInstance] failureCount]);
+    }];
+#endif
+    
     return YES;
 }
 

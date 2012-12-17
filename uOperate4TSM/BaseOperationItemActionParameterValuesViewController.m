@@ -30,11 +30,13 @@
     _cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
                                                                   target:self
                                                                   action:@selector(cancel:)];
+    _cancelButton.accessibilityLabel = @"Cancel editing parameter values";
     [[self navigationItem] setLeftBarButtonItem:_cancelButton animated:YES];
     
     _doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
                                                                 target:self
                                                                 action:@selector(done:)];
+    _doneButton.accessibilityLabel = @"Done editing parameter values";
     
     _doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
     

@@ -98,6 +98,7 @@
 
 - (void)initToolbar {
     UIBarButtonItem *settingsButton = [[UTThemeManager sharedTheme] settingsBarButtonWithTarget:self action:@selector(showSettings:)];
+    settingsButton.accessibilityLabel = @"Settings";
     [self setToolbarItems:[NSArray arrayWithObject:settingsButton]];
 }
 
@@ -105,10 +106,12 @@
     // Left side
     if (!self.editButton) {
         self.editButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(edit:)];
+        self.editButton.accessibilityLabel = @"Edit server list";
     }
     
     if (!self.doneButton) {
         self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
+        self.doneButton.accessibilityLabel = @"Done edit server list";
     }
     
     // set Edit/done button
@@ -131,6 +134,7 @@
                       style:UIBarButtonItemStylePlain
                       target:self
                       action:@selector(showAddServerDialog:)];
+    self.addButton.accessibilityLabel = @"add server";
     
     [[self navigationItem] setRightBarButtonItem:self.addButton];
 }
@@ -439,7 +443,9 @@
     
     TsmServer *server = [self.sourceItems objectAtIndex:[indexPath row]];
     [cell setStatusAppearanceForServerStatus:server.status];
-    
+
+    cell.accessibilityLabel = server.title;
+
     [[cell headlineLabel] setText:[server title]];
     [[cell subline1Label] setText:[server hostName]];
     

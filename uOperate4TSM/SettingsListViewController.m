@@ -33,11 +33,14 @@
     self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
                                                                       target:self
                                                                       action:@selector(cancel:)];
+    self.cancelButton.accessibilityLabel = @"Cancel settings";
+    
     [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
     
     self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
                                                                     target:self
                                                                     action:@selector(done:)];
+    self.doneButton.accessibilityLabel = @"done settings";
     
     [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
                                          animated:YES];

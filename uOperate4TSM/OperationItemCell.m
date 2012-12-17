@@ -275,6 +275,13 @@
     }
 }
 
+
+- (void)setAccessibilityLabel:(NSString *)accessibilityLabel {
+    [super setAccessibilityLabel:accessibilityLabel];
+    self.processInfoButton.accessibilityLabel = [NSString stringWithFormat:@"Processes for %@", accessibilityLabel];
+    self.infoButton.accessibilityLabel = [NSString stringWithFormat:@"Info for %@", accessibilityLabel];
+}
+
 - (void)dealloc {
     self.headlineLabel = nil;
     self.subline1Label = nil;

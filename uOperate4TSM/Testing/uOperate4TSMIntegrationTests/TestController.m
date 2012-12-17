@@ -1,0 +1,13 @@
+//
+//  TestController.m
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 13.12.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import "TestController.h"
+
+@implementation TestController
+
+@end

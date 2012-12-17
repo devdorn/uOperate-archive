@@ -489,6 +489,7 @@
     cell.delegate = self;
     
     LibraryVolume *libraryVolume = [[self sourceItems] objectAtIndex:[indexPath row]];
+    cell.accessibilityLabel = libraryVolume.title;
     
     [[cell headlineLabel]setText:[libraryVolume volumeName]];
     
