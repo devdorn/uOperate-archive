@@ -13,7 +13,24 @@
 # Windows and Mac OS X Temp Cache Files
 #
 [Tt]humbs.db
+*~
+*.lock
 *.DS_Store
+*.swp
+*.out
+
+#xcode specific
+build/*
+*.pbxuser
+*.mode2v3
+*.mode1v3
+*.perspective
+*.perspectivev3
+*~.nib
+#ignore private workspace stuff added by Xcode4
+xcuserdata
+project.xcworkspace
+
 
 #
 #Visual Studio files
