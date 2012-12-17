@@ -1,0 +1,1040 @@
+//
+//  URWOperationalStore.m
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 18.05.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import "OperationsStore.h"
+#import "RequestResultStatus.h"
+#import "TsmServer.h"
+#import "TsmServers.h"
+#import "Capability.h"
+#import "Drive.h"
+#import "Library.h"
+#import "LibraryVolume.h"
+#import "SettingsStoreUserDefaults.h"
+#import "ObjectMappings.h"
+#import "SettingsManager.h"
+#import "ListFilterProperty.h"
+#import "OperationItemActionLogEntry.h"
+#import "ActionCommand.h"
+#import "Session.h"
+#import <RestKit/RestKit.h>
+
+#define klocalServerList @"LocalServerList"
+
+#define kAccessToken @"AccessToken"
+#define serversRessourcePath @"/tsmservers"
+
+@interface OperationsStore ()
+@property (nonatomic, strong) RKObjectManager *objectManager;
+@end
+
+@implementation OperationsStore
+
+#pragma mark - Init
+
++ (OperationsStore *)sharedStore {
+    static OperationsStore *operationalStore = nil;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        operationalStore = [[super allocWithZone:NULL] init];
+        operationalStore.currentRequests = [[NSMutableDictionary alloc] init];
+    });
+    return operationalStore;
+}
+
+- (RKObjectManager *)objectManager {
+    RKURL *baseUrl = [RKURL URLWithBaseURL:
+                      [NSURL URLWithString:[[SettingsManager sharedManager] baseServerUrl]]];
+    BOOL initMappings = YES;
+    
+//    RKLogSetAppLoggingLevel(RKLogLevelDebug);
+//    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
+//    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
+
+    if (![RKObjectManager sharedManager]) {
+
+        // TODO: BaseUrl: get from Settings / License Information"
+        _objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
+    } else {
+        _objectManager = [RKObjectManager sharedManager];
+        initMappings = NO;
+    }
+    
+    // base url changed (should only be the case in development)
+    if (![baseUrl.absoluteString isEqualToString:_objectManager.baseURL.absoluteString]) {
+        _objectManager = nil;
+        _objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
+        initMappings = YES;
+    }
+
+    _objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
+    _objectManager.serializationMIMEType = RKMIMETypeJSON;
+    
+    if (initMappings) {
+        [[OperationsStore sharedStore] initObjectMappingsForObjectManager:_objectManager];
+    }
+    
+    return _objectManager;
+}
+
+// Apple suggestion for singleton
++ (id)allocWithZone:(NSZone *)zone {
+    return [self sharedStore];
+}
+
+// we don't want to generate multiple copies of the singleton.
+- (id)copyWithZone:(NSZone *)zone {
+    return self;
+}
+
+- (void)initObjectMappingsForObjectManager:(RKObjectManager *)objectManager {
+    // mapping
+    [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"status"];
+    [objectManager.mappingProvider setMapping:TsmServerMappings.RKObjectMapping forKeyPath:@"data.tsmServers"];
+    [objectManager.mappingProvider setSerializationMapping:[TsmServersMappings.RKObjectMapping inverseMapping]
+                                                  forClass:[TsmServers class]];
+    [objectManager.mappingProvider setSerializationMapping:[ActionCommandMappings.RKObjectMapping inverseMapping]
+                                                  forClass:[ActionCommand class]];
+    [objectManager.mappingProvider setSerializationMapping:[CapabilityPostRequestWrapperMappings.RKObjectMapping inverseMapping]
+                                                  forClass:[CapabilityPostRequestWrapper class]];
+    [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
+    [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
+
+    /* OperationItems */
+    [objectManager.mappingProvider setMapping:BaseTsmScheduleMappings.RKObjectMapping forKeyPath:@"data.baseTsmSchedules"];
+    [objectManager.mappingProvider setMapping:AdminScheduleMappings.RKObjectMapping forKeyPath:@"data.adminSchedules"];
+    [objectManager.mappingProvider setMapping:ArCopyGroupMappings.RKObjectMapping forKeyPath:@"data.arCopyGroups"];
+    [objectManager.mappingProvider setMapping:AssociationMappings.RKObjectMapping forKeyPath:@"data.associations"];
+    [objectManager.mappingProvider setMapping:BackupRestoreNodeMappings.RKObjectMapping forKeyPath:@"data.backupRestoreNodes"];
+    [objectManager.mappingProvider setMapping:ConnectedComputerMappings.RKObjectMapping forKeyPath:@"data.connectedComputers"];
+    [objectManager.mappingProvider setMapping:ClientNodeMappings.RKObjectMapping forKeyPath:@"data.clientNodes"];
+    [objectManager.mappingProvider setMapping:ClientOptionSetMappings.RKObjectMapping forKeyPath:@"data.clientOptionSets"];
+    [objectManager.mappingProvider setMapping:ClientScheduleMappings.RKObjectMapping forKeyPath:@"data.clientSchedules"];
+    [objectManager.mappingProvider setMapping:CollocationGroupMappings.RKObjectMapping forKeyPath:@"data.collocationGroups"];
+    [objectManager.mappingProvider setMapping:ConnectedServerMappings.RKObjectMapping forKeyPath:@"data.connectedServers"];
+    [objectManager.mappingProvider setMapping:DatabaseLogMappings.RKObjectMapping forKeyPath:@"data.databaseLogs"];
+    [objectManager.mappingProvider setMapping:DatamoverMappings.RKObjectMapping forKeyPath:@"data.datamovers"];
+    [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
+    [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
+    [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
+    [objectManager.mappingProvider setMapping:ManagementClassMappings.RKObjectMapping forKeyPath:@"data.managementClasss"];
+    [objectManager.mappingProvider setMapping:PathMappings.RKObjectMapping forKeyPath:@"data.paths"];
+    [objectManager.mappingProvider setMapping:PolicySetMappings.RKObjectMapping forKeyPath:@"data.policySets"];
+    [objectManager.mappingProvider setMapping:TsmProcessMappings.RKObjectMapping forKeyPath:@"data.tsmProcesss"];
+    [objectManager.mappingProvider setMapping:ServerScriptMappings.RKObjectMapping forKeyPath:@"data.serverScripts"];
+    [objectManager.mappingProvider setMapping:StoragePoolMappings.RKObjectMapping forKeyPath:@"data.storagePools"];
+    [objectManager.mappingProvider setMapping:StoragePoolVolumeMappings.RKObjectMapping forKeyPath:@"data.storagePoolVolumes"];
+    [objectManager.mappingProvider setMapping:TsmAdministratorMappings.RKObjectMapping forKeyPath:@"data.tsmAdministrators"];
+    [objectManager.mappingProvider setMapping:TsmSessionMappings.RKObjectMapping forKeyPath:@"data.tsmSessions"];
+    
+    
+    // routing
+    RKObjectRouter *router = objectManager.router;
+    
+    // Define a default resource path for HTTPPost to service
+    [router routeClass:[TsmServers class] toResourcePath:serversRessourcePath forMethod:RKRequestMethodPOST];
+
+}
+
+#pragma mark - Servers
+
+- (void)loadServersWithRequestIdentifier:(id)requestIdentifier
+                                andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]) {
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:serversRessourcePath
+                         withServer:nil
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+
+- (void)loadLocalServerListWithRequestIdentifier:(id)requestIdentifier
+                                        andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] fetchLocalServerList];
+            block(data, nil);
+        }];
+        return;
+    }
+
+    TsmServers *servers = [self loadLocalServers];
+    
+    [self postObject:servers withServer:nil requestIdentifier:requestIdentifier usingBlock:block];
+}
+
+
+- (TsmServers *)loadLocalServers {
+    // get frozen servernames
+    NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
+                               objectForKey:klocalServerList];
+    
+    NSMutableArray *serverIds;
+    if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
+        id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
+        if ([unarchived isKindOfClass:[NSMutableArray class]]) {
+            serverIds = (NSMutableArray *) unarchived;
+        }
+    }
+    
+    TsmServers *servers = [[TsmServers alloc] init];
+    
+    // construct "empty" servers to get the latest Data from the service
+    if (serverIds) {
+        for (NSString *serverId in serverIds) {
+            TsmServer *server = [[TsmServer alloc] initWithServerId:serverId];
+            server.serverName = serverId;
+            [servers.list addObject:server];
+        }
+    }
+    
+    return servers;
+}
+
++ (TsmServer *)serverWithId:(NSString *)itemId fromDataSource:(NSArray *)dataSource{
+    
+    for (TsmServer *server in dataSource) {
+        if ([[server itemId] isEqualToString:itemId]) {
+            return server;
+        }
+    }
+    return nil;
+}
+
+- (void)saveServerListAsUserDefault:(NSMutableArray *)serverList {
+    // only save server names! We don't want to save status or anything else
+    NSMutableArray *serverIds = [[NSMutableArray alloc] init];
+    
+    for (TsmServer *server in serverList) {
+        [serverIds addObject:server.itemId];
+    }
+    
+    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:serverIds];
+    [[SettingsStoreUserDefaults sharedStore]
+     setObject:myEncodedObject forKey:klocalServerList];
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
+}
+
+- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList{
+    return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
+}
+
+- (void)executeCommand:(ActionCommand *)actionCommand
+          forServer:(TsmServer*)server
+withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            block(nil);
+        }];
+        return;
+    }
+    
+    RKObjectRouter *router = self.objectManager.router;
+    
+    // Define a default resource path for HTTPPost to service
+    [router routeClass:[ActionCommand class]
+        toResourcePath:[self ressourcePathForServer:server withPath:@"execute"] forMethod:RKRequestMethodPOST];
+    
+    [self postObject:actionCommand withServer:nil
+   requestIdentifier:requestIdentifier
+          usingBlock:^(id data, NSError *error) {
+        block(error);
+    }];
+}
+
+
+#pragma mark - Capabilities
+- (void)loadCapabilityIdentifiersForServer:(TsmServer *)server
+                withRequestIdentifier:(id)requestIdentifier
+                             andBlock:(void (^)(id data, NSError * error))block {
+
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[NSMutableArray alloc]init];
+            [data addObject:[[Capability alloc] initWithIdentifier:10100]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10200]];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"capabilities"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+
+- (void)loadCapabilityIdentifiersForServer:(TsmServer *)server
+                     andOperationItems:(NSArray *)operationItems
+                     withRequestIdentifier:(id)requestIdentifier
+                                  andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[NSMutableArray alloc]init];
+            [data addObject:[[Capability alloc] initWithIdentifier:10101]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10102]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10103]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10104]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10105]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10201]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10202]];
+            [data addObject:[[Capability alloc] initWithIdentifier:10203]];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    CapabilityPostRequestWrapper *wrapper = [[CapabilityPostRequestWrapper alloc] init];
+    for (OperationItem *item in operationItems) {
+        CapabilityPostRequest *req = [[CapabilityPostRequest alloc] initWithItemIdentifier:item.itemId andType:item.operationItemType];
+        [wrapper.list addObject:req];
+    }
+    
+    RKObjectRouter *router = self.objectManager.router;
+    
+    // Define a default resource path for HTTPPost to service
+    [router routeClass:[CapabilityPostRequestWrapper class]
+        toResourcePath:[self ressourcePathForServer:server withPath:@"capabilities"] forMethod:RKRequestMethodPOST];
+    
+    [self postObject:wrapper withServer:nil requestIdentifier:requestIdentifier  usingBlock:block];
+}
+
+#pragma mark - Processes
+- (void)loadCurrentProcessesForServer:(TsmServer *)server
+                     andOperationItem:(OperationItem *)operationItem
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError * error))block {
+    
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItem:operationItem];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    NSString *requestPath = [NSString stringWithFormat:@"processes/item/%@", operationItem.itemId];
+//    NSDictionary *itemId = [NSDictionary dictionaryWithKeysAndObjects:@"itemId", operationItem.itemId, nil];
+//    requestPath = [requestPath stringByAppendingQueryParameters:itemId];
+
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
+                         withServer:operationItem.server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+- (void)loadCurrentProcessesForServer:(TsmServer *)server
+                 andOperationItemType:(OperationItemType)operationItemType
+                       withRequestIdentifier:(id)requestIdentifier
+                                    andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItemType:operationItemType];
+            block(data, nil);
+        }];
+        return;
+    }
+
+    NSString *requestPath = [NSString stringWithFormat:@"processes/type/%@", [[NSNumber numberWithInt:operationItemType] stringValue]];
+//    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"type",
+//                            [[NSNumber numberWithInt:operationItemType] stringValue]
+//                            , nil];
+//    requestPath = [requestPath stringByAppendingQueryParameters:filter];
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+- (void)cancelProcessForServer:(TsmServer *)server andProcessId:(NSString *)processId
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError * error))block{
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            RequestResultStatus *status = [[RequestResultStatus alloc]init];
+            status.code = 0;
+            
+            block(status, nil);
+        }];
+        return;
+    }
+
+    [self handleProcessRequestForServer:server
+                           andProcessId:processId
+                    withProcessHandling:ProcessHandlingTypeCancel
+                  withRequestIdentifier:self andBlock:block];
+    
+}
+
+- (void)replyProcessForServer:(TsmServer *)server andProcessId:(NSString *)processId
+        withRequestIdentifier:(id)requestIdentifier
+                     andBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            RequestResultStatus *status = [[RequestResultStatus alloc]init];
+            status.code = 0;
+            
+            block(status, nil);
+        }];
+        return;
+    }
+    
+    [self handleProcessRequestForServer:server
+                           andProcessId:processId
+                    withProcessHandling:ProcessHandlingTypeReply
+                  withRequestIdentifier:self andBlock:block];
+}
+
+- (void)handleProcessRequestForServer:(TsmServer *)server andProcessId:(NSString *)processId
+                  withProcessHandling:(ProcessHandlingType)processHandling
+                withRequestIdentifier:(id)requestIdentifier
+                             andBlock:(void (^)(id data, NSError * error))block {
+    
+    // /servers/processes/[pid]/request/(0/1)
+    NSString *requestPath = [NSString stringWithFormat:@"processes/%@/request/%@", processId, [[NSNumber numberWithInt:processHandling] stringValue]];
+//    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"request",
+//                            [[NSNumber numberWithInt:processHandling] stringValue]
+//                            , nil];
+//    requestPath = [requestPath stringByAppendingQueryParameters:filter];
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+#pragma mark - Global OperationItem loading
+- (void)loadOperationItemsForServer:(TsmServer *)server
+               withOperationItemTyp:(OperationItemType)operationItemType
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError *error))block {
+
+    switch (operationItemType) {
+        case OperationItemTypeDrive: {
+            [self loadDrivesForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+        case OperationItemTypeLibrary: {
+            [self loadLibrariesForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+        case OperationItemTypeLibraryVolume: {
+            // ignore
+            break;
+        }
+        case OperationItemTypeUnknown:{
+            // ignore
+            break;
+        }
+           
+//        default:{
+//            break;
+//        }
+    }
+}
+
+
+
+#pragma mark - Libraries
+- (void)loadLibrariesForServer:(TsmServer *)server
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError *error))block {
+
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] fetchLibrariesForServer:server];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"libraries"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+- (void)loadLibraryVolumesForLibrary:(Library *)library
+                          withFilter:(NSDictionary *)filter
+               requestIdentifier:(id)requestIdentifier
+                            andBlock:(void (^)(id data, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:library];
+            block(data, nil);
+        }];
+        return;
+    }
+
+    // Request Query
+    NSString *requestPath = @"libraryvolumes";
+    if (filter) {
+       requestPath = [requestPath stringByAppendingQueryParameters:filter];
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:requestPath]
+              withServer:library.server
+              requestIdentifier:requestIdentifier
+                         usingBlock:^(id data, NSError *error) {
+                             if (!error) {
+                                 for (id obj in data) {
+                                     if ([obj isKindOfClass:[LibraryVolume class]]) {
+                                         ((LibraryVolume *) obj).library = library;
+                                     }
+                                 }
+                             }
+                             block(data, error);
+    }];
+}
+
+#pragma mark - Drives
+
+- (void)loadDrivesForServer:(TsmServer *)server
+      withRequestIdentifier:(id)requestIdentifier
+                   andBlock:(void (^)(id data, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"drives"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+
+#pragma mark - Request handling
+
+- (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier {
+    RKRequest *request = [self.currentRequests
+                          objectForKey:[NSNumber numberWithUnsignedInt:[requestIdentifier hash]]];
+    [self.objectManager.requestQueue cancelRequest:request];
+}
+
+- (NSString *)ressourcePathForServer:(TsmServer *)server withPath:(NSString *)path {
+    NSString *result = [serversRessourcePath stringByAppendingFormat:@"/%@/%@", server.itemId, path];
+    return result;
+}
+
+- (NSString *)ressourcePathForLibrary:(Library *)library withPath:(NSString *)path {
+    NSString *result = [[self ressourcePathForServer:library.server withPath:@"libraries"] stringByAppendingFormat:@"/%@/%@", library.libraryName, path];
+    return result;
+}
+
+- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
+//    XLog(@"ressourcePath = %@", ressourcePath);
+    
+    [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
+        [self handleServiceCallWithLoader:loader server:server requestIdentifier:requestIdentifier usingBlock:block];
+    }];
+}
+
+- (void)postObject:(NSObject *)object withServer:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
+
+    [self.objectManager postObject:object usingBlock:^(RKObjectLoader *loader) {
+        loader.targetObject = nil;
+        [self handleServiceCallWithLoader:loader server:server requestIdentifier:requestIdentifier usingBlock:block];
+    }];
+}
+
+- (void)handleServiceCallWithLoader:(RKObjectLoader *)loader server:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block {
+    
+    self.currentChallenge = nil;
+    NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[requestIdentifier hash]];
+    
+    // we need to cancel requests, therfore we must be save them temporary
+    if (![self.currentRequests objectForKey:newIdentifier]) {
+        [self.currentRequests setObject:loader forKey:newIdentifier];
+    }
+    
+    loader.additionalHTTPHeaders = [[Session sharedSession] httpHeaders];
+    loader.customAuthChallengeHandling = YES;
+    //        loader.disableCertificateValidation = YES;
+    
+    __block BOOL needsAuthentication = NO;
+    __block BOOL isErrorHandled = NO;
+    
+    //        NSString *token = [[SettingsStoreUserDefaults sharedStore] objectForKey:kAccessToken];
+    //        if (!token) {
+    //            loader.username = @"bdorn";
+    //            loader.password = @"password";
+    //            loader.authenticationType = RKRequestAuthenticationTypeHTTPBasic;
+    //        } else {
+    //            loader.additionalHTTPHeaders = [[NSDictionary alloc] initWithObjectsAndKeys:token,kAccessTokenHeader, nil];
+    //        }
+    
+    loader.onCanAuthenticateAgainstProtectionSpace = ^(NSURLProtectionSpace *space) {
+        XLog(@"onCanAuthenticateAgainstProtectionSpace : %@", [space authenticationMethod]);
+        
+#if TARGET_IPHONE_SIMULATOR
+        if ([[space authenticationMethod] isEqualToString:NSURLAuthenticationMethodServerTrust]) {
+            return YES;
+        }
+#endif
+        BOOL result = [ChallengeHandler supportsProtectionSpace:space];
+        XLog(@"%@ -> %d", [space authenticationMethod], result);
+        return result;
+    };
+    
+    loader.onDidReceiveAuthenticationChallenge = ^(NSURLAuthenticationChallenge *challenge) {
+        XLog(@"onDidReceiveAuthenticationChallenge : %@", challenge);
+        
+#if TARGET_IPHONE_SIMULATOR
+        NSURLProtectionSpace *protectionSpace = [challenge protectionSpace];
+        NSString *authMethod = [protectionSpace authenticationMethod];
+        if(authMethod == NSURLAuthenticationMethodServerTrust ) {
+            [[challenge sender] useCredential:[NSURLCredential credentialForTrust:[protectionSpace serverTrust]] forAuthenticationChallenge:challenge];
+            return;
+        }
+#endif
+        
+        XLog(@"didReceiveAuthenticationChallenge %@ %zd", [[challenge protectionSpace] authenticationMethod], (ssize_t) [challenge previousFailureCount]);
+        
+        assert(self.currentChallenge == nil);
+        if ([challenge previousFailureCount] < 5) {
+            self.currentChallenge = [ChallengeHandler handlerForChallenge:challenge parentViewController:
+                                     [[[UIApplication sharedApplication] delegate] window].rootViewController];
+            if (self.currentChallenge == nil) {
+                [[challenge sender] continueWithoutCredentialForAuthenticationChallenge:challenge];
+            } else {
+                self.currentChallenge.delegate = self;
+                [self.currentChallenge start];
+            }
+        } else {
+            [[challenge sender] cancelAuthenticationChallenge:challenge];
+        }
+    };
+    
+    loader.onDidLoadResponse = ^(RKResponse *response) {
+        [self.currentRequests removeObjectForKey:newIdentifier];
+        
+        //XLog(@"response.bodyAsString = %@", response.bodyAsString);
+        
+        //            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
+        //            XLog(@"getting accesstoken : %@", authToken);
+        //
+        //            [[SettingsStoreUserDefaults sharedStore] setObject:authToken forKey:kAccessToken];
+        //            [[SettingsStoreUserDefaults sharedStore] synchronize];
+        
+        //            TODO: handle login dialog!
+        // call selector on Main Thread (search for correct message)!
+        //            if (response.isUnauthorized) {
+        //                // we need to auth
+        //                needsAuthentication = YES;
+        //                [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_AUTHENTICATION_NEEDED
+        //                                                                    object:nil
+        //                                                                  userInfo:
+        //                 [NSDictionary dictionaryWithObject:
+        //                  ^() {
+        //                      // retry block
+        //                      XLog(@"counter %d", _retryCounter);
+        //                      if (_retryCounter < 3) {
+        //                          _retryCounter++;
+        //                          [self loadObjectsAtResourcePath:ressourcePath usingBlock:block];
+        //                      }
+        //                  }
+        //                                             forKey:kAuthenticationBlock]];
+        //            } else {
+        //                _retryCounter = 0;
+        //            }
+    };
+    
+    loader.onDidLoadObjects = ^(NSArray *objects) {
+        //            XLog(@"objects = %@", objects);
+        //            XLog(@"objects count = %d", objects.count);
+        
+        if (!needsAuthentication) {
+            
+            __block RequestResultStatus *resultStatus;
+            
+            // we had make sure, that there is no status object elsewhere....
+            // TODO: think about this. Do we have any other ideas?
+            NSArray *data = [objects filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+                if ([evaluatedObject isKindOfClass:[RequestResultStatus class]]) {
+                    resultStatus = evaluatedObject;
+                    return NO;
+                }
+                
+                if ([evaluatedObject isKindOfClass:[OperationItem class]]) {
+                    ((OperationItem*)evaluatedObject).server = server;
+                    return YES;
+                }
+                
+                return YES;
+            }]];
+            
+            if (!resultStatus) {
+                resultStatus = [[RequestResultStatus alloc] init];
+                resultStatus.code = -1;
+                resultStatus.message = @"undefined error.";
+            }
+            
+            
+            if (resultStatus.code != 1) {
+                NSError *error = [NSError
+                                  errorWithDomain:ERROR_DOMAIN
+                                  code:resultStatus.code
+                                  userInfo:[NSDictionary
+                                            dictionaryWithObject:resultStatus.message
+                                            forKey:NSLocalizedDescriptionKey]];
+                
+                block(nil, error);
+                return;
+            }
+            
+            block([data mutableCopy], nil);
+        }
+    };
+    
+    loader.onDidFailLoadWithError = ^(NSError *error) {
+        if (!isErrorHandled) {
+//            XLog(@"Error:%@", error);
+            block(nil, error);
+            isErrorHandled = YES;
+        }
+    };
+    
+    loader.onDidFailWithError = ^(NSError *error) {
+        [self.currentRequests removeObjectForKey:newIdentifier];
+        if (!needsAuthentication) {
+            if (!isErrorHandled) {
+//                XLog(@"Error:%@", error);
+                block(nil, error);
+                isErrorHandled = YES;
+            }
+        }
+    };
+}
+
+
+#pragma mark * Authentication challenge UI
+
+- (void)challengeHandlerDidFinish:(ChallengeHandler *)handler
+// Called by the authentication challenge handler once the challenge is
+// resolved.  We twiddle our internal state and then call the -resolve method
+// to apply the challenge results to the NSURLAuthenticationChallenge.
+{
+    ChallengeHandler *challenge;
+    assert(handler == self.currentChallenge);
+    
+    // We want to nil out currentChallenge because we've really done with this
+    // challenge now and, for example, if the next operation kicks up a new
+    // challenge, we want to make sure that currentChallenge is ready to receive
+    // it.
+    //
+    // We want the challenge to hang around after we've nilled out currentChallenge,
+    // so retain/autorelease it.
+    
+    challenge = self.currentChallenge;
+    self.currentChallenge = nil;
+    
+    // If the credential isn't present, this will trigger a -connection:didFailWithError:
+    // callback.
+    XLog(@"resolve %@ -> %@", [[challenge.challenge protectionSpace] authenticationMethod], challenge.credential);
+
+    [challenge resolve];
+}
+
+
+#pragma mark - Dummy Data
+
+- (NSMutableArray *)fetchLocalServerList {
+    NSMutableArray *result;
+    NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
+                               objectForKey:klocalServerList];
+
+    NSMutableArray *serverIds;
+    if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
+        id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
+        if ([unarchived isKindOfClass:[NSMutableArray class]]) {
+            serverIds = (NSMutableArray *) unarchived;
+        }
+    }
+    
+    if (serverIds) {
+        // we have to get the real data from our server for these serverNames
+        result = [self fetchServerListForServerIds:serverIds];
+    }
+
+    return result;
+}
+
+- (NSMutableArray *)fetchServerListForServerIds:(NSMutableArray *)serverIds {
+    // DUMMY, at this point we must call our data server!
+    NSMutableArray *serverList = [self fetchDummyServerData];
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+
+    // we have to go with serverIds here, because we need the same order as before
+    for (NSString *serverId in serverIds) {
+        for (TsmServer *server in serverList) {
+            if ([server.itemId isEqualToString:serverId]) {
+                [result addObject:server];
+            }
+        }
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)fetchServerList {
+    // Some random values
+    return [self fetchDummyServerData];
+}
+
+- (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 100 ; i++) {
+        LibraryVolume *libVol = [[LibraryVolume alloc] init];
+        [libVol setCleaningsLeft:i];
+        [libVol setDevType:[self stringWithString:@"Device Type" andCounter:10 * i]];
+        [libVol setHomeElement:i];
+        [libVol setLastUse:[self stringWithString:@"Last Use" andCounter:10 * i]];
+        [libVol setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
+        [libVol setMediaType:[self stringWithString:@"Media Type" andCounter:10 * i]];        
+        if (i % 2 == 0) {
+            [libVol setOwner:[self stringWithString:@"Server" andCounter:0]];                
+        } else {
+            [libVol setOwner:[self stringWithString:@"Server" andCounter:10]];                
+        }
+
+        if (i % 2 == 0) {
+            [libVol setStatus:@"private"];                
+        } else {
+            [libVol setStatus:@"scratch"];                
+        }
+        
+        [libVol setVolumeName:[self stringWithString:@"VolumeName" andCounter:10 * i]];                
+        
+        libVol.library = library;
+        libVol.itemId = libVol.title;
+        
+        [result addObject:libVol];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)fetchDrivesForServer:(TsmServer *)server {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 200; i++) {
+        Drive *drive = [[Drive alloc] init];
+        // list
+        [drive setLibraryName:[self stringWithString:@"A_Library Name" andCounter:10 * i]];
+        [drive setDriveName:[self stringWithString:@"B_Drive Name" andCounter:20 * i]];
+        [drive setDeviceType:[self stringWithString:@"C_Device Typ" andCounter:30 * i]];
+        [drive setElementId:[self stringWithString:@"D_Element Id" andCounter:40 * i]];
+        [drive setAcsDriveId:[self stringWithString:@"E_Acs Drive Id" andCounter:50 * i]];
+        [drive setDriveSerial:[self stringWithString:@"F_Drive Serial" andCounter:60 * i]];
+        [drive setDriveState:[self stringWithString:@"G_Drive State" andCounter:70 * i]];
+        
+        // rest
+        [drive setReadFormats:[self stringWithString:@"H_Read Formats" andCounter:80 * i]];
+        [drive setWriteFormats:[self stringWithString:@"I_Write Formats" andCounter:90 * i]];
+        [drive setElementId:[self stringWithString:@"J_Element Id" andCounter:100 * i]];
+        [drive setAllocatedTo:[self stringWithString:@"K_Allocated to" andCounter:110 * i]];
+        [drive setLastUpdateBy:[self stringWithString:@"L_Last Updated by" andCounter:120 *i]];
+        [drive setLastUpdate:[NSDate date]];        
+        [drive setCleaningFrequency:[self stringWithString:@"M_Cleaning Frequency" andCounter:130 * i]];        
+        
+        if (i % 3 == 0) {
+            [drive setVolumeName:[self stringWithString:@"N_Volume Name" andCounter:140 * i]];
+            [drive setOnline:YES];        
+        } else {
+            [drive setOnline:NO];        
+        }
+        
+        drive.server = server;
+        drive.itemId = drive.title;
+        drive.runningProcesses = (i % 4);
+        
+        [result addObject:drive];
+    }
+    return result;
+}
+
+- (NSMutableArray *)fetchLibrariesForServer:(TsmServer *)server {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 50; i++) {
+        Library *library = [[Library alloc] init];
+        // list
+        [library setLibraryName:[self stringWithString:@"Library Name" andCounter:10 * i]];
+        
+        if (i % 3 == 0) {
+            [library setLibraryType:@"ACSLS"];
+        } else if (i % 4 == 0){
+            [library setLibraryType:@"MANUAL"];
+        } else if (i % 5 == 0){
+            [library setLibraryType:@"349X"];
+        } else {
+           [library setLibraryType:@"SCSI"];
+        }
+        
+        [library setPrimaryLibMgr:[self stringWithString:@"Primary Mgr" andCounter:40 * i]];
+        [library setExternalMgr:[self stringWithString:@"External Mgr" andCounter:30 * i]];
+        [library setLibrarySerial:[self stringWithString:@"Library Serial" andCounter:50 * i]];
+        
+        // rest
+        [library setAcsId:(10 * i)];
+        [library setPrivateCategory:(20 * i)];
+        [library setScratchCategory:(30 * i)];
+        [library setWormScratchCat:(40 * i)];
+        [library setWWNNumber:[self stringWithString:@"WWN" andCounter:50 * i]];
+        [library setAutolabel:[self stringWithString:@"Autolabel" andCounter:50 * i]];
+        
+        if (i % 3 == 0) {
+            [library setShared:YES];        
+            [library setLanFree:NO];        
+            [library setObeyMountRetention:YES];
+            [library setRelabelScratch:YES];
+        } else {
+            [library setShared:NO];        
+            [library setLanFree:YES];
+            [library setObeyMountRetention:NO];             
+            [library setRelabelScratch:NO];
+        }
+
+        [library setLastUpdateBy:[self stringWithString:@"Last Updated by" andCounter:120 *i]];
+        [library setLastUpdate:[NSDate date]];        
+
+        library.server = server;
+        library.itemId = library.title;
+        library.runningProcesses = (i % 4);
+        
+        [result addObject:library];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters {
+    return [[Common filterArray:libraryVolumes withDictionary:filters withOR:NO andExactMatch:YES] mutableCopy];
+}
+
+- (NSString *)stringWithString:(NSString *)string andCounter:(int)counter {
+   return [NSString stringWithFormat:[string stringByAppendingString:@"_%d"], counter];
+}
+
+- (NSMutableArray *)fetchDummyServerData {
+    NSMutableArray *serverList = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 15; i++) {
+        TsmServer *newServer = [[TsmServer alloc]init];
+        [newServer setServerName:[NSString stringWithFormat:@"Server_%d", i]];
+        [newServer setHostName:[NSString stringWithFormat:@"Host_%d", i]];
+        
+        if(i % 2 == 0){
+            int randomServerRole = arc4random() %4;
+            if (randomServerRole > 3 || randomServerRole <= 0) randomServerRole = 1;
+            
+            [newServer setRoles:[NSArray arrayWithObjects:[NSNumber numberWithInt:randomServerRole], nil]];
+        }else {
+            [newServer setRoles:[NSArray arrayWithObjects:
+                                 [NSNumber numberWithInt:TsmServerRoleConfigurationManager],
+                                 [NSNumber numberWithInt:TsmServerRoleEventServer],
+                                 [NSNumber numberWithInt:TsmServerRoleLibraryManager], nil]];
+        }
+        
+        if (i % 1 == 0) {
+            [newServer setStatus:TsmServerStatusOK];        
+        }
+        
+        if (i % 2 == 0) {
+            [newServer setStatus:TsmServerStatusWarning];        
+        }
+
+        if (i % 3 == 0) {
+               [newServer setStatus:TsmServerStatusError];        
+        }
+        
+        [newServer setVersion:@"10"];
+        newServer.itemId = newServer.title;
+        [serverList addObject:newServer];
+    }
+
+    return serverList;
+}
+
+- (NSString *)dummyProcessEntryDescription {
+    return @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
+}
+
+- (NSMutableArray *)dummyProcessEntriesWithOperationItemType:(OperationItemType)operationItemType {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 5; i++) {
+        OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
+        
+        entry.processId = [NSString stringWithFormat:@"37%d00", i];
+        entry.processItemTitle = entry.processId;
+        entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
+        entry.processStatusText = [self dummyProcessEntryDescription];
+        
+        if (i % 2 == 0) {
+            entry.processStatus = ProcessStatusWaiting;
+        } else {
+            entry.processStatus = ProcessStatusRunning;
+        }
+        
+        [result addObject:entry];
+    }
+    return result;
+}
+
+- (NSMutableArray *)dummyProcessEntriesWithOperationItem:(OperationItem *)operationItem {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 5; i++) {
+        OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
+        entry.processItemTitle = operationItem.title;
+        entry.processDescription = [NSString stringWithFormat:@"audit library %d", i];
+        entry.processStatusText = [self dummyProcessEntryDescription];
+        
+        if (i % 2 == 0) {
+            entry.processStatus = ProcessStatusWaiting;
+        } else {
+            entry.processStatus = ProcessStatusRunning;
+        }
+        
+        [result addObject:entry];
+    }
+    return result;
+}
+
+@end

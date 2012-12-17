@@ -1,0 +1,16 @@
+//
+//  ActionCommand.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 27.11.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+@interface ActionCommand : NSObject
+
+@property (nonatomic, copy) NSString *serverId;
+@property (nonatomic, copy) NSString *commandString;
+
+@end

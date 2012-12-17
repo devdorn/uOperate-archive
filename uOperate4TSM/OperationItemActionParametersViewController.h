@@ -1,0 +1,40 @@
+//
+//  OperationItemActionParametersViewController.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 13.06.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+#import "ViewWithInfoSectionViewController.h"
+
+@class OperationItemAction;
+@class OperationItemActionParameter;
+@class OperationItemActionParametersViewController;
+
+@protocol OperationItemActionParametersViewControllerDelegate <NSObject>
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController
+didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction;
+
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter;
+
+@end
+
+@interface OperationItemActionParametersViewController : ViewWithInfoSectionViewController<UITableViewDataSource, UITableViewDelegate> {
+    UIBarButtonItem *_cancelButton;
+    UIBarButtonItem *_doneButton;
+}
+
+@property (nonatomic, strong) UITableView *tableView;
+@property (nonatomic, weak) id<OperationItemActionParametersViewControllerDelegate> delegate;
+@property (nonatomic, strong) OperationItemAction *operationItemAction;
+@property (nonatomic, strong) NSMutableDictionary *sectionHeaders;
+@property (nonatomic, strong) NSMutableDictionary *sectionFooters;
+
++ (UITableViewCell *)tableView:(UITableView *)tableView cellForOperationItemActionParameter:(OperationItemActionParameter *) parameter andIndexPath:(NSIndexPath *)indexPath;
+
+- (id)initWithOperationItemAction:(OperationItemAction *)operationItemAction;
+
+@end

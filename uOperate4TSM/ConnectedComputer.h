@@ -1,0 +1,34 @@
+//
+//  ConnectedComputer.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 10.12.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+#import "OperationItem.h"
+
+@interface ConnectedComputer : OperationItem
+
+@property (nonatomic) YesNoType archiveDeleteAllowed;
+@property (nonatomic) NSDecimal bytesReceivedLastSession;
+@property (nonatomic) NSDecimal bytesSendLastSession;
+@property (nonatomic, copy) NSString *communicationMethodLastSession;
+@property (nonatomic) float communicationWaitLastSession;
+@property (nonatomic) CompressType compression;
+@property (nonatomic) float durationOfLastSession;
+@property (nonatomic, copy) NSString *hLAddress;
+@property (nonatomic) float idleWaitLastSession;
+@property (nonatomic) UInt8 invalidSignOnCount;
+@property (nonatomic, strong) NSDate *lastAccessDate;
+@property (nonatomic, copy) NSString *lLAddress;
+@property (nonatomic) YesNoType locked;
+@property (nonatomic) float mediaWaitLastSession;
+@property (nonatomic, copy) NSString *nodeName;
+@property (nonatomic, strong) NSDate *passwordSetDate;
+@property (nonatomic, copy) NSString *registeringAdmin;
+@property (nonatomic, strong) NSDate *registrationDate;
+@property (nonatomic, copy) NSString *url;
+
+@end

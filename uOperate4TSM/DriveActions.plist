@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>Identifier</key>
+		<integer>10201</integer>
+		<key>Name</key>
+		<string>SET DRIVE ONLINE</string>
+		<key>Title</key>
+		<string>set %d drive(s) online</string>
+	</dict>
+	<dict>
+		<key>Identifier</key>
+		<integer>10202</integer>
+		<key>Name</key>
+		<string>SET DRIVE OFFLINE</string>
+		<key>Title</key>
+		<string>set %d drive(s) offline</string>
+	</dict>
+	<dict>
+		<key>Identifier</key>
+		<real>10203</real>
+		<key>Name</key>
+		<string>DISMOUNT VOLUME</string>
+		<key>Title</key>
+		<string>dismount %d volume(s)</string>
+	</dict>
+</array>
+</plist>

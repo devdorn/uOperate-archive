@@ -1,0 +1,33 @@
+//
+//  BaseTsmSchedule.h
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 10.12.12.
+//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+#import "OperationItem.h"
+
+@interface BaseTsmSchedule : OperationItem
+
+@property (nonatomic, copy) NSString *changeAdmin;
+@property (nonatomic, strong) NSDate *changeTime;
+@property (nonatomic, copy) NSString *dayOfMonth;
+@property (nonatomic, copy) NSString *dayOfWeek;
+@property (nonatomic, copy) NSString *description;
+@property (nonatomic) NSInteger duration;
+@property (nonatomic, copy) NSString *durationUnits;
+@property (nonatomic, strong) NSDate *expiration;
+@property (nonatomic, copy) NSString *month;
+@property (nonatomic) NSInteger period;
+@property (nonatomic, copy) NSString *periodUnits;
+@property (nonatomic) UInt8 priority;
+@property (nonatomic, copy) NSString *profile;
+@property (nonatomic, copy) NSString *scheduleName;
+@property (nonatomic, copy) NSString *scheduleStyle;
+@property (nonatomic, strong) NSDate *startDate;
+@property (nonatomic, copy) NSString *weekOfMonth;
+
+@end
