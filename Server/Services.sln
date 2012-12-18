@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api.Mode
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api.Security", "uOperate.TSMServer.Api.Security\uOperate.TSMServer.Api.Security.csproj", "{781EDCA0-6226-4088-9036-775EA0280CF7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api.Core", "uOperate.TSMServer.Api.Core\uOperate.TSMServer.Api.Core.csproj", "{C5E320FB-4AF0-4FC6-840E-CD228F8EDA5D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -43,6 +45,10 @@ Global
 		{781EDCA0-6226-4088-9036-775EA0280CF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{781EDCA0-6226-4088-9036-775EA0280CF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{781EDCA0-6226-4088-9036-775EA0280CF7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C5E320FB-4AF0-4FC6-840E-CD228F8EDA5D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5E320FB-4AF0-4FC6-840E-CD228F8EDA5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5E320FB-4AF0-4FC6-840E-CD228F8EDA5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5E320FB-4AF0-4FC6-840E-CD228F8EDA5D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
