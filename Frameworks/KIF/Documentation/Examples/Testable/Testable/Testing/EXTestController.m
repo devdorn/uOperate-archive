@@ -16,11 +16,11 @@
 {
     // If your app is doing anything interesting with parameterized scenarios,
     // you'll want to override this method and add them manually.
-    [self addScenario:[KIFTestScenario scenarioToLogin]];
-    [self addScenario:[KIFTestScenario scenarioToSelectDifferentColors]];
+//    [self addScenario:[KIFTestScenario scenarioToLogin]];
+//    [self addScenario:[KIFTestScenario scenarioToSelectDifferentColors]];
     
     // If you're not, 
-//    [super initializeScenarios];
+    [super initializeScenarios];
 }
 
 @end

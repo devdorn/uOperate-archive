@@ -7,7 +7,13 @@
 //
 
 #import "TestController.h"
+#import "KIFTestScenario+Additions.h"
 
 @implementation TestController
+
+
+- (void)initializeScenarios {
+    [self addScenario:[KIFTestScenario scenarioToSwitchToDemoData]];
+}
 
 @end
