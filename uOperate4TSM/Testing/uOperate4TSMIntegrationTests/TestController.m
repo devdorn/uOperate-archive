@@ -11,9 +11,9 @@
 
 @implementation TestController
 
-
 - (void)initializeScenarios {
-    [self addScenario:[KIFTestScenario scenarioToSwitchToDemoData]];
+    [self addScenario:[KIFTestScenario scenarioToReset]];
+    [self addScenario:[KIFTestScenario scenarioToTestSettingsPopUp]];
 }
 
 @end

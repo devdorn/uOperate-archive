@@ -11,6 +11,7 @@
 
 @interface KIFTestStep (Additions)
 
-+ (id)stepToReset;
++ (NSArray *)stepsToReset;
++ (NSArray *)stepsToEnsureServerList;
 
 @end

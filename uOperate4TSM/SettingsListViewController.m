@@ -40,7 +40,7 @@
     self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
                                                                     target:self
                                                                     action:@selector(done:)];
-    self.doneButton.accessibilityLabel = @"done settings";
+    self.doneButton.accessibilityLabel = @"Done settings";
     
     [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
                                          animated:YES];
@@ -159,15 +159,18 @@
                 textField.text = (self.baseUrl) ?: @"";
                 textField.keyboardType = UIKeyboardTypeURL;
                 textField.autocorrectionType = UITextAutocorrectionTypeNo;
+                textField.accessibilityLabel = formFieldCell.label.text;
                 
                 cell = formFieldCell;
                 break;
             }
             case 1:{
                 cell = [[BaseCell alloc] init];
+                cell.textLabel.text = @"Use Demo Data";
+
                 self.demoDataSwitch.center = cell.center;
                 self.demoDataSwitch.right = cell.right;
-                cell.textLabel.text = @"Use Demo Data";
+                self.demoDataSwitch.accessibilityLabel = cell.textLabel.text;
                 [cell.contentView addSubview:self.demoDataSwitch];
                 break;
             }

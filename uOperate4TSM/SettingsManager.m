@@ -40,7 +40,7 @@
 
 - (NSString *)baseServerUrl {
     // dev @"http://vm-w8/api/"
-    // stg @"http://uoperate-web-01.cloudapp.net/api/"
+    // stg @"http://web-01.intern.urwtec.de/api/"
     NSString *baseUrl = [[SettingsStoreUserDefaults sharedStore] objectForKey:kBaseServerUrl];
 //   XLog(@"BaseUrl : %@", baseUrl);
    return baseUrl;

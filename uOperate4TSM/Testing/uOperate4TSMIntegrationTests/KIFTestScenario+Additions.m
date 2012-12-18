@@ -12,16 +12,22 @@
 
 @implementation KIFTestScenario (Additions)
 
-+ (id)scenarioToSwitchToDemoData{
-    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:@"Switch to Demo data."];
-    [scenario addStep:[KIFTestStep stepToReset]];
++ (id)scenarioToReset {
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:@"Reset"];
+    [scenario addStepsFromArray:[KIFTestStep stepsToReset]];
+    return scenario;
+}
 
-//    [scenario addStep:[KIFTestStep stepToEnterText:@"user@example.com" intoViewWithAccessibilityLabel:@"Login User Name"]];
-//    [scenario addStep:[KIFTestStep stepToEnterText:@"thisismypassword" intoViewWithAccessibilityLabel:@"Login Password"]];
-//    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Log In"]];
-//    
-//    // Verify that the login succeeded
-//    [scenario addStep:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:@"Welcome"]];
++ (id)scenarioToTestSettingsPopUp{
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:@"Test Settings"];
+    
+    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Settings" traits:UIAccessibilityTraitButton]];
+    [scenario addStep:[KIFTestStep stepToSetOn:YES forSwitchWithAccessibilityLabel:@"Use Demo Data"]];
+    [scenario addStep:[KIFTestStep stepToSetOn:NO forSwitchWithAccessibilityLabel:@"Use Demo Data"]];
+    [scenario addStep:[KIFTestStep stepToSetOn:YES forSwitchWithAccessibilityLabel:@"Use Demo Data"]];
+    [scenario addStep:[KIFTestStep stepToEnterText:@"http://www.urwtec.de" intoViewWithAccessibilityLabel:@"BaseUrl"]];
+    
+    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Done settings" traits:UIAccessibilityTraitButton]];
     
     return scenario;
 }

@@ -11,6 +11,7 @@
 
 @interface KIFTestScenario (Additions)
 
-+ (id)scenarioToSwitchToDemoData;
++ (id)scenarioToReset;
++ (id)scenarioToTestSettingsPopUp;
 
 @end
