@@ -7,7 +7,7 @@
 //
 
 #import "TestController.h"
-#import "KIFTestScenario+Additions.h"
+#import "KIFTestScenario+Common.h"
 
 @implementation TestController
 

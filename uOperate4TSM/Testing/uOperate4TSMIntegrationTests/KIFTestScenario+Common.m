@@ -6,11 +6,11 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "KIFTestScenario+Additions.h"
+#import "KIFTestScenario+Common.h"
 #import "KIFTestStep.h"
-#import "KIFTestStep+Additions.h"
+#import "KIFTestStep+Common.h"
 
-@implementation KIFTestScenario (Additions)
+@implementation KIFTestScenario (Common)
 
 + (id)scenarioToReset {
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:@"Reset"];

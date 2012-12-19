@@ -6,10 +6,10 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "KIFTestStep+Additions.h"
+#import "KIFTestStep+Common.h"
 #import "SettingsManager.h"
 
-@implementation KIFTestStep (Additions)
+@implementation KIFTestStep (Common)
 
 + (NSArray *)stepsToReset {
      NSMutableArray *steps = [NSMutableArray array];

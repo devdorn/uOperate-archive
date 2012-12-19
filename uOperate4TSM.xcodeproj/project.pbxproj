@@ -664,8 +664,8 @@
 		01BD9C401628144000E87B04 /* btn_selected@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01BD9C3F1628143700E87B04 /* btn_selected@2x.png */; };
 		01BD9C441628151300E87B04 /* btn_disabled@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01BD9C43162814E000E87B04 /* btn_disabled@2x.png */; };
 		01BE59C615AABF3300B20B9A /* LabelLibVolumeSearchViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01BE59C415AABF2C00B20B9A /* LabelLibVolumeSearchViewController.m */; };
-		01C3B82A1680C9CD007298CF /* KIFTestScenario+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3B8291680C9CD007298CF /* KIFTestScenario+Additions.m */; };
-		01C3B82D1680C9F1007298CF /* KIFTestStep+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3B82C1680C9F1007298CF /* KIFTestStep+Additions.m */; };
+		01C3B82A1680C9CD007298CF /* KIFTestScenario+Common.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3B8291680C9CD007298CF /* KIFTestScenario+Common.m */; };
+		01C3B82D1680C9F1007298CF /* KIFTestStep+Common.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3B82C1680C9F1007298CF /* KIFTestStep+Common.m */; };
 		01C3CA6C15790BA200100222 /* SortView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA6B15790BA200100222 /* SortView.m */; };
 		01C3CA7715790CB700100222 /* UIColor+Hex.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7015790CB700100222 /* UIColor+Hex.m */; };
 		01C3CA7815790CB700100222 /* UIView+InnerShadow.m in Sources */ = {isa = PBXBuildFile; fileRef = 01C3CA7215790CB700100222 /* UIView+InnerShadow.m */; };
@@ -1207,10 +1207,10 @@
 		01BE59C415AABF2C00B20B9A /* LabelLibVolumeSearchViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LabelLibVolumeSearchViewController.m; sourceTree = "<group>"; };
 		01BE59CC15AACCF100B20B9A /* LabelLibVolumeSearchViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LabelLibVolumeSearchViewController.h; sourceTree = "<group>"; };
 		01BF8C6215D27C61003527BC /* CustomActionPopUpController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CustomActionPopUpController.h; sourceTree = "<group>"; };
-		01C3B8251680C8C5007298CF /* KIFTestScenario+Additions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestScenario+Additions.h"; sourceTree = "<group>"; };
-		01C3B8291680C9CD007298CF /* KIFTestScenario+Additions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestScenario+Additions.m"; sourceTree = "<group>"; };
-		01C3B82B1680C9F1007298CF /* KIFTestStep+Additions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestStep+Additions.h"; sourceTree = "<group>"; };
-		01C3B82C1680C9F1007298CF /* KIFTestStep+Additions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestStep+Additions.m"; sourceTree = "<group>"; };
+		01C3B8251680C8C5007298CF /* KIFTestScenario+Common.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestScenario+Common.h"; sourceTree = "<group>"; };
+		01C3B8291680C9CD007298CF /* KIFTestScenario+Common.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestScenario+Common.m"; sourceTree = "<group>"; };
+		01C3B82B1680C9F1007298CF /* KIFTestStep+Common.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestStep+Common.h"; sourceTree = "<group>"; };
+		01C3B82C1680C9F1007298CF /* KIFTestStep+Common.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestStep+Common.m"; sourceTree = "<group>"; };
 		01C3CA6A15790BA200100222 /* SortView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SortView.h; sourceTree = "<group>"; };
 		01C3CA6B15790BA200100222 /* SortView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SortView.m; sourceTree = "<group>"; };
 		01C3CA6F15790CB700100222 /* UIColor+Hex.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+Hex.h"; sourceTree = "<group>"; };
@@ -1870,10 +1870,10 @@
 				01B46C0F167B3B3D00BA09C9 /* uOperate4TSMIntegrationTests-Info.plist */,
 				01B46BF0167B365800BA09C9 /* TestController.h */,
 				01B46BF1167B365800BA09C9 /* TestController.m */,
-				01C3B8251680C8C5007298CF /* KIFTestScenario+Additions.h */,
-				01C3B8291680C9CD007298CF /* KIFTestScenario+Additions.m */,
-				01C3B82B1680C9F1007298CF /* KIFTestStep+Additions.h */,
-				01C3B82C1680C9F1007298CF /* KIFTestStep+Additions.m */,
+				01C3B8251680C8C5007298CF /* KIFTestScenario+Common.h */,
+				01C3B8291680C9CD007298CF /* KIFTestScenario+Common.m */,
+				01C3B82B1680C9F1007298CF /* KIFTestStep+Common.h */,
+				01C3B82C1680C9F1007298CF /* KIFTestStep+Common.m */,
 			);
 			name = uOperate4TSMIntegrationTests;
 			path = Testing/uOperate4TSMIntegrationTests;
@@ -3018,8 +3018,8 @@
 				01B46AE9167A43DD00BA09C9 /* TsmAdministrator.m in Sources */,
 				01B46AEA167A43DD00BA09C9 /* TsmSession.m in Sources */,
 				01B46BF2167B365800BA09C9 /* TestController.m in Sources */,
-				01C3B82A1680C9CD007298CF /* KIFTestScenario+Additions.m in Sources */,
-				01C3B82D1680C9F1007298CF /* KIFTestStep+Additions.m in Sources */,
+				01C3B82A1680C9CD007298CF /* KIFTestScenario+Common.m in Sources */,
+				01C3B82D1680C9F1007298CF /* KIFTestStep+Common.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

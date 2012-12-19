@@ -1,5 +1,5 @@
 //
-//  NSObject+KIFTestScenario_Addition.h
+//  KIFTestStep+Additions.h
 //  uOperate4TSM
 //
 //  Created by Bernhard Dorn on 18.12.12.
@@ -7,11 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "KIFTestScenario.h"
+#import "KIFTestStep.h"
 
-@interface KIFTestScenario (Additions)
+@interface KIFTestStep (Common)
 
-+ (id)scenarioToReset;
-+ (id)scenarioToTestSettingsPopUp;
++ (NSArray *)stepsToReset;
++ (NSArray *)stepsToEnsureServerList;
 
 @end
