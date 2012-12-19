@@ -38,6 +38,7 @@
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Server_1"]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Server_2"]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Done adding server" traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"TSM Instances"]];
         
     return steps;
 }

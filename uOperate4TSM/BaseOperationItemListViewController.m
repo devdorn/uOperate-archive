@@ -160,6 +160,7 @@
     self.lastRefreshDate = [NSDate date];
     NSString *lastRefreshText = [NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.lastRefreshLabel.text"], self.formattedLastRefreshDate];
     _lastRefreshLabel.text = lastRefreshText;
+    _lastRefreshLabel.accessibilityValue = self.formattedLastRefreshDate;
 }
 
 - (void)enableAllButtons:(BOOL)enable {
@@ -873,7 +874,7 @@
                                                                   _headerView.frame.origin.y + 3.0,
                                                                   _headerView.frame.size.width - 10.0f,
                                                                   10.0f)];
-    
+    _lastRefreshLabel.accessibilityLabel = @"Last refresh";
     _lastRefreshLabel.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
     _lastRefreshLabel.backgroundColor = [UIColor clearColor];
     _lastRefreshLabel.textAlignment = UITextAlignmentRight;

@@ -8,12 +8,14 @@
 
 #import "TestController.h"
 #import "KIFTestScenario+Common.h"
+#import "KIFTestScenario+Library.h"
 
 @implementation TestController
 
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
     [self addScenario:[KIFTestScenario scenarioToTestSettingsPopUp]];
+    [self addScenario:[KIFTestScenario libraryScenarioToShowList]];
 }
 
 @end
