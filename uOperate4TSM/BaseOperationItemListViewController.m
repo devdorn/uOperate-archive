@@ -94,7 +94,7 @@
     // action Button
     self.actionButton = [[UTThemeManager sharedTheme]actionBarButtonWithTarget:self action:@selector(chooseAction:event:)];
 
-    self.actionButton.accessibilityLabel = @"action";
+    self.actionButton.accessibilityLabel = @"Action";
     
     [self enableActionButton:NO];
     

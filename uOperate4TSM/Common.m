@@ -498,6 +498,20 @@
     return radians * 180 / M_PI;
 }
 
++ (NSString *)accessibilityValueForObject:(id)object staticValue:(NSString *)staticValue {
+    // we only want to inspect the object for testing!
+#if RUN_KIF_TESTS
+    return [object toString];
+#else
+    // if we have a static value set, use it
+    if (staticValue.length) {
+        return staticValue;
+    }
+    return @"";
+#endif
+    
+}
+
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
                         CGColorRef  endColor) {
     CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();

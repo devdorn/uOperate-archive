@@ -29,7 +29,6 @@
 - (void)moveObjectFromIndex:(NSUInteger)from toIndex:(NSUInteger)to;
 @end
 
-
 typedef void (^DismissBlock)(int buttonIndex);
 typedef void (^CancelBlock)();
 
@@ -49,3 +48,8 @@ typedef void (^CancelBlock)();
 @interface UIView (FindFirstResponder)
 - (UIView *)findFirstResponder;
 @end
+
+@interface NSObject (ToString)
+- (NSString *)toString;
+@end
+

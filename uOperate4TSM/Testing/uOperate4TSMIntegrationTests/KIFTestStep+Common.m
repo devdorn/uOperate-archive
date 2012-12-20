@@ -68,4 +68,35 @@
     return steps;
 }
 
++ (NSArray *)stepsToOpenActionSheet {
+    NSMutableArray *steps = [NSMutableArray array];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Action"]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Choose Action"]];
+    return steps;
+}
+
++ (NSArray *)stepsToOpenActionPropertiesForAction:(NSString *)actionName {
+    NSMutableArray *steps = [NSMutableArray array];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:actionName traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:actionName traits:UIAccessibilityTraitStaticText]];
+    return steps;
+}
+
++ (NSArray *)stepsToEnsureListForOperationItemMenue:(NSString *)menueName withServer:(NSString *)serverId {
+    NSMutableArray *steps = [NSMutableArray array];
+    
+    // choose server 2
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:serverId]];
+    
+    // choose Operational Panel
+    [steps addObjectsFromArray:[KIFTestStep stepsToEnsureOperationalPanel]];
+    
+    // choose Menu Libraries
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:menueName]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:menueName]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Action" traits:UIAccessibilityTraitButton]];
+    return steps;
+}
+
+
 @end

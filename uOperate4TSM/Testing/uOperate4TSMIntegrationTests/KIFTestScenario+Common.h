@@ -13,5 +13,7 @@
 
 + (id)scenarioToReset;
 + (id)scenarioToTestSettingsPopUp;
++ (id)scenarioToShowPropertiesForAction:(NSString *)actionName withServer:(NSString *)serverId;
++ (id)scenarioToShowOperationItemList:(NSString *)menuName withServer:(NSString *)serverId;
 
 @end

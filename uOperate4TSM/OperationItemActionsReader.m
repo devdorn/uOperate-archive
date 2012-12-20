@@ -173,7 +173,7 @@
 - (NSArray *)operationItemActionsForOperationItemType:(OperationItemType)type {
     NSMutableArray *actions = [[NSMutableArray alloc] init];
     
-    NSArray *plistContent = [self plistContentForOperationItemType:type];
+    NSArray *plistContent = [OperationItemActionsReader plistContentForOperationItemType:type];
     
     for (NSDictionary *actionDict in plistContent) {
         NSString *actionTitle = [Common localizedString:
@@ -376,7 +376,7 @@
     return result;
 }
 
-- (NSArray *)plistContentForOperationItemType:(OperationItemType)type {
++ (NSArray *)plistContentForOperationItemType:(OperationItemType)type {
     
     NSString *plistName;
     
@@ -399,6 +399,17 @@
     NSArray *content = [NSArray arrayWithContentsOfFile:plistPath];
     
     return content;
+}
+
++ (NSDictionary *)operationItemActionIdentifierForOperationItemType:(OperationItemType)type {
+    NSArray *plistContent = [OperationItemActionsReader plistContentForOperationItemType:type];
+    NSDictionary *identifer = [[NSMutableDictionary alloc]init];
+    
+    for (NSDictionary *actionDict in plistContent) {
+        [identifer setValue:[actionDict objectForKey:@"Identifier"] forKey:[actionDict objectForKey:@"Name"]];
+    }
+    
+    return identifer;
 }
 
 @end

@@ -55,6 +55,7 @@
     
     Drive *drive = [[self sourceItems] objectAtIndex:[indexPath row]];
     cell.accessibilityLabel = drive.title;
+    cell.accessibilityValue = [Common accessibilityValueForObject:drive staticValue:nil];
     
     UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:drive.isOnline];
     [[cell rightImageView] setImage:statusImage];

@@ -15,5 +15,8 @@
 + (NSArray *)stepsToEnsureServerList;
 + (NSArray *)stepsToEnsureOperationalPanel;
 + (NSArray *)stepsToTapDoneOnKeyboard;
++ (NSArray *)stepsToOpenActionSheet;
++ (NSArray *)stepsToOpenActionPropertiesForAction:(NSString *)actionName;
++ (NSArray *)stepsToEnsureListForOperationItemMenue:(NSString *)menueName withServer:(NSString *)serverId;
 
 @end

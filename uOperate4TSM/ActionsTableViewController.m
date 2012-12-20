@@ -22,7 +22,7 @@
     if (self) {
         _backupTitle = title;
         self.title = [Common localizedStringWithLocalisationPrefix:@"ActionsTableViewController.Loading"];
-
+        self.accessibilityLabel = @"Choose Action";
         self.currentServer = server;
         self.currentSelectedItems = currentSelectedItems;
         self.operationItemActionsForSelectedOperationItems = operationItemActionsForSelectedOperationItems;

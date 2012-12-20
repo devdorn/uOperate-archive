@@ -37,4 +37,20 @@
     return scenario;
 }
 
++ (id)scenarioToShowPropertiesForAction:(NSString *)actionName withServer:(NSString *)serverId {
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Show Properties for Action %@",actionName]];
+    
+    [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionSheet]];
+    [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
+    
+    return scenario;
+}
+
++ (id)scenarioToShowOperationItemList:(NSString *)menuName withServer:(NSString *)serverId {
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Show List for Menue %@", menuName]];
+    [scenario addStepsFromArray:[KIFTestStep stepsToEnsureListForOperationItemMenue:(NSString *)menuName withServer:(NSString *)serverId]];
+    return scenario;
+}
+
+
 @end

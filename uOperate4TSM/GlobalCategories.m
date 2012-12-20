@@ -195,3 +195,26 @@ static char CANCEL_IDENTIFER;
 
 @end
 
+#pragma mark - NSObject (ToString)
+@implementation  NSObject (ToString)
+
+- (NSString *)toString{
+//    NSStringFromClass([self class])
+    NSMutableString *result = [[NSMutableString alloc]init];
+    
+    unsigned ivarCount = 0;
+    objc_property_t *propertyList = class_copyPropertyList([self class], &ivarCount );
+    
+    for (unsigned i = 0; i < ivarCount; i++) {
+        NSString *varName = [NSString stringWithUTF8String: property_getName(propertyList[i])];
+        [result appendFormat: @"%@=%@", varName, [self valueForKey: varName]];
+        if (i < ivarCount -1) {
+            [result appendString:@","];
+        }
+    }
+    
+    free(propertyList);
+    return result;
+}
+
+@end

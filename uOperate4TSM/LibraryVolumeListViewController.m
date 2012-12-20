@@ -490,6 +490,7 @@
     
     LibraryVolume *libraryVolume = [[self sourceItems] objectAtIndex:[indexPath row]];
     cell.accessibilityLabel = libraryVolume.title;
+    cell.accessibilityValue = [Common accessibilityValueForObject:libraryVolume staticValue:nil];
     
     [[cell headlineLabel]setText:[libraryVolume volumeName]];
     

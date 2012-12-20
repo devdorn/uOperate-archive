@@ -8,17 +8,29 @@
 
 #import "KIFTestScenario+Library.h"
 #import "KIFTestStep+Library.h"
+#import "KIFTestStep+Common.h"
+#import "OperationItemActionsReader.h"
 
 @implementation KIFTestScenario (Library)
 
-+ (id)libraryScenarioToShowListWithServer:(NSString *)serverId {
-    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:@"Show Library List"];
-    [scenario addStepsFromArray:[KIFTestStep libraryStepsToEnsureLibraryListWithServer:serverId]];
-    return scenario;
-}
++ (id)libraryScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId andServer:(NSString *)serverId {
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test Properties for Action %@ and Item %@",actionName, itemId]];
 
-+ (id)libraryScenarioToShowList {
-    return [KIFTestScenario libraryScenarioToShowListWithServer:@"Server_2"];
+    // select item
+    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+    
+    // open action sheet
+    [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionSheet]];
+    
+    // opern properties window
+    [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
+    
+    // run differend tests
+    // and yes, switch in Obj-C sucks!
+    if ([actionName isEqualToString:@"audit library"]) {
+        [scenario addStepsFromArray:[KIFTestStep librayStepsForActionAuditlibrary]];
+    }
+    return scenario;
 }
 
 @end

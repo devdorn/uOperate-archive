@@ -11,19 +11,8 @@
 
 @implementation KIFTestStep (Library)
 
-+ (NSArray *)libraryStepsToEnsureLibraryListWithServer:(NSString *)serverId {
++ (NSArray *)librayStepsForActionAuditlibrary {
     NSMutableArray *steps = [NSMutableArray array];
-
-    // choose server 2
-    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:serverId]];
-    
-    // choose Operational Panel
-    [steps addObjectsFromArray:[KIFTestStep stepsToEnsureOperationalPanel]];
-
-    // choose Menu Libraries
-    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Libraries"]];
-    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Libraries"]];
-    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Back" traits:UIAccessibilityTraitButton]];
     
     return steps;
 }

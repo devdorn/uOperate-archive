@@ -10,6 +10,6 @@
 
 @interface KIFTestStep (Library)
 
-+ (NSArray *)libraryStepsToEnsureLibraryListWithServer:(NSString *)serverId;
++ (NSArray *)librayStepsForActionAuditlibrary;
 
 @end

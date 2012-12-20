@@ -190,6 +190,7 @@
     
     Library *library = [[self sourceItems] objectAtIndex:[indexPath row]];
     cell.accessibilityLabel = library.title;
+    cell.accessibilityValue = [Common accessibilityValueForObject:library staticValue:nil];
     
     [[cell headlineLabel]setText:[library libraryName]];
     [cell setHideProcessIndicatorButton:!library.hasRunningProcesses];

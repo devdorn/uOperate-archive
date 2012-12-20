@@ -25,10 +25,10 @@
 + (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
 
 + (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray;
++ (NSArray *)plistContentForOperationItemType:(OperationItemType)type;
++ (NSDictionary *)operationItemActionIdentifierForOperationItemType:(OperationItemType)type;
 
 - (id)initWithOperationItemType:(OperationItemType)type andOperationItems:(NSArray *)operationItems;
 - (NSArray *)operationItemActionsForSoftwareVersion:(NSString *)version;
-
-
 
 @end

@@ -49,6 +49,7 @@
 + (int)getPart:(int)part fromOperationIdentifier:(int)identifier;
 + (BOOL)isValidOperationIdentifier:(int)operationIdentifier forPart:(int)part
                  inIdentifiersList:(NSArray *)capabilityIdentifiers;
++ (NSString *)accessibilityValueForObject:(id)object staticValue:(NSString *)staticValue;
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
                         CGColorRef  endColor);
