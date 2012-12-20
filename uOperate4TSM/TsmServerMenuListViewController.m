@@ -134,7 +134,7 @@
                       style:UIBarButtonItemStylePlain
                       target:self
                       action:@selector(showAddServerDialog:)];
-    self.addButton.accessibilityLabel = @"add server";
+    self.addButton.accessibilityLabel = @"Add server";
     
     [[self navigationItem] setRightBarButtonItem:self.addButton];
 }

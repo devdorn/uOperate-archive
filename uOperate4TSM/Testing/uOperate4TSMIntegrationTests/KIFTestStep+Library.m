@@ -7,22 +7,23 @@
 //
 
 #import "KIFTestStep+Library.h"
+#import "KIFTestStep+Common.h"
 
 @implementation KIFTestStep (Library)
 
-
-+ (NSArray *)libraryStepsToEnsureLibraryList {
++ (NSArray *)libraryStepsToEnsureLibraryListWithServer:(NSString *)serverId {
     NSMutableArray *steps = [NSMutableArray array];
 
     // choose server 2
-    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Server_2"]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:serverId]];
+    
     // choose Operational Panel
-    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Operational Panel"]];
-    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Operational Panel" traits:UIAccessibilityTraitButton]];
+    [steps addObjectsFromArray:[KIFTestStep stepsToEnsureOperationalPanel]];
+
     // choose Menu Libraries
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Libraries"]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Libraries"]];
-    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Server_2 (Operational Panel)" traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Back" traits:UIAccessibilityTraitButton]];
     
     return steps;
 }

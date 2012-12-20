@@ -11,5 +11,6 @@
 @interface KIFTestScenario (Library)
 
 + (id)libraryScenarioToShowList;
++ (id)libraryScenarioToShowListWithServer:(NSString *)serverId;
 
 @end

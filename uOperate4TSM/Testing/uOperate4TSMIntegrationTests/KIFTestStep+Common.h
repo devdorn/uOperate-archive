@@ -13,5 +13,7 @@
 
 + (NSArray *)stepsToReset;
 + (NSArray *)stepsToEnsureServerList;
++ (NSArray *)stepsToEnsureOperationalPanel;
++ (NSArray *)stepsToTapDoneOnKeyboard;
 
 @end

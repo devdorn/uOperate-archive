@@ -43,4 +43,29 @@
     return steps;
 }
 
++ (NSArray *)stepsToEnsureOperationalPanel {
+    NSMutableArray *steps = [NSMutableArray array];
+    NSString *panelHeadline = @"Operational Panel";
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:panelHeadline]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:panelHeadline]];
+    return steps;
+}
+
++ (NSArray *)stepsToTapDoneOnKeyboard {
+    NSMutableArray *steps = [NSMutableArray array];
+
+    if (Common.isIPad) {
+        // Fake "done" Button horizontal iPad because it doesn't work in simulator :(
+        [steps addObject:[KIFTestStep stepToTapScreenAtPoint:CGPointMake(178, 866)]];
+    } else {
+        assert([[UITextInputMode currentInputMode].primaryLanguage hasPrefix:@"en"]);
+        
+        NSString *doneLabel = @"done";
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:doneLabel]];
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:doneLabel]];
+    }
+    
+    return steps;
+}
+
 @end

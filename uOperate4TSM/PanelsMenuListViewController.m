@@ -34,6 +34,7 @@
                        [Common localizedString:@"Status Panel"
                         withLocalisationPrefix:@"PanelsMenuListViewController"],
                        nil];
+        self.accessibilityLabel = @"Back";
     }
     return self;
 }

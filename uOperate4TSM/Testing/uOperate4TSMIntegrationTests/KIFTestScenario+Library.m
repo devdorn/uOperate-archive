@@ -11,13 +11,14 @@
 
 @implementation KIFTestScenario (Library)
 
++ (id)libraryScenarioToShowListWithServer:(NSString *)serverId {
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:@"Show Library List"];
+    [scenario addStepsFromArray:[KIFTestStep libraryStepsToEnsureLibraryListWithServer:serverId]];
+    return scenario;
+}
 
 + (id)libraryScenarioToShowList {
-    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:@"Show Library List"];
-    
-   [scenario addStepsFromArray:[KIFTestStep libraryStepsToEnsureLibraryList]];
-    
-    return scenario;
+    return [KIFTestScenario libraryScenarioToShowListWithServer:@"Server_2"];
 }
 
 @end
