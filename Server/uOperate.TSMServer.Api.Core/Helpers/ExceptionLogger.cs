@@ -18,7 +18,7 @@ namespace uOperate.TSMServer.Api.Core.Helpers {
     /// Protokollierung von Ausnahmen im Ereignisprotokoll des Betriebssystems.
     /// </summary>
     // -------------------------------------------------------------------------
-    internal class ExceptionLogger {
+    public class ExceptionLogger {
 
         #region Constructors
         /// <summary>
