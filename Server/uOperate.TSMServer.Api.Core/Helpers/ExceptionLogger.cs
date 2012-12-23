@@ -10,7 +10,7 @@
 using System.Text;
 using System.Diagnostics;
 
-namespace uOperate.TSMServer.Core.Helpers {
+namespace uOperate.TSMServer.Api.Core.Helpers {
 
     #region Class ExceptionLogger
     // -------------------------------------------------------------------------
