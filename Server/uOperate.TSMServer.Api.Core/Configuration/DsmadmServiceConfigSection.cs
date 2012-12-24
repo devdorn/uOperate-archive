@@ -54,7 +54,7 @@ namespace uOperate.TSMServer.Api.Core.Configuration {
       /// instance aufgeführt werden.
       /// </summary>
       [ConfigurationProperty( "registeredServers" )]
-      public InstanceElementCollection RegisteredProvider {
+      public InstanceElementCollection RegisteredServers {
          get {
             return ( (InstanceElementCollection)base[propRegisteredServers] );
          }
