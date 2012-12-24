@@ -42,6 +42,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
@@ -51,6 +52,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Configuration\DsmadmServiceConfigSection.cs" />
+    <Compile Include="Configuration\InstanceElement.cs" />
+    <Compile Include="Configuration\InstanceElementCollection.cs" />
+    <Compile Include="Configuration\InstanceRoles.cs" />
     <Compile Include="Dsm\DsmadmException.cs" />
     <Compile Include="Dsm\DsmadmOutputEventArgs.cs" />
     <Compile Include="Dsm\DsmadmProcessEndedEventArgs.cs" />
@@ -74,9 +79,7 @@
   <ItemGroup>
     <None Include="uOperate.TSMServer.Api.Core.snk" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Configuration\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
