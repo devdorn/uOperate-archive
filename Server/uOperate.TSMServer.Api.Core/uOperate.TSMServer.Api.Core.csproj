@@ -61,6 +61,7 @@
     <Compile Include="Dsm\DsmadmProcessEndedEventArgs.cs" />
     <Compile Include="Dsm\DsmCommandProcessor.cs" />
     <Compile Include="Dsm\DsmadmOutputSource.cs" />
+    <Compile Include="Dsm\DsmController.cs" />
     <Compile Include="Helpers\DPAPI.cs" />
     <Compile Include="Helpers\ExceptionLogger.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
