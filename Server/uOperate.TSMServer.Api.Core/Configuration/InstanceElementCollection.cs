@@ -14,110 +14,116 @@
 // $Revision: $
 // =============================================================================================
 using System;
+using System.Configuration;
+using System.ComponentModel;
+
 
 namespace uOperate.TSMServer.Api.Core.Configuration {
 
-   #region Klasse InstanceElementCollection
-   // ------------------------------------------------------------------------------------------
+   #region Class InstanceElementCollection
+   // -----------------------------------------------------------------------------------------
    /// <summary>
-   /// Kurzbeschreibung der Klasse.
+   /// Klasse zur Abbildung der Collection des Konfigurationselements implementedBy.
    /// </summary>
+   /// <seealso cref="System.Configuration.ConfigurationPropertyCollection"/>
    // ------------------------------------------------------------------------------------------
-   public class InstanceElementCollection {
+   [ConfigurationCollection( typeof( InstanceElement ), AddItemName = "instance",
+      CollectionType = ConfigurationElementCollectionType.BasicMap )]
+   public sealed class InstanceElementCollection: ConfigurationElementCollection {
 
-      #region Konstruktoren
+      #region Constructors
       // ---------------------------------------------------------------------------------------
       /// <summary>
       /// Standardkonstruktor.
       /// </summary>
-      public InstanceElementCollection() {
+      public InstanceElementCollection() 
+         : base() {
+      }
+
+      /// <summary>
+      /// Statischer Konstruktor der Klasse.
+      /// </summary>
+      static InstanceElementCollection() {
+         // Kollektion erzeugen
+         properties = new ConfigurationPropertyCollection();
       }
       // ---------------------------------------------------------------------------------------
       #endregion
 
 
-      #region Öffentliche und geschützte Konstanten
+      #region Public and protected properties
       // ---------------------------------------------------------------------------------------
+      /// <summary>
+      /// Properties.
+      /// </summary>
+      protected override ConfigurationPropertyCollection Properties {
+         get {
+            return ( properties );
+         }
+      }
+      /// <summary>
+      /// CollectionType.
+      /// </summary>
+      public override ConfigurationElementCollectionType CollectionType {
+         get {
+            return ( ConfigurationElementCollectionType.BasicMap );
+         }
+      }
+      /// <summary>
+      /// ElementName.
+      /// </summary>
+      protected override string ElementName {
+         get {
+            return ( "instance" );
+         }
+      }
+
+      /// <summary>
+      /// Indexer für Instance-Collection.
+      /// </summary>
+      /// <param name="index">
+      /// Index.
+      /// </param>
+      /// <returns>
+      /// InstanceElement aus Collection.
+      /// </returns>
+      public InstanceElement this[int index] {
+         get {
+            return ( (InstanceElement)base.BaseGet( index ) );
+         }
+         set {
+            if ( base.BaseGet( index ) != null ) {
+               base.BaseRemoveAt( index );
+            }
+            base.BaseAdd( index, value );
+         }
+      }
       // ---------------------------------------------------------------------------------------
       #endregion
 
 
-      #region Öffentliche und geschützte Aufzählungen
+      #region Public and protected methods
       // ---------------------------------------------------------------------------------------
+      /// <summary>
+      /// CreateNewElement.
+      /// </summary>
+      protected override ConfigurationElement CreateNewElement() {
+         return ( new InstanceElement() );
+      }
+
+      /// <summary>
+      /// GetElementKey.
+      /// </summary>
+      protected override object GetElementKey( ConfigurationElement element ) {
+         return ( ( element as InstanceElement ).InstanceId );
+      }
       // ---------------------------------------------------------------------------------------
       #endregion
 
 
-      #region Öffentliche und geschützte Felder
+      #region Private members (methods, properties, events, constructors, fields)
       // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Öffentliche und geschützte Eigenschaften
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Öffentliche und geschützte Methoden
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Öffentliche und geschützte Ereignisse
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Operatoren
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Schnittstellenimplementierungen
-      // ---------------------------------------------------------------------------------------
-      #region ICompareable
-      #endregion
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Konstanten
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Aufzählungen
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Felder
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Eigenschaften
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Methoden
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Ereignisse
-      // ---------------------------------------------------------------------------------------
+      private static ConfigurationPropertyCollection properties;
       // ---------------------------------------------------------------------------------------
       #endregion
    }

@@ -136,7 +136,6 @@ namespace uOperate.TSMServer.Api.Core.Configuration {
       public string Password {
          get {
             return ( Encoding.ASCII.GetString( dp.Decrypt( Convert.FromBase64String( (string)base[propPassword] ), null ) ) );
-
          }
       }
       // ---------------------------------------------------------------------------------------

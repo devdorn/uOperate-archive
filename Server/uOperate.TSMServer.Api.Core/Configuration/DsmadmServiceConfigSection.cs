@@ -14,110 +14,58 @@
 // $Revision: $
 // =============================================================================================
 using System;
+using System.Configuration;
+using System.ComponentModel;
 
 namespace uOperate.TSMServer.Api.Core.Configuration {
 
-   #region Klasse DsmadmServiceConfigSection
-   // ------------------------------------------------------------------------------------------
+   #region Class DsmadmServiceConfigSection
+   // -----------------------------------------------------------------------------------------
    /// <summary>
-   /// Kurzbeschreibung der Klasse.
+   /// Klasse zur Abbildung der Konfigurationssektion dsmadmService.
    /// </summary>
    // ------------------------------------------------------------------------------------------
-   public class DsmadmServiceConfigSection {
+   public sealed class DsmadmServiceConfigSection: ConfigurationSection {
 
-      #region Konstruktoren
+      #region Constructors
       // ---------------------------------------------------------------------------------------
       /// <summary>
       /// Standardkonstruktor.
       /// </summary>
-      public DsmadmServiceConfigSection() {
+      public DsmadmServiceConfigSection()
+         : base() {
+      }
+
+      /// <summary>
+      /// Statischer Konstruktor der Klasse.
+      /// </summary>
+      static DsmadmServiceConfigSection() {
+         // Eigenschaften erzeugen
+         propRegisteredServers = new ConfigurationProperty( "registeredServers", typeof( InstanceElementCollection ), null, ConfigurationPropertyOptions.IsRequired );
       }
       // ---------------------------------------------------------------------------------------
       #endregion
 
 
-      #region Öffentliche und geschützte Konstanten
+      #region Public and protected properties
       // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Öffentliche und geschützte Aufzählungen
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Öffentliche und geschützte Felder
-      // ---------------------------------------------------------------------------------------
+      /// <summary>
+      /// Alle TSM-Server müssen in der Sektion registeredServers mit Hilfe des Elementes 
+      /// instance aufgeführt werden.
+      /// </summary>
+      [ConfigurationProperty( "registeredServers" )]
+      public InstanceElementCollection RegisteredProvider {
+         get {
+            return ( (InstanceElementCollection)base[propRegisteredServers] );
+         }
+      }
       // ---------------------------------------------------------------------------------------
       #endregion
 
 
-      #region Öffentliche und geschützte Eigenschaften
+      #region Private members (methods, properties, events, constructors, fields)
       // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Öffentliche und geschützte Methoden
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Öffentliche und geschützte Ereignisse
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Operatoren
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Schnittstellenimplementierungen
-      // ---------------------------------------------------------------------------------------
-      #region ICompareable
-      #endregion
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Konstanten
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Aufzählungen
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Felder
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Eigenschaften
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Methoden
-      // ---------------------------------------------------------------------------------------
-      // ---------------------------------------------------------------------------------------
-      #endregion
-
-
-      #region Interne und private Ereignisse
-      // ---------------------------------------------------------------------------------------
+      private static ConfigurationProperty propRegisteredServers;
       // ---------------------------------------------------------------------------------------
       #endregion
    }
