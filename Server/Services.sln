@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api.Core
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api.Core.Cli.Guidgen", "uOperate.TSMServer.Api.Core.Cli.guidgen\uOperate.TSMServer.Api.Core.Cli.Guidgen.csproj", "{B7D8C400-93CD-42A9-86C2-585C24CCD98A}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CLI", "CLI", "{DCAF3132-90BA-4F6B-90FF-58B4BBA3291B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -70,5 +72,10 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{00A6886E-9DD6-46CE-BA88-E1BE1EBB3F0F} = {DCAF3132-90BA-4F6B-90FF-58B4BBA3291B}
+		{F0A8D75A-E385-40C0-BA0B-B27AE7171DF0} = {DCAF3132-90BA-4F6B-90FF-58B4BBA3291B}
+		{B7D8C400-93CD-42A9-86C2-585C24CCD98A} = {DCAF3132-90BA-4F6B-90FF-58B4BBA3291B}
 	EndGlobalSection
 EndGlobal
