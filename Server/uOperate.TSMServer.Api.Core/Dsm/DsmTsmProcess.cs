@@ -17,20 +17,20 @@ using System;
 
 namespace uOperate.TSMServer.Api.Core.Dsm {
 
-   #region Class DsmController
+   #region Class DsmTsmProcess
    // ------------------------------------------------------------------------------------------
    /// <summary>
-   /// Singleton-Implementierung zur Kontrolle der dsmadmc-Prozesse.
+   /// Bereitstellung von Informationen zu den aktuellen Prozessen einer TSM Server Instanz.
    /// </summary>
    // ------------------------------------------------------------------------------------------
-   public sealed class DsmController {
+   public class DsmTsmProcess {
 
       #region Constructors
       // ---------------------------------------------------------------------------------------
       /// <summary>
-      /// Standardkonstruktor (nicht sichtbar).
+      /// Standard constructor.
       /// </summary>
-      private DsmController() {
+      public DsmTsmProcess() {
       }
       // ---------------------------------------------------------------------------------------
       #endregion
@@ -56,21 +56,6 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
 
       #region Public and protected properties
       // ---------------------------------------------------------------------------------------
-      /// <summary>
-      /// Singleton-Instanz.
-      /// </summary>
-      public static DsmController Instance {
-         get {
-            if ( instance == null ) {
-               lock ( syncRoot ) {
-                  if ( instance == null ) {
-                     instance = new DsmController();
-                  }
-               }
-            }
-            return ( instance );
-         }
-      }
       // ---------------------------------------------------------------------------------------
       #endregion
 
@@ -115,8 +100,6 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
 
       #region Internal and private fields
       // ---------------------------------------------------------------------------------------
-      private static volatile DsmController instance;
-      private static object syncRoot = new Object();
       // ---------------------------------------------------------------------------------------
       #endregion
 

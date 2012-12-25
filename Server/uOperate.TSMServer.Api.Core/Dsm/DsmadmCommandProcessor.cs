@@ -41,6 +41,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// </param>
       public DsmadmCommandProcessor( bool isConsole ) {
          // Initialisierung der privaten Felder
+         this.p = null;
          this.isConsole = isConsole;
          this.isRunning = false;
          this.userId = string.Empty;
@@ -65,6 +66,15 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
 
 
       #region Public and protected properties
+      /// <summary>
+      /// Prozess-Objekt des zu startenden Prozesses dsmadmc.
+      /// </summary>
+      public Process DsmadmcProcess {
+         get {
+            return ( this.p );
+         }
+      }
+
       /// <summary>
       /// Zeigt an, dsmadmc im Konsolenmode betrieben wird (siehe dazu: 
       /// Tivoli Storage Mananager 5.5, Administrator’s Reference, Entering 
@@ -264,6 +274,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          }
          this.p.Kill();
          this.isRunning = false;
+         this.p = null;
       }
 
       /// <summary>

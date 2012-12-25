@@ -61,7 +61,11 @@
     <Compile Include="Dsm\DsmadmProcessEndedEventArgs.cs" />
     <Compile Include="Dsm\DsmadmCommandProcessor.cs" />
     <Compile Include="Dsm\DsmadmOutputSource.cs" />
-    <Compile Include="Dsm\DsmController.cs" />
+    <Compile Include="Dsm\DsmTsmBase.cs" />
+    <Compile Include="Dsm\DsmTsmController.cs" />
+    <Compile Include="Dsm\DsmTsmProcess.cs" />
+    <Compile Include="Dsm\DsmTsmServer.cs" />
+    <Compile Include="Dsm\DsmTsmSession.cs" />
     <Compile Include="Helpers\DPAPI.cs" />
     <Compile Include="Helpers\ExceptionLogger.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
