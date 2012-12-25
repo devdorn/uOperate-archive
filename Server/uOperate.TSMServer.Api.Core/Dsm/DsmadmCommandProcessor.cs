@@ -14,20 +14,20 @@ using Microsoft.Win32;
 
 namespace uOperate.TSMServer.Api.Core.Dsm {
 
-   #region Class DsmCommandProcessor
+   #region Class DsmadmCommandProcessor
    // -------------------------------------------------------------------------
    /// <summary>
    /// Klasse, die die Schnittstelle zu dem administrativen Client dsmadmc des 
    /// Tivoli Storage Managers bereitstellt.
    /// </summary>
    // -------------------------------------------------------------------------
-   public class DsmCommandProcessor {
+   public class DsmadmCommandProcessor {
 
       #region Constructors
       /// <summary>
       /// Standardkonstruktor.
       /// </summary>
-      public DsmCommandProcessor()
+      public DsmadmCommandProcessor()
          : this( false ) {
       }
 
@@ -39,7 +39,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// (siehe dazu: Tivoli Storage Mananager 5.5, Administrator’s 
       /// Reference, Entering Administrative Commands).
       /// </param>
-      public DsmCommandProcessor( bool isConsole ) {
+      public DsmadmCommandProcessor( bool isConsole ) {
          // Initialisierung der privaten Felder
          this.isConsole = isConsole;
          this.isRunning = false;

@@ -59,7 +59,7 @@
     <Compile Include="Dsm\DsmadmException.cs" />
     <Compile Include="Dsm\DsmadmOutputEventArgs.cs" />
     <Compile Include="Dsm\DsmadmProcessEndedEventArgs.cs" />
-    <Compile Include="Dsm\DsmCommandProcessor.cs" />
+    <Compile Include="Dsm\DsmadmCommandProcessor.cs" />
     <Compile Include="Dsm\DsmadmOutputSource.cs" />
     <Compile Include="Dsm\DsmController.cs" />
     <Compile Include="Helpers\DPAPI.cs" />
@@ -75,6 +75,7 @@
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
