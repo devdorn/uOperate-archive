@@ -23,7 +23,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
    /// Bereitstellung von Informationen zu den aktuellen Prozessen einer TSM Server Instanz.
    /// </summary>
    // ------------------------------------------------------------------------------------------
-   public class DsmTsmProcess {
+   public class DsmTsmProcess: DsmTsmBase {
 
       #region Constructors
       // ---------------------------------------------------------------------------------------
