@@ -119,54 +119,54 @@
   </resheader>
   <data name="DsmadmcOptionConsoleMode" xml:space="preserve">
     <value>-con</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionId" xml:space="preserve">
     <value>-id={0}</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionPassword" xml:space="preserve">
     <value>-pa={0}</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionServerAddress" xml:space="preserve">
     <value>-se={0}</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionTcpPort" xml:space="preserve">
     <value>-tcpp={0}</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionTcpServerAddress" xml:space="preserve">
     <value>-tcps={0}</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="FmtTsmAdminClientFileName" xml:space="preserve">
     <value>"{0}\dsmadmc.exe"</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="MsgMissingTsmClient" xml:space="preserve">
     <value>It seems that the Tivoli Storage Manager Administrative Client Software (Part of the Tivoli Storage Manager Backup-Archive Client Software) is not intalled on this system.</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="MsgProcessAlreadyRunning" xml:space="preserve">
     <value>The dsmadmc process is already running.</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="MsgProcessNotRunning" xml:space="preserve">
     <value>The dsmadmc process is not running.</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="MsgRunningProcessSetPropertyFailed" xml:space="preserve">
     <value>The dsmadmc process is already running. Cannot set property '{0}' because of its usage as command line option of the already running process.</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="RegKeyTsmAdminClient" xml:space="preserve">
     <value>SOFTWARE\IBM\ADSM\CurrentVersion\AdminClient</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="RegValueTsmAdminClientPath" xml:space="preserve">
     <value>Path</value>
-    <comment>DsmCommandProcessor</comment>
+    <comment>DsmadmCommandProcessor</comment>
   </data>
 </root>

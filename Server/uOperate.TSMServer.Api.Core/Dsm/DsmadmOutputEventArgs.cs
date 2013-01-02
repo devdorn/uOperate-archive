@@ -15,7 +15,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
    // -------------------------------------------------------------------------
    /// <summary>
    /// Von EventArgs abgeleitete Klasse für Ereignisbehandlungsroutinen, die in 
-   /// der Klasse DsmCommandProcessor die Ausgabe des administrativen Clients 
+   /// der Klasse DsmadmCommandProcessor die Ausgabe des administrativen Clients 
    /// dsmadmc des Tivoli Storage Managers aufnimmt.
    /// </summary>
    // -------------------------------------------------------------------------

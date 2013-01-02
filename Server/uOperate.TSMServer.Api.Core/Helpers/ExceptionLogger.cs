@@ -10,7 +10,7 @@
 using System.Text;
 using System.Diagnostics;
 
-namespace uOperate.TSMServer.Core.Helpers {
+namespace uOperate.TSMServer.Api.Core.Helpers {
 
     #region Class ExceptionLogger
     // -------------------------------------------------------------------------
@@ -18,7 +18,7 @@ namespace uOperate.TSMServer.Core.Helpers {
     /// Protokollierung von Ausnahmen im Ereignisprotokoll des Betriebssystems.
     /// </summary>
     // -------------------------------------------------------------------------
-    internal class ExceptionLogger {
+    public class ExceptionLogger {
 
         #region Constructors
         /// <summary>

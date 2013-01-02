@@ -42,6 +42,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
@@ -51,11 +52,20 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Configuration\DsmadmServiceConfigSection.cs" />
+    <Compile Include="Configuration\InstanceElement.cs" />
+    <Compile Include="Configuration\InstanceElementCollection.cs" />
+    <Compile Include="Configuration\InstanceRoles.cs" />
     <Compile Include="Dsm\DsmadmException.cs" />
     <Compile Include="Dsm\DsmadmOutputEventArgs.cs" />
     <Compile Include="Dsm\DsmadmProcessEndedEventArgs.cs" />
-    <Compile Include="Dsm\DsmCommandProcessor.cs" />
+    <Compile Include="Dsm\DsmadmCommandProcessor.cs" />
     <Compile Include="Dsm\DsmadmOutputSource.cs" />
+    <Compile Include="Dsm\DsmTsmBase.cs" />
+    <Compile Include="Dsm\DsmTsmController.cs" />
+    <Compile Include="Dsm\DsmTsmProcess.cs" />
+    <Compile Include="Dsm\DsmTsmServer.cs" />
+    <Compile Include="Dsm\DsmTsmSession.cs" />
     <Compile Include="Helpers\DPAPI.cs" />
     <Compile Include="Helpers\ExceptionLogger.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -69,11 +79,13 @@
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <None Include="uOperate.TSMServer.Api.Core.snk" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

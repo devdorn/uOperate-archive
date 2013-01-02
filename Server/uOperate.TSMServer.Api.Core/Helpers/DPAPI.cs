@@ -10,7 +10,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace uOperate.TSMServer.Core.Helpers {
+namespace uOperate.TSMServer.Api.Core.Helpers {
 
    #region Class DPAPIWrapper
    // -------------------------------------------------------------------------
@@ -19,7 +19,7 @@ namespace uOperate.TSMServer.Core.Helpers {
    /// DPAPIs (CryptoAPI).
    /// </summary>
    // -------------------------------------------------------------------------
-   internal sealed class DPAPIWrapper {
+   public sealed class DPAPIWrapper {
 
       #region Public enums
       /// <summary>

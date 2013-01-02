@@ -15,7 +15,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyDescription( "Core Library - Command processor" )]
 [assembly: AssemblyConfiguration( "" )]
 [assembly: AssemblyCompany( "UrwTec IT-Beratung und IT-Dienstleistungen GmbH" )]
-[assembly: AssemblyProduct( "" )]
+[assembly: AssemblyProduct( "uOperate.TSMServer.Api.Core" )]
 [assembly: AssemblyCopyright( "© Copyright 2012. UrwTec GmbH" )]
 [assembly: AssemblyTrademark( "" )]
 [assembly: AssemblyCulture( "" )]
