@@ -19,4 +19,7 @@
 + (NSArray *)stepsToOpenActionPropertiesForAction:(NSString *)actionName;
 + (NSArray *)stepsToEnsureListForOperationItemMenue:(NSString *)menueName withServer:(NSString *)serverId;
 
++ (id)stepToTestNotNilAndNotEmpty:(id)value;
++ (id)descriptionStepWithText:(NSString *)description;
+
 @end

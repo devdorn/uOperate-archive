@@ -98,5 +98,21 @@
     return steps;
 }
 
++ (id)stepToTestNotNilAndNotEmpty:(id)value {
+    return [self stepWithDescription:@"Verify value is not nil and not empty." executionBlock:^(KIFTestStep *step, NSError **error) {
+        if (value != nil
+            && ([value respondsToSelector:@selector(length)] && [value length] > 0)
+            && ([value respondsToSelector:@selector(count)] && [value count] > 0) ){
+            return KIFTestStepResultSuccess;
+        }
+        KIFTestCondition(NO, error, @"Test failed. Value is nil or empty.");
+    }];
+}
+
++ (id)descriptionStepWithText:(NSString *)description {
+    KIFTestStep *descriptionStep = [KIFTestStep stepThatSucceeds];
+    descriptionStep.description = [NSString stringWithFormat:@"DESCRIPTION STEP: %@", description];
+    return descriptionStep;
+}
 
 @end
