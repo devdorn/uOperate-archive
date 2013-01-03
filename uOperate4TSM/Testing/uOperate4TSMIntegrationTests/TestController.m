@@ -16,9 +16,8 @@
 
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
-//    [self initalizeSettingsTests];
+    [self initalizeSettingsTests];
     [self initalizeLibraryTests];
-    
 }
 
 - (void)initalizeLibraryTests {
@@ -27,21 +26,21 @@
     
     /* Test actions */
     
-//    // select library menu
-//    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
-//
-//    // check for actions on current library
-//    [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:selectedLibrary]];
-//    
-//    // test for action on library with type Manual
-//    [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:@"Library Name_160"]];
-//
-//    // select library menu
-//    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
-//    
-//    // test actions
-//    [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"audit library"
-//                                                              withOperationItem:selectedLibrary]];
+    // select library menu
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+
+    // check for actions on current library
+    [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:selectedLibrary]];
+    
+    // test for action on library with type Manual
+    [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:@"Library Name_160"]];
+
+    // select library menu
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    
+    // test actions
+    [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"audit library"
+                                                              withOperationItem:selectedLibrary]];
 
     /* Test sort */
     
