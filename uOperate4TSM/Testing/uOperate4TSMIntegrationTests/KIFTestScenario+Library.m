@@ -63,6 +63,14 @@
             [actionSteps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:libVolActionName traits:UIAccessibilityTraitStaticText]];
             
             [scenario addStepsFromArray:actionSteps];
+            
+            // close action sheet
+            [scenario addStepsFromArray:[KIFTestStep stepsToCloseActionSheet]];
+            
+            // de-select item
+            [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+
+            
             return KIFTestStepResultSuccess;
         } else {
             return KIFTestStepResultFailure;
@@ -77,7 +85,7 @@
 
 + (id)libraryScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId andServer:(NSString *)serverId {
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test Properties for Action %@ and Item %@",actionName, itemId]];
-
+    
     // select item
     [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
     
@@ -91,7 +99,13 @@
     // and yes, switch in Obj-C sucks!
     if ([actionName isEqualToString:@"audit library"]) {
         [scenario addStepsFromArray:[KIFTestStep librayStepsForActionAuditlibrary]];
+        [scenario addStep:[KIFTestStep stepToCancelParameterEditing]];
+        //[scenario addStepsFromArray:[KIFTestStep stepsToExecuteActionWithParameter]];
     }
+    
+    // de-select item
+    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+
     return scenario;
 }
 

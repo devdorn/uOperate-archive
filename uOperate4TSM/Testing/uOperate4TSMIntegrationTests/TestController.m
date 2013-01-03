@@ -16,7 +16,7 @@
 
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
-//    [self initalizeSettingsTests];
+    [self initalizeSettingsTests];
     [self initalizeLibraryTests];
     
 }
@@ -28,16 +28,17 @@
     // select library menu
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
     [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:selectedLibrary andServer:currentServer]];
-
-    // Manual
-//    [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:@"Library Name_160" andServer:currentServer]];
-
-    
     
     // test action
-//    [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"audit library"
-//                                                              withOperationItem:selectedLibrary
-//                                                                     andServer:currentServer]];
+    [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"audit library"
+                                                              withOperationItem:selectedLibrary
+                                                                      andServer:currentServer]];
+
+    
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    // Manual
+    [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:@"Library Name_160" andServer:currentServer]];
+    
 }
 
 - (void)initalizeSettingsTests {

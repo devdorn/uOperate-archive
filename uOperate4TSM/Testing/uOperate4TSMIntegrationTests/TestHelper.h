@@ -13,5 +13,6 @@
 
 + (NSDictionary *)accessibilityValuesForAccessibilityObjectString:(NSString *)objectString;
 + (NSDictionary *)accessabilityElementValuesForLabel:(NSString *)label;
++ (BOOL)hasAccessabilityElementWithLabel:(NSString *)label;
 
 @end

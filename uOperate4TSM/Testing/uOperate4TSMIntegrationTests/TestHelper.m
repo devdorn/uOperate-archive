@@ -26,11 +26,13 @@
 }
 
 + (NSDictionary *)accessabilityElementValuesForLabel:(NSString *)label {
-    
     UIAccessibilityElement *libraryItem = [[UIApplication sharedApplication] accessibilityElementWithLabel:label];
     NSString *itemValue = libraryItem.accessibilityValue;
-    
     return [TestHelper accessibilityValuesForAccessibilityObjectString:itemValue];
+}
+
++ (BOOL)hasAccessabilityElementWithLabel:(NSString *)label {
+    return ([[UIApplication sharedApplication] accessibilityElementWithLabel:label] != nil);
 }
 
 @end

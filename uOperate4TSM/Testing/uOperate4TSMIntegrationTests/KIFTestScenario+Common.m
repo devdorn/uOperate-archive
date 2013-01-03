@@ -9,6 +9,7 @@
 #import "KIFTestScenario+Common.h"
 #import "KIFTestStep.h"
 #import "KIFTestStep+Common.h"
+#import "TestHelper.h"
 
 @implementation KIFTestScenario (Common)
 
@@ -42,15 +43,32 @@
     
     [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionSheet]];
     [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
+    [scenario addStepsFromArray:[KIFTestStep stepsToCloseActionSheet]];
+
     
     return scenario;
 }
 
 + (id)scenarioToShowOperationItemList:(NSString *)menuName withServer:(NSString *)serverId {
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Show List for Menue %@", menuName]];
-    [scenario addStepsFromArray:[KIFTestStep stepsToEnsureListForOperationItemMenue:(NSString *)menuName withServer:(NSString *)serverId]];
+    
+    KIFTestStep *testResult = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
+    
+        if (!Common.isIPad) {
+            // test for existing of Main Menu
+            if (![TestHelper hasAccessabilityElementWithLabel:@"TSM Instances"]) {
+                // go back (right now, we assume that we are at a operations list
+                [scenario addStepsFromArray:[KIFTestStep stepsForIPhoneToGetBackToServerMenueFromOperationalPanel:serverId]];
+            }
+        }
+        
+        [scenario addStepsFromArray:[KIFTestStep stepsToEnsureListForOperationItemMenue:menuName withServer:serverId]];
+        return KIFTestStepResultSuccess;
+    }];
+    
+    [scenario addStep:testResult];
+    
     return scenario;
 }
-
 
 @end

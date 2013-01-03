@@ -16,8 +16,13 @@
 + (NSArray *)stepsToEnsureOperationalPanel;
 + (NSArray *)stepsToTapDoneOnKeyboard;
 + (NSArray *)stepsToOpenActionSheet;
++ (NSArray *)stepsToCloseActionSheet;
 + (NSArray *)stepsToOpenActionPropertiesForAction:(NSString *)actionName;
 + (NSArray *)stepsToEnsureListForOperationItemMenue:(NSString *)menueName withServer:(NSString *)serverId;
+
++ (id)stepToCancelParameterEditing;
++ (NSArray *)stepsToExecuteActionWithParameter;
++ (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanel:(NSString *)currentServer;
 
 + (id)stepToTestNotNilAndNotEmpty:(id)value;
 + (id)descriptionStepWithText:(NSString *)description;

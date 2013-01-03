@@ -51,6 +51,15 @@
     return steps;
 }
 
++ (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanel:(NSString *)currentServer {
+    NSMutableArray *steps = [NSMutableArray array];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:[NSString stringWithFormat:@"%@ (OP)", currentServer] traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:[NSString stringWithFormat:@"Panels for %@", currentServer] traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"TSM Instances" traits:UIAccessibilityTraitButton]];
+
+    return steps;
+}
+
 + (NSArray *)stepsToTapDoneOnKeyboard {
     NSMutableArray *steps = [NSMutableArray array];
 
@@ -70,8 +79,19 @@
 
 + (NSArray *)stepsToOpenActionSheet {
     NSMutableArray *steps = [NSMutableArray array];
-    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Action"]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Action" traits:UIAccessibilityTraitButton]];
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Choose Action"]];
+    return steps;
+}
+
++ (NSArray *)stepsToCloseActionSheet {
+    NSMutableArray *steps = [NSMutableArray array];
+    if (Common.isIPad) {
+        [steps addObject:[KIFTestStep stepToDismissPopover]];
+    } else {
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Cancel" traits:UIAccessibilityTraitButton]];
+    }
+
     return steps;
 }
 
@@ -95,6 +115,18 @@
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:menueName]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:menueName]];
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Action" traits:UIAccessibilityTraitButton]];
+    return steps;
+}
+
++ (id)stepToCancelParameterEditing {
+    return [KIFTestStep stepToTapViewWithAccessibilityLabel:@"Cancel parameter editing" traits:UIAccessibilityTraitButton];
+}
+
++ (NSArray *)stepsToExecuteActionWithParameter {
+    NSMutableArray *steps = [NSMutableArray array];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Execute action" traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Execute Command?"]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Ok" traits:UIAccessibilityTraitButton]];
     return steps;
 }
 
