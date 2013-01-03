@@ -14,7 +14,7 @@
 
 @implementation KIFTestScenario (Library)
 
-+ (id)libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:(NSString *)itemId andServer:(NSString *)serverId{
++ (id)libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:(NSString *)itemId{
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test type dependent actions for library item %@", itemId]];
 
     KIFTestStep *testResult = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
@@ -83,7 +83,7 @@
 }
 
 
-+ (id)libraryScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId andServer:(NSString *)serverId {
++ (id)libraryScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId {
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test Properties for Action %@ and Item %@",actionName, itemId]];
     
     // select item
@@ -99,8 +99,8 @@
     // and yes, switch in Obj-C sucks!
     if ([actionName isEqualToString:@"audit library"]) {
         [scenario addStepsFromArray:[KIFTestStep librayStepsForActionAuditlibrary]];
-        [scenario addStep:[KIFTestStep stepToCancelParameterEditing]];
-        //[scenario addStepsFromArray:[KIFTestStep stepsToExecuteActionWithParameter]];
+        //[scenario addStep:[KIFTestStep stepToCancelParameterEditing]];
+        [scenario addStepsFromArray:[KIFTestStep stepsToExecuteActionWithParameter]];
     }
     
     // de-select item

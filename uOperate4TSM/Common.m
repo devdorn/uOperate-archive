@@ -280,6 +280,15 @@
     return result;
 }
 
++ (NSString *)textForSortDirection:(SortDirection)sortDirection {
+    return ((sortDirection == SortDirectionAscending) ? @"Ascending" : @"Descending");
+}
+
++ (SortDirection)sortDirectionForText:(NSString *)sortDirectionText {
+    return ((sortDirectionText == [Common textForSortDirection:SortDirectionAscending]) ? SortDirectionAscending : SortDirectionDescending);
+}
+
+
 + (NSUInteger)maxSelectedItemsForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode {
     NSUInteger maxSelectedItems;
     

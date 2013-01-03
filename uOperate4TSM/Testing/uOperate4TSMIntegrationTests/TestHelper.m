@@ -13,22 +13,23 @@
 + (NSDictionary *)accessibilityValuesForAccessibilityObjectString:(NSString *)objectString {
     NSMutableDictionary *result = [[NSMutableDictionary alloc] init];
     NSArray *listItems = [objectString componentsSeparatedByString:@","];
-    if (!listItems.count && objectString) {
-        [result setObject:objectString forKey:objectString];
-    } else {
-        for (NSString *item in listItems) {
-            NSArray *components = [item componentsSeparatedByString:@"="];
-            [result setObject:[components objectAtIndex:1] forKey:[components objectAtIndex:0]];
-        }
+    for (NSString *item in listItems) {
+        NSArray *components = [item componentsSeparatedByString:@"="];
+        [result setObject:[components objectAtIndex:1] forKey:[components objectAtIndex:0]];
     }
     
     return result;
 }
 
 + (NSDictionary *)accessabilityElementValuesForLabel:(NSString *)label {
-    UIAccessibilityElement *libraryItem = [[UIApplication sharedApplication] accessibilityElementWithLabel:label];
-    NSString *itemValue = libraryItem.accessibilityValue;
+    UIAccessibilityElement *item = [[UIApplication sharedApplication] accessibilityElementWithLabel:label];
+    NSString *itemValue = item.accessibilityValue;
     return [TestHelper accessibilityValuesForAccessibilityObjectString:itemValue];
+}
+
++ (NSString *)accessabilityElementValueForLabel:(NSString *)label {
+    UIAccessibilityElement *item = [[UIApplication sharedApplication] accessibilityElementWithLabel:label];
+    return item.accessibilityValue;
 }
 
 + (BOOL)hasAccessabilityElementWithLabel:(NSString *)label {

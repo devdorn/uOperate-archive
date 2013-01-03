@@ -23,6 +23,7 @@
 + (id)stepToCancelParameterEditing;
 + (NSArray *)stepsToExecuteActionWithParameter;
 + (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanel:(NSString *)currentServer;
++ (NSArray *)stepsToSortOperationItemListByColumn:(NSString *)column withDirection:(SortDirection)sortDirection;
 
 + (id)stepToTestNotNilAndNotEmpty:(id)value;
 + (id)descriptionStepWithText:(NSString *)description;

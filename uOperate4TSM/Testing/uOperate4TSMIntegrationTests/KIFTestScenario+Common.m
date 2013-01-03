@@ -71,4 +71,10 @@
     return scenario;
 }
 
++ (id)scenarionToSortListWithName:(NSString *)name byColumn:(NSString *)column withDirection:(SortDirection)sortDirection {
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test sorting for operation item list '%@' with column '%@' and SortDirection '%@'", name, column, [Common textForSortDirection:sortDirection]]];
+    [scenario addStepsFromArray:[KIFTestStep stepsToSortOperationItemListByColumn:column withDirection:sortDirection]];
+    return scenario;
+}
+
 @end
