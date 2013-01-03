@@ -16,11 +16,11 @@
 
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
-    [self initalizeSettingsTests];
-    [self initalizeLibraryTests];
+    [self initializeSettingsTests];
+    [self initializeLibraryTests];
 }
 
-- (void)initalizeLibraryTests {
+- (void)initializeLibraryTests {
     NSString *selectedLibrary = @"Library Name_0";
     NSString *menu = @"Libraries";
     
@@ -51,7 +51,7 @@
     [self addScenario:[KIFTestScenario scenarionToSortListWithName:menu byColumn:@"Library Name" withDirection:SortDirectionAscending]];
 }
 
-- (void)initalizeSettingsTests {
+- (void)initializeSettingsTests {
     [self addScenario:[KIFTestScenario scenarioToTestSettingsPopUp]];
 }
 
