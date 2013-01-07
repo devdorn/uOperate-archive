@@ -40,9 +40,10 @@
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, getter = isDisabled) BOOL disabled;
 @property (nonatomic, getter = isHidden) BOOL hidden;
+@property (nonatomic, getter = isSecureTextEntry) BOOL secureTextEntry;
 @property (nonatomic, getter = shouldSaveParameterValuesForOperationItems) BOOL saveParameterValuesForOperationItems;
 @property (nonatomic, copy) NSString * dataSourceKey;
-@property (nonatomic, copy) NSString *validationExpression;
+@property (nonatomic, strong) NSArray *validationExpressions;
 @property (nonatomic, copy) NSString *customValuesControllerName;
 @property (nonatomic, getter = isRootParameter) BOOL rootParameter;
 @property (nonatomic, copy) NSString *keyForUserDefaults;

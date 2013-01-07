@@ -89,9 +89,9 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    Drive *selectedDrive = [[self sourceItems] objectAtIndex:indexPath.row];
+    Drive *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
     
-    [self selectTableViewCellForCurrentItem:selectedDrive 
+    [self selectTableViewCellForCurrentItem:selectedItem 
                     forMaxiumSelectionCount:[self.sourceItems count] 
                                 atIndexPath:indexPath];    
     // Update status bar

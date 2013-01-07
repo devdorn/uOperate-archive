@@ -43,17 +43,24 @@
 
 - (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
     
-    if (!self.validationExpression.length) {
+    if (!self.validationExpressions.count) {
         return YES;
     }
     
     NSString *newString = [self.textField.text stringByReplacingCharactersInRange:range withString:string];
-    NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:self.validationExpression 
-                                                                           options:NSRegularExpressionCaseInsensitive 
-                                                                             error:nil];
-    NSUInteger numberOfMatches = [regex numberOfMatchesInString:newString
-                                                        options:0
-                                                          range:NSMakeRange(0, [newString length])];        
+    NSUInteger numberOfMatches;
+    
+    for (NSString *expr in self.validationExpressions) {
+        NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr
+                                                                               options:NSRegularExpressionCaseInsensitive
+                                                                                 error:nil];
+        numberOfMatches = [regex numberOfMatchesInString:newString
+                                                            options:0
+                                                              range:NSMakeRange(0, [newString length])];
+        if (numberOfMatches > 0) {
+            break;
+        }
+    }
     
     BOOL valid = numberOfMatches > 0;
     

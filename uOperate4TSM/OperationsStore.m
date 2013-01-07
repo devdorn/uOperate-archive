@@ -14,6 +14,7 @@
 #import "Drive.h"
 #import "Library.h"
 #import "LibraryVolume.h"
+#import "Datamover.h"
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
@@ -148,7 +149,7 @@
     if ([[SettingsManager sharedManager] useDemoData]) {
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyServerData];
             block(data, nil);
         }];
         return;
@@ -167,7 +168,7 @@
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] fetchLocalServerList];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyLocalServerList];
             block(data, nil);
         }];
         return;
@@ -268,9 +269,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[NSMutableArray alloc]init];
-            [data addObject:[[Capability alloc] initWithIdentifier:10100]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10200]];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyIdentifiersForServer:server];
             block(data, nil);
         }];
         return;
@@ -291,15 +290,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[NSMutableArray alloc]init];
-            [data addObject:[[Capability alloc] initWithIdentifier:10101]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10102]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10103]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10104]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10105]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10201]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10202]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10203]];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyIdentifiersForServer:server
+                                                                          andOperationItems:operationItems];
             block(data, nil);
         }];
         return;
@@ -452,6 +444,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             // ignore
             break;
         }
+        case OperationItemTypeDatamover: {
+            [self loadDatamoversForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+
         case OperationItemTypeUnknown:{
             // ignore
             break;
@@ -473,7 +470,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] fetchLibrariesForServer:server];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyLibrariesForServer:server];
             block(data, nil);
         }];
         return;
@@ -493,7 +490,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:library];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyLibraryVolumesForLibrary:library];
             block(data, nil);
         }];
         return;
@@ -529,7 +526,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyDrivesForServer:server];
             block(data, nil);
         }];
         return;
@@ -541,6 +538,27 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                          usingBlock:block];
 }
 
+
+#pragma mark - Datamovers
+
+- (void)loadDatamoversForServer:(TsmServer *)server
+      withRequestIdentifier:(id)requestIdentifier
+                   andBlock:(void (^)(id data, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyDatamoversForServer:server];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"datamovers"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
 
 #pragma mark - Request handling
 
@@ -777,7 +795,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
 #pragma mark - Dummy Data
 
-- (NSMutableArray *)fetchLocalServerList {
+- (NSMutableArray *)dummyLocalServerList {
     NSMutableArray *result;
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
                                objectForKey:klocalServerList];
@@ -792,15 +810,15 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     
     if (serverIds) {
         // we have to get the real data from our server for these serverNames
-        result = [self fetchServerListForServerIds:serverIds];
+        result = [self dummyServerListForServerIds:serverIds];
     }
 
     return result;
 }
 
-- (NSMutableArray *)fetchServerListForServerIds:(NSMutableArray *)serverIds {
+- (NSMutableArray *)dummyServerListForServerIds:(NSMutableArray *)serverIds {
     // DUMMY, at this point we must call our data server!
-    NSMutableArray *serverList = [self fetchDummyServerData];
+    NSMutableArray *serverList = [self dummyServerData];
     NSMutableArray *result = [[NSMutableArray alloc] init];
 
     // we have to go with serverIds here, because we need the same order as before
@@ -815,12 +833,30 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
-- (NSMutableArray *)fetchServerList {
-    // Some random values
-    return [self fetchDummyServerData];
+- (NSMutableArray *)dummyIdentifiersForServer:(TsmServer *)server {
+    NSMutableArray *data = [[NSMutableArray alloc]init];
+    for (int i = 10100; i < 60300; i = i + 100) {
+        [data addObject:[[Capability alloc] initWithIdentifier:i]];
+    }
+    return data;
 }
 
-- (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library {
+- (NSMutableArray *)dummyIdentifiersForServer:(TsmServer *)server
+                            andOperationItems:(NSArray *)operationItems {
+    
+    NSMutableArray *data = [[NSMutableArray alloc]init];
+    [data addObject:[[Capability alloc] initWithIdentifier:10101]];
+    [data addObject:[[Capability alloc] initWithIdentifier:10102]];
+    [data addObject:[[Capability alloc] initWithIdentifier:10103]];
+    [data addObject:[[Capability alloc] initWithIdentifier:10104]];
+    [data addObject:[[Capability alloc] initWithIdentifier:10105]];
+    [data addObject:[[Capability alloc] initWithIdentifier:10201]];
+    [data addObject:[[Capability alloc] initWithIdentifier:10202]];
+    [data addObject:[[Capability alloc] initWithIdentifier:10203]];
+    return data;
+}
+
+- (NSMutableArray *)dummyLibraryVolumesForLibrary:(Library *)library {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 100 ; i++) {
         LibraryVolume *libVol = [[LibraryVolume alloc] init];
@@ -853,7 +889,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
-- (NSMutableArray *)fetchDrivesForServer:(TsmServer *)server {
+- (NSMutableArray *)dummyDrivesForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
@@ -891,7 +927,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
-- (NSMutableArray *)fetchLibrariesForServer:(TsmServer *)server {
+- (NSMutableArray *)dummyLibrariesForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 50; i++) {
         Library *library = [[Library alloc] init];
@@ -953,7 +989,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
    return [NSString stringWithFormat:[string stringByAppendingString:@"_%d"], counter];
 }
 
-- (NSMutableArray *)fetchDummyServerData {
+- (NSMutableArray *)dummyServerData {
     NSMutableArray *serverList = [[NSMutableArray alloc]init];
     for (int i = 0; i < 15; i++) {
         TsmServer *newServer = [[TsmServer alloc]init];
@@ -1033,6 +1069,37 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         }
         
         [result addObject:entry];
+    }
+    return result;
+}
+
+- (NSMutableArray *)dummyDatamoversForServer:(TsmServer *)server {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 200; i++) {
+        Datamover *datamover = [[Datamover alloc] init];
+        // list
+        datamover.moverName = [self stringWithString:@"A_Mover Name" andCounter:20 * i];
+        datamover.moverType = [self stringWithString:@"B_Mover Type" andCounter:20 * i];
+        datamover.hLAddress = [self stringWithString:@"C_HL Address" andCounter:20 * i];
+        datamover.lLAddress = [self stringWithString:@"D_LL Address" andCounter:20 * i];
+        datamover.userName = [self stringWithString:@"E_Username" andCounter:20 * i];
+        datamover.dataFormat = [self stringWithString:@"F_Data format" andCounter:20 * i];
+        
+        // rest
+        [datamover setLastUpdateBy:[self stringWithString:@"L_Last Updated by" andCounter:120 *i]];
+        [datamover setLastUpdate:[NSDate date]];
+        
+        if (i % 3 == 0) {
+            [datamover setOnline:YES];
+        } else {
+            [datamover setOnline:NO];
+        }
+        
+        datamover.server = server;
+        datamover.itemId = datamover.title;
+        datamover.runningProcesses = (i % 4);
+        
+        [result addObject:datamover];
     }
     return result;
 }

@@ -46,8 +46,10 @@
                         <string>NumericParameter</string>
                         <key>Name</key>
                         <string>NUMBer</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^([0-9]+)?$]]></string>
+                        <key>ValidationExpressions</key>
+                        <array>
+                            <string><![CDATA[^([0-9]+)?$]]></string>
+                        </array>
                     </dict>
                     <dict>
                         <key>Type</key>

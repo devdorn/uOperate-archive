@@ -71,13 +71,23 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                            andBlock:(void (^)(id data, NSError * error))block;
 
 // Libraries
-- (void)loadLibrariesForServer:(TsmServer *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
+- (void)loadLibrariesForServer:(TsmServer *)server
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError * error))block;
+
 - (void)loadLibraryVolumesForLibrary:(Library *)library
                           withFilter:(NSDictionary *)filter
                    requestIdentifier:(id)requestIdentifier
                             andBlock:(void (^)(id data, NSError * error))block;
 
 // Drives
-- (void)loadDrivesForServer:(TsmServer *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
+- (void)loadDrivesForServer:(TsmServer *)server
+      withRequestIdentifier:(id)requestIdentifier
+                   andBlock:(void (^)(id data, NSError * error))block;
+
+// Datamovers
+- (void)loadDatamoversForServer:(TsmServer *)server
+          withRequestIdentifier:(id)requestIdentifier
+                       andBlock:(void (^)(id data, NSError *error))block;
 
 @end

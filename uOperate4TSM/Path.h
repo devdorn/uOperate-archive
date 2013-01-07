@@ -22,7 +22,7 @@
 @property (nonatomic, copy) NSString *libraryName;
 @property (nonatomic, copy) NSString *lun;
 @property (nonatomic, copy) NSString *nodeName;
-@property (nonatomic, copy) NSString *online;
+@property (nonatomic, getter = isOnline) BOOL online;
 @property (nonatomic, copy) NSString *sourceName;
 @property (nonatomic, copy) NSString *sourceType;
 

@@ -46,6 +46,7 @@
     if (copy) {
         [copy setParameterValue: [self.parameterValue copyWithZone:zone]];
         [copy setPossibleValues:[[NSMutableArray alloc] initWithArray:self.possibleValues copyItems:YES]];
+        [copy setValidationExpressions:[[NSMutableArray alloc] initWithArray:self.validationExpressions copyItems:YES]];
         
         // Set primitives
         [copy setName:self.name];
@@ -55,10 +56,11 @@
         [copy setRequired:self.required];
         [copy setDisabled:self.disabled];
         [copy setHidden:self.hidden];
+        [copy setSecureTextEntry:self.secureTextEntry];
         [copy setInformation:self.information];
         [copy setSaveParameterValuesForOperationItems:self.shouldSaveParameterValuesForOperationItems];
         [copy setDataSourceKey:self.dataSourceKey];
-        [copy setValidationExpression:self.validationExpression];
+
         [copy setCustomValuesControllerName:self.customValuesControllerName];
         [copy setKeyForUserDefaults:self.keyForUserDefaults];
         [copy setRootParameter:self.rootParameter];
@@ -89,16 +91,16 @@
     [encoder encodeObject:self.type forKey:@"type"];    
     [encoder encodeBool:self.required forKey:@"required"];    
     [encoder encodeBool:self.disabled forKey:@"disabled"]; 
-    [encoder encodeBool:self.hidden forKey:@"hidden"];     
+    [encoder encodeBool:self.hidden forKey:@"hidden"];
+    [encoder encodeBool:self.secureTextEntry forKey:@"secureTextEntry"];
     [encoder encodeObject:self.information forKey:@"information"];        
     [encoder encodeBool:self.saveParameterValuesForOperationItems forKey:@"saveParameterValuesForOperationItems"];            
     [encoder encodeObject:self.dataSourceKey forKey:@"dataSourceKey"];                
-    [encoder encodeObject:self.validationExpression forKey:@"validationExpression"];                    
+    [encoder encodeObject:self.validationExpressions forKey:@"validationExpressions"];                    
     [encoder encodeObject:self.customValuesControllerName forKey:@"customValuesControllerName"];
     [encoder encodeObject:self.parameterValue forKey:@"parameterValue"]; 
     [encoder encodeObject:self.keyForUserDefaults forKey:@"keyForUserDefaults"]; 
     [encoder encodeBool:self.rootParameter forKey:@"rootParameter"];     
-    
 }
 
 - (id)initWithCoder:(NSCoder *)decoder {
@@ -110,11 +112,12 @@
         self.type = [decoder decodeObjectForKey:@"type"];
         self.required = [decoder decodeBoolForKey:@"required"];
         self.disabled = [decoder decodeBoolForKey:@"disabled"];   
-        self.hidden = [decoder decodeBoolForKey:@"hidden"];           
+        self.hidden = [decoder decodeBoolForKey:@"hidden"];
+        self.secureTextEntry = [decoder decodeBoolForKey:@"secureTextEntry"];
         self.information = [decoder decodeObjectForKey:@"information"];              
         self.saveParameterValuesForOperationItems = [decoder decodeBoolForKey:@"saveParameterValuesForOperationItems"];                   
         self.dataSourceKey = [decoder decodeObjectForKey:@"dataSourceKey"];                      
-        self.validationExpression = [decoder decodeObjectForKey:@"validationExpression"];  
+        self.validationExpressions = [decoder decodeObjectForKey:@"validationExpressions"];  
         self.customValuesControllerName = [decoder decodeObjectForKey:@"customValuesControllerName"];          
         self.parameterValue = [decoder decodeObjectForKey:@"parameterValue"];  
         self.keyForUserDefaults = [decoder decodeObjectForKey:@"keyForUserDefaults"];  
