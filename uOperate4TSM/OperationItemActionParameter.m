@@ -56,7 +56,6 @@
         [copy setRequired:self.required];
         [copy setDisabled:self.disabled];
         [copy setHidden:self.hidden];
-        [copy setSecureTextEntry:self.secureTextEntry];
         [copy setInformation:self.information];
         [copy setSaveParameterValuesForOperationItems:self.shouldSaveParameterValuesForOperationItems];
         [copy setDataSourceKey:self.dataSourceKey];
@@ -92,8 +91,7 @@
     [encoder encodeBool:self.required forKey:@"required"];    
     [encoder encodeBool:self.disabled forKey:@"disabled"]; 
     [encoder encodeBool:self.hidden forKey:@"hidden"];
-    [encoder encodeBool:self.secureTextEntry forKey:@"secureTextEntry"];
-    [encoder encodeObject:self.information forKey:@"information"];        
+    [encoder encodeObject:self.information forKey:@"information"];
     [encoder encodeBool:self.saveParameterValuesForOperationItems forKey:@"saveParameterValuesForOperationItems"];            
     [encoder encodeObject:self.dataSourceKey forKey:@"dataSourceKey"];                
     [encoder encodeObject:self.validationExpressions forKey:@"validationExpressions"];                    
@@ -113,7 +111,6 @@
         self.required = [decoder decodeBoolForKey:@"required"];
         self.disabled = [decoder decodeBoolForKey:@"disabled"];   
         self.hidden = [decoder decodeBoolForKey:@"hidden"];
-        self.secureTextEntry = [decoder decodeBoolForKey:@"secureTextEntry"];
         self.information = [decoder decodeObjectForKey:@"information"];              
         self.saveParameterValuesForOperationItems = [decoder decodeBoolForKey:@"saveParameterValuesForOperationItems"];                   
         self.dataSourceKey = [decoder decodeObjectForKey:@"dataSourceKey"];                      
@@ -156,7 +153,8 @@
     if (operationItem) {
         result = operationItem.title;            
     }
-    //no space lowercase
+    
+    // no space lowercase
     result = [Common stringWithOutSpaces : [[result stringByAppendingFormat:@"%@%@", action.name, self.name] lowercaseString]];
     
     //    XLog(@"Key = %@", result);

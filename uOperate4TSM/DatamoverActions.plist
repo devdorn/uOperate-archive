@@ -73,8 +73,6 @@
                         <string>StringParameter</string>
                         <key>Name</key>
                         <string>PAssword</string>
-                        <key>SecureTextEntry</key>
-                        <true/>
                     </dict>
                 </array>
 			</dict>

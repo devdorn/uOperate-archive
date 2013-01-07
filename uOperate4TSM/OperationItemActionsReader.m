@@ -284,10 +284,6 @@
         parameter.hidden = [[actionParamDict objectForKey:@"Hidden"] boolValue];    
     }
 
-    if ([actionParamDict objectForKey:@"SecureTextEntry"]) {
-        parameter.secureTextEntry = [[actionParamDict objectForKey:@"SecureTextEntry"] boolValue];
-    }
-    
     if ([actionParamDict objectForKey:@"SaveParameterValuesForOperationItems"]) {
         parameter.saveParameterValuesForOperationItems = [[actionParamDict objectForKey:@"SaveParameterValuesForOperationItems"] boolValue];    
     }
@@ -399,6 +395,10 @@
         }
         case OperationItemTypeDatamover: {
             plistName = @"DatamoverActions";
+            break;
+        }
+        case OperationItemTypePath: {
+            plistName = @"PathActions";
             break;
         }
         default:

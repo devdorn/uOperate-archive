@@ -15,6 +15,7 @@
 #import "Library.h"
 #import "LibraryVolume.h"
 #import "Datamover.h"
+#import "Path.h"
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
@@ -50,6 +51,10 @@
 - (RKObjectManager *)objectManager {
     RKURL *baseUrl = [RKURL URLWithBaseURL:
                       [NSURL URLWithString:[[SettingsManager sharedManager] baseServerUrl]]];
+//    if (!baseUrl) {
+//        return nil;
+//    }
+    
     BOOL initMappings = YES;
     
 //    RKLogSetAppLoggingLevel(RKLogLevelDebug);
@@ -448,7 +453,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             [self loadDatamoversForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
-
+        case OperationItemTypePath: {
+            [self loadPathsForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+            
         case OperationItemTypeUnknown:{
             // ignore
             break;
@@ -555,6 +564,27 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }
     
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"datamovers"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+#pragma mark - Paths
+
+- (void)loadPathsForServer:(TsmServer *)server
+          withRequestIdentifier:(id)requestIdentifier
+                       andBlock:(void (^)(id data, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyPathsForServer:server];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"paths"]
                          withServer:server
                   requestIdentifier:requestIdentifier
                          usingBlock:block];
@@ -1090,9 +1120,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [datamover setLastUpdate:[NSDate date]];
         
         if (i % 3 == 0) {
-            [datamover setOnline:YES];
+            datamover.online = YES;
         } else {
-            [datamover setOnline:NO];
+            datamover.online = NO;
         }
         
         datamover.server = server;
@@ -1103,5 +1133,56 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }
     return result;
 }
+
+
+- (NSMutableArray *)dummyPathsForServer:(TsmServer *)server {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 200; i++) {
+        Path *path = [[Path alloc] init];
+
+        // list
+        path.sourceName = [self stringWithString:@"A_Source Name" andCounter:20 * i];
+        path.sourceType = [self stringWithString:@"B_Source Type" andCounter:20 * i];
+        path.destinationName = [self stringWithString:@"C_Destination Name" andCounter:20 * i];
+        path.destionationType = [self stringWithString:@"D_Destination Type" andCounter:20 * i];
+        path.libraryName = [self stringWithString:@"E_Library Name" andCounter:20 * i];
+        path.nodeName = [self stringWithString:@"F_Node Name" andCounter:20 * i];
+        path.device = [self stringWithString:@"G_Device" andCounter:20 * i];
+        path.externalManager = [self stringWithString:@"H_External Manager" andCounter:20 * i];
+        path.lun = [self stringWithString:@"I_Lun" andCounter:20 * i];
+        path.initiatorId = 20 * i;
+        path.directory = [self stringWithString:@"J_Directory" andCounter:20 * i];
+        
+        // rest
+        [path setLastUpdateBy:[self stringWithString:@"K_Last Updated by" andCounter:120 *i]];
+        [path setLastUpdate:[NSDate date]];
+        
+        if (i % 3 == 0) {
+            path.online = YES;
+        } else {
+            path.online = NO;
+        }
+
+        if (i % 2 == 0) {
+            path.destionationType = @"DRive";
+        } else {
+            path.destionationType = @"LIBRary";
+        }
+
+        if (i % 2 == 0) {
+            path.sourceType = @"DATAMover";
+        } else {
+            path.sourceType = @"SERVer";
+        }
+
+        path.server = server;
+        path.itemId = path.title;
+        path.runningProcesses = (i % 4);
+        
+        [result addObject:path];
+    }
+    return result;
+}
+
 
 @end

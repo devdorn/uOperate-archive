@@ -40,7 +40,6 @@
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, getter = isDisabled) BOOL disabled;
 @property (nonatomic, getter = isHidden) BOOL hidden;
-@property (nonatomic, getter = isSecureTextEntry) BOOL secureTextEntry;
 @property (nonatomic, getter = shouldSaveParameterValuesForOperationItems) BOOL saveParameterValuesForOperationItems;
 @property (nonatomic, copy) NSString * dataSourceKey;
 @property (nonatomic, strong) NSArray *validationExpressions;

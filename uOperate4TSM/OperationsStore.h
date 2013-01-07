@@ -90,4 +90,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
           withRequestIdentifier:(id)requestIdentifier
                        andBlock:(void (^)(id data, NSError *error))block;
 
+// Paths
+- (void)loadPathsForServer:(TsmServer *)server
+     withRequestIdentifier:(id)requestIdentifier
+                  andBlock:(void (^)(id data, NSError *error))block;
+
 @end

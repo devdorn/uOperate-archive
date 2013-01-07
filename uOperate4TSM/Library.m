@@ -24,6 +24,7 @@
 - (void)setLibraryName:(NSString *)libraryName {
     _libraryName = libraryName;
     self.title = libraryName;
+    self.contextString = [Common stringWithSpacesQuoted:libraryName];
 }
 
 - (NSString *)title {

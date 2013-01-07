@@ -13,10 +13,10 @@
 
 @implementation Datamover
 
-
 - (void)setMoverName:(NSString *)moverName {
     _moverName = moverName;
     self.title = moverName;
+    self.contextString = [Common stringWithSpacesQuoted:moverName];
 }
 
 - (OperationItemType)operationItemType {
@@ -31,6 +31,8 @@
                               [[KeyLabelValue alloc]initWithLabel:@"TCP/IP Port Number" andValue:self.lLAddress],
                               [[KeyLabelValue alloc]initWithLabel:@"User Name" andValue:self.userName],
                               [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Data Format" andValue:self.dataFormat],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
                               [[KeyLabelValue alloc]initWithLabel:@"Online" andValue:[Common localizedBoolean:self.isOnline]],
                               nil];
     return result;

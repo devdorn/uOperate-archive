@@ -1,0 +1,85 @@
+//
+//  PathListViewController.m
+//  uOperate4TSM
+//
+//  Created by Bernhard Dorn on 07.01.13.
+//  Copyright (c) 2013 UrwTec GmbH. All rights reserved.
+//
+
+#import "PathListViewController.h"
+#import "Path.h"
+
+@implementation PathListViewController
+
+- (id)init {
+    self = [super init];
+    if (self) {
+        self.sourceItemClass = [Path class];
+        self.title = [Common localizedString:@"Paths" withLocalisationPrefix:@"PathListViewController"];
+        self.sortItems = [self.sourceItemClass entitySortColumnTitles];
+        [[self sortView] setSortItems:self.sortItems];
+    }
+    return self;
+}
+
+#pragma mark - OperationItemActionParametersViewControllerDelegate
+
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
+    return YES;
+}
+
+#pragma mark - TableView
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    
+    UITableViewCell *messageCell = [self handleMessageCell];
+    if (messageCell) {
+        return messageCell;
+    }
+    
+    OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
+    
+    [cell setDelegate:self];
+    [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
+    
+    Path *path = [[self sourceItems] objectAtIndex:[indexPath row]];
+    cell.accessibilityLabel = path.title;
+    cell.accessibilityValue = [Common accessibilityValueForObject:path staticValue:nil];
+    
+    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:path.isOnline];
+    [[cell rightImageView] setImage:statusImage];
+    [cell setHideProcessIndicatorButton:!path.hasRunningProcesses];
+    
+    NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:path.sourceName, path.sourceType, nil];
+    [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
+    
+    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:path.destinationName, path.destionationType ,nil];
+    [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
+    
+    NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:path.libraryName, path.device, nil];
+    [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
+    
+    if ([[self selectedItems] containsObject:path]) {
+        [self selectCell:cell];
+    } else {
+        [cell setAccessoryType:UITableViewCellAccessoryNone];
+        [self deselectCell:cell];
+    }
+    
+    return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    Path *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
+    
+    [self selectTableViewCellForCurrentItem:selectedItem
+                    forMaxiumSelectionCount:[self.sourceItems count]
+                                atIndexPath:indexPath];
+    // Update status bar
+    [self updateStatusBarItemStatistic];
+    
+    self.currentActions = [self operationItemActionsForSelectedOperationItems];
+    [self enableActionButton:([self.currentActions count] > 0)];
+}
+
+@end

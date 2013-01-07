@@ -203,7 +203,6 @@
         if ([identifier isEqualToString:kNumericParameter]) {
             ffCell.textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
         }
-        ffCell.textField.secureTextEntry = self.operationItemActionParameter.secureTextEntry;
     } else if (customCellName.length) {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
     } else {
