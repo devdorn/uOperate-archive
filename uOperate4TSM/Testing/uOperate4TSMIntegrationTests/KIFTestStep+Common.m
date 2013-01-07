@@ -8,6 +8,7 @@
 
 #import "KIFTestStep+Common.h"
 #import "SettingsManager.h"
+#import "TestHelper.h"
 
 @implementation KIFTestStep (Common)
 
@@ -51,6 +52,15 @@
     return steps;
 }
 
++ (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanel:(NSString *)currentServer {
+    NSMutableArray *steps = [NSMutableArray array];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:[NSString stringWithFormat:@"%@ (OP)", currentServer] traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:[NSString stringWithFormat:@"Panels for %@", currentServer] traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"TSM Instances" traits:UIAccessibilityTraitButton]];
+
+    return steps;
+}
+
 + (NSArray *)stepsToTapDoneOnKeyboard {
     NSMutableArray *steps = [NSMutableArray array];
 
@@ -70,8 +80,19 @@
 
 + (NSArray *)stepsToOpenActionSheet {
     NSMutableArray *steps = [NSMutableArray array];
-    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Action"]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Action" traits:UIAccessibilityTraitButton]];
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Choose Action"]];
+    return steps;
+}
+
++ (NSArray *)stepsToCloseActionSheet {
+    NSMutableArray *steps = [NSMutableArray array];
+    if (Common.isIPad) {
+        [steps addObject:[KIFTestStep stepToDismissPopover]];
+    } else {
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Cancel" traits:UIAccessibilityTraitButton]];
+    }
+
     return steps;
 }
 
@@ -98,5 +119,82 @@
     return steps;
 }
 
++ (id)stepToCancelParameterEditing {
+    return [KIFTestStep stepToTapViewWithAccessibilityLabel:@"Cancel parameter editing" traits:UIAccessibilityTraitButton];
+}
+
++ (NSArray *)stepsToExecuteActionWithParameter {
+    NSMutableArray *steps = [NSMutableArray array];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Execute action" traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Execute Command?"]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Ok" traits:UIAccessibilityTraitButton]];
+    return steps;
+}
+
++ (NSArray *)stepsToSortOperationItemListByColumn:(NSString *)column withDirection:(SortDirection)sortDirection {
+    NSMutableArray *steps = [NSMutableArray array];
+    
+    NSString *sortDirectionLabel = @"Sort direction";
+    
+    // tap to get the sort view from the top
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Sort" traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:sortDirectionLabel]];
+    
+    // change direction
+    KIFTestStep *directionStep = [KIFTestStep stepWithDescription:@"Change sort direction" executionBlock:^(KIFTestStep *step, NSError **error) {
+
+        SortDirection directionValue = [Common sortDirectionForText:[TestHelper accessabilityElementValueForLabel:sortDirectionLabel]];
+        
+        if ((sortDirection == SortDirectionAscending
+            && directionValue == SortDirectionDescending)
+            ||
+            (sortDirection == SortDirectionDescending
+             && directionValue == SortDirectionAscending)
+            )
+        {
+            // change sort direction
+            [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:sortDirectionLabel traits:UIAccessibilityTraitButton]];
+            // check
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:sortDirectionLabel value:[Common textForSortDirection:sortDirection] traits:UIAccessibilityTraitButton]];
+        }
+        
+        return KIFTestStepResultSuccess;
+    }];
+    
+    [steps addObject:directionStep];
+
+    // sort by column
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Sort by column" traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:column]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:column traits:UIAccessibilityTraitButton]];
+    
+    if (Common.isIPad) {
+        // dismiss sort popover
+        [steps addObject:[KIFTestStep stepToDismissPopover]];
+    } else {
+        // dismiss sort view
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Sort" traits:UIAccessibilityTraitButton]];
+    }
+    
+    return steps;
+}
+
+
++ (id)stepToTestNotNilAndNotEmpty:(id)value {
+    return [self stepWithDescription:@"Verify value is not nil and not empty." executionBlock:^(KIFTestStep *step, NSError **error) {
+        if (value != nil
+            && ([value respondsToSelector:@selector(length)] && [value length] > 0)
+            && ([value respondsToSelector:@selector(count)] && [value count] > 0) ){
+            return KIFTestStepResultSuccess;
+        }
+        KIFTestCondition(NO, error, @"Test failed. Value is nil or empty.");
+    }];
+}
+
++ (id)descriptionStepWithText:(NSString *)description {
+    KIFTestStep *descriptionStep = [KIFTestStep stepThatSucceeds];
+    descriptionStep.description = [NSString stringWithFormat:@"DESCRIPTION STEP: %@", description];
+    return descriptionStep;
+}
 
 @end

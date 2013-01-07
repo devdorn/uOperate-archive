@@ -715,6 +715,7 @@
 		01F8A01B15FA12F9004D7FEC /* grayArrow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A00715FA12F9004D7FEC /* grayArrow@2x.png */; };
 		01F8A03A15FA23C0004D7FEC /* ServerMenuCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F8A03915FA23BE004D7FEC /* ServerMenuCell.m */; };
 		01F8A03C15FA2509004D7FEC /* ServerMenuCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */; };
+		01FCCA7E16946A630071E921 /* TestHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FCCA7D16946A630071E921 /* TestHelper.m */; };
 		01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01FF5A1815B2F32F00D6C318 /* TestActions.plist */; };
 		01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */; };
 		01FF5A2015B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1F15B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m */; };
@@ -1290,6 +1291,8 @@
 		01F8A03815FA23BD004D7FEC /* ServerMenuCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerMenuCell.h; sourceTree = "<group>"; };
 		01F8A03915FA23BE004D7FEC /* ServerMenuCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerMenuCell.m; sourceTree = "<group>"; };
 		01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ServerMenuCell.xib; sourceTree = "<group>"; };
+		01FCCA7C16946A630071E921 /* TestHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TestHelper.h; sourceTree = "<group>"; };
+		01FCCA7D16946A630071E921 /* TestHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TestHelper.m; sourceTree = "<group>"; };
 		01FF5A1815B2F32F00D6C318 /* TestActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TestActions.plist; sourceTree = "<group>"; };
 		01FF5A1B15B401BF00D6C318 /* BaseFormFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseFormFieldCell.h; sourceTree = "<group>"; };
 		01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseFormFieldCell.m; sourceTree = "<group>"; };
@@ -1884,6 +1887,8 @@
 				01C3B82F1681F101007298CF /* KIFTestScenario+Library.m */,
 				01C3B8311681F11E007298CF /* KIFTestStep+Library.h */,
 				01C3B8321681F11E007298CF /* KIFTestStep+Library.m */,
+				01FCCA7C16946A630071E921 /* TestHelper.h */,
+				01FCCA7D16946A630071E921 /* TestHelper.m */,
 			);
 			name = uOperate4TSMIntegrationTests;
 			path = Testing/uOperate4TSMIntegrationTests;
@@ -3032,6 +3037,7 @@
 				01C3B82D1680C9F1007298CF /* KIFTestStep+Common.m in Sources */,
 				01C3B8301681F101007298CF /* KIFTestScenario+Library.m in Sources */,
 				01C3B8331681F11E007298CF /* KIFTestStep+Library.m in Sources */,
+				01FCCA7E16946A630071E921 /* TestHelper.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

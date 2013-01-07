@@ -39,6 +39,10 @@
 
 + (NSString *)textForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode;
 + (LibraryVolumesSelectionMode)libraryVolumeSelectionModeForText:(NSString *)selectionModeText;
+
++ (NSString *)textForSortDirection:(SortDirection)sortDirection;
++ (SortDirection)sortDirectionForText:(NSString *)sortDirectionText;
+
 + (NSUInteger)maxSelectedItemsForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode;
 
 + (NSURL *)smartURLForString:(NSString *)str;

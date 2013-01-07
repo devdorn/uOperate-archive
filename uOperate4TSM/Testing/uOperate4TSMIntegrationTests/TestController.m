@@ -16,25 +16,42 @@
 
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
-//    [self initalizeSettingsTests];
-    [self initalizeLibraryTests];
-    
+    [self initializeSettingsTests];
+    [self initializeLibraryTests];
 }
 
-- (void)initalizeLibraryTests {
+- (void)initializeLibraryTests {
     NSString *selectedLibrary = @"Library Name_0";
     NSString *menu = @"Libraries";
+    
+    /* Test actions */
     
     // select library menu
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
 
-    // test action
+    // check for actions on current library
+    [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:selectedLibrary]];
+    
+    // test for action on library with type Manual
+    [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:@"Library Name_160"]];
+
+    // select library menu
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    
+    // test actions
     [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"audit library"
-                                                              withOperationItem:selectedLibrary
-                                                                     andServer:currentServer]];
+                                                              withOperationItem:selectedLibrary]];
+
+    /* Test sort */
+    
+    // select library menu
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    // sort
+    [self addScenario:[KIFTestScenario scenarionToSortListWithName:menu byColumn:@"Primary Mgr." withDirection:SortDirectionDescending]];
+    [self addScenario:[KIFTestScenario scenarionToSortListWithName:menu byColumn:@"Library Name" withDirection:SortDirectionAscending]];
 }
 
-- (void)initalizeSettingsTests {
+- (void)initializeSettingsTests {
     [self addScenario:[KIFTestScenario scenarioToTestSettingsPopUp]];
 }
 
