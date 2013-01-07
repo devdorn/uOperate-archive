@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>Identifier</key>
+		<integer>10301</integer>
+		<key>Name</key>
+		<string>SET DATAMOVER ONLINE</string>
+		<key>Title</key>
+		<string>set %d datamover(s) online</string>
+	</dict>
+	<dict>
+		<key>Identifier</key>
+		<integer>10302</integer>
+		<key>Name</key>
+		<string>SET DATAMOVER OFFLINE</string>
+		<key>Title</key>
+		<string>set %d datamover(s) offline</string>
+	</dict>
+    <dict>
+        <key>Identifier</key>
+		<integer>010101</integer>
+        <key>Name</key>
+		<string>UPDate DATAMover</string>
+		<key>Title</key>
+		<string>update datamover</string>
+		<key>ParameterGroups</key>
+		<array>
+			<dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Name</key>
+                        <string>HLAddress</string>
+                        <key>ValidationExpressions</key>
+                        <array>
+                            <string><![CDATA[^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\-]*[a-zA-Z0-9])\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\-]*[A-Za-z0-9])$]]></string>
+                            <string><![CDATA[^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$]]></string>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Name</key>
+                        <string>LLAddress</string>
+                        <key>ValidationExpressions</key>
+                        <array>
+                            <string><![CDATA[^([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-2][0-9]{2}|653[0-5][0-9]|6536[0-4])$]]></string>
+                        </array>
+                    </dict>
+                </array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Name</key>
+                        <string>USERid</string>
+                        <key>ValidationExpressions</key>
+                        <array>
+                            <string><![CDATA[^[a-z0-9_-]{3,15}$]]></string>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Name</key>
+                        <string>PAssword</string>
+                        <key>SecureTextEntry</key>
+                        <true/>
+                    </dict>
+                </array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>ONLine</string>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>Yes</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>No</string>
+							</dict>
+						</array>
+					</dict>
+                </array>
+			</dict>
+        </array>
+	</dict>
+</array>
+</plist>
