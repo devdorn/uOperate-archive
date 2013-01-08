@@ -203,7 +203,7 @@
         
     }
     
-    // TODO: better validation error display
+    // validation error display
     if (valid) {
         [textField showInputValidationVisualisationWithResult:valid];
     } else {

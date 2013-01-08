@@ -104,8 +104,7 @@
 
 - (void)initToolBar {
     [super initToolBar];
-    // TODO: How to get the maximum width for the toolbarview, if every reachable view has not the right
-    // frame rect at this point of time?
+
     CGFloat toolBarWith = 300.0f;
     
     if (Common.isIPad) {

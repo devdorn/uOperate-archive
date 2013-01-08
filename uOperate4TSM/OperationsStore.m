@@ -51,9 +51,9 @@
 - (RKObjectManager *)objectManager {
     RKURL *baseUrl = [RKURL URLWithBaseURL:
                       [NSURL URLWithString:[[SettingsManager sharedManager] baseServerUrl]]];
-//    if (!baseUrl) {
-//        return nil;
-//    }
+    if (!baseUrl) {
+        return nil;
+    }
     
     BOOL initMappings = YES;
     
@@ -734,8 +734,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             
             __block RequestResultStatus *resultStatus;
             
-            // we had make sure, that there is no status object elsewhere....
-            // TODO: think about this. Do we have any other ideas?
+            // we had to make sure, that there is no status object elsewhere....
             NSArray *data = [objects filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
                 if ([evaluatedObject isKindOfClass:[RequestResultStatus class]]) {
                     resultStatus = evaluatedObject;
