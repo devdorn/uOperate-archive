@@ -48,6 +48,45 @@
     return steps;
 }
 
++ (NSArray *)librayStepsToEnsureCheckinCheckLabelForLibraryType:(NSString *)libraryType {
+    NSMutableArray *steps = [NSMutableArray array];
+    
+    NSString *volumeNameLabel = @"CHECKLabel";
+
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"SEARCH" withValue:@"Yes"]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:volumeNameLabel]];
+
+    if ([libraryType isEqualToString:@"SCSI"]) {
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"No"]];
+    } else {
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"No"]];
+    }
+
+    // and reset
+    [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"SEARCH" withValue:@"Yes"]];
+
+
+    if ([libraryType isEqualToString:@"SCSI"]) {
+        [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"STATus" withValue:@"CLEaner"]];
+    }
+    
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:volumeNameLabel]];
+    
+    if ([libraryType isEqualToString:@"SCSI"]) {
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Yes"]];
+    } else {
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Yes"]];
+    }
+    
+    // and reset
+    [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"STATus" withValue:@"PRIvate*"]];
+
+    return steps;
+}
+
+
 + (NSArray *)librayStepsToEnsureParameterAndValuesForLibraryType:(NSString *)libraryType {
     NSMutableArray *steps = [NSMutableArray array];
     // TODO: missing all "value dependent checks

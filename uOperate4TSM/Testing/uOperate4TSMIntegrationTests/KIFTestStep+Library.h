@@ -12,6 +12,7 @@
 
 + (NSArray *)librayStepsToEnsureCheckinVolumename;
 + (NSArray *)librayStepsToEnsureCheckinOwner;
++ (NSArray *)librayStepsToEnsureCheckinCheckLabelForLibraryType:(NSString *)libraryType;
 + (NSArray *)librayStepsToEnsureParameterAndValuesForLibraryType:(NSString *)libraryType;
 
 @end

@@ -109,6 +109,7 @@
         if ([actionName isEqualToString:@"checkin libvolume"]) {
             [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinVolumename]];
             [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinOwner]];
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinCheckLabelForLibraryType:type]];
         }
         
         // since we don't have all parameters jet to execute and we don't want to save the values > cancel the dialog when finished
