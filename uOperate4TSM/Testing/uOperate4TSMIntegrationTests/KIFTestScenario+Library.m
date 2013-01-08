@@ -69,7 +69,6 @@
             
             // de-select item
             [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
-
             
             return KIFTestStepResultSuccess;
         } else {
@@ -95,17 +94,46 @@
     // open properties window
     [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
     
-    // run differend tests
-    // and yes, switch in Obj-C sucks!
-    if ([actionName isEqualToString:@"audit library"]) {
-        [scenario addStepsFromArray:[KIFTestStep librayStepsForActionAuditlibrary]];
-        //[scenario addStep:[KIFTestStep stepToCancelParameterEditing]];
-        [scenario addStepsFromArray:[KIFTestStep stepsToExecuteActionWithParameter]];
-    }
+    KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
+        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];    
+        NSString *type = [values objectForKey:@"libraryType"];
+        
+        [scenario addStep:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item type '%@'", type]]];
+        
+        [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureParameterAndValuesForLibraryType:type]];
+        
+        // run differend tests
+        // and yes, switch in Obj-C sucks!
+        
+        // checkin libvolume
+        if ([actionName isEqualToString:@"checkin libvolume"]) {
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinVolumename]];
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinOwner]];
+        }
+        
+        // since we don't have all parameters jet to execute and we don't want to save the values > cancel the dialog when finished
+        [scenario addStep:[KIFTestStep stepToCancelParameterEditing]];
+        //[scenario addStepsFromArray:[KIFTestStep stepsToExecuteActionWithParameter]];
+        
+        // de-select item
+        [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        // checkout libvolume
+        if ([actionName isEqualToString:@"checkout libvolume"]) {
+        }
+        
+        
+        // label libvolume
+        if ([actionName isEqualToString:@"label libvolume"]) {
+        }
+        
+        
+        return KIFTestStepResultSuccess;
+    }];
     
-    // de-select item
-    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
-
+    [scenario addStep:wrapper];
+    
+       
     return scenario;
 }
 

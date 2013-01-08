@@ -10,6 +10,8 @@
 
 @interface KIFTestStep (Library)
 
-+ (NSArray *)librayStepsForActionAuditlibrary;
++ (NSArray *)librayStepsToEnsureCheckinVolumename;
++ (NSArray *)librayStepsToEnsureCheckinOwner;
++ (NSArray *)librayStepsToEnsureParameterAndValuesForLibraryType:(NSString *)libraryType;
 
 @end

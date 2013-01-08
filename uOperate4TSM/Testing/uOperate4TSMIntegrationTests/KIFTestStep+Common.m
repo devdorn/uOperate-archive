@@ -106,7 +106,7 @@
 + (NSArray *)stepsToEnsureListForOperationItemMenue:(NSString *)menueName withServer:(NSString *)serverId {
     NSMutableArray *steps = [NSMutableArray array];
     
-    // choose server 2
+    // choose server 
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:serverId]];
     
     // choose Operational Panel
@@ -128,6 +128,29 @@
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Execute action" traits:UIAccessibilityTraitButton]];
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Execute Command?"]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Ok" traits:UIAccessibilityTraitButton]];
+    return steps;
+}
+
++ (NSArray *)stepsToDoneActionParameterValue {
+    NSMutableArray *steps = [NSMutableArray array];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Done editing parameter values" traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Command to be executed"]];
+    return steps;
+}
+
++ (NSArray *)stepsToChangeListValueForParameter:(NSString *)parameterName withValue:(NSString *)value {
+    NSMutableArray *steps = [NSMutableArray array];
+    // tap on the parameter
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:parameterName]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:parameterName]];
+
+    // change the parameter value in the list
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:value]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:value]];
+    
+    // tap on done
+    [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+    
     return steps;
 }
 
@@ -178,7 +201,6 @@
     
     return steps;
 }
-
 
 + (id)stepToTestNotNilAndNotEmpty:(id)value {
     return [self stepWithDescription:@"Verify value is not nil and not empty." executionBlock:^(KIFTestStep *step, NSError **error) {

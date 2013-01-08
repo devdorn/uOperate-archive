@@ -16,11 +16,12 @@
 
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
-    [self initializeSettingsTests];
-    [self initializeLibraryTests];
+//    [self initializeSettingsTests];
+//    [self initializeLibraryTests1];
+    [self initializeLibraryTests2];
 }
 
-- (void)initializeLibraryTests {
+- (void)initializeLibraryTests1 {
     NSString *selectedLibrary = @"Library Name_0";
     NSString *menu = @"Libraries";
     
@@ -49,6 +50,20 @@
     // sort
     [self addScenario:[KIFTestScenario scenarionToSortListWithName:menu byColumn:@"Primary Mgr." withDirection:SortDirectionDescending]];
     [self addScenario:[KIFTestScenario scenarionToSortListWithName:menu byColumn:@"Library Name" withDirection:SortDirectionAscending]];
+}
+
+- (void)initializeLibraryTests2 {
+    NSString *selectedLibrary = @"Library Name_0";
+    NSString *menu = @"Libraries";
+    
+    /* Test actions */
+    
+    // select library menu
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    
+    // test actions
+    [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"checkin libvolume"
+                                                              withOperationItem:selectedLibrary]];
 }
 
 - (void)initializeSettingsTests {
