@@ -12,6 +12,8 @@
 
 @implementation KIFTestStep (Library)
 
+#pragma mark - checkin libvolume
+
 + (NSArray *)librayStepsToEnsureCheckinVolumename {
     NSMutableArray *steps = [NSMutableArray array];
 
@@ -63,7 +65,7 @@
     }
 
     // and reset
-    [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+    [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
     [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"SEARCH" withValue:@"Yes"]];
 
 
@@ -72,7 +74,6 @@
     }
     
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:volumeNameLabel]];
-    
     if ([libraryType isEqualToString:@"SCSI"]) {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Yes"]];
     } else {
@@ -80,16 +81,15 @@
     }
     
     // and reset
-    [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+    [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
     [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"STATus" withValue:@"PRIvate*"]];
 
     return steps;
 }
 
 
-+ (NSArray *)librayStepsToEnsureParameterAndValuesForLibraryType:(NSString *)libraryType {
++ (NSArray *)librayStepsToEnsureCheckinParameterAndValuesForLibraryType:(NSString *)libraryType {
     NSMutableArray *steps = [NSMutableArray array];
-    // TODO: missing all "value dependent checks
 
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"SEARCH"]];
     if ([libraryType isEqualToString:@"SCSI"]) {
@@ -112,10 +112,7 @@
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"CHECKLabel"]];
     if ([libraryType isEqualToString:@"SCSI"]) {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Barcode"]];
-
-        // TODO: No + SEARCH = Yes/Bulk nicht möglich
-        // TODO: Yes + STATus = CLEaner nicht möglich
-    } 
+    }
     [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
     
     // Parameter check
@@ -131,6 +128,82 @@
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CLEanings"]];
     }
     
+    return steps;
+}
+
+#pragma mark - checkout libvolume
+
++ (NSArray *)librayStepsToEnsureCheckoutParameterAndValuesForLibraryType:(NSString *)libraryType {
+    NSMutableArray *steps = [NSMutableArray array];
+    
+    if ([libraryType isEqualToString:@"SCSI"]) {
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"CHECKLable"]];
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"FORCE"]];
+    } else {
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CHECKLable"]];
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"FORCE"]];
+    }
+    
+    if ([libraryType isEqualToString:@"ACSLS"]) {
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"CAP"]];
+    } else {
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CAP"]];
+    }
+    
+    return steps;
+}
+
+
+#pragma mark - label libvolume
+
++ (NSArray *)librayStepsToEnsureLabelParameterAndValuesForLibraryType:(NSString *)libraryType {
+    NSMutableArray *steps = [NSMutableArray array];
+    
+    if (![libraryType isEqualToString:@"MANUAL"]) {
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"SEARCH"]];
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"CHECKIN"]];
+    } else {
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"SEARCH"]];
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CHECKIN"]];
+    }
+    
+    
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"SEARCH"]];
+    if ([libraryType isEqualToString:@"SCSI"]) {
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Bulk"]];
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"LABELSource"]];
+    } else {
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Bulk"]];
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"LABELSource"]];
+    }
+    
+    [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
+    
+    return steps;
+}
+
++ (NSArray *)librayStepsToEnsureLabelVolumeName {
+    NSMutableArray *steps = [NSMutableArray array];
+    
+    NSString *volumeNameLabel = @"volume_name";
+    NSString *parameterName = @"SEARCH";
+    NSString *vollistLabel = @"volume list or volume range";
+
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:parameterName withValue:@"Yes" andDone:NO]];
+    [steps addObject:[KIFTestStep stepToEnterText:@"100-200" intoViewWithAccessibilityLabel:vollistLabel]];
+    [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
+    [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+
+    [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:volumeNameLabel]];
+
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:parameterName withValue:@"Yes" andDone:NO]];
+// TODO: how to clear a textfield?
+//    [steps addObject:[KIFTestStep stepToEnterText:@"" intoViewWithAccessibilityLabel:vollistLabel]];
+//    [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
+    [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+    
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:volumeNameLabel]];
+
     return steps;
 }
 

@@ -13,6 +13,11 @@
 + (NSArray *)librayStepsToEnsureCheckinVolumename;
 + (NSArray *)librayStepsToEnsureCheckinOwner;
 + (NSArray *)librayStepsToEnsureCheckinCheckLabelForLibraryType:(NSString *)libraryType;
-+ (NSArray *)librayStepsToEnsureParameterAndValuesForLibraryType:(NSString *)libraryType;
++ (NSArray *)librayStepsToEnsureCheckinParameterAndValuesForLibraryType:(NSString *)libraryType;
+
++ (NSArray *)librayStepsToEnsureCheckoutParameterAndValuesForLibraryType:(NSString *)libraryType;
++ (NSArray *)librayStepsToEnsureLabelParameterAndValuesForLibraryType:(NSString *)libraryType;
+
++ (NSArray *)librayStepsToEnsureLabelVolumeName;
 
 @end

@@ -138,18 +138,31 @@
     return steps;
 }
 
++ (NSArray *)stepsToCancelActionParameterValue {
+    NSMutableArray *steps = [NSMutableArray array];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Cancel editing parameter values" traits:UIAccessibilityTraitButton]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Command to be executed"]];
+    return steps;
+}
+
 + (NSArray *)stepsToChangeListValueForParameter:(NSString *)parameterName withValue:(NSString *)value {
+    return [KIFTestStep stepsToChangeListValueForParameter:parameterName withValue:value andDone:YES];
+}
+
++ (NSArray *)stepsToChangeListValueForParameter:(NSString *)parameterName withValue:(NSString *)value andDone:(BOOL)done {
     NSMutableArray *steps = [NSMutableArray array];
     // tap on the parameter
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:parameterName]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:parameterName]];
-
+    
     // change the parameter value in the list
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:value]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:value]];
     
     // tap on done
-    [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+    if (done) {
+        [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+    }
     
     return steps;
 }

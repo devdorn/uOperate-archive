@@ -23,7 +23,9 @@
 + (id)stepToCancelParameterEditing;
 + (NSArray *)stepsToExecuteActionWithParameter;
 + (NSArray *)stepsToDoneActionParameterValue;
++ (NSArray *)stepsToCancelActionParameterValue;
 + (NSArray *)stepsToChangeListValueForParameter:(NSString *)parameterName withValue:(NSString *)value;
++ (NSArray *)stepsToChangeListValueForParameter:(NSString *)parameterName withValue:(NSString *)value andDone:(BOOL)done;
 + (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanel:(NSString *)currentServer;
 + (NSArray *)stepsToSortOperationItemListByColumn:(NSString *)column withDirection:(SortDirection)sortDirection;
 

@@ -16,8 +16,8 @@
 
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
-//    [self initializeSettingsTests];
-//    [self initializeLibraryTests1];
+    [self initializeSettingsTests];
+    [self initializeLibraryTests1];
     [self initializeLibraryTests2];
 }
 
@@ -64,6 +64,10 @@
     // test actions
     [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"checkin libvolume"
                                                               withOperationItem:selectedLibrary]];
+    [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"checkout libvolume"
+                                                             withOperationItem:selectedLibrary]];
+    [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"label libvolume"
+                                                             withOperationItem:selectedLibrary]];
 }
 
 - (void)initializeSettingsTests {
