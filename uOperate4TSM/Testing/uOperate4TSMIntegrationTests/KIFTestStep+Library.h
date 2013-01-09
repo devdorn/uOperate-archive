@@ -18,6 +18,6 @@
 + (NSArray *)librayStepsToEnsureCheckoutParameterAndValuesForLibraryType:(NSString *)libraryType;
 + (NSArray *)librayStepsToEnsureLabelParameterAndValuesForLibraryType:(NSString *)libraryType;
 
-+ (NSArray *)librayStepsToEnsureLabelVolumeName;
++ (NSArray *)librayStepsToEnsureLabelVolumeNameForLibraryType:(NSString *)libraryType;
 
 @end

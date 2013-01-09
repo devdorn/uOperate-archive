@@ -164,8 +164,8 @@
         param = [labelLibVolAction operationItemActionParameterForName:@"SEARCH"];
         for (OperationItemActionParameterValue *possibleValue in param.visiblePossibleValues) {
             if ([possibleValue.content isKindOfClass:[OperationItemActionParameter class]]) {
-                OperationItemActionParameter *param = (OperationItemActionParameter *)possibleValue.content;
-                if ([param.name isEqualToString:@"LABELSource"]) {
+                OperationItemActionParameter *subParam = (OperationItemActionParameter *)possibleValue.content;
+                if ([subParam.name isEqualToString:@"LABELSource"]) {
                     possibleValue.hidden = YES;
                     break;
                 }
@@ -187,6 +187,8 @@
     
     // not(!) for library of type MANUAL
     if ([Common string:currentItem.libraryType isEqualToString:@"MANUAL"]) {
+        param = [labelLibVolAction operationItemActionParameterForName:@"SEARCH"];
+        param.hidden = YES;
         param = [labelLibVolAction operationItemActionParameterForName:@"CHECKIN"];
         param.hidden = YES;
     }

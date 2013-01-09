@@ -18,7 +18,7 @@
     [self addScenario:[KIFTestScenario scenarioToReset]];
     [self initializeSettingsTests];
     [self initializeLibraryTests1];
-    [self initializeLibraryTests2];
+    [self initializeLibraryActionTests];
 }
 
 - (void)initializeLibraryTests1 {
@@ -52,22 +52,44 @@
     [self addScenario:[KIFTestScenario scenarionToSortListWithName:menu byColumn:@"Library Name" withDirection:SortDirectionAscending]];
 }
 
-- (void)initializeLibraryTests2 {
-    NSString *selectedLibrary = @"Library Name_0";
+- (void)initializeLibraryActionTests {
     NSString *menu = @"Libraries";
-    
-    /* Test actions */
     
     // select library menu
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+
+    NSString *selectedLibrary;
     
+    // ACSLS
+    selectedLibrary = @"Library Name_0";
+    [self initializeLibraryScenarioForActionsWithLibrary:selectedLibrary];
+    
+    // SCSI
+    selectedLibrary = @"Library Name_10";
+    [self initializeLibraryScenarioForActionsWithLibrary:selectedLibrary];
+    
+    // 349x
+    selectedLibrary = @"Library Name_100";
+    [self initializeLibraryScenarioForActionsWithLibrary:selectedLibrary];
+    
+    // Manual (only label)
+    selectedLibrary = @"Library Name_160";
+    [self initializeLibraryScenarioForActionsWithLibrary:selectedLibrary];
+
+}
+
+- (void)initializeLibraryScenarioForActionsWithLibrary:(NSString *)libraryName {
     // test actions
-    [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"checkin libvolume"
-                                                              withOperationItem:selectedLibrary]];
-    [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"checkout libvolume"
-                                                             withOperationItem:selectedLibrary]];
+    // Library Name_160 > MANUAL > only label libvolume possible
+    if ([libraryName isEqualToString:@"Library Name_160"]) {
+        [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"checkin libvolume"
+                                                                  withOperationItem:libraryName]];
+        [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"checkout libvolume"
+                                                                  withOperationItem:libraryName]];
+        
+    }
     [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"label libvolume"
-                                                             withOperationItem:selectedLibrary]];
+                                                              withOperationItem:libraryName]];
 }
 
 - (void)initializeSettingsTests {

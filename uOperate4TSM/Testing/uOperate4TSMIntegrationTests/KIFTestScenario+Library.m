@@ -119,7 +119,7 @@
         // label libvolume
         if ([actionName isEqualToString:@"label libvolume"]) {
             [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureLabelParameterAndValuesForLibraryType:type]];
-            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureLabelVolumeName]];
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureLabelVolumeNameForLibraryType:type]];
         }
         
         // since we don't have all parameters jet to execute and we don't want to save the values > cancel the dialog when finished

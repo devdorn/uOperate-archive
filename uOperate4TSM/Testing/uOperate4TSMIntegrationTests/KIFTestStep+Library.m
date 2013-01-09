@@ -137,10 +137,10 @@
     NSMutableArray *steps = [NSMutableArray array];
     
     if ([libraryType isEqualToString:@"SCSI"]) {
-        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"CHECKLable"]];
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"CHECKLabel"]];
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"FORCE"]];
     } else {
-        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CHECKLable"]];
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CHECKLabel"]];
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"FORCE"]];
     }
     
@@ -167,43 +167,47 @@
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CHECKIN"]];
     }
     
-    
-    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"SEARCH"]];
-    if ([libraryType isEqualToString:@"SCSI"]) {
-        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Bulk"]];
-        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"LABELSource"]];
-    } else {
-        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Bulk"]];
-        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"LABELSource"]];
+    if (![libraryType isEqualToString:@"MANUAL"]) {
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"SEARCH"]];
+        if ([libraryType isEqualToString:@"SCSI"]) {
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Bulk"]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"LABELSource"]];
+        } else  {
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Bulk"]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"LABELSource"]];
+        }
+        [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
     }
-    
-    [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
     
     return steps;
 }
 
-+ (NSArray *)librayStepsToEnsureLabelVolumeName {
++ (NSArray *)librayStepsToEnsureLabelVolumeNameForLibraryType:(NSString *)libraryType {
     NSMutableArray *steps = [NSMutableArray array];
     
     NSString *volumeNameLabel = @"volume_name";
     NSString *parameterName = @"SEARCH";
     NSString *vollistLabel = @"volume list or volume range";
+    if (![libraryType isEqualToString:@"MANUAL"]) {
+        [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:parameterName withValue:@"Yes" andDone:NO]];
+        [steps addObject:[KIFTestStep stepToEnterText:@"100-200" intoViewWithAccessibilityLabel:vollistLabel]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
 
-    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:parameterName withValue:@"Yes" andDone:NO]];
-    [steps addObject:[KIFTestStep stepToEnterText:@"100-200" intoViewWithAccessibilityLabel:vollistLabel]];
-    [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
-    [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:volumeNameLabel]];
 
-    [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:volumeNameLabel]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:parameterName withValue:@"Yes" andDone:NO]];
 
-    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:parameterName withValue:@"Yes" andDone:NO]];
-
-    [steps addObject:[KIFTestStep stepToEnterText:@"" intoViewWithAccessibilityLabel:vollistLabel]];
-    [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
-    [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+        [steps addObject:[KIFTestStep stepToEnterText:@"" intoViewWithAccessibilityLabel:vollistLabel]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+        
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:volumeNameLabel]];
+    } else {
+        // on MANUAL no SEARCH ergo SEARCH not set (?)
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:volumeNameLabel]];
+    }
     
-    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:volumeNameLabel]];
-
     return steps;
 }
 
