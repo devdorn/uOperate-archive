@@ -197,9 +197,9 @@
     [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:volumeNameLabel]];
 
     [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:parameterName withValue:@"Yes" andDone:NO]];
-// TODO: how to clear a textfield?
-//    [steps addObject:[KIFTestStep stepToEnterText:@"" intoViewWithAccessibilityLabel:vollistLabel]];
-//    [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
+
+    [steps addObject:[KIFTestStep stepToEnterText:@"" intoViewWithAccessibilityLabel:vollistLabel]];
+    [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
     [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
     
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:volumeNameLabel]];
