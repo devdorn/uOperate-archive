@@ -9,6 +9,7 @@
 #import "TestController.h"
 #import "KIFTestScenario+Common.h"
 #import "KIFTestScenario+Library.h"
+#import "KIFTestScenario+Path.h"
 
 #define currentServer  @"Server_2"
 
@@ -20,8 +21,10 @@
     [self initializeLibrarySortTests];
     [self initializeLibraryTestsToEnsureActions];
     [self initializeLibraryActionTests];
+    [self initializePathActionTests];
 }
 
+#pragma mark - library tests
 - (void)initializeLibraryTestsToEnsureActions {
     NSString *selectedLibrary = @"Library Name_0";
     NSString *menu = @"Libraries";
@@ -52,26 +55,26 @@
 - (void)initializeLibraryActionTests {
     NSString *menu = @"Libraries";
     
-    // select library menu
+    // select menu
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
 
-    NSString *selectedLibrary;
+    NSString *selectedItem;
     
     // ACSLS
-    selectedLibrary = @"Library Name_0";
-    [self initializeLibraryScenarioForActionsWithLibrary:selectedLibrary];
+    selectedItem = @"Library Name_0";
+    [self initializeLibraryScenarioForActionsWithLibrary:selectedItem];
     
     // SCSI
-    selectedLibrary = @"Library Name_10";
-    [self initializeLibraryScenarioForActionsWithLibrary:selectedLibrary];
+    selectedItem = @"Library Name_10";
+    [self initializeLibraryScenarioForActionsWithLibrary:selectedItem];
     
     // 349x
-    selectedLibrary = @"Library Name_100";
-    [self initializeLibraryScenarioForActionsWithLibrary:selectedLibrary];
+    selectedItem = @"Library Name_100";
+    [self initializeLibraryScenarioForActionsWithLibrary:selectedItem];
     
     // Manual (only label)
-    selectedLibrary = @"Library Name_160";
-    [self initializeLibraryScenarioForActionsWithLibrary:selectedLibrary];
+    selectedItem = @"Library Name_160";
+    [self initializeLibraryScenarioForActionsWithLibrary:selectedItem];
 
 }
 
@@ -89,6 +92,28 @@
                                                               withOperationItem:libraryName]];
 }
 
+#pragma mark - path tests
+
+- (void)initializePathActionTests {
+    NSString *menu = @"Paths";
+    
+    // select menu
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    
+    NSString *selectedItem;
+    
+    // desttype DRive
+    selectedItem = @"A_Source Name_0 > C_Destination Name_0";
+    [self addScenario:[KIFTestScenario pathScenarioToTestPropertiesForAction:@"update path"
+                                                              withOperationItem:selectedItem]];
+    
+    // desttype LIBRary
+    selectedItem = @"A_Source Name_100 > C_Destination Name_100";
+    [self addScenario:[KIFTestScenario pathScenarioToTestPropertiesForAction:@"update path"
+                                                              withOperationItem:selectedItem]];
+}
+
+#pragma mark - settings test
 - (void)initializeSettingsTests {
     [self addScenario:[KIFTestScenario scenarioToTestSettingsPopUp]];
 }

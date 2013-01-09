@@ -100,7 +100,7 @@
         Path *currentItem = (Path *) [operationItems objectAtIndex:0];
 
         if (![Common string:currentItem.destionationType isEqualToString:@"DRive"]) {
-            OperationItemActionParameter *param = [updatePathAction operationItemActionParameterForName:@"LIBrary"];
+            OperationItemActionParameter *param = [updatePathAction operationItemActionParameterForName:@"LIBRary"];
             param.hidden = YES;
             
             param = [updatePathAction operationItemActionParameterForName:@"DIRectory"];

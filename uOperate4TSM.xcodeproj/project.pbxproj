@@ -161,6 +161,10 @@
 		01A58978169B04EA00356A5A /* PathActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01A58976169B04EA00356A5A /* PathActions.plist */; };
 		01A5897B169B09FD00356A5A /* PathListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A5897A169B09FC00356A5A /* PathListViewController.m */; };
 		01A5897C169B09FD00356A5A /* PathListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A5897A169B09FC00356A5A /* PathListViewController.m */; };
+		01A5897F169D93C000356A5A /* KIFTestStep+Datamover.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A5897E169D93BF00356A5A /* KIFTestStep+Datamover.m */; };
+		01A58982169D93D000356A5A /* KIFTestStep+Path.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A58981169D93CF00356A5A /* KIFTestStep+Path.m */; };
+		01A58985169D93E600356A5A /* KIFTestScenario+Datamover.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A58984169D93E500356A5A /* KIFTestScenario+Datamover.m */; };
+		01A58988169D93F500356A5A /* KIFTestScenario+Path.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A58987169D93F400356A5A /* KIFTestScenario+Path.m */; };
 		01A6E5AA15889678002FB79B /* OperationItemActionParametersViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */; };
 		01A6E5B41588F0D5002FB79B /* OperationItemCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5B21588F0D5002FB79B /* OperationItemCell.m */; };
 		01A6E5B51588F0D5002FB79B /* OperationItemCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01A6E5B31588F0D5002FB79B /* OperationItemCell.xib */; };
@@ -992,6 +996,14 @@
 		01A58976169B04EA00356A5A /* PathActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = PathActions.plist; sourceTree = "<group>"; };
 		01A58979169B09FC00356A5A /* PathListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PathListViewController.h; sourceTree = "<group>"; };
 		01A5897A169B09FC00356A5A /* PathListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PathListViewController.m; sourceTree = "<group>"; };
+		01A5897D169D93BE00356A5A /* KIFTestStep+Datamover.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestStep+Datamover.h"; sourceTree = "<group>"; };
+		01A5897E169D93BF00356A5A /* KIFTestStep+Datamover.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestStep+Datamover.m"; sourceTree = "<group>"; };
+		01A58980169D93CF00356A5A /* KIFTestStep+Path.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestStep+Path.h"; sourceTree = "<group>"; };
+		01A58981169D93CF00356A5A /* KIFTestStep+Path.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestStep+Path.m"; sourceTree = "<group>"; };
+		01A58983169D93E400356A5A /* KIFTestScenario+Datamover.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestScenario+Datamover.h"; sourceTree = "<group>"; };
+		01A58984169D93E500356A5A /* KIFTestScenario+Datamover.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestScenario+Datamover.m"; sourceTree = "<group>"; };
+		01A58986169D93F400356A5A /* KIFTestScenario+Path.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestScenario+Path.h"; sourceTree = "<group>"; };
+		01A58987169D93F400356A5A /* KIFTestScenario+Path.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestScenario+Path.m"; sourceTree = "<group>"; };
 		01A6E5A815889678002FB79B /* OperationItemActionParametersViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParametersViewController.h; sourceTree = "<group>"; };
 		01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParametersViewController.m; sourceTree = "<group>"; };
 		01A6E5B11588F0D5002FB79B /* OperationItemCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemCell.h; sourceTree = "<group>"; };
@@ -1907,6 +1919,14 @@
 				01C3B82F1681F101007298CF /* KIFTestScenario+Library.m */,
 				01C3B8311681F11E007298CF /* KIFTestStep+Library.h */,
 				01C3B8321681F11E007298CF /* KIFTestStep+Library.m */,
+				01A58983169D93E400356A5A /* KIFTestScenario+Datamover.h */,
+				01A58984169D93E500356A5A /* KIFTestScenario+Datamover.m */,
+				01A5897D169D93BE00356A5A /* KIFTestStep+Datamover.h */,
+				01A5897E169D93BF00356A5A /* KIFTestStep+Datamover.m */,
+				01A58986169D93F400356A5A /* KIFTestScenario+Path.h */,
+				01A58987169D93F400356A5A /* KIFTestScenario+Path.m */,
+				01A58980169D93CF00356A5A /* KIFTestStep+Path.h */,
+				01A58981169D93CF00356A5A /* KIFTestStep+Path.m */,
 				01FCCA7C16946A630071E921 /* TestHelper.h */,
 				01FCCA7D16946A630071E921 /* TestHelper.m */,
 			);
@@ -3064,6 +3084,10 @@
 				01FCCA7E16946A630071E921 /* TestHelper.m in Sources */,
 				01A58972169AE56E00356A5A /* DatamoverListViewController.m in Sources */,
 				01A5897C169B09FD00356A5A /* PathListViewController.m in Sources */,
+				01A5897F169D93C000356A5A /* KIFTestStep+Datamover.m in Sources */,
+				01A58982169D93D000356A5A /* KIFTestStep+Path.m in Sources */,
+				01A58985169D93E600356A5A /* KIFTestScenario+Datamover.m in Sources */,
+				01A58988169D93F500356A5A /* KIFTestScenario+Path.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

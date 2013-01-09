@@ -55,7 +55,7 @@
                         <key>Type</key>
                         <string>StringParameter</string>
                         <key>Name</key>
-                        <string>LIBrary</string>
+                        <string>LIBRary</string>
                         <key>Requires</key>
                         <true />
                     </dict>
