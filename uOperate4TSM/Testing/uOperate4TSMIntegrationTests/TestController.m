@@ -17,39 +17,36 @@
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
     [self initializeSettingsTests];
-    [self initializeLibraryTests1];
+    [self initializeLibrarySortTests];
+    [self initializeLibraryTestsToEnsureActions];
     [self initializeLibraryActionTests];
 }
 
-- (void)initializeLibraryTests1 {
+- (void)initializeLibraryTestsToEnsureActions {
     NSString *selectedLibrary = @"Library Name_0";
     NSString *menu = @"Libraries";
-    
-    /* Test actions */
     
     // select library menu
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
 
     // check for actions on current library
     [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:selectedLibrary]];
-    
+
     // test for action on library with type Manual
     [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:@"Library Name_160"]];
+}
 
-    // select library menu
-    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
-    
-    // test actions
-    [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"audit library"
-                                                              withOperationItem:selectedLibrary]];
-
+- (void)initializeLibrarySortTests {
     /* Test sort */
     
+    NSString *menu = @"Libraries";
+
     // select library menu
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
     // sort
     [self addScenario:[KIFTestScenario scenarionToSortListWithName:menu byColumn:@"Primary Mgr." withDirection:SortDirectionDescending]];
     [self addScenario:[KIFTestScenario scenarionToSortListWithName:menu byColumn:@"Library Name" withDirection:SortDirectionAscending]];
+
 }
 
 - (void)initializeLibraryActionTests {
@@ -81,7 +78,7 @@
 - (void)initializeLibraryScenarioForActionsWithLibrary:(NSString *)libraryName {
     // test actions
     // Library Name_160 > MANUAL > only label libvolume possible
-    if ([libraryName isEqualToString:@"Library Name_160"]) {
+    if (![libraryName isEqualToString:@"Library Name_160"]) {
         [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"checkin libvolume"
                                                                   withOperationItem:libraryName]];
         [self addScenario:[KIFTestScenario libraryScenarioToTestPropertiesForAction:@"checkout libvolume"

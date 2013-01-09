@@ -81,24 +81,23 @@
     return scenario;
 }
 
-
 + (id)libraryScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId {
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test Properties for Action %@ and Item %@",actionName, itemId]];
     
-    // select item
-    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
-    
-    // open action sheet
-    [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionSheet]];
-    
-    // open properties window
-    [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
-    
     KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper for library type dependent steps" executionBlock:^(KIFTestStep *step, NSError **error) {
-        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];    
+
+        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
         NSString *type = [values objectForKey:@"libraryType"];
-        
         [scenario addStep:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item type '%@'", type]]];
+
+        // select item
+        [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+
+        // open action sheet
+        [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionSheet]];
+        
+        // open properties window
+        [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
         
         // run differend tests
         // and yes, switch in Obj-C sucks!
