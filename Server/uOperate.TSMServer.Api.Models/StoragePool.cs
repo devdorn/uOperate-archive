@@ -84,7 +84,7 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public string ActiveDataPools { get; set; }
         public string ContinueCopyOnError { get; set; }
         public string CRCData { get; set; }
-        public byte ReclamationProcess { get; set; }
+        public byte ReclamationProcesses { get; set; }
         public string OffsiteReclamationLimit { get; set; }
         public string ReclamationType { get; set; }
         public int ShredCount { get; set; }
