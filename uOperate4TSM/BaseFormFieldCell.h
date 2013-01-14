@@ -13,7 +13,7 @@
 @interface BaseFormFieldCell : BaseCustomCell<UITextFieldDelegate>
 
 @property (nonatomic, weak) id<FormFieldCellDelegate> delegate;
-@property (nonatomic, copy) NSString *validationExpression;
+@property (nonatomic, strong) NSArray *validationExpressions;
 @property (nonatomic, weak) UITextField *textField;
 @property (nonatomic, weak) UILabel *label;
 

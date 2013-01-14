@@ -89,7 +89,7 @@
     
     NSMutableArray *operationItemTitles = [[NSMutableArray alloc] init];
     for (OperationItem *operationItem in self.operationItems) {
-        [operationItemTitles addObject:[Common stringWithSpacesQuoted:operationItem.title]];
+        [operationItemTitles addObject:operationItem.contextString];
     }
     
     return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [tmpArray componentsJoinedByString:@" "]];

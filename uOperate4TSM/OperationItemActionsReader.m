@@ -272,16 +272,18 @@
         parameter.information = localizedParameterInformation;
     }
 
-    parameter.validationExpression = [actionParamDict objectForKey:@"ValidationExpression"];
+    parameter.validationExpressions = [actionParamDict objectForKey:@"ValidationExpressions"];
+    
     parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];  
 
     if ([actionParamDict objectForKey:@"Required"]) {
         parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue]; 
     }
+    
     if ([actionParamDict objectForKey:@"Hidden"]) {
         parameter.hidden = [[actionParamDict objectForKey:@"Hidden"] boolValue];    
     }
-    
+
     if ([actionParamDict objectForKey:@"SaveParameterValuesForOperationItems"]) {
         parameter.saveParameterValuesForOperationItems = [[actionParamDict objectForKey:@"SaveParameterValuesForOperationItems"] boolValue];    
     }
@@ -381,17 +383,26 @@
     NSString *plistName;
     
     switch (type) {
-        case OperationItemTypeDrive:{
-            // DEBUG!!!!
-//            plistName = @"TestActions";
-            plistName = @"DriveActions";
-            break;
-        }
         case OperationItemTypeLibrary: {
             plistName = @"LibraryActions";
             break;
         }
+        case OperationItemTypeDrive:{
+            // DEBUG!!!!
+            //            plistName = @"TestActions";
+            plistName = @"DriveActions";
+            break;
+        }
+        case OperationItemTypeDatamover: {
+            plistName = @"DatamoverActions";
+            break;
+        }
+        case OperationItemTypePath: {
+            plistName = @"PathActions";
+            break;
+        }
         default:
+            plistName = @"unknown";
             break;
     }
     

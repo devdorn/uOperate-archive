@@ -56,7 +56,7 @@
         [copy setName:self.name];
         [copy setFilterValue:self.filterValue];
         [copy setPossibleFilterValues:self.possibleFilterValues];
-        [copy setValidationExpression:self.validationExpression];
+        [copy setValidationExpressions:[[NSMutableArray alloc] initWithArray:self.validationExpressions copyItems:YES]];
         [copy setFilterValueInputInformation:self.filterValueInputInformation];
     }
     

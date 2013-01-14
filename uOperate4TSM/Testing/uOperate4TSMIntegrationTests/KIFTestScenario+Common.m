@@ -57,7 +57,7 @@
         if (!Common.isIPad) {
             // test for existing of Main Menu
             if (![TestHelper hasAccessabilityElementWithLabel:@"TSM Instances"]) {
-                // go back (right now, we assume that we are at a operations list
+                // go back (right now, we assume that we are at a operations list)
                 [scenario addStepsFromArray:[KIFTestStep stepsForIPhoneToGetBackToServerMenueFromOperationalPanel:serverId]];
             }
         }

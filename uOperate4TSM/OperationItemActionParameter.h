@@ -42,7 +42,7 @@
 @property (nonatomic, getter = isHidden) BOOL hidden;
 @property (nonatomic, getter = shouldSaveParameterValuesForOperationItems) BOOL saveParameterValuesForOperationItems;
 @property (nonatomic, copy) NSString * dataSourceKey;
-@property (nonatomic, copy) NSString *validationExpression;
+@property (nonatomic, strong) NSArray *validationExpressions;
 @property (nonatomic, copy) NSString *customValuesControllerName;
 @property (nonatomic, getter = isRootParameter) BOOL rootParameter;
 @property (nonatomic, copy) NSString *keyForUserDefaults;

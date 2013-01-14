@@ -68,13 +68,21 @@
     NSString *text = baseFormFieldCell.value;
     BOOL changed = NO;
 
-    if (self.operationItemActionParameter.validationExpression.length && text.length) {
-        NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:self.operationItemActionParameter.validationExpression
-                                                                               options:NSRegularExpressionCaseInsensitive 
-                                                                                 error:nil];
-        NSUInteger numberOfMatches = [regex numberOfMatchesInString:text
-                                                            options:0
-                                                              range:NSMakeRange(0, [text length])];  
+    if (text.length) {
+        NSUInteger numberOfMatches;
+
+        for (NSString *expr in self.operationItemActionParameter.validationExpressions) {
+            NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive
+                                                                                     error:nil];
+
+            numberOfMatches = [regex numberOfMatchesInString:text
+                                                     options:0
+                                                       range:NSMakeRange(0, [text length])];
+            if (numberOfMatches > 0) {
+                break;
+            }
+        }
+        
         if (numberOfMatches == 0) {
             return NO;
         }
@@ -191,7 +199,7 @@
         }
         FormFieldCell *ffCell = (FormFieldCell *)cell;
         ffCell.delegate = self;
-        ffCell.validationExpression = self.operationItemActionParameter.validationExpression;
+        ffCell.validationExpressions = self.operationItemActionParameter.validationExpressions;
         if ([identifier isEqualToString:kNumericParameter]) {
             ffCell.textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
         }
@@ -211,7 +219,7 @@
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
         if ([cell isKindOfClass:[BaseFormFieldCell class]]) {
             ((BaseFormFieldCell *) cell).delegate = self;
-            ((BaseFormFieldCell *) cell).validationExpression = self.operationItemActionParameter.validationExpression;
+            ((BaseFormFieldCell *) cell).validationExpressions = self.operationItemActionParameter.validationExpressions;
             ((BaseFormFieldCell *) cell).type = customCellName;
         }
     } else {

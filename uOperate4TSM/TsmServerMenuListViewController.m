@@ -183,10 +183,8 @@
     serverController.delegate = self;
 
     // for whatever reason it's not possible to show a modal controller with currentContext,
-    // if we are in the master view of a SplitViewController presented portrait
+    // if we are in the master view of a SplitViewController
     if (Common.isIPad) {
-        // UIInterfaceOrientationIsPortrait(self.interfaceOrientation) &&
-        // TODO: in iOS, the method of presenting a new Viewcontroller (in UIInterfaceOrientationIsPortrait)  crashes, so we just put theServerlist in the current NavigationController since we find a solution....
         [self.navigationController pushViewController:serverController animated:YES];
     } else {
        UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];

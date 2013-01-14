@@ -65,7 +65,6 @@
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     UIView *headerView =  [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
     if (Common.isIPad) {
-        // TODO: why is this label different to (all!) other grouped table labels??
         UILabel *titleLabel =  (UILabel *)[headerView viewWithTag:150471];
         if (titleLabel) {
             titleLabel.frame = CGRectMake(titleLabel.frame.origin.x + 10.0f, titleLabel.frame.origin.y, titleLabel.frame.size.width, titleLabel.frame.size.height);

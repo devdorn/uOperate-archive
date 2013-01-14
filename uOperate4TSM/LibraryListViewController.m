@@ -13,7 +13,6 @@
 #import "TsmServer.h"
 #import "SVProgressHUD.h"
 
-#import "OperationItemActionParametersViewController.h"
 #import "OperationItemAction.h"
 #import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
@@ -211,9 +210,9 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    Library *selectedLibrary = [[self sourceItems] objectAtIndex:indexPath.row];
+    Library *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
     
-    [self selectTableViewCellForCurrentItem:selectedLibrary
+    [self selectTableViewCellForCurrentItem:selectedItem
                     forMaxiumSelectionCount:1
                                 atIndexPath:indexPath];
     

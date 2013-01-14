@@ -7,18 +7,7 @@
 //
 
 #import "DriveListViewController.h"
-#import "OperationsStore.h"
 #import "Drive.h"
-#import "OperationItemCell.h"
-#import "TsmServer.h"
-#import "SVProgressHUD.h"
-#import "BaseUITableViewController.h"
-
-#import "OperationItemActionParametersViewController.h"
-#import "OperationItemAction.h"
-#import "OperationItemActionParameterGroup.h"
-#import "OperationItemActionParameter.h"
-#import "OperationItemActionParameterValue.h"
 
 @implementation DriveListViewController
 
@@ -89,9 +78,9 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    Drive *selectedDrive = [[self sourceItems] objectAtIndex:indexPath.row];
+    Drive *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
     
-    [self selectTableViewCellForCurrentItem:selectedDrive 
+    [self selectTableViewCellForCurrentItem:selectedItem 
                     forMaxiumSelectionCount:[self.sourceItems count] 
                                 atIndexPath:indexPath];    
     // Update status bar

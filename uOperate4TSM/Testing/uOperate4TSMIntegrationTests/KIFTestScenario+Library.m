@@ -69,7 +69,6 @@
             
             // de-select item
             [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
-
             
             return KIFTestStepResultSuccess;
         } else {
@@ -82,30 +81,59 @@
     return scenario;
 }
 
-
 + (id)libraryScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId {
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test Properties for Action %@ and Item %@",actionName, itemId]];
     
-    // select item
-    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
-    
-    // open action sheet
-    [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionSheet]];
-    
-    // open properties window
-    [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
-    
-    // run differend tests
-    // and yes, switch in Obj-C sucks!
-    if ([actionName isEqualToString:@"audit library"]) {
-        [scenario addStepsFromArray:[KIFTestStep librayStepsForActionAuditlibrary]];
-        //[scenario addStep:[KIFTestStep stepToCancelParameterEditing]];
-        [scenario addStepsFromArray:[KIFTestStep stepsToExecuteActionWithParameter]];
-    }
-    
-    // de-select item
-    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+    KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper for library type dependent steps" executionBlock:^(KIFTestStep *step, NSError **error) {
 
+        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
+        NSString *type = [values objectForKey:@"libraryType"];
+        [scenario addStep:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item type '%@'", type]]];
+
+        // select item
+        [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+
+        // open action sheet
+        [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionSheet]];
+        
+        // open properties window
+        [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
+        
+        // run differend tests
+        // and yes, switch in Obj-C sucks!
+        
+        // checkin libvolume
+        if ([actionName isEqualToString:@"checkin libvolume"]) {
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinParameterAndValuesForLibraryType:type]];
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinVolumename]];
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinOwner]];
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinCheckLabelForLibraryType:type]];
+        }
+        
+        // checkout libvolume
+        if ([actionName isEqualToString:@"checkout libvolume"]) {
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckoutParameterAndValuesForLibraryType:type]];
+        }
+        
+        // label libvolume
+        if ([actionName isEqualToString:@"label libvolume"]) {
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureLabelParameterAndValuesForLibraryType:type]];
+            [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureLabelVolumeNameForLibraryType:type]];
+        }
+        
+        // since we don't have all parameters jet to execute and we don't want to save the values > cancel the dialog when finished
+        [scenario addStep:[KIFTestStep stepToCancelParameterEditing]];
+        //[scenario addStepsFromArray:[KIFTestStep stepsToExecuteActionWithParameter]];
+
+        
+        // de-select item
+        [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        return KIFTestStepResultSuccess;
+    }];
+    
+    [scenario addStep:wrapper];
+    
     return scenario;
 }
 
