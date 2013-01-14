@@ -238,7 +238,7 @@ namespace uOperate.TSMServer.Api.Tests {
             }
 
             if (type == typeof(Decimal)) {
-                return "NSDecimal";
+                return "NSDecimalNumber";
             }
 
             if (type == typeof(float)) {
@@ -251,7 +251,7 @@ namespace uOperate.TSMServer.Api.Tests {
 
             if (type == typeof(Single)
                 || type == typeof(Byte)) {
-                return "UInt8";
+                return "NSUInteger";
             }
 
             if (type == typeof(Boolean)) {

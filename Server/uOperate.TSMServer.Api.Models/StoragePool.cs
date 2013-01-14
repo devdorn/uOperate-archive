@@ -64,7 +64,8 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public string Access { get; set; }
         public string Description { get; set; }
         public string OverflowLocation { get; set; }
-        public string Collate { get; set; }
+        public string Cache { get; set; }
+        public string Collocate { get; set; }
         public byte ReclamationThreshold { get; set; }
         public int MaximumScratchVolumesAllowed { get; set; }
         public int NumberOfScratchColumesUsed { get; set; }
@@ -83,7 +84,7 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public string ActiveDataPools { get; set; }
         public string ContinueCopyOnError { get; set; }
         public string CRCData { get; set; }
-        public byte ReclamationProcess { get; set; }
+        public byte ReclamationProcesses { get; set; }
         public string OffsiteReclamationLimit { get; set; }
         public string ReclamationType { get; set; }
         public int ShredCount { get; set; }
