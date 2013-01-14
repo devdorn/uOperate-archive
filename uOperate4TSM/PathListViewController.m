@@ -8,6 +8,10 @@
 
 #import "PathListViewController.h"
 #import "Path.h"
+#import "OperationItemAction.h"
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameterComplexValue.h"
 
 @implementation PathListViewController
 
@@ -25,7 +29,21 @@
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
-    return YES;
+    
+    BOOL result = YES;
+    
+    // ### UPDate PATH mandatory check ###
+    if ([Common string:operationItemAction.name isEqualToString:@"UPDate PATH"]) {
+        Path *currentItem = [self.selectedItems objectAtIndex:0];
+        OperationItemActionParameter *parameterToValidate =  [operationItemAction operationItemActionParameterForName:@"LIBRary"];
+        if (parameterToValidate
+            && [currentItem.destionationType isEqualToString:@"DRive"]) {
+                parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue.content != nil);
+                result &= parameterToValidate.validParameterValue;
+         }
+    }
+    
+    return result;
 }
 
 #pragma mark - TableView

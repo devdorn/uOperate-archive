@@ -92,7 +92,7 @@
                                                                       ascending: (sortDirection == SortDirectionAscending)];
     NSMutableArray *result = [NSMutableArray array];
     
-    // ignore baseDisciptor in current sort request
+    // ignore baseDiscriptor in current sort request
     if (key != @"storagePoolName") {
         [result addObject:currentDescriptor];
     }
@@ -103,9 +103,8 @@
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
-    //    XLog();
     
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeDatamover
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeStoragePool
                                                                                      andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];

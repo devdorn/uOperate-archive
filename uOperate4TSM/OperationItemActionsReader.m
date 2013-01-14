@@ -401,6 +401,10 @@
             plistName = @"PathActions";
             break;
         }
+        case OperationItemTypeStoragePool: {
+            plistName = @"StoragePoolActions";
+            break;
+        }
         default:
             plistName = @"unknown";
             break;

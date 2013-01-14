@@ -81,6 +81,8 @@
 		012AF82E160214AA00A7D892 /* Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF825160214AA00A7D892 /* Icon-72.png */; };
 		012CB6D816A4351D000C4DEA /* StoragePoolListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6D716A4351D000C4DEA /* StoragePoolListViewController.m */; };
 		012CB6D916A4351D000C4DEA /* StoragePoolListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6D716A4351D000C4DEA /* StoragePoolListViewController.m */; };
+		012CB6DB16A44891000C4DEA /* StoragePoolActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */; };
+		012CB6DC16A44891000C4DEA /* StoragePoolActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */; };
 		0136C837156A47B80085118A /* MenuGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C836156A47B80085118A /* MenuGroup.m */; };
 		0136C83A156A49010085118A /* OperationsMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C839156A49010085118A /* OperationsMenu.m */; };
 		0136C83F156A682D0085118A /* DriveListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C83E156A682D0085118A /* DriveListViewController.m */; };
@@ -882,6 +884,7 @@
 		012AF825160214AA00A7D892 /* Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-72.png"; sourceTree = "<group>"; };
 		012CB6D616A4351D000C4DEA /* StoragePoolListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolListViewController.h; sourceTree = "<group>"; };
 		012CB6D716A4351D000C4DEA /* StoragePoolListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolListViewController.m; sourceTree = "<group>"; };
+		012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = StoragePoolActions.plist; sourceTree = "<group>"; };
 		013328071581E14D000B9C36 /* TsmServerMenuListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmServerMenuListViewController.h; sourceTree = "<group>"; };
 		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
 		0136C838156A49010085118A /* OperationsMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenu.h; sourceTree = "<group>"; };
@@ -1546,6 +1549,7 @@
 				0119242B159C55D20007F253 /* LibraryActions.plist */,
 				0119242D159DE9330007F253 /* DriveActions.plist */,
 				01A58973169AE96500356A5A /* DatamoverActions.plist */,
+				012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */,
 				01A58976169B04EA00356A5A /* PathActions.plist */,
 			);
 			name = OperationItemActionLists;
@@ -2675,6 +2679,7 @@
 				01B46BC4167A43DD00BA09C9 /* UrwTec Symbol.ttf in Resources */,
 				01A58975169AE96500356A5A /* DatamoverActions.plist in Resources */,
 				01A58978169B04EA00356A5A /* PathActions.plist in Resources */,
+				012CB6DC16A44891000C4DEA /* StoragePoolActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2889,6 +2894,7 @@
 				01F632711672265D0039B671 /* UrwTec Symbol.ttf in Resources */,
 				01A58974169AE96500356A5A /* DatamoverActions.plist in Resources */,
 				01A58977169B04EA00356A5A /* PathActions.plist in Resources */,
+				012CB6DB16A44891000C4DEA /* StoragePoolActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

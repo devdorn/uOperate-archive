@@ -8,6 +8,10 @@
 
 #import "StoragePoolListViewController.h"
 #import "StoragePool.h"
+#import "OperationItemAction.h"
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameterComplexValue.h"
 
 @implementation StoragePoolListViewController
 
@@ -25,7 +29,19 @@
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
-    return YES;
+    
+    BOOL result = YES;
+    
+    // ### BAckup STGpool mandatory check ###
+    if ([Common string:operationItemAction.name isEqualToString:@"BAckup STGpool"]) {
+        OperationItemActionParameter *parameterToValidate =  [operationItemAction operationItemActionParameterForName:@"copy_pool_name"];
+        if (parameterToValidate) {
+            parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue.content != nil);
+            result &= parameterToValidate.validParameterValue;
+        }
+    }
+    
+    return result;
 }
 
 #pragma mark - TableView
