@@ -13,8 +13,9 @@
 
 @property (nonatomic, copy) NSString *access;
 @property (nonatomic, copy) NSString *activeDataPools;
-@property (nonatomic) NSDecimal amountMigrated;
-@property (nonatomic, copy) NSString *collate;
+@property (nonatomic, strong) NSDecimalNumber *amountMigrated;
+@property (nonatomic, copy) NSString *cache;
+@property (nonatomic, copy) NSString *collocate;
 @property (nonatomic, copy) NSString *continueCopyOnError;
 
 // Property renamed because of compiler Error:
@@ -24,35 +25,35 @@
 
 @property (nonatomic, copy) NSString *cpyStoragePools;
 @property (nonatomic, copy) NSString *cRCData;
-@property (nonatomic) UInt8 delayPeriodForVolumeReuse;
-@property (nonatomic, copy) NSString *description;
+@property (nonatomic) NSUInteger delayPeriodForVolumeReuse;
+@property (nonatomic, copy) NSString *storagePoolDescription;
 @property (nonatomic, copy) NSString *deviceClassName;
 @property (nonatomic) NSInteger elapsedMigrationTime;
-@property (nonatomic) NSDecimal estimatedCapacity;
-@property (nonatomic) UInt8 highMigPct;
+@property (nonatomic, strong) NSDecimalNumber *estimatedCapacity;
+@property (nonatomic) NSUInteger highMigPct;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;
-@property (nonatomic) UInt8 lowMigPct;
+@property (nonatomic) NSUInteger lowMigPct;
 @property (nonatomic) NSInteger maximumScratchVolumesAllowed;
-@property (nonatomic) NSDecimal maximumSizeThreshold;
+@property (nonatomic, strong) NSDecimalNumber *maximumSizeThreshold;
 @property (nonatomic, copy) NSString *migrationContinue;
 @property (nonatomic) NSInteger migrationDelay;
 @property (nonatomic, copy) NSString *migrationInProgess;
-@property (nonatomic) UInt8 migrationProcesses;
+@property (nonatomic) NSUInteger migrationProcesses;
 @property (nonatomic, copy) NSString *nextStoragePool;
 @property (nonatomic) NSInteger numberOfScratchColumesUsed;
 @property (nonatomic, copy) NSString *offsiteReclamationLimit;
 @property (nonatomic, copy) NSString *overflowLocation;
-@property (nonatomic) NSDecimal pctLogical;
-@property (nonatomic) NSDecimal pctMigr;
-@property (nonatomic) NSDecimal pctUtil;
+@property (nonatomic, strong) NSDecimalNumber *pctLogical;
+@property (nonatomic) NSDecimalNumber *pctMigr;
+@property (nonatomic) NSDecimalNumber *pctUtil;
 @property (nonatomic, copy) NSString *reclaimStoragePool;
 @property (nonatomic, copy) NSString *reclamationInProgress;
-@property (nonatomic) UInt8 reclamationProcess;
-@property (nonatomic) UInt8 reclamationThreshold;
+@property (nonatomic) NSUInteger reclamationProcesses;
+@property (nonatomic) NSUInteger reclamationThreshold;
 @property (nonatomic, copy) NSString *reclamationType;
 @property (nonatomic) NSInteger shredCount;
-@property (nonatomic) NSDecimal spaceTriggerUtil;
+@property (nonatomic) NSDecimalNumber *spaceTriggerUtil;
 @property (nonatomic, copy) NSString *storagePoolDataFormat;
 @property (nonatomic, copy) NSString *storagePoolName;
 @property (nonatomic, copy) NSString *storagePoolType;

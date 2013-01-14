@@ -12,13 +12,13 @@
 @interface ConnectedServer : ConnectedComputer
 
 @property (nonatomic) YesNoType allowReplacement;
-@property (nonatomic, copy) NSString *description;
+@property (nonatomic, copy) NSString *connectedServerDescription;
 @property (nonatomic) NSInteger graceDeletionPeriod;
 @property (nonatomic, copy) NSString *profile;
 @property (nonatomic, copy) NSString *serverName;
 @property (nonatomic, copy) NSString *serverPasswordSet;
 @property (nonatomic, copy) NSString *validateProtocol;
-@property (nonatomic) UInt8 virtualVolumeInvalidSignOnCount;
+@property (nonatomic) NSUInteger virtualVolumeInvalidSignOnCount;
 @property (nonatomic, copy) NSString *virtualVolumePasswordSet;
 @property (nonatomic, strong) NSDate *virtualVolumePasswordSetDate;
 

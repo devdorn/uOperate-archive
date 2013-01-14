@@ -103,6 +103,11 @@
         }
         result = [dateFormatter stringFromDate:(NSDate *)object];
     }
+    
+    if ([object isKindOfClass:[NSDecimalNumber class]]) {
+        result =  [((NSDecimalNumber *)object) descriptionWithLocale:[NSLocale currentLocale]];
+    }
+    
     return result;
 }
 

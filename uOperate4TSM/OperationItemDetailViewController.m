@@ -29,10 +29,9 @@
 
 -(void)loadView {
     [super loadView];
-
     LabelValueView *labelView = [[LabelValueView alloc]
                                  initWithLabelAndValueCollection:[_detailObject labelValueListFromObject] 
-                                 andFrame:self.view.frame];
+                                 andFrame:CGRectMake(self.view.frame.origin.x, self.view.frame.origin.y, self.view.frame.size.width, self.view.frame.size.height)];
 
     _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)];
     _scrollView.contentSize =  labelView.contentSize;

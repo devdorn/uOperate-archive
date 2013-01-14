@@ -53,8 +53,8 @@
 
             // if the current size of the label don't fit in the free space: shrink the lable width 
             // and do linebreaks
-            if ((currentX + valueLabel.frame.size.width >= self.frame.size.width)) {
-                 CGFloat freeSpace = self.frame.size.width - currentX - DEFAULT_MARGIN_RIGHT;
+            if ((currentX + valueLabel.frame.size.width + DEFAULT_MARGIN_RIGHT >= self.frame.size.width)) {
+                CGFloat freeSpace = self.frame.size.width - currentX - DEFAULT_MARGIN_RIGHT;
                 [self shrinkAndRepositionLabel:valueLabel fromX:currentX toWidth:freeSpace];
             }
             
