@@ -65,7 +65,7 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public string Description { get; set; }
         public string OverflowLocation { get; set; }
         public string Cache { get; set; }
-        public string Collate { get; set; }
+        public string Collocate { get; set; }
         public byte ReclamationThreshold { get; set; }
         public int MaximumScratchVolumesAllowed { get; set; }
         public int NumberOfScratchColumesUsed { get; set; }
