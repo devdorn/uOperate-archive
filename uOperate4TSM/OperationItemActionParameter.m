@@ -64,6 +64,8 @@
         [copy setKeyForUserDefaults:self.keyForUserDefaults];
         [copy setRootParameter:self.rootParameter];
         [copy setValidParameterValue:self.validParameterValue];
+        [copy setUpdateActionParameterValue:self.updateActionParameterValue];
+        [copy setUpdatePropertyName:self.updatePropertyName];
         
         // we can't make a deep copy because we have an infinite loop
         // pointer must be set from the parent (OperationItemActionParameterGroup in this case)
@@ -98,7 +100,9 @@
     [encoder encodeObject:self.customValuesControllerName forKey:@"customValuesControllerName"];
     [encoder encodeObject:self.parameterValue forKey:@"parameterValue"]; 
     [encoder encodeObject:self.keyForUserDefaults forKey:@"keyForUserDefaults"]; 
-    [encoder encodeBool:self.rootParameter forKey:@"rootParameter"];     
+    [encoder encodeBool:self.rootParameter forKey:@"rootParameter"];
+    [encoder encodeBool:self.updateActionParameterValue forKey:@"updateActionParameterValue"];
+    [encoder encodeObject:self.updatePropertyName forKey:@"updatePropertyName"];
 }
 
 - (id)initWithCoder:(NSCoder *)decoder {
@@ -119,6 +123,8 @@
         self.parameterValue = [decoder decodeObjectForKey:@"parameterValue"];  
         self.keyForUserDefaults = [decoder decodeObjectForKey:@"keyForUserDefaults"];  
         self.rootParameter = [decoder decodeBoolForKey:@"rootParameter"];
+        self.updateActionParameterValue = [decoder decodeBoolForKey:@"updateActionParameterValue"];
+        self.updatePropertyName = [decoder decodeObjectForKey:@"updatePropertyName"];  
     }
     return self;
 }
@@ -196,13 +202,15 @@
         if (self.saveParameterValuesForOperationItems 
             && self.isRootParameter
             && !(_parameterValue.operationItemActionParameters 
-                 && _parameterValue.operationItemActionParameterValues)) {
+                 && _parameterValue.operationItemActionParameterValues))
+        {
             OperationItemActionParameter *defrostedParam = [self loadFromUserDefault];
             if (defrostedParam) {
                 defrostedParam.possibleValues = self.possibleValues;
                 [self parameterValueWithDefrostedParameter:defrostedParam];
-//                XLog(@"_parameterValue.operationItemActionParameterValue.content = %@", _parameterValue.operationItemActionParameterValue.content);
             }
+        } else if (self.isUpdateActionParameterValue) {
+            _parameterValue = [self parameterValueFromOperationItem];
         }
     }
     
@@ -285,6 +293,43 @@
         // we need one aditional setting from parameter. Everything else should be calculated at runtime ;)
         result.required = self.required;
     }
+    return result;
+}
+
+
+- (OperationItemActionParameterComplexValue *)parameterValueFromOperationItem {
+    if (!self.isRootParameter) {
+        return nil;
+    }
+    
+    OperationItemActionParameterComplexValue *result = [[OperationItemActionParameterComplexValue alloc] init];
+    OperationItem *currentOperationItem = [self.operationItems objectAtIndex:0];
+    
+    id currentValue = [currentOperationItem valueForKey:self.updatePropertyName];
+
+    if (!currentValue) {
+        return result;
+    }
+
+    BOOL addMultible = NO;
+    NSArray *values;
+    
+    if ([self.type isEqualToString:kDynamicListParameter]) {
+        // we have to check, if there are multiple values
+        values = [currentValue componentsSeparatedByString:@","];
+        addMultible = values.count > 0;
+    }
+    
+    if (addMultible) {
+        for (NSString *newVal in values) {
+            OperationItemActionParameterValue *paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.type content:newVal andOperationItemActionParameter:self];
+            [result.operationItemActionParameterValues addObject:paramVal];
+        }
+    } else {
+        OperationItemActionParameterValue *paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.type content:currentValue andOperationItemActionParameter:self];
+        [result.operationItemActionParameterValues addObject:paramVal];
+    }
+    
     return result;
 }
 

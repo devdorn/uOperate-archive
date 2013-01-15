@@ -72,8 +72,7 @@
         NSUInteger numberOfMatches;
 
         for (NSString *expr in self.operationItemActionParameter.validationExpressions) {
-            NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive
-                                                                                     error:nil];
+            NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive error:nil];
 
             numberOfMatches = [regex numberOfMatchesInString:text
                                                      options:0
@@ -113,7 +112,7 @@
         }
     }
     
-    // for custom cells we need the customCell name for later use (like dertmine value at de-frost/frosting params)
+    // for custom cells we need the customCell name for later use (like determine value at de-frost/frosting params)
     paramVal.customCellName = baseFormFieldCell.type;
 
     if (changed) {

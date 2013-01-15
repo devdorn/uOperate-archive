@@ -48,6 +48,8 @@
 @property (nonatomic, copy) NSString *keyForUserDefaults;
 @property (nonatomic, readonly) NSArray *operationItems;
 @property (nonatomic, getter = hasValidParameterValue) BOOL validParameterValue;
+@property (nonatomic, getter = isUpdateActionParameterValue) BOOL updateActionParameterValue;
+@property (nonatomic, copy) NSString *updatePropertyName;
 
 - (NSString *)executionCommand;
 

@@ -23,6 +23,7 @@
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, copy) NSString *executionCommand;
 @property (nonatomic, copy) NSString *customPopUpController;
+@property (nonatomic, getter = isUpdateAction) BOOL updateAction;
 
 + (NSMutableArray *)actionTitlesForSelectedItem:(NSArray *)selectedItems andPossibleActions:(NSArray *)actions andCapabilityList:(NSArray *)capabilities;
 

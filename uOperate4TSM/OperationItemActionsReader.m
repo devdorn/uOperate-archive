@@ -190,6 +190,10 @@
         if ([actionDict objectForKey:@"Hidden"]) {
             action.hidden = [[actionDict objectForKey:@"Hidden"] boolValue];                
         }
+
+        if ([actionDict objectForKey:@"UpdateAction"]) {
+            action.updateAction = [[actionDict objectForKey:@"UpdateAction"] boolValue];
+        }
         
         action.customPopUpController = [actionDict objectForKey:@"customPopUpController"];
         
@@ -301,6 +305,12 @@
     //            [self printPossibleValues:val];
     //        }
 
+    // if action is "update action", we have to handle parameter values different
+    parameter.updateActionParameterValue = paramGroup.operationItemAction.isUpdateAction;
+    if (parameter.updateActionParameterValue) {
+        parameter.saveParameterValuesForOperationItems = NO;
+    }
+    
     return parameter;
 }
 

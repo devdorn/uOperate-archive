@@ -43,6 +43,7 @@
         _identifier = indentifier;
         _hidden = NO;
         _needOperationItem = YES; //default!
+        _updateAction = NO;
     }
     
     return self;
@@ -65,6 +66,7 @@
         [copy setHidden:self.hidden];
         [copy setNeedOperationItem:self.needOperationItem];
         [copy setCustomPopUpController:self.customPopUpController];
+        [copy setUpdateAction:self.updateAction];
         
 //        XLog(@"copy : %@", [copy title]);  
         
@@ -128,10 +130,13 @@
 }
 
 - (void)saveChoosenParameterValuesAsUserDefault {
+    // update actions always use the values from the operation item
+    if (self.isUpdateAction) {
+        return;
+    }
+    
     for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
-//        XLog(@"Group > Action Pointer = %@ (%@)", group.operationItemAction.title, self.title);
         for (OperationItemActionParameter *param in group.visibleParameters) {
-//            XLog(@"Param > Group Pointer = %@ (%@)", param.operationItemActionParameterGroup.title, group.title);
             [param saveAsUserDefault];
         }
     }
