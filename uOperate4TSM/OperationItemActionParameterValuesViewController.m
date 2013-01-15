@@ -390,11 +390,6 @@
     // default behavior
     OperationItemActionParameterValue *paramValue = currentItem;
     
-//    // uncheck handling
-//    if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
-//        return;
-//    }    
-    
     // custom cell!
     if (paramValue.customCellName.length) {
         [tableView deselectRowAtIndexPath:indexPath animated:NO];
@@ -405,9 +400,6 @@
     NSString *type = [[self operationItemActionParameter] type];
     if ([type isEqualToString:kDynamicListParameter]) {
         // multi select dynam. list
-//        [[self selectedItems] addObject:paramValue];
-//        [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
-//        [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
 
         // if we don't have any restrictions, we can select all items
         NSInteger count = self.operationItemActionParameter.maxDynamicListValueSelection;
@@ -421,9 +413,6 @@
         [self valueChanged];
     } else if (self.operationItemActionParameter.visiblePossibleValues.count) {
         // single select static list (default)
-//        [self selectCellAtIndexPath:indexPath];
-//        [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
-
         [self selectTableViewCellForOperationItemActionParameterValue:paramValue
                                               forMaxiumSelectionCount:1 atIndexPath:indexPath];
         

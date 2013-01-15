@@ -456,6 +456,11 @@
                     if ([content isEqual:currentValue]) {
                         content = nil;
                     }
+
+// TODO: "" for "empty" Values!
+//                    if (content == nil && currentValue != nil) {
+//                        content = @"\"\"";
+//                    }
                 }
 
                 if (content) {
@@ -474,18 +479,22 @@
                 if ([content isEqual:currentValue]) {
                     content = nil;
                 }
+                
+// TODO: "" for "empty" Values!
+//                    if (content == nil && currentValue != nil) {
+//                        content = @"\"\"";
+//                    }
+
             }
             
             if (content) {
-                if(self.isManualParameterType) {
-                    content =  [Common stringWithSpacesQuoted:content];
-                }
                 [tmpArray addObject:content];
             }
         }
         
         if ([tmpArray count] > 0) {
-            result = [NSString stringWithFormat:@"%@=%@", self.name, [tmpArray componentsJoinedByString:@","]];
+            NSString *values = [tmpArray componentsJoinedByString:@","];
+            result = [NSString stringWithFormat:@"%@=%@", self.name, [Common stringWithSpacesQuoted:values]];
         }
     }
     
