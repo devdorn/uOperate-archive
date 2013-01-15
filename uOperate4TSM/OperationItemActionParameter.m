@@ -298,14 +298,14 @@
 
 
 - (OperationItemActionParameterComplexValue *)parameterValueFromOperationItem {
-    if (!self.isRootParameter) {
+    if (!self.isRootParameter || self.operationItems.count == 0) {
         return nil;
     }
     
     OperationItemActionParameterComplexValue *result = [[OperationItemActionParameterComplexValue alloc] init];
     OperationItem *currentOperationItem = [self.operationItems objectAtIndex:0];
     
-    id currentValue = [currentOperationItem valueForKey:self.updatePropertyName];
+    NSString *currentValue = [Common convertToString:[currentOperationItem valueForKey:self.updatePropertyName]];
 
     if (!currentValue) {
         return result;
@@ -323,11 +323,21 @@
     if (addMultible) {
         for (NSString *newVal in values) {
             OperationItemActionParameterValue *paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.type content:newVal andOperationItemActionParameter:self];
+            result.operationItemActionParameterValues = [[NSMutableArray alloc] init];
             [result.operationItemActionParameterValues addObject:paramVal];
         }
     } else {
+        // check bool "List"
+        BOOL isBool = (self.possibleValues.count == 2);
+        for (OperationItemActionParameterValue *val in self.possibleValues) {
+            isBool &= [val.content isEqualToString:@"Yes"] || [val.content isEqualToString:@"No"];
+        }
+        if (isBool) {
+            currentValue = (([currentValue isEqualToString:@"1"]) ? @"Yes" : @"No");
+        }
+        
         OperationItemActionParameterValue *paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.type content:currentValue andOperationItemActionParameter:self];
-        [result.operationItemActionParameterValues addObject:paramVal];
+        result.operationItemActionParameterValue = paramVal;
     }
     
     return result;
