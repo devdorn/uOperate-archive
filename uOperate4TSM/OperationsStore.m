@@ -1290,10 +1290,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
         storagePool.storagePoolDataFormat = dataFormat;
         
-
-        // ACTIVEdata
-        // COpy
-        // TBD: random end sequential stgpools > ???
         if (i % 1 == 0) {
             storagePool.storagePoolType = @"PRimary";
         } else if (i % 2 == 0) {
@@ -1302,6 +1298,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             storagePool.storagePoolType = @"COpy";
         }
 
+        if (i % 1 == 0) {
+            storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieSequential;
+        } else {
+            storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieRandom;
+        }
+        
         if (i % 3 == 0) {
             storagePool.deviceClassName = @"CENTERA";
         } else {

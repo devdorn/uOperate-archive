@@ -62,6 +62,7 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Offsite Recl. Limit" andValue:self.offsiteReclamationLimit],
                               [[KeyLabelValue alloc]initWithLabel:@"Reclamation Type" andValue:self.reclamationType],
                               [[KeyLabelValue alloc]initWithLabel:@"Overwrite Data" andValue:[NSNumber numberWithUnsignedInteger:self.shredCount]],
+//                              TODO: wait for Herbert
 //                              [[KeyLabelValue alloc]initWithLabel:@"Deduplicate Data" andValue:??],
 //                              [[KeyLabelValue alloc]initWithLabel:@"Processes for Identifying Duplicates" andValue:??],
 //                              [[KeyLabelValue alloc]initWithLabel:@"Duplicate Data Not Stored" andValue:??],

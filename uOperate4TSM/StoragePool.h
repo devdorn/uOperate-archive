@@ -57,5 +57,7 @@
 @property (nonatomic, copy) NSString *storagePoolDataFormat;
 @property (nonatomic, copy) NSString *storagePoolName;
 @property (nonatomic, copy) NSString *storagePoolType;
+@property (nonatomic) DeviceClassAccessStrategie deviceClassAccessStrategie;
+
 
 @end

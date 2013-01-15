@@ -48,7 +48,7 @@
     
     UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:datamover.isOnline];
     [[cell rightImageView] setImage:statusImage];
-    [cell setHideProcessIndicatorButton:!datamover.hasRunningProcesses];
+    [cell setHideProcessIndicatorButton:YES];
     
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:datamover.moverName, nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
