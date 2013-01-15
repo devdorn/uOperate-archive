@@ -1148,8 +1148,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // list
         datamover.moverName = [self stringWithString:@"A_Mover Name" andCounter:20 * i];
         datamover.moverType = [self stringWithString:@"B_Mover Type" andCounter:20 * i];
-        datamover.hLAddress = [self stringWithString:@"C_HL Address" andCounter:20 * i];
-        datamover.lLAddress = [self stringWithString:@"D_LL Address" andCounter:20 * i];
+        datamover.hLAddress = @"123";
+        datamover.lLAddress = @"65300";
         datamover.userName = [self stringWithString:@"E_Username" andCounter:20 * i];
         datamover.dataFormat = [self stringWithString:@"F_Data format" andCounter:20 * i];
         

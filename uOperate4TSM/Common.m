@@ -108,10 +108,6 @@
         result =  [((NSDecimalNumber *)object) descriptionWithLocale:[NSLocale currentLocale]];
     }
     
-//    if (object ) {
-//        <#statements#>
-//    }
-    
     return result;
 }
 

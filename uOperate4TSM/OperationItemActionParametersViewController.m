@@ -127,6 +127,8 @@
             
        isValid = [self.delegate operationItemActionParametersViewController:self evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]
          withChangedParameter:parameter];
+         
+       isValid &= self.operationItemAction.executionCommand.length > 0;
     }
     
     if (isValid) {

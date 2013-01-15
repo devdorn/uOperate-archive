@@ -75,8 +75,6 @@
         for (OperationItemActionParameterValue *value in ((OperationItemActionParameter *)copy).possibleValues) {
             value.operationItemActionParameter = copy;
         }
-        
-//        XLog(@"copy : %@", [copy name]);        
     }
     
     return copy;
@@ -225,9 +223,7 @@
 - (OperationItemActionParameterComplexValue *)parameterValueWithDefrostedParameter:(OperationItemActionParameter *)defrostedParam {
         // first check "normal" values
         for (OperationItemActionParameterValue *value in defrostedParam.parameterValue.operationItemActionParameterValues) {
-//            XLog(@"defrosted value = %@", value.content);
             OperationItemActionParameterValue *newValue = [self operationItemActionParameterValueFromFrozenValue:value];
-//            XLog(@"newValue from defrosted value = %@", newValue.content);
             if (newValue) {
                 if (!_parameterValue.operationItemActionParameterValues) {
                     _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
@@ -254,7 +250,6 @@
                 newParam.parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
                 
                 newParam.parameterValue =  [newParam parameterValueWithDefrostedParameter:defrostedSubParam];
-//                XLog(@"**** about to add parameter:%@ with value %@ from defrosted:%@", newParam.name, newParam.parameterValue.operationItemActionParameterValue.content, defrostedSubParam.name);
                 
                 if (!_parameterValue.operationItemActionParameters) {
                     _parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
@@ -328,12 +323,8 @@
         }
     } else {
         // check bool "List"
-        BOOL isBool = (self.possibleValues.count == 2);
-        for (OperationItemActionParameterValue *val in self.possibleValues) {
-            isBool &= [val.content isEqualToString:@"Yes"] || [val.content isEqualToString:@"No"];
-        }
-        if (isBool) {
-            currentValue = (([currentValue isEqualToString:@"1"]) ? @"Yes" : @"No");
+        if ([self isBooleanListParameter]) {
+            currentValue = [self convertStringValueToListEntry:currentValue];
         }
         
         OperationItemActionParameterValue *paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.type content:currentValue andOperationItemActionParameter:self];
@@ -348,8 +339,6 @@
         return nil;
     }
     
-//    XLog(@"ParameterName : %@ with key %@", self.name, self.keyForUserDefaults);
-    
     OperationItemActionParameter *result;
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore] 
                                objectForKey:[self keyForUserDefaults]];
@@ -360,7 +349,6 @@
             result.operationItemActionParameterGroup = self.operationItemActionParameterGroup;
         }
     }
-    //    XLog(@"ParameterName : %@ with key %@", result.name, [self keyForCurrentParameter]);
     return result;
 }
 
@@ -380,8 +368,6 @@
 }
 
 - (void)saveAsUserDefault {
-//    XLog(@"ParameterName : %@ with key %@", self.name, self.keyForUserDefaults);
-    
     [self cleanValues];
     NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
     [[SettingsStoreUserDefaults sharedStore] 
@@ -428,13 +414,10 @@
                 
                 if (foundIdx < parameter.parameterValue.operationItemActionParameters.count) {
                     OperationItemActionParameter *param =[parameter.parameterValue.operationItemActionParameters objectAtIndex:foundIdx];
-//                    XLog(@"Entering loop with param: %@", param.name);
-//                    XLog(@"result pre-loop: %@", result);
                     NSString *loopResult = [param executionCommandWithString:nil andParameter:param];
                     if (loopResult) {
                         result = [result stringByAppendingFormat:@" %@", loopResult];
                     }
-//                    XLog(@"with post-loop: %@", result);
                 }
             } else {
                 OperationItemActionParameterValue *valueWithContent;
@@ -458,6 +441,18 @@
                 } else { // custom cells are responsable for there content. they are not pre-defined
                     content = parameter.parameterValue.operationItemActionParameterValue.content;
                 }
+                
+                if (self.isUpdateActionParameterValue && self.operationItems.count == 1) {
+                    id currentValue = [[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName];
+
+                    if ([self isBooleanListParameter]) {
+                        currentValue = [self convertStringValueToListEntry:[Common convertToString:currentValue]];
+                    }
+
+                    if ([content isEqual:currentValue]) {
+                        content = nil;
+                    }
+                }
 
                 if (content) {
                     result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
@@ -469,8 +464,18 @@
         NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
         for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
             NSString *content = value.content;
+            
+            if (self.isUpdateActionParameterValue && self.operationItems.count == 1) {
+                id currentValue = [[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName];
+                if ([content isEqual:currentValue]) {
+                    content = nil;
+                }
+            }
+            
             if (content) {
-                //content = [Common stringWithSpacesQuoted:content];
+                if(self.isManualParameterType) {
+                    content =  [Common stringWithSpacesQuoted:content];
+                }
                 [tmpArray addObject:content];
             }
         }
@@ -558,6 +563,19 @@
 - (NSArray *)operationItems {
     return self.operationItemActionParameterGroup.operationItemAction.operationItems;
 }
+
+- (NSString *)convertStringValueToListEntry:(NSString *)value {
+    return (([value isEqualToString:@"1"]) ? @"Yes" : @"No");
+}
+
+- (BOOL)isBooleanListParameter {
+    BOOL isBool = (self.possibleValues.count == 2);
+    for (OperationItemActionParameterValue *val in self.possibleValues) {
+        isBool &= [val.content isEqualToString:@"Yes"] || [val.content isEqualToString:@"No"];
+    }
+    return isBool;
+}
+
 
 #pragma mark -
 

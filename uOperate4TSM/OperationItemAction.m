@@ -79,12 +79,12 @@
 }
 
 - (NSString *)executionCommand {
-    NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+    NSMutableArray *parameterCommandsArray = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
         for (OperationItemActionParameter *parameter in group.visibleParameters) {
             NSString *command = parameter.executionCommand;
             if (command) {
-                [tmpArray addObject:command];                
+                [parameterCommandsArray addObject:command];                
             }
         }
     }
@@ -94,7 +94,11 @@
         [operationItemTitles addObject:operationItem.contextString];
     }
     
-    return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [tmpArray componentsJoinedByString:@" "]];
+    if (self.isUpdateAction && parameterCommandsArray.count == 0) {
+        return @"";
+    }
+    
+    return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [parameterCommandsArray componentsJoinedByString:@" "]];
 }
 
 - (BOOL)isParameterless {
