@@ -102,5 +102,10 @@
         Yes,
         Client
     }
+
+    public enum DeviceClassAccessStrategie {
+        Sequential,
+        Random
+    }
 }
 

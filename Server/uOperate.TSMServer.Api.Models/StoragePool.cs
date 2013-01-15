@@ -88,5 +88,8 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public string OffsiteReclamationLimit { get; set; }
         public string ReclamationType { get; set; }
         public int ShredCount { get; set; }
+
+        // information comes from the deviceclass table. We have to query for DeviceClassName.... 
+        public DeviceClassAccessStrategie DeviceClassAccessStrategie { get; set; }
     }
 }
