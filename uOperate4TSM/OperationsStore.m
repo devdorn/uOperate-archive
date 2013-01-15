@@ -1310,7 +1310,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             storagePool.deviceClassName = [self stringWithString:@"Device Class Name" andCounter:20 * i];
         }
 
-        
         storagePool.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:120 *i];
         storagePool.lastUpdate = [NSDate date];
         
