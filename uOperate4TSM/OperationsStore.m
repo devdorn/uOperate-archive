@@ -1178,20 +1178,20 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         Path *path = [[Path alloc] init];
 
         // list
-        path.sourceName = [self stringWithString:@"A_Source Name" andCounter:20 * i];
-        path.sourceType = [self stringWithString:@"B_Source Type" andCounter:20 * i];
-        path.destinationName = [self stringWithString:@"C_Destination Name" andCounter:20 * i];
-        path.destionationType = [self stringWithString:@"D_Destination Type" andCounter:20 * i];
-        path.libraryName = [self stringWithString:@"E_Library Name" andCounter:20 * i];
-        path.nodeName = [self stringWithString:@"F_Node Name" andCounter:20 * i];
-        path.device = [self stringWithString:@"G_Device" andCounter:20 * i];
-        path.externalManager = [self stringWithString:@"H_External Manager" andCounter:20 * i];
-        path.lun = [self stringWithString:@"I_Lun" andCounter:20 * i];
+        path.sourceName = [self stringWithString:@"Source Name" andCounter:20 * i];
+        path.sourceType = [self stringWithString:@"Source Type" andCounter:20 * i];
+        path.destinationName = [self stringWithString:@"Destination Name" andCounter:20 * i];
+        path.destionationType = [self stringWithString:@"Destination Type" andCounter:20 * i];
+        path.libraryName = [self stringWithString:@"Library Name" andCounter:10 * i];
+        path.nodeName = [self stringWithString:@"Node Name" andCounter:20 * i];
+        path.device = [self stringWithString:@"Device" andCounter:20 * i];
+        path.externalManager = [self stringWithString:@"External Manager" andCounter:20 * i];
+        path.lun = [self stringWithString:@"Lun" andCounter:20 * i];
         path.initiatorId = 20 * i;
-        path.directory = [self stringWithString:@"J_Directory" andCounter:20 * i];
+        path.directory = [self stringWithString:@"Directory" andCounter:20 * i];
         
         // rest
-        [path setLastUpdateBy:[self stringWithString:@"K_Last Updated by" andCounter:120 *i]];
+        [path setLastUpdateBy:[self stringWithString:@"Last Updated by" andCounter:120 *i]];
         [path setLastUpdate:[NSDate date]];
         
         if (i % 3 == 0) {

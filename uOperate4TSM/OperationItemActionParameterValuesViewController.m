@@ -17,6 +17,7 @@
 #import "TsmServer.h"
 #import "BaseUITableViewController.h"
 #import "SVProgressHUD.h"
+#import "Session.h"
 
 #import "OperationItemActionParametersViewController.h"
 
@@ -38,9 +39,7 @@
     
     // dynamic value handling
     if ([self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
-        
         if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-
             [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
                 if (!error) {
                     self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
@@ -56,6 +55,25 @@
                 }
             }];
         }
+        
+        if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
+            [[OperationsStore sharedStore] loadOperationItemsForServer:[Session sharedSession].currentServer withOperationItemTyp:OperationItemTypeLibrary withRequestIdentifier:self
+                                                              andBlock:^(id data, NSError *error) {
+                if (!error) {
+                    self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
+                    _dynamicListDataSourceItems = data;
+                    [self reloadTableData];
+                    [SVProgressHUD dismiss];
+                } else {
+                    [SVProgressHUD dismiss];
+                    UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                        [self cancel:self];
+                    }];
+                    [alert show];
+                }
+            }];
+        }
+
         
         UISearchBar *searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 45)];
         searchBar.delegate = self;
@@ -372,11 +390,10 @@
     // default behavior
     OperationItemActionParameterValue *paramValue = currentItem;
     
-         
-    // uncheck handling
-    if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
-        return;
-    }    
+//    // uncheck handling
+//    if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
+//        return;
+//    }    
     
     // custom cell!
     if (paramValue.customCellName.length) {
@@ -388,14 +405,28 @@
     NSString *type = [[self operationItemActionParameter] type];
     if ([type isEqualToString:kDynamicListParameter]) {
         // multi select dynam. list
-        [[self selectedItems] addObject:paramValue];
-        [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
-        [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
+//        [[self selectedItems] addObject:paramValue];
+//        [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
+//        [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
+
+        // if we don't have any restrictions, we can select all items
+        NSInteger count = self.operationItemActionParameter.maxDynamicListValueSelection;
+        if (count == 0) {
+            count = self.operationItemActionParameter.visiblePossibleValues.count;
+        }
+        
+        [self selectTableViewCellForOperationItemActionParameterValue:paramValue
+                                              forMaxiumSelectionCount:count atIndexPath:indexPath];
+        
         [self valueChanged];
     } else if (self.operationItemActionParameter.visiblePossibleValues.count) {
         // single select static list (default)
-        [self selectCellAtIndexPath:indexPath];
-        [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
+//        [self selectCellAtIndexPath:indexPath];
+//        [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
+
+        [self selectTableViewCellForOperationItemActionParameterValue:paramValue
+                                              forMaxiumSelectionCount:1 atIndexPath:indexPath];
+        
         [self valueChanged];
     }
 

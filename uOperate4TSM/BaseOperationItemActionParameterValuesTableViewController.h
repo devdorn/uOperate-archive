@@ -32,6 +32,9 @@
 
 - (BOOL)didUncheckTableViewCellForOperationItemActionParameterValue:(OperationItemActionParameterValue *)paramValue atIndexPath:(NSIndexPath *)indexPath;
 - (void)setCellValueForTableViewCell:(UITableViewCell *)cell withOpertionItemActionParameterValue:(OperationItemActionParameterValue *)possibleValue forParameterType:(NSString *)parameterType;
+- (void)selectTableViewCellForOperationItemActionParameterValue:(OperationItemActionParameterValue *)paramValue
+                               forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount
+                                           atIndexPath:(NSIndexPath *)indexPath;
 
 - (NSArray *)sourceItems;
 - (NSArray *)additionalSourceItems;

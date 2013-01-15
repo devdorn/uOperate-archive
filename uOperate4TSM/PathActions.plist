@@ -54,16 +54,20 @@
 			<dict>
 				<key>Parameters</key>
 				<array>
-					<dict>
-						<key>Type</key>
-						<string>StringParameter</string>
-						<key>Name</key>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>LibraryList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                        <key>Name</key>
 						<string>LIBRary</string>
                         <key>UpdatePropertyName</key>
                         <string>libraryName</string>
 						<key>Required</key>
 						<true/>
-					</dict>
+                    </dict>
 				</array>
 			</dict>
 			<dict>

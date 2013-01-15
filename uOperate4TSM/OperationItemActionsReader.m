@@ -278,7 +278,7 @@
 
     parameter.validationExpressions = [actionParamDict objectForKey:@"ValidationExpressions"];
     
-    parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];  
+    parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];
 
     if ([actionParamDict objectForKey:@"Required"]) {
         parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue]; 
@@ -311,6 +311,8 @@
         parameter.saveParameterValuesForOperationItems = NO;
         parameter.updatePropertyName = [actionParamDict objectForKey:@"UpdatePropertyName"];
     }
+    
+    parameter.maxDynamicListValueSelection = [[actionParamDict objectForKey:@"MaximumSelectionCount"] intValue];
     
     return parameter;
 }

@@ -22,6 +22,7 @@
 #define kCustomControlParameter @"CustomControlParameter"
 
 #define kDataSourceKeyServerList @"ServerList"
+#define kDataSourceKeyLibraryList @"LibraryList"
 
 @interface OperationItemActionParameter : NSObject <NSCopying, NSCoding>
 
@@ -50,6 +51,7 @@
 @property (nonatomic, getter = hasValidParameterValue) BOOL validParameterValue;
 @property (nonatomic, getter = isUpdateActionParameterValue) BOOL updateActionParameterValue;
 @property (nonatomic, copy) NSString *updatePropertyName;
+@property (nonatomic) NSInteger maxDynamicListValueSelection;
 
 - (NSString *)executionCommand;
 

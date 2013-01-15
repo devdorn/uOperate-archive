@@ -236,6 +236,32 @@
     [self setSelectedItem:[self sourceItemAtIndexPath:indexPath]];
 }
 
+- (void)selectTableViewCellForOperationItemActionParameterValue:(OperationItemActionParameterValue *)paramValue
+                  forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount
+                              atIndexPath:(NSIndexPath *)indexPath{
+    
+    // uncheck handling
+    if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
+        return;
+    }
+    
+    UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
+    [self selectCell:cell];
+    [[self selectedItems] addObject:paramValue];
+
+    XLog(@"selected = %d > %d",self.selectedItems.count, maximumSelectionCount);
+    
+    if (self.selectedItems.count > maximumSelectionCount) {
+        if (maximumSelectionCount == 1) {
+            // deselect the other cell and select this one
+            [self selectCellAtIndexPath:indexPath];
+        }
+        return;
+    }
+    
+    [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
+}
+
 - (NSIndexPath *)indexPathForCurrentSelectedItem {
     return [NSIndexPath indexPathForRow:
             [[[self sectionAwareActionParameterValues] objectAtIndex:0]
@@ -346,6 +372,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     return nil;
 }
+
 
 #pragma mark-
 

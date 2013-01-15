@@ -113,6 +113,8 @@
                         <string>ServerList</string>
                         <key>Name</key>
                         <string>OWNer</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                     </dict>
                     <dict>
                         <key>Name</key>

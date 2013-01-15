@@ -23,6 +23,8 @@
 #import "TsmServerListViewController.h"
 #import "EmptyPanelViewController.h"
 
+#import "Session.h"
+
 #import "SVProgressHUD.h"
 
 #define kLastServerId @"LastServerId"
@@ -460,7 +462,8 @@
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
     TsmServer *currentServer = [self.sourceItems objectAtIndex:[indexPath row]]; 
-
+    [Session sharedSession].currentServer = currentServer;
+    
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
     

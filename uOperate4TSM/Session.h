@@ -9,10 +9,13 @@
 #import <Foundation/Foundation.h>
 #import "User.h"
 
+@class TsmServer;
+
 @interface Session : NSObject
 
 @property (nonatomic, strong) id accessToken;
 @property (nonatomic, strong) User *currentUser;
+@property (nonatomic, strong) TsmServer *currentServer;
 @property (nonatomic, readonly) NSString *currentLanguageLocale;
 @property (nonatomic, readonly) NSString *appVersion;
 @property (nonatomic, readonly) NSString *systemVersion;

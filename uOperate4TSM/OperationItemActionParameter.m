@@ -66,6 +66,7 @@
         [copy setValidParameterValue:self.validParameterValue];
         [copy setUpdateActionParameterValue:self.updateActionParameterValue];
         [copy setUpdatePropertyName:self.updatePropertyName];
+        [copy setMaxDynamicListValueSelection:self.maxDynamicListValueSelection];
         
         // we can't make a deep copy because we have an infinite loop
         // pointer must be set from the parent (OperationItemActionParameterGroup in this case)
@@ -101,6 +102,8 @@
     [encoder encodeBool:self.rootParameter forKey:@"rootParameter"];
     [encoder encodeBool:self.updateActionParameterValue forKey:@"updateActionParameterValue"];
     [encoder encodeObject:self.updatePropertyName forKey:@"updatePropertyName"];
+    [encoder encodeInt:self.maxDynamicListValueSelection forKey:@"maxDynamicListValueSelection"];
+    
 }
 
 - (id)initWithCoder:(NSCoder *)decoder {
@@ -122,7 +125,8 @@
         self.keyForUserDefaults = [decoder decodeObjectForKey:@"keyForUserDefaults"];  
         self.rootParameter = [decoder decodeBoolForKey:@"rootParameter"];
         self.updateActionParameterValue = [decoder decodeBoolForKey:@"updateActionParameterValue"];
-        self.updatePropertyName = [decoder decodeObjectForKey:@"updatePropertyName"];  
+        self.updatePropertyName = [decoder decodeObjectForKey:@"updatePropertyName"];
+        self.maxDynamicListValueSelection = [decoder decodeIntForKey:@"maxDynamicListValueSelection"];
     }
     return self;
 }
@@ -575,7 +579,6 @@
     }
     return isBool;
 }
-
 
 #pragma mark -
 
