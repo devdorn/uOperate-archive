@@ -16,6 +16,7 @@
 #import "LibraryVolume.h"
 #import "Datamover.h"
 #import "Path.h"
+#import "StoragePool.h"
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
@@ -457,6 +458,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             [self loadPathsForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
+        case OperationItemTypeStoragePool: {
+            [self loadStoragePoolsForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
             
         case OperationItemTypeUnknown:{
             // ignore
@@ -589,6 +594,28 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                   requestIdentifier:requestIdentifier
                          usingBlock:block];
 }
+
+#pragma mark - StoragePools
+
+- (void)loadStoragePoolsForServer:(TsmServer *)server
+     withRequestIdentifier:(id)requestIdentifier
+                  andBlock:(void (^)(id data, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolsForServer:server];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"storagepools"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
 
 #pragma mark - Request handling
 
@@ -1018,6 +1045,18 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
    return [NSString stringWithFormat:[string stringByAppendingString:@"_%d"], counter];
 }
 
+- (NSString *)stringWithLength:(NSUInteger)length {
+    NSString *result = @"";
+    
+    for (int i = 0; i < length; i++) {
+        result = [result stringByAppendingString:@"A"];
+        if (i + 1 <= length) {
+            result = [result stringByAppendingString:@" "];
+        }
+    }
+    return result;
+}
+
 - (NSMutableArray *)dummyServerData {
     NSMutableArray *serverList = [[NSMutableArray alloc]init];
     for (int i = 0; i < 15; i++) {
@@ -1088,7 +1127,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     for (int i = 0; i < 5; i++) {
         OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
         entry.processItemTitle = operationItem.title;
-        entry.processDescription = [NSString stringWithFormat:@"audit library %d", i];
+        entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
         entry.processStatusText = [self dummyProcessEntryDescription];
         
         if (i % 2 == 0) {
@@ -1183,5 +1222,103 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
+
+- (NSMutableArray *)dummyStoragePoolsForServer:(TsmServer *)server {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 200; i++) {
+        StoragePool *storagePool = [[StoragePool alloc] init];
+        
+        // list
+        storagePool.storagePoolName = [self stringWithString:@"StoragePool Name" andCounter:20 * i];
+        storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
+        storagePool.spaceTriggerUtil = [[NSDecimalNumber alloc] initWithDouble:20 * i];
+        storagePool.pctUtil = [[NSDecimalNumber alloc] initWithDouble:5.5 * i];
+        storagePool.pctMigr = [[NSDecimalNumber alloc] initWithDouble:6.5 * i];
+        storagePool.pctLogical = [[NSDecimalNumber alloc] initWithDouble:7.5 * i];
+        storagePool.highMigPct = 10 * i;
+        storagePool.lowMigPct = 15 * i;
+        storagePool.migrationProcesses = 20 * i;
+        storagePool.nextStoragePool = [self stringWithString:@"Next StoragePool" andCounter:20 * i];
+        storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i];
+        storagePool.access = [self stringWithString:@"Access" andCounter:20 * i];
+        storagePool.storagePoolDescription = [self stringWithLength:255];
+        storagePool.overflowLocation = [self stringWithLength:256];
+        storagePool.cache = [self stringWithString:@"Cache" andCounter:20 * i];
+        storagePool.collocate = [self stringWithString:@"Collate" andCounter:20 * i];
+        storagePool.reclamationThreshold = 30 * i;
+        storagePool.maximumScratchVolumesAllowed = 40 * i;
+        storagePool.numberOfScratchColumesUsed = 50 * i;
+        storagePool.delayPeriodForVolumeReuse = 60 * i;
+        storagePool.migrationInProgess = [self stringWithString:@"Migration In Progess" andCounter:20 * i];
+        storagePool.amountMigrated = [[NSDecimalNumber alloc] initWithDouble:9.5 * i];
+        storagePool.elapsedMigrationTime = 70 * i;
+        storagePool.reclamationInProgress = [self stringWithString:@"Reclamation In Progess" andCounter:20 * i];
+        storagePool.reclaimStoragePool = [self stringWithString:@"Reclamation StoragePool" andCounter:20 * i];
+        storagePool.migrationDelay = 80 * i;
+        storagePool.migrationContinue = [self stringWithString:@"Migration Continue" andCounter:20 * i];
+        storagePool.cpyStoragePools = [self stringWithString:@"Copy StoragePools" andCounter:20 * i];
+        storagePool.activeDataPools = [self stringWithString:@"Active Data Pools" andCounter:20 * i];
+        storagePool.continueCopyOnError = [self stringWithString:@"Continue Copy OnError" andCounter:20 * i];
+        storagePool.cRCData = [self stringWithString:@"CRC Data" andCounter:20 * i];
+        storagePool.reclamationProcesses = 90 * i;
+        storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Reclamation Limit" andCounter:20 * i];
+        storagePool.reclamationType = [self stringWithString:@"Reclamation Type" andCounter:20 * i];
+        storagePool.shredCount = 100 * i;
+
+        // TBD:
+/*
+        DEDUP_DATA	Deduplicate Data	ab TSM 6.1
+        DUPPROCESS	Processes for Identifying Duplicates	ab TSM 6.1
+        DUP_DATA_NOTSTORED	Duplicate Data Not Stored	ab TSM 6.1
+        AUTOCOPY	Autocopy Mode	ab TSM 6.2
+        DEUP_CLIENTDATA	Contains data deduplicated by clients?	ab TSM 6.2
+*/
+        
+        NSString *dataFormat = @"";
+        
+        if (i % 1 == 0) {
+            dataFormat = @"NATive";
+        } else if (i % 2 == 0) {
+            dataFormat = @"NETAPPDump";
+        } else if (i % 3 == 0) {
+            dataFormat = @"CELERRADump";
+        } else if (i % 4 == 0) {
+            dataFormat = @"NDMPDump";
+        } else if (i % 5 == 0) {
+            dataFormat = @"NONblock";
+        }
+
+        storagePool.storagePoolDataFormat = dataFormat;
+        
+
+        // ACTIVEdata
+        // COpy
+        // TBD: random end sequential stgpools > ???
+        if (i % 1 == 0) {
+            storagePool.storagePoolType = @"PRimary";
+        } else if (i % 2 == 0) {
+            storagePool.storagePoolType = @"ACTIVEdata";
+        } else if (i % 3 == 0) {
+            storagePool.storagePoolType = @"COpy";
+        }
+
+        if (i % 3 == 0) {
+            storagePool.deviceClassName = @"CENTERA";
+        } else {
+            storagePool.deviceClassName = [self stringWithString:@"Device Class Name" andCounter:20 * i];
+        }
+
+        
+        storagePool.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:120 *i];
+        storagePool.lastUpdate = [NSDate date];
+        
+        storagePool.server = server;
+        storagePool.itemId = storagePool.title;
+        storagePool.runningProcesses = (i % 4);
+        
+        [result addObject:storagePool];
+    }
+    return result;
+}
 
 @end

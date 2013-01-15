@@ -19,7 +19,7 @@
 @property (nonatomic, copy) NSString *deviceClassName;
 @property (nonatomic, copy) NSString *driveEncryptionKeyManager;
 @property (nonatomic, strong) NSDate *endReclaimPeriod;
-@property (nonatomic) NSDecimal estimatedCapacity;
+@property (nonatomic, strong) NSDecimalNumber *estimatedCapacity;
 @property (nonatomic, copy) NSString *inErrorState;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;
@@ -28,8 +28,8 @@
 @property (nonatomic) NSInteger numberOfTimesMounted;
 @property (nonatomic) UInt8 numberOfWritableSides;
 @property (nonatomic) NSInteger numberOfWriteErrors;
-@property (nonatomic) NSDecimal pctReclaimableSpace;
-@property (nonatomic) NSDecimal pctUtil;
+@property (nonatomic, strong) NSDecimalNumber *pctReclaimableSpace;
+@property (nonatomic, strong) NSDecimalNumber *pctUtil;
 @property (nonatomic) NSInteger scaledCapacityApplied;
 @property (nonatomic, copy) NSString *scratchVolume;
 @property (nonatomic, copy) NSString *storagePoolName;

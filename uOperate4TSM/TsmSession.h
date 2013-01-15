@@ -11,8 +11,8 @@
 
 @interface TsmSession : OperationItem
 
-@property (nonatomic) NSDecimal bytesReceived;
-@property (nonatomic) NSDecimal bytesSent;
+@property (nonatomic, strong) NSDecimalNumber *bytesReceived;
+@property (nonatomic, strong) NSDecimalNumber *bytesSent;
 @property (nonatomic, copy) NSString *clientName;
 @property (nonatomic, copy) NSString *clientPlatform;
 @property (nonatomic, copy) NSString *communicationMethod;

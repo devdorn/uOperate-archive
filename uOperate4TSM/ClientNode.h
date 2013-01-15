@@ -15,11 +15,11 @@
 @property (nonatomic) YesNoType aggregation;
 @property (nonatomic) FilespaceRenameType autoFilespaceRename;
 @property (nonatomic) YesNoType backupDeleteAllowed;
-@property (nonatomic) UInt8 clientLevel;
+@property (nonatomic) NSUInteger clientLevel;
 @property (nonatomic, copy) NSString *clientOSLevel;
-@property (nonatomic) UInt8 clientRelease;
-@property (nonatomic) UInt8 clientSubLevel;
-@property (nonatomic) UInt8 clientVersion;
+@property (nonatomic) NSUInteger clientRelease;
+@property (nonatomic) NSUInteger clientSubLevel;
+@property (nonatomic) NSUInteger clientVersion;
 @property (nonatomic, copy) NSString *collocationGroupName;
 @property (nonatomic, copy) NSString *contact;
 @property (nonatomic, copy) NSString *dataReadPath;
@@ -28,7 +28,6 @@
 @property (nonatomic, copy) NSString *emailAddress;
 @property (nonatomic, copy) NSString *guid;
 @property (nonatomic) float idleWaitLastSession;
-@property (nonatomic) UInt8 invalidSignOnCount;
 @property (nonatomic) YesNoType keepMountPoint;
 @property (nonatomic) NSInteger maximumMountPointsAllowed;
 @property (nonatomic, copy) NSString *nodeType;

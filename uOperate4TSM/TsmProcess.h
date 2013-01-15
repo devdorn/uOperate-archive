@@ -11,8 +11,8 @@
 
 @interface TsmProcess : OperationItem
 
-@property (nonatomic) NSDecimal bytesProcessed;
-@property (nonatomic, copy) NSString *description;
+@property (nonatomic, strong) NSDecimalNumber *bytesProcessed;
+@property (nonatomic, copy) NSString *tsmProcessDescription;
 @property (nonatomic) NSInteger filesProcessed;
 @property (nonatomic) NSInteger processNumber;
 @property (nonatomic, strong) NSDate *startDate;

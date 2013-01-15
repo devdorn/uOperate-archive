@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+    <dict>
+        <key>Identifier</key>
+		<integer>20201</integer>
+        <key>Name</key>
+		<string>BAckup STGpool</string>
+		<key>Title</key>
+		<string>backup storagepool</string>
+		<key>ParameterGroups</key>
+		<array>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>Name</key>
+                        <string>copy_pool_name</string>
+                        <key>Required</key>
+                        <true />
+                    </dict>
+                </array>
+			</dict>
+            <dict>
+                <key>Title</key>
+				<string>Options</string>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Name</key>
+                        <string>MAXPRocess</string>
+                        <key>Information</key>
+                        <string>0-9999</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[0-9]{1,4}$]]></string>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>Preview</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>VOLumesonly</string>
+                            </dict>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>SHREDTONOshred</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                        </array>
+                    </dict>
+                </array>
+			</dict>
+        </array>
+	</dict>
+</array>
+</plist>
