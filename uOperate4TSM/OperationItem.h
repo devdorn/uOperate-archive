@@ -8,8 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseUOperateModel.h"
-
-@class TsmServer;
+#import "TsmServer.h"
 
 @interface OperationItem : BaseUOperateModel
 

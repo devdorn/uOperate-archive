@@ -10,6 +10,7 @@
 #import "KeyLabelValue.h"
 #import "OperationItemActionsReader.h"
 #import "OperationItemAction.h"
+#import "SoftwareVersionRange.h"
 
 @implementation StoragePool
 
@@ -31,28 +32,12 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Estimated Capacity" andValue:self.estimatedCapacity],
                               [[KeyLabelValue alloc]initWithLabel:@"Space Trigger Util" andValue:self.spaceTriggerUtil],
                               [[KeyLabelValue alloc]initWithLabel:@"Pct Util" andValue:self.pctUtil],
-                              [[KeyLabelValue alloc]initWithLabel:@"Pct Migr" andValue:self.pctMigr],
                               [[KeyLabelValue alloc]initWithLabel:@"Pct Logical" andValue:self.pctLogical],
-                              [[KeyLabelValue alloc]initWithLabel:@"High Mig Pct" andValue:[NSNumber numberWithUnsignedInteger:self.highMigPct]],
-                              [[KeyLabelValue alloc]initWithLabel:@"Low Mig Pct" andValue:[NSNumber numberWithUnsignedInteger:self.lowMigPct]],
-                              [[KeyLabelValue alloc]initWithLabel:@"Migration Processes" andValue:[NSNumber numberWithUnsignedInteger:self.migrationProcesses]],
-                              [[KeyLabelValue alloc]initWithLabel:@"Next Storage Pool" andValue:self.nextStoragePool],
-                              [[KeyLabelValue alloc]initWithLabel:@"Max. Size Threshold" andValue:self.maximumSizeThreshold],
                               [[KeyLabelValue alloc]initWithLabel:@"Access" andValue:self.access],
                               [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.storagePoolDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Overflow Location" andValue:self.overflowLocation],
-                              [[KeyLabelValue alloc]initWithLabel:@"Cache Migrated Files?" andValue:self.cache],
-                              [[KeyLabelValue alloc]initWithLabel:@"Collocate?" andValue:self.collocate],
-                              [[KeyLabelValue alloc]initWithLabel:@"Reclamation Threshold" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationThreshold]],
-                              [[KeyLabelValue alloc]initWithLabel:@"Max. Scratch Volumes" andValue:[NSNumber numberWithUnsignedInteger:self.maximumScratchVolumesAllowed]],
-                              [[KeyLabelValue alloc]initWithLabel:@"Num. Scratch Volumes Used" andValue:[NSNumber numberWithUnsignedInteger:self.numberOfScratchColumesUsed]],
-                              [[KeyLabelValue alloc]initWithLabel:@"Delay Period for Volume Reuse" andValue:[NSNumber numberWithUnsignedInteger:self.delayPeriodForVolumeReuse]],
                               [[KeyLabelValue alloc]initWithLabel:@"Migration in Progress?" andValue:self.migrationInProgess],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
-                              [[KeyLabelValue alloc]initWithLabel:@"Reclaim Storage Pool" andValue:self.reclaimStoragePool],
-                              [[KeyLabelValue alloc]initWithLabel:@"Migration Delay" andValue:[NSNumber numberWithUnsignedInteger:self.migrationDelay]],
-                              [[KeyLabelValue alloc]initWithLabel:@"Migration Continue" andValue:self.migrationContinue],
                               [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Data Format" andValue:self.storagePoolDataFormat],
                               [[KeyLabelValue alloc]initWithLabel:@"Copy Storage Pool(s)" andValue:self.cpyStoragePools],
                               [[KeyLabelValue alloc]initWithLabel:@"Active Data Pool(s)" andValue:self.activeDataPools],
@@ -62,13 +47,52 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Offsite Recl. Limit" andValue:self.offsiteReclamationLimit],
                               [[KeyLabelValue alloc]initWithLabel:@"Reclamation Type" andValue:self.reclamationType],
                               [[KeyLabelValue alloc]initWithLabel:@"Overwrite Data" andValue:[NSNumber numberWithUnsignedInteger:self.shredCount]],
+                              nil];
+
+    if ([self.storagePoolType isEqual:@"PRimary"]) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Pct Migr" andValue:self.pctMigr]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"High Mig Pct" andValue:[NSNumber numberWithUnsignedInteger:self.highMigPct]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Low Mig Pct" andValue:[NSNumber numberWithUnsignedInteger:self.lowMigPct]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Processes" andValue:[NSNumber numberWithUnsignedInteger:self.migrationProcesses]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Next Storage Pool" andValue:self.nextStoragePool]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Max. Size Threshold" andValue:self.maximumSizeThreshold]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Delay" andValue:[NSNumber numberWithUnsignedInteger:self.migrationDelay]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Continue" andValue:self.migrationContinue]];
+        
+        
+        if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+            [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Reclaim Storage Pool" andValue:self.reclaimStoragePool]];
+        }
+
 //                              TODO: wait for Herbert
+        if ([SoftwareVersionRange isVersion:self.server.version inSoftwareVersionRange:[[SoftwareVersionRange alloc]initWithMinVersion:@"6.1"]]) {
 //                              [[KeyLabelValue alloc]initWithLabel:@"Deduplicate Data" andValue:??],
 //                              [[KeyLabelValue alloc]initWithLabel:@"Processes for Identifying Duplicates" andValue:??],
 //                              [[KeyLabelValue alloc]initWithLabel:@"Duplicate Data Not Stored" andValue:??],
+
+        }
+        
+        if ([SoftwareVersionRange isVersion:self.server.version inSoftwareVersionRange:[[SoftwareVersionRange alloc]initWithMinVersion:@"6.2"]]) {
 //                              [[KeyLabelValue alloc]initWithLabel:@"Autocopy Mode" andValue:??],
 //                              [[KeyLabelValue alloc]initWithLabel:@"Contains data deduplicated by clients?" andValue:??],
-                              nil];
+        }
+    }
+    
+    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Overflow Location" andValue:self.overflowLocation]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Collocate?" andValue:self.collocate]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Reclamation Threshold" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationThreshold]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Max. Scratch Volumes" andValue:[NSNumber numberWithUnsignedInteger:self.maximumScratchVolumesAllowed]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Num. Scratch Volumes Used" andValue:[NSNumber numberWithUnsignedInteger:self.numberOfScratchColumesUsed]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Delay Period for Volume Reuse" andValue:[NSNumber numberWithUnsignedInteger:self.delayPeriodForVolumeReuse]]];
+        
+    }
+
+    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Cache Migrated Files?" andValue:self.cache]];
+        
+    }
+
     return result;
 }
 

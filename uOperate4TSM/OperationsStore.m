@@ -1165,7 +1165,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         
         datamover.server = server;
         datamover.itemId = datamover.title;
-        datamover.runningProcesses = (i % 4);
         
         [result addObject:datamover];
     }
@@ -1215,7 +1214,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
         path.server = server;
         path.itemId = path.title;
-        path.runningProcesses = (i % 4);
         
         [result addObject:path];
     }
@@ -1275,29 +1273,34 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 */
         
         NSString *dataFormat = @"";
+        NSString *pooltype = @"";
         
         if (i % 1 == 0) {
+            pooltype = @"PRimary";
             dataFormat = @"NATive";
-        } else if (i % 2 == 0) {
+        }
+        
+        if (i % 2 == 0) {
+            pooltype = @"ACTIVEdata";
             dataFormat = @"NETAPPDump";
-        } else if (i % 3 == 0) {
+        }
+        
+        if (i % 3 == 0) {
+            pooltype = @"COpy";
             dataFormat = @"CELERRADump";
-        } else if (i % 4 == 0) {
+        }
+
+        if (i % 4 == 0) {
             dataFormat = @"NDMPDump";
-        } else if (i % 5 == 0) {
+        }
+        if (i % 5 == 0) {
             dataFormat = @"NONblock";
         }
 
         storagePool.storagePoolDataFormat = dataFormat;
-        
-        if (i % 1 == 0) {
-            storagePool.storagePoolType = @"PRimary";
-        } else if (i % 2 == 0) {
-            storagePool.storagePoolType = @"ACTIVEdata";
-        } else if (i % 3 == 0) {
-            storagePool.storagePoolType = @"COpy";
-        }
+        storagePool.storagePoolType = pooltype;
 
+        
         if (i % 1 == 0) {
             storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieSequential;
         } else {
