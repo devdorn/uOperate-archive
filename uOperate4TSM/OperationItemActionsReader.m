@@ -309,6 +309,7 @@
     parameter.updateActionParameterValue = paramGroup.operationItemAction.isUpdateAction;
     if (parameter.updateActionParameterValue) {
         parameter.saveParameterValuesForOperationItems = NO;
+        parameter.updatePropertyName = [actionParamDict objectForKey:@"UpdatePropertyName"];
     }
     
     return parameter;
