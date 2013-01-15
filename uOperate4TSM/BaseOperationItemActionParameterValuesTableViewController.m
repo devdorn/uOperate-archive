@@ -248,8 +248,9 @@
     UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
     [self selectCell:cell];
     [[self selectedItems] addObject:paramValue];
-
-    XLog(@"selected = %d > %d",self.selectedItems.count, maximumSelectionCount);
+    if (maximumSelectionCount == 1) {
+        [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
+    }
     
     if (self.selectedItems.count > maximumSelectionCount) {
         if (maximumSelectionCount == 1) {
@@ -259,7 +260,9 @@
         return;
     }
     
-    [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
+    if (maximumSelectionCount > 1) {
+        [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
+    }
 }
 
 - (NSIndexPath *)indexPathForCurrentSelectedItem {
