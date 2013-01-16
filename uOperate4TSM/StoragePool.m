@@ -129,11 +129,20 @@
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     
+    if (!([operationItems count] > 0)) {
+        return nil;
+    }
+    
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeStoragePool
                                                                                      andOperationItems:operationItems];
+    
     StoragePool *currentItem = (StoragePool *) [operationItems objectAtIndex:0];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
+    
+    // TODO: delete dummy code!!
+    // DUMMY!!!!
+    return result;
 
     NSString *backupName = @"BAckup STGpool";
     NSString *copyActiveDataName = @"COPY ACTIVEdata";
@@ -145,11 +154,16 @@
     NSString *NETAPPDumpDataFormatName = @"NETAPPDump";
     NSString *CELERRADumpDataFormatName = @"CELERRADump";
     NSString *NDMPDumpDataFormatName = @"NDMPDump";
+    NSString *NATiveDataFormatName = @"NATive";
+    NSString *NONblockDataFormatName = @"NONblock";
     
     NSString *poolTypePrimary = @"PRimary";
     
     NSString *actionNameKey = @"name";
     
+    OperationItemAction *updateStgPoolAction = [OperationItemActionsReader operationItemActionForName:updateName
+                                                                                              inArray:result];
+
     // hide actions if not Primary Storagepool
     if (!([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])) {
         [OperationItemActionsReader hideOperationItemActions:result withValues:
@@ -181,9 +195,24 @@
           reclaimName,
           nil] forKey:actionNameKey];
     }
+    
+    // hide properties if wrong format
+    if (!([Common string:currentItem.storagePoolDataFormat isEqualToString:NATiveDataFormatName]
+        || [Common string:currentItem.storagePoolDataFormat isEqualToString:NONblockDataFormatName])
+        ) {
+        
+        [updateStgPoolAction operationItemActionParameterForName:@"ACTIVEDATApools"].hidden = YES;
+    }
 
-    // hide actions for deviceclass centera
-     if (!([Common string:currentItem.deviceClassName isEqualToString:@"CENTERA"])) {
+    // not deviceclass file
+    if (!([Common string:currentItem.deviceClassName isEqualToString:@"FILE"])) {
+        [updateStgPoolAction operationItemActionParameterForName:@"DEDUPlicate"].hidden = YES;
+    }
+    
+    // deviceclass centera
+     if (([Common string:currentItem.deviceClassName isEqualToString:@"CENTERA"])) {
+         
+         // hide actions for deviceclass centera
          [OperationItemActionsReader hideOperationItemActions:result withValues:
           [NSArray arrayWithObjects:
            backupName,
@@ -191,13 +220,29 @@
            reclaimName,
            restoreName,
            nil] forKey:actionNameKey];
+         
+         // hide properties
+         // Update
+         [updateStgPoolAction operationItemActionParameterForName:@"MAXSIze"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"NEXTstgpool"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"HIghmig"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"LOwmig"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"REClaim"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"RECLAIMProcess"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"RECLAIMSTGpool"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"MAXSCRatch"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"REUSEdelay"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"OVFLOcation"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"MIGPRocess"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"MIGDelay"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"MIGContinue"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"COPYSTGpools"].hidden = YES;
+         [updateStgPoolAction operationItemActionParameterForName:@"COPYSTGpools"].hidden = YES;                  
      }
 
     //
     // hide properties for update storage pool for different pooltypes
     //
-    OperationItemAction *updateStgPoolAction = [OperationItemActionsReader operationItemActionForName:updateName
-                                                                                             inArray:result];
 
     // primary random access:
     if (([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])
@@ -220,7 +265,7 @@
             ) {
             
             // visible should be only
-            // DESCRIPTION, ACCESS, COLLO¬CATE, MAXSCRATCH und REUSEDELAY
+            // DESCRIPTION, ACCESS, COLLOCATE, MAXSCRATCH und REUSEDELAY
             //        // TODO: fill fields!
             //        [OperationItemActionsReader
             //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
@@ -243,6 +288,19 @@
 //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
 //         except:[NSArray arrayWithObjects:@"",nil]];
     }
+    
+    
+    // hide parameter values
+
+    // for seqeuntial StgPools
+    if (currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+        OperationItemAction *copyActiveDataStgPoolAction = [OperationItemActionsReader operationItemActionForName:copyActiveDataName inArray:result];
+        
+        // Parameter "Preview" no VOLumesonly
+        OperationItemActionParameter *param = [copyActiveDataStgPoolAction operationItemActionParameterForName:@"Preview"];
+            [param operationItemActionValueWithContent:@"VOLumesonly" isVisible:NO];
+    }
+    
     
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];

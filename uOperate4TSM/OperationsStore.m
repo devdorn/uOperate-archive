@@ -1307,11 +1307,16 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieRandom;
         }
         
+        storagePool.deviceClassName = [self stringWithString:@"Device Class Name" andCounter:20 * i];
+        
+        if (i % 2 == 0) {
+            storagePool.deviceClassName = @"FILE";
+        }
+        
         if (i % 3 == 0) {
             storagePool.deviceClassName = @"CENTERA";
-        } else {
-            storagePool.deviceClassName = [self stringWithString:@"Device Class Name" andCounter:20 * i];
         }
+
 
         storagePool.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:120 *i];
         storagePool.lastUpdate = [NSDate date];

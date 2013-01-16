@@ -91,7 +91,74 @@
 		<key>Title</key>
 		<string>copy active data</string>
 		<key>ParameterGroups</key>
-		<array></array>
+		<array>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>Name</key>
+                        <string>active-data_pool_name</string>
+                        <key>Required</key>
+                        <true />
+                    </dict>
+                </array>
+			</dict>
+            <dict>
+                <key>Title</key>
+				<string>Options</string>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Name</key>
+                        <string>MAXPRocess</string>
+                        <key>Information</key>
+                        <string>0-9999</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[0-9]{1,4}$]]></string>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>Preview</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>VOLumesonly</string>
+                            </dict>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>SHREDTONOshred</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                        </array>
+                    </dict>
+                </array>
+			</dict>
+        </array>
 	</dict>
 
 <!-- migrate storagepool -->
@@ -103,49 +170,203 @@
 		<key>Title</key>
 		<string>migrate storagepool</string>
 		<key>ParameterGroups</key>
-		<array></array>
+		<array>
+            <dict>
+                <key>Title</key>
+				<string>Options</string>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Name</key>
+                        <string>LOwmig</string>
+                        <key>Information</key>
+                        <string>0-99</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[0-9]{1,2}$]]></string>
+                    </dict>
+                    <dict>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Name</key>
+                        <string>DUration</string>
+                        <key>Information</key>
+                        <string>1-9999</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[1-9][0-9]{0,3}$]]></string>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>REClaim</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                        </array>
+                    </dict>
+                </array>
+			</dict>
+        </array>
 	</dict>
     
 <!-- reclaim storagepool -->
     <dict>
         <key>Identifier</key>
-		<integer>20203</integer>
+		<integer>20204</integer>
         <key>Name</key>
 		<string>RECLaim STGpool</string>
 		<key>Title</key>
 		<string>reclaim storagepool</string>
 		<key>ParameterGroups</key>
-		<array></array>
+		<array>
+            <dict>
+                <key>Type</key>
+                <string>NumericParameter</string>
+                <key>Name</key>
+                <string>THreshold</string>
+                <key>Information</key>
+                <string>0-99</string>
+                <key>ValidationExpression</key>
+                <string><![CDATA[^[0-9]{1,2}$]]></string>
+            </dict>
+            <dict>
+                <key>Type</key>
+                <string>NumericParameter</string>
+                <key>Name</key>
+                <string>DUration</string>
+                <key>Information</key>
+                <string>1-9999</string>
+                <key>ValidationExpression</key>
+                <string><![CDATA[^[1-9][0-9]{0,3}$]]></string>
+            </dict>
+            <dict>
+                <key>Type</key>
+                <string>NumericParameter</string>
+                <key>Name</key>
+                <string>OFFSITERECLAIMLimit</string>
+                <key>Information</key>
+                <string>0-9999</string>
+                <key>ValidationExpression</key>
+                <string><![CDATA[^[0-9]{1,4}$]]></string>
+            </dict>
+        </array>
 	</dict>
 
 <!-- rename storagepool -->
     <dict>
         <key>Identifier</key>
-		<integer>20203</integer>
+		<integer>20205</integer>
         <key>Name</key>
 		<string>REName STGpool</string>
 		<key>Title</key>
 		<string>rename storagepool</string>
 		<key>ParameterGroups</key>
-		<array></array>
+		<array>
+            <dict>
+                <key>Type</key>
+                <string>StringParameter</string>
+                <key>Name</key>
+                <string>new_pool_name</string>
+                <key>ValidationExpression</key>
+                <string><![CDATA[^[AZa-z0-9_-]{1,30}$]]></string>
+                <key>Required</key>
+                <true />
+            </dict>
+        </array>
 	</dict>
 
 <!-- restore storagepool -->
     <dict>
         <key>Identifier</key>
-		<integer>20203</integer>
+		<integer>20206</integer>
         <key>Name</key>
 		<string>RESTORE STGpool</string>
 		<key>Title</key>
 		<string>restore storagepool</string>
 		<key>ParameterGroups</key>
-		<array></array>
+		<array>
+            <dict>
+                <key>Type</key>
+                <string>DynamicListParameter</string>
+                <key>DataSourceKey</key>
+                <string>StoragePoolList</string>
+                <key>Name</key>
+                <string>copy_pool_name</string>
+                <key>Required</key>
+                <true />
+            </dict>
+            <dict>
+                <key>Type</key>
+                <string>DynamicListParameter</string>
+                <key>DataSourceKey</key>
+                <string>StoragePoolList</string>
+                <key>Name</key>
+                <string>active-data_pool_name</string>
+            </dict>
+            <dict>
+                <key>Name</key>
+                <string>ACTIVEDATAOnly</string>
+                <key>PossibleValues</key>
+                <array>
+                    <dict>
+                        <key>Value</key>
+                        <string>Yes</string>
+                    </dict>
+                    <dict>
+                        <key>Value</key>
+                        <string>No</string>
+                    </dict>
+                </array>
+            </dict>
+            <dict>
+                <key>Type</key>
+                <string>DynamicListParameter</string>
+                <key>DataSourceKey</key>
+                <string>StoragePoolList</string>
+                <key>Name</key>
+                <string>new_pool_name</string>
+                <key>Required</key>
+                <true />
+            </dict>
+            <dict>
+                <key>Type</key>
+                <string>NumericParameter</string>
+                <key>Name</key>
+                <string>MAXPRocess</string>
+                <key>Information</key>
+                <string>1-999</string>
+                <key>ValidationExpression</key>
+                <string><![CDATA[^[1-9][0-9]{0,2}$]]></string>
+            </dict>
+            <dict>
+                <key>Name</key>
+                <string>Preview</string>
+                <key>PossibleValues</key>
+                <array>
+                    <dict>
+                        <key>Value</key>
+                        <string>Yes</string>
+                    </dict>
+                    <dict>
+                        <key>Value</key>
+                        <string>No</string>
+                    </dict>
+                </array>
+            </dict>
+        </array>
 	</dict>
 
 <!-- update storagepool -->
     <dict>
         <key>Identifier</key>
-		<integer>20203</integer>
+		<integer>20207</integer>
         <key>Name</key>
 		<string>UPDate STGpool</string>
 		<key>Title</key>
