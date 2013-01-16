@@ -304,7 +304,12 @@
     OperationItemActionParameterComplexValue *result = [[OperationItemActionParameterComplexValue alloc] init];
     OperationItem *currentOperationItem = [self.operationItems objectAtIndex:0];
     
-    NSString *currentValue = [Common convertToString:[currentOperationItem valueForKey:self.updatePropertyName]];
+    
+    NSString *currentValue;
+    
+    if (self.updatePropertyName) {
+        currentValue = [Common convertToString:[currentOperationItem valueForKey:self.updatePropertyName]];
+    }
 
     if (!currentValue) {
         return result;
@@ -447,7 +452,10 @@
                 }
                 
                 if (self.isUpdateActionParameterValue && self.operationItems.count == 1) {
-                    id currentValue = [[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName];
+                    id currentValue;
+                    if (self.updatePropertyName) {
+                        currentValue = [[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName];
+                    }
 
                     if ([self isBooleanListParameter]) {
                         currentValue = [self convertStringValueToListEntry:[Common convertToString:currentValue]];
@@ -578,7 +586,11 @@
 }
 
 - (NSString *)convertStringValueToListEntry:(NSString *)value {
-    return (([value isEqualToString:@"1"]) ? @"Yes" : @"No");
+    if (value) {
+        return (([value isEqualToString:@"1"]) ? @"Yes" : @"No");
+    } else {
+        return nil;
+    }
 }
 
 - (BOOL)isBooleanListParameter {

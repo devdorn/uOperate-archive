@@ -383,6 +383,8 @@
 		<string>UPDate STGpool</string>
 		<key>Title</key>
 		<string>update storagepool</string>
+        <key>UpdateAction</key>
+        <true/>
 		<key>ParameterGroups</key>
 		<array>
             <dict>
@@ -393,12 +395,16 @@
                     <string>TextParameter</string>
                     <key>Name</key>
                     <string>DESCription</string>
+                    <key>UpdatePropertyName</key>
+                    <string>storagePoolDescription</string>
                     <key>ValidationExpression</key>
                     <string><![CDATA[^.{0,255}$]]></string>
                 </dict>
                 <dict>
                     <key>Name</key>
                     <string>ACCess</string>
+                    <key>UpdatePropertyName</key>
+                    <string>access</string>
                     <key>PossibleValues</key>
                     <array>
                         <dict>
@@ -420,6 +426,8 @@
                     <string>StringParameter</string>
                     <key>Name</key>
                     <string>MAXSIze</string>
+                    <key>UpdatePropertyName</key>
+                    <string>maximumSizeThreshold</string>
                     <key>Information</key>
                     <string>1-999999[K,M,G or T]</string>
                     <key>ValidationExpression</key>
@@ -428,6 +436,8 @@
                 <dict>
                     <key>Name</key>
                     <string>CRCData</string>
+                    <key>UpdatePropertyName</key>
+                    <string>cRCData</string>
                     <key>PossibleValues</key>
                     <array>
                         <dict>
@@ -447,12 +457,16 @@
                     <string>StoragePoolList</string>
                     <key>Name</key>
                     <string>NEXTstgpool</string>
+                    <key>UpdatePropertyName</key>
+                    <string>nextStoragePool</string>
                 </dict>
                 <dict>
                     <key>Type</key>
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>HIghmig</string>
+                    <key>UpdatePropertyName</key>
+                    <string>highMigPct</string>
                     <key>Information</key>
                     <string>0-100</string>
                     <key>ValidationExpression</key>
@@ -463,6 +477,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>LOwmig</string>
+                    <key>UpdatePropertyName</key>
+                    <string>lowMigPct</string>
                     <key>Information</key>
                     <string>0-100</string>
                     <key>ValidationExpression</key>
@@ -473,6 +489,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>REClaim</string>
+                    <key>UpdatePropertyName</key>
+                    <string>reclamationThreshold</string>
                     <key>Information</key>
                     <string>0-100</string>
                     <key>ValidationExpression</key>
@@ -483,6 +501,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>RECLAIMProcess</string>
+                    <key>UpdatePropertyName</key>
+                    <string>reclamationProcesses</string>
                     <key>Information</key>
                     <string>1-999</string>
                     <key>ValidationExpression</key>
@@ -493,6 +513,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>OFFSITERECLAIMLimit</string>
+                    <key>UpdatePropertyName</key>
+                    <string>offsiteReclamationLimit</string>
                     <key>Information</key>
                     <string>0-9999</string>
                     <key>ValidationExpression</key>
@@ -505,10 +527,14 @@
                     <string>StoragePoolList</string>
                     <key>Name</key>
                     <string>RECLAIMSTGpool</string>
+                    <key>UpdatePropertyName</key>
+                    <string>reclaimStoragePool</string>
                 </dict>
                 <dict>
                     <key>Name</key>
                     <string>COLlocate</string>
+                    <key>UpdatePropertyName</key>
+                    <string>collocate</string>
                     <key>PossibleValues</key>
                     <array>
                         <dict>
@@ -534,6 +560,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>MAXSCRatch</string>
+                    <key>UpdatePropertyName</key>
+                    <string>maximumScratchVolumesAllowed</string>
                     <key>Information</key>
                     <string>0-100000000</string>
                     <key>ValidationExpression</key>
@@ -544,6 +572,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>REUSEdelay</string>
+                    <key>UpdatePropertyName</key>
+                    <string>delayPeriodForVolumeReuse</string>
                     <key>Information</key>
                     <string>0-9999</string>
                     <key>ValidationExpression</key>
@@ -554,6 +584,8 @@
                     <string>TextParameter</string>
                     <key>Name</key>
                     <string>OVFLOcation</string>
+                    <key>UpdatePropertyName</key>
+                    <string>overflowLocation</string>
                     <key>ValidationExpression</key>
                     <string><![CDATA[^.{0,255}$]]></string>
                 </dict>
@@ -562,6 +594,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>MIGPRocess</string>
+                    <key>UpdatePropertyName</key>
+                    <string>migrationProcesses</string>
                     <key>Information</key>
                     <string>1-999</string>
                     <key>ValidationExpression</key>
@@ -572,6 +606,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>MIGDelay</string>
+                    <key>UpdatePropertyName</key>
+                    <string>migrationDelay</string>
                     <key>Information</key>
                     <string>0-9999</string>
                     <key>ValidationExpression</key>
@@ -580,6 +616,8 @@
                 <dict>
                     <key>Name</key>
                     <string>MIGContinue</string>
+                    <key>UpdatePropertyName</key>
+                    <string>migrationContinue</string>
                     <key>PossibleValues</key>
                     <array>
                         <dict>
@@ -599,10 +637,14 @@
                     <string>StoragePoolList</string>
                     <key>Name</key>
                     <string>COPYSTGpools</string>
+                    <key>UpdatePropertyName</key>
+                    <string>cpyStoragePools</string>
                 </dict>
                 <dict>
                     <key>Name</key>
                     <string>AUTOCopy</string>
+<!--                    <key>UpdatePropertyName</key>
+                    <string>autoCopy</string> -->
                     <key>VersionRange</key>
                     <array>
                         <string>6.2</string>
@@ -630,6 +672,8 @@
                 <dict>
                     <key>Name</key>
                     <string>COPYContinue</string>
+                    <key>UpdatePropertyName</key>
+                    <string>continueCopyOnError</string>
                     <key>PossibleValues</key>
                     <array>
                         <dict>
@@ -649,10 +693,14 @@
                     <string>StoragePoolList</string>
                     <key>Name</key>
                     <string>ACTIVEDATApools</string>
+                    <key>UpdatePropertyName</key>
+                    <string>activeDataPools</string>
                 </dict>
                 <dict>
                     <key>Name</key>
                     <string>DEDUPlicate</string>
+<!--                    <key>UpdatePropertyName</key>
+                    <string>deduplicate</string> -->
                     <key>VersionRange</key>
                     <array>
                         <string>6.1</string>
@@ -674,6 +722,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>SHRED</string>
+                    <key>UpdatePropertyName</key>
+                    <string>shredCount</string>
                     <key>Information</key>
                     <string>0-10</string>
                     <key>ValidationExpression</key>
@@ -684,6 +734,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>IDENTIFYPRocess</string>
+<!--                    <key>UpdatePropertyName</key>
+                    <string>identifyProcess</string> -->
                     <key>VersionRange</key>
                     <array>
                         <string>6.1</string>
