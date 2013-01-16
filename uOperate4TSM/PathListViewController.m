@@ -35,9 +35,9 @@
     // ### UPDate PATH mandatory check ###
     if ([Common string:operationItemAction.name isEqualToString:@"UPDate PATH"]) {
         Path *currentItem = [self.selectedItems objectAtIndex:0];
-        OperationItemActionParameter *parameterToValidate =  [operationItemAction operationItemActionParameterForName:@"LIBRary"];
+        OperationItemActionParameter *parameterToValidate = [operationItemAction operationItemActionParameterForName:@"LIBRary"];
         if (parameterToValidate
-            && [currentItem.destionationType isEqualToString:@"DRive"]) {
+            && [Common string:currentItem.destionationType isEqualToString:@"DRive"]) {
                 parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue.content != nil);
                 result &= parameterToValidate.validParameterValue;
          }

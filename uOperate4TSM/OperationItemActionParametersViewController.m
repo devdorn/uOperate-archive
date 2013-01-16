@@ -222,7 +222,7 @@
     cell.textLabel.text = [parameter name];
     cell.accessibilityLabel = [parameter name];
     
-    if ([cellType isEqualToString:kDynamicListParameter]) {
+    if ([Common string:cellType isEqualToString:kDynamicListParameter]) {
         cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValues] count] > 0 
         ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[[parameter parameterValue] operationItemActionParameterValues] objectAtIndex:0] content]]
         : NOTSET_STRING; 

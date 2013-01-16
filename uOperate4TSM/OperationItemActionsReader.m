@@ -85,7 +85,7 @@
         
         for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
             for (OperationItemActionParameter *param in paramGroup.parameters) {
-                if ([param.type isEqualToString:type]) {
+                if ([Common string:param.type isEqualToString:type]) {
                     return YES;
                 }
             }
@@ -139,6 +139,30 @@
     
     return [operationItemActions filteredArrayUsingPredicate:predicate];
 }
+
+
++ (void)hideOperationItemActionParametersFromOperationItemAction:(OperationItemAction *)action except:(NSArray *)visibleParameter {
+    for (OperationItemActionParameterGroup *group in action.parameterGroups) {
+        for (OperationItemActionParameter *param in group.parameters) {
+            if (![self isParameterName:param.name inArray:visibleParameter]) {
+                param.hidden = YES;
+            }
+        }
+    }
+}
+
++ (BOOL)isParameterName:(NSString *)name inArray:(NSArray *)array {
+    NSUInteger foundIdx = [array indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+        if ([Common string:obj isEqualToString:name]) {
+            *stop = YES;
+            return YES;
+        }
+        return NO;
+    }];
+    
+    return (foundIdx < array.count);
+}
+
 
 + (NSArray *)disableOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
@@ -261,7 +285,7 @@
     
     parameter.rootParameter = YES; // default
     
-    if ([parameter.type isEqualToString:kDynamicListParameter]) {
+    if ([Common string:parameter.type isEqualToString:kDynamicListParameter]) {
         parameter.dataSourceKey = [actionParamDict objectForKey:@"DataSourceKey"];     
     }
     

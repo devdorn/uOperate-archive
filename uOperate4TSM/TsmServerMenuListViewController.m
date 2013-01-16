@@ -412,7 +412,7 @@
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         TsmServer *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
         NSString *lastServerId = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerId];
-        if ([selectedServer.itemId isEqualToString:lastServerId]) {
+        if ([Common string:selectedServer.itemId isEqualToString:lastServerId]) {
             [[SettingsStoreUserDefaults sharedStore] setObject:nil forKey:kLastServerId];
             [[SettingsStoreUserDefaults sharedStore] synchronize];
         }

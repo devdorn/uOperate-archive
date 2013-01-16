@@ -58,7 +58,7 @@
     [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"SEARCH" withValue:@"Yes"]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:volumeNameLabel]];
 
-    if ([libraryType isEqualToString:@"SCSI"]) {
+    if ([Common string:libraryType isEqualToString:@"SCSI"]) {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"No"]];
     } else {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"No"]];
@@ -69,12 +69,12 @@
     [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"SEARCH" withValue:@"Yes"]];
 
 
-    if ([libraryType isEqualToString:@"SCSI"]) {
+    if ([Common string:libraryType isEqualToString:@"SCSI"]) {
         [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"STATus" withValue:@"CLEaner"]];
     }
     
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:volumeNameLabel]];
-    if ([libraryType isEqualToString:@"SCSI"]) {
+    if ([Common string:libraryType isEqualToString:@"SCSI"]) {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Yes"]];
     } else {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Yes"]];
@@ -92,7 +92,7 @@
     NSMutableArray *steps = [NSMutableArray array];
 
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"SEARCH"]];
-    if ([libraryType isEqualToString:@"SCSI"]) {
+    if ([Common string:libraryType isEqualToString:@"SCSI"]) {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Bulk"]];
     } else {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Bulk"]];
@@ -101,7 +101,7 @@
 
     
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"STATus"]];
-    if ([libraryType isEqualToString:@"SCSI"]) {
+    if ([Common string:libraryType isEqualToString:@"SCSI"]) {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"CLEaner"]];
     } else {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CLEaner"]];
@@ -110,19 +110,19 @@
 
     
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"CHECKLabel"]];
-    if ([libraryType isEqualToString:@"SCSI"]) {
+    if ([Common string:libraryType isEqualToString:@"SCSI"]) {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Barcode"]];
     }
     [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
     
     // Parameter check
-    if ([libraryType isEqualToString:@"349X"]) {
+    if ([Common string:libraryType isEqualToString:@"349X"]) {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"DEVType"]];
     } else {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"DEVType"]];
     }
 
-    if ([libraryType isEqualToString:@"SCSI"]) {
+    if ([Common string:libraryType isEqualToString:@"SCSI"]) {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"CLEanings"]];
     } else {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CLEanings"]];
@@ -136,7 +136,7 @@
 + (NSArray *)librayStepsToEnsureCheckoutParameterAndValuesForLibraryType:(NSString *)libraryType {
     NSMutableArray *steps = [NSMutableArray array];
     
-    if ([libraryType isEqualToString:@"SCSI"]) {
+    if ([Common string:libraryType isEqualToString:@"SCSI"]) {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"CHECKLabel"]];
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"FORCE"]];
     } else {
@@ -144,7 +144,7 @@
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"FORCE"]];
     }
     
-    if ([libraryType isEqualToString:@"ACSLS"]) {
+    if ([Common string:libraryType isEqualToString:@"ACSLS"]) {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"CAP"]];
     } else {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CAP"]];
@@ -159,7 +159,7 @@
 + (NSArray *)librayStepsToEnsureLabelParameterAndValuesForLibraryType:(NSString *)libraryType {
     NSMutableArray *steps = [NSMutableArray array];
     
-    if (![libraryType isEqualToString:@"MANUAL"]) {
+    if (![Common string:libraryType isEqualToString:@"MANUAL"]) {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"SEARCH"]];
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"CHECKIN"]];
     } else {
@@ -167,9 +167,9 @@
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"CHECKIN"]];
     }
     
-    if (![libraryType isEqualToString:@"MANUAL"]) {
+    if (![Common string:libraryType isEqualToString:@"MANUAL"]) {
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"SEARCH"]];
-        if ([libraryType isEqualToString:@"SCSI"]) {
+        if ([Common string:libraryType isEqualToString:@"SCSI"]) {
             [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Bulk"]];
             [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"LABELSource"]];
         } else  {
@@ -188,7 +188,7 @@
     NSString *volumeNameLabel = @"volume_name";
     NSString *parameterName = @"SEARCH";
     NSString *vollistLabel = @"volume list or volume range";
-    if (![libraryType isEqualToString:@"MANUAL"]) {
+    if (![Common string:libraryType isEqualToString:@"MANUAL"]) {
         [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:parameterName withValue:@"Yes" andDone:NO]];
         [steps addObject:[KIFTestStep stepToEnterText:@"100-200" intoViewWithAccessibilityLabel:vollistLabel]];
         [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];

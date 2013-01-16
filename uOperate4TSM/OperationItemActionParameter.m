@@ -313,7 +313,7 @@
     BOOL addMultible = NO;
     NSArray *values;
     
-    if ([self.type isEqualToString:kDynamicListParameter]) {
+    if ([Common string:self.type isEqualToString:kDynamicListParameter]) {
         // we have to check, if there are multiple values
         values = [currentValue componentsSeparatedByString:@","];
         addMultible = values.count > 0;
@@ -380,9 +380,9 @@
 }
 
 - (BOOL)isManualParameterType {
-    return ([[self type] isEqualToString:kNumericParameter]
+    return ([Common string:self.type isEqualToString:kNumericParameter]
             ||
-            [[self type] isEqualToString:kStringParameter]);
+            [Common string:self.type isEqualToString:kStringParameter]);
 }
 
 - (NSString *)executionCommandWithString:(NSString *)result andParameter:(OperationItemActionParameter *)parameter{
@@ -401,7 +401,7 @@
     }
 
     // if parameter is static list (we have pre-defined values) , then we have to check if values still valid.
-    if (parameter.visiblePossibleValues.count && ![parameter.type isEqualToString:kDynamicListParameter]) {
+    if (parameter.visiblePossibleValues.count && ![Common string:parameter.type isEqualToString:kDynamicListParameter]) {
         for (OperationItemActionParameterValue *value in parameter.visiblePossibleValues) {
             
             // if possible Value contains param, proceed with parameter 
@@ -553,7 +553,7 @@
     // if found in possible Values, use this, else create one
     for (OperationItemActionParameterValue *val in self.possibleValues) {
         if ([val.content isKindOfClass:[NSString class]]
-            && [val.content isEqualToString:content]) {
+            && [Common string:val.content isEqualToString:content]) {
             result = val;
             break;
         }
@@ -584,7 +584,8 @@
 - (BOOL)isBooleanListParameter {
     BOOL isBool = (self.possibleValues.count == 2);
     for (OperationItemActionParameterValue *val in self.possibleValues) {
-        isBool &= [val.content isEqualToString:@"Yes"] || [val.content isEqualToString:@"No"];
+        isBool &= [Common string:val.content isEqualToString:@"Yes"]
+        || [Common string:val.content isEqualToString:@"No"];
     }
     return isBool;
 }

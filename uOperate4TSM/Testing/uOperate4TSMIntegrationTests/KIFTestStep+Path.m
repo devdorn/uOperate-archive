@@ -15,13 +15,13 @@
 + (NSArray *)pathStepsToEnsureParameterForDestType:(NSString *)destType {
     NSMutableArray *steps = [NSMutableArray array];
     
-    if ([destType isEqualToString:@"DRive"]) {
+    if ([Common string:destType isEqualToString:@"DRive"]) {
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"LIBRary"]];
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"DIRectory"]];
         
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"EXTERNALManager"]];
         
-    } else if ([destType isEqualToString:@"LIBRary"]){
+    } else if ([Common string:destType isEqualToString:@"LIBRary"]){
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"LIBRary"]];
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"DIRectory"]];
         

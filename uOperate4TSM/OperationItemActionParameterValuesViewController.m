@@ -38,8 +38,8 @@
     [super viewDidLoad];
     
     // dynamic value handling
-    if ([self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
-        if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
+    if ([Common string:self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
+        if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
             [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
                 if (!error) {
                     self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
@@ -56,7 +56,7 @@
             }];
         }
         
-        if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
+        if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
             [[OperationsStore sharedStore] loadOperationItemsForServer:[Session sharedSession].currentServer withOperationItemTyp:OperationItemTypeLibrary withRequestIdentifier:self
                                                               andBlock:^(id data, NSError *error) {
                 if (!error) {
@@ -140,7 +140,7 @@
     [[self view] endEditing:YES];
     
     // only for number cell go back after input(?)
-    if ([self.operationItemActionParameter.type isEqualToString:kNumericParameter]) {
+    if ([Common string:self.operationItemActionParameter.type isEqualToString:kNumericParameter]) {
         [[self navigationController] popViewControllerAnimated:YES];
     }
 
@@ -167,11 +167,14 @@
     }
     
     NSArray *searchResult;
-    if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
+    if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
         searchResult = [[OperationsStore sharedStore] searchForServerWithServerName:searchText
                                                                              inList:_dynamicListDataSourceItems];
     }
-  
+    
+    // TODO: do a generic "search by title"!
+    //    [Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]
+    
     _isSearching = YES;
     _filteredItems = [self operationItemActionParameterValuesForList:searchResult];
 
@@ -206,8 +209,8 @@
 - (UITableViewCell *)dequeueReusableCellWithIdentifier:(NSString *)identifier andCustomCellName:(NSString *)customCellName {
     BaseCell *cell; 
     
-    if ([identifier isEqualToString:kNumericParameter]
-        || [identifier isEqualToString:kStringParameter]) {
+    if ([Common string:identifier isEqualToString:kNumericParameter]
+        || [Common string:identifier isEqualToString:kStringParameter]) {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldCellIdentifier];
         if (!cell) {
             UINib *nib = [UINib nibWithNibName:@"FormFieldCell" bundle:nil];
@@ -217,7 +220,7 @@
         FormFieldCell *ffCell = (FormFieldCell *)cell;
         ffCell.delegate = self;
         ffCell.validationExpressions = self.operationItemActionParameter.validationExpressions;
-        if ([identifier isEqualToString:kNumericParameter]) {
+        if ([Common string:identifier isEqualToString:kNumericParameter]) {
             ffCell.textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
         }
     } else if (customCellName.length) {
@@ -338,8 +341,7 @@
         [self setCellValueForTableViewCell:cell withOpertionItemActionParameterValue:possibleValue forParameterType:self.operationItemActionParameter.type];
     } else {
         // we have manual typed value
-        if ([cellType isEqualToString:kNumericParameter]
-            || [cellType isEqualToString:kStringParameter]) {
+        if (self.operationItemActionParameter.isManualParameterType) {
             FormFieldCell *ffCell = (FormFieldCell *)cell;
             id content = [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content];
             [ffCell setRawValue:content];
@@ -398,7 +400,7 @@
     
     // check handling
     NSString *type = [[self operationItemActionParameter] type];
-    if ([type isEqualToString:kDynamicListParameter]) {
+    if ([Common string:type isEqualToString:kDynamicListParameter]) {
         // multi select dynam. list
 
         // if we don't have any restrictions, we can select all items

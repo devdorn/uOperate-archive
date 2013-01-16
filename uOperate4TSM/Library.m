@@ -165,7 +165,7 @@
         for (OperationItemActionParameterValue *possibleValue in param.visiblePossibleValues) {
             if ([possibleValue.content isKindOfClass:[OperationItemActionParameter class]]) {
                 OperationItemActionParameter *subParam = (OperationItemActionParameter *)possibleValue.content;
-                if ([subParam.name isEqualToString:@"LABELSource"]) {
+                if ([Common string:subParam.name isEqualToString:@"LABELSource"]) {
                     possibleValue.hidden = YES;
                     break;
                 }

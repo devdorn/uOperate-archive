@@ -43,8 +43,8 @@
     if (parameterToValidate) {
         // Library type handling at this point only for better testability ("should" never be possible to get bulk for none SCSI Libraries)
         // and in this case we don't have pre-defined values, so the type check isn't done on creation of the actions (operationItemActionsForOperationItems...)
-        if ([parameterToValidate.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]
-            && ![library.libraryType isEqualToString:@"SCSI"]) {
+        if ([Common string:parameterToValidate.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]
+            && ![Common string:library.libraryType isEqualToString:@"SCSI"]) {
             parameterToValidate.parameterValue = nil;
         }
     }
@@ -54,7 +54,9 @@
     if (parameterToValidate) {
         OperationItemActionParameter *searchParam = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
         NSString *searchValue = searchParam.parameterValue.operationItemActionParameterValue.content;
-        if (searchParam.hasValidParameterValue && searchValue && ![searchValue isEqualToString:@"No"]) {
+        if (searchParam.hasValidParameterValue
+            && searchValue
+            && ![Common string:searchValue isEqualToString:@"No"]) {
             parameterToValidate.parameterValue = nil;
             parameterToValidate.hidden = YES;
             parameterToValidate.validParameterValue = YES;
@@ -73,9 +75,9 @@
         OperationItemActionParameter *statusParam = [operationItemAction operationItemActionParameterForName:@"STATus"];
         if (searchParam.hasValidParameterValue
             && statusParam.hasValidParameterValue
-            && ([searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
-                || [searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]
-                || [statusParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"SCRatch"])) {
+            && ([Common string:searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
+                || [Common string:searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]
+                || [Common string:searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"SCRatch"])) {
             parameterToValidate.parameterValue = nil;
             parameterToValidate.hidden = YES;
         } else {
@@ -87,19 +89,20 @@
     parameterToValidate = [operationItemAction operationItemActionParameterForName:@"CHECKLabel"];
     if (parameterToValidate) {
         // No and SEARCH=Yes/Bulk not for libraries typ SCSI
-        if ([library.libraryType isEqualToString:@"SCSI"]) {
+        if ([Common string:library.libraryType isEqualToString:@"SCSI"]) {
             OperationItemActionParameter *searchParam = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
             [parameterToValidate operationItemActionValueWithContent:@"No" isVisible:
              !(searchParam.hasValidParameterValue &&
-               ([searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
-               || [searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]))];
+               ([Common string:searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
+                ||
+                [Common string:searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]))];
         }
         
         // Yes and STATus=CLEaner not possible
         OperationItemActionParameter *statusParam = [operationItemAction operationItemActionParameterForName:@"STATus"];
         [parameterToValidate operationItemActionValueWithContent:@"Yes" isVisible:
          ! (statusParam.hasValidParameterValue
-            && [statusParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"CLEaner"])];
+            && [Common string:statusParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"CLEaner"])];
     }
     
     // SWAP: only with volume_name

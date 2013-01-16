@@ -117,7 +117,7 @@
 - (OperationItemActionParameter *)operationItemActionParameterForName:(NSString *)name {
     for (OperationItemActionParameterGroup *group in self.parameterGroups) {
         for (OperationItemActionParameter *param in group.parameters) {
-            if ([param.name isEqualToString:name]) {
+            if ([Common string:param.name isEqualToString:name]) {
                 return param;
             }
         }

@@ -152,7 +152,7 @@
         for (NSString *name in preselectedVolumeNames) {
             // find name in sourceItems
             NSUInteger foundIdx = [sourceItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-                if ([name  isEqualToString:((LibraryVolume *)obj).volumeName]) {
+                if ([Common string:name isEqualToString:((LibraryVolume *)obj).volumeName]) {
                     *stop = YES;
                     return YES;
                 }

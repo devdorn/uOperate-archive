@@ -72,7 +72,7 @@
     }
     
     // base url changed (should only be the case in development)
-    if (![baseUrl.absoluteString isEqualToString:_objectManager.baseURL.absoluteString]) {
+    if (![Common string:baseUrl.absoluteString isEqualToString:_objectManager.baseURL.absoluteString]) {
         _objectManager = nil;
         _objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
         initMappings = YES;
@@ -214,9 +214,8 @@
 }
 
 + (TsmServer *)serverWithId:(NSString *)itemId fromDataSource:(NSArray *)dataSource{
-    
     for (TsmServer *server in dataSource) {
-        if ([[server itemId] isEqualToString:itemId]) {
+        if ([Common string:server.itemId isEqualToString:itemId]) {
             return server;
         }
     }
@@ -880,7 +879,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     // we have to go with serverIds here, because we need the same order as before
     for (NSString *serverId in serverIds) {
         for (TsmServer *server in serverList) {
-            if ([server.itemId isEqualToString:serverId]) {
+            if ([Common string:server.itemId isEqualToString:serverId]) {
                 [result addObject:server];
             }
         }
@@ -1293,6 +1292,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         if (i % 4 == 0) {
             dataFormat = @"NDMPDump";
         }
+        
         if (i % 5 == 0) {
             dataFormat = @"NONblock";
         }

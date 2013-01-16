@@ -131,10 +131,119 @@
     
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeStoragePool
                                                                                      andOperationItems:operationItems];
+    StoragePool *currentItem = (StoragePool *) [operationItems objectAtIndex:0];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
-    
 
+    NSString *backupName = @"BAckup STGpool";
+    NSString *copyActiveDataName = @"COPY ACTIVEdata";
+    NSString *migrateName = @"MIGrate STGpool";
+    NSString *reclaimName = @"RECLaim STGpool";
+    NSString *restoreName = @"RESTORE STGpool";
+    NSString *updateName = @"UPDate STGpool";
+    
+    NSString *NETAPPDumpDataFormatName = @"NETAPPDump";
+    NSString *CELERRADumpDataFormatName = @"CELERRADump";
+    NSString *NDMPDumpDataFormatName = @"NDMPDump";
+    
+    NSString *poolTypePrimary = @"PRimary";
+    
+    NSString *actionNameKey = @"name";
+    
+    // hide actions if not Primary Storagepool
+    if (!([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])) {
+        [OperationItemActionsReader hideOperationItemActions:result withValues:
+         [NSArray arrayWithObjects:
+          backupName,
+          copyActiveDataName,
+          migrateName,
+          restoreName,
+          nil] forKey:actionNameKey];
+    }
+    
+    // hide actions if not a sequential Storagepool
+    if (currentItem.deviceClassAccessStrategie != DeviceClassAccessStrategieSequential) {
+        [OperationItemActionsReader hideOperationItemActions:result withValues:
+         [NSArray arrayWithObjects:reclaimName,
+          nil] forKey:actionNameKey];
+    }
+    
+    // hide actions if wrong dataformat
+    if ([Common string:currentItem.storagePoolDataFormat isEqualToString:NETAPPDumpDataFormatName]
+        || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERRADumpDataFormatName]
+        || [Common string:currentItem.storagePoolDataFormat isEqualToString:NDMPDumpDataFormatName]
+        ) {
+        
+        [OperationItemActionsReader hideOperationItemActions:result withValues:
+         [NSArray arrayWithObjects:
+          copyActiveDataName,
+          migrateName,
+          reclaimName,
+          nil] forKey:actionNameKey];
+    }
+
+    // hide actions for deviceclass centera
+     if (!([Common string:currentItem.deviceClassName isEqualToString:@"CENTERA"])) {
+         [OperationItemActionsReader hideOperationItemActions:result withValues:
+          [NSArray arrayWithObjects:
+           backupName,
+           migrateName,
+           reclaimName,
+           restoreName,
+           nil] forKey:actionNameKey];
+     }
+
+    //
+    // hide properties for update storage pool for different pooltypes
+    //
+    OperationItemAction *updateStgPoolAction = [OperationItemActionsReader operationItemActionForName:updateName
+                                                                                             inArray:result];
+
+    // primary random access:
+    if (([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])
+        && currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom) {
+    
+        //        // TODO: fill fields!
+        //        [OperationItemActionsReader
+        //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+        //         except:[NSArray arrayWithObjects:@"",nil]];
+    }
+    
+    // primary seq. access:
+    if (([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])
+        && currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+        
+        // >> hide primary seq. access fields if dataformat
+        if ([Common string:currentItem.storagePoolDataFormat isEqualToString:NETAPPDumpDataFormatName]
+            || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERRADumpDataFormatName]
+            || [Common string:currentItem.storagePoolDataFormat isEqualToString:NDMPDumpDataFormatName]
+            ) {
+            
+            // visible should be only
+            // DESCRIPTION, ACCESS, COLLO¬CATE, MAXSCRATCH und REUSEDELAY
+            //        // TODO: fill fields!
+            //        [OperationItemActionsReader
+            //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+            //         except:[NSArray arrayWithObjects:@"",nil]];
+
+        } else {
+            //        // TODO: fill fields!
+            //        [OperationItemActionsReader
+            //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+            //         except:[NSArray arrayWithObjects:@"",nil]];
+        }
+    }
+    
+    // copy AND ActiveData types:
+    if (([Common string:currentItem.storagePoolType isEqualToString:@"COpy"])
+        || [Common string:currentItem.storagePoolType isEqualToString:@"ACTIVEdata"]) {
+
+//        // TODO: fill fields!
+//        [OperationItemActionsReader
+//         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+//         except:[NSArray arrayWithObjects:@"",nil]];
+    }
+    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
     
