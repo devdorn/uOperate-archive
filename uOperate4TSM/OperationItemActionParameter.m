@@ -387,7 +387,9 @@
 - (BOOL)isManualParameterType {
     return ([Common string:self.type isEqualToString:kNumericParameter]
             ||
-            [Common string:self.type isEqualToString:kStringParameter]);
+            [Common string:self.type isEqualToString:kStringParameter]
+            ||
+            [Common string:self.type isEqualToString:kTextParameter]);
 }
 
 - (NSString *)executionCommandWithString:(NSString *)result andParameter:(OperationItemActionParameter *)parameter{

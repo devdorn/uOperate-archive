@@ -19,6 +19,7 @@
 #define kDynamicListParameter @"DynamicListParameter"
 #define kNumericParameter @"NumericParameter"
 #define kStringParameter @"StringParameter"
+#define kTextParameter @"TextParameter"
 #define kCustomControlParameter @"CustomControlParameter"
 
 #define kDataSourceKeyServerList @"ServerList"

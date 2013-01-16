@@ -85,14 +85,14 @@
     if (self.delegate &&
         [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]
         && [self.delegate respondsToSelector:@selector(formFieldIsEditing:)]) {
-        return [self.delegate formFieldIsEditing:YES];
+        [self.delegate formFieldIsEditing:YES];
     }
 }
 
 - (void)textFieldDidEndEditing:(UITextField *)textField {
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]
         && [self.delegate respondsToSelector:@selector(formFieldIsEditing:)]) {
-        return [self.delegate formFieldIsEditing:NO];
+        [self.delegate formFieldIsEditing:NO];
     }
 }
 

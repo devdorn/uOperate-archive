@@ -13,6 +13,7 @@
 #import "FormFieldCell.h"
 #import "BaseCell.h"
 #import "BaseCustomCell.h"
+#import "TextViewCell.h"
 #import "OperationsStore.h"
 #import "TsmServer.h"
 #import "BaseUITableViewController.h"
@@ -22,7 +23,6 @@
 #import "OperationItemActionParametersViewController.h"
 
 #define kEmptyResult @"EmptyResult"
-#define kFormFieldCellIdentifier @"FormFieldCell"
 
 @interface OperationItemActionParameterValuesViewController()
 {
@@ -81,17 +81,15 @@
     }
 }
 
-#pragma mark - FormFieldCellDelegate
-- (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
-    NSString *text = baseFormFieldCell.value;
-    BOOL changed = NO;
-
+- (BOOL)validTextInput:(NSString *)text {
+    BOOL result;
+    
     if (text.length) {
         NSUInteger numberOfMatches;
-
+        
         for (NSString *expr in self.operationItemActionParameter.validationExpressions) {
             NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive error:nil];
-
+            
             numberOfMatches = [regex numberOfMatchesInString:text
                                                      options:0
                                                        range:NSMakeRange(0, [text length])];
@@ -100,25 +98,35 @@
             }
         }
         
-        if (numberOfMatches == 0) {
-            return NO;
-        }
+        // valid?
+        result =  (numberOfMatches > 0);
+        
+    } else {
+        // empty always valid
+        result = YES;
     }
+
+    return result;
+}
+
+- (void)handleTextInputForText:(NSString *)text forCustomCell:(BaseCustomCell *)customCell{
     
+    BOOL changed = NO;
     OperationItemActionParameterValue *paramVal;
+    
     // get param (if not pre-defined!)
     if (![self.operationItemActionParameter.visiblePossibleValues containsObject:self.operationItemActionParameter.parameterValue.operationItemActionParameterValue]) {
         paramVal = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue;
     }
-
-    if (!paramVal) { 
+    
+    if (!paramVal) {
         if (text.length) {
             paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:text andOperationItemActionParameter:self.operationItemActionParameter];
             self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramVal;
         }
         changed = YES;
     } else {
-        NSString *oldVal = [paramVal content]; 
+        NSString *oldVal = [paramVal content];
         if (!text.length) {
             paramVal = nil;
             changed = YES;
@@ -131,13 +139,25 @@
     }
     
     // for custom cells we need the customCell name for later use (like determine value at de-frost/frosting params)
-    paramVal.customCellName = baseFormFieldCell.type;
-
+    paramVal.customCellName = customCell.type;
+    
     if (changed) {
         [self valueChanged];
     }
     
     [[self view] endEditing:YES];
+}
+
+#pragma mark - FormFieldCellDelegate
+- (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
+    NSString *text = baseFormFieldCell.value;
+
+    BOOL valid = [self validTextInput:text];
+    if (!valid) {
+        return NO;
+    }
+    
+    [self handleTextInputForText:text forCustomCell:baseFormFieldCell];
     
     // only for number cell go back after input(?)
     if ([Common string:self.operationItemActionParameter.type isEqualToString:kNumericParameter]) {
@@ -152,8 +172,30 @@
         // deselect other cells
         self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
         [self deselectCellAtIndexPath:[self indexPathForCurrentSelectedItem]];
-    } 
+    }
 }
+
+#pragma mark - TextViewDelegate
+- (BOOL)textViewShouldEndEditing:(BaseTextViewCell *)textViewCell {
+    NSString *text = textViewCell.value;
+    BOOL valid = [self validTextInput:text];
+    
+    if (!valid) {
+        return NO;
+    }
+    
+    [self handleTextInputForText:text forCustomCell:textViewCell];
+    return YES;
+}
+
+- (void)textViewIsEditing:(BOOL)isEditing {
+    if (isEditing) {
+        // deselect other cells
+        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
+        [self deselectCellAtIndexPath:[self indexPathForCurrentSelectedItem]];
+    }
+}
+
 - (void)reloadTableData {
     self.sectionAwareActionParameterValues = nil;
     [self.tableView reloadData];
@@ -211,11 +253,11 @@
     
     if ([Common string:identifier isEqualToString:kNumericParameter]
         || [Common string:identifier isEqualToString:kStringParameter]) {
-        cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldCellIdentifier];
+        cell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
         if (!cell) {
-            UINib *nib = [UINib nibWithNibName:@"FormFieldCell" bundle:nil];
-            [[self tableView] registerNib:nib forCellReuseIdentifier:kFormFieldCellIdentifier];
-            cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldCellIdentifier];
+            UINib *nib = [UINib nibWithNibName:FormFieldCell.nibName bundle:nil];
+            [[self tableView] registerNib:nib forCellReuseIdentifier:FormFieldCell.cellIdentifier];
+            cell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
         }
         FormFieldCell *ffCell = (FormFieldCell *)cell;
         ffCell.delegate = self;
@@ -223,6 +265,16 @@
         if ([Common string:identifier isEqualToString:kNumericParameter]) {
             ffCell.textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
         }
+    } else if ([Common string:identifier isEqualToString:kTextParameter]) {
+        cell = [[self tableView] dequeueReusableCellWithIdentifier:TextViewCell.cellIdentifier];
+        if (!cell) {
+            UINib *nib = [UINib nibWithNibName:TextViewCell.nibName bundle:nil];
+            [[self tableView] registerNib:nib forCellReuseIdentifier:TextViewCell.cellIdentifier];
+            cell = [[self tableView] dequeueReusableCellWithIdentifier:TextViewCell.cellIdentifier];
+        }
+        TextViewCell *tvCell = (TextViewCell *)cell;
+        tvCell.delegate = self;
+        tvCell.validationExpressions = self.operationItemActionParameter.validationExpressions;
     } else if (customCellName.length) {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
     } else {
@@ -287,6 +339,10 @@
         }
     }
     
+    if ([Common string:self.operationItemActionParameter.type isEqualToString:kTextParameter]) {
+        result = TextViewCell.rowHeight;
+    }
+    
     return result;
 }
 
@@ -342,11 +398,13 @@
     } else {
         // we have manual typed value
         if (self.operationItemActionParameter.isManualParameterType) {
-            FormFieldCell *ffCell = (FormFieldCell *)cell;
+            BaseCustomCell *cCell = (BaseCustomCell *)cell;
             id content = [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content];
-            [ffCell setRawValue:content];
-            if (!content) {
-                ffCell.textField.placeholder = NOTSET_STRING; 
+            [cCell setRawValue:content];
+            
+            if (!content && [Common string:self.operationItemActionParameter.type isEqualToString:kStringParameter]) {
+                FormFieldCell *ffCell = (FormFieldCell *)cell;
+               ffCell.textField.placeholder = NOTSET_STRING;
             }
         }
     }

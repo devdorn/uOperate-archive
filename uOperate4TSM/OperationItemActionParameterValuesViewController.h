@@ -9,10 +9,12 @@
 #import <UIKit/UIKit.h>
 #import "BaseOperationItemActionParameterValuesTableViewController.h"
 #import "FormFieldCellDelegate.h"
+#import "BaseTextViewCell.h"
+
 
 @class OperationItemActionParameterValue;
 
-@interface OperationItemActionParameterValuesViewController : BaseOperationItemActionParameterValuesTableViewController <FormFieldCellDelegate, UISearchBarDelegate> {
+@interface OperationItemActionParameterValuesViewController : BaseOperationItemActionParameterValuesTableViewController <FormFieldCellDelegate, TextViewCellDelegate, UISearchBarDelegate> {
 }
 
 @end
