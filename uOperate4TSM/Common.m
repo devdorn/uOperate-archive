@@ -503,6 +503,19 @@
     return (idx < capabilityIdentifiers.count);
 }
 
++ (BOOL)isValidOperationIdentifier:(int)operationIdentifier inIdentifiersList:(NSArray *)capabilityIdentifiers {
+    NSUInteger idx = [capabilityIdentifiers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+        if ([obj isKindOfClass:[Capability class]]) {
+            if (((Capability *)obj).identifier == operationIdentifier) {
+                *stop = YES;
+                return YES;
+            }
+        }
+        return NO;
+    }];
+    return (idx < capabilityIdentifiers.count);
+}
+
 
 + (CGFloat)degreesToRadians:(CGFloat) degrees{
     return degrees * M_PI / 180;

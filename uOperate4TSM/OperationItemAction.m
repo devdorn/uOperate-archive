@@ -21,8 +21,7 @@
         if (!action.isHidden) {
             // find actionIdentifier
             //action.identifier
-            if ([Common isValidOperationIdentifier:action.identifier
-                                           forPart:CapabilityPartAction inIdentifiersList:capabilities]) {
+            if ([Common isValidOperationIdentifier:action.identifier inIdentifiersList:capabilities]) {
                 addAction = YES;
             }
         }

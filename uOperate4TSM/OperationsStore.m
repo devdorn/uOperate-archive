@@ -900,14 +900,22 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                             andOperationItems:(NSArray *)operationItems {
     
     NSMutableArray *data = [[NSMutableArray alloc]init];
-    [data addObject:[[Capability alloc] initWithIdentifier:10101]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10102]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10103]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10104]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10105]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10201]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10202]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10203]];
+    for (int i = 10100; i < 60300; i = i + 100) {
+        for (int j = 1; j < 10; j++) {
+            int num = i + j;
+//            XLog(@"capabilies = %d", num);
+            [data addObject:[[Capability alloc] initWithIdentifier:num]];
+        }
+    }
+
+//    [data addObject:[[Capability alloc] initWithIdentifier:10101]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10102]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10103]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10104]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10105]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10201]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10202]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10203]];
     return data;
 }
 
