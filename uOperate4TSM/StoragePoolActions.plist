@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <array>
-<!-- Backup Storage Pool -->
+<!-- Backup storagepool -->
     <dict>
         <key>Identifier</key>
 		<integer>20201</integer>
@@ -80,9 +80,7 @@
 			</dict>
         </array>
 	</dict>
-    
 <!-- copy active data -->
-    
     <dict>
         <key>Identifier</key>
 		<integer>20202</integer>
@@ -160,7 +158,6 @@
 			</dict>
         </array>
 	</dict>
-
 <!-- migrate storagepool -->
     <dict>
         <key>Identifier</key>
@@ -215,7 +212,6 @@
 			</dict>
         </array>
 	</dict>
-    
 <!-- reclaim storagepool -->
     <dict>
         <key>Identifier</key>
@@ -258,7 +254,6 @@
             </dict>
         </array>
 	</dict>
-
 <!-- rename storagepool -->
     <dict>
         <key>Identifier</key>
@@ -281,7 +276,6 @@
             </dict>
         </array>
 	</dict>
-
 <!-- restore storagepool -->
     <dict>
         <key>Identifier</key>
@@ -362,7 +356,6 @@
             </dict>
         </array>
 	</dict>
-
 <!-- update storagepool -->
     <dict>
         <key>Identifier</key>
