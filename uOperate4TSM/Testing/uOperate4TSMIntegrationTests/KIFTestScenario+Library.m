@@ -72,6 +72,13 @@
             
             return KIFTestStepResultSuccess;
         } else {
+            *error = [NSError
+                      errorWithDomain:ERROR_DOMAIN
+                      code:-1
+                      userInfo:[NSDictionary
+                                dictionaryWithObject:@"Could not find OperationItem."
+                                forKey:NSLocalizedDescriptionKey]];
+
             return KIFTestStepResultFailure;
         }
     }];
