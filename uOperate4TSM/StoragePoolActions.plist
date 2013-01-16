@@ -2,6 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <array>
+<!-- Backup Storage Pool -->
     <dict>
         <key>Identifier</key>
 		<integer>20201</integer>
@@ -78,6 +79,79 @@
                 </array>
 			</dict>
         </array>
+	</dict>
+    
+<!-- copy active data -->
+    
+    <dict>
+        <key>Identifier</key>
+		<integer>20202</integer>
+        <key>Name</key>
+		<string>COPY ACTIVEdata</string>
+		<key>Title</key>
+		<string>copy active data</string>
+		<key>ParameterGroups</key>
+		<array></array>
+	</dict>
+
+<!-- migrate storagepool -->
+    <dict>
+        <key>Identifier</key>
+		<integer>20203</integer>
+        <key>Name</key>
+		<string>MIGrate STGpool</string>
+		<key>Title</key>
+		<string>migrate storagepool</string>
+		<key>ParameterGroups</key>
+		<array></array>
+	</dict>
+    
+<!-- reclaim storagepool -->
+    <dict>
+        <key>Identifier</key>
+		<integer>20203</integer>
+        <key>Name</key>
+		<string>RECLaim STGpool</string>
+		<key>Title</key>
+		<string>reclaim storagepool</string>
+		<key>ParameterGroups</key>
+		<array></array>
+	</dict>
+
+<!-- rename storagepool -->
+    <dict>
+        <key>Identifier</key>
+		<integer>20203</integer>
+        <key>Name</key>
+		<string>REName STGpool</string>
+		<key>Title</key>
+		<string>rename storagepool</string>
+		<key>ParameterGroups</key>
+		<array></array>
+	</dict>
+
+<!-- restore storagepool -->
+    <dict>
+        <key>Identifier</key>
+		<integer>20203</integer>
+        <key>Name</key>
+		<string>RESTORE STGpool</string>
+		<key>Title</key>
+		<string>restore storagepool</string>
+		<key>ParameterGroups</key>
+		<array></array>
+	</dict>
+
+<!-- update storagepool -->
+    <dict>
+        <key>Identifier</key>
+		<integer>20203</integer>
+        <key>Name</key>
+		<string>UPDate STGpool</string>
+		<key>Title</key>
+		<string>update storagepool</string>
+		<key>ParameterGroups</key>
+		<array></array>
 	</dict>
 </array>
 </plist>
