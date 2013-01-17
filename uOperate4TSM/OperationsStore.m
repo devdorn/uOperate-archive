@@ -1260,8 +1260,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.nextStoragePool = [dummySoragePools objectAtIndex:0];
         storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i];
         storagePool.access = [self stringWithString:@"Access" andCounter:20 * i];
-        storagePool.storagePoolDescription = [self dummyStringWithLength:255];
-        storagePool.overflowLocation = [self dummyStringWithLength:256];
+        storagePool.storagePoolDescription = [self dummyStringWithLength:100];
+        storagePool.overflowLocation = [self dummyStringWithLength:100];
         storagePool.cache = [self stringWithString:@"Cache" andCounter:20 * i];
         storagePool.collocate = [self stringWithString:@"Collate" andCounter:20 * i];
         storagePool.reclamationThreshold = 30 * i;

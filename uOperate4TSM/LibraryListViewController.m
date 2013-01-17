@@ -178,6 +178,21 @@
     return result;
 }
 
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                              withBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
+        [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self
+                                                          andBlock:^(id data, NSError *error)
+         {
+             block(data, error);
+         }];
+    } else {
+        block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
+    }
+}
+
 #pragma mark - TableView
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

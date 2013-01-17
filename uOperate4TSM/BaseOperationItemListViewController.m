@@ -840,6 +840,12 @@
 }
 
 #pragma mark - Misc
+
+- (NSError *)errorForWrongDataSourceKey:(NSString *)dataSourceKey {
+    return [NSError errorWithDomain:ERROR_DOMAIN code:-1
+                           userInfo:[NSDictionary                                                                            dictionaryWithObject:[NSString stringWithFormat:@"Worng dataSourceKey=%@", dataSourceKey]forKey:NSLocalizedDescriptionKey]];
+}
+
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     // we don't want to show (and of course have to manually reposition!) the popover

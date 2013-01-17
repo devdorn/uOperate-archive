@@ -22,7 +22,7 @@
     UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
     CGPoint point = [gestureRecognizer locationInView:self.textView];
     
-    if (!CGRectContainsPoint([self.textView frame], point)) {
+    if (!CGRectContainsPoint(self.textView.frame, point)) {
         [self textViewShouldEndEditing:self.textView];
     }
 }
@@ -102,9 +102,19 @@
 //- (void)textViewDidChange:(UITextView *)textView;
 //- (void)textViewDidChangeSelection:(UITextView *)textView;
 
-- (void)layoutSubviews {
-    [super layoutSubviews];
-    
+- (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
+    self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
+    if (self) {
+        [self initialize];
+    }
+    return self;
+}
+- (void)awakeFromNib {
+    [super awakeFromNib];
+    [self initialize];
+}
+
+- (void)initialize {
     self.textView.delegate = self;
     self.textView.backgroundColor = [[UTThemeManager sharedTheme] textFieldBackgroundColor];
     
@@ -119,6 +129,10 @@
                                              selector:@selector(cellIsSelected:)
                                                  name:NOTIFICATION_CELL_SELECTED
                                                object:nil];
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
 }
 
 - (void)dealloc {

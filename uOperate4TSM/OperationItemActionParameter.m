@@ -327,9 +327,9 @@
     }
     
     if (addMultible) {
+        result.operationItemActionParameterValues = [[NSMutableArray alloc] init];
         for (NSString *newVal in values) {
             OperationItemActionParameterValue *paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.type content:newVal andOperationItemActionParameter:self];
-            result.operationItemActionParameterValues = [[NSMutableArray alloc] init];
             [result.operationItemActionParameterValues addObject:paramVal];
         }
     } else {

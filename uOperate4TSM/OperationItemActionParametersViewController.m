@@ -145,6 +145,17 @@
     [[self tableView] reloadData];
 }
 
+- (void)needsDataForOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter
+                                       withBlock:(void (^)(id data, NSError * error))block {
+    
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(operationItemActionParametersViewController:needsDataForOperationItemActionParameter:withBlock:)]) {
+        
+        [self.delegate operationItemActionParametersViewController:self needsDataForOperationItemActionParameter:operationItemActionParameter withBlock:block];
+    }
+}
+
 #pragma mark -
 
 + (UITableViewCell*)tableView:(UITableView *)tableView dequeueReusableCellWithIdentifier:(NSString*)identifier {
@@ -270,6 +281,8 @@
         valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
     }
 
+    valuesController.delegate = self;
+    
     [[self navigationController] pushViewController:valuesController animated:YES];
     [tableView deselectRowAtIndexPath:indexPath animated:NO];
 }

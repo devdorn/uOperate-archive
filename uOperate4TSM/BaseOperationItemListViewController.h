@@ -65,6 +65,7 @@
 - (void)initToolBar;
 - (void)initNavigationBar;
 - (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender;
+- (NSError *)errorForWrongDataSourceKey:(NSString *)dataSourceKey;
 
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;

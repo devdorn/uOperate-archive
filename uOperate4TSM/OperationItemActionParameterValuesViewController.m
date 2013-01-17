@@ -46,63 +46,24 @@
 }
 
 - (void)loadDynamicData {
-    [SVProgressHUD show];
-    
-    if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-        [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error)
-        {
-            [self handleDynamicData:data error:error];
-        }];
-    } else if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
-        [[OperationsStore sharedStore] loadOperationItemsForServer:[Session sharedSession].currentServer withOperationItemTyp:OperationItemTypeLibrary withRequestIdentifier:self
-                                                          andBlock:^(id data, NSError *error)
-        {
-            [self handleDynamicData:data error:error];
-        }];
-    } else if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
-        [[OperationsStore sharedStore] loadOperationItemsForServer:[Session sharedSession].currentServer withOperationItemTyp:OperationItemTypeStoragePool withRequestIdentifier:self
-                                                          andBlock:^(id data, NSError *error)
-        {
-         
-        id filteredData = data;
-        if (!error) {
-            // Filter data depending on current action and parameter (case insensitive ;))
-            if ([Common string:self.operationItemActionParameter.name isEqualToString:@"copy_pool_name"]) {
-                  // only Pooltype == COpy
-                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(needsDataForOperationItemActionParameter:withBlock:)]) {
+        [SVProgressHUD show];
+        [self.delegate needsDataForOperationItemActionParameter:self.operationItemActionParameter withBlock:^(id data, NSError *error) {
+            if (!error) {
+                self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
+                _dynamicListDataSourceItems = data;
+                [self reloadTableData];
+                [SVProgressHUD dismiss];
+            } else {
+                [SVProgressHUD dismiss];
+                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                    [self cancel:self];
+                }];
+                [alert show];
             }
-            if ([Common string:self.operationItemActionParameter.name isEqualToString:@"active-data_pool_name"]) {
-                // only Pooltype == ACTIVEdata
-                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"activedata"] mutableCopy];
-            }
-            
-            if ([Common string:self.operationItemActionParameter.name isEqualToString:@"COPYSTGpools"]) {
-                // only Pooltype == copy + Mehrfachauswahl!
-                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
-                self.operationItemActionParameter.maxDynamicListValueSelection = 0;
-            }
-          }
-
-        [self handleDynamicData:filteredData error:error];
-       
-      }];
-    } else {
-        [SVProgressHUD dismiss];
-    }
-}
-
-- (void)handleDynamicData:(id)data error:(NSError *)error {
-    if (!error) {
-        self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
-        _dynamicListDataSourceItems = data;
-        [self reloadTableData];
-        [SVProgressHUD dismiss];
-    } else {
-        [SVProgressHUD dismiss];
-        UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-            [self cancel:self];
         }];
-        [alert show];
     }
 }
 
@@ -110,6 +71,10 @@
     BOOL result;
     
     if (text.length) {
+        if (![self.operationItemActionParameter.validationExpressions count]) {
+            return YES;
+        }
+        
         NSUInteger numberOfMatches = 0;
         
         for (NSString *expr in self.operationItemActionParameter.validationExpressions) {
@@ -127,10 +92,13 @@
         result =  (numberOfMatches > 0);
         
     } else {
-        // empty always valid
-        result = YES;
+        // empty optinal always valid
+        result = !self.operationItemActionParameter.isRequired;
     }
 
+//    self.operationItemActionParameter.validParameterValue = result;
+    self.doneButton.enabled = result;
+    
     return result;
 }
 
@@ -458,7 +426,7 @@
             valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
         }
         
-        valuesController.delegate = self;
+        valuesController.parentDelegate = self;
         [[self navigationController] pushViewController:valuesController animated:YES];
         [tableView deselectRowAtIndexPath:indexPath animated:NO];
         

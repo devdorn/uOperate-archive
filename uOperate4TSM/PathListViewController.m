@@ -12,6 +12,7 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
+#import "OperationsStore.h"
 
 @implementation PathListViewController
 
@@ -44,6 +45,21 @@
     }
     
     return result;
+}
+
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                                          withBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                              withOperationItemTyp:OperationItemTypeLibrary withRequestIdentifier:self                                                                  andBlock:^(id data, NSError *error)
+         {
+             block(data, error);
+         }];
+    } else {
+        block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
+    }
 }
 
 #pragma mark - TableView

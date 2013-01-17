@@ -300,7 +300,14 @@
         parameter.information = localizedParameterInformation;
     }
 
-    parameter.validationExpressions = [actionParamDict objectForKey:@"ValidationExpressions"];
+    NSMutableArray *validationExpressions = [[NSMutableArray alloc] init];
+    if ([actionParamDict objectForKey:@"ValidationExpression"]) {
+        [validationExpressions addObject:[actionParamDict objectForKey:@"ValidationExpression"]];
+    } else if ([actionParamDict objectForKey:@"ValidationExpressions"]) {
+        validationExpressions = [actionParamDict objectForKey:@"ValidationExpressions"];
+    }
+    
+    parameter.validationExpressions = validationExpressions;
     
     parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];
 

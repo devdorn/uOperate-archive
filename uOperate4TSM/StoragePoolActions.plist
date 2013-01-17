@@ -431,7 +431,7 @@
                     <key>Information</key>
                     <string>1-999999[K,M,G or T]</string>
                     <key>ValidationExpression</key>
-                    <string><![CDATA[^[1-9][0-9]{0,6}[KMGT]$]]></string>
+                    <string><![CDATA[^([Nn][Oo][Ll]([Ii][Mm][Ii][Tt]){0,1})|([1-9][0-9]{0,5}([Kk]|[Mm]|[Gg]|[Tt]))]]></string>
                 </dict>
                 <dict>
                     <key>Name</key>
@@ -637,6 +637,8 @@
                     <string>StoragePoolList</string>
                     <key>Name</key>
                     <string>COPYSTGpools</string>
+                    <key>MaximumSelectionCount</key>
+                    <integer>0</integer>
                     <key>UpdatePropertyName</key>
                     <string>cpyStoragePools</string>
                 </dict>
@@ -693,6 +695,8 @@
                     <string>StoragePoolList</string>
                     <key>Name</key>
                     <string>ACTIVEDATApools</string>
+                    <key>MaximumSelectionCount</key>
+                    <integer>0</integer>
                     <key>UpdatePropertyName</key>
                     <string>activeDataPools</string>
                 </dict>

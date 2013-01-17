@@ -8,6 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "ViewWithInfoSectionViewController.h"
+#import "BaseOperationItemActionParameterValuesViewController.h"
 
 @class OperationItemAction;
 @class OperationItemActionParameter;
@@ -20,9 +21,13 @@ didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter;
 
+@optional
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                                          withBlock:(void (^)(id data, NSError * error))block;
+
 @end
 
-@interface OperationItemActionParametersViewController : ViewWithInfoSectionViewController<UITableViewDataSource, UITableViewDelegate> {
+@interface OperationItemActionParametersViewController : ViewWithInfoSectionViewController<UITableViewDataSource, UITableViewDelegate, OperationItemActionParameterValuesViewControllerDelegate> {
     UIBarButtonItem *_cancelButton;
     UIBarButtonItem *_executeButton;
 }
