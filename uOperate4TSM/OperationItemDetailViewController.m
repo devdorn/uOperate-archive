@@ -31,9 +31,9 @@
     [super loadView];
     LabelValueView *labelView = [[LabelValueView alloc]
                                  initWithLabelAndValueCollection:[_detailObject labelValueListFromObject] 
-                                 andFrame:CGRectMake(self.view.frame.origin.x, self.view.frame.origin.y, self.view.frame.size.width, self.view.frame.size.height)];
+                                 andFrame:CGRectMake(_frame.origin.x, _frame.origin.y, _frame.size.width, _frame.size.height)];
 
-    _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)];
+    _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, _frame.size.width, _frame.size.height)];
     _scrollView.contentSize =  labelView.contentSize;
     _scrollView.backgroundColor = labelView.backgroundColor;
     _scrollView.contentInset = UIEdgeInsetsMake(0, 0, DEFAULT_MARGIN_BOTTOM, 0);
