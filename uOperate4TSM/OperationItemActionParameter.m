@@ -216,8 +216,10 @@
         }
     }
     
-    // Default is set if required param and no value set
-    if (self.isRequired && !_parameterValue.operationItemActionParameterValue) {
+    // Default is set if required param and no value set (of course not on dynamic values)
+    if (self.isRequired
+        && !_parameterValue.operationItemActionParameterValue
+        && ![Common string:self.type isEqualToString:kDynamicListParameter]) {
         _parameterValue.operationItemActionParameterValue = self.operationItemActionParameterDefaultValue;
     }
     

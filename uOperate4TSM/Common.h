@@ -32,6 +32,7 @@
 + (NSString *)stringWithSpacesQuoted:(NSString *)string;
 + (NSString *)stringWithOutSpaces:(NSString *)string;
 
++ (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key hasValue:(NSString *)value;
 + (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value;
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters;
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR;

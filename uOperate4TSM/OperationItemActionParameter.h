@@ -24,6 +24,7 @@
 
 #define kDataSourceKeyServerList @"ServerList"
 #define kDataSourceKeyLibraryList @"LibraryList"
+#define kDataSourceKeyStoragePoolList @"StoragePoolList"
 
 @interface OperationItemActionParameter : NSObject <NSCopying, NSCoding>
 

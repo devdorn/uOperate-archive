@@ -36,48 +36,63 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
     // dynamic value handling
     if ([Common string:self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
-        if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-            [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
-                if (!error) {
-                    self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
-                    _dynamicListDataSourceItems = data;
-                    [self reloadTableData];
-                    [SVProgressHUD dismiss];
-                } else {
-                    [SVProgressHUD dismiss];
-                    UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                        [self cancel:self];
-                    }];
-                    [alert show];
-                }
-            }];
-        }
-        
-        if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
-            [[OperationsStore sharedStore] loadOperationItemsForServer:[Session sharedSession].currentServer withOperationItemTyp:OperationItemTypeLibrary withRequestIdentifier:self
-                                                              andBlock:^(id data, NSError *error) {
-                if (!error) {
-                    self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
-                    _dynamicListDataSourceItems = data;
-                    [self reloadTableData];
-                    [SVProgressHUD dismiss];
-                } else {
-                    [SVProgressHUD dismiss];
-                    UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                        [self cancel:self];
-                    }];
-                    [alert show];
-                }
-            }];
-        }
-
-        
+        [self loadDynamicData];
         UISearchBar *searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 45)];
         searchBar.delegate = self;
         self.tableView.tableHeaderView = searchBar;
+    }
+}
+
+- (void)loadDynamicData {
+    if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
+        [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error)
+        {
+            [self handleDynamicData:data error:error];
+        }];
+    }
+    
+    if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:[Session sharedSession].currentServer withOperationItemTyp:OperationItemTypeLibrary withRequestIdentifier:self
+                                                          andBlock:^(id data, NSError *error)
+        {
+            [self handleDynamicData:data error:error];
+        }];
+    }
+    
+    if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:[Session sharedSession].currentServer withOperationItemTyp:OperationItemTypeStoragePool withRequestIdentifier:self
+                                                          andBlock:^(id data, NSError *error)
+        {
+         
+        id filteredData = data;
+        if (!error) {
+            // Filter data depending on current action and parameter
+            if ([Common string:self.operationItemActionParameter.name isEqualToString:@"copy_pool_name"]  ) {
+                  // only Pooltype == COpy
+                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"COpy"] mutableCopy];
+            }
+          }
+
+        [self handleDynamicData:data error:error];
+       
+      }];
+    }
+}
+
+- (void)handleDynamicData:(id)data error:(NSError *)error {
+    if (!error) {
+        self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
+        _dynamicListDataSourceItems = data;
+        [self reloadTableData];
+        [SVProgressHUD dismiss];
+    } else {
+        [SVProgressHUD dismiss];
+        UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+            [self cancel:self];
+        }];
+        [alert show];
     }
 }
 

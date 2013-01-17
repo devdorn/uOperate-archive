@@ -95,17 +95,18 @@
     // we have values to select
     if ([parameterType isEqualToString:kDynamicListParameter]) {
         cell.textLabel.text = [possibleValue content];
-        // cell has current value?
-        if ([[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] indexOfObject:possibleValue] 
-            < [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] count]) {
-            [[self selectedItems] addObject:possibleValue];    
+
+        NSMutableArray *currentValues = self.operationItemActionParameter.parameterValue.operationItemActionParameterValues;
+        
+        NSUInteger foundIndex = [currentValues indexOfObject:possibleValue];
+        if (foundIndex < currentValues.count) {
+            [[self selectedItems] addObject:possibleValue];
         }
+        
     } else if (self.operationItemActionParameter.visiblePossibleValues.count) {
         // single select static list (default)
         cell.textLabel.text = [possibleValue content];
         if ([possibleValue isDefaultValue] && [possibleValue isRequired]) {
-            // TODO: underline!
-            // it's not easy!!
             cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
         }
         // cell has current value?
@@ -114,7 +115,6 @@
         }
     }
 
-    
     if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
         [self selectCell:cell];
     } else {
