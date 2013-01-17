@@ -85,7 +85,7 @@
     BOOL result;
     
     if (text.length) {
-        NSUInteger numberOfMatches;
+        NSUInteger numberOfMatches = 0;
         
         for (NSString *expr in self.operationItemActionParameter.validationExpressions) {
             NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive error:nil];

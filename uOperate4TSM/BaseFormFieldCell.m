@@ -48,7 +48,7 @@
     }
     
     NSString *newString = [self.textField.text stringByReplacingCharactersInRange:range withString:string];
-    NSUInteger numberOfMatches;
+    NSUInteger numberOfMatches = 0;
     
     for (NSString *expr in self.validationExpressions) {
         NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr

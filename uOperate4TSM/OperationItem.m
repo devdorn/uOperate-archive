@@ -57,6 +57,10 @@
     return result;
 }
 
+- (NSString *)description {
+    return [self toString];
+}
+
 @end
 
 

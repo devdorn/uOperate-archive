@@ -202,8 +202,4 @@
     return OperationItemTypeLibrary;
 }
 
-- (NSString *)description {
-    return [NSString stringWithFormat:@""];
-}
-
 @end

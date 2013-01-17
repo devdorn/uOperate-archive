@@ -1052,15 +1052,20 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
    return [NSString stringWithFormat:[string stringByAppendingString:@"_%d"], counter];
 }
 
-- (NSString *)stringWithLength:(NSUInteger)length {
+- (NSString *)dummyStringWithLength:(NSUInteger)length {
     NSString *result = @"";
     
-    for (int i = 0; i < length; i++) {
-        result = [result stringByAppendingString:@"A"];
-        if (i + 1 <= length) {
-            result = [result stringByAppendingString:@" "];
+    if ([self dummyDescription].length >= length) {
+        result = [[self dummyDescription] substringWithRange:NSMakeRange(0, length)];
+    } else {
+        for (int i = 0; i < length; i++) {
+            result = [result stringByAppendingString:@"A"];
+            if (i + 1 <= length) {
+                result = [result stringByAppendingString:@" "];
+            }
         }
     }
+    
     return result;
 }
 
@@ -1103,7 +1108,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return serverList;
 }
 
-- (NSString *)dummyProcessEntryDescription {
+- (NSString *)dummyDescription {
     return @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
 }
 
@@ -1115,7 +1120,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         entry.processId = [NSString stringWithFormat:@"37%d00", i];
         entry.processItemTitle = entry.processId;
         entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
-        entry.processStatusText = [self dummyProcessEntryDescription];
+        entry.processStatusText = [self dummyDescription];
         
         if (i % 2 == 0) {
             entry.processStatus = ProcessStatusWaiting;
@@ -1135,7 +1140,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
         entry.processItemTitle = operationItem.title;
         entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
-        entry.processStatusText = [self dummyProcessEntryDescription];
+        entry.processStatusText = [self dummyDescription];
         
         if (i % 2 == 0) {
             entry.processStatus = ProcessStatusWaiting;
@@ -1209,13 +1214,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
         if (i % 2 == 0) {
             path.destionationType = @"DRive";
-        } else {
-            path.destionationType = @"LIBRary";
-        }
-
-        if (i % 2 == 0) {
             path.sourceType = @"DATAMover";
         } else {
+            path.destionationType = @"LIBRary";
             path.sourceType = @"SERVer";
         }
 
@@ -1246,8 +1247,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.nextStoragePool = [self stringWithString:@"Next StoragePool" andCounter:20 * i];
         storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i];
         storagePool.access = [self stringWithString:@"Access" andCounter:20 * i];
-        storagePool.storagePoolDescription = [self stringWithLength:255];
-        storagePool.overflowLocation = [self stringWithLength:256];
+        storagePool.storagePoolDescription = [self dummyStringWithLength:255];
+        storagePool.overflowLocation = [self dummyStringWithLength:256];
         storagePool.cache = [self stringWithString:@"Cache" andCounter:20 * i];
         storagePool.collocate = [self stringWithString:@"Collate" andCounter:20 * i];
         storagePool.reclamationThreshold = 30 * i;
@@ -1282,46 +1283,45 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         NSString *dataFormat = @"";
         NSString *pooltype = @"";
         
-        if (i % 1 == 0) {
-            pooltype = @"PRimary";
+        if (i % 2 == 0) {
             dataFormat = @"NATive";
+        } else  if (i % 3 == 0) {
+            dataFormat = @"NETAPPDump";
+        } else if (i % 5 == 0) {
+            dataFormat = @"CELERRADump";
+        } else  if (i % 7 == 0) {
+            dataFormat = @"NDMPDump";
+        } else {
+            dataFormat = @"NONblock";
         }
         
         if (i % 2 == 0) {
-            pooltype = @"ACTIVEdata";
-            dataFormat = @"NETAPPDump";
-        }
-        
-        if (i % 3 == 0) {
+            pooltype = @"PRimary";
+        } else  if (i % 3 == 0) {
             pooltype = @"COpy";
-            dataFormat = @"CELERRADump";
-        }
-
-        if (i % 4 == 0) {
-            dataFormat = @"NDMPDump";
-        }
-        
-        if (i % 5 == 0) {
-            dataFormat = @"NONblock";
+        } else {
+            pooltype = @"ACTIVEdata";
         }
 
         storagePool.storagePoolDataFormat = dataFormat;
         storagePool.storagePoolType = pooltype;
 
         
-        if (i % 1 == 0) {
+        if (i % 2 == 0) {
             storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieSequential;
+            storagePool.storagePoolName = [NSString stringWithFormat:@"%@_S", storagePool.storagePoolName];
         } else {
             storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieRandom;
+            storagePool.storagePoolName = [NSString stringWithFormat:@"%@_R", storagePool.storagePoolName];
         }
         
         storagePool.deviceClassName = [self stringWithString:@"Device Class Name" andCounter:20 * i];
         
-        if (i % 2 == 0) {
+        if (i % 4 == 0) {
             storagePool.deviceClassName = @"FILE";
         }
         
-        if (i % 3 == 0) {
+        if (i % 5 == 0) {
             storagePool.deviceClassName = @"CENTERA";
         }
 
