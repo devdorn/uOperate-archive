@@ -67,7 +67,10 @@
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:storagePool.storagePoolName, storagePool.storagePoolType, nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
     
-    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:storagePool.deviceClassName, storagePool.estimatedCapacity, storagePool.pctUtil, storagePool.pctMigr, nil];
+    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:storagePool.deviceClassName,
+                                     [NSString stringWithFormat:@"%@MB", storagePool.estimatedCapacity],
+                                     [NSString stringWithFormat:@"Util:%@%%", storagePool.pctUtil],
+                                     [NSString stringWithFormat:@"Migr:%@%%", storagePool.pctMigr], nil];
     [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
 
     [[cell subline2Label]setText:storagePool.storagePoolDescription];
