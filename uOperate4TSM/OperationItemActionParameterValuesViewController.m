@@ -46,38 +46,48 @@
 }
 
 - (void)loadDynamicData {
+    [SVProgressHUD show];
+    
     if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
         [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error)
         {
             [self handleDynamicData:data error:error];
         }];
-    }
-    
-    if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
+    } else if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
         [[OperationsStore sharedStore] loadOperationItemsForServer:[Session sharedSession].currentServer withOperationItemTyp:OperationItemTypeLibrary withRequestIdentifier:self
                                                           andBlock:^(id data, NSError *error)
         {
             [self handleDynamicData:data error:error];
         }];
-    }
-    
-    if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
+    } else if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
         [[OperationsStore sharedStore] loadOperationItemsForServer:[Session sharedSession].currentServer withOperationItemTyp:OperationItemTypeStoragePool withRequestIdentifier:self
                                                           andBlock:^(id data, NSError *error)
         {
          
         id filteredData = data;
         if (!error) {
-            // Filter data depending on current action and parameter
-            if ([Common string:self.operationItemActionParameter.name isEqualToString:@"copy_pool_name"]  ) {
+            // Filter data depending on current action and parameter (case insensitive ;))
+            if ([Common string:self.operationItemActionParameter.name isEqualToString:@"copy_pool_name"]) {
                   // only Pooltype == COpy
-                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"COpy"] mutableCopy];
+                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
+            }
+            if ([Common string:self.operationItemActionParameter.name isEqualToString:@"active-data_pool_name"]) {
+                // only Pooltype == ACTIVEdata
+                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"activedata"] mutableCopy];
+            }
+            
+            if ([Common string:self.operationItemActionParameter.name isEqualToString:@"COPYSTGpools"]) {
+                // only Pooltype == copy + Mehrfachauswahl!
+                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
+                self.operationItemActionParameter.maxDynamicListValueSelection = 0;
             }
           }
 
-        [self handleDynamicData:data error:error];
+        [self handleDynamicData:filteredData error:error];
        
       }];
+    } else {
+        [SVProgressHUD dismiss];
     }
 }
 

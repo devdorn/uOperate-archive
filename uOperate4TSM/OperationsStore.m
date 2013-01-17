@@ -1231,9 +1231,22 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
 - (NSMutableArray *)dummyStoragePoolsForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    NSArray *dummySoragePools = [NSArray arrayWithObjects:
+                                 @"StoragePool Name_0_S",
+                                 @"StoragePool Name_20_R",
+                                 @"StoragePool Name_40_S",
+                                 @"StoragePool Name_300_R",
+                                 @"StoragePool Name_900_R",
+                                 @"StoragePool Name_1020_R",
+                                 nil];
+    
+    NSString *dummySoragePoolText = [dummySoragePools componentsJoinedByString:@","];
+    
     for (int i = 0; i < 200; i++) {
         StoragePool *storagePool = [[StoragePool alloc] init];
         
+                
         // list
         storagePool.storagePoolName = [self stringWithString:@"StoragePool Name" andCounter:20 * i];
         storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
@@ -1244,7 +1257,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.highMigPct = 10 * i;
         storagePool.lowMigPct = 15 * i;
         storagePool.migrationProcesses = 20 * i;
-        storagePool.nextStoragePool = [self stringWithString:@"Next StoragePool" andCounter:20 * i];
+        storagePool.nextStoragePool = [dummySoragePools objectAtIndex:0];
         storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i];
         storagePool.access = [self stringWithString:@"Access" andCounter:20 * i];
         storagePool.storagePoolDescription = [self dummyStringWithLength:255];
@@ -1259,11 +1272,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.amountMigrated = [[NSDecimalNumber alloc] initWithDouble:9.5 * i];
         storagePool.elapsedMigrationTime = 70 * i;
         storagePool.reclamationInProgress = [self stringWithString:@"Reclamation In Progess" andCounter:20 * i];
-        storagePool.reclaimStoragePool = [self stringWithString:@"Reclamation StoragePool" andCounter:20 * i];
+        storagePool.reclaimStoragePool = [dummySoragePools objectAtIndex:2];
         storagePool.migrationDelay = 80 * i;
         storagePool.migrationContinue = [self stringWithString:@"Migration Continue" andCounter:20 * i];
-        storagePool.cpyStoragePools = [self stringWithString:@"Copy StoragePools" andCounter:20 * i];
-        storagePool.activeDataPools = [self stringWithString:@"Active Data Pools" andCounter:20 * i];
+        storagePool.cpyStoragePools = dummySoragePoolText;
+        storagePool.activeDataPools = dummySoragePoolText;
         storagePool.continueCopyOnError = [self stringWithString:@"Continue Copy OnError" andCounter:20 * i];
         storagePool.cRCData = [self stringWithString:@"CRC Data" andCounter:20 * i];
         storagePool.reclamationProcesses = 90 * i;
