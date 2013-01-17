@@ -69,6 +69,11 @@
                 // only Pooltype == copy + Mehrfachauswahl!
                 filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
             }
+            
+            if ([Common string:parameter.name isEqualToString:@"NEXTstgpool"]) {
+                // only Pooltype == primary
+                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"primary"] mutableCopy];
+            }
         }
 
             block(filteredData, error);

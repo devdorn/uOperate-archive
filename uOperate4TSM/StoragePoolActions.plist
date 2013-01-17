@@ -638,7 +638,7 @@
                     <key>Name</key>
                     <string>COPYSTGpools</string>
                     <key>MaximumSelectionCount</key>
-                    <integer>0</integer>
+                    <integer>3</integer>
                     <key>UpdatePropertyName</key>
                     <string>cpyStoragePools</string>
                 </dict>
@@ -696,7 +696,7 @@
                     <key>Name</key>
                     <string>ACTIVEDATApools</string>
                     <key>MaximumSelectionCount</key>
-                    <integer>0</integer>
+                    <integer>3</integer>
                     <key>UpdatePropertyName</key>
                     <string>activeDataPools</string>
                 </dict>
