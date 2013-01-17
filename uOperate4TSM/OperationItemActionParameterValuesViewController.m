@@ -208,14 +208,7 @@
         return;
     }
     
-    NSArray *searchResult;
-    if ([Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-        searchResult = [[OperationsStore sharedStore] searchForServerWithServerName:searchText
-                                                                             inList:_dynamicListDataSourceItems];
-    }
-    
-    // TODO: do a generic "search by title"!
-    //    [Common string:self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]
+    NSArray *searchResult = [[OperationsStore sharedStore] searchForTitel:searchText inList:_dynamicListDataSourceItems];
     
     _isSearching = YES;
     _filteredItems = [self operationItemActionParameterValuesForList:searchResult];

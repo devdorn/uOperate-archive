@@ -236,8 +236,8 @@
     [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
-- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList{
-    return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
+- (NSMutableArray *)searchForTitel:(NSString *)title inList:(NSArray *)operationItemsList{
+    return [[Common filterArray:operationItemsList withKey:@"title" containsValue:title] mutableCopy];
 }
 
 - (void)executeCommand:(ActionCommand *)actionCommand
