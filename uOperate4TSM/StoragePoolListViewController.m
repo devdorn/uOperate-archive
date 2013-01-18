@@ -52,29 +52,28 @@
         [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer withOperationItemTyp:OperationItemTypeStoragePool withRequestIdentifier:self
                                                           andBlock:^(id data, NSError *error)
         {
+            id filteredData;
+            if (!error) {
+                // Filter data depending on current action and parameter (case insensitive ;))
+                if ([Common string:parameter.name isEqualToString:@"copy_pool_name"]) {
+                      // only Pooltype == COpy
+                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
+                }
+                if ([Common string:parameter.name isEqualToString:@"active-data_pool_name"]) {
+                    // only Pooltype == ACTIVEdata
+                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"activedata"] mutableCopy];
+                }
 
-        id filteredData = data;
-        if (!error) {
-            // Filter data depending on current action and parameter (case insensitive ;))
-            if ([Common string:parameter.name isEqualToString:@"copy_pool_name"]) {
-                  // only Pooltype == COpy
-                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
+                if ([Common string:parameter.name isEqualToString:@"COPYSTGpools"]) {
+                    // only Pooltype == copy + Mehrfachauswahl!
+                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
+                }
+                
+                if ([Common string:parameter.name isEqualToString:@"NEXTstgpool"]) {
+                    // only Pooltype == primary
+                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"primary"] mutableCopy];
+                }
             }
-            if ([Common string:parameter.name isEqualToString:@"active-data_pool_name"]) {
-                // only Pooltype == ACTIVEdata
-                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"activedata"] mutableCopy];
-            }
-
-            if ([Common string:parameter.name isEqualToString:@"COPYSTGpools"]) {
-                // only Pooltype == copy + Mehrfachauswahl!
-                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
-            }
-            
-            if ([Common string:parameter.name isEqualToString:@"NEXTstgpool"]) {
-                // only Pooltype == primary
-                filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"primary"] mutableCopy];
-            }
-        }
 
             block(filteredData, error);
         }];
