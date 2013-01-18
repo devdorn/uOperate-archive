@@ -42,6 +42,28 @@
         }
     }
     
+    // ### Restore Storagepool dependency check###
+    // ### checkin libvolume ###
+    if ([Common string:operationItemAction.name isEqualToString:@"RESTORE STGpool"]) {
+        OperationItemActionParameter *copyPoolParam =  [operationItemAction operationItemActionParameterForName:@"copy_pool_name"];
+        OperationItemActionParameter *activeDataPoolParam =  [operationItemAction operationItemActionParameterForName:@"active-data_pool_name"];
+        
+        OperationItemActionParameter *activeData = [operationItemAction operationItemActionParameterForName:@"ACTIVEDATAOnly"];
+        
+        if (activeData.parameterValue
+            && [Common string:activeData.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]) {
+            activeDataPoolParam.hidden = NO;
+            
+            copyPoolParam.hidden = YES;
+            copyPoolParam.parameterValue.operationItemActionParameterValue = nil;
+        } else {
+            copyPoolParam.hidden = NO;
+            
+            activeDataPoolParam.hidden = YES;
+            activeDataPoolParam.parameterValue.operationItemActionParameterValue = nil;
+        }
+    }
+    
     return result;
 }
 
