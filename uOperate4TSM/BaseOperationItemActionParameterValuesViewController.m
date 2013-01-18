@@ -159,6 +159,7 @@
     // right now, invalid could also mean, that there is a value on an dependent parameter which
     // makes the current value invalid. So for now, we let the user go but clear the invalid value!
     [self.operationItemActionParameter cleanValues];
+    [self endDialog];
 }
 
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate 

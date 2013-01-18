@@ -216,6 +216,7 @@
          [OperationItemActionsReader hideOperationItemActions:result withValues:
           [NSArray arrayWithObjects:
            backupName,
+           copyActiveDataName,
            migrateName,
            reclaimName,
            restoreName,

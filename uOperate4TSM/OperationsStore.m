@@ -1233,18 +1233,18 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     NSMutableArray *result = [[NSMutableArray alloc]init];
     
     NSArray *dummyStoragePools = [NSArray arrayWithObjects:
-                                 @"StoragePool Name_0_S",
-                                 @"StoragePool Name_20_R",
-                                 @"StoragePool Name_40_S",
-                                 @"StoragePool Name_300_R",
-                                 @"StoragePool Name_900_R",
-                                 @"StoragePool Name_1020_R",
+                                 @"StoragePool_0_S",
+                                 @"StoragePool_20_R",
+                                 @"StoragePool_40_S",
+                                 @"StoragePool_300_R",
+                                 @"StoragePool_900_R",
+                                 @"StoragePool_1020_R",
                                  nil];
 
     NSArray *testableCopyStoragePools = [NSArray arrayWithObjects:
-                                     @"StoragePool Name_300_R",
-                                     @"StoragePool Name_900_R",
-                                     @"StoragePool Name_1020_R",
+                                     @"StoragePool_300_R",
+                                     @"StoragePool_900_R",
+                                     @"StoragePool_1020_R",
                                      nil];
     
     NSString *dummyStoragePoolText = [dummyStoragePools componentsJoinedByString:@","];
@@ -1254,7 +1254,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         StoragePool *storagePool = [[StoragePool alloc] init];
         
         // list
-        storagePool.storagePoolName = [self stringWithString:@"StoragePool Name" andCounter:20 * i];
+        storagePool.storagePoolName = [self stringWithString:@"StoragePool" andCounter:20 * i];
         storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
         storagePool.spaceTriggerUtil = [[NSDecimalNumber alloc] initWithDouble:20 * i];
         storagePool.pctUtil = [[NSDecimalNumber alloc] initWithDouble:5.5 * i +1];
