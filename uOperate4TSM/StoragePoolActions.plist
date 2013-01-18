@@ -22,6 +22,8 @@
                         <string>StoragePoolList</string>
                         <key>Name</key>
                         <string>copy_pool_name</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                         <key>Required</key>
                         <true />
                     </dict>
@@ -98,6 +100,8 @@
                         <string>DynamicListParameter</string>
                         <key>DataSourceKey</key>
                         <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                         <key>Name</key>
                         <string>active-data_pool_name</string>
                         <key>Required</key>
@@ -310,6 +314,8 @@
                         <string>StoragePoolList</string>
                         <key>Name</key>
                         <string>copy_pool_name</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                         <key>Required</key>
                         <true />
                     </dict>
@@ -320,6 +326,8 @@
                         <string>StoragePoolList</string>
                         <key>Name</key>
                         <string>active-data_pool_name</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -343,6 +351,8 @@
                         <string>StoragePoolList</string>
                         <key>Name</key>
                         <string>new_pool_name</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                         <key>Required</key>
                         <true />
                     </dict>

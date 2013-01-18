@@ -1298,16 +1298,16 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         NSString *dataFormat = @"";
         NSString *pooltype = @"";
         
-        if (i % 2 == 0) {
-            dataFormat = @"NATive";
-        } else  if (i % 3 == 0) {
-            dataFormat = @"NETAPPDump";
-        } else if (i % 5 == 0) {
-            dataFormat = @"CELERRADump";
+        if (i % 5 == 0) {
+            dataFormat = @"NONblock";
         } else  if (i % 7 == 0) {
+            dataFormat = @"NETAPPDump";
+        } else if (i % 9 == 0) {
+            dataFormat = @"CELERRADump";
+        } else  if (i % 14 == 0) {
             dataFormat = @"NDMPDump";
         } else {
-            dataFormat = @"NONblock";
+            dataFormat = @"NATive";
         }
         
         if (i % 2 == 0) {
