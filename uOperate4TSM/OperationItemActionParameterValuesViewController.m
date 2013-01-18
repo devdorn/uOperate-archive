@@ -13,15 +13,16 @@
 #import "FormFieldCell.h"
 #import "BaseCell.h"
 #import "BaseCustomCell.h"
+#import "TextViewCell.h"
 #import "OperationsStore.h"
 #import "TsmServer.h"
 #import "BaseUITableViewController.h"
 #import "SVProgressHUD.h"
+#import "Session.h"
 
 #import "OperationItemActionParametersViewController.h"
 
 #define kEmptyResult @"EmptyResult"
-#define kFormFieldCellIdentifier @"FormFieldCell"
 
 @interface OperationItemActionParameterValuesViewController()
 {
@@ -35,46 +36,50 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
     // dynamic value handling
-    if ([self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
-        
-        if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-
-            [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
-                if (!error) {
-                    self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
-                    _dynamicListDataSourceItems = data;
-                    [self reloadTableData];
-                    [SVProgressHUD dismiss];
-                } else {
-                    [SVProgressHUD dismiss];
-                    UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                        [self cancel:self];
-                    }];
-                    [alert show];
-                }
-            }];
-        }
-        
+    if ([Common string:self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
+        [self loadDynamicData];
         UISearchBar *searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, self.tableView.frame.size.width, 45)];
         searchBar.delegate = self;
         self.tableView.tableHeaderView = searchBar;
     }
 }
 
-#pragma mark - FormFieldCellDelegate
-- (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
-    NSString *text = baseFormFieldCell.value;
-    BOOL changed = NO;
+- (void)loadDynamicData {
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(needsDataForOperationItemActionParameter:withBlock:)]) {
+        [SVProgressHUD show];
+        [self.delegate needsDataForOperationItemActionParameter:self.operationItemActionParameter withBlock:^(id data, NSError *error) {
+            if (!error) {
+                self.operationItemActionParameter.possibleValues = [self operationItemActionParameterValuesForList:data];
+                _dynamicListDataSourceItems = data;
+                [self reloadTableData];
+                [SVProgressHUD dismiss];
+            } else {
+                [SVProgressHUD dismiss];
+                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+                    [self cancel:self];
+                }];
+                [alert show];
+            }
+        }];
+    }
+}
 
+- (BOOL)validTextInput:(NSString *)text {
+    BOOL result;
+    
     if (text.length) {
-        NSUInteger numberOfMatches;
-
+        if (![self.operationItemActionParameter.validationExpressions count]) {
+            return YES;
+        }
+        
+        NSUInteger numberOfMatches = 0;
+        
         for (NSString *expr in self.operationItemActionParameter.validationExpressions) {
-            NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive
-                                                                                     error:nil];
-
+            NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive error:nil];
+            
             numberOfMatches = [regex numberOfMatchesInString:text
                                                      options:0
                                                        range:NSMakeRange(0, [text length])];
@@ -83,25 +88,38 @@
             }
         }
         
-        if (numberOfMatches == 0) {
-            return NO;
-        }
+        // valid?
+        result =  (numberOfMatches > 0);
+        
+    } else {
+        // empty optinal always valid
+        result = !self.operationItemActionParameter.isRequired;
     }
+
+//    self.operationItemActionParameter.validParameterValue = result;
+    self.doneButton.enabled = result;
     
+    return result;
+}
+
+- (void)handleTextInputForText:(NSString *)text forCustomCell:(BaseCustomCell *)customCell{
+    
+    BOOL changed = NO;
     OperationItemActionParameterValue *paramVal;
+    
     // get param (if not pre-defined!)
     if (![self.operationItemActionParameter.visiblePossibleValues containsObject:self.operationItemActionParameter.parameterValue.operationItemActionParameterValue]) {
         paramVal = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue;
     }
-
-    if (!paramVal) { 
+    
+    if (!paramVal) {
         if (text.length) {
             paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.operationItemActionParameter.type content:text andOperationItemActionParameter:self.operationItemActionParameter];
             self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramVal;
         }
         changed = YES;
     } else {
-        NSString *oldVal = [paramVal content]; 
+        NSString *oldVal = [paramVal content];
         if (!text.length) {
             paramVal = nil;
             changed = YES;
@@ -113,17 +131,29 @@
         }
     }
     
-    // for custom cells we need the customCell name for later use (like dertmine value at de-frost/frosting params)
-    paramVal.customCellName = baseFormFieldCell.type;
-
+    // for custom cells we need the customCell name for later use (like determine value at de-frost/frosting params)
+    paramVal.customCellName = customCell.type;
+    
     if (changed) {
         [self valueChanged];
     }
     
     [[self view] endEditing:YES];
+}
+
+#pragma mark - FormFieldCellDelegate
+- (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
+    NSString *text = baseFormFieldCell.value;
+
+    BOOL valid = [self validTextInput:text];
+    if (!valid) {
+        return NO;
+    }
+    
+    [self handleTextInputForText:text forCustomCell:baseFormFieldCell];
     
     // only for number cell go back after input(?)
-    if ([self.operationItemActionParameter.type isEqualToString:kNumericParameter]) {
+    if ([Common string:self.operationItemActionParameter.type isEqualToString:kNumericParameter]) {
         [[self navigationController] popViewControllerAnimated:YES];
     }
 
@@ -135,8 +165,30 @@
         // deselect other cells
         self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
         [self deselectCellAtIndexPath:[self indexPathForCurrentSelectedItem]];
-    } 
+    }
 }
+
+#pragma mark - TextViewDelegate
+- (BOOL)textViewShouldEndEditing:(BaseTextViewCell *)textViewCell {
+    NSString *text = textViewCell.value;
+    BOOL valid = [self validTextInput:text];
+    
+    if (!valid) {
+        return NO;
+    }
+    
+    [self handleTextInputForText:text forCustomCell:textViewCell];
+    return YES;
+}
+
+- (void)textViewIsEditing:(BOOL)isEditing {
+    if (isEditing) {
+        // deselect other cells
+        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
+        [self deselectCellAtIndexPath:[self indexPathForCurrentSelectedItem]];
+    }
+}
+
 - (void)reloadTableData {
     self.sectionAwareActionParameterValues = nil;
     [self.tableView reloadData];
@@ -149,12 +201,8 @@
         return;
     }
     
-    NSArray *searchResult;
-    if ([self.operationItemActionParameter.dataSourceKey isEqualToString:kDataSourceKeyServerList]) {
-        searchResult = [[OperationsStore sharedStore] searchForServerWithServerName:searchText
-                                                                             inList:_dynamicListDataSourceItems];
-    }
-  
+    NSArray *searchResult = [[OperationsStore sharedStore] searchForTitel:searchText inList:_dynamicListDataSourceItems];
+    
     _isSearching = YES;
     _filteredItems = [self operationItemActionParameterValuesForList:searchResult];
 
@@ -189,20 +237,30 @@
 - (UITableViewCell *)dequeueReusableCellWithIdentifier:(NSString *)identifier andCustomCellName:(NSString *)customCellName {
     BaseCell *cell; 
     
-    if ([identifier isEqualToString:kNumericParameter]
-        || [identifier isEqualToString:kStringParameter]) {
-        cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldCellIdentifier];
+    if ([Common string:identifier isEqualToString:kNumericParameter]
+        || [Common string:identifier isEqualToString:kStringParameter]) {
+        cell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
         if (!cell) {
-            UINib *nib = [UINib nibWithNibName:@"FormFieldCell" bundle:nil];
-            [[self tableView] registerNib:nib forCellReuseIdentifier:kFormFieldCellIdentifier];
-            cell = [[self tableView] dequeueReusableCellWithIdentifier:kFormFieldCellIdentifier];
+            UINib *nib = [UINib nibWithNibName:FormFieldCell.nibName bundle:nil];
+            [[self tableView] registerNib:nib forCellReuseIdentifier:FormFieldCell.cellIdentifier];
+            cell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
         }
         FormFieldCell *ffCell = (FormFieldCell *)cell;
         ffCell.delegate = self;
         ffCell.validationExpressions = self.operationItemActionParameter.validationExpressions;
-        if ([identifier isEqualToString:kNumericParameter]) {
+        if ([Common string:identifier isEqualToString:kNumericParameter]) {
             ffCell.textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
         }
+    } else if ([Common string:identifier isEqualToString:kTextParameter]) {
+        cell = [[self tableView] dequeueReusableCellWithIdentifier:TextViewCell.cellIdentifier];
+        if (!cell) {
+            UINib *nib = [UINib nibWithNibName:TextViewCell.nibName bundle:nil];
+            [[self tableView] registerNib:nib forCellReuseIdentifier:TextViewCell.cellIdentifier];
+            cell = [[self tableView] dequeueReusableCellWithIdentifier:TextViewCell.cellIdentifier];
+        }
+        TextViewCell *tvCell = (TextViewCell *)cell;
+        tvCell.delegate = self;
+        tvCell.validationExpressions = self.operationItemActionParameter.validationExpressions;
     } else if (customCellName.length) {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
     } else {
@@ -267,6 +325,10 @@
         }
     }
     
+    if ([Common string:self.operationItemActionParameter.type isEqualToString:kTextParameter]) {
+        result = TextViewCell.rowHeight;
+    }
+    
     return result;
 }
 
@@ -321,13 +383,14 @@
         [self setCellValueForTableViewCell:cell withOpertionItemActionParameterValue:possibleValue forParameterType:self.operationItemActionParameter.type];
     } else {
         // we have manual typed value
-        if ([cellType isEqualToString:kNumericParameter]
-            || [cellType isEqualToString:kStringParameter]) {
-            FormFieldCell *ffCell = (FormFieldCell *)cell;
+        if (self.operationItemActionParameter.isManualParameterType) {
+            BaseCustomCell *cCell = (BaseCustomCell *)cell;
             id content = [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValue] content];
-            [ffCell setRawValue:content];
-            if (!content) {
-                ffCell.textField.placeholder = NOTSET_STRING; 
+            [cCell setRawValue:content];
+            
+            if (!content && [Common string:self.operationItemActionParameter.type isEqualToString:kStringParameter]) {
+                FormFieldCell *ffCell = (FormFieldCell *)cell;
+               ffCell.textField.placeholder = NOTSET_STRING;
             }
         }
     }
@@ -363,7 +426,7 @@
             valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
         }
         
-        valuesController.delegate = self;
+        valuesController.parentDelegate = self;
         [[self navigationController] pushViewController:valuesController animated:YES];
         [tableView deselectRowAtIndexPath:indexPath animated:NO];
         
@@ -373,12 +436,6 @@
     // default behavior
     OperationItemActionParameterValue *paramValue = currentItem;
     
-         
-    // uncheck handling
-    if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
-        return;
-    }    
-    
     // custom cell!
     if (paramValue.customCellName.length) {
         [tableView deselectRowAtIndexPath:indexPath animated:NO];
@@ -387,16 +444,24 @@
     
     // check handling
     NSString *type = [[self operationItemActionParameter] type];
-    if ([type isEqualToString:kDynamicListParameter]) {
+    if ([Common string:type isEqualToString:kDynamicListParameter]) {
         // multi select dynam. list
-        [[self selectedItems] addObject:paramValue];
-        [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
-        [self selectCell:[tableView cellForRowAtIndexPath:indexPath]];
+
+        // if we don't have any restrictions, we can select all items
+        NSInteger count = self.operationItemActionParameter.maxDynamicListValueSelection;
+        if (count == 0) {
+            count = self.operationItemActionParameter.visiblePossibleValues.count;
+        }
+        
+        [self selectTableViewCellForOperationItemActionParameterValue:paramValue
+                                              forMaxiumSelectionCount:count atIndexPath:indexPath];
+        
         [self valueChanged];
     } else if (self.operationItemActionParameter.visiblePossibleValues.count) {
         // single select static list (default)
-        [self selectCellAtIndexPath:indexPath];
-        [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
+        [self selectTableViewCellForOperationItemActionParameterValue:paramValue
+                                              forMaxiumSelectionCount:1 atIndexPath:indexPath];
+        
         [self valueChanged];
     }
 

@@ -297,7 +297,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Datamover class]];
-	[mapping mapAttributes:@"dataFormat", @"runningProcesses", @"hLAddress", @"itemId", @"lastUpdate", @"lastUpdateBy", @"lLAddress", @"moverName", @"moverType", @"online", @"operationItemType", @"userName", nil];
+	[mapping mapAttributes:@"dataFormat", @"runningProcesses", @"hLAddress", @"itemId", @"lastUpdate", @"lastUpdateBy", @"lLAddress", @"moverName", @"moverType", @"online", @"operationItemType", @"userName", @"password", nil];
 	return mapping;
 }
 @end
@@ -357,7 +357,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Path class]];
-	[mapping mapAttributes:@"destinationName", @"destionationType", @"device", @"directory", @"externalManager", @"runningProcesses", @"initiatorId", @"itemId", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"lun", @"nodeName", @"online", @"operationItemType", @"sourceName", @"sourceType", nil];
+	[mapping mapAttributes:@"destinationName", @"destionationType", @"device", @"directory", @"externalManager", @"runningProcesses", @"initiatorId", @"itemId", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"lun", @"nodeName", @"online", @"operationItemType", @"sourceName", @"sourceType" @"autoDetect", nil];
 	return mapping;
 }
 @end
@@ -407,7 +407,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[StoragePool class]];
-	[mapping mapAttributes:@"access", @"activeDataPools", @"amountMigrated", @"cache", @"collocate", @"continueCopyOnError", @"copyStoragePools", @"cRCData", @"delayPeriodForVolumeReuse", @"deviceClassName", @"elapsedMigrationTime", @"estimatedCapacity", @"runningProcesses", @"highMigPct", @"itemId", @"lastUpdate", @"lastUpdateBy", @"lowMigPct", @"maximumScratchVolumesAllowed", @"maximumSizeThreshold", @"migrationContinue", @"migrationDelay", @"migrationInProgess", @"migrationProcesses", @"nextStoragePool", @"numberOfScratchColumesUsed", @"offsiteReclamationLimit", @"operationItemType", @"overflowLocation", @"pctLogical", @"pctMigr", @"pctUtil", @"reclaimStoragePool", @"reclamationInProgress", @"reclamationProcesses", @"reclamationThreshold", @"reclamationType", @"shredCount", @"spaceTriggerUtil", @"storagePoolDataFormat", @"storagePoolName", @"storagePoolType", nil];
+	[mapping mapAttributes:@"access", @"activeDataPools", @"amountMigrated", @"cache", @"collocate", @"continueCopyOnError", @"copyStoragePools", @"cRCData", @"delayPeriodForVolumeReuse", @"deviceClassName", @"elapsedMigrationTime", @"estimatedCapacity", @"runningProcesses", @"highMigPct", @"itemId", @"lastUpdate", @"lastUpdateBy", @"lowMigPct", @"maximumScratchVolumesAllowed", @"maximumSizeThreshold", @"migrationContinue", @"migrationDelay", @"migrationInProgess", @"migrationProcesses", @"nextStoragePool", @"numberOfScratchColumesUsed", @"offsiteReclamationLimit", @"operationItemType", @"overflowLocation", @"pctLogical", @"pctMigr", @"pctUtil", @"reclaimStoragePool", @"reclamationInProgress", @"reclamationProcesses", @"reclamationThreshold", @"reclamationType", @"shredCount", @"spaceTriggerUtil", @"storagePoolDataFormat", @"storagePoolName", @"storagePoolType", @"deviceClassAccessStrategie", nil];
 
     [mapping mapKeyPath:@"description" toAttribute:@"storagePoolDescription"];
 	

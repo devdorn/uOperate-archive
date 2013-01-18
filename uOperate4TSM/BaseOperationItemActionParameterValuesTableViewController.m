@@ -95,17 +95,18 @@
     // we have values to select
     if ([parameterType isEqualToString:kDynamicListParameter]) {
         cell.textLabel.text = [possibleValue content];
-        // cell has current value?
-        if ([[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] indexOfObject:possibleValue] 
-            < [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] count]) {
-            [[self selectedItems] addObject:possibleValue];    
+
+        NSMutableArray *currentValues = self.operationItemActionParameter.parameterValue.operationItemActionParameterValues;
+        
+        NSUInteger foundIndex = [currentValues indexOfObject:possibleValue];
+        if (foundIndex != NSNotFound) {
+            [[self selectedItems] addObject:possibleValue];
         }
+        
     } else if (self.operationItemActionParameter.visiblePossibleValues.count) {
         // single select static list (default)
         cell.textLabel.text = [possibleValue content];
         if ([possibleValue isDefaultValue] && [possibleValue isRequired]) {
-            // TODO: underline!
-            // it's not easy!!
             cell.textLabel.text = [cell.textLabel.text stringByAppendingString:@"*"];
         }
         // cell has current value?
@@ -114,8 +115,7 @@
         }
     }
 
-    
-    if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
+    if ([[self selectedItems] indexOfObject:possibleValue] != NSNotFound) {
         [self selectCell:cell];
     } else {
         [self deselectCell:cell];
@@ -127,7 +127,7 @@
     BOOL isRequired = [[self operationItemActionParameter] isRequired];
 
     // uncheck handling
-    if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {
+    if ([[self selectedItems] indexOfObject:paramValue] != NSNotFound) {
         // is already selected, don't deselect to 0
         if (!(isRequired && [[self selectedItems] count] < 2)) {
             [[self selectedItems] removeObject:paramValue];
@@ -234,6 +234,37 @@
 
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
     [self setSelectedItem:[self sourceItemAtIndexPath:indexPath]];
+}
+
+- (void)selectTableViewCellForOperationItemActionParameterValue:(OperationItemActionParameterValue *)paramValue
+                  forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount
+                              atIndexPath:(NSIndexPath *)indexPath{
+    
+    // uncheck handling
+    if ([self didUncheckTableViewCellForOperationItemActionParameterValue:paramValue atIndexPath:indexPath]) {
+        return;
+    }
+    
+    UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
+    if (maximumSelectionCount == 1) {
+        [self selectCell:cell];
+        [[self selectedItems] addObject:paramValue];
+        [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
+    }
+    
+    if (self.selectedItems.count >= maximumSelectionCount) {
+        if (maximumSelectionCount == 1) {
+            // deselect the other cell and select this one
+            [self selectCellAtIndexPath:indexPath];
+        }
+        return;
+    }
+    
+    if (maximumSelectionCount > 1) {
+        [self selectCell:cell];
+        [[self selectedItems] addObject:paramValue];
+        [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
+    }
 }
 
 - (NSIndexPath *)indexPathForCurrentSelectedItem {
@@ -346,6 +377,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     return nil;
 }
+
 
 #pragma mark-
 

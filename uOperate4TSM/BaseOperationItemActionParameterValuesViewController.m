@@ -103,10 +103,10 @@
     }
     
     // here we have to put the current parameter to the "parent" Parameter. The Controller which loads us is the delegate and therefore our parent controller
-    if (self.delegate 
-        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]
-        && [self.delegate respondsToSelector:@selector(valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:)]) {
-        [self.delegate valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:self.operationItemActionParameter]; 
+    if (self.parentDelegate 
+        && [self.parentDelegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerParentDelegate)]
+        && [self.parentDelegate respondsToSelector:@selector(valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:)]) {
+        [self.parentDelegate valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:self.operationItemActionParameter]; 
     }
     
     [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFICATION_OP_IAPV_CHANGED
@@ -175,6 +175,7 @@
 
 - (void)dealloc {
     self.delegate = nil;
+    self.parentDelegate = nil;
 }
 
 @end

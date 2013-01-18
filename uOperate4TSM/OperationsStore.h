@@ -26,11 +26,12 @@
 // Servers
 + (TsmServer *)serverWithId:(NSString *)itemId fromDataSource:(NSArray *)dataSource;
 - (TsmServers *)loadLocalServers;
-- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList;
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList;
 - (void)loadServersWithRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
 - (void)loadLocalServerListWithRequestIdentifier:(id)requestIdentifier
                                         andBlock:(void (^)(id data, NSError * error))block;
+
+- (NSMutableArray *)searchForTitel:(NSString *)title inList:(NSArray *)operationItemsList;
 
 // Capabilities
 - (void)loadCapabilityIdentifiersForServer:(TsmServer *)server

@@ -23,6 +23,8 @@
 #import "TsmServerListViewController.h"
 #import "EmptyPanelViewController.h"
 
+#import "Session.h"
+
 #import "SVProgressHUD.h"
 
 #define kLastServerId @"LastServerId"
@@ -410,7 +412,7 @@
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         TsmServer *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
         NSString *lastServerId = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerId];
-        if ([selectedServer.itemId isEqualToString:lastServerId]) {
+        if ([Common string:selectedServer.itemId isEqualToString:lastServerId]) {
             [[SettingsStoreUserDefaults sharedStore] setObject:nil forKey:kLastServerId];
             [[SettingsStoreUserDefaults sharedStore] synchronize];
         }
@@ -460,7 +462,8 @@
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
     TsmServer *currentServer = [self.sourceItems objectAtIndex:[indexPath row]]; 
-
+    [Session sharedSession].currentServer = currentServer;
+    
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
     

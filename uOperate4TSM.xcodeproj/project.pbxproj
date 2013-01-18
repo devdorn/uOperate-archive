@@ -83,6 +83,12 @@
 		012CB6D916A4351D000C4DEA /* StoragePoolListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6D716A4351D000C4DEA /* StoragePoolListViewController.m */; };
 		012CB6DB16A44891000C4DEA /* StoragePoolActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */; };
 		012CB6DC16A44891000C4DEA /* StoragePoolActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */; };
+		012CB6DE16A6FD93000C4DEA /* TextViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 012CB6DD16A6FD92000C4DEA /* TextViewCell.xib */; };
+		012CB6DF16A6FD93000C4DEA /* TextViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 012CB6DD16A6FD92000C4DEA /* TextViewCell.xib */; };
+		012CB6E216A6FED0000C4DEA /* TextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E116A6FECE000C4DEA /* TextViewCell.m */; };
+		012CB6E316A6FED0000C4DEA /* TextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E116A6FECE000C4DEA /* TextViewCell.m */; };
+		012CB6E616A6FF38000C4DEA /* BaseTextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */; };
+		012CB6E716A6FF38000C4DEA /* BaseTextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */; };
 		0136C837156A47B80085118A /* MenuGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C836156A47B80085118A /* MenuGroup.m */; };
 		0136C83A156A49010085118A /* OperationsMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C839156A49010085118A /* OperationsMenu.m */; };
 		0136C83F156A682D0085118A /* DriveListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C83E156A682D0085118A /* DriveListViewController.m */; };
@@ -885,6 +891,11 @@
 		012CB6D616A4351D000C4DEA /* StoragePoolListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolListViewController.h; sourceTree = "<group>"; };
 		012CB6D716A4351D000C4DEA /* StoragePoolListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolListViewController.m; sourceTree = "<group>"; };
 		012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = StoragePoolActions.plist; sourceTree = "<group>"; };
+		012CB6DD16A6FD92000C4DEA /* TextViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = TextViewCell.xib; sourceTree = "<group>"; };
+		012CB6E016A6FECD000C4DEA /* TextViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TextViewCell.h; sourceTree = "<group>"; };
+		012CB6E116A6FECE000C4DEA /* TextViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TextViewCell.m; sourceTree = "<group>"; };
+		012CB6E416A6FF36000C4DEA /* BaseTextViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseTextViewCell.h; sourceTree = "<group>"; };
+		012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseTextViewCell.m; sourceTree = "<group>"; };
 		013328071581E14D000B9C36 /* TsmServerMenuListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmServerMenuListViewController.h; sourceTree = "<group>"; };
 		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
 		0136C838156A49010085118A /* OperationsMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenu.h; sourceTree = "<group>"; };
@@ -1448,8 +1459,8 @@
 				01A27797159A132300A3E0F6 /* OperationItemViewController */,
 				01157E6D15751BB300253664 /* OperationItemDetailViewController.h */,
 				01157E6E15751BB300253664 /* OperationItemDetailViewController.m */,
-				017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */,
 				017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */,
+				017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */,
 				0104CFE915BEF497008B7C77 /* ListFilterListViewController.h */,
 				0104CFEA15BEF497008B7C77 /* ListFilterListViewController.m */,
 				015B58031666705200150723 /* ActionsTableViewController.h */,
@@ -1648,6 +1659,11 @@
 				01B0EBB015935B17001836C9 /* FormFieldCell.m */,
 				01B0EBB215935B8A001836C9 /* FormFieldCell.xib */,
 				01A3B3A515AB3264005735C5 /* FormFieldCellDelegate.h */,
+				012CB6DD16A6FD92000C4DEA /* TextViewCell.xib */,
+				012CB6E016A6FECD000C4DEA /* TextViewCell.h */,
+				012CB6E116A6FECE000C4DEA /* TextViewCell.m */,
+				012CB6E416A6FF36000C4DEA /* BaseTextViewCell.h */,
+				012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */,
 				01FF5A1B15B401BF00D6C318 /* BaseFormFieldCell.h */,
 				01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */,
 				01A3B39015AB09F8005735C5 /* BaseCustomCell.h */,
@@ -1746,10 +1762,10 @@
 				013B927E158F649400F43568 /* OperationItemActionParameter.m */,
 				013B9281158F64E900F43568 /* OperationItemActionParameterValue.h */,
 				013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */,
-				013B9284158F68B000F43568 /* OperationItemActionLogEntry.h */,
-				013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */,
 				01B8611415ADB2810016A101 /* OperationItemActionParameterComplexValue.h */,
 				01B8611515ADB2810016A101 /* OperationItemActionParameterComplexValue.m */,
+				013B9284158F68B000F43568 /* OperationItemActionLogEntry.h */,
+				013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */,
 			);
 			name = OperationItemAction;
 			sourceTree = "<group>";
@@ -2056,8 +2072,8 @@
 				01687AED15E7CC6C004DFBFC /* Session.m */,
 				01A86A5F165A2EDB003F8412 /* RequestResultStatus.h */,
 				01F3E2B21653E52D005BE3F0 /* RequestResultStatus.m */,
-				018C424115E3D92500D620A8 /* ObjectMappings.h */,
 				018C424215E3D92500D620A8 /* ObjectMappings.m */,
+				018C424115E3D92500D620A8 /* ObjectMappings.h */,
 				01ABBFDF1576585500FDD481 /* Common */,
 				0136C833156A45280085118A /* Menu */,
 				013B9279158F61F300F43568 /* OperationItems */,
@@ -2680,6 +2696,7 @@
 				01A58975169AE96500356A5A /* DatamoverActions.plist in Resources */,
 				01A58978169B04EA00356A5A /* PathActions.plist in Resources */,
 				012CB6DC16A44891000C4DEA /* StoragePoolActions.plist in Resources */,
+				012CB6DF16A6FD93000C4DEA /* TextViewCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2895,6 +2912,7 @@
 				01A58974169AE96500356A5A /* DatamoverActions.plist in Resources */,
 				01A58977169B04EA00356A5A /* PathActions.plist in Resources */,
 				012CB6DB16A44891000C4DEA /* StoragePoolActions.plist in Resources */,
+				012CB6DE16A6FD93000C4DEA /* TextViewCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3101,6 +3119,8 @@
 				01A58985169D93E600356A5A /* KIFTestScenario+Datamover.m in Sources */,
 				01A58988169D93F500356A5A /* KIFTestScenario+Path.m in Sources */,
 				012CB6D916A4351D000C4DEA /* StoragePoolListViewController.m in Sources */,
+				012CB6E316A6FED0000C4DEA /* TextViewCell.m in Sources */,
+				012CB6E716A6FF38000C4DEA /* BaseTextViewCell.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3234,6 +3254,8 @@
 				01A58971169AE56E00356A5A /* DatamoverListViewController.m in Sources */,
 				01A5897B169B09FD00356A5A /* PathListViewController.m in Sources */,
 				012CB6D816A4351D000C4DEA /* StoragePoolListViewController.m in Sources */,
+				012CB6E216A6FED0000C4DEA /* TextViewCell.m in Sources */,
+				012CB6E616A6FF38000C4DEA /* BaseTextViewCell.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

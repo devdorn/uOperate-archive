@@ -9,4 +9,17 @@
 #import "FormFieldCell.h"
 
 @implementation FormFieldCell
+
++ (CGFloat)rowHeight {
+    return 44.0;
+}
+
++ (NSString *)cellIdentifier {
+    return @"FormFieldCell";
+}
+
++ (NSString *)nibName {
+    return @"FormFieldCell";
+}
+
 @end

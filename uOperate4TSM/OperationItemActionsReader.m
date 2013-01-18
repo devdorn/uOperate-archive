@@ -85,7 +85,7 @@
         
         for (OperationItemActionParameterGroup *paramGroup in action.parameterGroups) {
             for (OperationItemActionParameter *param in paramGroup.parameters) {
-                if ([param.type isEqualToString:type]) {
+                if ([Common string:param.type isEqualToString:type]) {
                     return YES;
                 }
             }
@@ -140,6 +140,30 @@
     return [operationItemActions filteredArrayUsingPredicate:predicate];
 }
 
+
++ (void)hideOperationItemActionParametersFromOperationItemAction:(OperationItemAction *)action except:(NSArray *)visibleParameter {
+    for (OperationItemActionParameterGroup *group in action.parameterGroups) {
+        for (OperationItemActionParameter *param in group.parameters) {
+            if (![self isParameterName:param.name inArray:visibleParameter]) {
+                param.hidden = YES;
+            }
+        }
+    }
+}
+
++ (BOOL)isParameterName:(NSString *)name inArray:(NSArray *)array {
+    NSUInteger foundIdx = [array indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+        if ([Common string:obj isEqualToString:name]) {
+            *stop = YES;
+            return YES;
+        }
+        return NO;
+    }];
+    
+    return (foundIdx < array.count);
+}
+
+
 + (NSArray *)disableOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
         OperationItemAction *action = evaluatedObject;
@@ -189,6 +213,10 @@
 
         if ([actionDict objectForKey:@"Hidden"]) {
             action.hidden = [[actionDict objectForKey:@"Hidden"] boolValue];                
+        }
+
+        if ([actionDict objectForKey:@"UpdateAction"]) {
+            action.updateAction = [[actionDict objectForKey:@"UpdateAction"] boolValue];
         }
         
         action.customPopUpController = [actionDict objectForKey:@"customPopUpController"];
@@ -257,7 +285,7 @@
     
     parameter.rootParameter = YES; // default
     
-    if ([parameter.type isEqualToString:kDynamicListParameter]) {
+    if ([Common string:parameter.type isEqualToString:kDynamicListParameter]) {
         parameter.dataSourceKey = [actionParamDict objectForKey:@"DataSourceKey"];     
     }
     
@@ -272,9 +300,16 @@
         parameter.information = localizedParameterInformation;
     }
 
-    parameter.validationExpressions = [actionParamDict objectForKey:@"ValidationExpressions"];
+    NSMutableArray *validationExpressions = [[NSMutableArray alloc] init];
+    if ([actionParamDict objectForKey:@"ValidationExpression"]) {
+        [validationExpressions addObject:[actionParamDict objectForKey:@"ValidationExpression"]];
+    } else if ([actionParamDict objectForKey:@"ValidationExpressions"]) {
+        validationExpressions = [actionParamDict objectForKey:@"ValidationExpressions"];
+    }
     
-    parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];  
+    parameter.validationExpressions = validationExpressions;
+    
+    parameter.defaultValueIndex = [[actionParamDict objectForKey:@"DefaultValueIndex"] intValue];
 
     if ([actionParamDict objectForKey:@"Required"]) {
         parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue]; 
@@ -301,6 +336,15 @@
     //            [self printPossibleValues:val];
     //        }
 
+    // if action is "update action", we have to handle parameter values different
+    parameter.updateActionParameterValue = paramGroup.operationItemAction.isUpdateAction;
+    if (parameter.updateActionParameterValue) {
+        parameter.saveParameterValuesForOperationItems = NO;
+        parameter.updatePropertyName = [actionParamDict objectForKey:@"UpdatePropertyName"];
+    }
+    
+    parameter.maxDynamicListValueSelection = [[actionParamDict objectForKey:@"MaximumSelectionCount"] intValue];
+    
     return parameter;
 }
 

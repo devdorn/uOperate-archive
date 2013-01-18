@@ -46,7 +46,7 @@
 
 - (BOOL)shouldInsertBulk {
     Library *currentLibray = [self.operationItemActionParameter.operationItems objectAtIndex:0];
-    return [currentLibray.libraryType isEqualToString:@"SCSI"];
+    return [Common string:currentLibray.libraryType isEqualToString:@"SCSI"];
 }
 
 - (NSArray *)additionalSourceItems {
@@ -70,14 +70,14 @@
         OperationItemActionParameterValue *paramValue = [[OperationItemActionParameterValue alloc] initWithType:possibleValue.type content:possibleValue.content andOperationItemActionParameter:nil];
 
         // format string to special format. We need to save more then one value here
-        if (([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk])
+        if (([Common string:possibleValue.content isEqualToString:kYes]
+             || [Common string:possibleValue.content isEqualToString:kBulk])
             && self.volumesView.value.length > 0) {
             // set new formatted content!
             paramValue.content = [NSString stringWithFormat:@"%@ %@", possibleValue.content, self.volumesView.value];
         } 
 
-        self.volumesView.enabled = ![possibleValue.content isEqualToString:kNo];
-
+        self.volumesView.enabled = ![Common string:possibleValue.content isEqualToString:kNo];
         self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = paramValue;
     }
     [self valueChanged];
@@ -109,9 +109,9 @@
     NSString *content = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
 
     if (content) {
-        if ([content isEqualToString:kNo]) {
+        if ([Common string:content isEqualToString:kNo]) {
             comparableValue = kNo;
-        } else if ([possibleValue.content isEqualToString:kYes] || [possibleValue.content isEqualToString:kBulk]) {
+        } else if ([Common string:possibleValue.content isEqualToString:kYes] || [Common string:possibleValue.content isEqualToString:kBulk]) {
             // YES or BULK? 
             // get the values for VOLRange / VOLList out of the special formatted value string
 
@@ -125,12 +125,12 @@
         }
     }
     
-    self.volumesView.enabled = ![comparableValue isEqualToString:kNo];
+    self.volumesView.enabled = ![Common string:comparableValue isEqualToString:kNo];
     
     // cell has current value?
-    if ([possibleValue.content isEqualToString:comparableValue]) {
+    if ([Common string:possibleValue.content isEqualToString:comparableValue]) {
         [self setSelectedItem:possibleValue];  
-        if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
+        if ([[self selectedItems] indexOfObject:possibleValue] != NSNotFound) {
             [self selectCell:cell];
         } else {
             [self deselectCell:cell];

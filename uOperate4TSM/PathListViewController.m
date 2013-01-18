@@ -12,6 +12,7 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
+#import "OperationsStore.h"
 
 @implementation PathListViewController
 
@@ -35,15 +36,30 @@
     // ### UPDate PATH mandatory check ###
     if ([Common string:operationItemAction.name isEqualToString:@"UPDate PATH"]) {
         Path *currentItem = [self.selectedItems objectAtIndex:0];
-        OperationItemActionParameter *parameterToValidate =  [operationItemAction operationItemActionParameterForName:@"LIBRary"];
+        OperationItemActionParameter *parameterToValidate = [operationItemAction operationItemActionParameterForName:@"LIBRary"];
         if (parameterToValidate
-            && [currentItem.destionationType isEqualToString:@"DRive"]) {
+            && [Common string:currentItem.destionationType isEqualToString:@"DRive"]) {
                 parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue.content != nil);
                 result &= parameterToValidate.validParameterValue;
          }
     }
     
     return result;
+}
+
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                                          withBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                              withOperationItemTyp:OperationItemTypeLibrary withRequestIdentifier:self                                                                  andBlock:^(id data, NSError *error)
+         {
+             block(data, error);
+         }];
+    } else {
+        block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
+    }
 }
 
 #pragma mark - TableView
@@ -66,7 +82,7 @@
     
     UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:path.isOnline];
     [[cell rightImageView] setImage:statusImage];
-    [cell setHideProcessIndicatorButton:!path.hasRunningProcesses];
+    [cell setHideProcessIndicatorButton:YES];
     
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:path.sourceName, path.sourceType, nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];

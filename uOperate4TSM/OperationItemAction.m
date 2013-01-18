@@ -21,8 +21,7 @@
         if (!action.isHidden) {
             // find actionIdentifier
             //action.identifier
-            if ([Common isValidOperationIdentifier:action.identifier
-                                           forPart:CapabilityPartAction inIdentifiersList:capabilities]) {
+            if ([Common isValidOperationIdentifier:action.identifier inIdentifiersList:capabilities]) {
                 addAction = YES;
             }
         }
@@ -43,6 +42,7 @@
         _identifier = indentifier;
         _hidden = NO;
         _needOperationItem = YES; //default!
+        _updateAction = NO;
     }
     
     return self;
@@ -65,6 +65,7 @@
         [copy setHidden:self.hidden];
         [copy setNeedOperationItem:self.needOperationItem];
         [copy setCustomPopUpController:self.customPopUpController];
+        [copy setUpdateAction:self.updateAction];
         
 //        XLog(@"copy : %@", [copy title]);  
         
@@ -77,12 +78,12 @@
 }
 
 - (NSString *)executionCommand {
-    NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+    NSMutableArray *parameterCommandsArray = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
         for (OperationItemActionParameter *parameter in group.visibleParameters) {
             NSString *command = parameter.executionCommand;
             if (command) {
-                [tmpArray addObject:command];                
+                [parameterCommandsArray addObject:command];                
             }
         }
     }
@@ -92,7 +93,11 @@
         [operationItemTitles addObject:operationItem.contextString];
     }
     
-    return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [tmpArray componentsJoinedByString:@" "]];
+    if (self.isUpdateAction && parameterCommandsArray.count == 0) {
+        return @"";
+    }
+    
+    return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [parameterCommandsArray componentsJoinedByString:@" "]];
 }
 
 - (BOOL)isParameterless {
@@ -111,7 +116,7 @@
 - (OperationItemActionParameter *)operationItemActionParameterForName:(NSString *)name {
     for (OperationItemActionParameterGroup *group in self.parameterGroups) {
         for (OperationItemActionParameter *param in group.parameters) {
-            if ([param.name isEqualToString:name]) {
+            if ([Common string:param.name isEqualToString:name]) {
                 return param;
             }
         }
@@ -128,10 +133,13 @@
 }
 
 - (void)saveChoosenParameterValuesAsUserDefault {
+    // update actions always use the values from the operation item
+    if (self.isUpdateAction) {
+        return;
+    }
+    
     for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
-//        XLog(@"Group > Action Pointer = %@ (%@)", group.operationItemAction.title, self.title);
         for (OperationItemActionParameter *param in group.visibleParameters) {
-//            XLog(@"Param > Group Pointer = %@ (%@)", param.operationItemActionParameterGroup.title, group.title);
             [param saveAsUserDefault];
         }
     }

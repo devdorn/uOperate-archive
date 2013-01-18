@@ -114,7 +114,7 @@
 
 - (BOOL)shouldInsertBulk {
     Library *currentLibray = [self.operationItemActionParameter.operationItems objectAtIndex:0];
-    return [currentLibray.libraryType isEqualToString:@"SCSI"];
+    return [Common string:currentLibray.libraryType isEqualToString:@"SCSI"];
 }
 
 - (NSArray *)additionalSourceItems {
@@ -182,9 +182,9 @@
         }
         
         // cell has current value?
-        if ([possibleValue.content isEqualToString:comparableValue]) {
+        if ([Common string:possibleValue.content isEqualToString:comparableValue]) {
             [self setSelectedItem:possibleValue];
-            if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
+            if ([[self selectedItems] indexOfObject:possibleValue] != NSNotFound) {
                 [self selectCell:cell];
             } else {
                 [self deselectCell:cell];

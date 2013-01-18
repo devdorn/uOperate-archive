@@ -25,5 +25,6 @@
 @property (nonatomic, getter = isOnline) BOOL online;
 @property (nonatomic, copy) NSString *sourceName;
 @property (nonatomic, copy) NSString *sourceType;
+@property (nonatomic, getter = isAutoDetect) BOOL autoDetect;
 
 @end

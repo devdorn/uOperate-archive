@@ -22,7 +22,7 @@
 }
 
 -(NSString *)title {
-    return [NSString stringWithFormat:@"%@ > %@", self.sourceName, self.destinationName];
+    return [NSString stringWithFormat:@"%@ %@", self.sourceName, self.destinationName];
 }
 
 

@@ -48,7 +48,7 @@
             NSString *libVolActionName = @"library volumes";
             
             
-            if ([type isEqualToString:@"MANUAL"]) {
+            if ([Common string:type isEqualToString:@"MANUAL"]) {
                 [actionSteps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:auditActionName traits:UIAccessibilityTraitStaticText]];
                 [actionSteps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:checkinActionName traits:UIAccessibilityTraitStaticText]];
                 [actionSteps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:checkoutActionName traits:UIAccessibilityTraitStaticText]];
@@ -72,6 +72,13 @@
             
             return KIFTestStepResultSuccess;
         } else {
+            *error = [NSError
+                      errorWithDomain:ERROR_DOMAIN
+                      code:-1
+                      userInfo:[NSDictionary
+                                dictionaryWithObject:@"Could not find OperationItem."
+                                forKey:NSLocalizedDescriptionKey]];
+
             return KIFTestStepResultFailure;
         }
     }];
@@ -103,7 +110,7 @@
         // and yes, switch in Obj-C sucks!
         
         // checkin libvolume
-        if ([actionName isEqualToString:@"checkin libvolume"]) {
+        if ([Common string:actionName isEqualToString:@"checkin libvolume"]) {
             [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinParameterAndValuesForLibraryType:type]];
             [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinVolumename]];
             [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckinOwner]];
@@ -111,12 +118,12 @@
         }
         
         // checkout libvolume
-        if ([actionName isEqualToString:@"checkout libvolume"]) {
+        if ([Common string:actionName isEqualToString:@"checkout libvolume"]) {
             [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureCheckoutParameterAndValuesForLibraryType:type]];
         }
         
         // label libvolume
-        if ([actionName isEqualToString:@"label libvolume"]) {
+        if ([Common string:actionName isEqualToString:@"label libvolume"]) {
             [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureLabelParameterAndValuesForLibraryType:type]];
             [scenario addStepsFromArray:[KIFTestStep librayStepsToEnsureLabelVolumeNameForLibraryType:type]];
         }

@@ -103,12 +103,12 @@
     NSString *selectedItem;
     
     // desttype DRive
-    selectedItem = @"A_Source Name_0 > C_Destination Name_0";
+    selectedItem = @"Source Name_0 Destination Name_0";
     [self addScenario:[KIFTestScenario pathScenarioToTestPropertiesForAction:@"update path"
                                                               withOperationItem:selectedItem]];
     
     // desttype LIBRary
-    selectedItem = @"A_Source Name_100 > C_Destination Name_100";
+    selectedItem = @"Source Name_100 Destination Name_100";
     [self addScenario:[KIFTestScenario pathScenarioToTestPropertiesForAction:@"update path"
                                                               withOperationItem:selectedItem]];
 }

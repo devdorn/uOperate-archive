@@ -72,7 +72,7 @@
     }
     
     // base url changed (should only be the case in development)
-    if (![baseUrl.absoluteString isEqualToString:_objectManager.baseURL.absoluteString]) {
+    if (![Common string:baseUrl.absoluteString isEqualToString:_objectManager.baseURL.absoluteString]) {
         _objectManager = nil;
         _objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
         initMappings = YES;
@@ -214,9 +214,8 @@
 }
 
 + (TsmServer *)serverWithId:(NSString *)itemId fromDataSource:(NSArray *)dataSource{
-    
     for (TsmServer *server in dataSource) {
-        if ([[server itemId] isEqualToString:itemId]) {
+        if ([Common string:server.itemId isEqualToString:itemId]) {
             return server;
         }
     }
@@ -237,8 +236,8 @@
     [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
-- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList{
-    return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
+- (NSMutableArray *)searchForTitel:(NSString *)title inList:(NSArray *)operationItemsList{
+    return [[Common filterArray:operationItemsList withKey:@"title" containsValue:title] mutableCopy];
 }
 
 - (void)executeCommand:(ActionCommand *)actionCommand
@@ -880,7 +879,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     // we have to go with serverIds here, because we need the same order as before
     for (NSString *serverId in serverIds) {
         for (TsmServer *server in serverList) {
-            if ([server.itemId isEqualToString:serverId]) {
+            if ([Common string:server.itemId isEqualToString:serverId]) {
                 [result addObject:server];
             }
         }
@@ -901,14 +900,22 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                             andOperationItems:(NSArray *)operationItems {
     
     NSMutableArray *data = [[NSMutableArray alloc]init];
-    [data addObject:[[Capability alloc] initWithIdentifier:10101]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10102]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10103]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10104]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10105]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10201]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10202]];
-    [data addObject:[[Capability alloc] initWithIdentifier:10203]];
+    for (int i = 10100; i < 60300; i = i + 100) {
+        for (int j = 1; j < 10; j++) {
+            int num = i + j;
+//            XLog(@"capabilies = %d", num);
+            [data addObject:[[Capability alloc] initWithIdentifier:num]];
+        }
+    }
+
+//    [data addObject:[[Capability alloc] initWithIdentifier:10101]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10102]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10103]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10104]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10105]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10201]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10202]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10203]];
     return data;
 }
 
@@ -1045,15 +1052,20 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
    return [NSString stringWithFormat:[string stringByAppendingString:@"_%d"], counter];
 }
 
-- (NSString *)stringWithLength:(NSUInteger)length {
+- (NSString *)dummyStringWithLength:(NSUInteger)length {
     NSString *result = @"";
     
-    for (int i = 0; i < length; i++) {
-        result = [result stringByAppendingString:@"A"];
-        if (i + 1 <= length) {
-            result = [result stringByAppendingString:@" "];
+    if ([self dummyDescription].length >= length) {
+        result = [[self dummyDescription] substringWithRange:NSMakeRange(0, length)];
+    } else {
+        for (int i = 0; i < length; i++) {
+            result = [result stringByAppendingString:@"A"];
+            if (i + 1 <= length) {
+                result = [result stringByAppendingString:@" "];
+            }
         }
     }
+    
     return result;
 }
 
@@ -1096,7 +1108,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return serverList;
 }
 
-- (NSString *)dummyProcessEntryDescription {
+- (NSString *)dummyDescription {
     return @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
 }
 
@@ -1108,7 +1120,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         entry.processId = [NSString stringWithFormat:@"37%d00", i];
         entry.processItemTitle = entry.processId;
         entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
-        entry.processStatusText = [self dummyProcessEntryDescription];
+        entry.processStatusText = [self dummyDescription];
         
         if (i % 2 == 0) {
             entry.processStatus = ProcessStatusWaiting;
@@ -1128,7 +1140,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
         entry.processItemTitle = operationItem.title;
         entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
-        entry.processStatusText = [self dummyProcessEntryDescription];
+        entry.processStatusText = [self dummyDescription];
         
         if (i % 2 == 0) {
             entry.processStatus = ProcessStatusWaiting;
@@ -1148,8 +1160,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // list
         datamover.moverName = [self stringWithString:@"A_Mover Name" andCounter:20 * i];
         datamover.moverType = [self stringWithString:@"B_Mover Type" andCounter:20 * i];
-        datamover.hLAddress = [self stringWithString:@"C_HL Address" andCounter:20 * i];
-        datamover.lLAddress = [self stringWithString:@"D_LL Address" andCounter:20 * i];
+        datamover.hLAddress = @"123";
+        datamover.lLAddress = @"65300";
         datamover.userName = [self stringWithString:@"E_Username" andCounter:20 * i];
         datamover.dataFormat = [self stringWithString:@"F_Data format" andCounter:20 * i];
         
@@ -1165,7 +1177,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         
         datamover.server = server;
         datamover.itemId = datamover.title;
-        datamover.runningProcesses = (i % 4);
         
         [result addObject:datamover];
     }
@@ -1179,20 +1190,20 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         Path *path = [[Path alloc] init];
 
         // list
-        path.sourceName = [self stringWithString:@"A_Source Name" andCounter:20 * i];
-        path.sourceType = [self stringWithString:@"B_Source Type" andCounter:20 * i];
-        path.destinationName = [self stringWithString:@"C_Destination Name" andCounter:20 * i];
-        path.destionationType = [self stringWithString:@"D_Destination Type" andCounter:20 * i];
-        path.libraryName = [self stringWithString:@"E_Library Name" andCounter:20 * i];
-        path.nodeName = [self stringWithString:@"F_Node Name" andCounter:20 * i];
-        path.device = [self stringWithString:@"G_Device" andCounter:20 * i];
-        path.externalManager = [self stringWithString:@"H_External Manager" andCounter:20 * i];
-        path.lun = [self stringWithString:@"I_Lun" andCounter:20 * i];
+        path.sourceName = [self stringWithString:@"Source Name" andCounter:20 * i];
+        path.sourceType = [self stringWithString:@"Source Type" andCounter:20 * i];
+        path.destinationName = [self stringWithString:@"Destination Name" andCounter:20 * i];
+        path.destionationType = [self stringWithString:@"Destination Type" andCounter:20 * i];
+        path.libraryName = [self stringWithString:@"Library Name" andCounter:10 * i];
+        path.nodeName = [self stringWithString:@"Node Name" andCounter:20 * i];
+        path.device = [self stringWithString:@"Device" andCounter:20 * i];
+        path.externalManager = [self stringWithString:@"External Manager" andCounter:20 * i];
+        path.lun = [self stringWithString:@"Lun" andCounter:20 * i];
         path.initiatorId = 20 * i;
-        path.directory = [self stringWithString:@"J_Directory" andCounter:20 * i];
+        path.directory = [self stringWithString:@"Directory" andCounter:20 * i];
         
         // rest
-        [path setLastUpdateBy:[self stringWithString:@"K_Last Updated by" andCounter:120 *i]];
+        [path setLastUpdateBy:[self stringWithString:@"Last Updated by" andCounter:120 *i]];
         [path setLastUpdate:[NSDate date]];
         
         if (i % 3 == 0) {
@@ -1203,19 +1214,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
         if (i % 2 == 0) {
             path.destionationType = @"DRive";
-        } else {
-            path.destionationType = @"LIBRary";
-        }
-
-        if (i % 2 == 0) {
             path.sourceType = @"DATAMover";
         } else {
+            path.destionationType = @"LIBRary";
             path.sourceType = @"SERVer";
         }
 
         path.server = server;
         path.itemId = path.title;
-        path.runningProcesses = (i % 4);
         
         [result addObject:path];
     }
@@ -1225,45 +1231,64 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
 - (NSMutableArray *)dummyStoragePoolsForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    NSArray *dummyStoragePools = [NSArray arrayWithObjects:
+                                 @"StoragePool Name_0_S",
+                                 @"StoragePool Name_20_R",
+                                 @"StoragePool Name_40_S",
+                                 @"StoragePool Name_300_R",
+                                 @"StoragePool Name_900_R",
+                                 @"StoragePool Name_1020_R",
+                                 nil];
+
+    NSArray *testableCopyStoragePools = [NSArray arrayWithObjects:
+                                     @"StoragePool Name_300_R",
+                                     @"StoragePool Name_900_R",
+                                     @"StoragePool Name_1020_R",
+                                     nil];
+    
+    NSString *dummyStoragePoolText = [dummyStoragePools componentsJoinedByString:@","];
+    NSString *testableCopyStoragePoolText = [testableCopyStoragePools componentsJoinedByString:@","];
+    
     for (int i = 0; i < 200; i++) {
         StoragePool *storagePool = [[StoragePool alloc] init];
         
+                
         // list
         storagePool.storagePoolName = [self stringWithString:@"StoragePool Name" andCounter:20 * i];
         storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
         storagePool.spaceTriggerUtil = [[NSDecimalNumber alloc] initWithDouble:20 * i];
-        storagePool.pctUtil = [[NSDecimalNumber alloc] initWithDouble:5.5 * i];
-        storagePool.pctMigr = [[NSDecimalNumber alloc] initWithDouble:6.5 * i];
-        storagePool.pctLogical = [[NSDecimalNumber alloc] initWithDouble:7.5 * i];
-        storagePool.highMigPct = 10 * i;
-        storagePool.lowMigPct = 15 * i;
-        storagePool.migrationProcesses = 20 * i;
-        storagePool.nextStoragePool = [self stringWithString:@"Next StoragePool" andCounter:20 * i];
-        storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i];
-        storagePool.access = [self stringWithString:@"Access" andCounter:20 * i];
-        storagePool.storagePoolDescription = [self stringWithLength:255];
-        storagePool.overflowLocation = [self stringWithLength:256];
+        storagePool.pctUtil = [[NSDecimalNumber alloc] initWithDouble:5.5 * i +1];
+        storagePool.pctMigr = [[NSDecimalNumber alloc] initWithDouble:6.5 * i +1];
+        storagePool.pctLogical = [[NSDecimalNumber alloc] initWithDouble:7.5 * i +1];
+        storagePool.highMigPct = 10 * i+1;
+        storagePool.lowMigPct = 15 * i+1;
+        storagePool.migrationProcesses = 20 * i+1;
+        storagePool.nextStoragePool = [dummyStoragePools objectAtIndex:0];
+        storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i+1];
+        storagePool.storagePoolDescription = [self dummyStringWithLength:100];
+        storagePool.overflowLocation = [self dummyStringWithLength:100];
         storagePool.cache = [self stringWithString:@"Cache" andCounter:20 * i];
         storagePool.collocate = [self stringWithString:@"Collate" andCounter:20 * i];
-        storagePool.reclamationThreshold = 30 * i;
-        storagePool.maximumScratchVolumesAllowed = 40 * i;
-        storagePool.numberOfScratchColumesUsed = 50 * i;
-        storagePool.delayPeriodForVolumeReuse = 60 * i;
+        storagePool.reclamationThreshold = 30 * i+1;
+        storagePool.maximumScratchVolumesAllowed = 40 * i+1;
+        storagePool.numberOfScratchColumesUsed = 50 * i+1;
+        storagePool.delayPeriodForVolumeReuse = 60 * i+1;
         storagePool.migrationInProgess = [self stringWithString:@"Migration In Progess" andCounter:20 * i];
-        storagePool.amountMigrated = [[NSDecimalNumber alloc] initWithDouble:9.5 * i];
-        storagePool.elapsedMigrationTime = 70 * i;
+        storagePool.amountMigrated = [[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];
+        storagePool.elapsedMigrationTime = 70 * i+1;
         storagePool.reclamationInProgress = [self stringWithString:@"Reclamation In Progess" andCounter:20 * i];
-        storagePool.reclaimStoragePool = [self stringWithString:@"Reclamation StoragePool" andCounter:20 * i];
-        storagePool.migrationDelay = 80 * i;
+        storagePool.reclaimStoragePool = [dummyStoragePools objectAtIndex:2];
+        storagePool.migrationDelay = 80 * i+1;
         storagePool.migrationContinue = [self stringWithString:@"Migration Continue" andCounter:20 * i];
-        storagePool.cpyStoragePools = [self stringWithString:@"Copy StoragePools" andCounter:20 * i];
-        storagePool.activeDataPools = [self stringWithString:@"Active Data Pools" andCounter:20 * i];
+        storagePool.cpyStoragePools = (i == 0) ? testableCopyStoragePoolText : dummyStoragePoolText;
+        storagePool.activeDataPools = dummyStoragePoolText;
         storagePool.continueCopyOnError = [self stringWithString:@"Continue Copy OnError" andCounter:20 * i];
         storagePool.cRCData = [self stringWithString:@"CRC Data" andCounter:20 * i];
-        storagePool.reclamationProcesses = 90 * i;
+        storagePool.reclamationProcesses = 90 * i+1;
         storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Reclamation Limit" andCounter:20 * i];
         storagePool.reclamationType = [self stringWithString:@"Reclamation Type" andCounter:20 * i];
-        storagePool.shredCount = 100 * i;
+        storagePool.shredCount = 100 * i+1;
 
         // TBD:
 /*
@@ -1275,40 +1300,58 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 */
         
         NSString *dataFormat = @"";
+        NSString *pooltype = @"";
         
-        if (i % 1 == 0) {
+        if (i % 2 == 0) {
             dataFormat = @"NATive";
-        } else if (i % 2 == 0) {
+        } else  if (i % 3 == 0) {
             dataFormat = @"NETAPPDump";
-        } else if (i % 3 == 0) {
-            dataFormat = @"CELERRADump";
-        } else if (i % 4 == 0) {
-            dataFormat = @"NDMPDump";
         } else if (i % 5 == 0) {
+            dataFormat = @"CELERRADump";
+        } else  if (i % 7 == 0) {
+            dataFormat = @"NDMPDump";
+        } else {
             dataFormat = @"NONblock";
+        }
+        
+        if (i % 2 == 0) {
+            pooltype = @"PRimary";
+        } else  if (i % 3 == 0) {
+            pooltype = @"COpy";
+        } else {
+            pooltype = @"ACTIVEdata";
+        }
+        
+        if(i %2 == 0) {
+            storagePool.access = @"READOnly";
+        } else  if (i % 7 == 0) {
+            storagePool.access = @"UNAVailable";
+        } else {
+            storagePool.access = @"READWrite";
         }
 
         storagePool.storagePoolDataFormat = dataFormat;
-        
+        storagePool.storagePoolType = pooltype;
 
-        // ACTIVEdata
-        // COpy
-        // TBD: random end sequential stgpools > ???
-        if (i % 1 == 0) {
-            storagePool.storagePoolType = @"PRimary";
-        } else if (i % 2 == 0) {
-            storagePool.storagePoolType = @"ACTIVEdata";
-        } else if (i % 3 == 0) {
-            storagePool.storagePoolType = @"COpy";
-        }
-
-        if (i % 3 == 0) {
-            storagePool.deviceClassName = @"CENTERA";
+        if (i % 2 == 0) {
+            storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieSequential;
+            storagePool.storagePoolName = [NSString stringWithFormat:@"%@_S", storagePool.storagePoolName];
         } else {
-            storagePool.deviceClassName = [self stringWithString:@"Device Class Name" andCounter:20 * i];
+            storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieRandom;
+            storagePool.storagePoolName = [NSString stringWithFormat:@"%@_R", storagePool.storagePoolName];
+        }
+        
+        storagePool.deviceClassName = [self stringWithString:@"Device Class Name" andCounter:20 * i];
+        
+        if (i % 4 == 0) {
+            storagePool.deviceClassName = @"FILE";
+        }
+        
+        if (i % 5 == 0) {
+            storagePool.deviceClassName = @"CENTERA";
         }
 
-        
+
         storagePool.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:120 *i];
         storagePool.lastUpdate = [NSDate date];
         

@@ -12,6 +12,7 @@
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
+#import "OperationsStore.h"
 
 @implementation StoragePoolListViewController
 
@@ -44,6 +45,43 @@
     return result;
 }
 
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                                          withBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer withOperationItemTyp:OperationItemTypeStoragePool withRequestIdentifier:self
+                                                          andBlock:^(id data, NSError *error)
+        {
+            id filteredData;
+            if (!error) {
+                // Filter data depending on current action and parameter (case insensitive ;))
+                if ([Common string:parameter.name isEqualToString:@"copy_pool_name"]) {
+                      // only Pooltype == COpy
+                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
+                }
+                if ([Common string:parameter.name isEqualToString:@"active-data_pool_name"]) {
+                    // only Pooltype == ACTIVEdata
+                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"activedata"] mutableCopy];
+                }
+
+                if ([Common string:parameter.name isEqualToString:@"COPYSTGpools"]) {
+                    // only Pooltype == copy + Mehrfachauswahl!
+                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
+                }
+                
+                if ([Common string:parameter.name isEqualToString:@"NEXTstgpool"]) {
+                    // only Pooltype == primary
+                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"primary"] mutableCopy];
+                }
+            }
+
+            block(filteredData, error);
+        }];
+    } else {
+        block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
+    }
+}
+
 #pragma mark - TableView
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -67,7 +105,10 @@
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:storagePool.storagePoolName, storagePool.storagePoolType, nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
     
-    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:storagePool.deviceClassName, storagePool.estimatedCapacity, storagePool.pctUtil, storagePool.pctMigr, nil];
+    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:storagePool.deviceClassName,
+                                     [NSString stringWithFormat:@"%@MB", storagePool.estimatedCapacity],
+                                     [NSString stringWithFormat:@"Util:%@%%", storagePool.pctUtil],
+                                     [NSString stringWithFormat:@"Migr:%@%%", storagePool.pctMigr], nil];
     [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
 
     [[cell subline2Label]setText:storagePool.storagePoolDescription];

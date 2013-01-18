@@ -40,17 +40,9 @@
             update path 
              */
 
-            // at the moment we only test with one item!
-            if ([actionName isEqualToString:@"set 1 path(s) online"]) {
-                // TODO (?)
-            }
-
-            if ([actionName isEqualToString:@"set 1 path(s) offline"]) {
-                // TODO (?)
-            }
-
+           
             // update path
-            if ([actionName isEqualToString:@"update path"]) {
+            if ([Common string:actionName isEqualToString:@"update path"]) {
                 [scenario addStepsFromArray:[KIFTestStep pathStepsToEnsureParameterForDestType:type]];
             }
                        
@@ -63,6 +55,13 @@
             
             return KIFTestStepResultSuccess;
         } else {
+            *error = [NSError
+                     errorWithDomain:ERROR_DOMAIN
+                     code:-1
+                     userInfo:[NSDictionary
+                               dictionaryWithObject:@"Could not find OperationItem."
+                               forKey:NSLocalizedDescriptionKey]];
+            
             return KIFTestStepResultFailure;
         }
     }];

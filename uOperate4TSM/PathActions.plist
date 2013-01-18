@@ -25,6 +25,8 @@
 		<string>UPDate PATH</string>
 		<key>Title</key>
 		<string>update path</string>
+        <key>UpdateAction</key>
+        <true/>
 		<key>ParameterGroups</key>
 		<array>
 			<dict>
@@ -33,6 +35,8 @@
 					<dict>
 						<key>Name</key>
 						<string>AUTODetect</string>
+                        <key>UpdatePropertyName</key>
+                        <string>autoDetect</string>
 						<key>PossibleValues</key>
 						<array>
 							<dict>
@@ -50,14 +54,20 @@
 			<dict>
 				<key>Parameters</key>
 				<array>
-					<dict>
-						<key>Type</key>
-						<string>StringParameter</string>
-						<key>Name</key>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>LibraryList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                        <key>Name</key>
 						<string>LIBRary</string>
+                        <key>UpdatePropertyName</key>
+                        <string>libraryName</string>
 						<key>Required</key>
 						<true/>
-					</dict>
+                    </dict>
 				</array>
 			</dict>
 			<dict>
@@ -68,18 +78,24 @@
 						<string>StringParameter</string>
 						<key>Name</key>
 						<string>DEVIce</string>
+                        <key>UpdatePropertyName</key>
+                        <string>device</string>
 					</dict>
 					<dict>
 						<key>Type</key>
 						<string>StringParameter</string>
 						<key>Name</key>
 						<string>DIRectory</string>
+                        <key>UpdatePropertyName</key>
+                        <string>directory</string>
 					</dict>
 					<dict>
 						<key>Type</key>
 						<string>StringParameter</string>
 						<key>Name</key>
 						<string>EXTERNALManager</string>
+                        <key>UpdatePropertyName</key>
+                        <string>externalManager</string>
 					</dict>
 				</array>
 			</dict>
@@ -89,6 +105,8 @@
 					<dict>
 						<key>Name</key>
 						<string>ONLine</string>
+                        <key>UpdatePropertyName</key>
+                        <string>online</string>
 						<key>PossibleValues</key>
 						<array>
 							<dict>
