@@ -1279,11 +1279,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.reclamationInProgress = [self stringWithString:@"Reclamation In Progess" andCounter:20 * i];
         storagePool.reclaimStoragePool = [dummyStoragePools objectAtIndex:2];
         storagePool.migrationDelay = 80 * i+1;
-        storagePool.migrationContinue = [self stringWithString:@"Migration Continue" andCounter:20 * i];
+        storagePool.migrationContinue = (i % 2);
         storagePool.cpyStoragePools = (i == 0) ? testableCopyStoragePoolText : dummyStoragePoolText;
         storagePool.activeDataPools = dummyStoragePoolText;
-        storagePool.continueCopyOnError = [self stringWithString:@"Continue Copy OnError" andCounter:20 * i];
-        storagePool.cRCData = [self stringWithString:@"CRC Data" andCounter:20 * i];
+        storagePool.continueCopyOnError = (i % 2);
+        storagePool.cRCData = (i % 2);
         storagePool.reclamationProcesses = 90 * i+1;
         storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Reclamation Limit" andCounter:20 * i];
         storagePool.reclamationType = [self stringWithString:@"Reclamation Type" andCounter:20 * i];

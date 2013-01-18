@@ -41,8 +41,8 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Data Format" andValue:self.storagePoolDataFormat],
                               [[KeyLabelValue alloc]initWithLabel:@"Copy Storage Pool(s)" andValue:self.cpyStoragePools],
                               [[KeyLabelValue alloc]initWithLabel:@"Active Data Pool(s)" andValue:self.activeDataPools],
-                              [[KeyLabelValue alloc]initWithLabel:@"Continue Copy on Error?" andValue:self.continueCopyOnError],
-                              [[KeyLabelValue alloc]initWithLabel:@"CRC Data" andValue:self.cRCData],
+                              [[KeyLabelValue alloc]initWithLabel:@"Continue Copy on Error?" andValue:                               [Common booleanToString:self.continueCopyOnError]],
+                              [[KeyLabelValue alloc]initWithLabel:@"CRC Data" andValue:[Common booleanToString:self.cRCData]],
                               [[KeyLabelValue alloc]initWithLabel:@"Reclamation Processes" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationProcesses]],
                               [[KeyLabelValue alloc]initWithLabel:@"Offsite Recl. Limit" andValue:self.offsiteReclamationLimit],
                               [[KeyLabelValue alloc]initWithLabel:@"Reclamation Type" andValue:self.reclamationType],
@@ -57,23 +57,25 @@
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Next Storage Pool" andValue:self.nextStoragePool]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Max. Size Threshold" andValue:self.maximumSizeThreshold]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Delay" andValue:[NSNumber numberWithUnsignedInteger:self.migrationDelay]]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Continue" andValue:self.migrationContinue]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Continue" andValue:[Common booleanToString:self.migrationContinue]]];
         
         
         if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
             [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Reclaim Storage Pool" andValue:self.reclaimStoragePool]];
         }
 
-//                              TODO: wait for Herbert
         if ([SoftwareVersionRange isVersion:self.server.version inSoftwareVersionRange:[[SoftwareVersionRange alloc]initWithMinVersion:@"6.1"]]) {
-//                              [[KeyLabelValue alloc]initWithLabel:@"Deduplicate Data" andValue:??],
-//                              [[KeyLabelValue alloc]initWithLabel:@"Processes for Identifying Duplicates" andValue:??],
+            [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Deduplicate Data" andValue:[Common booleanToString:self.deDuplicateData]]];
+             
+             [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Processes for Identifying Duplicates" andValue:[NSNumber numberWithUnsignedInteger:self.identifyProcess]]];
+//                              TODO: wait for Herbert
 //                              [[KeyLabelValue alloc]initWithLabel:@"Duplicate Data Not Stored" andValue:??],
 
         }
         
         if ([SoftwareVersionRange isVersion:self.server.version inSoftwareVersionRange:[[SoftwareVersionRange alloc]initWithMinVersion:@"6.2"]]) {
-//                              [[KeyLabelValue alloc]initWithLabel:@"Autocopy Mode" andValue:??],
+             [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Autocopy Mode" andValue:self.autoCopy]];
+//                              TODO: wait for Herbert
 //                              [[KeyLabelValue alloc]initWithLabel:@"Contains data deduplicated by clients?" andValue:??],
         }
     }
@@ -164,6 +166,8 @@
     OperationItemAction *updateStgPoolAction = [OperationItemActionsReader operationItemActionForName:updateName
                                                                                               inArray:result];
 
+    BOOL updateable = NO;
+    
     // hide actions if not Primary Storagepool
     if (!([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])) {
         [OperationItemActionsReader hideOperationItemActions:result withValues:
@@ -180,6 +184,20 @@
         [OperationItemActionsReader hideOperationItemActions:result withValues:
          [NSArray arrayWithObjects:reclaimName,
           nil] forKey:actionNameKey];
+    }
+    
+    // hide actions if not a random Storagepool
+    if (!(currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom
+        && [Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])) {
+        
+        // update only for primary random
+        [OperationItemActionsReader hideOperationItemActions:result withValues:
+           [NSArray arrayWithObjects:updateName,
+              nil] forKey:actionNameKey];
+
+        updateable = NO;
+    } else {
+        updateable = YES;
     }
     
     // hide actions if wrong dataformat
@@ -200,7 +218,6 @@
     if (!([Common string:currentItem.storagePoolDataFormat isEqualToString:NATiveDataFormatName]
         || [Common string:currentItem.storagePoolDataFormat isEqualToString:NONblockDataFormatName])
         ) {
-        
         [updateStgPoolAction operationItemActionParameterForName:@"ACTIVEDATApools"].hidden = YES;
     }
 
@@ -221,24 +238,6 @@
            reclaimName,
            restoreName,
            nil] forKey:actionNameKey];
-         
-         // hide properties
-         // Update
-         [updateStgPoolAction operationItemActionParameterForName:@"MAXSIze"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"NEXTstgpool"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"HIghmig"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"LOwmig"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"REClaim"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"RECLAIMProcess"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"RECLAIMSTGpool"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"MAXSCRatch"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"REUSEdelay"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"OVFLOcation"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"MIGPRocess"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"MIGDelay"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"MIGContinue"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"COPYSTGpools"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"COPYSTGpools"].hidden = YES;                  
      }
 
     //
@@ -249,10 +248,31 @@
     if (([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])
         && currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom) {
     
-        //        // TODO: fill fields!
-        //        [OperationItemActionsReader
-        //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
-        //         except:[NSArray arrayWithObjects:@"",nil]];
+        // TODO: fill fields!
+        [OperationItemActionsReader
+         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+         except:[NSArray arrayWithObjects:
+                 @"DESCription",
+                 @"ACCess",
+                 @"MAXSIze",
+                 @"CRCData",
+                 @"NEXTstgpool",
+                 @"HIghmig",
+                 @"LOwmig",
+                 @"MIGPRocess",
+                 @"MIGDelay",
+                 @"MIGContinue",
+                 @"COPYSTGpools",
+                 @"AUTOCopy",
+                 @"COPYContinue",
+                 @"ACTIVEDATApools",
+                 @"SHRED",
+                 @"",
+                 @"",
+                 @"",
+                 @"",
+                 @"",
+                 nil]];
     }
     
     // primary seq. access:

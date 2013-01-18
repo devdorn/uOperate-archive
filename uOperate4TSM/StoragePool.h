@@ -16,7 +16,7 @@
 @property (nonatomic, strong) NSDecimalNumber *amountMigrated;
 @property (nonatomic, copy) NSString *cache;
 @property (nonatomic, copy) NSString *collocate;
-@property (nonatomic, copy) NSString *continueCopyOnError;
+@property (nonatomic) BOOL continueCopyOnError;
 
 // Property renamed because of compiler Error:
 // property's synthesized getter follows Cocoa naming convention for returning 'owned' objects
@@ -24,7 +24,7 @@
 // @property (nonatomic, copy) NSString *copyStoragePools;
 
 @property (nonatomic, copy) NSString *cpyStoragePools;
-@property (nonatomic, copy) NSString *cRCData;
+@property (nonatomic) BOOL cRCData;
 @property (nonatomic) NSUInteger delayPeriodForVolumeReuse;
 @property (nonatomic, copy) NSString *storagePoolDescription;
 @property (nonatomic, copy) NSString *deviceClassName;
@@ -36,7 +36,7 @@
 @property (nonatomic) NSUInteger lowMigPct;
 @property (nonatomic) NSInteger maximumScratchVolumesAllowed;
 @property (nonatomic, strong) NSDecimalNumber *maximumSizeThreshold;
-@property (nonatomic, copy) NSString *migrationContinue;
+@property (nonatomic) BOOL migrationContinue;
 @property (nonatomic) NSInteger migrationDelay;
 @property (nonatomic, copy) NSString *migrationInProgess;
 @property (nonatomic) NSUInteger migrationProcesses;
