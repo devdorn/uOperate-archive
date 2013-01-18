@@ -310,11 +310,16 @@
     OperationItemActionParameterComplexValue *result = [[OperationItemActionParameterComplexValue alloc] init];
     OperationItem *currentOperationItem = [self.operationItems objectAtIndex:0];
     
-    
     NSString *currentValue;
     
     if (self.updatePropertyName) {
-        currentValue = [Common convertToString:[currentOperationItem valueForKey:self.updatePropertyName]];
+        id propVal = [currentOperationItem valueForKey:self.updatePropertyName];
+        if ([propVal isEqual:[NSNumber numberWithInt:NSNotFound]]
+            || [propVal isEqual:NSDecimalNumber.maximumDecimalNumber]) {
+            currentValue = nil;
+        } else {
+            currentValue = [Common convertToString:[currentOperationItem valueForKey:self.updatePropertyName]];
+        }
     }
 
     if (!currentValue) {

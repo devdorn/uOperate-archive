@@ -1253,7 +1253,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     for (int i = 0; i < 200; i++) {
         StoragePool *storagePool = [[StoragePool alloc] init];
         
-                
         // list
         storagePool.storagePoolName = [self stringWithString:@"StoragePool Name" andCounter:20 * i];
         storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
@@ -1262,7 +1261,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.pctMigr = [[NSDecimalNumber alloc] initWithDouble:6.5 * i +1];
         storagePool.pctLogical = [[NSDecimalNumber alloc] initWithDouble:7.5 * i +1];
         storagePool.highMigPct = 10 * i+1;
-        storagePool.lowMigPct = 15 * i+1;
+        storagePool.lowMigPct = NSNotFound; //15 * i+1;
         storagePool.migrationProcesses = 20 * i+1;
         storagePool.nextStoragePool = [dummyStoragePools objectAtIndex:0];
         storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i+1];
@@ -1275,7 +1274,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.numberOfScratchColumesUsed = 50 * i+1;
         storagePool.delayPeriodForVolumeReuse = 60 * i+1;
         storagePool.migrationInProgess = [self stringWithString:@"Migration In Progess" andCounter:20 * i];
-        storagePool.amountMigrated = [[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];
+        storagePool.amountMigrated = NSDecimalNumber.maximumDecimalNumber; //[[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];
         storagePool.elapsedMigrationTime = 70 * i+1;
         storagePool.reclamationInProgress = [self stringWithString:@"Reclamation In Progess" andCounter:20 * i];
         storagePool.reclaimStoragePool = [dummyStoragePools objectAtIndex:2];
@@ -1292,10 +1291,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
         // TBD:
 /*
-        DEDUP_DATA	Deduplicate Data	ab TSM 6.1
-        DUPPROCESS	Processes for Identifying Duplicates	ab TSM 6.1
         DUP_DATA_NOTSTORED	Duplicate Data Not Stored	ab TSM 6.1
-        AUTOCOPY	Autocopy Mode	ab TSM 6.2
         DEUP_CLIENTDATA	Contains data deduplicated by clients?	ab TSM 6.2
 */
         
@@ -1322,7 +1318,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             pooltype = @"ACTIVEdata";
         }
         
-        if(i %2 == 0) {
+        if(i % 2 == 0) {
             storagePool.access = @"READOnly";
         } else  if (i % 7 == 0) {
             storagePool.access = @"UNAVailable";
@@ -1330,6 +1326,37 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             storagePool.access = @"READWrite";
         }
 
+        /*
+         AUTOCOPY	Autocopy Mode	ab TSM 6.2
+         None
+         CLient
+         MIGRation
+         All
+         */
+        if(i % 2 == 0) {
+            storagePool.autoCopy = @"MIGRation";
+        } else  if (i % 3 == 0) {
+            storagePool.autoCopy = @"CLient";
+        } else  if (i % 7 == 0) {
+            storagePool.autoCopy = @"All";
+        } else {
+            storagePool.autoCopy = @"None";
+        }
+        
+        /* DEDUP_DATA	Deduplicate Data	ab TSM 6.1
+         Yes
+         No
+         */
+        if(i % 2 == 0) {
+            storagePool.deDuplicateData = YES;
+        } else {
+            storagePool.deDuplicateData = NO;
+        }
+        
+        /* DUPPROCESS	Processes for Identifying Duplicates ab TSM 6.1 */
+        storagePool.identifyProcess = 100 * i+1;
+        
+        
         storagePool.storagePoolDataFormat = dataFormat;
         storagePool.storagePoolType = pooltype;
 

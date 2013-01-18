@@ -97,7 +97,7 @@
     }
 
 //    self.operationItemActionParameter.validParameterValue = result;
-    self.doneButton.enabled = result;
+//    self.doneButton.enabled = result;
     
     return result;
 }

@@ -58,6 +58,9 @@
 @property (nonatomic, copy) NSString *storagePoolName;
 @property (nonatomic, copy) NSString *storagePoolType;
 @property (nonatomic) DeviceClassAccessStrategie deviceClassAccessStrategie;
+@property (nonatomic, copy) NSString *autoCopy;
+@property (nonatomic, getter = isDeDuplicateData) BOOL deDuplicateData;
+@property (nonatomic) NSInteger identifyProcess;
 
 
 @end
