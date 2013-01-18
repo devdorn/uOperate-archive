@@ -42,8 +42,7 @@
         }
     }
     
-    // ### Restore Storagepool dependency check###
-    // ### checkin libvolume ###
+    // ### Restore Storagepool dependency check ###
     if ([Common string:operationItemAction.name isEqualToString:@"RESTORE STGpool"]) {
         OperationItemActionParameter *copyPoolParam =  [operationItemAction operationItemActionParameterForName:@"copy_pool_name"];
         OperationItemActionParameter *activeDataPoolParam =  [operationItemAction operationItemActionParameterForName:@"active-data_pool_name"];
@@ -61,6 +60,24 @@
             
             activeDataPoolParam.hidden = YES;
             activeDataPoolParam.parameterValue.operationItemActionParameterValue = nil;
+        }
+    }
+    
+    // ### Update Storage Pool dependency check ###
+    if ([Common string:operationItemAction.name isEqualToString:@"UPDate STGpool"]) {
+        // COPYContinue > nur wenn COPYSTGpools vorhanden
+        OperationItemActionParameter *copyContinueParam =  [operationItemAction operationItemActionParameterForName:@"COPYContinue"];
+        OperationItemActionParameter *copyPoolParam =  [operationItemAction operationItemActionParameterForName:@"COPYSTGpools"];
+        if (!copyPoolParam.hidden) {
+            if (copyPoolParam.parameterValue.operationItemActionParameterValues.count) {
+                copyContinueParam.hidden = NO;
+            } else {
+                copyContinueParam.hidden = YES;
+                copyContinueParam.parameterValue.operationItemActionParameterValue = nil;
+            }
+        } else {
+            copyContinueParam.hidden = YES;
+            copyContinueParam.parameterValue.operationItemActionParameterValue = nil;
         }
     }
     

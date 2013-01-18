@@ -166,8 +166,6 @@
     OperationItemAction *updateStgPoolAction = [OperationItemActionsReader operationItemActionForName:updateName
                                                                                               inArray:result];
 
-    BOOL updateable = NO;
-    
     // hide actions if not Primary Storagepool
     if (!([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])) {
         [OperationItemActionsReader hideOperationItemActions:result withValues:
@@ -186,20 +184,7 @@
           nil] forKey:actionNameKey];
     }
     
-    // hide actions if not a random Storagepool
-    if (!(currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom
-        && [Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])) {
         
-        // update only for primary random
-        [OperationItemActionsReader hideOperationItemActions:result withValues:
-           [NSArray arrayWithObjects:updateName,
-              nil] forKey:actionNameKey];
-
-        updateable = NO;
-    } else {
-        updateable = YES;
-    }
-    
     // hide actions if wrong dataformat
     if ([Common string:currentItem.storagePoolDataFormat isEqualToString:NETAPPDumpDataFormatName]
         || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERRADumpDataFormatName]

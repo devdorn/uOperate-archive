@@ -301,7 +301,6 @@
     return result;
 }
 
-
 - (OperationItemActionParameterComplexValue *)parameterValueFromOperationItem {
     if (!self.isRootParameter || self.operationItems.count == 0) {
         return nil;
@@ -414,6 +413,10 @@
             if ([self isBooleanListParameter]) {
                 _currentUpdateValue = [self convertStringValueToListEntry:[Common convertToString:_currentUpdateValue]];
             }
+            if ([_currentUpdateValue isEqualToString:[[NSNumber numberWithInt:NSNotFound] stringValue]]
+                || [_currentUpdateValue isEqualToString:[NSDecimalNumber.maximumDecimalNumber stringValue]]) {
+                _currentUpdateValue = nil;
+            }
         }
     }
 
@@ -497,7 +500,6 @@
         if (parameter.isUpdateMode) {
             if (parameter.currentUpdateValue) {
                 if (!parameter.parameterValue.operationItemActionParameterValues.count){
-
                     result = [NSString stringWithFormat:@"%@=%@", parameter.name, @"\"\""];
                 }
             }
