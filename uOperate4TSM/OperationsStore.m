@@ -1232,7 +1232,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 - (NSMutableArray *)dummyStoragePoolsForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     
-    NSArray *dummySoragePools = [NSArray arrayWithObjects:
+    NSArray *dummyStoragePools = [NSArray arrayWithObjects:
                                  @"StoragePool Name_0_S",
                                  @"StoragePool Name_20_R",
                                  @"StoragePool Name_40_S",
@@ -1240,8 +1240,15 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                                  @"StoragePool Name_900_R",
                                  @"StoragePool Name_1020_R",
                                  nil];
+
+    NSArray *testableCopyStoragePools = [NSArray arrayWithObjects:
+                                     @"StoragePool Name_300_R",
+                                     @"StoragePool Name_900_R",
+                                     @"StoragePool Name_1020_R",
+                                     nil];
     
-    NSString *dummySoragePoolText = [dummySoragePools componentsJoinedByString:@","];
+    NSString *dummyStoragePoolText = [dummyStoragePools componentsJoinedByString:@","];
+    NSString *testableCopyStoragePoolText = [testableCopyStoragePools componentsJoinedByString:@","];
     
     for (int i = 0; i < 200; i++) {
         StoragePool *storagePool = [[StoragePool alloc] init];
@@ -1257,9 +1264,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.highMigPct = 10 * i+1;
         storagePool.lowMigPct = 15 * i+1;
         storagePool.migrationProcesses = 20 * i+1;
-        storagePool.nextStoragePool = [dummySoragePools objectAtIndex:0];
+        storagePool.nextStoragePool = [dummyStoragePools objectAtIndex:0];
         storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i+1];
-        storagePool.access = [self stringWithString:@"Access" andCounter:20 * i];
         storagePool.storagePoolDescription = [self dummyStringWithLength:100];
         storagePool.overflowLocation = [self dummyStringWithLength:100];
         storagePool.cache = [self stringWithString:@"Cache" andCounter:20 * i];
@@ -1272,11 +1278,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.amountMigrated = [[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];
         storagePool.elapsedMigrationTime = 70 * i+1;
         storagePool.reclamationInProgress = [self stringWithString:@"Reclamation In Progess" andCounter:20 * i];
-        storagePool.reclaimStoragePool = [dummySoragePools objectAtIndex:2];
+        storagePool.reclaimStoragePool = [dummyStoragePools objectAtIndex:2];
         storagePool.migrationDelay = 80 * i+1;
         storagePool.migrationContinue = [self stringWithString:@"Migration Continue" andCounter:20 * i];
-        storagePool.cpyStoragePools = dummySoragePoolText;
-        storagePool.activeDataPools = dummySoragePoolText;
+        storagePool.cpyStoragePools = (i == 0) ? testableCopyStoragePoolText : dummyStoragePoolText;
+        storagePool.activeDataPools = dummyStoragePoolText;
         storagePool.continueCopyOnError = [self stringWithString:@"Continue Copy OnError" andCounter:20 * i];
         storagePool.cRCData = [self stringWithString:@"CRC Data" andCounter:20 * i];
         storagePool.reclamationProcesses = 90 * i+1;
@@ -1315,11 +1321,18 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         } else {
             pooltype = @"ACTIVEdata";
         }
+        
+        if(i %2 == 0) {
+            storagePool.access = @"READOnly";
+        } else  if (i % 7 == 0) {
+            storagePool.access = @"UNAVailable";
+        } else {
+            storagePool.access = @"READWrite";
+        }
 
         storagePool.storagePoolDataFormat = dataFormat;
         storagePool.storagePoolType = pooltype;
 
-        
         if (i % 2 == 0) {
             storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieSequential;
             storagePool.storagePoolName = [NSString stringWithFormat:@"%@_S", storagePool.storagePoolName];

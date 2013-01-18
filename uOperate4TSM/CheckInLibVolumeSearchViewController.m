@@ -130,7 +130,7 @@
     // cell has current value?
     if ([Common string:possibleValue.content isEqualToString:comparableValue]) {
         [self setSelectedItem:possibleValue];  
-        if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
+        if ([[self selectedItems] indexOfObject:possibleValue] != NSNotFound) {
             [self selectCell:cell];
         } else {
             [self deselectCell:cell];

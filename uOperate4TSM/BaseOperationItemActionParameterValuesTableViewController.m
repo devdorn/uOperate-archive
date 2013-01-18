@@ -99,7 +99,7 @@
         NSMutableArray *currentValues = self.operationItemActionParameter.parameterValue.operationItemActionParameterValues;
         
         NSUInteger foundIndex = [currentValues indexOfObject:possibleValue];
-        if (foundIndex < currentValues.count) {
+        if (foundIndex != NSNotFound) {
             [[self selectedItems] addObject:possibleValue];
         }
         
@@ -115,7 +115,7 @@
         }
     }
 
-    if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
+    if ([[self selectedItems] indexOfObject:possibleValue] != NSNotFound) {
         [self selectCell:cell];
     } else {
         [self deselectCell:cell];
@@ -127,7 +127,7 @@
     BOOL isRequired = [[self operationItemActionParameter] isRequired];
 
     // uncheck handling
-    if ([[self selectedItems] indexOfObject:paramValue] < [[self selectedItems] count]) {
+    if ([[self selectedItems] indexOfObject:paramValue] != NSNotFound) {
         // is already selected, don't deselect to 0
         if (!(isRequired && [[self selectedItems] count] < 2)) {
             [[self selectedItems] removeObject:paramValue];

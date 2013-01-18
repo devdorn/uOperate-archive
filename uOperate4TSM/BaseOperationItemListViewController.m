@@ -743,7 +743,7 @@
                   forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath{
 
     // uncheck handling
-    if ([[self selectedItems] indexOfObject:currentItem] <= self.selectedItems.count) {
+    if ([[self selectedItems] indexOfObject:currentItem] != NSNotFound) {
         [[self selectedItems] removeObject:currentItem];
         [self deselectCell:[self.tableView cellForRowAtIndexPath:indexPath]];
         [self.tableView deselectRowAtIndexPath:indexPath animated:NO];

@@ -17,6 +17,12 @@
 
 #define kKVOPath @"parameterValues"
 
+@interface OperationItemActionParameter()
+{
+    NSString *_currentUpdateValue;
+}
+@end
+
 @implementation OperationItemActionParameter
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
@@ -291,8 +297,6 @@
     } else {
         // we are manualy typed, let's build a stabil object (don't trust frozen objects)
         result = [[OperationItemActionParameterValue alloc] initWithType:self.type content:frozenValue.content andOperationItemActionParameter:self]; 
-        // we need one aditional setting from parameter. Everything else should be calculated at runtime ;)
-        result.required = self.required;
     }
     return result;
 }
@@ -394,6 +398,23 @@
             [Common string:self.type isEqualToString:kTextParameter]);
 }
 
+- (BOOL)isUpdateMode {
+    return self.isUpdateActionParameterValue && self.operationItems.count == 1;
+}
+
+- (NSString *)currentUpdateValue {
+    if (!_currentUpdateValue) {
+        if (self.updatePropertyName) {
+            _currentUpdateValue = [Common convertToString:[[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName]];
+            if ([self isBooleanListParameter]) {
+                _currentUpdateValue = [self convertStringValueToListEntry:[Common convertToString:_currentUpdateValue]];
+            }
+        }
+    }
+
+    return _currentUpdateValue;
+}
+
 - (NSString *)executionCommandWithString:(NSString *)result andParameter:(OperationItemActionParameter *)parameter{
 
     // first all undefined values for custom controls. 
@@ -409,6 +430,7 @@
         }
     }
 
+    BOOL hasChangedValue = NO;
     // if parameter is static list (we have pre-defined values) , then we have to check if values still valid.
     if (parameter.visiblePossibleValues.count && ![Common string:parameter.type isEqualToString:kDynamicListParameter]) {
         for (OperationItemActionParameterValue *value in parameter.visiblePossibleValues) {
@@ -433,7 +455,6 @@
                     }
                 }
             } else {
-                OperationItemActionParameterValue *valueWithContent;
                 NSString *content;
                 
                 // first find "normal" values with content
@@ -446,8 +467,8 @@
                         return NO;
                     }];
                     
-                    if (foundIdx < parameter.parameterValue.operationItemActionParameterValues.count) {
-                        valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
+                    if (foundIdx != NSNotFound) {
+                        OperationItemActionParameterValue *valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
                         // we should have a string!
                         content = [Common stringWithSpacesQuoted:valueWithContent.content];
                     }    
@@ -455,58 +476,90 @@
                     content = parameter.parameterValue.operationItemActionParameterValue.content;
                 }
                 
-                if (self.isUpdateActionParameterValue && self.operationItems.count == 1) {
-                    id currentValue;
-                    if (self.updatePropertyName) {
-                        currentValue = [[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName];
-                    }
-
-                    if ([self isBooleanListParameter]) {
-                        currentValue = [self convertStringValueToListEntry:[Common convertToString:currentValue]];
-                    }
-
-                    if ([content isEqual:currentValue]) {
+                if (parameter.isUpdateMode) {
+                    if ([Common string:content isEqualToString:self.currentUpdateValue]) {
                         content = nil;
                     }
-
-// TODO: "" for "empty" Values!
-//                    if (content == nil && currentValue != nil) {
-//                        content = @"\"\"";
-//                    }
                 }
 
                 if (content) {
                     result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
+                } 
+            }
+        }
+
+        // if we are in "update mode", check if any value is empty and original not. so we make sure, that we update an empty value (delete)
+        if (parameter.isUpdateMode) {
+            if (parameter.currentUpdateValue) {
+                if (!parameter.parameterValue.operationItemActionParameterValues.count){
+
+                    result = [NSString stringWithFormat:@"%@=%@", parameter.name, @"\"\""];
                 }
             }
         }
     } else {
         // Parameter Values are not pre-defined and so, we don't need to check if they are in the list of possible values
-        NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+        NSMutableArray *parameterValues = [[NSMutableArray alloc] init];
+        
         for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
             NSString *content = value.content;
-            
-            if (self.isUpdateActionParameterValue && self.operationItems.count == 1) {
-                id currentValue = [[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName];
-                if ([content isEqual:currentValue]) {
+            // handle update mode for single not pre-defined values
+            // Check if equal
+            if (parameter.isUpdateMode && ![Common string:parameter.type isEqualToString:kDynamicListParameter]) {
+                if ([Common string:content isEqualToString:parameter.currentUpdateValue]) {
                     content = nil;
                 }
-                
-// TODO: "" for "empty" Values!
-//                    if (content == nil && currentValue != nil) {
-//                        content = @"\"\"";
-//                    }
-
             }
             
             if (content) {
-                [tmpArray addObject:content];
+                [parameterValues addObject:content];
+            }
+        }
+
+        // if we are in "update mode" and have at least one change in a dynamic list
+        // we have to update the whole dynamic values
+        // otherwise we just clear the values, because they are the same - nothing to update
+        // handle updatemode for multible values
+        if (parameter.isUpdateMode) {
+            if (parameter.currentUpdateValue) {
+                if (!parameter.parameterValue.operationItemActionParameterValues.count){
+                    [parameterValues addObject:@"\"\""];
+                } else {
+                    if ([Common string:parameter.type isEqualToString:kDynamicListParameter]) {
+                        NSArray *values = [self.currentUpdateValue componentsSeparatedByString:@","];
+                        
+                        if (values.count) {
+                            // if we have different array sizes > change
+                            if (values.count != parameter.parameterValue.operationItemActionParameterValues.count) {
+                                hasChangedValue = YES;
+                            } else {
+                                // check if value is in the array > no change, if the value is not in the array > change
+                                for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
+                                    NSString *content = value.content;
+                                    if ([values indexOfObject:content] == NSNotFound) {
+                                        hasChangedValue = YES;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            if (!hasChangedValue) {
+                                parameterValues = [[NSMutableArray alloc] init];
+                            }
+                        }
+                    }
+                }
             }
         }
         
-        if ([tmpArray count] > 0) {
-            NSString *values = [tmpArray componentsJoinedByString:@","];
+        if ([parameterValues count] > 0) {
+            NSString *values = [parameterValues componentsJoinedByString:@","];
             result = [NSString stringWithFormat:@"%@=%@", self.name, [Common stringWithSpacesQuoted:values]];
+        } else {
+            // we have a "delete update"
+            if (hasChangedValue) {
+                result = [NSString stringWithFormat:@"%@=%@", self.name, @"\"\""];
+            }
         }
     }
     
