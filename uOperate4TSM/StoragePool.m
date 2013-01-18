@@ -267,11 +267,6 @@
                  @"COPYContinue",
                  @"ACTIVEDATApools",
                  @"SHRED",
-                 @"",
-                 @"",
-                 @"",
-                 @"",
-                 @"",
                  nil]];
     }
     
@@ -279,7 +274,7 @@
     if (([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])
         && currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
         
-        // >> hide primary seq. access fields if dataformat
+        // >> hide primary seq. access fields if dataformat...
         if ([Common string:currentItem.storagePoolDataFormat isEqualToString:NETAPPDumpDataFormatName]
             || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERRADumpDataFormatName]
             || [Common string:currentItem.storagePoolDataFormat isEqualToString:NDMPDumpDataFormatName]
@@ -287,16 +282,60 @@
             
             // visible should be only
             // DESCRIPTION, ACCESS, COLLOCATE, MAXSCRATCH und REUSEDELAY
-            //        // TODO: fill fields!
-            //        [OperationItemActionsReader
-            //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
-            //         except:[NSArray arrayWithObjects:@"",nil]];
+            [OperationItemActionsReader
+             hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+             except:[NSArray arrayWithObjects:
+                     @"DESCription",
+                     @"ACCess",
+                     @"COLlocate",
+                     @"MAXSCRatch",
+                     @"REUSEdelay",
+                     nil]];
 
         } else {
-            //        // TODO: fill fields!
-            //        [OperationItemActionsReader
-            //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
-            //         except:[NSArray arrayWithObjects:@"",nil]];
+            if (([Common string:currentItem.deviceClassName isEqualToString:@"CENTERA"])) {
+                [OperationItemActionsReader
+                 hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+                 except:[NSArray arrayWithObjects:
+                         @"DESCription",
+                         @"ACCess",
+                         @"CRCData",
+                         @"COLlocate",
+                         @"AUTOCopy",
+                         @"COPYContinue",
+                         @"ACTIVEDATApools",
+                         @"DEDUPlicate",
+                         @"IDENTIFYPRocess",
+                         nil]];
+            } else {
+                [OperationItemActionsReader
+                 hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+                 except:[NSArray arrayWithObjects:
+                         @"DESCription",
+                         @"ACCess",
+                         @"MAXSIze",
+                         @"CRCData",
+                         @"NEXTstgpool",
+                         @"HIghmig",
+                         @"LOwmig",
+                         @"REClaim",
+                         @"RECLAIMProcess",
+                         @"RECLAIMSTGpool",
+                         @"COLlocate",
+                         @"MAXSCRatch",
+                         @"REUSEdelay",
+                         @"OVFLOcation",
+                         @"MIGPRocess",
+                         @"MIGDelay",
+                         @"MIGContinue",
+                         @"COPYSTGpools",
+                         @"AUTOCopy",
+                         @"COPYContinue",
+                         @"ACTIVEDATApools",
+                         @"DEDUPlicate",
+                         @"IDENTIFYPRocess",
+                         nil]];
+            }
         }
     }
     
@@ -304,10 +343,25 @@
     if (([Common string:currentItem.storagePoolType isEqualToString:@"COpy"])
         || [Common string:currentItem.storagePoolType isEqualToString:@"ACTIVEdata"]) {
 
-//        // TODO: fill fields!
-//        [OperationItemActionsReader
-//         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
-//         except:[NSArray arrayWithObjects:@"",nil]];
+        [OperationItemActionsReader
+         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+         except:[NSArray arrayWithObjects:
+                 @"DESCription",
+                 @"ACCess",
+                 @"CRCData",
+                 @"REClaim",
+                 @"RECLAIMProcess",
+                 @"OFFSITERECLAIMLimit",
+                 @"COLlocate",
+                 @"MAXSCRatch",
+                 @"REUSEdelay",
+                 @"OVFLOcation",
+                 @"DEDUPlicate",
+                 @"IDENTIFYPRocess",
+                 nil]];
+        if (([Common string:currentItem.deviceClassName isEqualToString:@"FILE"])) {
+            [updateStgPoolAction operationItemActionParameterForName:@"DEDUPlicate"].hidden = YES;
+        }
     }
     
     
