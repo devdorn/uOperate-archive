@@ -79,12 +79,12 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public DateTime LastUpdate { get; set; }
         public string ReclaimStoragePool { get; set; }
         public int MigrationDelay { get; set; }
-        public string MigrationContinue { get; set; }
+        public bool MigrationContinue { get; set; }
         public string StoragePoolDataFormat { get; set; }
         public string CopyStoragePools { get; set; }
         public string ActiveDataPools { get; set; }
-        public string ContinueCopyOnError { get; set; }
-        public string CRCData { get; set; }
+        public bool ContinueCopyOnError { get; set; }
+        public bool CRCData { get; set; }
         public byte ReclamationProcesses { get; set; }
         public string OffsiteReclamationLimit { get; set; }
         public string ReclamationType { get; set; }
