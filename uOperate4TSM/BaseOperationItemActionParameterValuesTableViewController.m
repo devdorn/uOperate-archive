@@ -246,13 +246,13 @@
     }
     
     UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
-    [self selectCell:cell];
-    [[self selectedItems] addObject:paramValue];
     if (maximumSelectionCount == 1) {
+        [self selectCell:cell];
+        [[self selectedItems] addObject:paramValue];
         [[[self operationItemActionParameter] parameterValue] setOperationItemActionParameterValue:paramValue];
     }
     
-    if (self.selectedItems.count > maximumSelectionCount) {
+    if (self.selectedItems.count >= maximumSelectionCount) {
         if (maximumSelectionCount == 1) {
             // deselect the other cell and select this one
             [self selectCellAtIndexPath:indexPath];
@@ -261,6 +261,8 @@
     }
     
     if (maximumSelectionCount > 1) {
+        [self selectCell:cell];
+        [[self selectedItems] addObject:paramValue];
         [[[[self operationItemActionParameter] parameterValue] operationItemActionParameterValues] addObject:paramValue];
     }
 }
