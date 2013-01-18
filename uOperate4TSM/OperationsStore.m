@@ -1360,7 +1360,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.storagePoolDataFormat = dataFormat;
         storagePool.storagePoolType = pooltype;
 
-        if (i % 2 == 0) {
+        if (i % 5 == 0) {
             storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieSequential;
             storagePool.storagePoolName = [NSString stringWithFormat:@"%@_S", storagePool.storagePoolName];
         } else {
@@ -1370,14 +1370,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         
         storagePool.deviceClassName = [self stringWithString:@"Device Class Name" andCounter:20 * i];
         
-        if (i % 4 == 0) {
+        if (i % 9 == 0) {
+            storagePool.deviceClassName = @"CENTERA";
+        } else {
             storagePool.deviceClassName = @"FILE";
         }
-        
-        if (i % 5 == 0) {
-            storagePool.deviceClassName = @"CENTERA";
-        }
-
 
         storagePool.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:120 *i];
         storagePool.lastUpdate = [NSDate date];

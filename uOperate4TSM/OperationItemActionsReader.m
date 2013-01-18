@@ -151,6 +151,14 @@
     }
 }
 
++ (void)hideOperationItemActionsParameterValues:(NSArray *)values
+                    fromOperationItemActionParameter:(OperationItemActionParameter *)parameter {
+    for (NSString *parameterValue in values) {
+        [parameter operationItemActionValueWithContent:@"VOLumesonly" isVisible:NO];    
+    }
+}
+
+
 + (BOOL)isParameterName:(NSString *)name inArray:(NSArray *)array {
     NSUInteger foundIdx = [array indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
         if ([Common string:obj isEqualToString:name]) {

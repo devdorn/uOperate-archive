@@ -38,9 +38,9 @@
                         <key>Name</key>
                         <string>MAXPRocess</string>
                         <key>Information</key>
-                        <string>0-9999</string>
+                        <string>1-999</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^[0-9]{1,4}$]]></string>
+                        <string><![CDATA[^[1-9][0-9]{0,2}$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
