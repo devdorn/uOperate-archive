@@ -140,9 +140,9 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    // TODO: delete dummy code!!
-    // DUMMY!!!!
-    return result;
+//    // TODO: delete dummy code!!
+//    // DUMMY!!!!
+//    return result;
 
     NSString *backupName = @"BAckup STGpool";
     NSString *copyActiveDataName = @"COPY ACTIVEdata";
@@ -216,6 +216,7 @@
          [OperationItemActionsReader hideOperationItemActions:result withValues:
           [NSArray arrayWithObjects:
            backupName,
+           copyActiveDataName,
            migrateName,
            reclaimName,
            restoreName,
@@ -293,12 +294,17 @@
     // hide parameter values
 
     // for seqeuntial StgPools
-    if (currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+    if (!currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+        // Backup
+        OperationItemAction *backupStgPoolAction = [OperationItemActionsReader operationItemActionForName:backupName
+                                                                                                  inArray:result];
+        [OperationItemActionsReader hideOperationItemActionsParameterValues:[NSArray arrayWithObject:@"VOLumesonly"] fromOperationItemActionParameter:[backupStgPoolAction operationItemActionParameterForName:@"Preview"]];
+        
+        // copy
         OperationItemAction *copyActiveDataStgPoolAction = [OperationItemActionsReader operationItemActionForName:copyActiveDataName inArray:result];
         
         // Parameter "Preview" no VOLumesonly
-        OperationItemActionParameter *param = [copyActiveDataStgPoolAction operationItemActionParameterForName:@"Preview"];
-            [param operationItemActionValueWithContent:@"VOLumesonly" isVisible:NO];
+        [OperationItemActionsReader hideOperationItemActionsParameterValues:[NSArray arrayWithObject:@"VOLumesonly"] fromOperationItemActionParameter:[copyActiveDataStgPoolAction operationItemActionParameterForName:@"Preview"]];
     }
     
     

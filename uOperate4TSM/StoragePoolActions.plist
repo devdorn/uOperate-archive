@@ -22,6 +22,8 @@
                         <string>StoragePoolList</string>
                         <key>Name</key>
                         <string>copy_pool_name</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                         <key>Required</key>
                         <true />
                     </dict>
@@ -38,9 +40,9 @@
                         <key>Name</key>
                         <string>MAXPRocess</string>
                         <key>Information</key>
-                        <string>0-9999</string>
+                        <string>1-999</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^[0-9]{1,4}$]]></string>
+                        <string><![CDATA[^[1-9][0-9]{0,2}$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -98,6 +100,8 @@
                         <string>DynamicListParameter</string>
                         <key>DataSourceKey</key>
                         <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                         <key>Name</key>
                         <string>active-data_pool_name</string>
                         <key>Required</key>
@@ -310,6 +314,8 @@
                         <string>StoragePoolList</string>
                         <key>Name</key>
                         <string>copy_pool_name</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                         <key>Required</key>
                         <true />
                     </dict>
@@ -320,6 +326,8 @@
                         <string>StoragePoolList</string>
                         <key>Name</key>
                         <string>active-data_pool_name</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -343,6 +351,8 @@
                         <string>StoragePoolList</string>
                         <key>Name</key>
                         <string>new_pool_name</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                         <key>Required</key>
                         <true />
                     </dict>
@@ -645,8 +655,8 @@
                 <dict>
                     <key>Name</key>
                     <string>AUTOCopy</string>
-<!--                    <key>UpdatePropertyName</key>
-                    <string>autoCopy</string> -->
+                    <key>UpdatePropertyName</key>
+                    <string>autoCopy</string>
                     <key>VersionRange</key>
                     <array>
                         <string>6.2</string>
@@ -703,8 +713,8 @@
                 <dict>
                     <key>Name</key>
                     <string>DEDUPlicate</string>
-<!--                    <key>UpdatePropertyName</key>
-                    <string>deduplicate</string> -->
+                    <key>UpdatePropertyName</key>
+                    <string>deDuplicateData</string>
                     <key>VersionRange</key>
                     <array>
                         <string>6.1</string>
@@ -738,8 +748,8 @@
                     <string>NumericParameter</string>
                     <key>Name</key>
                     <string>IDENTIFYPRocess</string>
-<!--                    <key>UpdatePropertyName</key>
-                    <string>identifyProcess</string> -->
+                    <key>UpdatePropertyName</key>
+                    <string>identifyProcess</string>
                     <key>VersionRange</key>
                     <array>
                         <string>6.1</string>

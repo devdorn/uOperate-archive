@@ -59,6 +59,7 @@
                       // only Pooltype == COpy
                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
                 }
+                
                 if ([Common string:parameter.name isEqualToString:@"active-data_pool_name"]) {
                     // only Pooltype == ACTIVEdata
                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"activedata"] mutableCopy];
@@ -72,6 +73,16 @@
                 if ([Common string:parameter.name isEqualToString:@"NEXTstgpool"]) {
                     // only Pooltype == primary
                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"primary"] mutableCopy];
+                }
+                
+                if ([Common string:parameter.name isEqualToString:@"new_pool_name"]) {
+                    // TODO: filter definition > herbert
+                    filteredData = data;
+                }
+                
+                // additional filter
+                if ([Common string:self.currentOperationItemAction.name isEqualToString:@"RESTORE STGpool"]) {
+                    filteredData = [[Common filterArray:filteredData withKey:@"storagePoolDataFormat" hasValue:((StoragePool *)[self.selectedItems objectAtIndex:0]).storagePoolDataFormat] mutableCopy];
                 }
             }
 
