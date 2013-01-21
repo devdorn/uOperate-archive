@@ -79,6 +79,37 @@
             copyContinueParam.hidden = YES;
             copyContinueParam.parameterValue.operationItemActionParameterValue = nil;
         }
+        
+        //
+        // COPYSTGpools  + ACTIVEDATApools <= 3
+        //
+        OperationItemActionParameter *activeDataPoolParam =  [operationItemAction operationItemActionParameterForName:@"ACTIVEDATApools"];
+        
+        // init validation
+        if (!parameter) {
+            if (((copyPoolParam.parameterValue.operationItemActionParameterValues.count
+                  + activeDataPoolParam.parameterValue.operationItemActionParameterValues.count) > 3)) {
+                result = NO;
+            }
+        }
+        
+        if ([Common string:parameter.name isEqualToString:copyPoolParam.name]) {
+            if (((parameter.parameterValue.operationItemActionParameterValues.count
+                  + activeDataPoolParam.parameterValue.operationItemActionParameterValues.count) > 3)) {
+                parameter.validParameterValue = NO;
+//                result = NO;
+            } else {
+                parameter.validParameterValue = YES;
+            }
+        } else if ([Common string:parameter.name isEqualToString:activeDataPoolParam.name]) {
+            if (((parameter.parameterValue.operationItemActionParameterValues.count
+                  + copyPoolParam.parameterValue.operationItemActionParameterValues.count) > 3)) {
+                parameter.validParameterValue = NO;
+//                result = NO;
+            } else {
+                parameter.validParameterValue = YES;
+            }
+        }
     }
     
     return result;
@@ -94,27 +125,24 @@
             id filteredData;
             if (!error) {
                 // Filter data depending on current action and parameter (case insensitive ;))
-                if ([Common string:parameter.name isEqualToString:@"copy_pool_name"]) {
-                      // only Pooltype == COpy
-                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
-                }
                 
-                if ([Common string:parameter.name isEqualToString:@"active-data_pool_name"]) {
+                if ([Common string:parameter.name isEqualToString:@"active-data_pool_name"]
+                    ||
+                    [Common string:parameter.name isEqualToString:@"ACTIVEDATApools"]) {
                     // only Pooltype == ACTIVEdata
                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"activedata"] mutableCopy];
                 }
 
-                if ([Common string:parameter.name isEqualToString:@"COPYSTGpools"]) {
-                    // only Pooltype == copy + Mehrfachauswahl!
+                if ([Common string:parameter.name isEqualToString:@"copy_pool_name"]
+                    ||
+                    [Common string:parameter.name isEqualToString:@"COPYSTGpools"]) {
+                    // only Pooltype == copy
                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
                 }
                 
-                if ([Common string:parameter.name isEqualToString:@"NEXTstgpool"]) {
-                    // only Pooltype == primary
-                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"primary"] mutableCopy];
-                }
-                
-                if ([Common string:parameter.name isEqualToString:@"new_pool_name"]) {
+                if ([Common string:parameter.name isEqualToString:@"NEXTstgpool"]
+                    ||
+                    [Common string:parameter.name isEqualToString:@"new_pool_name"]) {
                     // only Pooltype == primary
                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"primary"] mutableCopy];
                 }

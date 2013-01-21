@@ -74,6 +74,8 @@
     // let the responsable Controller (hopefully the guy we got the OperationItemAction in the first place) handle
     // connected parameter checks and let him disable parameters if necessary
     [self validateParametersWithChangedParameter:nil];
+    [_executeButton setEnabled:self.operationItemAction.isValidForExecution];
+    
     // deletes nil values and set invalid values to nil
     [self.operationItemAction cleanValuesForParameters];
 
@@ -127,14 +129,6 @@
             
        isValid = [self.delegate operationItemActionParametersViewController:self evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]
          withChangedParameter:parameter];
-         
-       isValid &= self.operationItemAction.executionCommand.length > 0;
-    }
-    
-    if (isValid) {
-        [_executeButton setEnabled:YES];
-    } else {
-        [_executeButton setEnabled:NO];
     }
 }
 
@@ -143,6 +137,7 @@
     
     [self validateParametersWithChangedParameter:parameter];
     [[self tableView] reloadData];
+    [_executeButton setEnabled:self.operationItemAction.isValidForExecution];
 }
 
 - (void)needsDataForOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter

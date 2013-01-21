@@ -24,6 +24,7 @@
 @property (nonatomic, copy) NSString *executionCommand;
 @property (nonatomic, copy) NSString *customPopUpController;
 @property (nonatomic, getter = isUpdateAction) BOOL updateAction;
+@property (nonatomic, getter = isValidForExecution, readonly) BOOL validForExecution;
 
 + (NSMutableArray *)actionTitlesForSelectedItem:(NSArray *)selectedItems andPossibleActions:(NSArray *)actions andCapabilityList:(NSArray *)capabilities;
 

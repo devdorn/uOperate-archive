@@ -1228,66 +1228,98 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
+- (void)fillStoragePool:(StoragePool *)storagePool withDummyDataCounter:(int)i{
+    storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
+    storagePool.spaceTriggerUtil = [[NSDecimalNumber alloc] initWithDouble:20 * i];
+    storagePool.pctUtil = [[NSDecimalNumber alloc] initWithDouble:5.5 * i +1];
+    storagePool.pctMigr = [[NSDecimalNumber alloc] initWithDouble:6.5 * i +1];
+    storagePool.pctLogical = [[NSDecimalNumber alloc] initWithDouble:7.5 * i +1];
+    storagePool.highMigPct = 10 * i+1;
+    storagePool.lowMigPct = NSNotFound; //15 * i+1;
+    storagePool.migrationProcesses = 20 * i+1;
+    storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i+1];
+    storagePool.storagePoolDescription = [self dummyStringWithLength:100];
+    storagePool.overflowLocation = [self dummyStringWithLength:100];
+    storagePool.cache = [self stringWithString:@"Cache" andCounter:20 * i];
+    storagePool.collocate = [self stringWithString:@"Collate" andCounter:20 * i];
+    storagePool.reclamationThreshold = 30 * i+1;
+    storagePool.maximumScratchVolumesAllowed = 40 * i+1;
+    storagePool.numberOfScratchColumesUsed = 50 * i+1;
+    storagePool.delayPeriodForVolumeReuse = 60 * i+1;
+    storagePool.migrationInProgess = [self stringWithString:@"Migration In Progess" andCounter:20 * i];
+    storagePool.amountMigrated = NSDecimalNumber.maximumDecimalNumber; //[[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];
+    storagePool.elapsedMigrationTime = 70 * i+1;
+    storagePool.reclamationInProgress = [self stringWithString:@"Reclamation In Progess" andCounter:20 * i];
+    storagePool.migrationDelay = 80 * i+1;
+    storagePool.migrationContinue = (i % 2);
+    storagePool.continueCopyOnError = (i % 2);
+    storagePool.cRCData = (i % 2);
+    storagePool.reclamationProcesses = 90 * i+1;
+    storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Reclamation Limit" andCounter:20 * i];
+    storagePool.reclamationType = [self stringWithString:@"Reclamation Type" andCounter:20 * i];
+    storagePool.shredCount = 100 * i+1;
+}
+
+- (StoragePool *)storagePoolWithName:(NSString *)name pooltype:(NSString *)pooltype dataFormat:(NSString *)dataFormat
+                     deviceClassName:(NSString *)deviceClassName andDeviclassAccessStrategy:(DeviceClassAccessStrategie)deviceClassAccessStrategy {
+    
+    StoragePool *storagePool = [[StoragePool alloc] init];
+    storagePool.storagePoolName = name;
+    storagePool.storagePoolType = pooltype;
+    storagePool.storagePoolDataFormat = dataFormat;
+    storagePool.deviceClassName = deviceClassName;
+    storagePool.deviceClassAccessStrategie = deviceClassAccessStrategy;
+    
+    return storagePool;
+}
+
 
 - (NSMutableArray *)dummyStoragePoolsForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     
-    NSArray *dummyStoragePools = [NSArray arrayWithObjects:
-                                 @"StoragePool_0_S",
-                                 @"StoragePool_20_R",
-                                 @"StoragePool_40_S",
-                                 @"StoragePool_300_R",
-                                 @"StoragePool_900_R",
-                                 @"StoragePool_1020_R",
-                                 nil];
+    // Testable STGPool
+    NSMutableArray *primaryStoragePools = [[NSMutableArray alloc] init];
+    NSMutableArray *copyStoragePools = [[NSMutableArray alloc] init];
+    NSMutableArray *activeDataStoragePools = [[NSMutableArray alloc] init];
+    
+    StoragePool *primaryStgPool = [self storagePoolWithName:@"A_P_StoragePool_T1_S_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
 
-    NSArray *testableCopyStoragePools = [NSArray arrayWithObjects:
-                                     @"StoragePool_300_R",
-                                     @"StoragePool_900_R",
-                                     @"StoragePool_1020_R",
-                                     nil];
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
     
-    NSString *dummyStoragePoolText = [dummyStoragePools componentsJoinedByString:@","];
-    NSString *testableCopyStoragePoolText = [testableCopyStoragePools componentsJoinedByString:@","];
+    primaryStgPool = [self storagePoolWithName:@"A_P_StoragePool_T2_R_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
     
+    
+    StoragePool *copyStgPool = [self storagePoolWithName:@"A_C_StoragePool_T3_S_NATive" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    StoragePool *activeDataStgPool = [self storagePoolWithName:@"A_AD_StoragePool_T4_S_NATive" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+
+    //
+    // Random dummy STGPools
+    //
     for (int i = 0; i < 200; i++) {
         StoragePool *storagePool = [[StoragePool alloc] init];
         
         // list
         storagePool.storagePoolName = [self stringWithString:@"StoragePool" andCounter:20 * i];
-        storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
-        storagePool.spaceTriggerUtil = [[NSDecimalNumber alloc] initWithDouble:20 * i];
-        storagePool.pctUtil = [[NSDecimalNumber alloc] initWithDouble:5.5 * i +1];
-        storagePool.pctMigr = [[NSDecimalNumber alloc] initWithDouble:6.5 * i +1];
-        storagePool.pctLogical = [[NSDecimalNumber alloc] initWithDouble:7.5 * i +1];
-        storagePool.highMigPct = 10 * i+1;
-        storagePool.lowMigPct = NSNotFound; //15 * i+1;
-        storagePool.migrationProcesses = 20 * i+1;
-        storagePool.nextStoragePool = [dummyStoragePools objectAtIndex:0];
-        storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i+1];
-        storagePool.storagePoolDescription = [self dummyStringWithLength:100];
-        storagePool.overflowLocation = [self dummyStringWithLength:100];
-        storagePool.cache = [self stringWithString:@"Cache" andCounter:20 * i];
-        storagePool.collocate = [self stringWithString:@"Collate" andCounter:20 * i];
-        storagePool.reclamationThreshold = 30 * i+1;
-        storagePool.maximumScratchVolumesAllowed = 40 * i+1;
-        storagePool.numberOfScratchColumesUsed = 50 * i+1;
-        storagePool.delayPeriodForVolumeReuse = 60 * i+1;
-        storagePool.migrationInProgess = [self stringWithString:@"Migration In Progess" andCounter:20 * i];
-        storagePool.amountMigrated = NSDecimalNumber.maximumDecimalNumber; //[[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];
-        storagePool.elapsedMigrationTime = 70 * i+1;
-        storagePool.reclamationInProgress = [self stringWithString:@"Reclamation In Progess" andCounter:20 * i];
-        storagePool.reclaimStoragePool = [dummyStoragePools objectAtIndex:2];
-        storagePool.migrationDelay = 80 * i+1;
-        storagePool.migrationContinue = (i % 2);
-        storagePool.cpyStoragePools = (i == 0) ? testableCopyStoragePoolText : dummyStoragePoolText;
-        storagePool.activeDataPools = dummyStoragePoolText;
-        storagePool.continueCopyOnError = (i % 2);
-        storagePool.cRCData = (i % 2);
-        storagePool.reclamationProcesses = 90 * i+1;
-        storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Reclamation Limit" andCounter:20 * i];
-        storagePool.reclamationType = [self stringWithString:@"Reclamation Type" andCounter:20 * i];
-        storagePool.shredCount = 100 * i+1;
+        [self fillStoragePool:storagePool withDummyDataCounter:i];
+
+//        storagePool.nextStoragePool = [dummyStoragePools objectAtIndex:0];
+//        storagePool.reclaimStoragePool = [dummyStoragePools objectAtIndex:2];
+        storagePool.cpyStoragePools = [copyStoragePools componentsJoinedByString:@","];
+        storagePool.activeDataPools = [activeDataStoragePools componentsJoinedByString:@","];
+
 
         // TBD:
 /*

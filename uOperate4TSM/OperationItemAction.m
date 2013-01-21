@@ -100,6 +100,19 @@
     return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [parameterCommandsArray componentsJoinedByString:@" "]];
 }
 
+- (BOOL)isValidForExecution {
+    BOOL isValid = YES;
+    for (OperationItemActionParameterGroup *group in self.parameterGroups) {
+        for (OperationItemActionParameter *param in group.parameters) {
+            isValid &= param.validParameterValue;
+        }
+    }
+    
+    isValid &= self.executionCommand.length > 0;
+    
+    return isValid;
+}
+
 - (BOOL)isParameterless {
     return ((![self visibleParameterGroups]) 
             || ([[self visibleParameterGroups] count] == 0));

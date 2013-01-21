@@ -374,6 +374,9 @@
 - (void)cleanValues {
     if (!self.hasValidParameterValue) {
         self.parameterValue.operationItemActionParameterValue = nil;
+        if (!self.isRequired) {
+            self.validParameterValue = YES;
+        }
     }
 
     if (!self.parameterValue.operationItemActionParameterValue) {
