@@ -228,14 +228,6 @@
     textFieldAppearance.borderStyle = UITextBorderStyleLine;
     
     //
-    // TextView
-    //
-    UITextView *textViewAppearance = [UITextView appearance];
-    // for whatver reason: System chrashes if we set the backgroundColor!
-    //    textViewAppearance.backgroundColor = [theme textFieldBackgroundColor];
-    textViewAppearance.textColor = [theme textFieldTextColor];
-    
-    //
     // Switch
     //
     UISwitch *switchAppearance = [UISwitch appearance];

@@ -23,6 +23,7 @@
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, copy) NSString *executionCommand;
 @property (nonatomic, copy) NSString *customPopUpController;
+@property (nonatomic, copy) NSString *subOperationItemsController;
 @property (nonatomic, getter = isUpdateAction) BOOL updateAction;
 @property (nonatomic, getter = isValidForExecution, readonly) BOOL validForExecution;
 

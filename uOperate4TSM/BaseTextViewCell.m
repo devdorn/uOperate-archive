@@ -116,6 +116,7 @@
 - (void)initialize {
     self.textView.delegate = self;
     self.textView.backgroundColor = [[UTThemeManager sharedTheme] textFieldBackgroundColor];
+    self.textView.textColor = [[UTThemeManager sharedTheme] textFieldTextColor];
     
     // we need to know when taped outside
     [[NSNotificationCenter defaultCenter] addObserver:self

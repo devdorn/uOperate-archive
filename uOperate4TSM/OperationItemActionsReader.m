@@ -227,7 +227,8 @@
             action.updateAction = [[actionDict objectForKey:@"UpdateAction"] boolValue];
         }
         
-        action.customPopUpController = [actionDict objectForKey:@"customPopUpController"];
+        action.customPopUpController = [actionDict objectForKey:@"CustomPopUpController"];
+        action.subOperationItemsController = [actionDict objectForKey:@"SubOperationItemsController"];
         
         action.parameterGroups = [self operationItemActionParameterGroupsFromPlistArray:[actionDict objectForKey:@"ParameterGroups"] andOperationItemAction:action];
         

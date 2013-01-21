@@ -422,7 +422,7 @@
 		<string>Library Volumes</string>
 		<key>Title</key>
 		<string>library volumes</string>
-        <key>customPopUpController</key>
+        <key>CustomPopUpController</key>
         <string>LibraryVolumeListViewController</string>
     </dict>
 </array>

@@ -65,6 +65,7 @@
         [copy setHidden:self.hidden];
         [copy setNeedOperationItem:self.needOperationItem];
         [copy setCustomPopUpController:self.customPopUpController];
+        [copy setSubOperationItemsController:self.subOperationItemsController];
         [copy setUpdateAction:self.updateAction];
         
 //        XLog(@"copy : %@", [copy title]);  
