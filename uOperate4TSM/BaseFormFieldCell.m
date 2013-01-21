@@ -21,12 +21,16 @@
 }
 
 - (void)tapOut:(NSNotification *)notification {
+    if (!self.textField.isEditing) {
+        return;
+    }
+    
     UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
     CGPoint point = [gestureRecognizer locationInView:self.textField];
     
     if (!CGRectContainsPoint([self.textField frame], point)) {
-        if (self.textField.isEditing) {
-            [self textFieldShouldReturn:self.textField];            
+        if ([self textFieldShouldReturn:self.textField]) {
+            [self.textField endEditing:YES];
         }
     }
 }

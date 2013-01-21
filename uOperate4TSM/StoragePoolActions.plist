@@ -407,6 +407,8 @@
                     <string>DESCription</string>
                     <key>UpdatePropertyName</key>
                     <string>storagePoolDescription</string>
+                    <key>Information</key>
+                    <string>max. 255 characters</string>
                     <key>ValidationExpression</key>
                     <string><![CDATA[^.{0,255}$]]></string>
                 </dict>
@@ -596,6 +598,8 @@
                     <string>OVFLOcation</string>
                     <key>UpdatePropertyName</key>
                     <string>overflowLocation</string>
+                    <key>Information</key>
+                    <string>max. 255 characters</string>
                     <key>ValidationExpression</key>
                     <string><![CDATA[^.{0,255}$]]></string>
                 </dict>

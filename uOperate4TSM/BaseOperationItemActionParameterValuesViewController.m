@@ -152,7 +152,9 @@
 }
 
 - (void)done:(id)sender {
-    [self endDialog];
+    if (self.operationItemActionParameter.hasValidParameterValue) {
+        [self endDialog];    
+    }
 }
 
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate 
