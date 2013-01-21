@@ -115,8 +115,8 @@
                 }
                 
                 if ([Common string:parameter.name isEqualToString:@"new_pool_name"]) {
-                    // TODO: filter definition > herbert
-                    filteredData = data;
+                    // only Pooltype == primary
+                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"primary"] mutableCopy];
                 }
                 
                 // additional filter

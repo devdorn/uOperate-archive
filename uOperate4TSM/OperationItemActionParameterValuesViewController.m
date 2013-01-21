@@ -449,7 +449,7 @@
 
         // if we don't have any restrictions, we can select all items
         NSInteger count = self.operationItemActionParameter.maxDynamicListValueSelection;
-        if (count == 0) {
+        if (count == -1) {
             count = self.operationItemActionParameter.visiblePossibleValues.count;
         }
         

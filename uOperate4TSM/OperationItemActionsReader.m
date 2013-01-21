@@ -351,7 +351,12 @@
         parameter.updatePropertyName = [actionParamDict objectForKey:@"UpdatePropertyName"];
     }
     
-    parameter.maxDynamicListValueSelection = [[actionParamDict objectForKey:@"MaximumSelectionCount"] intValue];
+    if ([actionParamDict objectForKey:@"MaximumSelectionCount"]) {
+        parameter.maxDynamicListValueSelection = [[actionParamDict objectForKey:@"MaximumSelectionCount"] intValue];
+    } else {
+        parameter.maxDynamicListValueSelection = -1;
+    }
+    
     
     return parameter;
 }
