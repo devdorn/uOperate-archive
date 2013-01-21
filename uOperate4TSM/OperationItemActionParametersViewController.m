@@ -129,6 +129,8 @@
             
        isValid = [self.delegate operationItemActionParametersViewController:self evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]
          withChangedParameter:parameter];
+
+       _executeButton.enabled = self.operationItemAction.isValidForExecution && isValid;
     }
 }
 
@@ -137,7 +139,6 @@
     
     [self validateParametersWithChangedParameter:parameter];
     [[self tableView] reloadData];
-    [_executeButton setEnabled:self.operationItemAction.isValidForExecution];
 }
 
 - (void)needsDataForOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter

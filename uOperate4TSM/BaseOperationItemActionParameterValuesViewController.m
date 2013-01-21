@@ -139,8 +139,6 @@
 }
 
 - (void)endDialog {
-    [self.operationItemActionParameter cleanValues];
-
     [[self view] endEditing:YES];
     [[self navigationController] popViewControllerAnimated:YES];
 }
@@ -148,6 +146,7 @@
 - (void)cancel:(id)sender {
     // get Backup
     self.operationItemActionParameter.parameterValue = _previousParameterValue;
+    self.operationItemActionParameter.validParameterValue = YES;
     [self endDialog];
 }
 

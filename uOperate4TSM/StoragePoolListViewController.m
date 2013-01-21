@@ -33,7 +33,7 @@
     
     BOOL result = YES;
     
-    // ### BAckup STGpool mandatory check ###
+    // ### BAckup STGpool mandatory validation check ###
     if ([Common string:operationItemAction.name isEqualToString:@"BAckup STGpool"]) {
         OperationItemActionParameter *parameterToValidate =  [operationItemAction operationItemActionParameterForName:@"copy_pool_name"];
         if (parameterToValidate) {
@@ -81,35 +81,30 @@
         }
         
         //
-        // COPYSTGpools  + ACTIVEDATApools <= 3
+        // COPYSTGpools  + ACTIVEDATApools <= 3 Validation
         //
         OperationItemActionParameter *activeDataPoolParam =  [operationItemAction operationItemActionParameterForName:@"ACTIVEDATApools"];
+        NSInteger maxCount = 3;
         
         // init validation
         if (!parameter) {
-            if (((copyPoolParam.parameterValue.operationItemActionParameterValues.count
-                  + activeDataPoolParam.parameterValue.operationItemActionParameterValues.count) > 3)) {
-                result = NO;
+            result = ((copyPoolParam.parameterValue.operationItemActionParameterValues.count
+                      + activeDataPoolParam.parameterValue.operationItemActionParameterValues.count) <= maxCount);
+        } else {
+            NSInteger parameterValueCount = parameter.parameterValue.operationItemActionParameterValues.count;
+            NSInteger compareParameterValueCount = 0;
+            
+            if ([Common string:parameter.name isEqualToString:copyPoolParam.name]) {
+                compareParameterValueCount = activeDataPoolParam.parameterValue.operationItemActionParameterValues.count;
+            } else if ([Common string:parameter.name isEqualToString:activeDataPoolParam.name]) {
+                compareParameterValueCount =  copyPoolParam.parameterValue.operationItemActionParameterValues.count;
             }
+            parameter.validParameterValue = ((parameterValueCount + compareParameterValueCount) <= maxCount);
         }
-        
-        if ([Common string:parameter.name isEqualToString:copyPoolParam.name]) {
-            if (((parameter.parameterValue.operationItemActionParameterValues.count
-                  + activeDataPoolParam.parameterValue.operationItemActionParameterValues.count) > 3)) {
-                parameter.validParameterValue = NO;
-//                result = NO;
-            } else {
-                parameter.validParameterValue = YES;
-            }
-        } else if ([Common string:parameter.name isEqualToString:activeDataPoolParam.name]) {
-            if (((parameter.parameterValue.operationItemActionParameterValues.count
-                  + copyPoolParam.parameterValue.operationItemActionParameterValues.count) > 3)) {
-                parameter.validParameterValue = NO;
-//                result = NO;
-            } else {
-                parameter.validParameterValue = YES;
-            }
-        }
+    }
+    
+    if (parameter) {
+        result &= parameter.hasValidParameterValue;
     }
     
     return result;
