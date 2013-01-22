@@ -1282,25 +1282,25 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     NSMutableArray *copyStoragePools = [[NSMutableArray alloc] init];
     NSMutableArray *activeDataStoragePools = [[NSMutableArray alloc] init];
     
-    StoragePool *primaryStgPool = [self storagePoolWithName:@"A_P_StoragePool_T1_S_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    StoragePool *primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
 
     [primaryStoragePools addObject:primaryStgPool];
     [result addObject:primaryStgPool];
     
-    primaryStgPool = [self storagePoolWithName:@"A_P_StoragePool_T2_R_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
 
     [primaryStoragePools addObject:primaryStgPool];
     [result addObject:primaryStgPool];
     
     
-    StoragePool *copyStgPool = [self storagePoolWithName:@"A_C_StoragePool_T3_S_NATive" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    StoragePool *copyStgPool = [self storagePoolWithName:@"Test_C_S_NATive" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
     [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
     [copyStoragePools addObject:copyStgPool];
     [result addObject:copyStgPool];
     
-    StoragePool *activeDataStgPool = [self storagePoolWithName:@"A_AD_StoragePool_T4_S_NATive" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    StoragePool *activeDataStgPool = [self storagePoolWithName:@"Test_AD_S_NATive" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
     [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
     [activeDataStoragePools addObject:activeDataStgPool];
     [result addObject:activeDataStgPool];
@@ -1315,11 +1315,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         storagePool.storagePoolName = [self stringWithString:@"StoragePool" andCounter:20 * i];
         [self fillStoragePool:storagePool withDummyDataCounter:i];
 
-//        storagePool.nextStoragePool = [dummyStoragePools objectAtIndex:0];
-//        storagePool.reclaimStoragePool = [dummyStoragePools objectAtIndex:2];
-        storagePool.cpyStoragePools = [copyStoragePools componentsJoinedByString:@","];
-        storagePool.activeDataPools = [activeDataStoragePools componentsJoinedByString:@","];
-
+//        storagePool.nextStoragePool =
+//        storagePool.reclaimStoragePool =
+//        storagePool.cpyStoragePools =
+//        storagePool.activeDataPools =
 
         // TBD:
 /*

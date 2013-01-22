@@ -65,7 +65,7 @@
             [scenario addStepsFromArray:actionSteps];
             
             // close action sheet
-            [scenario addStepsFromArray:[KIFTestStep stepsToCloseActionSheet]];
+            [scenario addStepsFromArray:[KIFTestStep stepsToClosePopOver]];
             
             // de-select item
             [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];

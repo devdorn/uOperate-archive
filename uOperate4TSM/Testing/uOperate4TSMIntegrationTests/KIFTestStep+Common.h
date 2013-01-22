@@ -16,7 +16,7 @@
 + (NSArray *)stepsToEnsureOperationalPanel;
 + (NSArray *)stepsToTapDoneOnKeyboard;
 + (NSArray *)stepsToOpenActionSheet;
-+ (NSArray *)stepsToCloseActionSheet;
++ (NSArray *)stepsToClosePopOver;
 + (NSArray *)stepsToOpenActionPropertiesForAction:(NSString *)actionName;
 + (NSArray *)stepsToEnsureListForOperationItemMenue:(NSString *)menueName withServer:(NSString *)serverId;
 

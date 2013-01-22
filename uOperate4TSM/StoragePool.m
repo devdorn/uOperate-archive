@@ -25,30 +25,30 @@
 }
 
 - (NSArray *)labelValueListFromObject {
-    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Name" andValue:self.storagePoolName],
-                              [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Type" andValue:self.storagePoolType],
-                              [[KeyLabelValue alloc]initWithLabel:@"Device Class Name" andValue:self.deviceClassName],
-                              [[KeyLabelValue alloc]initWithLabel:@"Estimated Capacity" andValue:self.estimatedCapacity],
-                              [[KeyLabelValue alloc]initWithLabel:@"Space Trigger Util" andValue:self.spaceTriggerUtil],
-                              [[KeyLabelValue alloc]initWithLabel:@"Pct Util" andValue:self.pctUtil],
-                              [[KeyLabelValue alloc]initWithLabel:@"Pct Logical" andValue:self.pctLogical],
-                              [[KeyLabelValue alloc]initWithLabel:@"Access" andValue:self.access],
-                              [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.storagePoolDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Migration in Progress?" andValue:self.migrationInProgess],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
-                              [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Data Format" andValue:self.storagePoolDataFormat],
-                              [[KeyLabelValue alloc]initWithLabel:@"Copy Storage Pool(s)" andValue:self.cpyStoragePools],
-                              [[KeyLabelValue alloc]initWithLabel:@"Active Data Pool(s)" andValue:self.activeDataPools],
-                              [[KeyLabelValue alloc]initWithLabel:@"Continue Copy on Error?" andValue:                               [Common booleanToString:self.continueCopyOnError]],
-                              [[KeyLabelValue alloc]initWithLabel:@"CRC Data" andValue:[Common booleanToString:self.cRCData]],
-                              [[KeyLabelValue alloc]initWithLabel:@"Reclamation Processes" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationProcesses]],
-                              [[KeyLabelValue alloc]initWithLabel:@"Offsite Recl. Limit" andValue:self.offsiteReclamationLimit],
-                              [[KeyLabelValue alloc]initWithLabel:@"Reclamation Type" andValue:self.reclamationType],
-                              [[KeyLabelValue alloc]initWithLabel:@"Overwrite Data" andValue:[NSNumber numberWithUnsignedInteger:self.shredCount]],
-                              nil];
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Storage Pool Name" andValue:self.storagePoolName]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Storage Pool Type" andValue:self.storagePoolType]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Device Class Name" andValue:self.deviceClassName]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Estimated Capacity" andValue:self.estimatedCapacity]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Space Trigger Util" andValue:self.spaceTriggerUtil]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Pct Logical" andValue:self.pctLogical]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Access" andValue:self.access]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.storagePoolDescription]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Storage Pool Data Format" andValue:self.storagePoolDataFormat]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Storage Pool(s)" andValue:self.cpyStoragePools]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Active Data Pool(s)" andValue:self.activeDataPools]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Continue Copy on Error?" andValue:                               [Common booleanToString:self.continueCopyOnError]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"CRC Data" andValue:[Common booleanToString:self.cRCData]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Reclamation Processes" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationProcesses]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Offsite Recl. Limit" andValue:self.offsiteReclamationLimit]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Reclamation Type" andValue:self.reclamationType]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Overwrite Data" andValue:[NSNumber numberWithUnsignedInteger:self.shredCount]]];
+    
 
+    // TODO: sort in korrekt reihenfolge!!
+    
     if ([self.storagePoolType isEqual:@"PRimary"]) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Pct Migr" andValue:self.pctMigr]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"High Mig Pct" andValue:[NSNumber numberWithUnsignedInteger:self.highMigPct]]];
@@ -56,9 +56,11 @@
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Processes" andValue:[NSNumber numberWithUnsignedInteger:self.migrationProcesses]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Next Storage Pool" andValue:self.nextStoragePool]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Max. Size Threshold" andValue:self.maximumSizeThreshold]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration in Progress?" andValue:self.migrationInProgess]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Amount Migrated (MB)" andValue:self.amountMigrated]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Elapsed Migration Time (seconds)" andValue:[NSNumber numberWithUnsignedInteger:self.elapsedMigrationTime]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Delay" andValue:[NSNumber numberWithUnsignedInteger:self.migrationDelay]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Continue" andValue:[Common booleanToString:self.migrationContinue]]];
-        
         
         if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
             [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Reclaim Storage Pool" andValue:self.reclaimStoragePool]];
@@ -87,6 +89,7 @@
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Max. Scratch Volumes" andValue:[NSNumber numberWithUnsignedInteger:self.maximumScratchVolumesAllowed]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Num. Scratch Volumes Used" andValue:[NSNumber numberWithUnsignedInteger:self.numberOfScratchColumesUsed]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Delay Period for Volume Reuse" andValue:[NSNumber numberWithUnsignedInteger:self.delayPeriodForVolumeReuse]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Reclamation in Progress?" andValue:self.reclamationInProgress]];
         
     }
 

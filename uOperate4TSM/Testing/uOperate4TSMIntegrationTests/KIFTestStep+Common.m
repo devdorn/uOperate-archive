@@ -85,7 +85,7 @@
     return steps;
 }
 
-+ (NSArray *)stepsToCloseActionSheet {
++ (NSArray *)stepsToClosePopOver {
     NSMutableArray *steps = [NSMutableArray array];
     if (Common.isIPad) {
         [steps addObject:[KIFTestStep stepToDismissPopover]];

@@ -209,7 +209,7 @@ static char CANCEL_IDENTIFER;
         NSString *varName = [NSString stringWithUTF8String: property_getName(propertyList[i])];
         [result appendFormat: @"%@=%@", varName, [self valueForKey: varName]];
         if (i < ivarCount -1) {
-            [result appendString:@","];
+            [result appendString:@";"];
         }
     }
     

@@ -10,6 +10,7 @@
 #import "KIFTestScenario+Common.h"
 #import "KIFTestScenario+Library.h"
 #import "KIFTestScenario+Path.h"
+#import "KIFTestScenario+StoragePool.h"
 
 #define currentServer  @"Server_2"
 
@@ -18,11 +19,11 @@
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
 
-    [self initializeSettingsTests];
-    [self initializeLibrarySortTests];
-    [self initializeLibraryTestsToEnsureActions];
-    [self initializeLibraryActionTests];
-    [self initializePathActionTests];
+//    [self initializeSettingsTests];
+//    [self initializeLibrarySortTests];
+//    [self initializeLibraryTestsToEnsureActions];
+//    [self initializeLibraryActionTests];
+//    [self initializePathActionTests];
     [self initializeStoragePoolTest];
 }
 
@@ -120,8 +121,24 @@
     // select menu
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
     
-//    NSString *selectedItem;
+    NSString *selectedItem;
     
+    // ensure labels
+    // Pooltype primary accessStrategy: seqential
+    selectedItem = @"Test_P_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+
+    // Pooltype primary accessStrategy: random
+    selectedItem = @"Test_P_R_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+
+    // Pooltyp !primary accessStrategy: seqential
+    selectedItem = @"Test_C_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+
+    // Pooltyp !primary accessStrategy: random
+//    selectedItem = @"Test_AD_S_NATive";
+//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
 }
 
 #pragma mark - settings test
