@@ -17,7 +17,6 @@
         _name = name;
         _title = name;
         _filterValue = filterValue;
-        _filterValueInputInformation = name;
     }
     return self;
 }
@@ -29,7 +28,6 @@
         _name = name;
         _title = name;
         _filterValue = filterValue;
-        _filterValueInputInformation = name;
         _possibleFilterValues = possibleFilterValues;
     }
     return self;
@@ -57,7 +55,6 @@
         [copy setFilterValue:self.filterValue];
         [copy setPossibleFilterValues:self.possibleFilterValues];
         [copy setValidationExpressions:[[NSMutableArray alloc] initWithArray:self.validationExpressions copyItems:YES]];
-        [copy setFilterValueInputInformation:self.filterValueInputInformation];
     }
     
     return copy;

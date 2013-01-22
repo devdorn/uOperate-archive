@@ -120,8 +120,7 @@
     // select menu
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
     
-    NSString *selectedItem;
-    
+//    NSString *selectedItem;
     
 }
 

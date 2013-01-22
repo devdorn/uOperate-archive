@@ -250,7 +250,6 @@
         // VolumeName
         ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:nil andPossibleFilterValues:nil];
         volumeFilter.title = @"Volume Name";
-        volumeFilter.filterValueInputInformation = volumeFilter.title;
         [_listFilterProperties addObject:volumeFilter];
         
         // Status 
