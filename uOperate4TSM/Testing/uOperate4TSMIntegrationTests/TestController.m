@@ -17,11 +17,13 @@
 
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
+
     [self initializeSettingsTests];
     [self initializeLibrarySortTests];
     [self initializeLibraryTestsToEnsureActions];
     [self initializeLibraryActionTests];
     [self initializePathActionTests];
+    [self initializeStoragePoolTest];
 }
 
 #pragma mark - library tests
@@ -93,7 +95,6 @@
 }
 
 #pragma mark - path tests
-
 - (void)initializePathActionTests {
     NSString *menu = @"Paths";
     
@@ -111,6 +112,17 @@
     selectedItem = @"Source Name_100 Destination Name_100";
     [self addScenario:[KIFTestScenario pathScenarioToTestPropertiesForAction:@"update path"
                                                               withOperationItem:selectedItem]];
+}
+
+- (void)initializeStoragePoolTest {
+    NSString *menu = @"Storagepools";
+    
+    // select menu
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    
+    NSString *selectedItem;
+    
+    
 }
 
 #pragma mark - settings test
