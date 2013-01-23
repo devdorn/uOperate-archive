@@ -123,43 +123,86 @@
     
     NSString *selectedItem;
     
-    // ensure detail labels
-//  Pooltype primary accessStrategy: seqential
-    selectedItem = @"Test_P_S_NATive";
-    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+//    // ensure detail labels
+////  Pooltype primary accessStrategy: seqential
+//    selectedItem = @"Test_P_S_NATive";
+//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+//
+////  Pooltype primary accessStrategy: random
+//    selectedItem = @"Test_P_R_NATive";
+//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+//
+////  Pooltype !primary accessStrategy: seqential
+//    selectedItem = @"Test_C_S_NATive";
+//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+//    
+////  Pooltype !primary accessStrategy: random
+//    selectedItem = @"Test_AD_S_NATive";
+//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+//    
 
-//  Pooltype primary accessStrategy: random
-    selectedItem = @"Test_P_R_NATive";
-    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
-
-//  Pooltype !primary accessStrategy: seqential
-    selectedItem = @"Test_C_S_NATive";
-    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
-    
-//  Pooltype !primary accessStrategy: random
-    selectedItem = @"Test_AD_S_NATive";
-    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
-    
 //  check actions
 
 //  Pooltype primary
+    
     // dataformat native or nonblock
+    // > dataformat !netappdump, !celeradump, !ndmpdum
     selectedItem = @"Test_P_S_NATive";
-    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NONblock";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    
+    selectedItem = @"Test_P_R_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    selectedItem = @"Test_P_R_NONblock";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
     
     // dataformat !native and !nonblock
-    // dataformat netappdump, celeradump, ndmpdum
-    // dataformat !netappdump, !celeradump, !ndmpdum
+    // > dataformat netappdump, celeradump, ndmpdum
+    selectedItem = @"Test_P_S_NDMPDump";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+
+    selectedItem = @"Test_P_S_NETAPPDump";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+
+    selectedItem = @"Test_P_S_CELERADump";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    
+    selectedItem = @"Test_P_R_NDMPDump";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    
+    selectedItem = @"Test_P_R_NETAPPDump";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    
+    selectedItem = @"Test_P_R_CELERADump";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    
 
 //  Pooltype !primary
     selectedItem = @"Test_C_S_NATive";
-    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    selectedItem = @"Test_AD_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    selectedItem = @"Test_C_R_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    selectedItem = @"Test_AD_R_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    
     
 //  Devclass centera
-
-//  AccessStrategy=sequential
-//  AccessStrategy=random
+    selectedItem = @"Test_C_S_NATive_CENTERA";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    selectedItem = @"Test_AD_S_NATive_CENTERA";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NATive_CENTERA";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
     
+    selectedItem = @"Test_C_R_NATive_CENTERA";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    selectedItem = @"Test_AD_R_NATive_CENTERA";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    selectedItem = @"Test_P_R_NATive_CENTERA";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
     
 }
 

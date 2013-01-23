@@ -179,7 +179,7 @@
     NSString *updateName = @"UPDate STGpool";
     
     NSString *NETAPPDumpDataFormatName = @"NETAPPDump";
-    NSString *CELERRADumpDataFormatName = @"CELERRADump";
+    NSString *CELERADumpDataFormatName = @"CELERADump";
     NSString *NDMPDumpDataFormatName = @"NDMPDump";
     NSString *NATiveDataFormatName = @"NATive";
     NSString *NONblockDataFormatName = @"NONblock";
@@ -212,7 +212,7 @@
         
     // hide actions if wrong dataformat
     if ([Common string:currentItem.storagePoolDataFormat isEqualToString:NETAPPDumpDataFormatName]
-        || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERRADumpDataFormatName]
+        || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERADumpDataFormatName]
         || [Common string:currentItem.storagePoolDataFormat isEqualToString:NDMPDumpDataFormatName]
         ) {
         
@@ -286,7 +286,7 @@
         
         // >> hide primary seq. access fields if dataformat...
         if ([Common string:currentItem.storagePoolDataFormat isEqualToString:NETAPPDumpDataFormatName]
-            || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERRADumpDataFormatName]
+            || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERADumpDataFormatName]
             || [Common string:currentItem.storagePoolDataFormat isEqualToString:NDMPDumpDataFormatName]
             ) {
             

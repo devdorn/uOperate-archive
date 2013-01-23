@@ -84,7 +84,7 @@
             && ![Common string:deviceClass isEqualToString:@"CENTERA"]
             && ![Common string:poolFormat isEqualToString:@"NETAPPDUMP"]
             && ![Common string:poolFormat isEqualToString:@"CELERADUMP"]
-            && ![Common string:poolFormat isEqualToString:@"NDMPDUM"]
+            && ![Common string:poolFormat isEqualToString:@"NDMPDUMP"]
             ) {
             [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:migrateLabel]];
         } else {
