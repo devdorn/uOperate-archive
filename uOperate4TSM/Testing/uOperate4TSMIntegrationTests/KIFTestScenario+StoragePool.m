@@ -14,10 +14,131 @@
 
 @implementation KIFTestScenario (StoragePool)
 
-+ (id)storagePoolScenarioToTestDetailLabelsForItem:(NSString *)itemId {
-    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test Detail Labels for itemId %@", itemId]];
++ (id)storagePoolScenarioToTestDependentActionsWithOperationItem:(NSString *)itemId{
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test type/devclass/dataformat dependent actions for storagePool item %@", itemId]];
     
-    KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper for storage pool dependent steps" executionBlock:^(KIFTestStep *step, NSError **error) {
+    KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error)
+    {
+        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
+        NSMutableArray *steps = [[NSMutableArray alloc] init];
+    
+        NSString *pooltype = [values objectForKey:@"storagePoolType"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item pooltype '%@'", pooltype]]];
+        
+        DeviceClassAccessStrategie accessStrategy = [[values objectForKey:@"deviceClassAccessStrategie"] integerValue];
+        
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item AccessStrategy %@ %u",
+                                                               ((accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"), accessStrategy]]];
+
+        NSString *poolFormat = [values objectForKey:@"storagePoolDataFormat"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item poolformat '%@'", poolFormat]]];
+        
+        NSString *deviceClass = [values objectForKey:@"deviceClassName"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item deviceClass '%@'", deviceClass]]];
+        
+        // select item
+        [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        // open action sheet
+        [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionSheet]];
+        
+        // possible actions
+        /*
+         backup storagepool
+         copy active data
+         migrate storagepool
+         reclaim storagepool
+         rename storagepool
+         restore storagepool
+         update storagepool
+         */
+            
+        NSString *backupLabel = @"backup storagepool";
+        NSString *copyLabel = @"copy active data";
+        NSString *migrateLabel = @"migrate storagepool";
+        NSString *reclaimLabel = @"reclaim storagepool";
+        NSString *renameLabel = @"rename storagepool";
+        NSString *restoreLabel = @"restore storagepool";
+        NSString *updateLabel = @"update storagepool";
+        
+        // backup
+        if ([Common string:pooltype isEqualToString:@"PRimary"]
+            && ![Common string:deviceClass isEqualToString:@"CENTERA"]) {
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:backupLabel]];
+        } else {
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:backupLabel]];
+        }
+        
+        // copy
+        if ([Common string:pooltype isEqualToString:@"PRimary"]
+            && ![Common string:deviceClass isEqualToString:@"CENTERA"]
+            && ([Common string:poolFormat isEqualToString:@"NATIVE"]
+                || [Common string:poolFormat isEqualToString:@"NONBLOCK"])) {
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:copyLabel]];
+        } else {
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:copyLabel]];
+        }
+        
+        // migrate
+        if ([Common string:pooltype isEqualToString:@"PRimary"]
+            && ![Common string:deviceClass isEqualToString:@"CENTERA"]
+            && ![Common string:poolFormat isEqualToString:@"NETAPPDUMP"]
+            && ![Common string:poolFormat isEqualToString:@"CELERADUMP"]
+            && ![Common string:poolFormat isEqualToString:@"NDMPDUM"]
+            ) {
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:migrateLabel]];
+        } else {
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:migrateLabel]];
+        }
+        
+        // reclaim
+        if (accessStrategy == DeviceClassAccessStrategieSequential
+            && ![Common string:deviceClass isEqualToString:@"CENTERA"]
+            && ![Common string:poolFormat isEqualToString:@"NETAPPDUMP"]
+            && ![Common string:poolFormat isEqualToString:@"CELERADUMP"]
+            && ![Common string:poolFormat isEqualToString:@"NDMPDUM"]
+            ) {
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:reclaimLabel]];
+        } else {
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:reclaimLabel]];
+        }
+        
+        // rename
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:renameLabel]];
+        
+        // restore
+        if ([Common string:pooltype isEqualToString:@"PRimary"]
+            && ![Common string:deviceClass isEqualToString:@"CENTERA"]
+            ) {
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:restoreLabel]];
+        } else {
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:restoreLabel]];
+        }
+        
+        // update
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:updateLabel]];
+
+        
+        // de-select Info
+        [steps addObjectsFromArray:[KIFTestStep stepsToClosePopOver]];
+        // de-select item
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        [scenario addStepsFromArray:steps];
+        
+        return KIFTestStepResultSuccess;
+    }];
+    
+    [scenario addStep:wrapper];
+    
+    return scenario;
+}
+
+
++ (id)storagePoolScenarioToTestDetailLabelsForItem:(NSString *)itemId {
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test detail labels for itemId %@", itemId]];
+    
+    KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
         
         NSMutableArray *steps = [[NSMutableArray alloc] init];
 

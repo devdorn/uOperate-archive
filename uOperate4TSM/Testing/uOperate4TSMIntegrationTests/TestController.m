@@ -132,13 +132,35 @@
     selectedItem = @"Test_P_R_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
 
-//  Pooltyp !primary accessStrategy: seqential
+//  Pooltype !primary accessStrategy: seqential
     selectedItem = @"Test_C_S_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
     
-//  Pooltyp !primary accessStrategy: random
+//  Pooltype !primary accessStrategy: random
     selectedItem = @"Test_AD_S_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+    
+//  check actions
+
+//  Pooltype primary
+    // dataformat native or nonblock
+    selectedItem = @"Test_P_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+    
+    // dataformat !native and !nonblock
+    // dataformat netappdump, celeradump, ndmpdum
+    // dataformat !netappdump, !celeradump, !ndmpdum
+
+//  Pooltype !primary
+    selectedItem = @"Test_C_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+    
+//  Devclass centera
+
+//  AccessStrategy=sequential
+//  AccessStrategy=random
+    
+    
 }
 
 #pragma mark - settings test

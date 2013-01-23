@@ -10,4 +10,5 @@
 
 @interface KIFTestScenario (StoragePool)
 + (id)storagePoolScenarioToTestDetailLabelsForItem:(NSString *)itemId;
++ (id)storagePoolScenarioToTestDependentActionsWithOperationItem:(NSString *)itemId;
 @end
