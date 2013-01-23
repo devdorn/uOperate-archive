@@ -1246,17 +1246,17 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     storagePool.maximumScratchVolumesAllowed = 40 * i+1;
     storagePool.numberOfScratchColumesUsed = 50 * i+1;
     storagePool.delayPeriodForVolumeReuse = 60 * i+1;
-    storagePool.migrationInProgess = [self stringWithString:@"Migration In Progess" andCounter:20 * i];
+    storagePool.migrationInProgess = [self stringWithString:@"Migr. In Progess" andCounter:20 * i];
     storagePool.amountMigrated = NSDecimalNumber.maximumDecimalNumber; //[[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];
     storagePool.elapsedMigrationTime = 70 * i+1;
-    storagePool.reclamationInProgress = [self stringWithString:@"Reclamation In Progess" andCounter:20 * i];
+    storagePool.reclamationInProgress = [self stringWithString:@"Recl.In Progess" andCounter:20 * i];
     storagePool.migrationDelay = 80 * i+1;
     storagePool.migrationContinue = (i % 2);
     storagePool.continueCopyOnError = (i % 2);
     storagePool.cRCData = (i % 2);
     storagePool.reclamationProcesses = 90 * i+1;
-    storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Reclamation Limit" andCounter:20 * i];
-    storagePool.reclamationType = [self stringWithString:@"Reclamation Type" andCounter:20 * i];
+    storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Recl. Limit" andCounter:20 * i];
+    storagePool.reclamationType = [self stringWithString:@"Recl. Type" andCounter:20 * i];
     storagePool.shredCount = 100 * i+1;
 }
 
@@ -1498,7 +1498,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             storagePool.storagePoolName = [NSString stringWithFormat:@"%@_R", storagePool.storagePoolName];
         }
         
-        storagePool.deviceClassName = [self stringWithString:@"Device Class Name" andCounter:20 * i];
+        storagePool.deviceClassName = [self stringWithString:@"Dev. Class Name" andCounter:20 * i];
         
         if (i % 9 == 0) {
             storagePool.deviceClassName = @"CENTERA";
