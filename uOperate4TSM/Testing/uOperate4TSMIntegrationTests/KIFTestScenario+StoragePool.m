@@ -119,8 +119,8 @@
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:updateLabel]];
 
         
-        // de-select Info
-        [steps addObjectsFromArray:[KIFTestStep stepsToClosePopOver]];
+        // close actionsheet
+        [steps addObjectsFromArray:[KIFTestStep stepsToCloseActionSheet]];
         // de-select item
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
         

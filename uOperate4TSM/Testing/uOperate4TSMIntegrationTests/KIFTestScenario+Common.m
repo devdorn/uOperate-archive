@@ -43,7 +43,7 @@
     
     [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionSheet]];
     [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
-    [scenario addStepsFromArray:[KIFTestStep stepsToClosePopOver]];
+    [scenario addStepsFromArray:[KIFTestStep stepsToCloseActionSheet]];
 
     
     return scenario;
