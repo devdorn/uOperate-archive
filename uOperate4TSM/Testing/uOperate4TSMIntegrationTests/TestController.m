@@ -118,33 +118,32 @@
 - (void)initializeStoragePoolTest {
     NSString *menu = @"Storagepools";
     
-    // select menu
+// select menu
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
     
     NSString *selectedItem;
     
-//    // ensure detail labels
-////  Pooltype primary accessStrategy: seqential
-//    selectedItem = @"Test_P_S_NATive";
-//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
-//
-////  Pooltype primary accessStrategy: random
-//    selectedItem = @"Test_P_R_NATive";
-//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
-//
-////  Pooltype !primary accessStrategy: seqential
-//    selectedItem = @"Test_C_S_NATive";
-//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
-//    
-////  Pooltype !primary accessStrategy: random
-//    selectedItem = @"Test_AD_S_NATive";
-//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
-//    
+// ensure detail labels
+    //  Pooltype primary accessStrategy: seqential
+    selectedItem = @"Test_P_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+
+    //  Pooltype primary accessStrategy: random
+    selectedItem = @"Test_P_R_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+
+    //  Pooltype !primary accessStrategy: seqential
+    selectedItem = @"Test_C_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+    
+    //  Pooltype !primary accessStrategy: random
+    selectedItem = @"Test_AD_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+    
 
 //  check actions
 
-//  Pooltype primary
-    
+    //  Pooltype primary
     // dataformat native or nonblock
     // > dataformat !netappdump, !celeradump, !ndmpdum
     selectedItem = @"Test_P_S_NATive";
@@ -178,7 +177,7 @@
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
     
 
-//  Pooltype !primary
+    //  Pooltype !primary
     selectedItem = @"Test_C_S_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
     selectedItem = @"Test_AD_S_NATive";
@@ -189,7 +188,7 @@
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
     
     
-//  Devclass centera
+    //  Devclass centera
     selectedItem = @"Test_C_S_NATive_CENTERA";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
     selectedItem = @"Test_AD_S_NATive_CENTERA";
