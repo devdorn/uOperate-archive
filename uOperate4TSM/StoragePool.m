@@ -68,14 +68,14 @@
     
     if (isSequential) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Collocate?" andValue:self.collocate]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Reclamation Threshold" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationThreshold]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Recl. Threshold" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationThreshold]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Max. Scratch Volumes" andValue:[NSNumber numberWithUnsignedInteger:self.maximumScratchVolumesAllowed]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Num. Scratch Volumes Used" andValue:[NSNumber numberWithUnsignedInteger:self.numberOfScratchColumesUsed]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Delay for Vol. Reuse" andValue:[NSNumber numberWithUnsignedInteger:self.delayPeriodForVolumeReuse]]];
     }
 
     if (isPrimary) {
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration in Progress?" andValue:self.migrationInProgess]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migr. in Progress?" andValue:self.migrationInProgess]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Amount Migr. (MB)" andValue:self.amountMigrated]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Elapsed Migr. Time (sec.)" andValue:[NSNumber numberWithUnsignedInteger:self.elapsedMigrationTime]]];
     }

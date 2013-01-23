@@ -168,28 +168,28 @@
             // Low Mig Pct
             [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Low Mig Pct"]]];
             // Migration Processes
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Migration Processes"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Migr Processes"]]];
             // Next Storage Pool
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Next Storage Pool"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Next StgPool"]]];
             // Maximum Size Threshold
             [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Max. Size Threshold"]]];
             // Migration in Progress?
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Migration in Progress?"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Migr. in Progress?"]]];
             // Amount Migrated (MB)
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Amount Migrated (MB)"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Amount Migr. (MB)"]]];
             // Elapsed Migration Time (seconds)
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Elapsed Migration Time (seconds)"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Elapsed Migr. Time (sec.)"]]];
             // Migration Delay
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Migration Delay"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Migr. Delay"]]];
             // Migration Continue
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Migration Continue"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Migr. Continue"]]];
             
             if (accessStrategy == DeviceClassAccessStrategieSequential) {
                 // Reclaim Storage Pool
-                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Reclaim Storage Pool"]]];
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Recl. StgPool"]]];
             } else {
                 // Reclaim Storage Pool
-                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Reclaim Storage Pool"]]];
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Recl. StgPool"]]];
             }
             
         } else {
@@ -200,21 +200,22 @@
             // Low Mig Pct
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Low Mig Pct"]]];
             // Migration Processes
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Migration Processes"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Migr Processes"]]];
             // Next Storage Pool
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Next Storage Pool"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Next StgPool"]]];
             // Maximum Size Threshold
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Max. Size Threshold"]]];
             // Migration in Progress?
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Migration in Progress?"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Migr. in Progress?"]]];
             // Amount Migrated (MB)
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Amount Migrated (MB)"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Amount Migr. (MB)"]]];
             // Elapsed Migration Time (seconds)
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Elapsed Migration Time (seconds)"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Elapsed Migr. Time (sec.)"]]];
             // Migration Delay
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Migration Delay"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Migr. Delay"]]];
             // Migration Continue
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Migration Continue"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Migr. Continue"]]];
+            
         }
         
         if (accessStrategy == DeviceClassAccessStrategieSequential) {
@@ -223,39 +224,39 @@
             // Collocate
             [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Collocate?"]]];
             // Reclamation Threshold
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Reclamation Threshold"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Recl. Threshold"]]];
             // Maximum Scratch Volumes Allowed
             [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Max. Scratch Volumes"]]];
             // Number of Scratch Volumes Used
             [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Num. Scratch Volumes Used"]]];
             // Delay Period for Volume Reuse
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Delay Period for Volume Reuse"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Delay for Vol. Reuse"]]];
             // Reclamation in Progress?
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Reclamation in Progress?"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Recl. in Progress?"]]];
         } else {
             // Overflow Location
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Overflow Location"]]];
             // Collocate
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Collocate?"]]];
             // Reclamation Threshold
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Reclamation Threshold"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Recl. Threshold"]]];
             // Maximum Scratch Volumes Allowed
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Max. Scratch Volumes"]]];
             // Number of Scratch Volumes Used
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Num. Scratch Volumes Used"]]];
             // Delay Period for Volume Reuse
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Delay Period for Volume Reuse"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Delay for Vol. Reuse"]]];
             // Reclamation in Progress?
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Reclamation in Progress?"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Recl. in Progress?"]]];
 
         }
         
         if (accessStrategy == DeviceClassAccessStrategieRandom) {
             // Cache Migrated Files?
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Cache Migrated Files?"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Cache Migr. Files?"]]];
         } else {
             // Cache Migrated Files?
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Cache Migrated Files?"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Cache Migr. Files?"]]];
         }
         
         // de-select Info
