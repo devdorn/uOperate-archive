@@ -26,9 +26,10 @@
         NSString *pooltype = [values objectForKey:@"storagePoolType"];
         [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item pooltype '%@'", pooltype]]];
         
-        DeviceClassAccessStrategie accessStrategy =  (DeviceClassAccessStrategie)[values objectForKey:@"deviceClassAccessStrategie"];
-        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item AccessStrategy %@",
-                                                               (accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"]]];
+        DeviceClassAccessStrategie accessStrategy = [[values objectForKey:@"deviceClassAccessStrategie"] integerValue];
+        
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item AccessStrategy %@ %u",
+                                                               ((accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"), accessStrategy]]];
         
         // select item
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
@@ -137,7 +138,7 @@
         }
         
         // de-select Info
-        [steps addObject:[KIFTestStep stepsToClosePopOver]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToClosePopOver]];
         // de-select item
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
         

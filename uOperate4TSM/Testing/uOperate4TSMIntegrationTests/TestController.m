@@ -123,22 +123,22 @@
     
     NSString *selectedItem;
     
-    // ensure labels
-    // Pooltype primary accessStrategy: seqential
+    // ensure detail labels
+//  Pooltype primary accessStrategy: seqential
     selectedItem = @"Test_P_S_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
 
-    // Pooltype primary accessStrategy: random
+//  Pooltype primary accessStrategy: random
     selectedItem = @"Test_P_R_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
 
-    // Pooltyp !primary accessStrategy: seqential
+//  Pooltyp !primary accessStrategy: seqential
     selectedItem = @"Test_C_S_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
-
-    // Pooltyp !primary accessStrategy: random
-//    selectedItem = @"Test_AD_S_NATive";
-//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+    
+//  Pooltyp !primary accessStrategy: random
+    selectedItem = @"Test_AD_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
 }
 
 #pragma mark - settings test

@@ -39,11 +39,11 @@
 
 + (NSString *)labelForIndex:(NSInteger)index ofLabelArray:(NSArray *)labels {
     KeyLabelValue *result = [labels objectAtIndex:index];
-    return [result.label stringByAppendingPathExtension:@": "];
+    return [result.label stringByAppendingString:@": "];
 }
 
 + (NSString *)labelForText:(NSString *)text {
-    return [text stringByAppendingPathExtension:@": "];
+    return [text stringByAppendingString:@": "];
 }
 
 @end
