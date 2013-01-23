@@ -1265,6 +1265,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     
     StoragePool *storagePool = [[StoragePool alloc] init];
     storagePool.storagePoolName = name;
+    storagePool.itemId = storagePool.title;
     storagePool.storagePoolType = pooltype;
     storagePool.storagePoolDataFormat = dataFormat;
     storagePool.deviceClassName = deviceClassName;
@@ -1272,7 +1273,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     
     return storagePool;
 }
-
 
 - (NSMutableArray *)dummyStoragePoolsForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
@@ -1313,6 +1313,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         
         // list
         storagePool.storagePoolName = [self stringWithString:@"StoragePool" andCounter:20 * i];
+        
         [self fillStoragePool:storagePool withDummyDataCounter:i];
 
 //        storagePool.nextStoragePool =

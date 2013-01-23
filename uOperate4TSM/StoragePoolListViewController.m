@@ -117,8 +117,10 @@
         [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer withOperationItemTyp:OperationItemTypeStoragePool withRequestIdentifier:self
                                                           andBlock:^(id data, NSError *error)
         {
-            id filteredData;
+            NSMutableArray *filteredData;
             if (!error) {
+                 StoragePool *selectedItem = [self.selectedItems objectAtIndex:0];
+                
                 // Filter data depending on current action and parameter (case insensitive ;))
                 
                 if ([Common string:parameter.name isEqualToString:@"active-data_pool_name"]
@@ -144,8 +146,11 @@
                 
                 // additional filter
                 if ([Common string:self.currentOperationItemAction.name isEqualToString:@"RESTORE STGpool"]) {
-                    filteredData = [[Common filterArray:filteredData withKey:@"storagePoolDataFormat" hasValue:((StoragePool *)[self.selectedItems objectAtIndex:0]).storagePoolDataFormat] mutableCopy];
+                    filteredData = [[Common filterArray:filteredData withKey:@"storagePoolDataFormat" hasValue:selectedItem.storagePoolDataFormat] mutableCopy];
                 }
+
+                // remove the current storagePool!
+                [filteredData removeObject:selectedItem];
             }
 
             block(filteredData, error);
