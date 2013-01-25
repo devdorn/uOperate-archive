@@ -227,6 +227,13 @@
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
     selectedItem = @"Test_P_S_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+
+    action = @"copy active data";
+    
+    selectedItem = @"Test_P_R_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
     
 }
 
