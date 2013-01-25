@@ -21,7 +21,7 @@
 
     [self initializeSettingsTests];
     [self initializeLibraryTests];
-    [self initializePathActionTests];
+    [self initializePathTests];
     [self initializeStoragePoolTest];
 }
 
@@ -100,7 +100,7 @@
 }
 
 #pragma mark - path tests
-- (void)initializePathActionTests {
+- (void)initializePathTests {
     NSString *menu = @"Paths";
     
     // select menu
