@@ -9,6 +9,7 @@
 #import "KIFTestScenario.h"
 
 @interface KIFTestScenario (StoragePool)
++ (id)storagePoolScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId;
 + (id)storagePoolScenarioToTestDetailLabelsForItem:(NSString *)itemId;
 + (id)storagePoolScenarioToTestDependentActionsWithOperationItem:(NSString *)itemId;
 @end

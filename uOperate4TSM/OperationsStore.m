@@ -1282,6 +1282,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     NSMutableArray *copyStoragePools = [[NSMutableArray alloc] init];
     NSMutableArray *activeDataStoragePools = [[NSMutableArray alloc] init];
     
+    StoragePool *resetPool = [self storagePoolWithName:@"AAA_Test_Reset" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:resetPool withDummyDataCounter:150471];
+    [primaryStoragePools addObject:resetPool];
+    [result addObject:resetPool];
+    
     // primary
     // dataformat native and nonblock
     StoragePool *primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];

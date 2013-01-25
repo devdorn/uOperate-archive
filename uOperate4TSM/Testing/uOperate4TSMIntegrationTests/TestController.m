@@ -19,11 +19,11 @@
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
 
-    [self initializeSettingsTests];
-    [self initializeLibrarySortTests];
-    [self initializeLibraryTestsToEnsureActions];
-    [self initializeLibraryActionTests];
-    [self initializePathActionTests];
+//    [self initializeSettingsTests];
+//    [self initializeLibrarySortTests];
+//    [self initializeLibraryTestsToEnsureActions];
+//    [self initializeLibraryActionTests];
+//    [self initializePathActionTests];
     [self initializeStoragePoolTest];
 }
 
@@ -115,23 +115,35 @@
                                                               withOperationItem:selectedItem]];
 }
 
+#pragma mark - storagepool tests
 - (void)initializeStoragePoolTest {
     NSString *menu = @"Storagepools";
     
 // select menu
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
     
+//  check labels
+//    [self initializeStoragePoolScenariosToTestDetailLabelsForStoragePools];
+
+//  check actions
+    [self initializeStoragePoolScenariosToTestActionsForStoragePools];
+    
+//  check action properties
+//    [self initializeStoragePoolScenariosToTestActionPropertiesForStoragePools];
+}
+
+- (void)initializeStoragePoolScenariosToTestDetailLabelsForStoragePools {
     NSString *selectedItem;
     
-// ensure detail labels
+    // ensure detail labels
     //  Pooltype primary accessStrategy: seqential
     selectedItem = @"Test_P_S_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
-
+    
     //  Pooltype primary accessStrategy: random
     selectedItem = @"Test_P_R_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
-
+    
     //  Pooltype !primary accessStrategy: seqential
     selectedItem = @"Test_C_S_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
@@ -139,10 +151,11 @@
     //  Pooltype !primary accessStrategy: random
     selectedItem = @"Test_AD_S_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDetailLabelsForItem:selectedItem]];
+}
+
+- (void)initializeStoragePoolScenariosToTestActionsForStoragePools {
+    NSString *selectedItem;
     
-
-//  check actions
-
     //  Pooltype primary
     // dataformat native or nonblock
     // > dataformat !netappdump, !celeradump, !ndmpdum
@@ -160,10 +173,10 @@
     // > dataformat netappdump, celeradump, ndmpdum
     selectedItem = @"Test_P_S_NDMPDump";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
-
+    
     selectedItem = @"Test_P_S_NETAPPDump";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
-
+    
     selectedItem = @"Test_P_S_CELERADump";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
     
@@ -176,7 +189,7 @@
     selectedItem = @"Test_P_R_CELERADump";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
     
-
+    
     //  Pooltype !primary
     selectedItem = @"Test_C_S_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
@@ -202,7 +215,17 @@
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
     selectedItem = @"Test_P_R_NATive_CENTERA";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestDependentActionsWithOperationItem:selectedItem]];
-    
+}
+
+- (void)initializeStoragePoolScenariosToTestActionPropertiesForStoragePools {
+    NSString *selectedItem;
+    selectedItem = @"";
+    [self initializeStoragePoolScenariosToTestPropertiesForActionsWithStoragePool:selectedItem];
+
+}
+
+- (void)initializeStoragePoolScenariosToTestPropertiesForActionsWithStoragePool:(NSString *)storagePoolName {
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:@"backup storagepool" withOperationItem:storagePoolName]];
 }
 
 #pragma mark - settings test

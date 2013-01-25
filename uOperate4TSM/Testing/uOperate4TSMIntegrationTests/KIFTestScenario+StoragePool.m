@@ -14,8 +14,88 @@
 
 @implementation KIFTestScenario (StoragePool)
 
+// possible actions
+/*
+ backup storagepool
+ copy active data
+ migrate storagepool
+ reclaim storagepool
+ rename storagepool
+ restore storagepool
+ update storagepool
+ */
+
+NSString *backupLabel = @"backup storagepool";
+NSString *copyLabel = @"copy active data";
+NSString *migrateLabel = @"migrate storagepool";
+NSString *reclaimLabel = @"reclaim storagepool";
+NSString *renameLabel = @"rename storagepool";
+NSString *restoreLabel = @"restore storagepool";
+NSString *updateLabel = @"update storagepool";
+
+
++ (id)storagePoolScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId {
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test Properties for Action %@ and Item %@",actionName, itemId]];
+    
+    KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
+        
+        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
+        NSMutableArray *steps = [[NSMutableArray alloc] init];
+        
+        NSString *pooltype = [values objectForKey:@"storagePoolType"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item pooltype '%@'", pooltype]]];
+        
+        DeviceClassAccessStrategie accessStrategy = [[values objectForKey:@"deviceClassAccessStrategie"] integerValue];
+        
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item AccessStrategy %@ %u",
+                                                               ((accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"), accessStrategy]]];
+        
+        NSString *poolFormat = [values objectForKey:@"storagePoolDataFormat"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item poolformat '%@'", poolFormat]]];
+        
+        NSString *deviceClass = [values objectForKey:@"deviceClassName"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item deviceClass '%@'", deviceClass]]];
+        
+        
+        // select item
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        // open action sheet
+        [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionSheet]];
+        
+        // open properties window
+        [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
+        
+        // run differend tests
+        
+        //
+        if ([Common string:actionName isEqualToString:backupLabel]) {
+            
+        }
+        
+
+        // since we don't have all parameters jet to execute and we don't want to save the values > cancel the dialog when finished
+        [steps addObject:[KIFTestStep stepToCancelParameterEditing]];
+        
+        
+        // de-select item
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        return KIFTestStepResultSuccess;
+    }];
+    
+    [scenario addStep:wrapper];
+    
+    return scenario;
+}
+
+
+
 + (id)storagePoolScenarioToTestDependentActionsWithOperationItem:(NSString *)itemId{
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test type/devclass/dataformat dependent actions for storagePool item %@", itemId]];
+    
+    // reset!
+    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"AAA_Test_Reset"]];
     
     KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error)
     {
@@ -37,29 +117,10 @@
         [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item deviceClass '%@'", deviceClass]]];
         
         // select item
-        [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
         
         // open action sheet
-        [scenario addStepsFromArray:[KIFTestStep stepsToOpenActionSheet]];
-        
-        // possible actions
-        /*
-         backup storagepool
-         copy active data
-         migrate storagepool
-         reclaim storagepool
-         rename storagepool
-         restore storagepool
-         update storagepool
-         */
-            
-        NSString *backupLabel = @"backup storagepool";
-        NSString *copyLabel = @"copy active data";
-        NSString *migrateLabel = @"migrate storagepool";
-        NSString *reclaimLabel = @"reclaim storagepool";
-        NSString *renameLabel = @"rename storagepool";
-        NSString *restoreLabel = @"restore storagepool";
-        NSString *updateLabel = @"update storagepool";
+        [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionSheet]];
         
         // backup
         if ([Common string:pooltype isEqualToString:@"PRimary"]
@@ -118,7 +179,6 @@
         // update
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:updateLabel]];
 
-        
         // close actionsheet
         [steps addObjectsFromArray:[KIFTestStep stepsToCloseActionSheet]];
         // de-select item
