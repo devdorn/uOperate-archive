@@ -20,14 +20,18 @@
     [self addScenario:[KIFTestScenario scenarioToReset]];
 
     [self initializeSettingsTests];
-    [self initializeLibrarySortTests];
-    [self initializeLibraryTestsToEnsureActions];
-    [self initializeLibraryActionTests];
+    [self initializeLibraryTests];
     [self initializePathActionTests];
     [self initializeStoragePoolTest];
 }
 
 #pragma mark - library tests
+- (void)initializeLibraryTests {
+    [self initializeLibrarySortTests];
+    [self initializeLibraryTestsToEnsureActions];
+    [self initializeLibraryActionTests];
+}
+
 - (void)initializeLibraryTestsToEnsureActions {
     NSString *selectedLibrary = @"Library Name_0";
     NSString *menu = @"Libraries";
