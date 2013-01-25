@@ -25,6 +25,7 @@
             [scenario addStep:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item destionationType '%@'", type]]];
             
             // select item
+            [scenario addStep:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
             [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
             
             // open action sheet

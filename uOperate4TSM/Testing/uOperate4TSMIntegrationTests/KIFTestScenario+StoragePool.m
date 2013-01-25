@@ -58,6 +58,7 @@ NSString *updateLabel = @"update storagepool";
         
         
         // select item
+        [steps addObject:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
         
         // open action sheet
@@ -93,14 +94,12 @@ NSString *updateLabel = @"update storagepool";
 
 + (id)storagePoolScenarioToTestDependentActionsWithOperationItem:(NSString *)itemId{
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test type/devclass/dataformat dependent actions for storagePool item %@", itemId]];
-    
-    // reset!
-    [scenario addStep:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"AAA_Test_Reset"]];
-    
+
     KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error)
     {
-        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
         NSMutableArray *steps = [[NSMutableArray alloc] init];
+
+        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
     
         NSString *pooltype = [values objectForKey:@"storagePoolType"];
         [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item pooltype '%@'", pooltype]]];
@@ -115,8 +114,9 @@ NSString *updateLabel = @"update storagepool";
         
         NSString *deviceClass = [values objectForKey:@"deviceClassName"];
         [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item deviceClass '%@'", deviceClass]]];
-        
+
         // select item
+        [steps addObject:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
         
         // open action sheet
@@ -213,6 +213,7 @@ NSString *updateLabel = @"update storagepool";
                                                                ((accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"), accessStrategy]]];
         
         // select item
+        [steps addObject:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
         
         // select detail
