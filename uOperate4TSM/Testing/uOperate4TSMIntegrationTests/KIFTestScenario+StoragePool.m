@@ -77,6 +77,9 @@ NSString *updateLabel = @"update storagepool";
             [steps addObjectsFromArray:[KIFTestStep storagePoolStepsToEnsureCopyParameterAndValuesForAccessStrategie:accessStrategy]];
         }
 
+        if ([Common string:actionName isEqualToString:restoreLabel]) {
+            [steps addObjectsFromArray:[KIFTestStep storagePoolStepsToEnsureRestoreParameterAndValues]];
+        }
         
         // since we don't have all parameters jet to execute and we don't want to save the values > cancel the dialog when finished
         [steps addObject:[KIFTestStep stepToCancelParameterEditing]];

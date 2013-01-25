@@ -43,4 +43,24 @@
     return steps;
 }
 
++ (NSArray *)storagePoolStepsToEnsureRestoreParameterAndValues {
+    NSMutableArray *steps = [NSMutableArray array];
+    
+    // nothing is == no. At first, there is no value
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"copy_pool_name"]];
+    
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"ACTIVEDATAOnly" withValue:@"Yes"]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"active-data_pool_name"]];
+    [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"copy_pool_name"]];
+    
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"ACTIVEDATAOnly" withValue:@"No"]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"copy_pool_name"]];
+    [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"active-data_pool_name"]];
+    
+    // reset
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"ACTIVEDATAOnly" withValue:@"No"]];
+    
+    return steps;
+}
+
 @end

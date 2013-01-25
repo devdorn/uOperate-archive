@@ -12,5 +12,6 @@
 
 + (NSArray *)storagePoolStepsToEnsureBackupParameterAndValuesForAccessStrategie:(DeviceClassAccessStrategie)accessStrategie;
 + (NSArray *)storagePoolStepsToEnsureCopyParameterAndValuesForAccessStrategie:(DeviceClassAccessStrategie)accessStrategie;
++ (NSArray *)storagePoolStepsToEnsureRestoreParameterAndValues;
 
 @end
