@@ -126,10 +126,10 @@
 //    [self initializeStoragePoolScenariosToTestDetailLabelsForStoragePools];
 
 //  check actions
-    [self initializeStoragePoolScenariosToTestActionsForStoragePools];
+//    [self initializeStoragePoolScenariosToTestActionsForStoragePools];
     
 //  check action properties
-//    [self initializeStoragePoolScenariosToTestActionPropertiesForStoragePools];
+    [self initializeStoragePoolScenariosToTestActionPropertiesForStoragePools];
 }
 
 - (void)initializeStoragePoolScenariosToTestDetailLabelsForStoragePools {
@@ -219,13 +219,15 @@
 
 - (void)initializeStoragePoolScenariosToTestActionPropertiesForStoragePools {
     NSString *selectedItem;
-    selectedItem = @"";
-    [self initializeStoragePoolScenariosToTestPropertiesForActionsWithStoragePool:selectedItem];
+    NSString *action;
 
-}
+    action = @"backup storagepool";
 
-- (void)initializeStoragePoolScenariosToTestPropertiesForActionsWithStoragePool:(NSString *)storagePoolName {
-    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:@"backup storagepool" withOperationItem:storagePoolName]];
+    selectedItem = @"Test_P_R_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    
 }
 
 #pragma mark - settings test

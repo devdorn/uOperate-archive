@@ -10,4 +10,6 @@
 
 @interface KIFTestStep (StoragePool)
 
++ (NSArray *)storagePoolStepsToEnsureBackupParameterAndValuesForAccessStrategie:(DeviceClassAccessStrategie)accessStrategie;
+
 @end

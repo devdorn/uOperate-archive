@@ -69,19 +69,18 @@ NSString *updateLabel = @"update storagepool";
         
         // run differend tests
         
-        //
         if ([Common string:actionName isEqualToString:backupLabel]) {
-            
+            [steps addObjectsFromArray:[KIFTestStep storagePoolStepsToEnsureBackupParameterAndValuesForAccessStrategie:accessStrategy]];
         }
-        
 
         // since we don't have all parameters jet to execute and we don't want to save the values > cancel the dialog when finished
         [steps addObject:[KIFTestStep stepToCancelParameterEditing]];
         
-        
         // de-select item
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
-        
+
+        [scenario addStepsFromArray:steps];
+
         return KIFTestStepResultSuccess;
     }];
     
