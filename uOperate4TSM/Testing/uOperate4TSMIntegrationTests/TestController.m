@@ -221,32 +221,58 @@
     NSString *selectedItem;
     NSString *action;
 
-//    action = @"backup storagepool";
-//
-//    selectedItem = @"Test_P_R_NATive";
-//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
-//    selectedItem = @"Test_P_S_NATive";
-//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
-//
-//    action = @"copy active data";
-//    
-//    selectedItem = @"Test_P_R_NATive";
-//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
-//    selectedItem = @"Test_P_S_NATive";
-//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    action = @"backup storagepool";
+
+    selectedItem = @"Test_P_R_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+
+    action = @"copy active data";
     
-//    action = @"restore storagepool";
-//
-//    selectedItem = @"Test_P_S_NATive";
-//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_R_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    
+    action = @"restore storagepool";
+
+    selectedItem = @"Test_P_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
 
     action = @"update storagepool";
     
     // POOLTYPE=PRimary, ACCESS_STRATEGY=random
     selectedItem = @"Test_P_R_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_R_NDMPDump";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
 
-    
+    // POOLTYPE=PRimary, ACCESS_STRATEGY=sequential
+    selectedItem = @"Test_P_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NONblock";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NDMPDump";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NETAPPDump";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_CELERADump";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NATive_FILE";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_P_S_NATive_CENTERA";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+
+    // Copy and Active data Storagepool
+    selectedItem = @"Test_C_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_AD_S_NATive";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_C_S_NATive_FILE";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    selectedItem = @"Test_AD_S_NATive_FILE";
+    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
 }
 
 #pragma mark - settings test

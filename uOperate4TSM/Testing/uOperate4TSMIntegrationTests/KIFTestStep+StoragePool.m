@@ -165,10 +165,10 @@
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:kStgPoolPNameDEDUPlicate]];
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:kStgPoolPNameIDENTIFYPRocess]];
         } else {
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameMAXSIze]];
             [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameCRCData]];
             
             if (isCentera) {
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:kStgPoolPNameMAXSIze]];
                 [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:kStgPoolPNameNEXTstgpool]];
                 [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:kStgPoolPNameHIghmig]];
                 [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:kStgPoolPNameLOwmig]];
@@ -181,6 +181,7 @@
                 [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:kStgPoolPNameMIGContinue]];
                 [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:kStgPoolPNameCOPYSTGpools]];
             } else {
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameMAXSIze]];
                 [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameNEXTstgpool]];
                 [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameHIghmig]];
                 [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameLOwmig]];
@@ -190,18 +191,16 @@
                 [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameOVFLOcation]];
                 [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameMIGPRocess]];
                 [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameMIGDelay]];
-                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameMIGContinue]];
-                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameCOPYSTGpools]];
+
+                // only if CopySTGPools. first there are none
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:kStgPoolPNameCOPYContinue]];
+                [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:kStgPoolPNameCOPYSTGpools withValue:@"Test_C_S_NATive"]];
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameCOPYContinue]];
+                // reset Value
+                [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:kStgPoolPNameCOPYSTGpools withValue:@"Test_C_S_NATive"]];
             }
 
             [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameAUTOCopy]];
-            
-            // only if CopySTGPools. first there are none
-            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:kStgPoolPNameCOPYContinue]];
-            [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:kStgPoolPNameCOPYSTGpools withValue:@"Test_C_S_NATive"]];
-            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:kStgPoolPNameCOPYContinue]];
-            // reset Value
-            [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:kStgPoolPNameCOPYSTGpools withValue:@"Test_C_S_NATive"]];
             
             if ([Common string:poolFormat isEqualToString:@"native"]
                 || [Common string:poolFormat isEqualToString:@"nonblock"]) {
