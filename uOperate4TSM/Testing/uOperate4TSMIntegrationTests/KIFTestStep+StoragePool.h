@@ -13,5 +13,9 @@
 + (NSArray *)storagePoolStepsToEnsureBackupParameterAndValuesForAccessStrategie:(DeviceClassAccessStrategie)accessStrategie;
 + (NSArray *)storagePoolStepsToEnsureCopyParameterAndValuesForAccessStrategie:(DeviceClassAccessStrategie)accessStrategie;
 + (NSArray *)storagePoolStepsToEnsureRestoreParameterAndValues;
++ (NSArray *)storagePoolStepsToEnsureUpdateParameterAndValuesForPooltype:(NSString *)pooltype
+                                                         accessStrategie:(DeviceClassAccessStrategie)accessStrategie
+                                                         deviceClassName:(NSString *)deviceClassName
+                                                           andPoolFormat:(NSString *)poolFormat;
 
 @end

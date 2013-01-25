@@ -258,7 +258,6 @@
     if (([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])
         && currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom) {
     
-        // TODO: fill fields!
         [OperationItemActionsReader
          hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
          except:[NSArray arrayWithObjects:
@@ -369,8 +368,10 @@
                  @"DEDUPlicate",
                  @"IDENTIFYPRocess",
                  nil]];
-        if (([Common string:currentItem.deviceClassName isEqualToString:@"FILE"])) {
+        if ((![Common string:currentItem.deviceClassName isEqualToString:@"FILE"])) {
             [updateStgPoolAction operationItemActionParameterForName:@"DEDUPlicate"].hidden = YES;
+        } else {
+            
         }
     }
     

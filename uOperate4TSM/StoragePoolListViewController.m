@@ -101,6 +101,22 @@
             }
             parameter.validParameterValue = ((parameterValueCount + compareParameterValueCount) <= maxCount);
         }
+        
+        //
+        // IDENTIFYPRocess == DEDUPlicate=Yes
+        //
+        OperationItemActionParameter *deduplicateParam =  [operationItemAction operationItemActionParameterForName:@"DEDUPlicate"];
+        OperationItemActionParameter *identifyProcessParam =  [operationItemAction operationItemActionParameterForName:@"IDENTIFYPRocess"];
+        
+        identifyProcessParam.hidden = (deduplicateParam.hidden
+                                       ||
+                                        (
+                                         !deduplicateParam.hidden
+                                         &&
+                                         ![Common string:deduplicateParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
+                                        )
+                                       );
+        
     }
     
     if (parameter) {

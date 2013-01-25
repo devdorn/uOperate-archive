@@ -235,10 +235,17 @@
 //    selectedItem = @"Test_P_S_NATive";
 //    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
     
-    action = @"restore storagepool";
+//    action = @"restore storagepool";
+//
+//    selectedItem = @"Test_P_S_NATive";
+//    [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
 
-    selectedItem = @"Test_P_S_NATive";
+    action = @"update storagepool";
+    
+    // POOLTYPE=PRimary, ACCESS_STRATEGY=random
+    selectedItem = @"Test_P_R_NATive";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+
     
 }
 

@@ -67,8 +67,7 @@ NSString *updateLabel = @"update storagepool";
         // open properties window
         [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
         
-        // run differend tests
-        
+        // run the differend tests
         if ([Common string:actionName isEqualToString:backupLabel]) {
             [steps addObjectsFromArray:[KIFTestStep storagePoolStepsToEnsureBackupParameterAndValuesForAccessStrategie:accessStrategy]];
         }
@@ -79,6 +78,10 @@ NSString *updateLabel = @"update storagepool";
 
         if ([Common string:actionName isEqualToString:restoreLabel]) {
             [steps addObjectsFromArray:[KIFTestStep storagePoolStepsToEnsureRestoreParameterAndValues]];
+        }
+        
+        if ([Common string:actionName isEqualToString:updateLabel]) {
+            [steps addObjectsFromArray:[KIFTestStep storagePoolStepsToEnsureUpdateParameterAndValuesForPooltype:pooltype accessStrategie:accessStrategy deviceClassName:deviceClass andPoolFormat:poolFormat]];
         }
         
         // since we don't have all parameters jet to execute and we don't want to save the values > cancel the dialog when finished
