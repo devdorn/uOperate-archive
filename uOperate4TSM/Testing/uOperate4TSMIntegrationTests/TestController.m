@@ -123,10 +123,10 @@
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
     
 //  check labels
-//    [self initializeStoragePoolScenariosToTestDetailLabelsForStoragePools];
+    [self initializeStoragePoolScenariosToTestDetailLabelsForStoragePools];
 
 //  check actions
-//    [self initializeStoragePoolScenariosToTestActionsForStoragePools];
+    [self initializeStoragePoolScenariosToTestActionsForStoragePools];
     
 //  check action properties
     [self initializeStoragePoolScenariosToTestActionPropertiesForStoragePools];
