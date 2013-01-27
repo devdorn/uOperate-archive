@@ -23,6 +23,8 @@
 #import "TsmServerListViewController.h"
 #import "EmptyPanelViewController.h"
 
+#import "Session.h"
+
 #import "SVProgressHUD.h"
 
 #define kLastServerId @"LastServerId"
@@ -183,10 +185,8 @@
     serverController.delegate = self;
 
     // for whatever reason it's not possible to show a modal controller with currentContext,
-    // if we are in the master view of a SplitViewController presented portrait
+    // if we are in the master view of a SplitViewController
     if (Common.isIPad) {
-        // UIInterfaceOrientationIsPortrait(self.interfaceOrientation) &&
-        // TODO: in iOS, the method of presenting a new Viewcontroller (in UIInterfaceOrientationIsPortrait)  crashes, so we just put theServerlist in the current NavigationController since we find a solution....
         [self.navigationController pushViewController:serverController animated:YES];
     } else {
        UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:serverController];
@@ -412,7 +412,7 @@
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         TsmServer *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
         NSString *lastServerId = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerId];
-        if ([selectedServer.itemId isEqualToString:lastServerId]) {
+        if ([Common string:selectedServer.itemId isEqualToString:lastServerId]) {
             [[SettingsStoreUserDefaults sharedStore] setObject:nil forKey:kLastServerId];
             [[SettingsStoreUserDefaults sharedStore] synchronize];
         }
@@ -462,7 +462,8 @@
 
 - (void)selectServerAtIndexPath:(NSIndexPath *)indexPath {
     TsmServer *currentServer = [self.sourceItems objectAtIndex:[indexPath row]]; 
-
+    [Session sharedSession].currentServer = currentServer;
+    
     [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
     

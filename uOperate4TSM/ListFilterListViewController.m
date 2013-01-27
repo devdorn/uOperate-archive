@@ -136,7 +136,7 @@
 - (void)saveTextInputFromTextField:(UITextField *)textField {
     ListFilterProperty *listFilterProperty;
     for (ListFilterProperty *property in self.sourceItems) {
-        if ([property.name isEqualToString:textField.key]) {
+        if ([Common string:property.name isEqualToString:textField.key]) {
             listFilterProperty = property;
             break;
         }
@@ -195,7 +195,7 @@
                 formFieldCell.delegate = self;
                 
                 textField = formFieldCell.textField;
-                textField.placeholder = NOTSET_STRING;// listFilterProperty.filterValueInputInformation;
+                textField.placeholder = NOTSET_STRING;
                 textField.tag = tag;
                 textField.key = listFilterProperty.name;
                 [cell.contentView addSubview:textField];
@@ -221,7 +221,7 @@
         
         NSString *possibleValue = [self.sourceItems objectAtIndex:indexPath.row];
         cell.textLabel.text = possibleValue;
-        if ([possibleValue isEqualToString:self.currentListFilterProperty.filterValue]) {
+        if ([Common string:possibleValue isEqualToString:self.currentListFilterProperty.filterValue]) {
             [self selectCell:cell];
         } else {
             [self deselectCell:cell];

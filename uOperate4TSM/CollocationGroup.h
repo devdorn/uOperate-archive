@@ -12,7 +12,7 @@
 @interface CollocationGroup : OperationItem
 
 @property (nonatomic, copy) NSString *collocationGroupName;
-@property (nonatomic, copy) NSString *description;
+@property (nonatomic, copy) NSString *collocationGroupDescription;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic, copy) NSString *nodeName;

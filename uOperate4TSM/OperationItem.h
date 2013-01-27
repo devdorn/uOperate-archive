@@ -8,8 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseUOperateModel.h"
-
-@class TsmServer;
+#import "TsmServer.h"
 
 @interface OperationItem : BaseUOperateModel
 
@@ -18,6 +17,8 @@
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, getter = hasRunningProcesses) BOOL runningProcesses;
 @property (nonatomic, readonly) OperationItemType operationItemType;
+@property (nonatomic, copy) NSString *contextString;
+
 
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
 + (NSArray *)entitySortColumnTitles;

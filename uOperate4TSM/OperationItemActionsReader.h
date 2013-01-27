@@ -10,6 +10,7 @@
 #import "OperationItem.h"
 
 @class OperationItemAction;
+@class OperationItemActionParameter;
 
 @interface OperationItemActionsReader : NSObject {
     OperationItemType _type;
@@ -23,7 +24,9 @@
 + (NSArray *)hideOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
 
 + (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
-
++ (void)hideOperationItemActionParametersFromOperationItemAction:(OperationItemAction *)action except:(NSArray *)visibleParameter;
++ (void)hideOperationItemActionsParameterValues:(NSArray *)values
+               fromOperationItemActionParameter:(OperationItemActionParameter *)parameter;
 + (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray;
 + (NSArray *)plistContentForOperationItemType:(OperationItemType)type;
 + (NSDictionary *)operationItemActionIdentifierForOperationItemType:(OperationItemType)type;

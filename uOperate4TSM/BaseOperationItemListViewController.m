@@ -140,6 +140,12 @@
     [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
+- (void)setParentOperationItem:(OperationItem *)parentOperationItem {
+    if (parentOperationItem) {
+        self.title = [self.title stringByAppendingFormat:@" (%@)", parentOperationItem.title];
+    }
+}
+
 - (NSString *)formattedLastRefreshDate {
     NSString *result = @"";
     
@@ -427,7 +433,7 @@
     // get the item for the index path
     OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
     
-    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(320, 420) 
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(400, 500)
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item
@@ -492,11 +498,37 @@
     
     NSString *message = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
     if (self.currentOperationItemAction.isParameterless
-        && !self.currentOperationItemAction.customPopUpController) {
+        && !self.currentOperationItemAction.customPopUpController
+        && !self.currentOperationItemAction.subOperationItemsController) {
         [self postCommandWithMessage:message];
         return;
     }
     
+    // attention: we open one level deeper. no popup!
+    if (self.currentOperationItemAction.subOperationItemsController) {
+        // TODO:!
+        if (Common.isIPad) {
+            [self hidePopover];
+        }
+        
+        BaseOperationItemListViewController *operationsController = nil;
+        Class viewControllerClass = NSClassFromString(self.currentOperationItemAction.subOperationItemsController);
+        
+        operationsController = [[viewControllerClass alloc] init];
+        
+        if ([operationsController respondsToSelector:@selector(setCurrentServer:)]) {
+            [operationsController performSelector:@selector(setCurrentServer:) withObject:self.currentServer];
+        }
+        if ([operationsController respondsToSelector:@selector(setParentOperationItem:)]) {
+            [operationsController performSelector:@selector(setParentOperationItem:) withObject:[self.currentOperationItemAction.operationItems  objectAtIndex:0]];
+        }
+
+        [[self navigationController] pushViewController:operationsController animated:YES];
+        
+        return;
+    }
+    
+    // popup/parameter handling
     UINavigationController *navigationController;
     
     // if we have an custom popup controller configured in actions plist,
@@ -518,7 +550,6 @@
     
     [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
     [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-    
     [self presentViewController:navigationController animated:YES completion: nil];
 }
 
@@ -743,7 +774,7 @@
                   forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath{
 
     // uncheck handling
-    if ([[self selectedItems] indexOfObject:currentItem] <= self.selectedItems.count) {
+    if ([[self selectedItems] indexOfObject:currentItem] != NSNotFound) {
         [[self selectedItems] removeObject:currentItem];
         [self deselectCell:[self.tableView cellForRowAtIndexPath:indexPath]];
         [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
@@ -840,6 +871,12 @@
 }
 
 #pragma mark - Misc
+
+- (NSError *)errorForWrongDataSourceKey:(NSString *)dataSourceKey {
+    return [NSError errorWithDomain:ERROR_DOMAIN code:-1
+                           userInfo:[NSDictionary                                                                            dictionaryWithObject:[NSString stringWithFormat:@"Worng dataSourceKey=%@", dataSourceKey]forKey:NSLocalizedDescriptionKey]];
+}
+
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     // we don't want to show (and of course have to manually reposition!) the popover

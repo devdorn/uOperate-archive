@@ -15,6 +15,7 @@
 - (void)setDriveName:(NSString *)driveName {
     _driveName = driveName;
     self.title = driveName;
+    self.contextString = [Common stringWithSpacesQuoted:driveName];
 }
 
 - (OperationItemType)operationItemType {

@@ -18,6 +18,7 @@
 - (void)setVolumeName:(NSString *)volumeName {
     _volumeName = volumeName;
     self.title = volumeName;
+    self.contextString = [Common stringWithSpacesQuoted:volumeName];
 }
 
 - (NSArray *)labelValueListFromObject {
@@ -35,9 +36,8 @@
     return result;
 }
 
-#pragma mark - Sort > Do we need?
+#pragma mark - Sort
 
-// TODO: do we need sort? Where to put SortControl?
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc] initWithKey:@"volumeName" andLabel:@"Volume Name"],

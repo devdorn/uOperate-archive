@@ -20,6 +20,7 @@
 + (UIImage *)convertImageToGrayScale:(UIImage *)image;
 + (NSString *)convertToString:(id)object;
 + (NSString *)localizedBoolean:(BOOL)value;
++ (NSString *)booleanToString:(BOOL)value;
 + (NSNumber *)numberWithString:(NSString *)string;
 + (NSString *)stringFromYesNoType:(YesNoType)yesNoType;
 
@@ -32,6 +33,7 @@
 + (NSString *)stringWithSpacesQuoted:(NSString *)string;
 + (NSString *)stringWithOutSpaces:(NSString *)string;
 
++ (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key hasValue:(NSString *)value;
 + (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value;
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters;
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR;
@@ -39,6 +41,10 @@
 
 + (NSString *)textForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode;
 + (LibraryVolumesSelectionMode)libraryVolumeSelectionModeForText:(NSString *)selectionModeText;
+
++ (NSString *)textForSortDirection:(SortDirection)sortDirection;
++ (SortDirection)sortDirectionForText:(NSString *)sortDirectionText;
+
 + (NSUInteger)maxSelectedItemsForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode;
 
 + (NSURL *)smartURLForString:(NSString *)str;
@@ -48,6 +54,8 @@
 + (CGFloat)radiansToDegrees:(CGFloat) radians;
 + (int)getPart:(int)part fromOperationIdentifier:(int)identifier;
 + (BOOL)isValidOperationIdentifier:(int)operationIdentifier forPart:(int)part
+                 inIdentifiersList:(NSArray *)capabilityIdentifiers;
++ (BOOL)isValidOperationIdentifier:(int)operationIdentifier
                  inIdentifiersList:(NSArray *)capabilityIdentifiers;
 + (NSString *)accessibilityValueForObject:(id)object staticValue:(NSString *)staticValue;
 

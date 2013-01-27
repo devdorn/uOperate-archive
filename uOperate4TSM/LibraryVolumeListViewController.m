@@ -104,8 +104,7 @@
 
 - (void)initToolBar {
     [super initToolBar];
-    // TODO: How to get the maximum width for the toolbarview, if every reachable view has not the right
-    // frame rect at this point of time?
+
     CGFloat toolBarWith = 300.0f;
     
     if (Common.isIPad) {
@@ -153,7 +152,7 @@
         for (NSString *name in preselectedVolumeNames) {
             // find name in sourceItems
             NSUInteger foundIdx = [sourceItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-                if ([name  isEqualToString:((LibraryVolume *)obj).volumeName]) {
+                if ([Common string:name isEqualToString:((LibraryVolume *)obj).volumeName]) {
                     *stop = YES;
                     return YES;
                 }
@@ -251,7 +250,6 @@
         // VolumeName
         ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:nil andPossibleFilterValues:nil];
         volumeFilter.title = @"Volume Name";
-        volumeFilter.filterValueInputInformation = volumeFilter.title;
         [_listFilterProperties addObject:volumeFilter];
         
         // Status 
@@ -261,7 +259,7 @@
         [_listFilterProperties addObject:statusFilter];
         
         // Server
-        // Values are requested if when FilterDialog opened
+        // Values are requested when FilterDialog opened
         ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:kOwnerFilterName filterValue:nil];
         serverFilter.title = kOwnerFilterTitle;
         [_listFilterProperties addObject:serverFilter];
@@ -328,7 +326,6 @@
 }
 
 #pragma mark - ListFilterListViewControllerDelegate
-
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
                        doneFiltering:(BOOL)done {
     if (done) {
@@ -338,7 +335,7 @@
         // deselect all
         [self deselectAll:nil];
     }
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:NULL];
 }
 
 #pragma mark - TableView

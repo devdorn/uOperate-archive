@@ -13,7 +13,7 @@
 @interface AdminSchedule : BaseTsmSchedule
 
 @property (nonatomic, copy) NSString *command;
-@property (nonatomic, copy) NSString *description;
+@property (nonatomic, copy) NSString *adminScheduleDescription;
 @property (nonatomic, getter = isActive) BOOL active;
 
 @end

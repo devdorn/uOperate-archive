@@ -39,7 +39,7 @@
     _defaultLabelWidth = self.headlineLabel.frame.size.width;
     
     self.symbolLabel.hidden = YES;
-    UIFont *urwTecSymbol = [UIFont fontWithName:@"UrwTec Symbol" size:24.0];
+    UIFont *urwTecSymbol = [UIFont fontWithName:@"UrwTec Symbol" size:36.0];
     self.symbolLabel.backgroundColor = [UIColor clearColor];
     [self.symbolLabel setFont:urwTecSymbol];
 

@@ -13,8 +13,7 @@
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, copy) NSString *filterValue;
-@property (nonatomic, copy) NSString *filterValueInputInformation;
-@property (nonatomic, copy) NSString *validationExpression;
+@property (nonatomic, strong) NSArray *validationExpressions;
 @property (nonatomic, strong) NSMutableArray *possibleFilterValues;
 
 + (NSDictionary *)dictionaryForListFilterPropertiesWithValues:(NSArray *)listFilterProperties;

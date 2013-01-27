@@ -12,15 +12,15 @@
 @interface ConnectedComputer : OperationItem
 
 @property (nonatomic) YesNoType archiveDeleteAllowed;
-@property (nonatomic) NSDecimal bytesReceivedLastSession;
-@property (nonatomic) NSDecimal bytesSendLastSession;
+@property (nonatomic, strong) NSDecimalNumber *bytesReceivedLastSession;
+@property (nonatomic, strong) NSDecimalNumber *bytesSendLastSession;
 @property (nonatomic, copy) NSString *communicationMethodLastSession;
 @property (nonatomic) float communicationWaitLastSession;
 @property (nonatomic) CompressType compression;
 @property (nonatomic) float durationOfLastSession;
 @property (nonatomic, copy) NSString *hLAddress;
 @property (nonatomic) float idleWaitLastSession;
-@property (nonatomic) UInt8 invalidSignOnCount;
+@property (nonatomic) NSUInteger invalidSignOnCount;
 @property (nonatomic, strong) NSDate *lastAccessDate;
 @property (nonatomic, copy) NSString *lLAddress;
 @property (nonatomic) YesNoType locked;

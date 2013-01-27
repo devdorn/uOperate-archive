@@ -103,6 +103,11 @@
         }
         result = [dateFormatter stringFromDate:(NSDate *)object];
     }
+    
+    if ([object isKindOfClass:[NSDecimalNumber class]]) {
+        result =  [((NSDecimalNumber *)object) descriptionWithLocale:[NSLocale currentLocale]];
+    }
+    
     return result;
 }
 
@@ -112,6 +117,10 @@
     } else {
         return [Common localizedString:@"No" withLocalisationPrefix:@"Simple"];
     }
+}
+
++ (NSString *)booleanToString:(BOOL)value {
+    return (value) ? @"Yes" : @"No";
 }
 
 + (NSString *)localizedStringWithLocalisationPrefix:(NSString *)prefix {
@@ -197,6 +206,13 @@
     return trimmedString;
 }
 
++ (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key hasValue:(NSString *)value {
+    return [self filterArray:sourceArray
+              withDictionary:[[NSDictionary alloc] initWithObjectsAndKeys:value, key, nil]
+                      withOR:NO
+               andExactMatch:YES];
+}
+
 + (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value {
     return [self filterArray:sourceArray withDictionary:[[NSDictionary alloc] initWithObjectsAndKeys:value, key, nil]];
 }
@@ -279,6 +295,15 @@
     
     return result;
 }
+
++ (NSString *)textForSortDirection:(SortDirection)sortDirection {
+    return ((sortDirection == SortDirectionAscending) ? @"Ascending" : @"Descending");
+}
+
++ (SortDirection)sortDirectionForText:(NSString *)sortDirectionText {
+    return ((sortDirectionText == [Common textForSortDirection:SortDirectionAscending]) ? SortDirectionAscending : SortDirectionDescending);
+}
+
 
 + (NSUInteger)maxSelectedItemsForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode {
     NSUInteger maxSelectedItems;
@@ -480,6 +505,19 @@
         if ([obj isKindOfClass:[Capability class]]) {
             int compareIdentifierPart = [Common getPart:part fromOperationIdentifier: ((Capability *)obj).identifier];
             if (compareIdentifierPart == identifierPart) {
+                *stop = YES;
+                return YES;
+            }
+        }
+        return NO;
+    }];
+    return (idx < capabilityIdentifiers.count);
+}
+
++ (BOOL)isValidOperationIdentifier:(int)operationIdentifier inIdentifiersList:(NSArray *)capabilityIdentifiers {
+    NSUInteger idx = [capabilityIdentifiers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+        if ([obj isKindOfClass:[Capability class]]) {
+            if (((Capability *)obj).identifier == operationIdentifier) {
                 *stop = YES;
                 return YES;
             }

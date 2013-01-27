@@ -21,7 +21,7 @@
 @property (nonatomic, copy) NSString *hLName;
 @property (nonatomic, copy) NSString *lLName;
 @property (nonatomic, copy) NSString *nodeName;
-@property (nonatomic) NSDecimal objectId;
+@property (nonatomic, strong) NSDecimalNumber *objectId;
 @property (nonatomic) ObjectType objectType;
 @property (nonatomic, copy) NSString *owner;
 

@@ -133,6 +133,7 @@
         self.currentSortDirection = SortDirectionAscending;
     }
     [self setSortImageWithDirection:_currentSortDirection];
+    _sortDirectionButton.accessibilityValue = [Common textForSortDirection:_currentSortDirection];
 
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
         [self.delegate sortView:self didSelectSortItemAtIndex:_currenItemIndex withDirection:_currentSortDirection];
@@ -238,6 +239,7 @@
     // new sort, new Text
     if (currentTitle != [newItem label]) {
         [_columnSortButton setTitle:newItem.label forState:UIControlStateNormal];
+        _columnSortButton.accessibilityValue = newItem.label;
     }
     
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
@@ -337,6 +339,8 @@
                                                   forState:UIControlStateNormal
                                                     target:self action:@selector(changeSort:event:) frame:columnSortFrame];
     [_columnSortButton centerVerticallyInRect:rect];
+    _columnSortButton.accessibilityLabel = @"Sort by column";
+    _columnSortButton.accessibilityValue = firstItemText.label;
     [self addSubview:_columnSortButton];
 
     CGRect sortDirectionFrame = CGRectMake(columnSortFrame.origin.x + columnSortFrame.size.width + 10.0f, 0.0f, 40.0f, 32.0f);
@@ -344,6 +348,8 @@
     _sortDirectionButton = [UTThemeManager barButtonWithImage:nil forState:UIControlStateNormal target:self action:@selector(changeSort:event:) frame:sortDirectionFrame];
     [self setSortImageWithDirection:_currentSortDirection];
     [_sortDirectionButton centerVerticallyInRect:rect];
+    _sortDirectionButton.accessibilityLabel = @"Sort direction";
+    _sortDirectionButton.accessibilityValue = [Common textForSortDirection:_currentSortDirection];
     
     [self addSubview:_sortDirectionButton];
 }

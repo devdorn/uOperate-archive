@@ -4,7 +4,7 @@
 <array>
 	<dict>
         <key>Identifier</key>
-		<integer>010101</integer>
+		<integer>10101</integer>
         <key>Name</key>
 		<string>AUDIT LIBrary</string>
 		<key>Title</key>
@@ -54,7 +54,7 @@
 	</dict>
     <dict>
         <key>Identifier</key>
-		<integer>010102</integer>
+		<integer>10102</integer>
         <key>Name</key>
 		<string>CHECKIn LIBVolume</string>
 		<key>Title</key>
@@ -113,6 +113,8 @@
                         <string>ServerList</string>
                         <key>Name</key>
                         <string>OWNer</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -182,7 +184,7 @@
                         <key>Information</key>
                         <string>0-9999</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^\d{0,4}$]]></string>
+                        <string><![CDATA[^[0-9]{1,4}$]]></string>
                     </dict>
                     <dict>
                         <key>Type</key>
@@ -192,7 +194,7 @@
                         <key>Information</key>
                         <string>0-9999</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^\d{0,4}$]]></string>
+                        <string><![CDATA[^[0-9]{1,4}$]]></string>
                     </dict>
                 </array>
             </dict>
@@ -200,7 +202,7 @@
     </dict>
     <dict>
         <key>Identifier</key>
-		<integer>010103</integer>
+		<integer>10103</integer>
         <key>Name</key>
 		<string>CHECKOut LIBVolume</string>
 		<key>Title</key>
@@ -300,7 +302,7 @@
     </dict>
     <dict>
         <key>Identifier</key>
-		<integer>010104</integer>
+		<integer>10104</integer>
         <key>Name</key>
 		<string>LABEL LIBVolume</string>
 		<key>Title</key>
@@ -407,7 +409,7 @@
                         <key>Information</key>
                         <string>0-9999</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^\d{0,4}$]]></string>
+                        <string><![CDATA[^[0-9]{1,4}$]]></string>
                     </dict>
                 </array>
             </dict>
@@ -415,12 +417,12 @@
     </dict>
     <dict>
         <key>Identifier</key>
-		<integer>010105</integer>
+		<integer>10105</integer>
         <key>Name</key>
 		<string>Library Volumes</string>
 		<key>Title</key>
 		<string>library volumes</string>
-        <key>customPopUpController</key>
+        <key>CustomPopUpController</key>
         <string>LibraryVolumeListViewController</string>
     </dict>
 </array>

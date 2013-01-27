@@ -12,7 +12,7 @@
 @interface PolicySet : OperationItem
 
 @property (nonatomic, copy) NSString *defaultManagementClass;
-@property (nonatomic, copy) NSString *description;
+@property (nonatomic, copy) NSString *policySetDescription;
 @property (nonatomic, copy) NSString *domainName;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;

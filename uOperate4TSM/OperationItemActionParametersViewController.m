@@ -74,6 +74,8 @@
     // let the responsable Controller (hopefully the guy we got the OperationItemAction in the first place) handle
     // connected parameter checks and let him disable parameters if necessary
     [self validateParametersWithChangedParameter:nil];
+    [_executeButton setEnabled:self.operationItemAction.isValidForExecution];
+    
     // deletes nil values and set invalid values to nil
     [self.operationItemAction cleanValuesForParameters];
 
@@ -127,12 +129,8 @@
             
        isValid = [self.delegate operationItemActionParametersViewController:self evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]
          withChangedParameter:parameter];
-    }
-    
-    if (isValid) {
-        [_executeButton setEnabled:YES];
-    } else {
-        [_executeButton setEnabled:NO];
+
+       _executeButton.enabled = self.operationItemAction.isValidForExecution && isValid;
     }
 }
 
@@ -141,6 +139,17 @@
     
     [self validateParametersWithChangedParameter:parameter];
     [[self tableView] reloadData];
+}
+
+- (void)needsDataForOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter
+                                       withBlock:(void (^)(id data, NSError * error))block {
+    
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(operationItemActionParametersViewController:needsDataForOperationItemActionParameter:withBlock:)]) {
+        
+        [self.delegate operationItemActionParametersViewController:self needsDataForOperationItemActionParameter:operationItemActionParameter withBlock:block];
+    }
 }
 
 #pragma mark -
@@ -220,7 +229,7 @@
     cell.textLabel.text = [parameter name];
     cell.accessibilityLabel = [parameter name];
     
-    if ([cellType isEqualToString:kDynamicListParameter]) {
+    if ([Common string:cellType isEqualToString:kDynamicListParameter]) {
         cell.detailTextLabel.text = [[[parameter parameterValue] operationItemActionParameterValues] count] > 0 
         ? [NSString stringWithFormat:@"%@...",[(OperationItemActionParameterValue *) [[[parameter parameterValue] operationItemActionParameterValues] objectAtIndex:0] content]]
         : NOTSET_STRING; 
@@ -268,6 +277,8 @@
         valuesController = [[OperationItemActionParameterValuesViewController alloc] initWithOperationItemActionParameter:param];
     }
 
+    valuesController.delegate = self;
+    
     [[self navigationController] pushViewController:valuesController animated:YES];
     [tableView deselectRowAtIndexPath:indexPath animated:NO];
 }

@@ -11,6 +11,7 @@
 #import "OperationItemActionParameterValue.h"
 #import "OperationItemActionParameterComplexValue.h"
 #import "BaseCell.h"
+#import "Library.h"
 #import "UIView+Size.h"
 
 #define kYes @"Yes"
@@ -111,12 +112,23 @@
 }
 
 
-- (NSArray *)additionalSourceItems {
-    return [NSArray arrayWithObjects:
-            [self.operationItemActionParameter operationItemActionValueWithContent:kYes],
-            [self.operationItemActionParameter operationItemActionValueWithContent:kBulk],
-            nil];
+- (BOOL)shouldInsertBulk {
+    Library *currentLibray = [self.operationItemActionParameter.operationItems objectAtIndex:0];
+    return [Common string:currentLibray.libraryType isEqualToString:@"SCSI"];
 }
+
+- (NSArray *)additionalSourceItems {
+    NSMutableArray *result = [NSMutableArray arrayWithObjects:
+                              [self.operationItemActionParameter operationItemActionValueWithContent:kYes],
+                              nil];
+    
+    if ([self shouldInsertBulk]) {
+        [result addObject:[self.operationItemActionParameter operationItemActionValueWithContent:kBulk]];
+    }
+    
+    return result;
+}
+
 
 #pragma mark - TableView
 - (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
@@ -170,9 +182,9 @@
         }
         
         // cell has current value?
-        if ([possibleValue.content isEqualToString:comparableValue]) {
+        if ([Common string:possibleValue.content isEqualToString:comparableValue]) {
             [self setSelectedItem:possibleValue];
-            if ([[self selectedItems] indexOfObject:possibleValue] < [[self selectedItems] count]) {
+            if ([[self selectedItems] indexOfObject:possibleValue] != NSNotFound) {
                 [self selectCell:cell];
             } else {
                 [self deselectCell:cell];

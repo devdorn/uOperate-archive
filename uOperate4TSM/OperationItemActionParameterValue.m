@@ -19,7 +19,7 @@
         _type = type;
         _content = content;
         _operationItemActionParameter = operationItemActionParameter;
-        _required = NO;
+        _required = operationItemActionParameter.isRequired;
         _defaultValue = NO;
     }
     return self;

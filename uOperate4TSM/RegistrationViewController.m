@@ -254,7 +254,7 @@
             if (mimeType == nil) {
                 [self stopFinalizingRegistrationProcessWithStatus:@"No Content-Type!"];
                 // TODO Check, if mimetype is JSON! This schould be an error code or error message from the server!!
-            } else if (![mimeType isEqualToString:@"application/json"]) {
+            } else if (![Common string:mimeType isEqualToString:@"application/json"]) {
                 [self stopFinalizingRegistrationProcessWithStatus:[NSString stringWithFormat:@"Unsupported Content-Type (%@)", mimeType]];
             } else {
                 [self updateStatus:@"Response OK."];
@@ -269,7 +269,7 @@
             if (mimeType == nil) {
                 [self stopReceiveWithStatus:@"No Content-Type!"];
                 // TODO Check, if mimetype is JSON! This schould be an error code or error message from the server!!
-            } else if ([mimeType isEqualToString:@"application/json"]) {
+            } else if ([Common string:mimeType isEqualToString:@"application/json"]) {
                 // Respone is ok, but we have to do something with it!!
                 [self updateStatus:@"Response OK."];
             } else if (![[CredentialImportViewController supportedMIMETypes] containsObject:mimeType] ) {

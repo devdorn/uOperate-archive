@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -33,7 +34,10 @@ PATHS	LAST_UPDATE			        TIMESTAMP	0	0	FALSE	Last Update Date/Time
         public string Lun { get; set; }
         public int InitiatorId { get; set; }
         public string Directory { get; set; }
-        public string Online { get; set; }
+        [JsonProperty("online")]
+        public bool IsOnline { get; set; }
+        [JsonProperty("autoDetect")]
+        public bool IsAutoDetect { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
     }

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>Identifier</key>
+		<integer>10401</integer>
+		<key>Name</key>
+		<string>SET PATH ONLINE</string>
+		<key>Title</key>
+		<string>set %d path(s) online</string>
+	</dict>
+	<dict>
+		<key>Identifier</key>
+		<integer>10402</integer>
+		<key>Name</key>
+		<string>SET PATH OFFLINE</string>
+		<key>Title</key>
+		<string>set %d path(s) offline</string>
+	</dict>
+	<dict>
+		<key>Identifier</key>
+		<integer>10403</integer>
+		<key>Name</key>
+		<string>UPDate PATH</string>
+		<key>Title</key>
+		<string>update path</string>
+        <key>UpdateAction</key>
+        <true/>
+		<key>ParameterGroups</key>
+		<array>
+			<dict>
+				<key>Parameters</key>
+				<array>
+					<dict>
+						<key>Name</key>
+						<string>AUTODetect</string>
+                        <key>UpdatePropertyName</key>
+                        <string>autoDetect</string>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>Yes</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>No</string>
+							</dict>
+						</array>
+					</dict>
+				</array>
+			</dict>
+			<dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>LibraryList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                        <key>Name</key>
+						<string>LIBRary</string>
+                        <key>UpdatePropertyName</key>
+                        <string>libraryName</string>
+						<key>Required</key>
+						<true/>
+                    </dict>
+				</array>
+			</dict>
+			<dict>
+				<key>Parameters</key>
+				<array>
+					<dict>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Name</key>
+						<string>DEVIce</string>
+                        <key>UpdatePropertyName</key>
+                        <string>device</string>
+					</dict>
+					<dict>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Name</key>
+						<string>DIRectory</string>
+                        <key>UpdatePropertyName</key>
+                        <string>directory</string>
+					</dict>
+					<dict>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Name</key>
+						<string>EXTERNALManager</string>
+                        <key>UpdatePropertyName</key>
+                        <string>externalManager</string>
+					</dict>
+				</array>
+			</dict>
+			<dict>
+				<key>Parameters</key>
+				<array>
+					<dict>
+						<key>Name</key>
+						<string>ONLine</string>
+                        <key>UpdatePropertyName</key>
+                        <string>online</string>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>Yes</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>No</string>
+							</dict>
+						</array>
+					</dict>
+				</array>
+			</dict>
+		</array>
+	</dict>
+</array>
+</plist>

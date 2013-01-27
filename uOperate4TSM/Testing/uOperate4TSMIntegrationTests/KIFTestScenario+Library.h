@@ -10,6 +10,7 @@
 
 @interface KIFTestScenario (Library)
 
-+ (id)libraryScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId andServer:(NSString *)serverId;
++ (id)libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:(NSString *)itemId;
++ (id)libraryScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId;
 
 @end

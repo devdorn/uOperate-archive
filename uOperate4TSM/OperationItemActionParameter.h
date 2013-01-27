@@ -19,9 +19,12 @@
 #define kDynamicListParameter @"DynamicListParameter"
 #define kNumericParameter @"NumericParameter"
 #define kStringParameter @"StringParameter"
+#define kTextParameter @"TextParameter"
 #define kCustomControlParameter @"CustomControlParameter"
 
 #define kDataSourceKeyServerList @"ServerList"
+#define kDataSourceKeyLibraryList @"LibraryList"
+#define kDataSourceKeyStoragePoolList @"StoragePoolList"
 
 @interface OperationItemActionParameter : NSObject <NSCopying, NSCoding>
 
@@ -42,12 +45,15 @@
 @property (nonatomic, getter = isHidden) BOOL hidden;
 @property (nonatomic, getter = shouldSaveParameterValuesForOperationItems) BOOL saveParameterValuesForOperationItems;
 @property (nonatomic, copy) NSString * dataSourceKey;
-@property (nonatomic, copy) NSString *validationExpression;
+@property (nonatomic, strong) NSArray *validationExpressions;
 @property (nonatomic, copy) NSString *customValuesControllerName;
 @property (nonatomic, getter = isRootParameter) BOOL rootParameter;
 @property (nonatomic, copy) NSString *keyForUserDefaults;
 @property (nonatomic, readonly) NSArray *operationItems;
 @property (nonatomic, getter = hasValidParameterValue) BOOL validParameterValue;
+@property (nonatomic, getter = isUpdateActionParameterValue) BOOL updateActionParameterValue;
+@property (nonatomic, copy) NSString *updatePropertyName;
+@property (nonatomic) NSInteger maxDynamicListValueSelection;
 
 - (NSString *)executionCommand;
 

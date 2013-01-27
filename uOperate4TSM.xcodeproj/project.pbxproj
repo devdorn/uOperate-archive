@@ -79,6 +79,18 @@
 		012AF82C160214AA00A7D892 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF823160214AA00A7D892 /* Icon.png */; };
 		012AF82D160214AA00A7D892 /* Icon-Small@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF824160214AA00A7D892 /* Icon-Small@2x.png */; };
 		012AF82E160214AA00A7D892 /* Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF825160214AA00A7D892 /* Icon-72.png */; };
+		012CB6D816A4351D000C4DEA /* StoragePoolListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6D716A4351D000C4DEA /* StoragePoolListViewController.m */; };
+		012CB6D916A4351D000C4DEA /* StoragePoolListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6D716A4351D000C4DEA /* StoragePoolListViewController.m */; };
+		012CB6DB16A44891000C4DEA /* StoragePoolActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */; };
+		012CB6DC16A44891000C4DEA /* StoragePoolActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */; };
+		012CB6DE16A6FD93000C4DEA /* TextViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 012CB6DD16A6FD92000C4DEA /* TextViewCell.xib */; };
+		012CB6DF16A6FD93000C4DEA /* TextViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 012CB6DD16A6FD92000C4DEA /* TextViewCell.xib */; };
+		012CB6E216A6FED0000C4DEA /* TextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E116A6FECE000C4DEA /* TextViewCell.m */; };
+		012CB6E316A6FED0000C4DEA /* TextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E116A6FECE000C4DEA /* TextViewCell.m */; };
+		012CB6E616A6FF38000C4DEA /* BaseTextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */; };
+		012CB6E716A6FF38000C4DEA /* BaseTextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */; };
+		012CB6EA16AEEAE4000C4DEA /* KIFTestScenario+StoragePool.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E916AEEAE1000C4DEA /* KIFTestScenario+StoragePool.m */; };
+		012CB6ED16AEEB09000C4DEA /* KIFTestStep+StoragePool.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6EC16AEEB07000C4DEA /* KIFTestStep+StoragePool.m */; };
 		0136C837156A47B80085118A /* MenuGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C836156A47B80085118A /* MenuGroup.m */; };
 		0136C83A156A49010085118A /* OperationsMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C839156A49010085118A /* OperationsMenu.m */; };
 		0136C83F156A682D0085118A /* DriveListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C83E156A682D0085118A /* DriveListViewController.m */; };
@@ -153,6 +165,18 @@
 		01A3B39215AB09F8005735C5 /* BaseCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A3B39115AB09F8005735C5 /* BaseCustomCell.m */; };
 		01A3B3A315AB294D005735C5 /* VolListTextFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A3B3A115AB294C005735C5 /* VolListTextFieldCell.m */; };
 		01A3B3A415AB294D005735C5 /* VolListTextFieldCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01A3B3A215AB294D005735C5 /* VolListTextFieldCell.xib */; };
+		01A58971169AE56E00356A5A /* DatamoverListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A58970169AE56E00356A5A /* DatamoverListViewController.m */; };
+		01A58972169AE56E00356A5A /* DatamoverListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A58970169AE56E00356A5A /* DatamoverListViewController.m */; };
+		01A58974169AE96500356A5A /* DatamoverActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01A58973169AE96500356A5A /* DatamoverActions.plist */; };
+		01A58975169AE96500356A5A /* DatamoverActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01A58973169AE96500356A5A /* DatamoverActions.plist */; };
+		01A58977169B04EA00356A5A /* PathActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01A58976169B04EA00356A5A /* PathActions.plist */; };
+		01A58978169B04EA00356A5A /* PathActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01A58976169B04EA00356A5A /* PathActions.plist */; };
+		01A5897B169B09FD00356A5A /* PathListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A5897A169B09FC00356A5A /* PathListViewController.m */; };
+		01A5897C169B09FD00356A5A /* PathListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A5897A169B09FC00356A5A /* PathListViewController.m */; };
+		01A5897F169D93C000356A5A /* KIFTestStep+Datamover.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A5897E169D93BF00356A5A /* KIFTestStep+Datamover.m */; };
+		01A58982169D93D000356A5A /* KIFTestStep+Path.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A58981169D93CF00356A5A /* KIFTestStep+Path.m */; };
+		01A58985169D93E600356A5A /* KIFTestScenario+Datamover.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A58984169D93E500356A5A /* KIFTestScenario+Datamover.m */; };
+		01A58988169D93F500356A5A /* KIFTestScenario+Path.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A58987169D93F400356A5A /* KIFTestScenario+Path.m */; };
 		01A6E5AA15889678002FB79B /* OperationItemActionParametersViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */; };
 		01A6E5B41588F0D5002FB79B /* OperationItemCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5B21588F0D5002FB79B /* OperationItemCell.m */; };
 		01A6E5B51588F0D5002FB79B /* OperationItemCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01A6E5B31588F0D5002FB79B /* OperationItemCell.xib */; };
@@ -715,6 +739,7 @@
 		01F8A01B15FA12F9004D7FEC /* grayArrow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A00715FA12F9004D7FEC /* grayArrow@2x.png */; };
 		01F8A03A15FA23C0004D7FEC /* ServerMenuCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F8A03915FA23BE004D7FEC /* ServerMenuCell.m */; };
 		01F8A03C15FA2509004D7FEC /* ServerMenuCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */; };
+		01FCCA7E16946A630071E921 /* TestHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FCCA7D16946A630071E921 /* TestHelper.m */; };
 		01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01FF5A1815B2F32F00D6C318 /* TestActions.plist */; };
 		01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */; };
 		01FF5A2015B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1F15B4141400D6C318 /* BaseOperationItemActionParameterValuesTableViewController.m */; };
@@ -865,6 +890,18 @@
 		012AF823160214AA00A7D892 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
 		012AF824160214AA00A7D892 /* Icon-Small@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-Small@2x.png"; sourceTree = "<group>"; };
 		012AF825160214AA00A7D892 /* Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon-72.png"; sourceTree = "<group>"; };
+		012CB6D616A4351D000C4DEA /* StoragePoolListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolListViewController.h; sourceTree = "<group>"; };
+		012CB6D716A4351D000C4DEA /* StoragePoolListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolListViewController.m; sourceTree = "<group>"; };
+		012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = StoragePoolActions.plist; sourceTree = "<group>"; };
+		012CB6DD16A6FD92000C4DEA /* TextViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = TextViewCell.xib; sourceTree = "<group>"; };
+		012CB6E016A6FECD000C4DEA /* TextViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TextViewCell.h; sourceTree = "<group>"; };
+		012CB6E116A6FECE000C4DEA /* TextViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TextViewCell.m; sourceTree = "<group>"; };
+		012CB6E416A6FF36000C4DEA /* BaseTextViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseTextViewCell.h; sourceTree = "<group>"; };
+		012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseTextViewCell.m; sourceTree = "<group>"; };
+		012CB6E816AEEAE1000C4DEA /* KIFTestScenario+StoragePool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestScenario+StoragePool.h"; sourceTree = "<group>"; };
+		012CB6E916AEEAE1000C4DEA /* KIFTestScenario+StoragePool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestScenario+StoragePool.m"; sourceTree = "<group>"; };
+		012CB6EB16AEEB06000C4DEA /* KIFTestStep+StoragePool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestStep+StoragePool.h"; sourceTree = "<group>"; };
+		012CB6EC16AEEB07000C4DEA /* KIFTestStep+StoragePool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestStep+StoragePool.m"; sourceTree = "<group>"; };
 		013328071581E14D000B9C36 /* TsmServerMenuListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmServerMenuListViewController.h; sourceTree = "<group>"; };
 		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
 		0136C838156A49010085118A /* OperationsMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenu.h; sourceTree = "<group>"; };
@@ -977,6 +1014,20 @@
 		01A3B3A115AB294C005735C5 /* VolListTextFieldCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VolListTextFieldCell.m; sourceTree = "<group>"; };
 		01A3B3A215AB294D005735C5 /* VolListTextFieldCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VolListTextFieldCell.xib; sourceTree = "<group>"; };
 		01A3B3A515AB3264005735C5 /* FormFieldCellDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FormFieldCellDelegate.h; sourceTree = "<group>"; };
+		01A5896F169AE56E00356A5A /* DatamoverListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DatamoverListViewController.h; sourceTree = "<group>"; };
+		01A58970169AE56E00356A5A /* DatamoverListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DatamoverListViewController.m; sourceTree = "<group>"; };
+		01A58973169AE96500356A5A /* DatamoverActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = DatamoverActions.plist; sourceTree = "<group>"; };
+		01A58976169B04EA00356A5A /* PathActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = PathActions.plist; sourceTree = "<group>"; };
+		01A58979169B09FC00356A5A /* PathListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PathListViewController.h; sourceTree = "<group>"; };
+		01A5897A169B09FC00356A5A /* PathListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PathListViewController.m; sourceTree = "<group>"; };
+		01A5897D169D93BE00356A5A /* KIFTestStep+Datamover.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestStep+Datamover.h"; sourceTree = "<group>"; };
+		01A5897E169D93BF00356A5A /* KIFTestStep+Datamover.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestStep+Datamover.m"; sourceTree = "<group>"; };
+		01A58980169D93CF00356A5A /* KIFTestStep+Path.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestStep+Path.h"; sourceTree = "<group>"; };
+		01A58981169D93CF00356A5A /* KIFTestStep+Path.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestStep+Path.m"; sourceTree = "<group>"; };
+		01A58983169D93E400356A5A /* KIFTestScenario+Datamover.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestScenario+Datamover.h"; sourceTree = "<group>"; };
+		01A58984169D93E500356A5A /* KIFTestScenario+Datamover.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestScenario+Datamover.m"; sourceTree = "<group>"; };
+		01A58986169D93F400356A5A /* KIFTestScenario+Path.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestScenario+Path.h"; sourceTree = "<group>"; };
+		01A58987169D93F400356A5A /* KIFTestScenario+Path.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestScenario+Path.m"; sourceTree = "<group>"; };
 		01A6E5A815889678002FB79B /* OperationItemActionParametersViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParametersViewController.h; sourceTree = "<group>"; };
 		01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParametersViewController.m; sourceTree = "<group>"; };
 		01A6E5B11588F0D5002FB79B /* OperationItemCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemCell.h; sourceTree = "<group>"; };
@@ -1290,6 +1341,8 @@
 		01F8A03815FA23BD004D7FEC /* ServerMenuCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerMenuCell.h; sourceTree = "<group>"; };
 		01F8A03915FA23BE004D7FEC /* ServerMenuCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerMenuCell.m; sourceTree = "<group>"; };
 		01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ServerMenuCell.xib; sourceTree = "<group>"; };
+		01FCCA7C16946A630071E921 /* TestHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TestHelper.h; sourceTree = "<group>"; };
+		01FCCA7D16946A630071E921 /* TestHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TestHelper.m; sourceTree = "<group>"; };
 		01FF5A1815B2F32F00D6C318 /* TestActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TestActions.plist; sourceTree = "<group>"; };
 		01FF5A1B15B401BF00D6C318 /* BaseFormFieldCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseFormFieldCell.h; sourceTree = "<group>"; };
 		01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseFormFieldCell.m; sourceTree = "<group>"; };
@@ -1412,8 +1465,8 @@
 				01A27797159A132300A3E0F6 /* OperationItemViewController */,
 				01157E6D15751BB300253664 /* OperationItemDetailViewController.h */,
 				01157E6E15751BB300253664 /* OperationItemDetailViewController.m */,
-				017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */,
 				017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */,
+				017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */,
 				0104CFE915BEF497008B7C77 /* ListFilterListViewController.h */,
 				0104CFEA15BEF497008B7C77 /* ListFilterListViewController.m */,
 				015B58031666705200150723 /* ActionsTableViewController.h */,
@@ -1512,6 +1565,9 @@
 				01FF5A1815B2F32F00D6C318 /* TestActions.plist */,
 				0119242B159C55D20007F253 /* LibraryActions.plist */,
 				0119242D159DE9330007F253 /* DriveActions.plist */,
+				01A58973169AE96500356A5A /* DatamoverActions.plist */,
+				012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */,
+				01A58976169B04EA00356A5A /* PathActions.plist */,
 			);
 			name = OperationItemActionLists;
 			sourceTree = "<group>";
@@ -1609,6 +1665,11 @@
 				01B0EBB015935B17001836C9 /* FormFieldCell.m */,
 				01B0EBB215935B8A001836C9 /* FormFieldCell.xib */,
 				01A3B3A515AB3264005735C5 /* FormFieldCellDelegate.h */,
+				012CB6DD16A6FD92000C4DEA /* TextViewCell.xib */,
+				012CB6E016A6FECD000C4DEA /* TextViewCell.h */,
+				012CB6E116A6FECE000C4DEA /* TextViewCell.m */,
+				012CB6E416A6FF36000C4DEA /* BaseTextViewCell.h */,
+				012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */,
 				01FF5A1B15B401BF00D6C318 /* BaseFormFieldCell.h */,
 				01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */,
 				01A3B39015AB09F8005735C5 /* BaseCustomCell.h */,
@@ -1707,10 +1768,10 @@
 				013B927E158F649400F43568 /* OperationItemActionParameter.m */,
 				013B9281158F64E900F43568 /* OperationItemActionParameterValue.h */,
 				013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */,
-				013B9284158F68B000F43568 /* OperationItemActionLogEntry.h */,
-				013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */,
 				01B8611415ADB2810016A101 /* OperationItemActionParameterComplexValue.h */,
 				01B8611515ADB2810016A101 /* OperationItemActionParameterComplexValue.m */,
+				013B9284158F68B000F43568 /* OperationItemActionLogEntry.h */,
+				013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */,
 			);
 			name = OperationItemAction;
 			sourceTree = "<group>";
@@ -1737,6 +1798,12 @@
 				0136C892156CF0E80085118A /* BaseOperationItemListViewController.h */,
 				0136C893156CF0E80085118A /* BaseOperationItemListViewController.m */,
 				01BF8C6215D27C61003527BC /* CustomActionPopUpController.h */,
+				01A5896F169AE56E00356A5A /* DatamoverListViewController.h */,
+				01A58970169AE56E00356A5A /* DatamoverListViewController.m */,
+				01A58979169B09FC00356A5A /* PathListViewController.h */,
+				01A5897A169B09FC00356A5A /* PathListViewController.m */,
+				012CB6D616A4351D000C4DEA /* StoragePoolListViewController.h */,
+				012CB6D716A4351D000C4DEA /* StoragePoolListViewController.m */,
 			);
 			name = OperationItemViewController;
 			sourceTree = "<group>";
@@ -1884,6 +1951,20 @@
 				01C3B82F1681F101007298CF /* KIFTestScenario+Library.m */,
 				01C3B8311681F11E007298CF /* KIFTestStep+Library.h */,
 				01C3B8321681F11E007298CF /* KIFTestStep+Library.m */,
+				01A58983169D93E400356A5A /* KIFTestScenario+Datamover.h */,
+				01A58984169D93E500356A5A /* KIFTestScenario+Datamover.m */,
+				01A5897D169D93BE00356A5A /* KIFTestStep+Datamover.h */,
+				01A5897E169D93BF00356A5A /* KIFTestStep+Datamover.m */,
+				01A58986169D93F400356A5A /* KIFTestScenario+Path.h */,
+				01A58987169D93F400356A5A /* KIFTestScenario+Path.m */,
+				01A58980169D93CF00356A5A /* KIFTestStep+Path.h */,
+				01A58981169D93CF00356A5A /* KIFTestStep+Path.m */,
+				012CB6E816AEEAE1000C4DEA /* KIFTestScenario+StoragePool.h */,
+				012CB6E916AEEAE1000C4DEA /* KIFTestScenario+StoragePool.m */,
+				012CB6EB16AEEB06000C4DEA /* KIFTestStep+StoragePool.h */,
+				012CB6EC16AEEB07000C4DEA /* KIFTestStep+StoragePool.m */,
+				01FCCA7C16946A630071E921 /* TestHelper.h */,
+				01FCCA7D16946A630071E921 /* TestHelper.m */,
 			);
 			name = uOperate4TSMIntegrationTests;
 			path = Testing/uOperate4TSMIntegrationTests;
@@ -2001,8 +2082,8 @@
 				01687AED15E7CC6C004DFBFC /* Session.m */,
 				01A86A5F165A2EDB003F8412 /* RequestResultStatus.h */,
 				01F3E2B21653E52D005BE3F0 /* RequestResultStatus.m */,
-				018C424115E3D92500D620A8 /* ObjectMappings.h */,
 				018C424215E3D92500D620A8 /* ObjectMappings.m */,
+				018C424115E3D92500D620A8 /* ObjectMappings.h */,
 				01ABBFDF1576585500FDD481 /* Common */,
 				0136C833156A45280085118A /* Menu */,
 				013B9279158F61F300F43568 /* OperationItems */,
@@ -2622,6 +2703,10 @@
 				01B46BC2167A43DD00BA09C9 /* SVProgressHUD.bundle in Resources */,
 				01B46BC3167A43DD00BA09C9 /* Default@2x~iphone.png in Resources */,
 				01B46BC4167A43DD00BA09C9 /* UrwTec Symbol.ttf in Resources */,
+				01A58975169AE96500356A5A /* DatamoverActions.plist in Resources */,
+				01A58978169B04EA00356A5A /* PathActions.plist in Resources */,
+				012CB6DC16A44891000C4DEA /* StoragePoolActions.plist in Resources */,
+				012CB6DF16A6FD93000C4DEA /* TextViewCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2834,6 +2919,10 @@
 				01932E181649B5000029A480 /* SVProgressHUD.bundle in Resources */,
 				01F6326F1670BBDD0039B671 /* Default@2x~iphone.png in Resources */,
 				01F632711672265D0039B671 /* UrwTec Symbol.ttf in Resources */,
+				01A58974169AE96500356A5A /* DatamoverActions.plist in Resources */,
+				01A58977169B04EA00356A5A /* PathActions.plist in Resources */,
+				012CB6DB16A44891000C4DEA /* StoragePoolActions.plist in Resources */,
+				012CB6DE16A6FD93000C4DEA /* TextViewCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3032,6 +3121,18 @@
 				01C3B82D1680C9F1007298CF /* KIFTestStep+Common.m in Sources */,
 				01C3B8301681F101007298CF /* KIFTestScenario+Library.m in Sources */,
 				01C3B8331681F11E007298CF /* KIFTestStep+Library.m in Sources */,
+				01FCCA7E16946A630071E921 /* TestHelper.m in Sources */,
+				01A58972169AE56E00356A5A /* DatamoverListViewController.m in Sources */,
+				01A5897C169B09FD00356A5A /* PathListViewController.m in Sources */,
+				01A5897F169D93C000356A5A /* KIFTestStep+Datamover.m in Sources */,
+				01A58982169D93D000356A5A /* KIFTestStep+Path.m in Sources */,
+				01A58985169D93E600356A5A /* KIFTestScenario+Datamover.m in Sources */,
+				01A58988169D93F500356A5A /* KIFTestScenario+Path.m in Sources */,
+				012CB6D916A4351D000C4DEA /* StoragePoolListViewController.m in Sources */,
+				012CB6E316A6FED0000C4DEA /* TextViewCell.m in Sources */,
+				012CB6E716A6FF38000C4DEA /* BaseTextViewCell.m in Sources */,
+				012CB6EA16AEEAE4000C4DEA /* KIFTestScenario+StoragePool.m in Sources */,
+				012CB6ED16AEEB09000C4DEA /* KIFTestStep+StoragePool.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3162,6 +3263,11 @@
 				01B46A5C1676154200BA09C9 /* StoragePoolVolume.m in Sources */,
 				01B46A5F1676157E00BA09C9 /* TsmAdministrator.m in Sources */,
 				01B46A62167615AE00BA09C9 /* TsmSession.m in Sources */,
+				01A58971169AE56E00356A5A /* DatamoverListViewController.m in Sources */,
+				01A5897B169B09FD00356A5A /* PathListViewController.m in Sources */,
+				012CB6D816A4351D000C4DEA /* StoragePoolListViewController.m in Sources */,
+				012CB6E216A6FED0000C4DEA /* TextViewCell.m in Sources */,
+				012CB6E616A6FF38000C4DEA /* BaseTextViewCell.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

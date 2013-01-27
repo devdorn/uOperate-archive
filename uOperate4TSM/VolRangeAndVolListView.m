@@ -203,7 +203,7 @@
         
     }
     
-    // TODO: better validation error display
+    // validation error display
     if (valid) {
         [textField showInputValidationVisualisationWithResult:valid];
     } else {
@@ -286,6 +286,7 @@
     
     self.volumesTextField.delegate = self;
     self.volumesTextField.leftViewMode = UITextFieldViewModeAlways;
+    self.volumesTextField.accessibilityLabel = @"volume list or volume range";
     
     // manual segment handling!!
     [self.segmentedControl removeAllSegments];

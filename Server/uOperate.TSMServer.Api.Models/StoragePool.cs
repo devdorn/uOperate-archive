@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -64,7 +65,8 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public string Access { get; set; }
         public string Description { get; set; }
         public string OverflowLocation { get; set; }
-        public string Collate { get; set; }
+        public string Cache { get; set; }
+        public string Collocate { get; set; }
         public byte ReclamationThreshold { get; set; }
         public int MaximumScratchVolumesAllowed { get; set; }
         public int NumberOfScratchColumesUsed { get; set; }
@@ -77,15 +79,22 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public DateTime LastUpdate { get; set; }
         public string ReclaimStoragePool { get; set; }
         public int MigrationDelay { get; set; }
-        public string MigrationContinue { get; set; }
+        public bool MigrationContinue { get; set; }
         public string StoragePoolDataFormat { get; set; }
         public string CopyStoragePools { get; set; }
         public string ActiveDataPools { get; set; }
-        public string ContinueCopyOnError { get; set; }
-        public string CRCData { get; set; }
-        public byte ReclamationProcess { get; set; }
+        public bool ContinueCopyOnError { get; set; }
+        public bool CRCData { get; set; }
+        public byte ReclamationProcesses { get; set; }
         public string OffsiteReclamationLimit { get; set; }
         public string ReclamationType { get; set; }
         public int ShredCount { get; set; }
+        public string AutoCopy { get; set; }
+        [JsonProperty("deDuplicateData")]
+        public bool isDeDuplicateData { get; set; }
+        public int IdentifyProcess { get; set; }
+        
+        // information comes from the deviceclass table. We have to query for DeviceClassName.... 
+        public DeviceClassAccessStrategie DeviceClassAccessStrategie { get; set; }
     }
 }

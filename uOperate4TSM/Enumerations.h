@@ -94,3 +94,10 @@ typedef enum FilespaceRenameType{
     FilespaceRenameTypeYes,
     FilespaceRenameTypeClient
 } FilespaceRenameType;
+
+
+typedef enum DeviceClassAccessStrategie{
+    DeviceClassAccessStrategieSequential,
+    DeviceClassAccessStrategieRandom
+} DeviceClassAccessStrategie;
+

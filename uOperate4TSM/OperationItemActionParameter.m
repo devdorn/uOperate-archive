@@ -17,6 +17,12 @@
 
 #define kKVOPath @"parameterValues"
 
+@interface OperationItemActionParameter()
+{
+    NSString *_currentUpdateValue;
+}
+@end
+
 @implementation OperationItemActionParameter
 
 - (id)initWithName:(NSString *)name type:(NSString *)type andOperationItemActionParameterGroup:(OperationItemActionParameterGroup *)operationItemActionParameterGroup {
@@ -46,6 +52,7 @@
     if (copy) {
         [copy setParameterValue: [self.parameterValue copyWithZone:zone]];
         [copy setPossibleValues:[[NSMutableArray alloc] initWithArray:self.possibleValues copyItems:YES]];
+        [copy setValidationExpressions:[[NSMutableArray alloc] initWithArray:self.validationExpressions copyItems:YES]];
         
         // Set primitives
         [copy setName:self.name];
@@ -58,11 +65,14 @@
         [copy setInformation:self.information];
         [copy setSaveParameterValuesForOperationItems:self.shouldSaveParameterValuesForOperationItems];
         [copy setDataSourceKey:self.dataSourceKey];
-        [copy setValidationExpression:self.validationExpression];
+
         [copy setCustomValuesControllerName:self.customValuesControllerName];
         [copy setKeyForUserDefaults:self.keyForUserDefaults];
         [copy setRootParameter:self.rootParameter];
         [copy setValidParameterValue:self.validParameterValue];
+        [copy setUpdateActionParameterValue:self.updateActionParameterValue];
+        [copy setUpdatePropertyName:self.updatePropertyName];
+        [copy setMaxDynamicListValueSelection:self.maxDynamicListValueSelection];
         
         // we can't make a deep copy because we have an infinite loop
         // pointer must be set from the parent (OperationItemActionParameterGroup in this case)
@@ -72,8 +82,6 @@
         for (OperationItemActionParameterValue *value in ((OperationItemActionParameter *)copy).possibleValues) {
             value.operationItemActionParameter = copy;
         }
-        
-//        XLog(@"copy : %@", [copy name]);        
     }
     
     return copy;
@@ -89,15 +97,18 @@
     [encoder encodeObject:self.type forKey:@"type"];    
     [encoder encodeBool:self.required forKey:@"required"];    
     [encoder encodeBool:self.disabled forKey:@"disabled"]; 
-    [encoder encodeBool:self.hidden forKey:@"hidden"];     
-    [encoder encodeObject:self.information forKey:@"information"];        
+    [encoder encodeBool:self.hidden forKey:@"hidden"];
+    [encoder encodeObject:self.information forKey:@"information"];
     [encoder encodeBool:self.saveParameterValuesForOperationItems forKey:@"saveParameterValuesForOperationItems"];            
     [encoder encodeObject:self.dataSourceKey forKey:@"dataSourceKey"];                
-    [encoder encodeObject:self.validationExpression forKey:@"validationExpression"];                    
+    [encoder encodeObject:self.validationExpressions forKey:@"validationExpressions"];                    
     [encoder encodeObject:self.customValuesControllerName forKey:@"customValuesControllerName"];
     [encoder encodeObject:self.parameterValue forKey:@"parameterValue"]; 
     [encoder encodeObject:self.keyForUserDefaults forKey:@"keyForUserDefaults"]; 
-    [encoder encodeBool:self.rootParameter forKey:@"rootParameter"];     
+    [encoder encodeBool:self.rootParameter forKey:@"rootParameter"];
+    [encoder encodeBool:self.updateActionParameterValue forKey:@"updateActionParameterValue"];
+    [encoder encodeObject:self.updatePropertyName forKey:@"updatePropertyName"];
+    [encoder encodeInt:self.maxDynamicListValueSelection forKey:@"maxDynamicListValueSelection"];
     
 }
 
@@ -110,15 +121,18 @@
         self.type = [decoder decodeObjectForKey:@"type"];
         self.required = [decoder decodeBoolForKey:@"required"];
         self.disabled = [decoder decodeBoolForKey:@"disabled"];   
-        self.hidden = [decoder decodeBoolForKey:@"hidden"];           
+        self.hidden = [decoder decodeBoolForKey:@"hidden"];
         self.information = [decoder decodeObjectForKey:@"information"];              
         self.saveParameterValuesForOperationItems = [decoder decodeBoolForKey:@"saveParameterValuesForOperationItems"];                   
         self.dataSourceKey = [decoder decodeObjectForKey:@"dataSourceKey"];                      
-        self.validationExpression = [decoder decodeObjectForKey:@"validationExpression"];  
+        self.validationExpressions = [decoder decodeObjectForKey:@"validationExpressions"];  
         self.customValuesControllerName = [decoder decodeObjectForKey:@"customValuesControllerName"];          
         self.parameterValue = [decoder decodeObjectForKey:@"parameterValue"];  
         self.keyForUserDefaults = [decoder decodeObjectForKey:@"keyForUserDefaults"];  
         self.rootParameter = [decoder decodeBoolForKey:@"rootParameter"];
+        self.updateActionParameterValue = [decoder decodeBoolForKey:@"updateActionParameterValue"];
+        self.updatePropertyName = [decoder decodeObjectForKey:@"updatePropertyName"];
+        self.maxDynamicListValueSelection = [decoder decodeIntForKey:@"maxDynamicListValueSelection"];
     }
     return self;
 }
@@ -153,7 +167,8 @@
     if (operationItem) {
         result = operationItem.title;            
     }
-    //no space lowercase
+    
+    // no space lowercase
     result = [Common stringWithOutSpaces : [[result stringByAppendingFormat:@"%@%@", action.name, self.name] lowercaseString]];
     
     //    XLog(@"Key = %@", result);
@@ -195,18 +210,22 @@
         if (self.saveParameterValuesForOperationItems 
             && self.isRootParameter
             && !(_parameterValue.operationItemActionParameters 
-                 && _parameterValue.operationItemActionParameterValues)) {
+                 && _parameterValue.operationItemActionParameterValues))
+        {
             OperationItemActionParameter *defrostedParam = [self loadFromUserDefault];
             if (defrostedParam) {
                 defrostedParam.possibleValues = self.possibleValues;
                 [self parameterValueWithDefrostedParameter:defrostedParam];
-//                XLog(@"_parameterValue.operationItemActionParameterValue.content = %@", _parameterValue.operationItemActionParameterValue.content);
             }
+        } else if (self.isUpdateActionParameterValue) {
+            _parameterValue = [self parameterValueFromOperationItem];
         }
     }
     
-    // Default is set if required param and no value set
-    if (self.isRequired && !_parameterValue.operationItemActionParameterValue) {
+    // Default is set if required param and no value set (of course not on dynamic values)
+    if (self.isRequired
+        && !_parameterValue.operationItemActionParameterValue
+        && ![Common string:self.type isEqualToString:kDynamicListParameter]) {
         _parameterValue.operationItemActionParameterValue = self.operationItemActionParameterDefaultValue;
     }
     
@@ -216,9 +235,7 @@
 - (OperationItemActionParameterComplexValue *)parameterValueWithDefrostedParameter:(OperationItemActionParameter *)defrostedParam {
         // first check "normal" values
         for (OperationItemActionParameterValue *value in defrostedParam.parameterValue.operationItemActionParameterValues) {
-//            XLog(@"defrosted value = %@", value.content);
             OperationItemActionParameterValue *newValue = [self operationItemActionParameterValueFromFrozenValue:value];
-//            XLog(@"newValue from defrosted value = %@", newValue.content);
             if (newValue) {
                 if (!_parameterValue.operationItemActionParameterValues) {
                     _parameterValue.operationItemActionParameterValues = [[NSMutableArray alloc] init];
@@ -245,7 +262,6 @@
                 newParam.parameterValue = [[OperationItemActionParameterComplexValue alloc] init];
                 
                 newParam.parameterValue =  [newParam parameterValueWithDefrostedParameter:defrostedSubParam];
-//                XLog(@"**** about to add parameter:%@ with value %@ from defrosted:%@", newParam.name, newParam.parameterValue.operationItemActionParameterValue.content, defrostedSubParam.name);
                 
                 if (!_parameterValue.operationItemActionParameters) {
                     _parameterValue.operationItemActionParameters = [[NSMutableArray alloc] init];
@@ -281,9 +297,59 @@
     } else {
         // we are manualy typed, let's build a stabil object (don't trust frozen objects)
         result = [[OperationItemActionParameterValue alloc] initWithType:self.type content:frozenValue.content andOperationItemActionParameter:self]; 
-        // we need one aditional setting from parameter. Everything else should be calculated at runtime ;)
-        result.required = self.required;
     }
+    return result;
+}
+
+- (OperationItemActionParameterComplexValue *)parameterValueFromOperationItem {
+    if (!self.isRootParameter || self.operationItems.count == 0) {
+        return nil;
+    }
+    
+    OperationItemActionParameterComplexValue *result = [[OperationItemActionParameterComplexValue alloc] init];
+    OperationItem *currentOperationItem = [self.operationItems objectAtIndex:0];
+    
+    NSString *currentValue;
+    
+    if (self.updatePropertyName) {
+        id propVal = [currentOperationItem valueForKey:self.updatePropertyName];
+        if ([propVal isEqual:[NSNumber numberWithInt:NSNotFound]]
+            || [propVal isEqual:NSDecimalNumber.maximumDecimalNumber]) {
+            currentValue = nil;
+        } else {
+            currentValue = [Common convertToString:[currentOperationItem valueForKey:self.updatePropertyName]];
+        }
+    }
+
+    if (!currentValue) {
+        return result;
+    }
+
+    BOOL addMultible = NO;
+    NSArray *values;
+    
+    if ([Common string:self.type isEqualToString:kDynamicListParameter]) {
+        // we have to check, if there are multiple values
+        values = [currentValue componentsSeparatedByString:@","];
+        addMultible = values.count > 0;
+    }
+    
+    if (addMultible) {
+        result.operationItemActionParameterValues = [[NSMutableArray alloc] init];
+        for (NSString *newVal in values) {
+            OperationItemActionParameterValue *paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.type content:newVal andOperationItemActionParameter:self];
+            [result.operationItemActionParameterValues addObject:paramVal];
+        }
+    } else {
+        // check bool "List"
+        if ([self isBooleanListParameter]) {
+            currentValue = [self convertStringValueToListEntry:currentValue];
+        }
+        
+        OperationItemActionParameterValue *paramVal = [[OperationItemActionParameterValue alloc] initWithType:self.type content:currentValue andOperationItemActionParameter:self];
+        result.operationItemActionParameterValue = paramVal;
+    }
+    
     return result;
 }
 
@@ -291,8 +357,6 @@
     if (!self.isRootParameter) {
         return nil;
     }
-    
-//    XLog(@"ParameterName : %@ with key %@", self.name, self.keyForUserDefaults);
     
     OperationItemActionParameter *result;
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore] 
@@ -304,13 +368,15 @@
             result.operationItemActionParameterGroup = self.operationItemActionParameterGroup;
         }
     }
-    //    XLog(@"ParameterName : %@ with key %@", result.name, [self keyForCurrentParameter]);
     return result;
 }
 
 - (void)cleanValues {
     if (!self.hasValidParameterValue) {
         self.parameterValue.operationItemActionParameterValue = nil;
+        if (!self.isRequired) {
+            self.validParameterValue = YES;
+        }
     }
 
     if (!self.parameterValue.operationItemActionParameterValue) {
@@ -324,8 +390,6 @@
 }
 
 - (void)saveAsUserDefault {
-//    XLog(@"ParameterName : %@ with key %@", self.name, self.keyForUserDefaults);
-    
     [self cleanValues];
     NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
     [[SettingsStoreUserDefaults sharedStore] 
@@ -334,9 +398,32 @@
 }
 
 - (BOOL)isManualParameterType {
-    return ([[self type] isEqualToString:kNumericParameter]
+    return ([Common string:self.type isEqualToString:kNumericParameter]
             ||
-            [[self type] isEqualToString:kStringParameter]);
+            [Common string:self.type isEqualToString:kStringParameter]
+            ||
+            [Common string:self.type isEqualToString:kTextParameter]);
+}
+
+- (BOOL)isUpdateMode {
+    return self.isUpdateActionParameterValue && self.operationItems.count == 1;
+}
+
+- (NSString *)currentUpdateValue {
+    if (!_currentUpdateValue) {
+        if (self.updatePropertyName) {
+            _currentUpdateValue = [Common convertToString:[[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName]];
+            if ([self isBooleanListParameter]) {
+                _currentUpdateValue = [self convertStringValueToListEntry:[Common convertToString:_currentUpdateValue]];
+            }
+            if ([_currentUpdateValue isEqualToString:[[NSNumber numberWithInt:NSNotFound] stringValue]]
+                || [_currentUpdateValue isEqualToString:[NSDecimalNumber.maximumDecimalNumber stringValue]]) {
+                _currentUpdateValue = nil;
+            }
+        }
+    }
+
+    return _currentUpdateValue;
 }
 
 - (NSString *)executionCommandWithString:(NSString *)result andParameter:(OperationItemActionParameter *)parameter{
@@ -354,8 +441,9 @@
         }
     }
 
+    BOOL hasChangedValue = NO;
     // if parameter is static list (we have pre-defined values) , then we have to check if values still valid.
-    if (parameter.visiblePossibleValues.count && ![parameter.type isEqualToString:kDynamicListParameter]) {
+    if (parameter.visiblePossibleValues.count && ![Common string:parameter.type isEqualToString:kDynamicListParameter]) {
         for (OperationItemActionParameterValue *value in parameter.visiblePossibleValues) {
             
             // if possible Value contains param, proceed with parameter 
@@ -372,16 +460,12 @@
                 
                 if (foundIdx < parameter.parameterValue.operationItemActionParameters.count) {
                     OperationItemActionParameter *param =[parameter.parameterValue.operationItemActionParameters objectAtIndex:foundIdx];
-//                    XLog(@"Entering loop with param: %@", param.name);
-//                    XLog(@"result pre-loop: %@", result);
                     NSString *loopResult = [param executionCommandWithString:nil andParameter:param];
                     if (loopResult) {
                         result = [result stringByAppendingFormat:@" %@", loopResult];
                     }
-//                    XLog(@"with post-loop: %@", result);
                 }
             } else {
-                OperationItemActionParameterValue *valueWithContent;
                 NSString *content;
                 
                 // first find "normal" values with content
@@ -394,33 +478,98 @@
                         return NO;
                     }];
                     
-                    if (foundIdx < parameter.parameterValue.operationItemActionParameterValues.count) {
-                        valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
+                    if (foundIdx != NSNotFound) {
+                        OperationItemActionParameterValue *valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
                         // we should have a string!
                         content = [Common stringWithSpacesQuoted:valueWithContent.content];
                     }    
                 } else { // custom cells are responsable for there content. they are not pre-defined
                     content = parameter.parameterValue.operationItemActionParameterValue.content;
                 }
+                
+                if (parameter.isUpdateMode) {
+                    if ([Common string:content isEqualToString:self.currentUpdateValue]) {
+                        content = nil;
+                    }
+                }
 
                 if (content) {
                     result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
+                } 
+            }
+        }
+
+        // if we are in "update mode", check if any value is empty and original not. so we make sure, that we update an empty value (delete)
+        if (parameter.isUpdateMode) {
+            if (parameter.currentUpdateValue) {
+                if (!parameter.parameterValue.operationItemActionParameterValues.count){
+                    result = [NSString stringWithFormat:@"%@=%@", parameter.name, @"\"\""];
                 }
             }
         }
     } else {
         // Parameter Values are not pre-defined and so, we don't need to check if they are in the list of possible values
-        NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
+        NSMutableArray *parameterValues = [[NSMutableArray alloc] init];
+        
         for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
             NSString *content = value.content;
+            // handle update mode for single not pre-defined values
+            // Check if equal
+            if (parameter.isUpdateMode && ![Common string:parameter.type isEqualToString:kDynamicListParameter]) {
+                if ([Common string:content isEqualToString:parameter.currentUpdateValue]) {
+                    content = nil;
+                }
+            }
+            
             if (content) {
-                //content = [Common stringWithSpacesQuoted:content];
-                [tmpArray addObject:content];
+                [parameterValues addObject:content];
+            }
+        }
+
+        // if we are in "update mode" and have at least one change in a dynamic list
+        // we have to update the whole dynamic values
+        // otherwise we just clear the values, because they are the same - nothing to update
+        // handle updatemode for multible values
+        if (parameter.isUpdateMode) {
+            if (parameter.currentUpdateValue) {
+                if (!parameter.parameterValue.operationItemActionParameterValues.count){
+                    [parameterValues addObject:@"\"\""];
+                } else {
+                    if ([Common string:parameter.type isEqualToString:kDynamicListParameter]) {
+                        NSArray *values = [self.currentUpdateValue componentsSeparatedByString:@","];
+                        
+                        if (values.count) {
+                            // if we have different array sizes > change
+                            if (values.count != parameter.parameterValue.operationItemActionParameterValues.count) {
+                                hasChangedValue = YES;
+                            } else {
+                                // check if value is in the array > no change, if the value is not in the array > change
+                                for (OperationItemActionParameterValue *value in parameter.parameterValue.operationItemActionParameterValues) {
+                                    NSString *content = value.content;
+                                    if ([values indexOfObject:content] == NSNotFound) {
+                                        hasChangedValue = YES;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            if (!hasChangedValue) {
+                                parameterValues = [[NSMutableArray alloc] init];
+                            }
+                        }
+                    }
+                }
             }
         }
         
-        if ([tmpArray count] > 0) {
-            result = [NSString stringWithFormat:@"%@=%@", self.name, [tmpArray componentsJoinedByString:@","]];
+        if ([parameterValues count] > 0) {
+            NSString *values = [parameterValues componentsJoinedByString:@","];
+            result = [NSString stringWithFormat:@"%@=%@", self.name, [Common stringWithSpacesQuoted:values]];
+        } else {
+            // we have a "delete update"
+            if (hasChangedValue) {
+                result = [NSString stringWithFormat:@"%@=%@", self.name, @"\"\""];
+            }
         }
     }
     
@@ -479,7 +628,7 @@
     // if found in possible Values, use this, else create one
     for (OperationItemActionParameterValue *val in self.possibleValues) {
         if ([val.content isKindOfClass:[NSString class]]
-            && [val.content isEqualToString:content]) {
+            && [Common string:val.content isEqualToString:content]) {
             result = val;
             break;
         }
@@ -501,6 +650,23 @@
 
 - (NSArray *)operationItems {
     return self.operationItemActionParameterGroup.operationItemAction.operationItems;
+}
+
+- (NSString *)convertStringValueToListEntry:(NSString *)value {
+    if (value) {
+        return (([value isEqualToString:@"1"]) ? @"Yes" : @"No");
+    } else {
+        return nil;
+    }
+}
+
+- (BOOL)isBooleanListParameter {
+    BOOL isBool = (self.possibleValues.count == 2);
+    for (OperationItemActionParameterValue *val in self.possibleValues) {
+        isBool &= [Common string:val.content isEqualToString:@"Yes"]
+        || [Common string:val.content isEqualToString:@"No"];
+    }
+    return isBool;
 }
 
 #pragma mark -

@@ -26,11 +26,12 @@
 // Servers
 + (TsmServer *)serverWithId:(NSString *)itemId fromDataSource:(NSArray *)dataSource;
 - (TsmServers *)loadLocalServers;
-- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList;
 - (void)saveServerListAsUserDefault:(NSMutableArray *)serverList;
 - (void)loadServersWithRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
 - (void)loadLocalServerListWithRequestIdentifier:(id)requestIdentifier
                                         andBlock:(void (^)(id data, NSError * error))block;
+
+- (NSMutableArray *)searchForTitel:(NSString *)title inList:(NSArray *)operationItemsList;
 
 // Capabilities
 - (void)loadCapabilityIdentifiersForServer:(TsmServer *)server
@@ -71,13 +72,28 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                            andBlock:(void (^)(id data, NSError * error))block;
 
 // Libraries
-- (void)loadLibrariesForServer:(TsmServer *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
+- (void)loadLibrariesForServer:(TsmServer *)server
+         withRequestIdentifier:(id)requestIdentifier
+                      andBlock:(void (^)(id data, NSError * error))block;
+
 - (void)loadLibraryVolumesForLibrary:(Library *)library
                           withFilter:(NSDictionary *)filter
                    requestIdentifier:(id)requestIdentifier
                             andBlock:(void (^)(id data, NSError * error))block;
 
 // Drives
-- (void)loadDrivesForServer:(TsmServer *)server withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError * error))block;
+- (void)loadDrivesForServer:(TsmServer *)server
+      withRequestIdentifier:(id)requestIdentifier
+                   andBlock:(void (^)(id data, NSError * error))block;
+
+// Datamovers
+- (void)loadDatamoversForServer:(TsmServer *)server
+          withRequestIdentifier:(id)requestIdentifier
+                       andBlock:(void (^)(id data, NSError *error))block;
+
+// Paths
+- (void)loadPathsForServer:(TsmServer *)server
+     withRequestIdentifier:(id)requestIdentifier
+                  andBlock:(void (^)(id data, NSError *error))block;
 
 @end

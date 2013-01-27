@@ -14,6 +14,9 @@
 #import "Drive.h"
 #import "Library.h"
 #import "LibraryVolume.h"
+#import "Datamover.h"
+#import "Path.h"
+#import "StoragePool.h"
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
@@ -49,6 +52,10 @@
 - (RKObjectManager *)objectManager {
     RKURL *baseUrl = [RKURL URLWithBaseURL:
                       [NSURL URLWithString:[[SettingsManager sharedManager] baseServerUrl]]];
+    if (!baseUrl) {
+        return nil;
+    }
+    
     BOOL initMappings = YES;
     
 //    RKLogSetAppLoggingLevel(RKLogLevelDebug);
@@ -65,7 +72,7 @@
     }
     
     // base url changed (should only be the case in development)
-    if (![baseUrl.absoluteString isEqualToString:_objectManager.baseURL.absoluteString]) {
+    if (![Common string:baseUrl.absoluteString isEqualToString:_objectManager.baseURL.absoluteString]) {
         _objectManager = nil;
         _objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
         initMappings = YES;
@@ -148,7 +155,7 @@
     if ([[SettingsManager sharedManager] useDemoData]) {
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] fetchServerList];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyServerData];
             block(data, nil);
         }];
         return;
@@ -167,7 +174,7 @@
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] fetchLocalServerList];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyLocalServerList];
             block(data, nil);
         }];
         return;
@@ -207,9 +214,8 @@
 }
 
 + (TsmServer *)serverWithId:(NSString *)itemId fromDataSource:(NSArray *)dataSource{
-    
     for (TsmServer *server in dataSource) {
-        if ([[server itemId] isEqualToString:itemId]) {
+        if ([Common string:server.itemId isEqualToString:itemId]) {
             return server;
         }
     }
@@ -230,8 +236,8 @@
     [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
-- (NSMutableArray *)searchForServerWithServerName:(NSString *)serverName inList:(NSArray *)serverList{
-    return [[Common filterArray:serverList withKey:@"serverName" containsValue:serverName] mutableCopy];
+- (NSMutableArray *)searchForTitel:(NSString *)title inList:(NSArray *)operationItemsList{
+    return [[Common filterArray:operationItemsList withKey:@"title" containsValue:title] mutableCopy];
 }
 
 - (void)executeCommand:(ActionCommand *)actionCommand
@@ -268,9 +274,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[NSMutableArray alloc]init];
-            [data addObject:[[Capability alloc] initWithIdentifier:10100]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10200]];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyIdentifiersForServer:server];
             block(data, nil);
         }];
         return;
@@ -291,15 +295,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[NSMutableArray alloc]init];
-            [data addObject:[[Capability alloc] initWithIdentifier:10101]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10102]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10103]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10104]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10105]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10201]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10202]];
-            [data addObject:[[Capability alloc] initWithIdentifier:10203]];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyIdentifiersForServer:server
+                                                                          andOperationItems:operationItems];
             block(data, nil);
         }];
         return;
@@ -452,6 +449,19 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             // ignore
             break;
         }
+        case OperationItemTypeDatamover: {
+            [self loadDatamoversForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+        case OperationItemTypePath: {
+            [self loadPathsForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+        case OperationItemTypeStoragePool: {
+            [self loadStoragePoolsForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+            
         case OperationItemTypeUnknown:{
             // ignore
             break;
@@ -473,7 +483,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] fetchLibrariesForServer:server];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyLibrariesForServer:server];
             block(data, nil);
         }];
         return;
@@ -493,7 +503,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] fetchLibraryVolumesForLibrary:library];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyLibraryVolumesForLibrary:library];
             block(data, nil);
         }];
         return;
@@ -529,13 +539,77 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] fetchDrivesForServer:server];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyDrivesForServer:server];
             block(data, nil);
         }];
         return;
     }
     
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"drives"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+
+#pragma mark - Datamovers
+
+- (void)loadDatamoversForServer:(TsmServer *)server
+      withRequestIdentifier:(id)requestIdentifier
+                   andBlock:(void (^)(id data, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyDatamoversForServer:server];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"datamovers"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+#pragma mark - Paths
+
+- (void)loadPathsForServer:(TsmServer *)server
+          withRequestIdentifier:(id)requestIdentifier
+                       andBlock:(void (^)(id data, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyPathsForServer:server];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"paths"]
+                         withServer:server
+                  requestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+#pragma mark - StoragePools
+
+- (void)loadStoragePoolsForServer:(TsmServer *)server
+     withRequestIdentifier:(id)requestIdentifier
+                  andBlock:(void (^)(id data, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolsForServer:server];
+            block(data, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"storagepools"]
                          withServer:server
                   requestIdentifier:requestIdentifier
                          usingBlock:block];
@@ -686,8 +760,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             
             __block RequestResultStatus *resultStatus;
             
-            // we had make sure, that there is no status object elsewhere....
-            // TODO: think about this. Do we have any other ideas?
+            // we had to make sure, that there is no status object elsewhere....
             NSArray *data = [objects filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
                 if ([evaluatedObject isKindOfClass:[RequestResultStatus class]]) {
                     resultStatus = evaluatedObject;
@@ -777,7 +850,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
 #pragma mark - Dummy Data
 
-- (NSMutableArray *)fetchLocalServerList {
+- (NSMutableArray *)dummyLocalServerList {
     NSMutableArray *result;
     NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
                                objectForKey:klocalServerList];
@@ -792,21 +865,21 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     
     if (serverIds) {
         // we have to get the real data from our server for these serverNames
-        result = [self fetchServerListForServerIds:serverIds];
+        result = [self dummyServerListForServerIds:serverIds];
     }
 
     return result;
 }
 
-- (NSMutableArray *)fetchServerListForServerIds:(NSMutableArray *)serverIds {
+- (NSMutableArray *)dummyServerListForServerIds:(NSMutableArray *)serverIds {
     // DUMMY, at this point we must call our data server!
-    NSMutableArray *serverList = [self fetchDummyServerData];
+    NSMutableArray *serverList = [self dummyServerData];
     NSMutableArray *result = [[NSMutableArray alloc] init];
 
     // we have to go with serverIds here, because we need the same order as before
     for (NSString *serverId in serverIds) {
         for (TsmServer *server in serverList) {
-            if ([server.itemId isEqualToString:serverId]) {
+            if ([Common string:server.itemId isEqualToString:serverId]) {
                 [result addObject:server];
             }
         }
@@ -815,12 +888,38 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
-- (NSMutableArray *)fetchServerList {
-    // Some random values
-    return [self fetchDummyServerData];
+- (NSMutableArray *)dummyIdentifiersForServer:(TsmServer *)server {
+    NSMutableArray *data = [[NSMutableArray alloc]init];
+    for (int i = 10100; i < 60300; i = i + 100) {
+        [data addObject:[[Capability alloc] initWithIdentifier:i]];
+    }
+    return data;
 }
 
-- (NSMutableArray *)fetchLibraryVolumesForLibrary:(Library *)library {
+- (NSMutableArray *)dummyIdentifiersForServer:(TsmServer *)server
+                            andOperationItems:(NSArray *)operationItems {
+    
+    NSMutableArray *data = [[NSMutableArray alloc]init];
+    for (int i = 10100; i < 60300; i = i + 100) {
+        for (int j = 1; j < 10; j++) {
+            int num = i + j;
+//            XLog(@"capabilies = %d", num);
+            [data addObject:[[Capability alloc] initWithIdentifier:num]];
+        }
+    }
+
+//    [data addObject:[[Capability alloc] initWithIdentifier:10101]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10102]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10103]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10104]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10105]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10201]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10202]];
+//    [data addObject:[[Capability alloc] initWithIdentifier:10203]];
+    return data;
+}
+
+- (NSMutableArray *)dummyLibraryVolumesForLibrary:(Library *)library {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 100 ; i++) {
         LibraryVolume *libVol = [[LibraryVolume alloc] init];
@@ -853,7 +952,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
-- (NSMutableArray *)fetchDrivesForServer:(TsmServer *)server {
+- (NSMutableArray *)dummyDrivesForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
@@ -891,7 +990,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
-- (NSMutableArray *)fetchLibrariesForServer:(TsmServer *)server {
+- (NSMutableArray *)dummyLibrariesForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 50; i++) {
         Library *library = [[Library alloc] init];
@@ -953,7 +1052,24 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
    return [NSString stringWithFormat:[string stringByAppendingString:@"_%d"], counter];
 }
 
-- (NSMutableArray *)fetchDummyServerData {
+- (NSString *)dummyStringWithLength:(NSUInteger)length {
+    NSString *result = @"";
+    
+    if ([self dummyDescription].length >= length) {
+        result = [[self dummyDescription] substringWithRange:NSMakeRange(0, length)];
+    } else {
+        for (int i = 0; i < length; i++) {
+            result = [result stringByAppendingString:@"A"];
+            if (i + 1 <= length) {
+                result = [result stringByAppendingString:@" "];
+            }
+        }
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyServerData {
     NSMutableArray *serverList = [[NSMutableArray alloc]init];
     for (int i = 0; i < 15; i++) {
         TsmServer *newServer = [[TsmServer alloc]init];
@@ -992,7 +1108,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return serverList;
 }
 
-- (NSString *)dummyProcessEntryDescription {
+- (NSString *)dummyDescription {
     return @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
 }
 
@@ -1004,7 +1120,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         entry.processId = [NSString stringWithFormat:@"37%d00", i];
         entry.processItemTitle = entry.processId;
         entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
-        entry.processStatusText = [self dummyProcessEntryDescription];
+        entry.processStatusText = [self dummyDescription];
         
         if (i % 2 == 0) {
             entry.processStatus = ProcessStatusWaiting;
@@ -1023,8 +1139,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     for (int i = 0; i < 5; i++) {
         OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
         entry.processItemTitle = operationItem.title;
-        entry.processDescription = [NSString stringWithFormat:@"audit library %d", i];
-        entry.processStatusText = [self dummyProcessEntryDescription];
+        entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
+        entry.processStatusText = [self dummyDescription];
         
         if (i % 2 == 0) {
             entry.processStatus = ProcessStatusWaiting;
@@ -1033,6 +1149,404 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         }
         
         [result addObject:entry];
+    }
+    return result;
+}
+
+- (NSMutableArray *)dummyDatamoversForServer:(TsmServer *)server {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 200; i++) {
+        Datamover *datamover = [[Datamover alloc] init];
+        // list
+        datamover.moverName = [self stringWithString:@"A_Mover Name" andCounter:20 * i];
+        datamover.moverType = [self stringWithString:@"B_Mover Type" andCounter:20 * i];
+        datamover.hLAddress = @"123";
+        datamover.lLAddress = @"65300";
+        datamover.userName = [self stringWithString:@"E_Username" andCounter:20 * i];
+        datamover.dataFormat = [self stringWithString:@"F_Data format" andCounter:20 * i];
+        
+        // rest
+        [datamover setLastUpdateBy:[self stringWithString:@"L_Last Updated by" andCounter:120 *i]];
+        [datamover setLastUpdate:[NSDate date]];
+        
+        if (i % 3 == 0) {
+            datamover.online = YES;
+        } else {
+            datamover.online = NO;
+        }
+        
+        datamover.server = server;
+        datamover.itemId = datamover.title;
+        
+        [result addObject:datamover];
+    }
+    return result;
+}
+
+
+- (NSMutableArray *)dummyPathsForServer:(TsmServer *)server {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 200; i++) {
+        Path *path = [[Path alloc] init];
+
+        // list
+        path.sourceName = [self stringWithString:@"Source Name" andCounter:20 * i];
+        path.sourceType = [self stringWithString:@"Source Type" andCounter:20 * i];
+        path.destinationName = [self stringWithString:@"Destination Name" andCounter:20 * i];
+        path.destionationType = [self stringWithString:@"Destination Type" andCounter:20 * i];
+        path.libraryName = [self stringWithString:@"Library Name" andCounter:10 * i];
+        path.nodeName = [self stringWithString:@"Node Name" andCounter:20 * i];
+        path.device = [self stringWithString:@"Device" andCounter:20 * i];
+        path.externalManager = [self stringWithString:@"External Manager" andCounter:20 * i];
+        path.lun = [self stringWithString:@"Lun" andCounter:20 * i];
+        path.initiatorId = 20 * i;
+        path.directory = [self stringWithString:@"Directory" andCounter:20 * i];
+        
+        // rest
+        [path setLastUpdateBy:[self stringWithString:@"Last Updated by" andCounter:120 *i]];
+        [path setLastUpdate:[NSDate date]];
+        
+        if (i % 3 == 0) {
+            path.online = YES;
+        } else {
+            path.online = NO;
+        }
+
+        if (i % 2 == 0) {
+            path.destionationType = @"DRive";
+            path.sourceType = @"DATAMover";
+        } else {
+            path.destionationType = @"LIBRary";
+            path.sourceType = @"SERVer";
+        }
+
+        path.server = server;
+        path.itemId = path.title;
+        
+        [result addObject:path];
+    }
+    return result;
+}
+
+- (void)fillStoragePool:(StoragePool *)storagePool withDummyDataCounter:(int)i{
+    storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
+    storagePool.spaceTriggerUtil = [[NSDecimalNumber alloc] initWithDouble:20 * i];
+    storagePool.pctUtil = [[NSDecimalNumber alloc] initWithDouble:5.5 * i +1];
+    storagePool.pctMigr = [[NSDecimalNumber alloc] initWithDouble:6.5 * i +1];
+    storagePool.pctLogical = [[NSDecimalNumber alloc] initWithDouble:7.5 * i +1];
+    storagePool.highMigPct = 10 * i+1;
+    storagePool.lowMigPct = NSNotFound; //15 * i+1;
+    storagePool.migrationProcesses = 20 * i+1;
+    storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i+1];
+    storagePool.storagePoolDescription = [self dummyStringWithLength:100];
+    storagePool.overflowLocation = [self dummyStringWithLength:100];
+    storagePool.cache = [self stringWithString:@"Cache" andCounter:20 * i];
+    storagePool.collocate = [self stringWithString:@"Collate" andCounter:20 * i];
+    storagePool.reclamationThreshold = 30 * i+1;
+    storagePool.maximumScratchVolumesAllowed = 40 * i+1;
+    storagePool.numberOfScratchColumesUsed = 50 * i+1;
+    storagePool.delayPeriodForVolumeReuse = 60 * i+1;
+    storagePool.migrationInProgess = [self stringWithString:@"Migr. In Progess" andCounter:20 * i];
+    storagePool.amountMigrated = NSDecimalNumber.maximumDecimalNumber; //[[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];
+    storagePool.elapsedMigrationTime = 70 * i+1;
+    storagePool.reclamationInProgress = [self stringWithString:@"Recl.In Progess" andCounter:20 * i];
+    storagePool.migrationDelay = 80 * i+1;
+    storagePool.migrationContinue = (i % 2);
+    storagePool.continueCopyOnError = (i % 2);
+    storagePool.cRCData = (i % 2);
+    storagePool.reclamationProcesses = 90 * i+1;
+    storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Recl. Limit" andCounter:20 * i];
+    storagePool.reclamationType = [self stringWithString:@"Recl. Type" andCounter:20 * i];
+    storagePool.shredCount = 100 * i+1;
+}
+
+- (StoragePool *)storagePoolWithName:(NSString *)name pooltype:(NSString *)pooltype dataFormat:(NSString *)dataFormat
+                     deviceClassName:(NSString *)deviceClassName andDeviclassAccessStrategy:(DeviceClassAccessStrategie)deviceClassAccessStrategy {
+    
+    StoragePool *storagePool = [[StoragePool alloc] init];
+    storagePool.storagePoolName = name;
+    storagePool.itemId = storagePool.title;
+    storagePool.storagePoolType = pooltype;
+    storagePool.storagePoolDataFormat = dataFormat;
+    storagePool.deviceClassName = deviceClassName;
+    storagePool.deviceClassAccessStrategie = deviceClassAccessStrategy;
+    
+    return storagePool;
+}
+
+- (NSMutableArray *)dummyStoragePoolsForServer:(TsmServer *)server {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    // Testable STGPool
+    NSMutableArray *primaryStoragePools = [[NSMutableArray alloc] init];
+    NSMutableArray *copyStoragePools = [[NSMutableArray alloc] init];
+    NSMutableArray *activeDataStoragePools = [[NSMutableArray alloc] init];
+    
+    // primary
+    // dataformat native and nonblock
+    StoragePool *primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NONblock" pooltype:@"PRimary" dataFormat:@"NONblock" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NONblock" pooltype:@"PRimary" dataFormat:@"NONblock" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+
+    
+    // dataformat !native and !nonblock
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NDMPDump" pooltype:@"PRimary" dataFormat:@"NDMPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NDMPDump" pooltype:@"PRimary" dataFormat:@"NDMPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NETAPPDump" pooltype:@"PRimary" dataFormat:@"NETAPPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NETAPPDump" pooltype:@"PRimary" dataFormat:@"NETAPPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    // dataformat CELERADump
+
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_CELERADump" pooltype:@"PRimary" dataFormat:@"CELERADump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_CELERADump" pooltype:@"PRimary" dataFormat:@"CELERADump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+
+    
+    StoragePool *copyStgPool = [self storagePoolWithName:@"Test_C_S_NATive" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    copyStgPool = [self storagePoolWithName:@"Test_C_R_NATive" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    StoragePool *activeDataStgPool = [self storagePoolWithName:@"Test_AD_S_NATive" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    activeDataStgPool = [self storagePoolWithName:@"Test_AD_R_NATive" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    //  Devclass CENTERA
+    copyStgPool = [self storagePoolWithName:@"Test_C_S_NATive_CENTERA" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+
+    activeDataStgPool = [self storagePoolWithName:@"Test_AD_S_NATive_CENTERA" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive_CENTERA" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    copyStgPool = [self storagePoolWithName:@"Test_C_R_NATive_CENTERA" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    activeDataStgPool = [self storagePoolWithName:@"Test_AD_R_NATive_CENTERA" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NATive_CENTERA" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    //  Devclass FILE
+    copyStgPool = [self storagePoolWithName:@"Test_C_S_NATive_FILE" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    activeDataStgPool = [self storagePoolWithName:@"Test_AD_S_NATive_FILE" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive_FILE" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    copyStgPool = [self storagePoolWithName:@"Test_C_R_NATive_FILE" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    activeDataStgPool = [self storagePoolWithName:@"Test_AD_R_NATive_FILE" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NATive_FILE" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    
+    //
+    // Random dummy STGPools
+    //
+    for (int i = 0; i < 30; i++) {
+        StoragePool *storagePool = [[StoragePool alloc] init];
+        
+        // list
+        storagePool.storagePoolName = [self stringWithString:@"StoragePool" andCounter:20 * i];
+        
+        [self fillStoragePool:storagePool withDummyDataCounter:i];
+
+//        storagePool.nextStoragePool =
+//        storagePool.reclaimStoragePool =
+//        storagePool.cpyStoragePools =
+//        storagePool.activeDataPools =
+
+        // TBD:
+/*
+        DUP_DATA_NOTSTORED	Duplicate Data Not Stored	ab TSM 6.1
+        DEUP_CLIENTDATA	Contains data deduplicated by clients?	ab TSM 6.2
+*/
+        
+        NSString *dataFormat = @"";
+        NSString *pooltype = @"";
+        
+        if (i % 5 == 0) {
+            dataFormat = @"NONblock";
+        } else  if (i % 7 == 0) {
+            dataFormat = @"NETAPPDump";
+        } else if (i % 9 == 0) {
+            dataFormat = @"CELERADump";
+        } else  if (i % 14 == 0) {
+            dataFormat = @"NDMPDump";
+        } else {
+            dataFormat = @"NATive";
+        }
+        
+        if (i % 2 == 0) {
+            pooltype = @"PRimary";
+        } else  if (i % 3 == 0) {
+            pooltype = @"COpy";
+        } else {
+            pooltype = @"ACTIVEdata";
+        }
+        
+        if(i % 2 == 0) {
+            storagePool.access = @"READOnly";
+        } else  if (i % 7 == 0) {
+            storagePool.access = @"UNAVailable";
+        } else {
+            storagePool.access = @"READWrite";
+        }
+
+        /*
+         AUTOCOPY	Autocopy Mode	ab TSM 6.2
+         None
+         CLient
+         MIGRation
+         All
+         */
+        if(i % 2 == 0) {
+            storagePool.autoCopy = @"MIGRation";
+        } else  if (i % 3 == 0) {
+            storagePool.autoCopy = @"CLient";
+        } else  if (i % 7 == 0) {
+            storagePool.autoCopy = @"All";
+        } else {
+            storagePool.autoCopy = @"None";
+        }
+        
+        /* DEDUP_DATA	Deduplicate Data	ab TSM 6.1
+         Yes
+         No
+         */
+        if(i % 2 == 0) {
+            storagePool.deDuplicateData = YES;
+        } else {
+            storagePool.deDuplicateData = NO;
+        }
+        
+        /* DUPPROCESS	Processes for Identifying Duplicates ab TSM 6.1 */
+        storagePool.identifyProcess = 100 * i+1;
+        
+        
+        storagePool.storagePoolDataFormat = dataFormat;
+        storagePool.storagePoolType = pooltype;
+
+        if (i % 5 == 0) {
+            storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieSequential;
+            storagePool.storagePoolName = [NSString stringWithFormat:@"%@_S", storagePool.storagePoolName];
+        } else {
+            storagePool.deviceClassAccessStrategie = DeviceClassAccessStrategieRandom;
+            storagePool.storagePoolName = [NSString stringWithFormat:@"%@_R", storagePool.storagePoolName];
+        }
+        
+        storagePool.deviceClassName = [self stringWithString:@"Dev. Class Name" andCounter:20 * i];
+        
+        if (i % 9 == 0) {
+            storagePool.deviceClassName = @"CENTERA";
+        } else {
+            storagePool.deviceClassName = @"FILE";
+        }
+
+        storagePool.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:120 *i];
+        storagePool.lastUpdate = [NSDate date];
+        
+        storagePool.server = server;
+        storagePool.itemId = storagePool.title;
+        storagePool.runningProcesses = (i % 4);
+        
+        [result addObject:storagePool];
     }
     return result;
 }

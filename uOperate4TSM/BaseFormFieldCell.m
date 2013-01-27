@@ -21,12 +21,16 @@
 }
 
 - (void)tapOut:(NSNotification *)notification {
+    if (!self.textField.isEditing) {
+        return;
+    }
+    
     UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
     CGPoint point = [gestureRecognizer locationInView:self.textField];
     
     if (!CGRectContainsPoint([self.textField frame], point)) {
-        if (self.textField.isEditing) {
-            [self textFieldShouldReturn:self.textField];            
+        if ([self textFieldShouldReturn:self.textField]) {
+            [self.textField endEditing:YES];
         }
     }
 }
@@ -43,17 +47,24 @@
 
 - (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
     
-    if (!self.validationExpression.length) {
+    if (!self.validationExpressions.count) {
         return YES;
     }
     
     NSString *newString = [self.textField.text stringByReplacingCharactersInRange:range withString:string];
-    NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:self.validationExpression 
-                                                                           options:NSRegularExpressionCaseInsensitive 
-                                                                             error:nil];
-    NSUInteger numberOfMatches = [regex numberOfMatchesInString:newString
-                                                        options:0
-                                                          range:NSMakeRange(0, [newString length])];        
+    NSUInteger numberOfMatches = 0;
+    
+    for (NSString *expr in self.validationExpressions) {
+        NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr
+                                                                               options:NSRegularExpressionCaseInsensitive
+                                                                                 error:nil];
+        numberOfMatches = [regex numberOfMatchesInString:newString
+                                                            options:0
+                                                              range:NSMakeRange(0, [newString length])];
+        if (numberOfMatches > 0) {
+            break;
+        }
+    }
     
     BOOL valid = numberOfMatches > 0;
     
@@ -78,14 +89,14 @@
     if (self.delegate &&
         [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]
         && [self.delegate respondsToSelector:@selector(formFieldIsEditing:)]) {
-        return [self.delegate formFieldIsEditing:YES];
+        [self.delegate formFieldIsEditing:YES];
     }
 }
 
 - (void)textFieldDidEndEditing:(UITextField *)textField {
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]
         && [self.delegate respondsToSelector:@selector(formFieldIsEditing:)]) {
-        return [self.delegate formFieldIsEditing:NO];
+        [self.delegate formFieldIsEditing:NO];
     }
 }
 

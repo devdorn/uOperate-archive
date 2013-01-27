@@ -68,7 +68,7 @@
     // let the operation item controller process on the changes
     [self.operationItemsViewController operationItemActionParametersViewController:nil evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction withChangedParameter:searchParameter];
 
-    BOOL conditionToBeTrue = [value.content isEqualToString:@"Bulk"];
+    BOOL conditionToBeTrue = [Common string:value.content isEqualToString:@"Bulk"];
     STAssertTrue (conditionToBeTrue , @"SEARCH value should be Bulk > '%@'", value.content);
     
     // ## BLACK

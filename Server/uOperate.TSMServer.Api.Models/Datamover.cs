@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -22,8 +23,10 @@ DATAMOVERS	LAST_UPDATE			TIMESTAMP	0	0	FALSE	Last Update Date/Time
         public string HLAddress { get; set; }
         public string LLAddress { get; set; }
         public string UserName { get; set; }
+        public string Password { get; set; }
         public string DataFormat { get; set; }
-        public string Online { get; set; }
+        [JsonProperty("online")]
+        public bool IsOnline { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
     }
