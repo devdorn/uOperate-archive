@@ -219,5 +219,15 @@
 			</dict>
 		</array>
 	</dict>
+    <dict>
+        <key>Identifier</key>
+		<integer>20207</integer>
+        <key>Name</key>
+		<string>DUMMY Sub Controller</string>
+		<key>Title</key>
+		<string>Sub items</string>
+        <key>SubOperationItemsController</key>
+        <string>StoragePoolListViewController</string>
+    </dict>
 </array>
 </plist>
