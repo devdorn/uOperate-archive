@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Web;
 using uOperate.TSMServer.Api.Models;
 
@@ -97,7 +98,7 @@ namespace uOperate.TSMServer.Api.Data {
         #endregion
 
         #region Libraries
-        public IEnumerable<Library> GetLibrariesForTsmServer(string serverId) {
+        public IEnumerable<Library> GetLibrariesForTsmServer(string serverId, DataFilter filter) {
             return DemoData.GetLibrariesForTsmServer(serverId);
         }
 
@@ -132,9 +133,12 @@ namespace uOperate.TSMServer.Api.Data {
         #endregion
 
         #region Drives
-        public IEnumerable<Drive> GetDrivesForTsmServer(string serverId) {
-            return DemoData.GetDrivesForTsmServer(serverId);
+        public IQueryable GetDrivesForTsmServer(string serverId, DataFilter filter) {
+            var data = DemoData.GetDrivesForTsmServer(serverId);
+            return DataFilter.FilterData(data.AsQueryable(), filter);
         }
+
+       
 
         public Drive GetDriveById(string serverId, string id) {
             return DemoData.GetDrivesForTsmServer(serverId)

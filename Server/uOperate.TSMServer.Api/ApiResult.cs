@@ -11,6 +11,8 @@ namespace uOperate.TSMServer.Api {
         [JsonProperty(Order = 1, PropertyName = "status")]
         public ResultStatus ResultStatus = new ResultStatus();
         [JsonProperty(Order = 2)]
+        public int MaxRecordCount;
+        [JsonProperty(Order = 3)]
         public object Data;
 
         public ApiResult() {}
