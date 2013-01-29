@@ -1228,66 +1228,229 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     return result;
 }
 
+- (void)fillStoragePool:(StoragePool *)storagePool withDummyDataCounter:(int)i{
+    storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
+    storagePool.spaceTriggerUtil = [[NSDecimalNumber alloc] initWithDouble:20 * i];
+    storagePool.pctUtil = [[NSDecimalNumber alloc] initWithDouble:5.5 * i +1];
+    storagePool.pctMigr = [[NSDecimalNumber alloc] initWithDouble:6.5 * i +1];
+    storagePool.pctLogical = [[NSDecimalNumber alloc] initWithDouble:7.5 * i +1];
+    storagePool.highMigPct = 10 * i+1;
+    storagePool.lowMigPct = NSNotFound; //15 * i+1;
+    storagePool.migrationProcesses = 20 * i+1;
+    storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i+1];
+    storagePool.storagePoolDescription = [self dummyStringWithLength:100];
+    storagePool.overflowLocation = [self dummyStringWithLength:100];
+    storagePool.cache = [self stringWithString:@"Cache" andCounter:20 * i];
+    storagePool.collocate = [self stringWithString:@"Collate" andCounter:20 * i];
+    storagePool.reclamationThreshold = 30 * i+1;
+    storagePool.maximumScratchVolumesAllowed = 40 * i+1;
+    storagePool.numberOfScratchColumesUsed = 50 * i+1;
+    storagePool.delayPeriodForVolumeReuse = 60 * i+1;
+    storagePool.migrationInProgess = [self stringWithString:@"Migr. In Progess" andCounter:20 * i];
+    storagePool.amountMigrated = NSDecimalNumber.maximumDecimalNumber; //[[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];
+    storagePool.elapsedMigrationTime = 70 * i+1;
+    storagePool.reclamationInProgress = [self stringWithString:@"Recl.In Progess" andCounter:20 * i];
+    storagePool.migrationDelay = 80 * i+1;
+    storagePool.migrationContinue = (i % 2);
+    storagePool.continueCopyOnError = (i % 2);
+    storagePool.cRCData = (i % 2);
+    storagePool.reclamationProcesses = 90 * i+1;
+    storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Recl. Limit" andCounter:20 * i];
+    storagePool.reclamationType = [self stringWithString:@"Recl. Type" andCounter:20 * i];
+    storagePool.shredCount = 100 * i+1;
+}
+
+- (StoragePool *)storagePoolWithName:(NSString *)name pooltype:(NSString *)pooltype dataFormat:(NSString *)dataFormat
+                     deviceClassName:(NSString *)deviceClassName andDeviclassAccessStrategy:(DeviceClassAccessStrategie)deviceClassAccessStrategy {
+    
+    StoragePool *storagePool = [[StoragePool alloc] init];
+    storagePool.storagePoolName = name;
+    storagePool.itemId = storagePool.title;
+    storagePool.storagePoolType = pooltype;
+    storagePool.storagePoolDataFormat = dataFormat;
+    storagePool.deviceClassName = deviceClassName;
+    storagePool.deviceClassAccessStrategie = deviceClassAccessStrategy;
+    
+    return storagePool;
+}
 
 - (NSMutableArray *)dummyStoragePoolsForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     
-    NSArray *dummyStoragePools = [NSArray arrayWithObjects:
-                                 @"StoragePool_0_S",
-                                 @"StoragePool_20_R",
-                                 @"StoragePool_40_S",
-                                 @"StoragePool_300_R",
-                                 @"StoragePool_900_R",
-                                 @"StoragePool_1020_R",
-                                 nil];
+    // Testable STGPool
+    NSMutableArray *primaryStoragePools = [[NSMutableArray alloc] init];
+    NSMutableArray *copyStoragePools = [[NSMutableArray alloc] init];
+    NSMutableArray *activeDataStoragePools = [[NSMutableArray alloc] init];
+    
+    // primary
+    // dataformat native and nonblock
+    StoragePool *primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
 
-    NSArray *testableCopyStoragePools = [NSArray arrayWithObjects:
-                                     @"StoragePool_300_R",
-                                     @"StoragePool_900_R",
-                                     @"StoragePool_1020_R",
-                                     nil];
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
     
-    NSString *dummyStoragePoolText = [dummyStoragePools componentsJoinedByString:@","];
-    NSString *testableCopyStoragePoolText = [testableCopyStoragePools componentsJoinedByString:@","];
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NONblock" pooltype:@"PRimary" dataFormat:@"NONblock" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
     
-    for (int i = 0; i < 200; i++) {
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NONblock" pooltype:@"PRimary" dataFormat:@"NONblock" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+
+    
+    // dataformat !native and !nonblock
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NDMPDump" pooltype:@"PRimary" dataFormat:@"NDMPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NDMPDump" pooltype:@"PRimary" dataFormat:@"NDMPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NETAPPDump" pooltype:@"PRimary" dataFormat:@"NETAPPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NETAPPDump" pooltype:@"PRimary" dataFormat:@"NETAPPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    // dataformat CELERADump
+
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_CELERADump" pooltype:@"PRimary" dataFormat:@"CELERADump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_CELERADump" pooltype:@"PRimary" dataFormat:@"CELERADump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+
+    
+    StoragePool *copyStgPool = [self storagePoolWithName:@"Test_C_S_NATive" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    copyStgPool = [self storagePoolWithName:@"Test_C_R_NATive" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    StoragePool *activeDataStgPool = [self storagePoolWithName:@"Test_AD_S_NATive" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    activeDataStgPool = [self storagePoolWithName:@"Test_AD_R_NATive" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    //  Devclass CENTERA
+    copyStgPool = [self storagePoolWithName:@"Test_C_S_NATive_CENTERA" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+
+    activeDataStgPool = [self storagePoolWithName:@"Test_AD_S_NATive_CENTERA" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive_CENTERA" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    copyStgPool = [self storagePoolWithName:@"Test_C_R_NATive_CENTERA" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    activeDataStgPool = [self storagePoolWithName:@"Test_AD_R_NATive_CENTERA" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NATive_CENTERA" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"CENTERA" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    //  Devclass FILE
+    copyStgPool = [self storagePoolWithName:@"Test_C_S_NATive_FILE" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    activeDataStgPool = [self storagePoolWithName:@"Test_AD_S_NATive_FILE" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive_FILE" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    copyStgPool = [self storagePoolWithName:@"Test_C_R_NATive_FILE" pooltype:@"COpy" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:copyStgPool withDummyDataCounter:150471];
+    [copyStoragePools addObject:copyStgPool];
+    [result addObject:copyStgPool];
+    
+    activeDataStgPool = [self storagePoolWithName:@"Test_AD_R_NATive_FILE" pooltype:@"ACTIVEdata" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:activeDataStgPool withDummyDataCounter:1504];
+    [activeDataStoragePools addObject:activeDataStgPool];
+    [result addObject:activeDataStgPool];
+    
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NATive_FILE" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
+    
+    [primaryStoragePools addObject:primaryStgPool];
+    [result addObject:primaryStgPool];
+    
+    
+    //
+    // Random dummy STGPools
+    //
+    for (int i = 0; i < 30; i++) {
         StoragePool *storagePool = [[StoragePool alloc] init];
         
         // list
         storagePool.storagePoolName = [self stringWithString:@"StoragePool" andCounter:20 * i];
-        storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
-        storagePool.spaceTriggerUtil = [[NSDecimalNumber alloc] initWithDouble:20 * i];
-        storagePool.pctUtil = [[NSDecimalNumber alloc] initWithDouble:5.5 * i +1];
-        storagePool.pctMigr = [[NSDecimalNumber alloc] initWithDouble:6.5 * i +1];
-        storagePool.pctLogical = [[NSDecimalNumber alloc] initWithDouble:7.5 * i +1];
-        storagePool.highMigPct = 10 * i+1;
-        storagePool.lowMigPct = NSNotFound; //15 * i+1;
-        storagePool.migrationProcesses = 20 * i+1;
-        storagePool.nextStoragePool = [dummyStoragePools objectAtIndex:0];
-        storagePool.maximumSizeThreshold = [[NSDecimalNumber alloc] initWithDouble:8.5 * i+1];
-        storagePool.storagePoolDescription = [self dummyStringWithLength:100];
-        storagePool.overflowLocation = [self dummyStringWithLength:100];
-        storagePool.cache = [self stringWithString:@"Cache" andCounter:20 * i];
-        storagePool.collocate = [self stringWithString:@"Collate" andCounter:20 * i];
-        storagePool.reclamationThreshold = 30 * i+1;
-        storagePool.maximumScratchVolumesAllowed = 40 * i+1;
-        storagePool.numberOfScratchColumesUsed = 50 * i+1;
-        storagePool.delayPeriodForVolumeReuse = 60 * i+1;
-        storagePool.migrationInProgess = [self stringWithString:@"Migration In Progess" andCounter:20 * i];
-        storagePool.amountMigrated = NSDecimalNumber.maximumDecimalNumber; //[[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];
-        storagePool.elapsedMigrationTime = 70 * i+1;
-        storagePool.reclamationInProgress = [self stringWithString:@"Reclamation In Progess" andCounter:20 * i];
-        storagePool.reclaimStoragePool = [dummyStoragePools objectAtIndex:2];
-        storagePool.migrationDelay = 80 * i+1;
-        storagePool.migrationContinue = [self stringWithString:@"Migration Continue" andCounter:20 * i];
-        storagePool.cpyStoragePools = (i == 0) ? testableCopyStoragePoolText : dummyStoragePoolText;
-        storagePool.activeDataPools = dummyStoragePoolText;
-        storagePool.continueCopyOnError = [self stringWithString:@"Continue Copy OnError" andCounter:20 * i];
-        storagePool.cRCData = [self stringWithString:@"CRC Data" andCounter:20 * i];
-        storagePool.reclamationProcesses = 90 * i+1;
-        storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Reclamation Limit" andCounter:20 * i];
-        storagePool.reclamationType = [self stringWithString:@"Reclamation Type" andCounter:20 * i];
-        storagePool.shredCount = 100 * i+1;
+        
+        [self fillStoragePool:storagePool withDummyDataCounter:i];
+
+//        storagePool.nextStoragePool =
+//        storagePool.reclaimStoragePool =
+//        storagePool.cpyStoragePools =
+//        storagePool.activeDataPools =
 
         // TBD:
 /*
@@ -1303,7 +1466,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         } else  if (i % 7 == 0) {
             dataFormat = @"NETAPPDump";
         } else if (i % 9 == 0) {
-            dataFormat = @"CELERRADump";
+            dataFormat = @"CELERADump";
         } else  if (i % 14 == 0) {
             dataFormat = @"NDMPDump";
         } else {
@@ -1368,7 +1531,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             storagePool.storagePoolName = [NSString stringWithFormat:@"%@_R", storagePool.storagePoolName];
         }
         
-        storagePool.deviceClassName = [self stringWithString:@"Device Class Name" andCounter:20 * i];
+        storagePool.deviceClassName = [self stringWithString:@"Dev. Class Name" andCounter:20 * i];
         
         if (i % 9 == 0) {
             storagePool.deviceClassName = @"CENTERA";

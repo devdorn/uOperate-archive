@@ -250,7 +250,6 @@
         // VolumeName
         ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:nil andPossibleFilterValues:nil];
         volumeFilter.title = @"Volume Name";
-        volumeFilter.filterValueInputInformation = volumeFilter.title;
         [_listFilterProperties addObject:volumeFilter];
         
         // Status 
@@ -260,7 +259,7 @@
         [_listFilterProperties addObject:statusFilter];
         
         // Server
-        // Values are requested if when FilterDialog opened
+        // Values are requested when FilterDialog opened
         ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:kOwnerFilterName filterValue:nil];
         serverFilter.title = kOwnerFilterTitle;
         [_listFilterProperties addObject:serverFilter];
@@ -327,7 +326,6 @@
 }
 
 #pragma mark - ListFilterListViewControllerDelegate
-
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
                        doneFiltering:(BOOL)done {
     if (done) {
@@ -337,7 +335,7 @@
         // deselect all
         [self deselectAll:nil];
     }
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:NULL];
 }
 
 #pragma mark - TableView

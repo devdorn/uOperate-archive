@@ -89,6 +89,8 @@
 		012CB6E316A6FED0000C4DEA /* TextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E116A6FECE000C4DEA /* TextViewCell.m */; };
 		012CB6E616A6FF38000C4DEA /* BaseTextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */; };
 		012CB6E716A6FF38000C4DEA /* BaseTextViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */; };
+		012CB6EA16AEEAE4000C4DEA /* KIFTestScenario+StoragePool.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6E916AEEAE1000C4DEA /* KIFTestScenario+StoragePool.m */; };
+		012CB6ED16AEEB09000C4DEA /* KIFTestStep+StoragePool.m in Sources */ = {isa = PBXBuildFile; fileRef = 012CB6EC16AEEB07000C4DEA /* KIFTestStep+StoragePool.m */; };
 		0136C837156A47B80085118A /* MenuGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C836156A47B80085118A /* MenuGroup.m */; };
 		0136C83A156A49010085118A /* OperationsMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C839156A49010085118A /* OperationsMenu.m */; };
 		0136C83F156A682D0085118A /* DriveListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0136C83E156A682D0085118A /* DriveListViewController.m */; };
@@ -896,6 +898,10 @@
 		012CB6E116A6FECE000C4DEA /* TextViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TextViewCell.m; sourceTree = "<group>"; };
 		012CB6E416A6FF36000C4DEA /* BaseTextViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseTextViewCell.h; sourceTree = "<group>"; };
 		012CB6E516A6FF37000C4DEA /* BaseTextViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseTextViewCell.m; sourceTree = "<group>"; };
+		012CB6E816AEEAE1000C4DEA /* KIFTestScenario+StoragePool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestScenario+StoragePool.h"; sourceTree = "<group>"; };
+		012CB6E916AEEAE1000C4DEA /* KIFTestScenario+StoragePool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestScenario+StoragePool.m"; sourceTree = "<group>"; };
+		012CB6EB16AEEB06000C4DEA /* KIFTestStep+StoragePool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "KIFTestStep+StoragePool.h"; sourceTree = "<group>"; };
+		012CB6EC16AEEB07000C4DEA /* KIFTestStep+StoragePool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestStep+StoragePool.m"; sourceTree = "<group>"; };
 		013328071581E14D000B9C36 /* TsmServerMenuListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmServerMenuListViewController.h; sourceTree = "<group>"; };
 		0136C836156A47B80085118A /* MenuGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MenuGroup.m; sourceTree = "<group>"; };
 		0136C838156A49010085118A /* OperationsMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsMenu.h; sourceTree = "<group>"; };
@@ -1953,6 +1959,10 @@
 				01A58987169D93F400356A5A /* KIFTestScenario+Path.m */,
 				01A58980169D93CF00356A5A /* KIFTestStep+Path.h */,
 				01A58981169D93CF00356A5A /* KIFTestStep+Path.m */,
+				012CB6E816AEEAE1000C4DEA /* KIFTestScenario+StoragePool.h */,
+				012CB6E916AEEAE1000C4DEA /* KIFTestScenario+StoragePool.m */,
+				012CB6EB16AEEB06000C4DEA /* KIFTestStep+StoragePool.h */,
+				012CB6EC16AEEB07000C4DEA /* KIFTestStep+StoragePool.m */,
 				01FCCA7C16946A630071E921 /* TestHelper.h */,
 				01FCCA7D16946A630071E921 /* TestHelper.m */,
 			);
@@ -3121,6 +3131,8 @@
 				012CB6D916A4351D000C4DEA /* StoragePoolListViewController.m in Sources */,
 				012CB6E316A6FED0000C4DEA /* TextViewCell.m in Sources */,
 				012CB6E716A6FF38000C4DEA /* BaseTextViewCell.m in Sources */,
+				012CB6EA16AEEAE4000C4DEA /* KIFTestScenario+StoragePool.m in Sources */,
+				012CB6ED16AEEB09000C4DEA /* KIFTestStep+StoragePool.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

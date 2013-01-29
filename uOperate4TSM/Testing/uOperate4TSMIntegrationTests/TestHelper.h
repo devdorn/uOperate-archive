@@ -15,5 +15,7 @@
 + (NSDictionary *)accessabilityElementValuesForLabel:(NSString *)label;
 + (NSString *)accessabilityElementValueForLabel:(NSString *)label;
 + (BOOL)hasAccessabilityElementWithLabel:(NSString *)label;
++ (NSString *)labelForIndex:(NSInteger)index ofLabelArray:(NSArray *)labels;
++ (NSString *)labelForText:(NSString *)text;
 
 @end

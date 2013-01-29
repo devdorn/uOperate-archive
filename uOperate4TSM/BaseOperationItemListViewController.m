@@ -140,6 +140,12 @@
     [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
+- (void)setParentOperationItem:(OperationItem *)parentOperationItem {
+    if (parentOperationItem) {
+        self.title = [self.title stringByAppendingFormat:@" (%@)", parentOperationItem.title];
+    }
+}
+
 - (NSString *)formattedLastRefreshDate {
     NSString *result = @"";
     
@@ -492,11 +498,37 @@
     
     NSString *message = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
     if (self.currentOperationItemAction.isParameterless
-        && !self.currentOperationItemAction.customPopUpController) {
+        && !self.currentOperationItemAction.customPopUpController
+        && !self.currentOperationItemAction.subOperationItemsController) {
         [self postCommandWithMessage:message];
         return;
     }
     
+    // attention: we open one level deeper. no popup!
+    if (self.currentOperationItemAction.subOperationItemsController) {
+        // TODO:!
+        if (Common.isIPad) {
+            [self hidePopover];
+        }
+        
+        BaseOperationItemListViewController *operationsController = nil;
+        Class viewControllerClass = NSClassFromString(self.currentOperationItemAction.subOperationItemsController);
+        
+        operationsController = [[viewControllerClass alloc] init];
+        
+        if ([operationsController respondsToSelector:@selector(setCurrentServer:)]) {
+            [operationsController performSelector:@selector(setCurrentServer:) withObject:self.currentServer];
+        }
+        if ([operationsController respondsToSelector:@selector(setParentOperationItem:)]) {
+            [operationsController performSelector:@selector(setParentOperationItem:) withObject:[self.currentOperationItemAction.operationItems  objectAtIndex:0]];
+        }
+
+        [[self navigationController] pushViewController:operationsController animated:YES];
+        
+        return;
+    }
+    
+    // popup/parameter handling
     UINavigationController *navigationController;
     
     // if we have an custom popup controller configured in actions plist,
@@ -518,7 +550,6 @@
     
     [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
     [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-    
     [self presentViewController:navigationController animated:YES completion: nil];
 }
 

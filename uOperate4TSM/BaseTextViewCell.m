@@ -19,11 +19,18 @@
 }
 
 - (void)tapOut:(NSNotification *)notification {
+    if (!self.textView.isFirstResponder) {
+        return;
+    }
+    
     UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
     CGPoint point = [gestureRecognizer locationInView:self.textView];
     
     if (!CGRectContainsPoint(self.textView.frame, point)) {
-        [self textViewShouldEndEditing:self.textView];
+       
+        if ([self textViewShouldEndEditing:self.textView]) {
+            [self endEditing:YES];
+        }
     }
 }
 
@@ -58,15 +65,16 @@
         }
     }
 
-// TODO: inputValidation vor TextView!
-//    BOOL valid = numberOfMatches > 0;
+    BOOL valid = numberOfMatches > 0;
+
+//    TODO: inputValidation vor TextView!
 //    if (newString.length) {
-//        [self.textField showInputValidationVisualisationWithResult:valid];
+//        [self.textView showInputValidationVisualisationWithResult:valid];
 //    } else {
-//        [self.textField hideInputValidationVisualisation];
+//        [self.textView hideInputValidationVisualisation];
 //    }
     
-    return YES;
+    return valid;
 }
 
 
@@ -92,16 +100,7 @@
     }
 }
 
-//- (BOOL)textFieldShouldClear:(UITextField *)textField {
-//    [self.textField hideInputValidationVisualisation];
-//    return YES;
-//}
-
 #pragma - TextView Delegate Methods
-//- (BOOL)textViewShouldBeginEditing:(UITextView *)textView;
-//- (void)textViewDidChange:(UITextView *)textView;
-//- (void)textViewDidChangeSelection:(UITextView *)textView;
-
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
@@ -117,6 +116,7 @@
 - (void)initialize {
     self.textView.delegate = self;
     self.textView.backgroundColor = [[UTThemeManager sharedTheme] textFieldBackgroundColor];
+    self.textView.textColor = [[UTThemeManager sharedTheme] textFieldTextColor];
     
     // we need to know when taped outside
     [[NSNotificationCenter defaultCenter] addObserver:self
@@ -136,8 +136,9 @@
 }
 
 - (void)dealloc {
-    self.delegate = nil;
     [[NSNotificationCenter defaultCenter] removeObserver:self];
+    self.textView = nil;
+    self.delegate = nil;
 }
 
 @end

@@ -119,6 +119,10 @@
     }
 }
 
++ (NSString *)booleanToString:(BOOL)value {
+    return (value) ? @"Yes" : @"No";
+}
+
 + (NSString *)localizedStringWithLocalisationPrefix:(NSString *)prefix {
     return [Common localizedString:nil withLocalisationPrefix:prefix];
 }

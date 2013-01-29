@@ -38,8 +38,10 @@
 @property (nonatomic, strong) NSArray *sortItems;
 @property (nonatomic, getter = hasNoResults) BOOL noResults;
 @property (nonatomic, getter = isLoading) BOOL loading;
+@property (nonatomic, strong) OperationItem *parentOperationItem;
 
 - (id)initWithStyle:(UITableViewStyle)style;
+//- (id)initWithParentOperationItem:(OperationItem *)parentOperationItem;
 
 - (NSDate *)lastRefreshDate;
 - (void)setLastRefreshDate:(NSDate *)refreshDate;

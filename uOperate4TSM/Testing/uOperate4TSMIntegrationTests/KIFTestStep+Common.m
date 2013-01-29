@@ -92,6 +92,17 @@
     } else {
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Cancel" traits:UIAccessibilityTraitButton]];
     }
+    
+    return steps;
+}
+
++ (NSArray *)stepsToClosePopOver {
+    NSMutableArray *steps = [NSMutableArray array];
+    if (Common.isIPad) {
+        [steps addObject:[KIFTestStep stepToDismissPopover]];
+    } else {
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Done" traits:UIAccessibilityTraitButton]];
+    }
 
     return steps;
 }

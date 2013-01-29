@@ -419,10 +419,10 @@
         <key>Identifier</key>
 		<integer>10105</integer>
         <key>Name</key>
-		<string>Library Volumes</string>
+		<string>List Library Volumes</string>
 		<key>Title</key>
-		<string>library volumes</string>
-        <key>customPopUpController</key>
+		<string>list library volumes</string>
+        <key>CustomPopUpController</key>
         <string>LibraryVolumeListViewController</string>
     </dict>
 </array>

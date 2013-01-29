@@ -33,13 +33,94 @@
     
     BOOL result = YES;
     
-    // ### BAckup STGpool mandatory check ###
+    // ### BAckup STGpool mandatory validation check ###
     if ([Common string:operationItemAction.name isEqualToString:@"BAckup STGpool"]) {
         OperationItemActionParameter *parameterToValidate =  [operationItemAction operationItemActionParameterForName:@"copy_pool_name"];
         if (parameterToValidate) {
             parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue.content != nil);
             result &= parameterToValidate.validParameterValue;
         }
+    }
+    
+    // ### Restore Storagepool dependency check ###
+    if ([Common string:operationItemAction.name isEqualToString:@"RESTORE STGpool"]) {
+        OperationItemActionParameter *copyPoolParam =  [operationItemAction operationItemActionParameterForName:@"copy_pool_name"];
+        OperationItemActionParameter *activeDataPoolParam =  [operationItemAction operationItemActionParameterForName:@"active-data_pool_name"];
+        
+        OperationItemActionParameter *activeData = [operationItemAction operationItemActionParameterForName:@"ACTIVEDATAOnly"];
+        
+        if (activeData.parameterValue
+            && [Common string:activeData.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]) {
+            activeDataPoolParam.hidden = NO;
+            
+            copyPoolParam.hidden = YES;
+            copyPoolParam.parameterValue.operationItemActionParameterValue = nil;
+        } else {
+            copyPoolParam.hidden = NO;
+            
+            activeDataPoolParam.hidden = YES;
+            activeDataPoolParam.parameterValue.operationItemActionParameterValue = nil;
+        }
+    }
+    
+    // ### Update Storage Pool dependency check ###
+    if ([Common string:operationItemAction.name isEqualToString:@"UPDate STGpool"]) {
+        // COPYContinue > nur wenn COPYSTGpools vorhanden
+        OperationItemActionParameter *copyContinueParam =  [operationItemAction operationItemActionParameterForName:@"COPYContinue"];
+        OperationItemActionParameter *copyPoolParam =  [operationItemAction operationItemActionParameterForName:@"COPYSTGpools"];
+        if (!copyPoolParam.hidden) {
+            if (copyPoolParam.parameterValue.operationItemActionParameterValues.count) {
+                copyContinueParam.hidden = NO;
+            } else {
+                copyContinueParam.hidden = YES;
+                copyContinueParam.parameterValue.operationItemActionParameterValue = nil;
+            }
+        } else {
+            copyContinueParam.hidden = YES;
+            copyContinueParam.parameterValue.operationItemActionParameterValue = nil;
+        }
+        
+        //
+        // COPYSTGpools  + ACTIVEDATApools <= 3 Validation
+        //
+        OperationItemActionParameter *activeDataPoolParam =  [operationItemAction operationItemActionParameterForName:@"ACTIVEDATApools"];
+        NSInteger maxCount = 3;
+        
+        // init validation
+        if (!parameter) {
+            result = ((copyPoolParam.parameterValue.operationItemActionParameterValues.count
+                      + activeDataPoolParam.parameterValue.operationItemActionParameterValues.count) <= maxCount);
+        } else {
+            NSInteger parameterValueCount = parameter.parameterValue.operationItemActionParameterValues.count;
+            NSInteger compareParameterValueCount = 0;
+            
+            if ([Common string:parameter.name isEqualToString:copyPoolParam.name]) {
+                compareParameterValueCount = activeDataPoolParam.parameterValue.operationItemActionParameterValues.count;
+            } else if ([Common string:parameter.name isEqualToString:activeDataPoolParam.name]) {
+                compareParameterValueCount =  copyPoolParam.parameterValue.operationItemActionParameterValues.count;
+            }
+            parameter.validParameterValue = ((parameterValueCount + compareParameterValueCount) <= maxCount);
+        }
+        
+        //
+        // IDENTIFYPRocess == DEDUPlicate=Yes
+        //
+        OperationItemActionParameter *deduplicateParam =  [operationItemAction operationItemActionParameterForName:@"DEDUPlicate"];
+        OperationItemActionParameter *identifyProcessParam =  [operationItemAction operationItemActionParameterForName:@"IDENTIFYPRocess"];
+        
+        identifyProcessParam.hidden = (deduplicateParam.hidden
+                                       ||
+                                        (
+                                         !deduplicateParam.hidden
+                                         &&
+                                         ![Common string:deduplicateParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
+                                        )
+                                       );
+        
+    }
+    
+    if (parameter) {
+        result &= parameter.hasValidParameterValue;
     }
     
     return result;
@@ -52,38 +133,40 @@
         [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer withOperationItemTyp:OperationItemTypeStoragePool withRequestIdentifier:self
                                                           andBlock:^(id data, NSError *error)
         {
-            id filteredData;
+            NSMutableArray *filteredData;
             if (!error) {
-                // Filter data depending on current action and parameter (case insensitive ;))
-                if ([Common string:parameter.name isEqualToString:@"copy_pool_name"]) {
-                      // only Pooltype == COpy
-                    filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
-                }
+                 StoragePool *selectedItem = [self.selectedItems objectAtIndex:0];
                 
-                if ([Common string:parameter.name isEqualToString:@"active-data_pool_name"]) {
+                // Filter data depending on current action and parameter (case insensitive ;))
+                
+                if ([Common string:parameter.name isEqualToString:@"active-data_pool_name"]
+                    ||
+                    [Common string:parameter.name isEqualToString:@"ACTIVEDATApools"]) {
                     // only Pooltype == ACTIVEdata
                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"activedata"] mutableCopy];
                 }
 
-                if ([Common string:parameter.name isEqualToString:@"COPYSTGpools"]) {
-                    // only Pooltype == copy + Mehrfachauswahl!
+                if ([Common string:parameter.name isEqualToString:@"copy_pool_name"]
+                    ||
+                    [Common string:parameter.name isEqualToString:@"COPYSTGpools"]) {
+                    // only Pooltype == copy
                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"copy"] mutableCopy];
                 }
                 
-                if ([Common string:parameter.name isEqualToString:@"NEXTstgpool"]) {
+                if ([Common string:parameter.name isEqualToString:@"NEXTstgpool"]
+                    ||
+                    [Common string:parameter.name isEqualToString:@"new_pool_name"]) {
                     // only Pooltype == primary
                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"primary"] mutableCopy];
                 }
                 
-                if ([Common string:parameter.name isEqualToString:@"new_pool_name"]) {
-                    // TODO: filter definition > herbert
-                    filteredData = data;
-                }
-                
                 // additional filter
                 if ([Common string:self.currentOperationItemAction.name isEqualToString:@"RESTORE STGpool"]) {
-                    filteredData = [[Common filterArray:filteredData withKey:@"storagePoolDataFormat" hasValue:((StoragePool *)[self.selectedItems objectAtIndex:0]).storagePoolDataFormat] mutableCopy];
+                    filteredData = [[Common filterArray:filteredData withKey:@"storagePoolDataFormat" hasValue:selectedItem.storagePoolDataFormat] mutableCopy];
                 }
+
+                // remove the current storagePool!
+                [filteredData removeObject:selectedItem];
             }
 
             block(filteredData, error);

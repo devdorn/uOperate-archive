@@ -57,21 +57,11 @@
 		<key>Identifier</key>
 		<integer>20000</integer>
 		<key>Title</key>
-		<string>Volumes and Storagepools</string>
+		<string>Storagepools and Volumes</string>
 		<key>SortOrder</key>
 		<integer>1</integer>
 		<key>MenuOperations</key>
 		<array>
-			<dict>
-				<key>Identifier</key>
-				<integer>20100</integer>
-				<key>SortOrder</key>
-				<integer>0</integer>
-				<key>Title</key>
-				<string>Storagepool Volumes</string>
-				<key>ViewController</key>
-				<string>StoragePoolVolumeListViewController</string>
-			</dict>
 			<dict>
 				<key>Identifier</key>
 				<integer>20200</integer>
@@ -81,6 +71,16 @@
 				<string>Storagepools</string>
 				<key>ViewController</key>
 				<string>StoragePoolListViewController</string>
+			</dict>
+            <dict>
+				<key>Identifier</key>
+				<integer>20100</integer>
+				<key>SortOrder</key>
+				<integer>0</integer>
+				<key>Title</key>
+				<string>Storagepool Volumes</string>
+				<key>ViewController</key>
+				<string>StoragePoolVolumeListViewController</string>
 			</dict>
 		</array>
 	</dict>

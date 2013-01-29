@@ -65,6 +65,7 @@
         [copy setHidden:self.hidden];
         [copy setNeedOperationItem:self.needOperationItem];
         [copy setCustomPopUpController:self.customPopUpController];
+        [copy setSubOperationItemsController:self.subOperationItemsController];
         [copy setUpdateAction:self.updateAction];
         
 //        XLog(@"copy : %@", [copy title]);  
@@ -98,6 +99,19 @@
     }
     
     return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [parameterCommandsArray componentsJoinedByString:@" "]];
+}
+
+- (BOOL)isValidForExecution {
+    BOOL isValid = YES;
+    for (OperationItemActionParameterGroup *group in self.parameterGroups) {
+        for (OperationItemActionParameter *param in group.parameters) {
+            isValid &= param.validParameterValue;
+        }
+    }
+    
+    isValid &= self.executionCommand.length > 0;
+    
+    return isValid;
 }
 
 - (BOOL)isParameterless {

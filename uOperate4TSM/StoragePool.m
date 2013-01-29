@@ -24,82 +24,109 @@
     return [StoragePool operationItemTypeForClass];
 }
 
-- (NSArray *)labelValueListFromObject {
-    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Name" andValue:self.storagePoolName],
-                              [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Type" andValue:self.storagePoolType],
-                              [[KeyLabelValue alloc]initWithLabel:@"Device Class Name" andValue:self.deviceClassName],
-                              [[KeyLabelValue alloc]initWithLabel:@"Estimated Capacity" andValue:self.estimatedCapacity],
-                              [[KeyLabelValue alloc]initWithLabel:@"Space Trigger Util" andValue:self.spaceTriggerUtil],
-                              [[KeyLabelValue alloc]initWithLabel:@"Pct Util" andValue:self.pctUtil],
-                              [[KeyLabelValue alloc]initWithLabel:@"Pct Logical" andValue:self.pctLogical],
-                              [[KeyLabelValue alloc]initWithLabel:@"Access" andValue:self.access],
-                              [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.storagePoolDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Migration in Progress?" andValue:self.migrationInProgess],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
-                              [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Data Format" andValue:self.storagePoolDataFormat],
-                              [[KeyLabelValue alloc]initWithLabel:@"Copy Storage Pool(s)" andValue:self.cpyStoragePools],
-                              [[KeyLabelValue alloc]initWithLabel:@"Active Data Pool(s)" andValue:self.activeDataPools],
-                              [[KeyLabelValue alloc]initWithLabel:@"Continue Copy on Error?" andValue:self.continueCopyOnError],
-                              [[KeyLabelValue alloc]initWithLabel:@"CRC Data" andValue:self.cRCData],
-                              [[KeyLabelValue alloc]initWithLabel:@"Reclamation Processes" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationProcesses]],
-                              [[KeyLabelValue alloc]initWithLabel:@"Offsite Recl. Limit" andValue:self.offsiteReclamationLimit],
-                              [[KeyLabelValue alloc]initWithLabel:@"Reclamation Type" andValue:self.reclamationType],
-                              [[KeyLabelValue alloc]initWithLabel:@"Overwrite Data" andValue:[NSNumber numberWithUnsignedInteger:self.shredCount]],
-                              nil];
+- (BOOL)isMinVersion:(NSString *)versionString {
+   return [SoftwareVersionRange isVersion:self.server.version
+                   inSoftwareVersionRange:[[SoftwareVersionRange alloc]initWithMinVersion:versionString]];
+}
 
-    if ([self.storagePoolType isEqual:@"PRimary"]) {
+- (NSArray *)labelValueListFromObject {
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    BOOL isPrimary = [self.storagePoolType isEqual:@"PRimary"];
+    BOOL isSequential = self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential;
+    BOOL isRandom = self.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom;
+    
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"StgPool Name" andValue:self.storagePoolName]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"StgPool Type" andValue:self.storagePoolType]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Device Class Name" andValue:self.deviceClassName]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Est. Capacity" andValue:self.estimatedCapacity]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Space Trigger Util" andValue:self.spaceTriggerUtil]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Pct Util" andValue:self.pctUtil]];
+    
+    if (isPrimary) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Pct Migr" andValue:self.pctMigr]];
+    }
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Pct Logical" andValue:self.pctLogical]];
+
+    if (isPrimary) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"High Mig Pct" andValue:[NSNumber numberWithUnsignedInteger:self.highMigPct]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Low Mig Pct" andValue:[NSNumber numberWithUnsignedInteger:self.lowMigPct]]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Processes" andValue:[NSNumber numberWithUnsignedInteger:self.migrationProcesses]]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Next Storage Pool" andValue:self.nextStoragePool]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migr Processes" andValue:[NSNumber numberWithUnsignedInteger:self.migrationProcesses]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Next StgPool" andValue:self.nextStoragePool]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Max. Size Threshold" andValue:self.maximumSizeThreshold]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Delay" andValue:[NSNumber numberWithUnsignedInteger:self.migrationDelay]]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migration Continue" andValue:self.migrationContinue]];
-        
-        
-        if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
-            [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Reclaim Storage Pool" andValue:self.reclaimStoragePool]];
-        }
+    }
+    
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Access" andValue:self.access]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.storagePoolDescription]];
+    
+    if (isSequential) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Overflow Location" andValue:self.overflowLocation]];
+    }
+    
+    if (isRandom) {
+      [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Cache Migr. Files?" andValue:self.cache]];
+    }
+    
+    if (isSequential) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Collocate?" andValue:self.collocate]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Recl. Threshold" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationThreshold]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Max. Scratch Volumes" andValue:[NSNumber numberWithUnsignedInteger:self.maximumScratchVolumesAllowed]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Num. Scratch Volumes Used" andValue:[NSNumber numberWithUnsignedInteger:self.numberOfScratchColumesUsed]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Delay for Vol. Reuse" andValue:[NSNumber numberWithUnsignedInteger:self.delayPeriodForVolumeReuse]]];
+    }
 
-//                              TODO: wait for Herbert
-        if ([SoftwareVersionRange isVersion:self.server.version inSoftwareVersionRange:[[SoftwareVersionRange alloc]initWithMinVersion:@"6.1"]]) {
-//                              [[KeyLabelValue alloc]initWithLabel:@"Deduplicate Data" andValue:??],
-//                              [[KeyLabelValue alloc]initWithLabel:@"Processes for Identifying Duplicates" andValue:??],
-//                              [[KeyLabelValue alloc]initWithLabel:@"Duplicate Data Not Stored" andValue:??],
-
-        }
-        
-        if ([SoftwareVersionRange isVersion:self.server.version inSoftwareVersionRange:[[SoftwareVersionRange alloc]initWithMinVersion:@"6.2"]]) {
-//                              [[KeyLabelValue alloc]initWithLabel:@"Autocopy Mode" andValue:??],
-//                              [[KeyLabelValue alloc]initWithLabel:@"Contains data deduplicated by clients?" andValue:??],
+    if (isPrimary) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migr. in Progress?" andValue:self.migrationInProgess]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Amount Migr. (MB)" andValue:self.amountMigrated]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Elapsed Migr. Time (sec.)" andValue:[NSNumber numberWithUnsignedInteger:self.elapsedMigrationTime]]];
+    }
+    
+    if (isSequential) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Recl. in Progress?" andValue:self.reclamationInProgress]];
+        if (isPrimary) {
+            [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Recl. StgPool" andValue:self.reclaimStoragePool]];
         }
     }
     
-    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Overflow Location" andValue:self.overflowLocation]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Collocate?" andValue:self.collocate]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Reclamation Threshold" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationThreshold]]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Max. Scratch Volumes" andValue:[NSNumber numberWithUnsignedInteger:self.maximumScratchVolumesAllowed]]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Num. Scratch Volumes Used" andValue:[NSNumber numberWithUnsignedInteger:self.numberOfScratchColumesUsed]]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Delay Period for Volume Reuse" andValue:[NSNumber numberWithUnsignedInteger:self.delayPeriodForVolumeReuse]]];
+    if (isPrimary) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migr. Delay" andValue:[NSNumber numberWithUnsignedInteger:self.migrationDelay]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Migr. Continue" andValue:[Common booleanToString:self.migrationContinue]]];
+    }
+    
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Data Format" andValue:self.storagePoolDataFormat]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy StgPool(s)" andValue:self.cpyStoragePools]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Active Data Pool(s)" andValue:self.activeDataPools]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Continue Copy on Error?" andValue:                               [Common booleanToString:self.continueCopyOnError]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"CRC Data" andValue:[Common booleanToString:self.cRCData]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Recl. Processes" andValue:[NSNumber numberWithUnsignedInteger:self.reclamationProcesses]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Offsite Recl. Limit" andValue:self.offsiteReclamationLimit]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Recl. Type" andValue:self.reclamationType]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Overwrite Data" andValue:[NSNumber numberWithUnsignedInteger:self.shredCount]]];
+   
+    if ([self isMinVersion:@"6.1"]) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Deduplicate Data" andValue:[Common booleanToString:self.deDuplicateData]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Proc. f. Identifying Duplic." andValue:[NSNumber numberWithUnsignedInteger:self.identifyProcess]]];
+//                              TODO: wait for Herbert
+//                              [[KeyLabelValue alloc]initWithLabel:@"Duplicate Data Not Stored" andValue:??],
         
     }
 
-    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom) {
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Cache Migrated Files?" andValue:self.cache]];
-        
+    if ([self isMinVersion:@"6.2"]) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Autocopy Mode" andValue:self.autoCopy]];
+//                              TODO: wait for Herbert
+//                              [[KeyLabelValue alloc]initWithLabel:@"Contains data deduplicated by clients?" andValue:??],
     }
 
+    
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate]];
+    
     return result;
 }
 
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc] initWithKey:@"storagePoolName" andLabel:@"Storage Pool Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"storagePoolType" andLabel:@"Storage Pool Type"],
+                              [[KeyLabelValue alloc] initWithKey:@"storagePoolName" andLabel:@"StgPool Name"],
+                              [[KeyLabelValue alloc] initWithKey:@"storagePoolType" andLabel:@"StgPool Type"],
                               [[KeyLabelValue alloc] initWithKey:@"deviceClassName" andLabel:@"Device Class Name"],
                               [[KeyLabelValue alloc] initWithKey:@"estimatedCapacity" andLabel:@"Estimated Capacity"],
                               [[KeyLabelValue alloc] initWithKey:@"pctUtil" andLabel:@"Pct Util"],
@@ -152,7 +179,7 @@
     NSString *updateName = @"UPDate STGpool";
     
     NSString *NETAPPDumpDataFormatName = @"NETAPPDump";
-    NSString *CELERRADumpDataFormatName = @"CELERRADump";
+    NSString *CELERADumpDataFormatName = @"CELERADump";
     NSString *NDMPDumpDataFormatName = @"NDMPDump";
     NSString *NATiveDataFormatName = @"NATive";
     NSString *NONblockDataFormatName = @"NONblock";
@@ -182,9 +209,10 @@
           nil] forKey:actionNameKey];
     }
     
+        
     // hide actions if wrong dataformat
     if ([Common string:currentItem.storagePoolDataFormat isEqualToString:NETAPPDumpDataFormatName]
-        || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERRADumpDataFormatName]
+        || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERADumpDataFormatName]
         || [Common string:currentItem.storagePoolDataFormat isEqualToString:NDMPDumpDataFormatName]
         ) {
         
@@ -200,7 +228,6 @@
     if (!([Common string:currentItem.storagePoolDataFormat isEqualToString:NATiveDataFormatName]
         || [Common string:currentItem.storagePoolDataFormat isEqualToString:NONblockDataFormatName])
         ) {
-        
         [updateStgPoolAction operationItemActionParameterForName:@"ACTIVEDATApools"].hidden = YES;
     }
 
@@ -221,62 +248,103 @@
            reclaimName,
            restoreName,
            nil] forKey:actionNameKey];
-         
-         // hide properties
-         // Update
-         [updateStgPoolAction operationItemActionParameterForName:@"MAXSIze"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"NEXTstgpool"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"HIghmig"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"LOwmig"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"REClaim"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"RECLAIMProcess"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"RECLAIMSTGpool"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"MAXSCRatch"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"REUSEdelay"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"OVFLOcation"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"MIGPRocess"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"MIGDelay"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"MIGContinue"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"COPYSTGpools"].hidden = YES;
-         [updateStgPoolAction operationItemActionParameterForName:@"COPYSTGpools"].hidden = YES;                  
      }
 
     //
-    // hide properties for update storage pool for different pooltypes
+    // hide properties for update StgPool for different pooltypes
     //
 
     // primary random access:
     if (([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])
         && currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom) {
     
-        //        // TODO: fill fields!
-        //        [OperationItemActionsReader
-        //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
-        //         except:[NSArray arrayWithObjects:@"",nil]];
+        [OperationItemActionsReader
+         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+         except:[NSArray arrayWithObjects:
+                 @"DESCription",
+                 @"ACCess",
+                 @"MAXSIze",
+                 @"CRCData",
+                 @"NEXTstgpool",
+                 @"HIghmig",
+                 @"LOwmig",
+                 @"MIGPRocess",
+                 @"MIGDelay",
+                 @"MIGContinue",
+                 @"COPYSTGpools",
+                 @"AUTOCopy",
+                 @"COPYContinue",
+                 @"ACTIVEDATApools",
+                 @"SHRED",
+                 nil]];
     }
     
     // primary seq. access:
     if (([Common string:currentItem.storagePoolType isEqualToString:poolTypePrimary])
         && currentItem.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
         
-        // >> hide primary seq. access fields if dataformat
+        // >> hide primary seq. access fields if dataformat...
         if ([Common string:currentItem.storagePoolDataFormat isEqualToString:NETAPPDumpDataFormatName]
-            || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERRADumpDataFormatName]
+            || [Common string:currentItem.storagePoolDataFormat isEqualToString:CELERADumpDataFormatName]
             || [Common string:currentItem.storagePoolDataFormat isEqualToString:NDMPDumpDataFormatName]
             ) {
             
             // visible should be only
             // DESCRIPTION, ACCESS, COLLOCATE, MAXSCRATCH und REUSEDELAY
-            //        // TODO: fill fields!
-            //        [OperationItemActionsReader
-            //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
-            //         except:[NSArray arrayWithObjects:@"",nil]];
+            [OperationItemActionsReader
+             hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+             except:[NSArray arrayWithObjects:
+                     @"DESCription",
+                     @"ACCess",
+                     @"COLlocate",
+                     @"MAXSCRatch",
+                     @"REUSEdelay",
+                     nil]];
 
         } else {
-            //        // TODO: fill fields!
-            //        [OperationItemActionsReader
-            //         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
-            //         except:[NSArray arrayWithObjects:@"",nil]];
+            if (([Common string:currentItem.deviceClassName isEqualToString:@"CENTERA"])) {
+                [OperationItemActionsReader
+                 hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+                 except:[NSArray arrayWithObjects:
+                         @"DESCription",
+                         @"ACCess",
+                         @"CRCData",
+                         @"COLlocate",
+                         @"AUTOCopy",
+                         @"COPYContinue",
+                         @"ACTIVEDATApools",
+                         @"DEDUPlicate",
+                         @"IDENTIFYPRocess",
+                         nil]];
+            } else {
+                [OperationItemActionsReader
+                 hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+                 except:[NSArray arrayWithObjects:
+                         @"DESCription",
+                         @"ACCess",
+                         @"MAXSIze",
+                         @"CRCData",
+                         @"NEXTstgpool",
+                         @"HIghmig",
+                         @"LOwmig",
+                         @"REClaim",
+                         @"RECLAIMProcess",
+                         @"RECLAIMSTGpool",
+                         @"COLlocate",
+                         @"MAXSCRatch",
+                         @"REUSEdelay",
+                         @"OVFLOcation",
+                         @"MIGPRocess",
+                         @"MIGDelay",
+                         @"MIGContinue",
+                         @"COPYSTGpools",
+                         @"AUTOCopy",
+                         @"COPYContinue",
+                         @"ACTIVEDATApools",
+                         @"DEDUPlicate",
+                         @"IDENTIFYPRocess",
+                         nil]];
+            }
         }
     }
     
@@ -284,10 +352,27 @@
     if (([Common string:currentItem.storagePoolType isEqualToString:@"COpy"])
         || [Common string:currentItem.storagePoolType isEqualToString:@"ACTIVEdata"]) {
 
-//        // TODO: fill fields!
-//        [OperationItemActionsReader
-//         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
-//         except:[NSArray arrayWithObjects:@"",nil]];
+        [OperationItemActionsReader
+         hideOperationItemActionParametersFromOperationItemAction:updateStgPoolAction
+         except:[NSArray arrayWithObjects:
+                 @"DESCription",
+                 @"ACCess",
+                 @"CRCData",
+                 @"REClaim",
+                 @"RECLAIMProcess",
+                 @"OFFSITERECLAIMLimit",
+                 @"COLlocate",
+                 @"MAXSCRatch",
+                 @"REUSEdelay",
+                 @"OVFLOcation",
+                 @"DEDUPlicate",
+                 @"IDENTIFYPRocess",
+                 nil]];
+        if ((![Common string:currentItem.deviceClassName isEqualToString:@"FILE"])) {
+            [updateStgPoolAction operationItemActionParameterForName:@"DEDUPlicate"].hidden = YES;
+        } else {
+            
+        }
     }
     
     

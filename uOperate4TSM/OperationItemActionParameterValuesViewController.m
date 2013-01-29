@@ -72,38 +72,31 @@
     
     if (text.length) {
         if (![self.operationItemActionParameter.validationExpressions count]) {
-            return YES;
-        }
-        
-        NSUInteger numberOfMatches = 0;
-        
-        for (NSString *expr in self.operationItemActionParameter.validationExpressions) {
-            NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive error:nil];
-            
-            numberOfMatches = [regex numberOfMatchesInString:text
-                                                     options:0
-                                                       range:NSMakeRange(0, [text length])];
-            if (numberOfMatches > 0) {
-                break;
+            result =  YES;
+        } else {
+            NSUInteger numberOfMatches = 0;
+            for (NSString *expr in self.operationItemActionParameter.validationExpressions) {
+                NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive error:nil];
+                
+                numberOfMatches = [regex numberOfMatchesInString:text
+                                                         options:0
+                                                           range:NSMakeRange(0, [text length])];
+                if (numberOfMatches > 0) {
+                    break;
+                }
             }
+            // valid?
+            result =  (numberOfMatches > 0);
         }
-        
-        // valid?
-        result =  (numberOfMatches > 0);
-        
     } else {
         // empty optinal always valid
         result = !self.operationItemActionParameter.isRequired;
     }
 
-//    self.operationItemActionParameter.validParameterValue = result;
-//    self.doneButton.enabled = result;
-    
     return result;
 }
 
 - (void)handleTextInputForText:(NSString *)text forCustomCell:(BaseCustomCell *)customCell{
-    
     BOOL changed = NO;
     OperationItemActionParameterValue *paramVal;
     
@@ -137,15 +130,13 @@
     if (changed) {
         [self valueChanged];
     }
-    
-    [[self view] endEditing:YES];
 }
 
 #pragma mark - FormFieldCellDelegate
 - (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
     NSString *text = baseFormFieldCell.value;
-
     BOOL valid = [self validTextInput:text];
+    
     if (!valid) {
         return NO;
     }
@@ -156,7 +147,7 @@
     if ([Common string:self.operationItemActionParameter.type isEqualToString:kNumericParameter]) {
         [[self navigationController] popViewControllerAnimated:YES];
     }
-
+    
     return YES;
 }
 
@@ -182,11 +173,7 @@
 }
 
 - (void)textViewIsEditing:(BOOL)isEditing {
-    if (isEditing) {
-        // deselect other cells
-        self.operationItemActionParameter.parameterValue.operationItemActionParameterValue = nil;
-        [self deselectCellAtIndexPath:[self indexPathForCurrentSelectedItem]];
-    }
+    [self formFieldIsEditing:isEditing];
 }
 
 - (void)reloadTableData {
@@ -449,7 +436,7 @@
 
         // if we don't have any restrictions, we can select all items
         NSInteger count = self.operationItemActionParameter.maxDynamicListValueSelection;
-        if (count == 0) {
+        if (count == -1) {
             count = self.operationItemActionParameter.visiblePossibleValues.count;
         }
         

@@ -195,7 +195,7 @@
                 formFieldCell.delegate = self;
                 
                 textField = formFieldCell.textField;
-                textField.placeholder = NOTSET_STRING;// listFilterProperty.filterValueInputInformation;
+                textField.placeholder = NOTSET_STRING;
                 textField.tag = tag;
                 textField.key = listFilterProperty.name;
                 [cell.contentView addSubview:textField];

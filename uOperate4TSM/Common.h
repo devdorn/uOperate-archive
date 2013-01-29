@@ -20,6 +20,7 @@
 + (UIImage *)convertImageToGrayScale:(UIImage *)image;
 + (NSString *)convertToString:(id)object;
 + (NSString *)localizedBoolean:(BOOL)value;
++ (NSString *)booleanToString:(BOOL)value;
 + (NSNumber *)numberWithString:(NSString *)string;
 + (NSString *)stringFromYesNoType:(YesNoType)yesNoType;
 

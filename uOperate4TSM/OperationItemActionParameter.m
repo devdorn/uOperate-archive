@@ -301,7 +301,6 @@
     return result;
 }
 
-
 - (OperationItemActionParameterComplexValue *)parameterValueFromOperationItem {
     if (!self.isRootParameter || self.operationItems.count == 0) {
         return nil;
@@ -375,6 +374,9 @@
 - (void)cleanValues {
     if (!self.hasValidParameterValue) {
         self.parameterValue.operationItemActionParameterValue = nil;
+        if (!self.isRequired) {
+            self.validParameterValue = YES;
+        }
     }
 
     if (!self.parameterValue.operationItemActionParameterValue) {
@@ -413,6 +415,10 @@
             _currentUpdateValue = [Common convertToString:[[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName]];
             if ([self isBooleanListParameter]) {
                 _currentUpdateValue = [self convertStringValueToListEntry:[Common convertToString:_currentUpdateValue]];
+            }
+            if ([_currentUpdateValue isEqualToString:[[NSNumber numberWithInt:NSNotFound] stringValue]]
+                || [_currentUpdateValue isEqualToString:[NSDecimalNumber.maximumDecimalNumber stringValue]]) {
+                _currentUpdateValue = nil;
             }
         }
     }
@@ -497,7 +503,6 @@
         if (parameter.isUpdateMode) {
             if (parameter.currentUpdateValue) {
                 if (!parameter.parameterValue.operationItemActionParameterValues.count){
-
                     result = [NSString stringWithFormat:@"%@=%@", parameter.name, @"\"\""];
                 }
             }

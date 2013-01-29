@@ -227,7 +227,8 @@
             action.updateAction = [[actionDict objectForKey:@"UpdateAction"] boolValue];
         }
         
-        action.customPopUpController = [actionDict objectForKey:@"customPopUpController"];
+        action.customPopUpController = [actionDict objectForKey:@"CustomPopUpController"];
+        action.subOperationItemsController = [actionDict objectForKey:@"SubOperationItemsController"];
         
         action.parameterGroups = [self operationItemActionParameterGroupsFromPlistArray:[actionDict objectForKey:@"ParameterGroups"] andOperationItemAction:action];
         
@@ -351,7 +352,12 @@
         parameter.updatePropertyName = [actionParamDict objectForKey:@"UpdatePropertyName"];
     }
     
-    parameter.maxDynamicListValueSelection = [[actionParamDict objectForKey:@"MaximumSelectionCount"] intValue];
+    if ([actionParamDict objectForKey:@"MaximumSelectionCount"]) {
+        parameter.maxDynamicListValueSelection = [[actionParamDict objectForKey:@"MaximumSelectionCount"] intValue];
+    } else {
+        parameter.maxDynamicListValueSelection = -1;
+    }
+    
     
     return parameter;
 }
