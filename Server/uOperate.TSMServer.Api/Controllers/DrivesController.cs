@@ -17,8 +17,7 @@ namespace uOperate.TSMServer.Api.Controllers {
                 result = new ApiResult {
                     Data = new {
                         Drives = repo.GetDriveById(serverId, id)
-                    },
-                    RecordCount = 1
+                    }
                 };
             }
             return Request.CreateResponse(HttpStatusCode.OK, result);
@@ -27,6 +26,7 @@ namespace uOperate.TSMServer.Api.Controllers {
         public HttpResponseMessage GetDrivesForServer(string serverId) {
             ApiResult result = null;
             
+            // Test Filtering!
             DataFilter dataFilter = new DataFilter(Request.GetQueryNameValuePairs());
 
             using (var repo = new Repository()) {
@@ -38,6 +38,5 @@ namespace uOperate.TSMServer.Api.Controllers {
             }
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
-
     }
 }

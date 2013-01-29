@@ -20,24 +20,44 @@ namespace uOperate.TSMServer.Api.Data {
 
         public DataFilter(IEnumerable<KeyValuePair<string, string>> queryParams) {
             if (queryParams.Count() > 0) {
-                foreach (var keyval in queryParams) {
-                    if (keyval.Key.Equals(DataFilter.FilterQueryStringKey, StringComparison.InvariantCultureIgnoreCase)) {
-                        // TODO: split char! Or URL Encoded? Or "eq" for equals?
-                        var filter = keyval.Value.Split(',');
+                foreach (var keyValue in queryParams) {
+                    if (keyValue.Key.Equals(DataFilter.FilterQueryStringKey, StringComparison.InvariantCultureIgnoreCase)) {
+                        // filter = a=test1,b=test2....
+                        var filter = keyValue.Value.Split(',');
+
+                        if (filter.Count() > 0) {
+                            this.Filter = new Dictionary<string, string>();
+                            foreach (string val in filter) {
+                                var vals = val.Split('=');
+                                if (vals.Count() == 2) {
+                                    this.Filter.Add(vals[0], vals[1]);
+                                }
+                            }
+                        }
                     }
 
-                    if (keyval.Key.Equals(DataFilter.OrderByQueryStringKey, StringComparison.InvariantCultureIgnoreCase)) {
-                        // TODO (strip "desc / asc" at the end)
+                    if (keyValue.Key.Equals(DataFilter.OrderByQueryStringKey, StringComparison.InvariantCultureIgnoreCase)) {
+                        var val = keyValue.Value;
+                        var idxDesc = val.IndexOf(" desc");
+                        this.IsOrderDescending = idxDesc > 0;
+                        if (this.IsOrderDescending) {
+                            this.OrderBy = val.Substring(0, idxDesc);
+                        }
                     }
 
-                    if (keyval.Key.Equals(DataFilter.PageIndexQueryStringKey, StringComparison.InvariantCultureIgnoreCase)) {
-                        // TODO: implement   
+                    if (keyValue.Key.Equals(DataFilter.PageIndexQueryStringKey, StringComparison.InvariantCultureIgnoreCase)) {
+                        int result;
+                        if (int.TryParse(keyValue.Value, out result)) {
+                            this.PageIndex = result;
+                        }
                     }
 
-                    if (keyval.Key.Equals(DataFilter.PageSizeQueryStringKey, StringComparison.InvariantCultureIgnoreCase)) {
-                        // TODO: implement
+                    if (keyValue.Key.Equals(DataFilter.PageSizeQueryStringKey, StringComparison.InvariantCultureIgnoreCase)) {
+                        int result;
+                        if (int.TryParse(keyValue.Value, out result)) {
+                            this.PageSize = result;
+                        }
                     }
-
                 }
             }
         }
@@ -46,6 +66,11 @@ namespace uOperate.TSMServer.Api.Data {
             /// 
             /// depends on Dynamic.cs!
             /// 
+
+            // DUMMMY
+
+            return data;
+
             IQueryable result = data.AsQueryable();
             result = (this.IsOrderDescending) ? result.OrderBy(this.OrderBy + "desc") : result.OrderBy(this.OrderBy);
             var filterString = new StringBuilder();
