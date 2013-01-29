@@ -49,7 +49,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[RequestResultStatus class]];
-    [mapping mapAttributes:@"code", @"message", nil];
+    [mapping mapAttributes:@"code", @"message", @"maxRecordCount", nil];
     return mapping;
 }
 

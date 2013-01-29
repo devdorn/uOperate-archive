@@ -14,6 +14,9 @@
 #import "SortView.h"
 #import "BaseCell.h"
 #import "TsmServer.h"
+#import "RequestFilter.h"
+#import "SettingsManager.h"
+#import "ListFilterProperty.h"
 
 #define ActionsDialogTagNumber 1000
 
@@ -39,6 +42,7 @@
 @property (nonatomic, getter = hasNoResults) BOOL noResults;
 @property (nonatomic, getter = isLoading) BOOL loading;
 @property (nonatomic, strong) OperationItem *parentOperationItem;
+@property (nonatomic, strong) RequestFilter *requestFilter;
 
 - (id)initWithStyle:(UITableViewStyle)style;
 //- (id)initWithParentOperationItem:(OperationItem *)parentOperationItem;

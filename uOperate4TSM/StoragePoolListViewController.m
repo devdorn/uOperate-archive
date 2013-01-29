@@ -130,8 +130,11 @@
                                           withBlock:(void (^)(id data, NSError * error))block {
     
     if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
-        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer withOperationItemTyp:OperationItemTypeStoragePool withRequestIdentifier:self
-                                                          andBlock:^(id data, NSError *error)
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                              withOperationItemTyp:OperationItemTypeStoragePool
+                                                withRequestFilter:self.requestFilter
+                                             withRequestIdentifier:self
+                                                          andBlock:^(id data, NSUInteger recordCount,  NSError *error)
         {
             NSMutableArray *filteredData;
             if (!error) {

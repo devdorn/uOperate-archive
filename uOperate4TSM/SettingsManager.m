@@ -11,6 +11,7 @@
 
 #define kBaseServerUrl @"baseServerUrl"
 #define kUseDemoData @"useDemoData"
+#define kMaxRecords @"maxRecords"
 
 @implementation SettingsManager
 
@@ -58,5 +59,19 @@
     }
    return [[SettingsStoreUserDefaults sharedStore] boolForKey:kUseDemoData];
 }
+
+- (void)setMaxRecordsPerPage:(NSUInteger)maxRecords {
+    [[SettingsStoreUserDefaults sharedStore] setInteger:maxRecords forKey:kMaxRecords];
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
+}
+
+- (NSUInteger)maxRecordsPerPage {
+    NSUInteger maxRecords = [[SettingsStoreUserDefaults sharedStore] integerForKey:kMaxRecords];
+    if (maxRecords == 0) {
+        maxRecords = 250;
+    }
+    return maxRecords;
+}
+
 
 @end

@@ -25,6 +25,7 @@
 #import "ActionCommand.h"
 #import "Capability.h"
 
+
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
 @interface BaseOperationItemListViewController () {
@@ -50,6 +51,8 @@
         [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 44.0)]];
         [[self sortView] setDelegate:self];
         [[self view] addSubview:[self sortView]];
+
+        self.requestFilter = [[RequestFilter alloc] init];
         
         [self initNavigationBar];
         [self initToolBar];
@@ -202,10 +205,14 @@
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass] withRequestIdentifier:self
-                                                      andBlock:^(id data, NSError *error) {
+    [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                          withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass]
+                                             withRequestFilter:self.requestFilter
+                                         withRequestIdentifier:self
+                                                      andBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
       if (!error) {
           if (block) {
+              // TODO: remember maxRecordCount!
               block(data);
           }
       } else {
@@ -245,7 +252,7 @@
                 [self.selectedItems removeAllObjects];
             }
             
-            //trigger sort!
+            // trigger sort!
             if ([self sortView]) {
                 [[self sortView] triggerSortWithCurrentValues];
             }
