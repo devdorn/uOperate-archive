@@ -10,7 +10,9 @@ namespace uOperate.TSMServer.Api {
     public class ApiResult {
         [JsonProperty(Order = 1, PropertyName = "status")]
         public ResultStatus ResultStatus = new ResultStatus();
-        [JsonProperty(Order = 2)]
+        [JsonProperty(Order = 2, PropertyName = "count")]
+        public int RecordCount;
+        [JsonProperty(Order = 3)]
         public object Data;
 
         public ApiResult() {}
