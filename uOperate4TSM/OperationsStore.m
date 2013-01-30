@@ -505,7 +505,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyLibrariesForServer:server];
-            block(data, data.count, nil);
+            NSArray *filteredData = [self filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, nil);
         }];
         return;
     }
@@ -591,7 +592,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyDatamoversForServer:server];
-            block(data, data.count, nil);
+            NSArray *filteredData = [self filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, nil);
         }];
         return;
     }
@@ -614,7 +616,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyPathsForServer:server];
-            block(data, data.count, nil);
+            NSArray *filteredData = [self filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, nil);
         }];
         return;
     }
@@ -637,7 +640,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolsForServer:server];
-            block(data, data.count, nil);
+            NSArray *filteredData = [self filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, nil);
         }];
         return;
     }

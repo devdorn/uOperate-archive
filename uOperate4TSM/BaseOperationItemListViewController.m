@@ -37,6 +37,7 @@
     UILabel *_lastRefreshLabel;
     UIActionSheet *_actionSheet;
     BOOL _userRefresh;
+    BOOL _reloadCurrentRecordCount;
     BOOL _shouldClosePopoverOnInterfaceRotation;
     BOOL _isInit;
     BOOL _isLoadMore;
@@ -227,10 +228,10 @@
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
     RequestFilter *filter = [self.requestFilter copy];
     
-    // make sure we load all data, if User hits refresh after paging
-    if (_userRefresh) {
+    // make sure we load all data, if User hits refresh, sorts or filters  after paging
+    if (_reloadCurrentRecordCount) {
         filter.pageIndex = 0;
-        filter.pageSize = self.requestFilter.pageSize * (self.requestFilter.pageIndex + 1);
+        filter.pageSize = self.sourceItems.count;
     }
     
     [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
@@ -266,9 +267,14 @@
     }
      self.loading = YES;
     _userRefresh = [sender isEqual:self.refreshButton];
+
+    if (_userRefresh) {
+        _reloadCurrentRecordCount = _userRefresh;
+    }
     
     [SVProgressHUD show];
     [self fetchOperationItemsWithBlock:^(id data) {
+        _reloadCurrentRecordCount = NO;
         self.loading = NO;
         if (_isLoadMore) {
             // add"
@@ -373,12 +379,20 @@
 }
 
 - (void)updateStatusBarItemStatistic {
-    NSString *message;;
+    NSString *message;
+    
+    NSString *itemCountString;
+    
+    if (self.hasMoreDataOnServer) {
+        itemCountString = [NSString stringWithFormat:@"%d (%d)", self.sourceItems.count, self.maxRecordCount];
+    } else {
+        itemCountString = [NSString stringWithFormat:@"%d", self.sourceItems.count];
+    }
     
     if (self.tableView.allowsSelection) {
-        message = [NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]];
+        message = [NSString stringWithFormat:@"%@/%d", itemCountString, self.selectedItems.count];
     } else {
-        message = [NSString stringWithFormat:@"%d", [[self sourceItems] count]];
+        message = itemCountString;
     }
     
     if (self.filterSummary) {
@@ -872,6 +886,7 @@
         }
     }
     _userRefresh = NO;
+    
     KeyLabelValue *item = [self.sortItems objectAtIndex:index];
     if (item) {
         self.currentSortDirection = sortDirection;
@@ -882,6 +897,7 @@
 
         // decide if we have to sort on the server!
         if (self.shouldReloadFilteredDataFromServer) {
+            _reloadCurrentRecordCount = YES;
             [self refreshData];
         } else {
             [[self sourceItems] sortUsingDescriptors:[self.sourceItemClass sortDescriptorsForKey:item.key sortDirection:sortDirection]];
