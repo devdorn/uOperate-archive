@@ -145,7 +145,7 @@
     NSMutableArray *result = [NSMutableArray array];
     
     // ignore baseDiscriptor in current sort request
-    if (key != @"storagePoolName") {
+    if (![key isEqual: @"storagePoolName"]) {
         [result addObject:currentDescriptor];
     }
     

@@ -80,7 +80,7 @@
 #pragma mark - FormField Delegate
 - (BOOL)textFieldShouldReturn:(BaseFormFieldCell *)baseFormFieldCell {
     UITextField *textField = baseFormFieldCell.textField;
-    if (textField.key == kBaseUrl) {
+    if ([textField.key isEqual: kBaseUrl]) {
         self.baseUrl = textField.text;
         if (!textField.text.length) {
             self.demoDataSwitch.on = YES;

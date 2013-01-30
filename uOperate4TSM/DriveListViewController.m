@@ -16,6 +16,7 @@
     if (self) {
         self.sourceItemClass = [Drive class];
         self.title = [Common localizedString:@"Drives" withLocalisationPrefix:@"DriveListViewController"];
+        [self initSortView];
     }
     return self;
 }

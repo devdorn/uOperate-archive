@@ -81,7 +81,7 @@
     NSMutableArray *result = [NSMutableArray array];
 
     // ignore baseDisciptor in current sort request
-    if (key != @"libraryName") {
+    if (![key isEqual: @"libraryName"]) {
         [result addObject:currentDescriptor];
     }
     

@@ -89,6 +89,8 @@
 
 - (void)initToolBar;
 - (void)initNavigationBar;
+- (void)initSortView;
+
 - (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender;
 - (NSError *)errorForWrongDataSourceKey:(NSString *)dataSourceKey;
 

@@ -39,6 +39,7 @@
     BOOL _userRefresh;
     BOOL _shouldClosePopoverOnInterfaceRotation;
     BOOL _isInit;
+    BOOL _isLoadMore;
 }
 @end
 
@@ -51,7 +52,6 @@
         
         self.selectedItems = [NSMutableArray array];
 
-        [self initSortView];
         [self initNavigationBar];
         [self initToolBar];
     }
@@ -66,7 +66,7 @@
     [self restoreSavedSort];
     
     self.sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 44.0)];
-    self.sortView.delegate=self;
+    self.sortView.delegate = self;
     self.sortView.currenItemIndex = self.currenSortItemIndex;
     self.sortView.currentSortDirection = self.currentSortDirection;
     [[self view] addSubview:[self sortView]];
@@ -180,11 +180,11 @@
     _lastRefreshLabel.accessibilityValue = self.formattedLastRefreshDate;
 }
 
-- (BOOL)reloadFilteredDataFromServer {
+- (BOOL)shouldReloadFilteredDataFromServer {
     return (self.hasMoreDataOnServer || self.currentPageIndex > 0);
 }
 
-- (BOOL)moreDataOnServer {
+- (BOOL)hasMoreDataOnServer {
     return (self.maxRecordCount > self.sourceItems.count);
 }
 
@@ -230,7 +230,7 @@
     // make sure we load all data, if User hits refresh after paging
     if (_userRefresh) {
         filter.pageIndex = 0;
-        filter.pageSize = self.requestFilter.pageSize * self.requestFilter.pageIndex;
+        filter.pageSize = self.requestFilter.pageSize * (self.requestFilter.pageIndex + 1);
     }
     
     [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
@@ -265,12 +265,18 @@
         return;
     }
      self.loading = YES;
-
+    _userRefresh = [sender isEqual:self.refreshButton];
+    
     [SVProgressHUD show];
     [self fetchOperationItemsWithBlock:^(id data) {
         self.loading = NO;
-        [self setSourceItems:data];
-        _userRefresh = [sender isEqual:self.refreshButton];
+        if (_isLoadMore) {
+            // add"
+           self.sourceItems = [[self.sourceItems arrayByAddingObjectsFromArray:data] mutableCopy];
+            _isLoadMore = NO;
+        } else {
+            self.sourceItems = data;
+        }
         
         if (self.sourceItems.count == 0) {
             [self enableAllButtons:NO];
@@ -331,6 +337,7 @@
     if (self.hasMoreDataOnServer
         && self.sourceItems.count == indexPath.row) {
         self.currentPageIndex += 1;
+        _isLoadMore = YES;
         [self refreshData];
         result = YES;
     }
@@ -744,7 +751,7 @@
     }
     
     _requestFilter.pageIndex = self.currentPageIndex;
-    _requestFilter.pageSize = [[SettingsManager sharedManager]maxRecordsPerPage];
+    _requestFilter.pageSize = [[SettingsManager sharedManager] maxRecordsPerPage];
     _requestFilter.filter = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterItems];
     KeyLabelValue *sortItem = [self.sortItems objectAtIndex:self.currenSortItemIndex];
     _requestFilter.orderBy = sortItem.key;

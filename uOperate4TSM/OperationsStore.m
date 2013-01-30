@@ -1072,8 +1072,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
         // list
-        [drive setLibraryName:[self stringWithString:@"A_Library Name" andCounter:10 * i]];
-        [drive setDriveName:[self stringWithString:@"B_Drive Name" andCounter:20 * i]];
+        [drive setLibraryName:[self stringWithString:@"A_Library Name" andCounter:i]];
+        [drive setDriveName:[self stringWithString:@"B_Drive Name" andCounter:i]];
         [drive setDeviceType:[self stringWithString:@"C_Device Typ" andCounter:30 * i]];
         [drive setElementId:[self stringWithString:@"D_Element Id" andCounter:40 * i]];
         [drive setAcsDriveId:[self stringWithString:@"E_Acs Drive Id" andCounter:50 * i]];

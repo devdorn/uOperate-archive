@@ -16,6 +16,7 @@
     if (self) {
         self.sourceItemClass = [Datamover class];
         self.title = [Common localizedString:@"Datamovers" withLocalisationPrefix:@"DatamoverListViewController"];
+        [self initSortView];
     }
     return self;
 }

@@ -26,6 +26,7 @@
     if (self) {
         self.sourceItemClass = [Library class];
         self.title = [Common localizedString:@"Libraries" withLocalisationPrefix:@"LibraryListViewController"];
+        [self initSortView];
     }
     return self;
 }

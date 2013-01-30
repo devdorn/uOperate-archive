@@ -37,6 +37,7 @@
         
         self.selectionMode = LibraryVolumesSelectionModeNone;
 
+        [self initSortView];
         // we need to re-init navigation bar, because of selectionMode dependencys
         [self initNavigationBar];
     }
@@ -234,11 +235,11 @@
 }
 
 - (NSString *)keyPrefixForSavedSortParameters {
-    return [NSString stringWithFormat:@"%@%@", self.sourceItemClass, self.currentLibrary.title];
+    return [NSString stringWithFormat:@"%@%@", NSStringFromClass(self.sourceItemClass), self.currentLibrary.title];
 }
 
 - (NSString *)keyPrefixForSavedFilterParameters {
-    return [NSString stringWithFormat:@"%@%@", self.sourceItemClass, self.currentLibrary.title];
+    return [NSString stringWithFormat:@"%@%@", NSStringFromClass(self.sourceItemClass), self.currentLibrary.title];
 }
 
 #pragma mark -
@@ -471,7 +472,7 @@
                 NSUInteger index = [self.filterItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
                     if ([obj isKindOfClass:[ListFilterProperty class]]) {
                         ListFilterProperty *prop = obj;
-                        if (prop.name == kOwnerFilterName) {
+                        if ([prop.name isEqual: kOwnerFilterName]) {
                             *stop = YES;
                             return YES;
                         }

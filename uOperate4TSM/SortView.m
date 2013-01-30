@@ -16,7 +16,7 @@
 @implementation SortView
 
 - (id)initWithFrame:(CGRect)frame {
-    return [self initWithFrame:frame andSortItems:[NSMutableArray array]];
+    return [self initWithFrame:frame andSortItems:nil];
 }
 
 // Default first item sort Ascending
@@ -56,6 +56,15 @@
         //only set new width (eg. because auf rotation)
         _maxFrame = CGRectMake(_maxFrame.origin.x, _maxFrame.origin.y, frame.size.width, _maxFrame.size.height);
     }
+}
+
+- (NSArray *)sortItems {
+    if (!_sortItems) {
+        if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
+            _sortItems = [[self delegate] sortItemsForSortView:self];
+        }
+    }
+    return _sortItems;
 }
 
 - (void)tapOut:(NSNotification *)notification {
@@ -120,14 +129,10 @@
         return;
     }
 
-    if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
-       _sortItems = [[self delegate] sortItemsForSortView:self];
-    }
-    
     NSString *title = [Common localizedStringWithLocalisationPrefix:@"SortView.ActionSheet.headline"];
     NSMutableArray *buttonTitles = [[NSMutableArray alloc] init];
     
-    for (KeyLabelValue *sortItem in _sortItems) {
+    for (KeyLabelValue *sortItem in self.sortItems) {
         [buttonTitles addObject:[sortItem label]];
     }
 
@@ -294,7 +299,7 @@
     [self sendSubviewToBack:backgroundView ];
     
     // Sort Column Button Controls
-    KeyLabelValue *firstItemText = [_sortItems objectAtIndex:_currenItemIndex];
+    KeyLabelValue *firstItemText = [self.sortItems objectAtIndex:_currenItemIndex];
     
     CGRect columnSortFrame = CGRectMake(7.0f, 0.0f, 200.0f, 32.0f);
     _columnSortButton = [UTThemeManager barButtonWithTitle:firstItemText.label

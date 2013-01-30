@@ -90,7 +90,7 @@
     NSMutableArray *result = [NSMutableArray array];
     
     // special handling for BaseSort Keys
-    if (key == @"volumeName") {
+    if ([key isEqual: @"volumeName"]) {
         [result addObject:baseDescriptor];
     } else {
         [result addObject:currentDescriptor];

@@ -21,6 +21,7 @@
     if (self) {
         self.sourceItemClass = [StoragePool class];
         self.title = [Common localizedString:@"StoragePools" withLocalisationPrefix:@"StoragePoolListViewController"];
+        [self initSortView];
     }
     return self;
 }

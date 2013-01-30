@@ -21,6 +21,7 @@
     if (self) {
         self.sourceItemClass = [Path class];
         self.title = [Common localizedString:@"Paths" withLocalisationPrefix:@"PathListViewController"];
+        [self initSortView];
     }
     return self;
 }
