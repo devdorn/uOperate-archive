@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-@interface RequestFilter : NSObject
+@interface RequestFilter : NSObject<NSCopying>
 
 @property (nonatomic) NSUInteger pageSize;
 @property (nonatomic) NSUInteger pageIndex;

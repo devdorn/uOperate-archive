@@ -49,8 +49,12 @@
 @property (nonatomic) NSUInteger maxRecordCount;
 @property (nonatomic) NSUInteger currentPageIndex;
 @property (nonatomic, readonly) NSUInteger nextPageIndex;
-@property (nonatomic, readonly, getter = shouldReloadDataFromServer) BOOL reloadFilteredDataFromServer;
-@property (nonatomic, readonly, getter = isMoreDataOnServer) BOOL moreDataOnServer;
+
+@property (nonatomic) SortDirection currentSortDirection;
+@property (nonatomic) NSInteger currenSortItemIndex;
+
+@property (nonatomic, readonly, getter = shouldReloadFilteredDataFromServer) BOOL reloadFilteredDataFromServer;
+@property (nonatomic, readonly, getter = hasMoreDataOnServer) BOOL moreDataOnServer;
 @property (nonatomic, copy) NSString *keyPrefixForSavedSortParameters;
 @property (nonatomic, copy) NSString *keyPrefixForSavedFilterParameters;
 @property (nonatomic, copy) NSString *filterSummary;
@@ -78,6 +82,8 @@
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block;
 
 - (UITableViewCell *)handleMessageCell;
+- (UITableViewCell *)handleLoadMoreCellWithIndexPath:(NSIndexPath *)indexPath;
+- (BOOL)handleLoadMoreActionWithIndexPath:(NSIndexPath *)indexPath; 
 
 - (void)updateStatusBarItemStatistic;
 

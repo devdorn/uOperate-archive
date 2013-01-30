@@ -10,4 +10,17 @@
 
 @implementation RequestFilter
 
+#pragma mark NSCopying protocoll
+- (id)copyWithZone:(NSZone *)zone {
+    id copy = [[[self class] alloc] init];
+    if (copy) {
+        [copy setPageSize:self.pageSize];
+        [copy setPageIndex:self.pageIndex];
+        [copy setSortDirection:self.sortDirection];
+        [copy setOrderBy:self.orderBy];
+        [copy setFilter:[[NSDictionary alloc] initWithDictionary:self.filter copyItems:YES]];
+    }
+    return copy;
+}
+
 @end

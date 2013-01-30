@@ -21,8 +21,6 @@
     if (self) {
         self.sourceItemClass = [StoragePool class];
         self.title = [Common localizedString:@"StoragePools" withLocalisationPrefix:@"StoragePoolListViewController"];
-        self.sortItems = [self.sourceItemClass entitySortColumnTitles];
-        [[self sortView] setSortItems:self.sortItems];
     }
     return self;
 }
@@ -188,6 +186,11 @@
         return messageCell;
     }
     
+    UITableViewCell *loadMoreCell = [self handleLoadMoreCellWithIndexPath:indexPath];
+    if (loadMoreCell) {
+        return loadMoreCell;
+    }
+
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     
     [cell setDelegate:self];
@@ -221,6 +224,10 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
+        return;
+    }
+
     StoragePool *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
     
     [self selectTableViewCellForCurrentItem:selectedItem

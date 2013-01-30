@@ -16,8 +16,6 @@
     if (self) {
         self.sourceItemClass = [Drive class];
         self.title = [Common localizedString:@"Drives" withLocalisationPrefix:@"DriveListViewController"];
-        self.sortItems = [self.sourceItemClass entitySortColumnTitles];
-        [[self sortView] setSortItems:self.sortItems];
     }
     return self;
 }
@@ -37,6 +35,11 @@
         return messageCell;
     }
 
+    UITableViewCell *loadMoreCell = [self handleLoadMoreCellWithIndexPath:indexPath];
+    if (loadMoreCell) {
+        return loadMoreCell;
+    }
+    
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     
     [cell setDelegate:self];
@@ -78,6 +81,10 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
+        return;
+    }
+    
     Drive *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
     
     [self selectTableViewCellForCurrentItem:selectedItem 

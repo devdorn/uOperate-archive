@@ -13,9 +13,6 @@
 #import "ButtonTableViewController.h"
 #import "PopoverBackgroundView.h"
 
-#define kLastKeyLabelValueKey @"LastKeyLabelValueKey"
-#define kLastSortDirection @"LastSortDirection"
-
 @implementation SortView
 
 - (id)initWithFrame:(CGRect)frame {
@@ -82,40 +79,6 @@
     }
 }
 
-- (void)saveSort {
-    KeyLabelValue *sortItem = [_sortItems objectAtIndex:_currenItemIndex];
-
-    [[SettingsStoreUserDefaults sharedStore] setObject:[sortItem key] forKey:[[self keyPrefix] stringByAppendingString:kLastKeyLabelValueKey]];
-    [[SettingsStoreUserDefaults sharedStore] setInteger:_currentSortDirection forKey:[[self keyPrefix] stringByAppendingString:kLastSortDirection]];    
-    [[SettingsStoreUserDefaults sharedStore] synchronize];
-}
-
-- (void)restoreSavedSort {
-    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    NSString *lastKeyLabelValueKey = [defaults objectForKey:[[self keyPrefix] stringByAppendingString:kLastKeyLabelValueKey]];
-    
-    if (lastKeyLabelValueKey) {
-        _currenItemIndex = [_sortItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-            if ([obj class] == [KeyLabelValue class]) {
-                if ([[(KeyLabelValue *)obj key] isEqual:lastKeyLabelValueKey]) {
-                    *stop = YES;
-                    return YES;
-                }
-            }
-            return NO;
-        }];
-        
-        if (self.currenItemIndex > [_sortItems count] -1) {
-            self.currenItemIndex = 0;
-        }
-    }
-    
-    id lastSortDirection = [defaults objectForKey:[[self keyPrefix] stringByAppendingString:kLastSortDirection]];
-    if (lastSortDirection) {
-        self.currentSortDirection =  [lastSortDirection intValue];
-    }
-}
-
 - (void)changeSort:(id)sender event:(UIEvent *)event {
     if ([sender isEqual:_sortDirectionButton]) {
         [self toggleSortDirection];
@@ -123,7 +86,6 @@
         _columnSortButton.selected = YES;
         [self openSortPopUp:sender event:event];
     }
-    [self saveSort];
 }
 
 - (void)toggleSortDirection {
@@ -158,6 +120,10 @@
         return;
     }
 
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(SortViewDelegate)]) {
+       _sortItems = [[self delegate] sortItemsForSortView:self];
+    }
+    
     NSString *title = [Common localizedStringWithLocalisationPrefix:@"SortView.ActionSheet.headline"];
     NSMutableArray *buttonTitles = [[NSMutableArray alloc] init];
     
@@ -170,7 +136,6 @@
         viewController.title = title;
         viewController.onDidClickedButton = ^(ButtonTableViewController *buttonController, NSInteger buttonIndex) {
             self.currenItemIndex = buttonIndex;
-            [self saveSort];
             [self triggerSortWithCurrentValues];
         };
         UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:viewController];
@@ -223,7 +188,6 @@
     if (buttonIndex <= [self.sortItems count] -1) {
         if (self.currenItemIndex != buttonIndex) {
             self.currenItemIndex = buttonIndex;
-            [self saveSort];
             [self triggerSortWithCurrentValues];
         }
      }
@@ -231,8 +195,6 @@
 }
 
 - (void)triggerSortWithCurrentValues {
-    [self restoreSavedSort];
-    
     KeyLabelValue *newItem = [self.sortItems objectAtIndex:self.currenItemIndex];
     NSString *currentTitle = _columnSortButton.titleLabel.text;
     

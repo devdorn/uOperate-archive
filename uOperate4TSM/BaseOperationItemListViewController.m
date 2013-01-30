@@ -26,7 +26,10 @@
 #import "Capability.h"
 
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
+
 #define kLastFilterKey @"LastFilterKey"
+#define kLastKeyLabelValueKey @"LastKeyLabelValueKey"
+#define kLastSortDirection @"LastSortDirection"
 
 @interface BaseOperationItemListViewController () {
     UITableViewStyle _style;
@@ -47,13 +50,8 @@
         _style = style;
         
         self.selectedItems = [NSMutableArray array];
-        
-        [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 44.0)]];
-        [[self sortView] setDelegate:self];
-        [[self view] addSubview:[self sortView]];
 
-        self.requestFilter = [[RequestFilter alloc] init];
-        
+        [self initSortView];
         [self initNavigationBar];
         [self initToolBar];
     }
@@ -62,6 +60,16 @@
 
 - (id)init {
     return [self initWithStyle:UITableViewStylePlain];
+}
+
+- (void)initSortView {
+    [self restoreSavedSort];
+    
+    self.sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 44.0)];
+    self.sortView.delegate=self;
+    self.sortView.currenItemIndex = self.currenSortItemIndex;
+    self.sortView.currentSortDirection = self.currentSortDirection;
+    [[self view] addSubview:[self sortView]];
 }
 
 - (void)initNavigationBar {
@@ -173,7 +181,7 @@
 }
 
 - (BOOL)reloadFilteredDataFromServer {
-    return (self.isMoreDataOnServer || self.currentPageIndex > 0);
+    return (self.hasMoreDataOnServer || self.currentPageIndex > 0);
 }
 
 - (BOOL)moreDataOnServer {
@@ -181,7 +189,7 @@
 }
 
 - (NSUInteger)nextPageIndex {
-    return (self.isMoreDataOnServer) ? self.currentPageIndex +1 : self.currentPageIndex;
+    return (self.hasMoreDataOnServer) ? self.currentPageIndex +1 : self.currentPageIndex;
 }
 
 - (void)enableAllButtons:(BOOL)enable {
@@ -217,9 +225,17 @@
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
+    RequestFilter *filter = [self.requestFilter copy];
+    
+    // make sure we load all data, if User hits refresh after paging
+    if (_userRefresh) {
+        filter.pageIndex = 0;
+        filter.pageSize = self.requestFilter.pageSize * self.requestFilter.pageIndex;
+    }
+    
     [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
                                           withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass]
-                                             withRequestFilter:self.requestFilter
+                                             withRequestFilter:filter
                                          withRequestIdentifier:self
                                                       andBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
       if (!error) {
@@ -249,6 +265,7 @@
         return;
     }
      self.loading = YES;
+
     [SVProgressHUD show];
     [self fetchOperationItemsWithBlock:^(id data) {
         self.loading = NO;
@@ -265,8 +282,8 @@
                 [self.selectedItems removeAllObjects];
             }
             
-            // trigger sort!
-            if ([self sortView]) {
+            // trigger sort "clientside" if no server sort is nessesary
+            if ([self sortView] && !self.shouldReloadFilteredDataFromServer) {
                 [[self sortView] triggerSortWithCurrentValues];
             }
             
@@ -289,31 +306,6 @@
    [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
 }
 
-- (void)initRequestFilterForPageIndex:(NSUInteger)pageIndex {
-// DUMMY TEST!!!! DELETE!
-
-    self.requestFilter.pageSize = [[SettingsManager sharedManager] maxRecordsPerPage];
-    self.requestFilter.pageIndex = pageIndex;
-    self.requestFilter.sortDirection = SortDirectionDescending;
-    self.requestFilter.orderBy = @"driveName";
-
-    NSMutableArray *listFilterProperties = [[NSMutableArray alloc] init];
-    // VolumeName
-    ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:@"Test1" andPossibleFilterValues:nil];
-    volumeFilter.title = @"Volume Name";
-    [listFilterProperties addObject:volumeFilter];
-
-    // Status
-    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:@"Test2" andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
-    statusFilter.title = @"Status";
-
-    [listFilterProperties addObject:statusFilter];
-
-    self.requestFilter.filter = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:listFilterProperties];
-    
-
-// DUMMY TEST END!!!! DELETE!
-}
 
 - (UITableViewCell *)handleMessageCell {
     if (self.hasNoResults) {
@@ -324,6 +316,25 @@
         }
     }
     return nil;
+}
+
+- (UITableViewCell *)handleLoadMoreCellWithIndexPath:(NSIndexPath *)indexPath {
+    if (self.hasMoreDataOnServer
+        && self.sourceItems.count == indexPath.row) {
+        return [BaseUITableViewController loadMoreCellforTableView:self.tableView];
+    }
+    return nil;
+}
+
+- (BOOL)handleLoadMoreActionWithIndexPath:(NSIndexPath *)indexPath {
+    BOOL result = NO;
+    if (self.hasMoreDataOnServer
+        && self.sourceItems.count == indexPath.row) {
+        self.currentPageIndex += 1;
+        [self refreshData];
+        result = YES;
+    }
+    return result;
 }
 
 - (void)showActionLog:(id)sender event:(UIEvent*)event {
@@ -344,20 +355,6 @@
             self.actionLogButton.image = normal;
             [self hidePopover];
         }
-    }
-}
-
-- (void)toggleSortBar:(id)sender {
-    if (!_sortView) {
-        return;
-    }
-
-    [self hidePopover];
-
-    if (_sortView.isHidden) {
-        [_sortView setHidden:NO animated:YES];
-    } else {
-        [_sortView setHidden:YES animated:YES];
     }
 }
 
@@ -740,7 +737,21 @@
 - (OperationItem *)operationItemForIndex:(NSUInteger)index {
     return ([self sourceItems]) ? [[self sourceItems] objectAtIndex:index] : nil;    
 }
+
+- (RequestFilter *)requestFilter {
+    if (!_requestFilter) {
+        _requestFilter = [[RequestFilter alloc]init];
+    }
     
+    _requestFilter.pageIndex = self.currentPageIndex;
+    _requestFilter.pageSize = [[SettingsManager sharedManager]maxRecordsPerPage];
+    _requestFilter.filter = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterItems];
+    KeyLabelValue *sortItem = [self.sortItems objectAtIndex:self.currenSortItemIndex];
+    _requestFilter.orderBy = sortItem.key;
+    _requestFilter.sortDirection = self.currentSortDirection;
+    return _requestFilter;
+}
+
 #pragma mark - Filter
 
 - (NSArray *)filterItems {
@@ -821,6 +832,31 @@
 }
 
 #pragma mark - Sort
+- (void)toggleSortBar:(id)sender {
+    if (!_sortView) {
+        return;
+    }
+    
+    [self hidePopover];
+    
+    if (_sortView.isHidden) {
+        [_sortView setHidden:NO animated:YES];
+    } else {
+        [_sortView setHidden:YES animated:YES];
+    }
+}
+
+- (NSArray *)sortItems {
+    if (!_sortItems) {
+        _sortItems = [self.sourceItemClass entitySortColumnTitles];
+    }
+    return _sortItems;
+}
+
+- (NSArray *)sortItemsForSortView:(SortView *)sortView {
+    return self.sortItems;
+}
+
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
     // scrolls back to the top only, when not refreshed!
     if (!_userRefresh) {
@@ -831,10 +867,14 @@
     _userRefresh = NO;
     KeyLabelValue *item = [self.sortItems objectAtIndex:index];
     if (item) {
+        self.currentSortDirection = sortDirection;
+        self.currenSortItemIndex = index;
+
+        // save sort
+        [self saveSortWithIndex:index];
+
         // decide if we have to sort on the server!
-        if (self.shouldReloadDataFromServer) {
-            self.requestFilter.orderBy = item.key;
-            self.requestFilter.sortDirection = sortDirection;
+        if (self.shouldReloadFilteredDataFromServer) {
             [self refreshData];
         } else {
             [[self sourceItems] sortUsingDescriptors:[self.sourceItemClass sortDescriptorsForKey:item.key sortDirection:sortDirection]];
@@ -867,6 +907,41 @@
     self.sortButton.image = [[UTThemeManager sharedTheme]sortBarButtonImageForState:UIControlStateSelected];
 }
 
+- (void)saveSortWithIndex:(NSUInteger)itemIndex {
+    KeyLabelValue *sortItem = [self.sortItems objectAtIndex:itemIndex];
+    
+    [[SettingsStoreUserDefaults sharedStore] setObject:sortItem.key forKey:[self.keyPrefixForSavedSortParameters stringByAppendingString:kLastKeyLabelValueKey]];
+    
+    [[SettingsStoreUserDefaults sharedStore] setInteger:_currentSortDirection forKey:[self.keyPrefixForSavedSortParameters stringByAppendingString:kLastSortDirection]];
+    
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
+}
+
+- (void)restoreSavedSort {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSString *lastKeyLabelValueKey = [defaults objectForKey:[self.keyPrefixForSavedSortParameters stringByAppendingString:kLastKeyLabelValueKey]];
+    
+    if (lastKeyLabelValueKey) {
+        self.currenSortItemIndex = [self.sortItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            if ([obj class] == [KeyLabelValue class]) {
+                if ([[(KeyLabelValue *)obj key] isEqual:lastKeyLabelValueKey]) {
+                    *stop = YES;
+                    return YES;
+                }
+            }
+            return NO;
+        }];
+        
+        if (self.currenSortItemIndex > self.sortItems.count -1) {
+            self.currenSortItemIndex = 0;
+        }
+    }
+    
+    id lastSortDirection = [defaults objectForKey:[self.keyPrefixForSavedSortParameters stringByAppendingString:kLastSortDirection]];
+    if (lastSortDirection) {
+        self.currentSortDirection =  [lastSortDirection intValue];
+    }
+}
 
 #pragma mark - ActionPropertiesViewControllerDelegate
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
@@ -995,6 +1070,10 @@
     } else {
         self.noResults = NO;
         self.tableView.allowsSelection = YES;
+        if (self.hasMoreDataOnServer) {
+            // we need on more row for "loadMore cell"
+            count += 1;
+        }
     }
     return count;
 }
@@ -1022,7 +1101,7 @@
 
 - (NSError *)errorForWrongDataSourceKey:(NSString *)dataSourceKey {
     return [NSError errorWithDomain:ERROR_DOMAIN code:-1
-                           userInfo:[NSDictionary                                                                            dictionaryWithObject:[NSString stringWithFormat:@"Worng dataSourceKey=%@", dataSourceKey]forKey:NSLocalizedDescriptionKey]];
+                           userInfo:[NSDictionary                                                                            dictionaryWithObject:[NSString stringWithFormat:@"Wrong dataSourceKey=%@", dataSourceKey]forKey:NSLocalizedDescriptionKey]];
 }
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {

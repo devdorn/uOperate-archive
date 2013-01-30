@@ -35,9 +35,6 @@
         self.currentLibrary = (Library *) operationItem;
         self.title = [Common localizedString:@"Library Volumes" withLocalisationPrefix:@"LibraryVolumeListViewController"];
         
-        self.sortItems = [self.sourceItemClass entitySortColumnTitles];
-        [[self sortView] setSortItems:self.sortItems];
-        
         self.selectionMode = LibraryVolumesSelectionModeNone;
 
         // we need to re-init navigation bar, because of selectionMode dependencys

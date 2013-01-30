@@ -26,8 +26,6 @@
     if (self) {
         self.sourceItemClass = [Library class];
         self.title = [Common localizedString:@"Libraries" withLocalisationPrefix:@"LibraryListViewController"];
-        self.sortItems = [Library entitySortColumnTitles];
-        [[self sortView] setSortItems:self.sortItems];
     }
     return self;
 }
@@ -202,6 +200,12 @@
         return messageCell;
     }
     
+    UITableViewCell *loadMoreCell = [self handleLoadMoreCellWithIndexPath:indexPath];
+    if (loadMoreCell) {
+        return loadMoreCell;
+    }
+
+    
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     [cell setDelegate:self];
     
@@ -228,6 +232,10 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
+        return;
+    }
+
     Library *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
     
     [self selectTableViewCellForCurrentItem:selectedItem
