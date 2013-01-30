@@ -18,28 +18,6 @@
         self.title = [Common localizedString:@"Drives" withLocalisationPrefix:@"DriveListViewController"];
         self.sortItems = [self.sourceItemClass entitySortColumnTitles];
         [[self sortView] setSortItems:self.sortItems];
-        
-        // DUMMY TEST!!!! DELETE!
-        
-//        self.requestFilter.pageSize = [[SettingsManager sharedManager] maxRecordsPerPage];
-//        self.requestFilter.pageIndex = 5;
-//        self.requestFilter.sortDirection = SortDirectionDescending;
-//        NSMutableArray *listFilterProperties = [[NSMutableArray alloc] init];
-//        // VolumeName
-//        ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:@"Test1" andPossibleFilterValues:nil];
-//        volumeFilter.title = @"Volume Name";
-//        [listFilterProperties addObject:volumeFilter];
-//        
-//        // Status
-//        ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:@"Test2" andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
-//        statusFilter.title = @"Status";
-//        
-//        [listFilterProperties addObject:statusFilter];
-//        
-//        self.requestFilter.filter = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:listFilterProperties];
-//        self.requestFilter.orderBy = @"driveName";
-        
-        // DUMMY TEST END!!!! DELETE!
     }
     return self;
 }

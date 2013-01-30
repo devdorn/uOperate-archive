@@ -18,7 +18,7 @@
 - (void)libraryVolumeListViewController:(LibraryVolumeListViewController *)libraryVolumeListViewController didFinishWithSelectedLibraryVolumes:(NSMutableArray *)selectedVolumes;
 @end
 
-@interface LibraryVolumeListViewController : BaseOperationItemListViewController<ListFilterListViewControllerDelegate, CustomActionPopUpController> {
+@interface LibraryVolumeListViewController : BaseOperationItemListViewController<CustomActionPopUpController> {
     NSArray *_preselectedLibraryVolumeNames;
     BOOL _canPreselect;
     BOOL _allData;
@@ -29,7 +29,6 @@
 
 @property (nonatomic, strong) UIBarButtonItem *cancelButton;
 @property (nonatomic, strong) UIBarButtonItem *doneButton;
-@property (nonatomic, strong) NSMutableArray *listFilterProperties;
 @property (nonatomic, weak) id <LibraryVolumeListViewControllerDelegate> delegate;
 
 

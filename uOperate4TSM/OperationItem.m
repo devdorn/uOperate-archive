@@ -16,6 +16,11 @@
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
+
++ (NSArray *)entityFilterProperties {
+    return nil;
+}
+
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection{
     [NSException raise:@"Unimplemented"
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];

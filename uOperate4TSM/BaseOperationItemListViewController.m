@@ -25,8 +25,8 @@
 #import "ActionCommand.h"
 #import "Capability.h"
 
-
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
+#define kLastFilterKey @"LastFilterKey"
 
 @interface BaseOperationItemListViewController () {
     UITableViewStyle _style;
@@ -172,6 +172,18 @@
     _lastRefreshLabel.accessibilityValue = self.formattedLastRefreshDate;
 }
 
+- (BOOL)reloadFilteredDataFromServer {
+    return (self.isMoreDataOnServer || self.currentPageIndex > 0);
+}
+
+- (BOOL)moreDataOnServer {
+    return (self.maxRecordCount > self.sourceItems.count);
+}
+
+- (NSUInteger)nextPageIndex {
+    return (self.isMoreDataOnServer) ? self.currentPageIndex +1 : self.currentPageIndex;
+}
+
 - (void)enableAllButtons:(BOOL)enable {
     [self enableActionButton:enable];
     [self enableActionLogButton:enable];
@@ -212,11 +224,12 @@
                                                       andBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
       if (!error) {
           if (block) {
-              // TODO: remember maxRecordCount!
+              self.maxRecordCount = maxRecordCount;
               block(data);
           }
       } else {
           [SVProgressHUD dismiss];
+          self.maxRecordCount = 0;
           UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
               if (block) {
                   block(data);
@@ -276,6 +289,32 @@
    [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
 }
 
+- (void)initRequestFilterForPageIndex:(NSUInteger)pageIndex {
+// DUMMY TEST!!!! DELETE!
+
+    self.requestFilter.pageSize = [[SettingsManager sharedManager] maxRecordsPerPage];
+    self.requestFilter.pageIndex = pageIndex;
+    self.requestFilter.sortDirection = SortDirectionDescending;
+    self.requestFilter.orderBy = @"driveName";
+
+    NSMutableArray *listFilterProperties = [[NSMutableArray alloc] init];
+    // VolumeName
+    ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:@"Test1" andPossibleFilterValues:nil];
+    volumeFilter.title = @"Volume Name";
+    [listFilterProperties addObject:volumeFilter];
+
+    // Status
+    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:@"Test2" andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
+    statusFilter.title = @"Status";
+
+    [listFilterProperties addObject:statusFilter];
+
+    self.requestFilter.filter = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:listFilterProperties];
+    
+
+// DUMMY TEST END!!!! DELETE!
+}
+
 - (UITableViewCell *)handleMessageCell {
     if (self.hasNoResults) {
         if (self.isLoading) {
@@ -330,11 +369,19 @@
 }
 
 - (void)updateStatusBarItemStatistic {
+    NSString *message;;
+    
     if (self.tableView.allowsSelection) {
-        [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]]];
+        message = [NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]];
     } else {
-        [self setToolbarMessage:[NSString stringWithFormat:@"%d", [[self sourceItems] count]]];
+        message = [NSString stringWithFormat:@"%d", [[self sourceItems] count]];
     }
+    
+    if (self.filterSummary) {
+        message = [message stringByAppendingFormat:@" Filter: %@", [self filterSummary]];
+    }
+    
+    [self setToolbarMessage:message];
 }
 
 - (void)setToolbarMessage:(NSString *)message {
@@ -694,8 +741,86 @@
     return ([self sourceItems]) ? [[self sourceItems] objectAtIndex:index] : nil;    
 }
     
+#pragma mark - Filter
 
-#pragma mark - SortViewDelegate
+- (NSArray *)filterItems {
+    if (!_filterItems) {
+        _filterItems = [self.sourceItemClass entityFilterProperties];
+        if (_filterItems) {
+            [self refreshListFilterPropertyValuesFromUserDefault];
+        }
+    }
+    return _filterItems;
+}
+
+- (NSString *)keyPrefixForSavedFilterParameters {
+    return NSStringFromClass(self.sourceItemClass);
+}
+
+- (NSString *)filterSummary {
+    NSString *filterSummary;
+    NSMutableArray *helperArray = [[NSMutableArray alloc] init];
+    for (ListFilterProperty *listFilterProperty in self.filterItems) {
+        if (listFilterProperty.filterValue) {
+            [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, listFilterProperty.filterValue]];
+        }
+    }
+    if ([helperArray count]) {
+        filterSummary = [helperArray componentsJoinedByString:@", "];
+    }
+    
+    return filterSummary;
+}
+
+- (void)saveListFilterPropertiesAsUserDefault {
+    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self.filterItems];
+    [[SettingsStoreUserDefaults sharedStore]
+     setObject:myEncodedObject forKey:[self.keyPrefixForSavedFilterParameters stringByAppendingString:kLastFilterKey]];
+}
+
+- (void)refreshListFilterPropertyValuesFromUserDefault {
+    NSMutableArray *savedFilter = [[NSMutableArray alloc] init];
+    
+    NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
+                               objectForKey:[self.keyPrefixForSavedFilterParameters stringByAppendingString:kLastFilterKey]];
+    
+    if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
+        id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
+        if ([unarchived isKindOfClass:[NSMutableArray class]]) {
+            savedFilter = (NSMutableArray *) unarchived;
+        }
+    }
+    
+    for (ListFilterProperty *savedFilterProperty in savedFilter) {
+        NSUInteger foundIdx = [self.filterItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            if ([savedFilterProperty  isEqual:obj]) {
+                *stop = YES;
+                return YES;
+            }
+            return NO;
+        }];
+        
+        if (foundIdx != NSNotFound) {
+            ListFilterProperty *filterProperty = [self.filterItems objectAtIndex:foundIdx];
+            if (!filterProperty.filterValue) {
+                filterProperty.filterValue = savedFilterProperty.filterValue;
+            }
+        }
+    }
+}
+
+- (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
+                       doneFiltering:(BOOL)done {
+    if (done) {
+        // save filter
+        [self saveListFilterPropertiesAsUserDefault];
+        // deselect all
+        [self deselectAll:nil];
+    }
+    [self dismissViewControllerAnimated:YES completion:NULL];
+}
+
+#pragma mark - Sort
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
     // scrolls back to the top only, when not refreshed!
     if (!_userRefresh) {
@@ -706,14 +831,19 @@
     _userRefresh = NO;
     KeyLabelValue *item = [self.sortItems objectAtIndex:index];
     if (item) {
-        [[self sourceItems] sortUsingDescriptors:[self.sourceItemClass sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
-        [[self tableView] reloadData];
+        // decide if we have to sort on the server!
+        if (self.shouldReloadDataFromServer) {
+            self.requestFilter.orderBy = item.key;
+            self.requestFilter.sortDirection = sortDirection;
+            [self refreshData];
+        } else {
+            [[self sourceItems] sortUsingDescriptors:[self.sourceItemClass sortDescriptorsForKey:item.key sortDirection:sortDirection]];
+            [[self tableView] reloadData];
+        }
     }
 }
 
-
 - (NSString *)keyPrefixForSavedSortParameters {
-//    XLog(@"%@", NSStringFromClass(self.sourceItemClass));
     return NSStringFromClass(self.sourceItemClass);
 }
 
@@ -839,6 +969,17 @@
     
     [self selectCell:[[self tableView] cellForRowAtIndexPath:indexPath]];
     [self setSelectedItem:[self.sourceItems objectAtIndex:indexPath.row]];
+}
+
+- (void)deselectAll:(id)sender {
+    [self.selectedItems removeAllObjects];
+    [self.tableView reloadData];
+}
+
+- (void)selectAll:(id)sender {
+    [self.selectedItems removeAllObjects];
+    [self.selectedItems addObjectsFromArray:self.sourceItems];
+    [self.tableView reloadData];
 }
 
 #pragma mark - TableViewDelegate

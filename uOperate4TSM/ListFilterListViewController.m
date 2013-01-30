@@ -20,7 +20,7 @@
     return self;
 }
 
-- (id)initWithListFilterProperties:(NSMutableArray *)listFilterProperties andStyle:(UITableViewStyle)style {
+- (id)initWithListFilterProperties:(NSArray *)listFilterProperties andStyle:(UITableViewStyle)style {
     self = [self initWithStyle:style];
     if (self) {
         self.title = @"Filter";
@@ -123,7 +123,7 @@
     NSMutableArray *result;
 
     if (self.listFilterPresentationMode == ListFilterPresentationModeFilterList) {
-        result = self.listFilterProperties;
+        result = [self.listFilterProperties mutableCopy];
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         result = self.currentListFilterProperty.possibleFilterValues;
     }

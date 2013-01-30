@@ -22,6 +22,7 @@
 
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
 + (NSArray *)entitySortColumnTitles;
++ (NSArray *)entityFilterProperties;
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version;
 + (OperationItemType)operationItemTypeForClass;
 

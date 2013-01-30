@@ -12,6 +12,7 @@
 #import "OperationItem.h"
 #import "OperationItemCell.h"
 #import "SortView.h"
+#import "ListFilterListViewController.h"
 #import "BaseCell.h"
 #import "TsmServer.h"
 #import "RequestFilter.h"
@@ -21,7 +22,7 @@
 #define ActionsDialogTagNumber 1000
 
 
-@interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate, UIPopoverControllerDelegate>
+@interface BaseOperationItemListViewController : BaseViewController <UIActionSheetDelegate, UITableViewDataSource, UITableViewDelegate, OperationItemCellDelegate, OperationItemActionParametersViewControllerDelegate, SortViewDelegate, ListFilterListViewControllerDelegate, UIPopoverControllerDelegate>
 
 @property (nonatomic, strong) Class sourceItemClass;
 @property (nonatomic, strong) UITableView *tableView;
@@ -29,6 +30,7 @@
 @property (nonatomic, strong) UIBarButtonItem *refreshButton;
 @property (nonatomic, strong) UIBarButtonItem *actionLogButton;
 @property (nonatomic, strong) UIBarButtonItem *sortButton;
+@property (nonatomic, strong) UIBarButtonItem *filterButton;
 @property (nonatomic, strong) UIBarButtonItem *actionButton;
 @property (nonatomic, strong) UIView *toolbarView;
 @property (nonatomic, strong) UILabel *toolbarViewLabel;
@@ -39,16 +41,27 @@
 @property (nonatomic, strong) OperationItemAction *currentOperationItemAction;
 @property (nonatomic, strong) NSArray *currentActions;
 @property (nonatomic, strong) NSArray *sortItems;
+@property (nonatomic, strong) NSArray *filterItems;
 @property (nonatomic, getter = hasNoResults) BOOL noResults;
 @property (nonatomic, getter = isLoading) BOOL loading;
 @property (nonatomic, strong) OperationItem *parentOperationItem;
 @property (nonatomic, strong) RequestFilter *requestFilter;
+@property (nonatomic) NSUInteger maxRecordCount;
+@property (nonatomic) NSUInteger currentPageIndex;
+@property (nonatomic, readonly) NSUInteger nextPageIndex;
+@property (nonatomic, readonly, getter = shouldReloadDataFromServer) BOOL reloadFilteredDataFromServer;
+@property (nonatomic, readonly, getter = isMoreDataOnServer) BOOL moreDataOnServer;
+@property (nonatomic, copy) NSString *keyPrefixForSavedSortParameters;
+@property (nonatomic, copy) NSString *keyPrefixForSavedFilterParameters;
+@property (nonatomic, copy) NSString *filterSummary;
 
 - (id)initWithStyle:(UITableViewStyle)style;
-//- (id)initWithParentOperationItem:(OperationItem *)parentOperationItem;
 
 - (NSDate *)lastRefreshDate;
 - (void)setLastRefreshDate:(NSDate *)refreshDate;
+
+- (void)saveListFilterPropertiesAsUserDefault;
+- (void)refreshListFilterPropertyValuesFromUserDefault;
 
 - (void)enableActionButton:(BOOL)enable;
 - (void)enableRefreshButton:(BOOL)enable;
@@ -76,5 +89,7 @@
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectTableViewCellForCurrentItem:(id)currentItem forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath;
+- (void)deselectAll:(id)sender;
+- (void)selectAll:(id)sender;
 
 @end

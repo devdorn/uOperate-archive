@@ -526,7 +526,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyLibraryVolumesForLibrary:library];
-            block(data, nil);
+            block([self filterLibraryVolumes:data withDictionary:filter], nil);
         }];
         return;
     }
@@ -537,8 +537,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
        requestPath = [requestPath stringByAppendingQueryParameters:filter];
     }
     
-    // TODO: build as RequestFilter (on server too!). Actual ther are static parameters on the server interface!
-    
+    // TODO: build as RequestFilter (on server too!). Actual there are static parameters on the server interface!
     [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:requestPath]
               withServer:library.server
                   withRequestFilter:nil
