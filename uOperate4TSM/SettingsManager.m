@@ -68,7 +68,7 @@
 - (NSUInteger)maxRecordsPerPage {
     NSUInteger maxRecords = [[SettingsStoreUserDefaults sharedStore] integerForKey:kMaxRecords];
     if (maxRecords == 0) {
-        maxRecords = 10;
+        maxRecords = 100;
     }
     return maxRecords;
 }
