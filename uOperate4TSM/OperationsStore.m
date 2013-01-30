@@ -673,10 +673,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                        usingBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
     if (requestFilter) {
         // check if we already have a "?"
-        BOOL hasQuestionMark = (ressourcePath != nil
-                                && [ressourcePath rangeOfString:@"?"].length > 0);
-        
         NSString *querySymbol = @"?";
+        BOOL hasQuestionMark = (ressourcePath != nil
+                                && [ressourcePath rangeOfString:querySymbol].length > 0);
+        
         if (hasQuestionMark) {
             querySymbol = @"@";
         }
