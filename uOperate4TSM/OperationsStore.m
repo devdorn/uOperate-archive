@@ -164,7 +164,7 @@
     [self loadObjectsAtResourcePath:serversRessourcePath
                          withServer:nil
                   withRequestFilter:nil
-                  requestIdentifier:requestIdentifier
+                  withRequestIdentifier:requestIdentifier
                           usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
                               block(data, error);
                           }];
@@ -288,7 +288,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"capabilities"]
                          withServer:server
                   withRequestFilter:nil
-                  requestIdentifier:requestIdentifier
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
                              block(data, error);
                          }];
@@ -348,7 +348,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:operationItem.server
                   withRequestFilter:nil
-                  requestIdentifier:requestIdentifier
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
@@ -371,7 +371,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:server
                   withRequestFilter:nil
-                  requestIdentifier:requestIdentifier
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
@@ -437,7 +437,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:server
                   withRequestFilter:nil
-                  requestIdentifier:requestIdentifier
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
@@ -513,7 +513,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"libraries"]
                          withServer:server
                   withRequestFilter:requestFilter
-                  requestIdentifier:requestIdentifier
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
@@ -541,7 +541,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:requestPath]
               withServer:library.server
                   withRequestFilter:nil
-              requestIdentifier:requestIdentifier
+              withRequestIdentifier:requestIdentifier
                          usingBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
                              if (!error) {
                                  for (id obj in data) {
@@ -573,7 +573,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"drives"]
                          withServer:server
                   withRequestFilter:requestFilter
-                  requestIdentifier:requestIdentifier
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
@@ -597,7 +597,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"datamovers"]
                          withServer:server
                   withRequestFilter:requestFilter
-                  requestIdentifier:requestIdentifier
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
@@ -620,7 +620,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"paths"]
                          withServer:server
                   withRequestFilter:requestFilter 
-                  requestIdentifier:requestIdentifier
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
@@ -643,7 +643,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"storagepools"]
                          withServer:server
                   withRequestFilter:requestFilter
-                  requestIdentifier:requestIdentifier
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
@@ -669,9 +669,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath
                        withServer:(TsmServer *)server
                 withRequestFilter:(RequestFilter *)requestFilter
-                requestIdentifier:(id)requestIdentifier
+                withRequestIdentifier:(id)requestIdentifier
                        usingBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
-    // TODO: build queryString out of requestFilter!
     if (requestFilter) {
         // check if we already have a "?"
         BOOL hasQuestionMark = (ressourcePath != nil
@@ -683,12 +682,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         }
 
        NSMutableDictionary *queryParams = [[NSMutableDictionary alloc] init];
-// @property (nonatomic) NSUInteger pageSize;
-//        @property (nonatomic) NSUInteger pageIndex;
-//        @property (nonatomic) SortDirection *sortDirection;
-//        @property (nonatomic, strong) NSDictionary *filter;
-//        @property (nonatomic, copy) NSString *orderBy;
-
         
         if (requestFilter.pageSize > 0) {
             [queryParams setObject:[NSNumber numberWithInt:requestFilter.pageSize] forKey:@"pageSize"];
@@ -725,7 +718,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                         [queryParams stringWithURLEncodedEntries]];
     }
 
-    XLog(@"ressourcePath = %@", ressourcePath);
+//    XLog(@"ressourcePath = %@", ressourcePath);
     
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
         [self handleServiceCallWithLoader:loader server:server requestIdentifier:requestIdentifier usingBlock:block];
