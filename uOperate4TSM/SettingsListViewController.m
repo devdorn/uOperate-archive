@@ -14,7 +14,7 @@
 #import "UIView+Size.h"
 
 #define kBaseUrl @"BaseUrl"
-#define FormFieldCellIdentifier @"FormFieldCell"
+#define kMaxRecords @"MaxRecords"
 
 @implementation SettingsListViewController
 
@@ -46,11 +46,12 @@
                                          animated:YES];
     
     // identifier and nibname are the same
-    UINib *nib = [UINib nibWithNibName:FormFieldCellIdentifier bundle:nil];
-    [[self tableView] registerNib:nib forCellReuseIdentifier:FormFieldCellIdentifier];
+    UINib *nib = [UINib nibWithNibName:FormFieldCell.cellIdentifier bundle:nil];
+    [[self tableView] registerNib:nib forCellReuseIdentifier:FormFieldCell.nibName];
     
-    self.useDemoData = [[SettingsManager sharedManager] useDemoData];
-    self.baseUrl = [[SettingsManager sharedManager] baseServerUrl];
+    self.useDemoData = [SettingsManager sharedManager].useDemoData;
+    self.baseUrl = [SettingsManager sharedManager].baseServerUrl;
+    self.maxRecordsPerPage = [SettingsManager sharedManager].maxRecordsPerPage;
 }
 
 - (void)endDialog {
@@ -68,11 +69,18 @@
 }
 
 - (void)done:(id)sender {
+    if (!self.isValid) {
+        return;
+    }
+    
     if (!self.baseUrl.length) {
         self.useDemoData = YES;
     }
-    [[SettingsManager sharedManager] setUseDemoData:self.useDemoData];
-    [[SettingsManager sharedManager] setBaseServerUrl:self.baseUrl];
+    
+    [SettingsManager sharedManager].useDemoData = self.useDemoData;
+    [SettingsManager sharedManager].baseServerUrl = self.baseUrl;
+    [SettingsManager sharedManager].maxRecordsPerPage = self.maxRecordsPerPage;
+    
     [self endDialog];
 }
 
@@ -91,6 +99,16 @@
         }
     }
     
+    if ([textField.key isEqual:kMaxRecords]) {
+        if (!textField.text.length) {
+            self.valid = NO;
+            return NO;
+        }
+        
+        self.maxRecordsPerPage = [textField.text integerValue];
+    }
+
+    self.valid = YES;
     [[self view] endEditing:YES];
     
     return YES;
@@ -115,11 +133,14 @@
 
 #pragma mark - TableView Delegate
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    if (section == 0) {
+        return 1;
+    }
     return 2;
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 1;
+    return 2;
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
@@ -135,6 +156,13 @@
     return view;
 }
 
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    if (section == 1) {
+        return [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.demoSettings"];
+    }
+    return nil;
+}
+
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
     if (section == [self numberOfSectionsInTableView:tableView] -1) {
         return [NSString stringWithFormat:@"Version: %@", [[Session sharedSession]appVersion]];
@@ -145,12 +173,29 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
     UITableViewCell *cell;
-    
+
     if (indexPath.section == 0) {
+        FormFieldCell *formFieldCell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
+        formFieldCell.label.text = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.maxRecordsPerPage"];
+        formFieldCell.delegate = self;
+        
+        UITextField *textField = formFieldCell.textField;
+        textField.placeholder = NOTSET_STRING;
+        textField.key = kMaxRecords;
+        textField.text = [NSString stringWithFormat: @"%d", self.maxRecordsPerPage];;
+        textField.keyboardType = UIKeyboardTypeDecimalPad;
+        textField.autocorrectionType = UITextAutocorrectionTypeNo;
+        textField.accessibilityLabel = formFieldCell.label.text;
+        
+        cell = formFieldCell;
+        return cell;
+    }
+    
+    if (indexPath.section == 1) {
         switch (indexPath.row) {
             case 0:{
-                FormFieldCell *formFieldCell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCellIdentifier];
-                formFieldCell.label.text = @"BaseUrl";
+                FormFieldCell *formFieldCell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
+                formFieldCell.label.text = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.baseUrl"];
                 formFieldCell.delegate = self;
                 
                 UITextField *textField = formFieldCell.textField;
@@ -166,7 +211,7 @@
             }
             case 1:{
                 cell = [[BaseCell alloc] init];
-                cell.textLabel.text = @"Use Demo Data";
+                cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.useDemoData"];
 
                 self.demoDataSwitch.center = cell.center;
                 self.demoDataSwitch.right = cell.right;
