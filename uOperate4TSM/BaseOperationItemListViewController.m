@@ -41,6 +41,7 @@
     BOOL _shouldClosePopoverOnInterfaceRotation;
     BOOL _isInit;
     BOOL _isLoadMore;
+    NSMutableArray *_unfilteredData;
 }
 @end
 
@@ -50,11 +51,7 @@
     self = [super init];
     if (self) {
         _style = style;
-        
         self.selectedItems = [NSMutableArray array];
-
-        [self initNavigationBar];
-        [self initToolBar];
     }
     return self;
 }
@@ -95,11 +92,25 @@
                        action:@selector(toggleSortBar:)];
     self.sortButton.accessibilityLabel = @"Sort";
     
-    [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
-                                                   [self refreshButton], 
-                                                   [self sortButton], 
-                                                   [self actionLogButton], nil] 
-                                         animated:YES];
+    
+    self.filterButton = [[UIBarButtonItem alloc]
+                       initWithTitle:@"Filter"
+                       style:UIBarButtonItemStylePlain
+                       target:self
+                       action:@selector(showFilterDialog:)];
+    self.filterButton.accessibilityLabel = @"Filter";
+    
+    NSMutableArray *navButtons = [[NSMutableArray alloc] init];
+    [navButtons addObject:self.refreshButton];
+    [navButtons addObject:self.sortButton];
+    
+    if (self.filterItems.count) {
+        [navButtons addObject:self.filterButton];
+    }
+    
+    [navButtons addObject:self.actionLogButton];
+    
+    [[self navigationItem] setRightBarButtonItems:navButtons animated:YES];
 }
 
 - (void)initToolBar {
@@ -198,6 +209,8 @@
     [self enableActionLogButton:enable];
     [self enableRefreshButton:enable];
     [self enableSortButton:enable];
+    [self enableFilterButton:enable];
+    
 }
 
 - (void)enableActionButton:(BOOL)enable {
@@ -225,13 +238,18 @@
                                                                                     : UIControlStateDisabled)];
 }
 
+- (void)enableFilterButton:(BOOL)enable {
+    [[self filterButton] setEnabled:enable];
+    // TODO: Image etc!
+}
+
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
     RequestFilter *filter = [self.requestFilter copy];
     
     // make sure we load all data, if User hits refresh, sorts or filters  after paging
     if (_reloadCurrentRecordCount) {
         filter.pageIndex = 0;
-        filter.pageSize = self.sourceItems.count;
+        filter.pageSize = (self.requestFilter.pageIndex +1) * self.requestFilter.pageSize;
     }
     
     [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
@@ -317,7 +335,6 @@
    [SVProgressHUD dismiss];
    [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
 }
-
 
 - (UITableViewCell *)handleMessageCell {
     if (self.hasNoResults) {
@@ -437,10 +454,12 @@
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:OperationItemCell.cellIdentifier];
+    
+    [self initNavigationBar];
+    [self initToolBar];
 }
 
 - (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender  {
-    
     UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:viewController];
     
     if (Common.isIPad) {
@@ -774,10 +793,10 @@
 }
 
 #pragma mark - Filter
-
 - (NSArray *)filterItems {
     if (!_filterItems) {
         _filterItems = [self.sourceItemClass entityFilterProperties];
+        
         if (_filterItems) {
             [self refreshListFilterPropertyValuesFromUserDefault];
         }
@@ -841,6 +860,19 @@
     }
 }
 
+- (void)showFilterDialog:(id)sender {
+    ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:self.filterItems andStyle:UITableViewStyleGrouped];
+    filterController.delegate = self;
+    
+    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:filterController];
+    
+    [navController setModalPresentationStyle:UIModalPresentationFormSheet];
+    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+    
+    [self presentViewController:navController animated:YES completion:NULL];
+
+}
+
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
                        doneFiltering:(BOOL)done {
     if (done) {
@@ -848,6 +880,20 @@
         [self saveListFilterPropertiesAsUserDefault];
         // deselect all
         [self deselectAll:nil];
+        
+        // decide if we have to sort on the server!
+        if (self.shouldReloadFilteredDataFromServer) {
+            _reloadCurrentRecordCount = YES;
+            [self refreshData];
+        } else {
+            // first save data
+            if (!_unfilteredData) {
+                _unfilteredData = [NSMutableArray arrayWithArray:self.sourceItems];
+            }
+            self.sourceItems =  [[Common filterArray:_unfilteredData usingRequestFilter:self.requestFilter] mutableCopy];
+            [[self tableView] reloadData];
+            [self updateStatusBarItemStatistic];
+        }
     }
     [self dismissViewControllerAnimated:YES completion:NULL];
 }

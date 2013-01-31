@@ -505,7 +505,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyLibrariesForServer:server];
-            NSArray *filteredData = [self filterArray:data usingRequestFilter:requestFilter];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
             block(filteredData, data.count, nil);
         }];
         return;
@@ -567,7 +567,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyDrivesForServer:server];
 
-            NSArray *filteredData = [self filterArray:data usingRequestFilter:requestFilter];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
             block(filteredData, data.count, nil);
         }];
         return;
@@ -592,7 +592,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyDatamoversForServer:server];
-            NSArray *filteredData = [self filterArray:data usingRequestFilter:requestFilter];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
             block(filteredData, data.count, nil);
         }];
         return;
@@ -616,7 +616,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyPathsForServer:server];
-            NSArray *filteredData = [self filterArray:data usingRequestFilter:requestFilter];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
             block(filteredData, data.count, nil);
         }];
         return;
@@ -640,7 +640,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolsForServer:server];
-            NSArray *filteredData = [self filterArray:data usingRequestFilter:requestFilter];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
             block(filteredData, data.count, nil);
         }];
         return;
@@ -938,36 +938,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 
 
 #pragma mark - Dummy Data
-
-- (NSArray *)filterArray:(NSArray *)sourceArray usingRequestFilter:(RequestFilter *)requestFilter {
-    NSMutableArray *filteredArray = [sourceArray mutableCopy];
-    
-    // sort data
-    if (requestFilter.orderBy) {
-        NSSortDescriptor *sortDescriptor = [[NSSortDescriptor alloc] initWithKey:requestFilter.orderBy
-                                                                       ascending: (requestFilter.sortDirection == SortDirectionAscending)];
-        [filteredArray sortUsingDescriptors:[NSArray arrayWithObject:sortDescriptor]];
-    }
-    
-    // filter data
-    if (requestFilter.filter) {
-        filteredArray = [[Common filterArray:filteredArray withDictionary:requestFilter.filter withOR:NO andExactMatch:YES] mutableCopy];
-    }
-    
-    // limit data
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-    NSUInteger start = (requestFilter.pageIndex * requestFilter.pageSize);
-    NSUInteger end = MIN(filteredArray.count, (start + requestFilter.pageSize));
-    if (end == 0) {
-        end = filteredArray.count;
-    }
-    
-    for (int i = start; i < end; i++) {
-        [result addObject:[filteredArray objectAtIndex:i]];
-    }
-    
-    return result;
-}
 
 - (NSMutableArray *)dummyLocalServerList {
     NSMutableArray *result;

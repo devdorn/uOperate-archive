@@ -242,38 +242,6 @@
     return [NSString stringWithFormat:@"%@%@", NSStringFromClass(self.sourceItemClass), self.currentLibrary.title];
 }
 
-#pragma mark -
-
-//- (NSArray *)listFilterProperties {
-//    if (!_listFilterProperties) {
-//        
-//        NSMutableArray *filterProperties = [[NSMutableArray alloc] init];
-//        
-//        // VolumeName
-//        ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:nil andPossibleFilterValues:nil];
-//        volumeFilter.title = @"Volume Name";
-//        [filterProperties addObject:volumeFilter];
-//        
-//        // Status 
-//        ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
-//        statusFilter.title = @"Status";
-//        
-//        [filterProperties addObject:statusFilter];
-//        
-//        // Server
-//        // Values are requested when FilterDialog opened
-//        ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:kOwnerFilterName filterValue:nil];
-//        serverFilter.title = kOwnerFilterTitle;
-//        [filterProperties addObject:serverFilter];
-//        
-//        _listFilterProperties = filterProperties;
-//        
-//        [self refreshListFilterPropertyValuesForListFilterProperties:_listFilterProperties];
-//    }
-//    
-//    return _listFilterProperties;
-//}
-
 
 #pragma mark - ListFilterListViewControllerDelegate
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
