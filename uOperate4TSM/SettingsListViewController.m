@@ -23,6 +23,7 @@
     if (self) {
         self.title = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.title"];
         self.tableView.allowsSelection = NO;
+        self.valid = YES;
     }
     return self;
 }
