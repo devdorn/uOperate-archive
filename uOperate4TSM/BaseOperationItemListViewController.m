@@ -106,6 +106,10 @@
     
     if (self.filterItems.count) {
         [navButtons addObject:self.filterButton];
+        if (self.requestFilter.filter.count) {
+            // TODO: set korrekt image for "filtered" state
+            self.filterButton.title = @"Filtered!";
+        }
     }
     
     [navButtons addObject:self.actionLogButton];
@@ -121,7 +125,7 @@
     
     [self enableActionButton:NO];
     
-    [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
+    [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, self.tableView.frame.size.width, 20)]];
     [[self toolbarView] setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
     [[self toolbarView] setBackgroundColor:[UIColor clearColor]];
     
@@ -132,12 +136,11 @@
     [[self toolbarViewLabel] setFont:[[UTThemeManager sharedTheme]toolBarFont]];
     [[self toolbarViewLabel] setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
     
-    // Different colors for different colored toolbars (iPad / iPhone)
     [[self toolbarViewLabel] setTextColor: [[UTThemeManager sharedTheme]toolBarTextColor]];
     [[self toolbarView] addSubview:[self toolbarViewLabel]];
     
     UIBarButtonItem *spacer = [[UIBarButtonItem alloc] 
-                                initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
+                                initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace
                                 target:nil 
                                 action:nil];
     
@@ -895,6 +898,15 @@
             [self updateStatusBarItemStatistic];
         }
     }
+    
+    // TODO: set korrect filter image for state "filtered"
+    if (self.requestFilter.filter.count) {
+        self.filterButton.title = @"Filtered!";
+    } else {
+        self.filterButton.title = @"Filter";
+    }
+    
+    
     [self dismissViewControllerAnimated:YES completion:NULL];
 }
 
