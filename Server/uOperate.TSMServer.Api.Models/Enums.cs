@@ -33,7 +33,6 @@
         ArCopyGroup,
         Association,
         BackupRestoreNode,
-        ConnectedComputer,
         ClientNode,
         ClientOptionSet,
         ClientSchedule,
