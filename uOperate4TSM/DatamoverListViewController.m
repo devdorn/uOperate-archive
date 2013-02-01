@@ -16,8 +16,7 @@
     if (self) {
         self.sourceItemClass = [Datamover class];
         self.title = [Common localizedString:@"Datamovers" withLocalisationPrefix:@"DatamoverListViewController"];
-        self.sortItems = [self.sourceItemClass entitySortColumnTitles];
-        [[self sortView] setSortItems:self.sortItems];
+        [self initSortView];
     }
     return self;
 }
@@ -37,6 +36,11 @@
         return messageCell;
     }
     
+    UITableViewCell *loadMoreCell = [self handleLoadMoreCellWithIndexPath:indexPath];
+    if (loadMoreCell) {
+        return loadMoreCell;
+    }
+
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     
     [cell setDelegate:self];
@@ -69,6 +73,10 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
+        return;
+    }
+
     Datamover *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
     
     [self selectTableViewCellForCurrentItem:selectedItem

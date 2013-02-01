@@ -8,6 +8,7 @@
 
 #import "LibraryVolume.h"
 #import "KeyLabelValue.h"
+#import "ListFilterProperty.h"
 
 @implementation LibraryVolume
 
@@ -36,6 +37,32 @@
     return result;
 }
 
+#pragma mark - Filter
+
++ (NSArray *)entityFilterProperties {
+    NSMutableArray *filterProperties = [[NSMutableArray alloc] init];
+    
+    // VolumeName
+    ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:nil andPossibleFilterValues:nil];
+    volumeFilter.title = @"Volume Name";
+    [filterProperties addObject:volumeFilter];
+    
+    // Status
+    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
+    statusFilter.title = @"Status";
+    
+    [filterProperties addObject:statusFilter];
+    
+    // Server
+    // Values are requested when FilterDialog opened
+    ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:kOwnerFilterName filterValue:nil];
+    serverFilter.title = kOwnerFilterTitle;
+    [filterProperties addObject:serverFilter];
+    
+    return filterProperties;
+}
+
+
 #pragma mark - Sort
 
 + (NSArray *)entitySortColumnTitles {
@@ -63,7 +90,7 @@
     NSMutableArray *result = [NSMutableArray array];
     
     // special handling for BaseSort Keys
-    if (key == @"volumeName") {
+    if ([key isEqual: @"volumeName"]) {
         [result addObject:baseDescriptor];
     } else {
         [result addObject:currentDescriptor];

@@ -9,6 +9,9 @@
 #import <UIKit/UIKit.h>
 #import "OperationItem.h"
 
+#define kOwnerFilterName @"owner"
+#define kOwnerFilterTitle @"Owner"
+
 @class Library; 
 
 @interface LibraryVolume : OperationItem

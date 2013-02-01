@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "RequestFilter.h"
 
 @interface Common : NSObject
 
@@ -38,6 +39,7 @@
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters;
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR;
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR andExactMatch:(BOOL)exactMatch;
++ (NSArray *)filterArray:(NSArray *)sourceArray usingRequestFilter:(RequestFilter *)requestFilter;
 
 + (NSString *)textForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode;
 + (LibraryVolumesSelectionMode)libraryVolumeSelectionModeForText:(NSString *)selectionModeText;

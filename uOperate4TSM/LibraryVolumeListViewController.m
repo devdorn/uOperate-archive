@@ -20,8 +20,6 @@
 #import "SVProgressHUD.h"
 
 #define kEmptyResult @"EmptyResult"
-#define kOwnerFilterName @"owner"
-#define kOwnerFilterTitle @"Owner"
 
 @implementation LibraryVolumeListViewController
 
@@ -36,11 +34,10 @@
 
         self.currentLibrary = (Library *) operationItem;
         self.title = [Common localizedString:@"Library Volumes" withLocalisationPrefix:@"LibraryVolumeListViewController"];
-        self.sortItems = [LibraryVolume entitySortColumnTitles];
-        [[self sortView] setSortItems:self.sortItems];
         
         self.selectionMode = LibraryVolumesSelectionModeNone;
 
+        [self initSortView];
         // we need to re-init navigation bar, because of selectionMode dependencys
         [self initNavigationBar];
     }
@@ -177,7 +174,7 @@
     [SVProgressHUD dismiss];
     self.loading = NO;
     
-    NSDictionary *filterDict = (_allData) ? nil : [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.listFilterProperties];
+    NSDictionary *filterDict = (_allData) ? nil : [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterItems];
 
     // only load data, if the filter dictionary contains values or we explicit request all data
     if (_allData || filterDict.count) {
@@ -238,92 +235,13 @@
 }
 
 - (NSString *)keyPrefixForSavedSortParameters {
-    return [NSString stringWithFormat:@"%@%@",@"LibraryVolumesListSort", self.currentLibrary.title];
+    return [NSString stringWithFormat:@"%@%@", NSStringFromClass(self.sourceItemClass), self.currentLibrary.title];
 }
 
-#pragma mark -
-
-- (NSMutableArray *)listFilterProperties {
-    if (!_listFilterProperties) {
-        _listFilterProperties = [[NSMutableArray alloc] init];
-        
-        // VolumeName
-        ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"volumeName" filterValue:nil andPossibleFilterValues:nil];
-        volumeFilter.title = @"Volume Name";
-        [_listFilterProperties addObject:volumeFilter];
-        
-        // Status 
-        ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
-        statusFilter.title = @"Status";
-        
-        [_listFilterProperties addObject:statusFilter];
-        
-        // Server
-        // Values are requested when FilterDialog opened
-        ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:kOwnerFilterName filterValue:nil];
-        serverFilter.title = kOwnerFilterTitle;
-        [_listFilterProperties addObject:serverFilter];
-        
-        [self refreshListFilterPropertyValuesForListFilterProperties:_listFilterProperties];
-    }
-    
-    return _listFilterProperties;
+- (NSString *)keyPrefixForSavedFilterParameters {
+    return [NSString stringWithFormat:@"%@%@", NSStringFromClass(self.sourceItemClass), self.currentLibrary.title];
 }
 
-- (NSString *)filterSummary {
-    NSString *filterSummary;
-    NSMutableArray *helperArray = [[NSMutableArray alloc] init];
-    for (ListFilterProperty *listFilterProperty in [self listFilterProperties]) {
-        if (listFilterProperty.filterValue) {
-            [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, listFilterProperty.filterValue]];
-        }
-    }
-    if ([helperArray count]) {
-        filterSummary = [helperArray componentsJoinedByString:@", "];
-    }
-
-    return filterSummary;
-}
-
-- (NSString *)keyForUserDefaults {
-    return [NSString stringWithFormat:@"%@%@",@"LibraryVolumesListListFilterProperties", self.currentLibrary.title];
-}
-
-- (void)saveListFilterPropertiesAsUserDefault {
-    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self.listFilterProperties];
-    [[SettingsStoreUserDefaults sharedStore]
-     setObject:myEncodedObject forKey:[self keyForUserDefaults]];
-}
-
-- (void)refreshListFilterPropertyValuesForListFilterProperties:(NSMutableArray *)listFilterProperties {
-    NSMutableArray *savedFilter = [[NSMutableArray alloc] init];
-    
-    NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
-                               objectForKey:[self keyForUserDefaults]];
-    if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
-        id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
-        if ([unarchived isKindOfClass:[NSMutableArray class]]) {
-            savedFilter = (NSMutableArray *) unarchived;
-        }
-    }
-
-    for (ListFilterProperty *savedFilterProperty in savedFilter) {
-        NSUInteger foundIdx = [listFilterProperties indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-            if ([savedFilterProperty  isEqual:obj]) {
-                *stop = YES;
-                return YES;
-            }
-            return NO;
-        }];
-        
-        if (foundIdx < [listFilterProperties count]) {
-            ListFilterProperty *filterProperty = [listFilterProperties objectAtIndex:foundIdx];
-            if (!filterProperty.filterValue) {
-                filterProperty.filterValue = savedFilterProperty.filterValue;
-            }
-        }
-    }
-}
 
 #pragma mark - ListFilterListViewControllerDelegate
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
@@ -333,7 +251,8 @@
         // save filter
         [self saveListFilterPropertiesAsUserDefault];
         // deselect all
-        [self deselectAll:nil];
+//        [self deselectAll:nil];
+        [self refreshData];
     }
     [self dismissViewControllerAnimated:YES completion:NULL];
 }
@@ -371,16 +290,13 @@
 }
 
 - (void)deselectAll:(id)sender {
-    [self.selectedItems removeAllObjects];
     _canPreselect = NO;
-    [self refreshData];
+    [super deselectAll:sender];
 }
 
 - (void)selectAll:(id)sender {
-    [self.selectedItems removeAllObjects];
-    [self.selectedItems addObjectsFromArray:self.sourceItems];
-    _canPreselect = NO;
-    [self refreshData];
+     _canPreselect = NO;
+    [super selectAll:sender];
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
@@ -509,6 +425,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) {
+        // TODO: refactor! Dynamic Data should be loaded if filter is choosen (in the ListFilterController!)
         [SVProgressHUD show];
         [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
             if (!error) {
@@ -520,10 +437,10 @@
                 }
                 
                 // Server
-                NSUInteger index = [self.listFilterProperties indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                NSUInteger index = [self.filterItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
                     if ([obj isKindOfClass:[ListFilterProperty class]]) {
                         ListFilterProperty *prop = obj;
-                        if (prop.name == kOwnerFilterName) {
+                        if ([prop.name isEqual: kOwnerFilterName]) {
                             *stop = YES;
                             return YES;
                         }
@@ -531,14 +448,14 @@
                     return NO;
                 }];
                 
-                if (index < self.listFilterProperties.count) {
-                    ListFilterProperty *serverFilter = [self.listFilterProperties objectAtIndex:index];
+                if (index != NSNotFound) {
+                    ListFilterProperty *serverFilter = [self.filterItems objectAtIndex:index];
                     serverFilter.possibleFilterValues = serverNames;
                 }
 
-                [self refreshListFilterPropertyValuesForListFilterProperties:self.listFilterProperties];
+                [self refreshListFilterPropertyValuesFromUserDefault];
                 
-                ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:self.listFilterProperties andStyle:UITableViewStyleGrouped];
+                ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:self.filterItems andStyle:UITableViewStyleGrouped];
                 filterController.delegate = self;
                 
                 UINavigationController *navigationController = [[UINavigationController alloc]

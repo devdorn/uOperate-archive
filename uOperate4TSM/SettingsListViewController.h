@@ -18,7 +18,9 @@
 
 @property (nonatomic, copy) NSString *baseUrl;
 @property (nonatomic) BOOL useDemoData;
+@property (nonatomic) NSUInteger maxRecordsPerPage;
 
 @property (nonatomic, getter = isSubController) BOOL subController;
+@property (nonatomic, getter = isValid) BOOL valid;
 
 @end

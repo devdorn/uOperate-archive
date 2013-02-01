@@ -21,8 +21,7 @@
     if (self) {
         self.sourceItemClass = [StoragePool class];
         self.title = [Common localizedString:@"StoragePools" withLocalisationPrefix:@"StoragePoolListViewController"];
-        self.sortItems = [self.sourceItemClass entitySortColumnTitles];
-        [[self sortView] setSortItems:self.sortItems];
+        [self initSortView];
     }
     return self;
 }
@@ -130,8 +129,11 @@
                                           withBlock:(void (^)(id data, NSError * error))block {
     
     if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
-        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer withOperationItemTyp:OperationItemTypeStoragePool withRequestIdentifier:self
-                                                          andBlock:^(id data, NSError *error)
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                              withOperationItemTyp:OperationItemTypeStoragePool
+                                                withRequestFilter:self.requestFilter
+                                             withRequestIdentifier:self
+                                                          andBlock:^(id data, NSUInteger recordCount,  NSError *error)
         {
             NSMutableArray *filteredData;
             if (!error) {
@@ -185,6 +187,11 @@
         return messageCell;
     }
     
+    UITableViewCell *loadMoreCell = [self handleLoadMoreCellWithIndexPath:indexPath];
+    if (loadMoreCell) {
+        return loadMoreCell;
+    }
+
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     
     [cell setDelegate:self];
@@ -218,6 +225,10 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
+        return;
+    }
+
     StoragePool *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
     
     [self selectTableViewCellForCurrentItem:selectedItem

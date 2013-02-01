@@ -69,17 +69,17 @@
     NSSortDescriptor *currentDescriptor = [[NSSortDescriptor alloc] initWithKey:key
                                            /* beware of the hack above, don't use sortAscending :(*/
                                                                       ascending:
-                                                                       (key == @"online")
+                                                                       ([key isEqual: @"online"])
                                                                        ? sortDirection = (sortDirection != SortDirectionAscending) 
                                                                         : (sortDirection == SortDirectionAscending)];
     NSMutableArray *result = [NSMutableArray array];
     
     // special handling for BaseSort Keys
-    if (key == @"driveName") {
+    if ([key isEqual: @"driveName"]) {
         [result addObject:baseDescriptor2];
         [result addObject:baseDescriptor1];
     } else {
-        if (key != @"libraryName") {
+        if (![key isEqual: @"libraryName"]) {
             [result addObject:currentDescriptor];
         }
         [result addObject:baseDescriptor1];

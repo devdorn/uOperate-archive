@@ -11,6 +11,7 @@
 #import "OperationItemActionsReader.h"
 #import "OperationItemAction.h"
 #import "SoftwareVersionRange.h"
+#import "ListFilterProperty.h"
 
 @implementation StoragePool
 
@@ -123,6 +124,8 @@
     return result;
 }
 
+#pragma mark - Sort
+
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc] initWithKey:@"storagePoolName" andLabel:@"StgPool Name"],
@@ -145,13 +148,27 @@
     NSMutableArray *result = [NSMutableArray array];
     
     // ignore baseDiscriptor in current sort request
-    if (key != @"storagePoolName") {
+    if (![key isEqual: @"storagePoolName"]) {
         [result addObject:currentDescriptor];
     }
     
     [result addObject:baseDescriptor1];
     
     return result;
+}
+
+
+#pragma mark - Filter
+
++ (NSArray *)entityFilterProperties {
+    NSMutableArray *filterProperties = [[NSMutableArray alloc] init];
+    
+    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"storagePoolType" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"PRimary",@"COpy", @"ACTIVEdata", nil]];
+    statusFilter.title = @"Pool type";
+    
+    [filterProperties addObject:statusFilter];
+    
+    return filterProperties;
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
@@ -167,10 +184,6 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-//    // TODO: delete dummy code!!
-//    // DUMMY!!!!
-//    return result;
-
     NSString *backupName = @"BAckup STGpool";
     NSString *copyActiveDataName = @"COPY ACTIVEdata";
     NSString *migrateName = @"MIGrate STGpool";

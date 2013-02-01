@@ -257,6 +257,36 @@
     return result;
 }
 
++ (NSArray *)filterArray:(NSArray *)sourceArray usingRequestFilter:(RequestFilter *)requestFilter {
+    NSMutableArray *filteredArray = [sourceArray mutableCopy];
+    
+    // sort data
+    if (requestFilter.orderBy) {
+        NSSortDescriptor *sortDescriptor = [[NSSortDescriptor alloc] initWithKey:requestFilter.orderBy
+                                                                       ascending: (requestFilter.sortDirection == SortDirectionAscending)];
+        [filteredArray sortUsingDescriptors:[NSArray arrayWithObject:sortDescriptor]];
+    }
+    
+    // filter data
+    if (requestFilter.filter) {
+        filteredArray = [[Common filterArray:filteredArray withDictionary:requestFilter.filter withOR:NO andExactMatch:YES] mutableCopy];
+    }
+    
+    // limit data
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    NSUInteger start = (requestFilter.pageIndex * requestFilter.pageSize);
+    NSUInteger end = MIN(filteredArray.count, (start + requestFilter.pageSize));
+    if (end == 0) {
+        end = filteredArray.count;
+    }
+    
+    for (int i = start; i < end; i++) {
+        [result addObject:[filteredArray objectAtIndex:i]];
+    }
+    
+    return result;
+}
+
 + (NSString *)textForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode {
     NSString *result;
     
