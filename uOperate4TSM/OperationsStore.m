@@ -464,7 +464,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     RKObjectRouter *router = self.objectManager.router;
     
     // Define a default resource path for HTTPPost to service
-    [router routeClass:[CapabilityPostRequestWrapper class]
+    [router routeClass:[OperationItemRefreshPostRequestWrapper class]
         toResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:operationItemType]] forMethod:RKRequestMethodPOST];
     
     [self postObject:wrapper withServer:nil

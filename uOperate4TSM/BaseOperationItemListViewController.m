@@ -342,6 +342,28 @@
    [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
 }
 
+- (void)refreshSelectedData {
+    [[OperationsStore sharedStore]loadOperationItemsForServer:self.currentServer withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass] andOperationItemsToUpdate:self.selectedItems withRequestIdentifier:self andBlock:^(id data, NSError *error) {
+        
+        if (!error) {
+            // find items in current source
+            for (OperationItem *newItem in data) {
+                NSUInteger idx = [self.sourceItems indexOfObject:newItem];
+                if (idx != NSNotFound) {
+                    // replace them
+                    [self.sourceItems replaceObjectAtIndex:idx withObject:newItem];
+                }
+            }
+            
+            [self.tableView reloadData];
+            
+        } else {
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+            [alert show];
+        }
+    }];
+}
+
 - (UITableViewCell *)handleMessageCell {
     if (self.hasNoResults) {
         if (self.isLoading) {
@@ -601,9 +623,8 @@
         return;
     }
     
-    // attention: we open one level deeper. no popup!
+    // attention: we open one level deeper. no popup! THIS IS ALMOST DEPRICATED! Bad Design, so we don't use it for now....
     if (self.currentOperationItemAction.subOperationItemsController) {
-        // TODO:!
         if (Common.isIPad) {
             [self hidePopover];
         }
@@ -757,19 +778,23 @@
         [[OperationsStore sharedStore] executeCommand:command forServer:self.currentServer withRequestIdentifier:self andBlock:^(NSError *error) {
             [SVProgressHUD dismiss];
             
-            if (error) {
+            if (!error) {
+                if ([[self selectedItems] count] > 0) {
+                    // Reload all data! -> dpn't know if this could make sence....
+                    //[self refreshData];
+                    
+                    // reload only selected items!
+                    [self refreshSelectedData];
+                }
+                if (block) {
+                    block(nil);
+                }
+            } else {
                 if (block) {
                     block(error);
                 } else {
                     UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
                     [alert show];
-                }
-            } else {
-                if ([[self selectedItems] count] > 0) {
-                    [self refreshData];
-                }
-                if (block) {
-                    block(nil);
                 }
             }
         }];
@@ -902,7 +927,7 @@
         }
     }
     
-    // TODO: set korrect filter image for state "filtered"
+    // TODO: set korrekt filter image for state "filtered"
     if (self.requestFilter.filter.count) {
         self.filterButton.title = @"Filtered!";
     } else {

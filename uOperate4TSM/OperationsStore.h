@@ -73,7 +73,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
               withRequestIdentifier:(id)requestIdentifier
                            andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block;
 
-// Libraries
+- (void)loadOperationItemsForServer:(TsmServer *)server
+               withOperationItemTyp:(OperationItemType)operationItemType
+          andOperationItemsToUpdate:(NSArray *)operationItems
+              withRequestIdentifier:(id)requestIdentifier
+                           andBlock:(void (^)(id data, NSError * error))block;
+
+// LibraryVolumes
 - (void)loadLibraryVolumesForLibrary:(Library *)library
                           withFilter:(NSDictionary *)filter
                    requestIdentifier:(id)requestIdentifier
