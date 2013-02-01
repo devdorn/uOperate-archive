@@ -28,8 +28,7 @@ DRIVES	VOLUME_NAME			    VARCHAR	1024	0	TRUE	Volume Name
         public string LibraryName { get; set; }
         public string DriveName { get; set; }
         public string DeviceType { get; set; }
-        [JsonProperty("online")]
-        public bool IsOnline { get; set; }
+        public bool Online { get; set; }
         public string ReadFormats { get; set; }
         public string WriteFormats { get; set; }
         public string ElementId { get; set; }

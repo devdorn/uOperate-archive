@@ -29,9 +29,14 @@ namespace uOperate.TSMServer.Api.Controllers {
             DataFilter dataFilter = new DataFilter(Request.GetQueryNameValuePairs());
 
             using (var repo = new Repository()) {
+                RepositoryResult<Drive> reproResult = repo.GetDrivesForTsmServer(serverId, dataFilter);
+
                 result = new ApiResult {
                     Data = new {
-                        Drives = repo.GetDrivesForTsmServer(serverId, dataFilter)
+                        Drives = reproResult.Data
+                    },
+                    ResultStatus = new ResultStatus {
+                        MaxRecordCount = reproResult.MaxRecordCount
                     }
                 };
             }

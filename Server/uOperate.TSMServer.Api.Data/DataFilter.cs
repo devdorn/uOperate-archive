@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Linq.Dynamic;
 
 namespace uOperate.TSMServer.Api.Data {
@@ -63,17 +62,24 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         public IQueryable FilterData(IQueryable data) {
-            IQueryable result = data.AsQueryable();
-            result = (this.IsOrderDescending) ? result.OrderBy(this.OrderBy + "desc") : result.OrderBy(this.OrderBy);
-            var filterString = new StringBuilder();
-
-            var counter = 0;
-            foreach (var keyValue in this.Filter) {
-                result = result.Where(string.Format("%1 = @%2", keyValue.Key, counter), keyValue.Value);
-                counter++;
+            IQueryable result = data;
+            if (this.OrderBy != null) {
+                result = (this.IsOrderDescending) ? result.OrderBy(this.OrderBy + " desc") : result.OrderBy(this.OrderBy);
             }
 
-            result = result.Skip(this.PageIndex * this.PageSize).Take(this.PageSize);
+            if (this.Filter != null) {
+                var filterString = new StringBuilder();
+
+                var counter = 0;
+                foreach (var keyValue in this.Filter) {
+                    // TODO: handle boolen, number and "unsharp search "!
+                    result = result.Where(string.Format("{0} == @{1}", keyValue.Key, counter), keyValue.Value);
+                    counter++;
+                }
+            }
+            if (this.PageSize > 0) {
+                result = result.Skip(this.PageIndex * this.PageSize).Take(this.PageSize);
+            }
 
             return result;
         }

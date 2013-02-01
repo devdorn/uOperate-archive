@@ -127,7 +127,7 @@ namespace uOperate.TSMServer.Api.Data {
                     DriveSerial = "DriveSerial",
                     DriveState = "DriveState",
                     ElementId = "ElementId",
-                    IsOnline = (i % 2 == 0),
+                    Online = (i % 2 == 0),
                     LastUpdate = DateTime.Now,
                     LastUpdateBy = "LastUpdateBy",
                     LibraryName = "LibraryName " + i,
