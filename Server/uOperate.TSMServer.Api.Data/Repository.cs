@@ -147,6 +147,10 @@ namespace uOperate.TSMServer.Api.Data {
 
         #endregion
 
+        public IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, BaseOperationItems operationItems, OperationItemType operationItemType) {
+            return DemoData.GetUpdatesForOperationItems(serverId, operationItems, operationItemType);
+        }
+
         public void Dispose() { }
 
         public void Save() { }

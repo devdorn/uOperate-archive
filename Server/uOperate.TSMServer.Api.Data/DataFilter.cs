@@ -63,14 +63,6 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         public IQueryable FilterData(IQueryable data) {
-            /// 
-            /// depends on Dynamic.cs!
-            /// 
-
-            // DUMMMY
-
-            return data;
-
             IQueryable result = data.AsQueryable();
             result = (this.IsOrderDescending) ? result.OrderBy(this.OrderBy + "desc") : result.OrderBy(this.OrderBy);
             var filterString = new StringBuilder();
@@ -80,6 +72,7 @@ namespace uOperate.TSMServer.Api.Data {
                 result = result.Where(string.Format("%1 = @%2", keyValue.Key, counter), keyValue.Value);
                 counter++;
             }
+
             result = result.Skip(this.PageIndex * this.PageSize).Take(this.PageSize);
 
             return result;

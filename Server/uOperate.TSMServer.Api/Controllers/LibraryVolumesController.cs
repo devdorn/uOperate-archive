@@ -28,6 +28,7 @@ namespace uOperate.TSMServer.Api.Controllers {
         }
 
         [GET("")]
+        // TODO: use new dataFilter!!
         public HttpResponseMessage GetLibraryVolumesForLibrary(string serverId, string libraryId,
             string volumeName = "", string status = "", string owner = "") {
 
