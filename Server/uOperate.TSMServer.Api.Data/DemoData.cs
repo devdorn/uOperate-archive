@@ -249,16 +249,17 @@ namespace uOperate.TSMServer.Api.Data {
             var data = new List<Capability>();
 
             foreach (BaseOperationItem item in operationItems.List) {
-
+                int count = 0;
                 if (item.OperationItemType == OperationItemType.Library) {
-                    for (int i = 10100; i < 10106; ) {
-                        data.Add(new Capability(10100 + ++i));
+                    for (int i = 10100; i < 10106; i++) {
+                        data.Add(new Capability(10100 + ++count));
                     }
                 }
 
                 if (item.OperationItemType == OperationItemType.Drive) {
-                    for (int i = 10200; i < 10204; ) {
-                        data.Add(new Capability(10200 + ++i));
+
+                    for (int i = 10200; i < 10204; i++) {
+                        data.Add(new Capability(10200 + ++count));
                     }
                 }
             }
@@ -270,6 +271,7 @@ namespace uOperate.TSMServer.Api.Data {
             BaseOperationItems operationItems, OperationItemType operationItemType) {
 
             IEnumerable<BaseOperationItem> data = null;
+            List<BaseOperationItem> result = new List<BaseOperationItem>();
 
             if (operationItemType == OperationItemType.Drive) {
                 data = DemoData.GetDrivesForTsmServer(serverId);
@@ -283,12 +285,13 @@ namespace uOperate.TSMServer.Api.Data {
                 BaseOperationItem found = data.Where(o => o.ItemId == item.ItemId).FirstOrDefault();
                 if (found != null) {
                     found.HasRunningProcesses = true;
+                    result.Add(found);
                 }
             }
 
             // .. tbd!
 
-            return data;
+            return result;
         }
     }
 }
