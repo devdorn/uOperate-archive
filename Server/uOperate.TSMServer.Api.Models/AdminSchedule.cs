@@ -30,7 +30,6 @@ ADMIN_SCHEDULES	WEEKOFMONTH			VARCHAR	50	0	TRUE	Week of Month
      */
     public class AdminSchedule : BaseTsmSchedule {
         public string Command { get; set; }
-        [JsonProperty("active")]
-        public bool isActive { get; set;}
+        public bool Active { get; set;}
     }
 }

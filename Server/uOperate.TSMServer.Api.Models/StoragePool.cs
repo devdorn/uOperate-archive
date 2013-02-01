@@ -90,8 +90,7 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public string ReclamationType { get; set; }
         public int ShredCount { get; set; }
         public string AutoCopy { get; set; }
-        [JsonProperty("deDuplicateData")]
-        public bool isDeDuplicateData { get; set; }
+        public bool DeDuplicateData { get; set; }
         public int IdentifyProcess { get; set; }
         
         // information comes from the deviceclass table. We have to query for DeviceClassName.... 

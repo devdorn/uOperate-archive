@@ -25,8 +25,7 @@ DATAMOVERS	LAST_UPDATE			TIMESTAMP	0	0	FALSE	Last Update Date/Time
         public string UserName { get; set; }
         public string Password { get; set; }
         public string DataFormat { get; set; }
-        [JsonProperty("online")]
-        public bool IsOnline { get; set; }
+        public bool Online { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
     }

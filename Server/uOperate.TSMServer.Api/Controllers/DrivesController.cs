@@ -26,13 +26,31 @@ namespace uOperate.TSMServer.Api.Controllers {
         public HttpResponseMessage GetDrivesForServer(string serverId) {
             ApiResult result = null;
             
-            // Test Filtering!
             DataFilter dataFilter = new DataFilter(Request.GetQueryNameValuePairs());
 
             using (var repo = new Repository()) {
+                RepositoryResult<Drive> reproResult = repo.GetDrivesForTsmServer(serverId, dataFilter);
+
                 result = new ApiResult {
                     Data = new {
-                        Drives = repo.GetDrivesForTsmServer(serverId, dataFilter)
+                        Drives = reproResult.Data
+                    },
+                    ResultStatus = new ResultStatus {
+                        MaxRecordCount = reproResult.MaxRecordCount
+                    }
+                };
+            }
+            return Request.CreateResponse(HttpStatusCode.OK, result);
+        }
+
+
+        [HttpPost]
+        public HttpResponseMessage GetUpdateForOperationItems(string serverId, [FromBody]BaseOperationItems operationItems) {
+            ApiResult result = null;
+            using (var repo = new Repository()) {
+                result = new ApiResult {
+                    Data = new {
+                        Drives = repo.GetUpdatesForOperationItems(serverId, operationItems, OperationItemType.Drive)
                     }
                 };
             }

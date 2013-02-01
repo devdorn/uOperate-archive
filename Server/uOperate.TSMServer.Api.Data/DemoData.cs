@@ -127,7 +127,7 @@ namespace uOperate.TSMServer.Api.Data {
                     DriveSerial = "DriveSerial",
                     DriveState = "DriveState",
                     ElementId = "ElementId",
-                    IsOnline = (i % 2 == 0),
+                    Online = (i % 2 == 0),
                     LastUpdate = DateTime.Now,
                     LastUpdateBy = "LastUpdateBy",
                     LibraryName = "LibraryName " + i,
@@ -262,6 +262,32 @@ namespace uOperate.TSMServer.Api.Data {
                     }
                 }
             }
+            return data;
+        }
+
+
+        public static IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, 
+            BaseOperationItems operationItems, OperationItemType operationItemType) {
+
+            IEnumerable<BaseOperationItem> data = null;
+
+            if (operationItemType == OperationItemType.Drive) {
+                data = DemoData.GetDrivesForTsmServer(serverId);
+            }
+
+            if (operationItemType == OperationItemType.Library) {
+                data = DemoData.GetLibrariesForTsmServer(serverId);
+            }
+
+            foreach (BaseOperationItem item in operationItems.List) {
+                BaseOperationItem found = data.Where(o => o.ItemId == item.ItemId).FirstOrDefault();
+                if (found != null) {
+                    found.HasRunningProcesses = true;
+                }
+            }
+
+            // .. tbd!
+
             return data;
         }
     }

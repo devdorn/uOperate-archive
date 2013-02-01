@@ -11,8 +11,6 @@ namespace uOperate.TSMServer.Api {
         [JsonProperty(Order = 1, PropertyName = "status")]
         public ResultStatus ResultStatus = new ResultStatus();
         [JsonProperty(Order = 2)]
-        public int MaxRecordCount;
-        [JsonProperty(Order = 3)]
         public object Data;
 
         public ApiResult() {}
@@ -35,7 +33,15 @@ namespace uOperate.TSMServer.Api {
             ResultStatus.Code = code;
             ResultStatus.Message = message;
             Data = data;
+            
         }
+        public ApiResult(ResultStatusCodes code, string message, object data, int maxRecordCount) {
+            ResultStatus.Code = code;
+            ResultStatus.Message = message;
+            ResultStatus.MaxRecordCount = maxRecordCount;
+            Data = data;
+        }
+
     }
 
     public enum ResultStatusCodes {
@@ -47,6 +53,7 @@ namespace uOperate.TSMServer.Api {
     public class ResultStatus {
         public ResultStatusCodes Code;
         public string Message = string.Empty;
+        public int MaxRecordCount;
 
         public ResultStatus() {
             this.Code = ResultStatusCodes.Ok;
