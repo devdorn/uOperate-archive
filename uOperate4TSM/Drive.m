@@ -92,21 +92,6 @@
 }
 
 
-
-#pragma mark - Filter
-
-+ (NSArray *)entityFilterProperties {
-    NSMutableArray *filterProperties = [[NSMutableArray alloc] init];
-    
-    // VolumeName
-    ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"driveName" filterValue:nil andPossibleFilterValues:nil];
-    volumeFilter.title = @"driveName";
-    [filterProperties addObject:volumeFilter];
-    
-    return filterProperties;
-}
-
-
 #pragma mark - Actions
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
