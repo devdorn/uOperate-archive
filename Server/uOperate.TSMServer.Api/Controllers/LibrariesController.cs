@@ -31,7 +31,7 @@ namespace uOperate.TSMServer.Api.Controllers {
                 RepositoryResult<Library> reproResult = repo.GetLibrariesForTsmServer(serverId, dataFilter);
                 result = new ApiResult {
                     Data = new {
-                        Drives = reproResult.Data
+                        Libraries = reproResult.Data
                     },
                     ResultStatus = new ResultStatus {
                         MaxRecordCount = reproResult.MaxRecordCount
