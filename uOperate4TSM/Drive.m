@@ -44,6 +44,8 @@
     return result;
 }
 
+#pragma mark - Sort
+
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                             [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Library Name"],
@@ -88,6 +90,24 @@
   
     return result;
 }
+
+
+
+#pragma mark - Filter
+
++ (NSArray *)entityFilterProperties {
+    NSMutableArray *filterProperties = [[NSMutableArray alloc] init];
+    
+    // VolumeName
+    ListFilterProperty *volumeFilter = [[ListFilterProperty alloc] initWithName:@"driveName" filterValue:nil andPossibleFilterValues:nil];
+    volumeFilter.title = @"driveName";
+    [filterProperties addObject:volumeFilter];
+    
+    return filterProperties;
+}
+
+
+#pragma mark - Actions
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
 //    XLog();  

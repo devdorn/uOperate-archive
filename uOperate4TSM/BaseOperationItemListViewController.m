@@ -213,7 +213,6 @@
     [self enableRefreshButton:enable];
     [self enableSortButton:enable];
     [self enableFilterButton:enable];
-    
 }
 
 - (void)enableActionButton:(BOOL)enable {
@@ -307,6 +306,10 @@
         
         if (self.sourceItems.count == 0) {
             [self enableAllButtons:NO];
+            // special handling, because we need to have the possibility to "unfilter"
+            if (self.maxRecordCount > 0 || _unfilteredData.count) {
+                [self enableFilterButton:YES];
+            }
         } else {
             [self enableAllButtons:YES];
             

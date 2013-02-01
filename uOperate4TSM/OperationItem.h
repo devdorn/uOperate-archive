@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "BaseUOperateModel.h"
 #import "TsmServer.h"
+#import "ListFilterProperty.h"
 
 @interface OperationItem : BaseUOperateModel
 
