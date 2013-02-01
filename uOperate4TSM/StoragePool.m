@@ -171,6 +171,9 @@
     return filterProperties;
 }
 
+
+#pragma mark - Actions
+
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     
     if (!([operationItems count] > 0)) {

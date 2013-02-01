@@ -44,6 +44,8 @@
     return result;
 }
 
+#pragma mark - Sort
+
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                             [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Library Name"],
@@ -88,6 +90,9 @@
   
     return result;
 }
+
+
+#pragma mark - Actions
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
 //    XLog();  

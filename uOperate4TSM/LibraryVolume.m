@@ -8,7 +8,6 @@
 
 #import "LibraryVolume.h"
 #import "KeyLabelValue.h"
-#import "ListFilterProperty.h"
 
 @implementation LibraryVolume
 
