@@ -31,6 +31,8 @@
 		0112B52815DD5927004EDFB1 /* MobileCoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52215DD5927004EDFB1 /* MobileCoreServices.framework */; };
 		0112B52915DD5927004EDFB1 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52315DD5927004EDFB1 /* Security.framework */; };
 		0112B52A15DD5927004EDFB1 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52415DD5927004EDFB1 /* SystemConfiguration.framework */; };
+		0115016F16BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 0115016E16BBD85200EFC9F9 /* OperationItemRefreshPostRequest.m */; };
+		0115017016BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 0115016E16BBD85200EFC9F9 /* OperationItemRefreshPostRequest.m */; };
 		01157E641575072E00253664 /* MessagesPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E631575072E00253664 /* MessagesPanelViewController.m */; };
 		01157E671575078900253664 /* StatusPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E661575078900253664 /* StatusPanelViewController.m */; };
 		01157E6F15751BB300253664 /* OperationItemDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E6E15751BB300253664 /* OperationItemDetailViewController.m */; };
@@ -834,6 +836,8 @@
 		0112B52215DD5927004EDFB1 /* MobileCoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MobileCoreServices.framework; path = System/Library/Frameworks/MobileCoreServices.framework; sourceTree = SDKROOT; };
 		0112B52315DD5927004EDFB1 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
 		0112B52415DD5927004EDFB1 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
+		0115016D16BBD85100EFC9F9 /* OperationItemRefreshPostRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemRefreshPostRequest.h; sourceTree = "<group>"; };
+		0115016E16BBD85200EFC9F9 /* OperationItemRefreshPostRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemRefreshPostRequest.m; sourceTree = "<group>"; };
 		01157E621575072E00253664 /* MessagesPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MessagesPanelViewController.h; sourceTree = "<group>"; };
 		01157E631575072E00253664 /* MessagesPanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MessagesPanelViewController.m; sourceTree = "<group>"; };
 		01157E651575078900253664 /* StatusPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StatusPanelViewController.h; sourceTree = "<group>"; };
@@ -2084,6 +2088,8 @@
 				01A27795159A0C4400A3E0F6 /* User.m */,
 				01687AEC15E7CC6C004DFBFC /* Session.h */,
 				01687AED15E7CC6C004DFBFC /* Session.m */,
+				0115016D16BBD85100EFC9F9 /* OperationItemRefreshPostRequest.h */,
+				0115016E16BBD85200EFC9F9 /* OperationItemRefreshPostRequest.m */,
 				01A86A5F165A2EDB003F8412 /* RequestResultStatus.h */,
 				01F3E2B21653E52D005BE3F0 /* RequestResultStatus.m */,
 				014D83B316B810990095236C /* RequestFilter.h */,
@@ -3140,6 +3146,7 @@
 				012CB6EA16AEEAE4000C4DEA /* KIFTestScenario+StoragePool.m in Sources */,
 				012CB6ED16AEEB09000C4DEA /* KIFTestStep+StoragePool.m in Sources */,
 				014D83B616B8109B0095236C /* RequestFilter.m in Sources */,
+				0115017016BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3276,6 +3283,7 @@
 				012CB6E216A6FED0000C4DEA /* TextViewCell.m in Sources */,
 				012CB6E616A6FF38000C4DEA /* BaseTextViewCell.m in Sources */,
 				014D83B516B8109B0095236C /* RequestFilter.m in Sources */,
+				0115016F16BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

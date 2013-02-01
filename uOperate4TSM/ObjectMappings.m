@@ -11,6 +11,7 @@
 #import "RequestResultStatus.h"
 #import "TsmServer.h"
 #import "TsmServers.h"
+#import "OperationItemRefreshPostRequest.h"
 #import "Capability.h"
 #import "OperationItemActionLogEntry.h"
 #import "ActionCommand.h"
@@ -80,6 +81,32 @@
 }
 
 @end
+
+
+#pragma mark - OperationItemRefreshPostRequestMappings
+
+@implementation OperationItemRefreshPostRequestMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[OperationItemRefreshPostRequest class]];
+    [mapping mapAttributes:@"itemId", @"operationItemType", nil];
+    return mapping;
+}
+
+@end
+
+#pragma mark - OperationItemRefreshPostRequestWrapperMappings
+
+@implementation OperationItemRefreshPostRequestWrapperMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[OperationItemRefreshPostRequestWrapper class]];
+    [mapping mapKeyPath:@"operationItems" toRelationship:@"operationItems" withMapping:OperationItemRefreshPostRequestMappings.RKObjectMapping];
+    return mapping;
+}
+@end
+
+
 
 #pragma mark - ActionCommandMappings
 

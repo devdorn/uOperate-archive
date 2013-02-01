@@ -19,6 +19,10 @@
 
 @interface TsmServersMappings : ObjectMappings @end
 
+@interface OperationItemRefreshPostRequestMappings : ObjectMappings @end
+
+@interface OperationItemRefreshPostRequestWrapperMappings : ObjectMappings @end
+
 @interface ActionCommandMappings : ObjectMappings @end
 
 @interface CapabilityMappings : ObjectMappings @end

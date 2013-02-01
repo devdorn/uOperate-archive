@@ -10,6 +10,7 @@
 #import "RequestResultStatus.h"
 #import "TsmServer.h"
 #import "TsmServers.h"
+#import "OperationItemRefreshPostRequest.h"
 #import "Capability.h"
 #import "Drive.h"
 #import "Library.h"
@@ -108,6 +109,9 @@
                                                   forClass:[ActionCommand class]];
     [objectManager.mappingProvider setSerializationMapping:[CapabilityPostRequestWrapperMappings.RKObjectMapping inverseMapping]
                                                   forClass:[CapabilityPostRequestWrapper class]];
+    [objectManager.mappingProvider setSerializationMapping:[OperationItemRefreshPostRequestWrapperMappings.RKObjectMapping inverseMapping]
+                                                  forClass:[OperationItemRefreshPostRequestWrapper class]];
+
     [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
     [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
 
@@ -442,6 +446,34 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 }
 
 #pragma mark - Global OperationItem loading
+
+- (void)loadOperationItemsForServer:(TsmServer *)server
+               withOperationItemTyp:(OperationItemType)operationItemType
+                         andOperationItemsToUpdate:(NSArray *)operationItems
+                     withRequestIdentifier:(id)requestIdentifier
+                                  andBlock:(void (^)(id data, NSError * error))block {
+    
+        
+    OperationItemRefreshPostRequestWrapper *wrapper = [[OperationItemRefreshPostRequestWrapper alloc] init];
+    for (OperationItem *item in operationItems) {
+        OperationItemRefreshPostRequest *req = [[OperationItemRefreshPostRequest alloc]
+                                                initWithItemIdentifier:item.itemId andType:item.operationItemType];
+        [wrapper.operationItems addObject:req];
+    }
+    
+    RKObjectRouter *router = self.objectManager.router;
+    
+    // Define a default resource path for HTTPPost to service
+    [router routeClass:[CapabilityPostRequestWrapper class]
+        toResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:operationItemType]] forMethod:RKRequestMethodPOST];
+    
+    [self postObject:wrapper withServer:nil
+   requestIdentifier:requestIdentifier
+          usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+        block(data, error);
+    }];
+}
+
 - (void)loadOperationItemsForServer:(TsmServer *)server
                withOperationItemTyp:(OperationItemType)operationItemType
                   withRequestFilter:(RequestFilter *)requestFilter
@@ -511,7 +543,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"libraries"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeLibrary]]
                          withServer:server
                   withRequestFilter:requestFilter
                   withRequestIdentifier:requestIdentifier
@@ -533,7 +565,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }
 
     // Request Query
-    NSString *requestPath = @"libraryvolumes";
+    NSString *requestPath = [self ressourcePathForOperationItemTyp:OperationItemTypeLibraryVolume];
     if (filter) {
        requestPath = [requestPath stringByAppendingQueryParameters:filter];
     }
@@ -573,7 +605,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"drives"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeDrive]]
                          withServer:server
                   withRequestFilter:requestFilter
                   withRequestIdentifier:requestIdentifier
@@ -598,7 +630,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"datamovers"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server
+                                                        withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeDatamover]]
                          withServer:server
                   withRequestFilter:requestFilter
                   withRequestIdentifier:requestIdentifier
@@ -622,7 +655,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"paths"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypePath]]
                          withServer:server
                   withRequestFilter:requestFilter 
                   withRequestIdentifier:requestIdentifier
@@ -646,7 +679,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"storagepools"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeStoragePool]]
                          withServer:server
                   withRequestFilter:requestFilter
                   withRequestIdentifier:requestIdentifier
@@ -654,12 +687,114 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 }
 
 
-#pragma mark - Request handling
+#pragma mark - Helper
 
-- (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier {
-    RKRequest *request = [self.currentRequests
-                          objectForKey:[NSNumber numberWithUnsignedInt:[requestIdentifier hash]]];
-    [self.objectManager.requestQueue cancelRequest:request];
+- (NSString *)ressourcePathForOperationItemTyp:(OperationItemType )operationItemType {
+    NSString *result;
+    
+    switch (operationItemType) {
+        case OperationItemTypeAdminSchedule: {
+            result = @"adminSchedules";
+            break;
+        }
+        case OperationItemTypeArCopyGroup: {
+            result = @"arCopyGroups";
+            break;
+        }
+        case OperationItemTypeAssociation: {
+            result = @"associations";
+            break;
+        }
+        case OperationItemTypeBackupRestoreNode: {
+            result = @"backupRestoreNodes";
+            break;
+        }
+        case OperationItemTypeBaseTsmSchedule: {
+            result = @"baseTsmSchedules";
+            break;
+        }
+        case OperationItemTypeClientNode: {
+            result = @"clientNodes";
+            break;
+        }
+        case OperationItemTypeClientOptionSet: {
+            result = @"clientOptionSets";
+            break;
+        }
+        case OperationItemTypeClientSchedule: {
+            result = @"clientSchedules";
+            break;
+        }
+        case OperationItemTypeCollocationGroup: {
+            result = @"collocationGroups";
+            break;
+        }
+        case OperationItemTypeConnectedServer: {
+            result = @"connectedServers";
+            break;
+        }
+        case OperationItemTypeDatabaseLog: {
+            result = @"databaseLogs";
+            break;
+        }
+        case OperationItemTypeDatamover: {
+            result = @"datamovers";
+            break;
+        }
+        case OperationItemTypeDrive: {
+            result = @"drives";
+            break;
+        }
+        case OperationItemTypeLibrary: {
+            result = @"libraries";
+            break;
+        }
+        case OperationItemTypeLibraryVolume: {
+            result = @"libraryVolumes";
+            break;
+        }
+        case OperationItemTypeManagementClass: {
+            result = @"managementClasses";
+            break;
+        }
+        case OperationItemTypePath: {
+            result = @"paths";
+            break;
+        }
+        case OperationItemTypePolicySet: {
+            result = @"policySets";
+            break;
+        }
+        case OperationItemTypeServerScript: {
+            result = @"serverScripts";
+            break;
+        }
+        case OperationItemTypeStoragePool: {
+            result = @"storagePools";
+            break;
+        }
+        case OperationItemTypeStoragePoolVolume: {
+            result = @"storagePoolVolumes";
+            break;
+        }
+        case OperationItemTypeTsmAdministrator: {
+            result = @"tsmAdministrators";
+            break;
+        }
+        case OperationItemTypeTsmProcess: {
+            result = @"tsmProcesses";
+            break;
+        }
+        case OperationItemTypeTsmSession: {
+            result = @"tsmSessions";
+            break;
+        }
+        case OperationItemTypeUnknown: {
+            break;
+        }
+    }
+    
+    return result;
 }
 
 - (NSString *)ressourcePathForServer:(TsmServer *)server withPath:(NSString *)path {
@@ -668,8 +803,17 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 }
 
 - (NSString *)ressourcePathForLibrary:(Library *)library withPath:(NSString *)path {
-    NSString *result = [[self ressourcePathForServer:library.server withPath:@"libraries"] stringByAppendingFormat:@"/%@/%@", library.libraryName, path];
+    NSString *result = [[self ressourcePathForServer:library.server
+                                            withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeLibrary]] stringByAppendingFormat:@"/%@/%@", library.libraryName, path];
     return result;
+}
+
+#pragma mark - Request handling
+
+- (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier {
+    RKRequest *request = [self.currentRequests
+                          objectForKey:[NSNumber numberWithUnsignedInt:[requestIdentifier hash]]];
+    [self.objectManager.requestQueue cancelRequest:request];
 }
 
 - (void)loadObjectsAtResourcePath:(NSString *)ressourcePath
