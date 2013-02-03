@@ -49,6 +49,8 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          this.serverAddress = string.Empty;
          this.tcpPort = 0;
          this.tcpServerAddress = string.Empty;
+         this.commaDelmited = false;
+         this.tabDelmited = false;
          // Name der ausführbaren Datei ermitteln (steht in Registry)
          this.workingDirectory = string.Empty;
          this.fileName = string.Empty;
@@ -218,6 +220,60 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             }
          }
       }
+
+      /// <summary>
+      /// Kommandoazeilenoption dsmadmc: DISPLaymode
+      /// </summary>
+      /// <exception cref="DsmadmException">
+      /// Wird ausgelöst, wenn der Prozess bereits ausgeführt wird.
+      /// </exception>
+      public DsmadmDisplayMode DisplayMode {
+         get {
+            return ( this.displayMode );
+         }
+         set {
+            if ( this.isRunning == true ) {
+               throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "DISPLaymode" ) );
+            }
+            this.displayMode = value;
+         }
+      }
+
+      /// <summary>
+      /// Kommandoazeilenoption dsmadmc: COMMAdelimited
+      /// </summary>
+      /// <exception cref="DsmadmException">
+      /// Wird ausgelöst, wenn der Prozess bereits ausgeführt wird.
+      /// </exception>
+      public bool CommaDelimited {
+         get {
+            return ( this.commaDelmited );
+         }
+         set {
+            if ( this.isRunning == true ) {
+               throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "COMMAdelmited" ) );
+            }
+            this.commaDelmited = value;
+         }
+      }
+
+      /// <summary>
+      /// Kommandoazeilenoption dsmadmc: TABdelimited
+      /// </summary>
+      /// <exception cref="DsmadmException">
+      /// Wird ausgelöst, wenn der Prozess bereits ausgeführt wird.
+      /// </exception>
+      public bool TabDelimited {
+         get {
+            return ( this.tabDelmited );
+         }
+         set {
+            if ( this.isRunning == true ) {
+               throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "TABdelmited" ) );
+            }
+            this.tabDelmited = value;
+         }
+      }
       #endregion
 
 
@@ -323,9 +379,29 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       private string serverAddress;
       private ushort tcpPort;
       private string tcpServerAddress;
+      private DsmadmDisplayMode displayMode;
+      private bool commaDelmited;
+      private bool tabDelmited;
 
       private string BuildCommandLineArguments() {
          StringBuilder s = new StringBuilder( string.Empty );
+         // -NOConfirm
+         s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionNoConfirm );
+         // -NEWLINEAFTERprompt
+         s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionNewlineAfterPrompt );
+         // -COMMAdelmited
+         if ( this.commaDelmited == true ) {
+            s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionCommaDelemited );
+         }
+         // -TABdelmited
+         if ( this.tabDelmited == true ) {
+            s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionTabDelmited );
+         }
+         if ( this.displayMode == DsmadmDisplayMode.List ) {
+            s.AppendFormat( "{0}=lis ", Properties.Resources.DsmdamcOptionDisplaymode );
+         } else if ( this.displayMode == DsmadmDisplayMode.Table ) {
+            s.AppendFormat( "{0}=tab ", Properties.Resources.DsmdamcOptionDisplaymode );
+         }
          // -CONsolemode
          if ( this.isConsole == true ) {
             s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionConsoleMode );
