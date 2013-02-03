@@ -117,12 +117,24 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="DsmadmcOptionCommaDelemited" xml:space="preserve">
+    <value>-comma</value>
+    <comment>DsmadmCommandProcessor</comment>
+  </data>
   <data name="DsmadmcOptionConsoleMode" xml:space="preserve">
     <value>-con</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionId" xml:space="preserve">
     <value>-id={0}</value>
+    <comment>DsmadmCommandProcessor</comment>
+  </data>
+  <data name="DsmadmcOptionNewlineAfterPrompt" xml:space="preserve">
+    <value>-newlineafter</value>
+    <comment>DsmadmCommandProcessor</comment>
+  </data>
+  <data name="DsmadmcOptionNoConfirm" xml:space="preserve">
+    <value>-noc</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionPassword" xml:space="preserve">
@@ -133,12 +145,20 @@
     <value>-se={0}</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
+  <data name="DsmadmcOptionTabDelmited" xml:space="preserve">
+    <value>-tab</value>
+    <comment>DsmadmCommandProcessor</comment>
+  </data>
   <data name="DsmadmcOptionTcpPort" xml:space="preserve">
     <value>-tcpp={0}</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionTcpServerAddress" xml:space="preserve">
     <value>-tcps={0}</value>
+    <comment>DsmadmCommandProcessor</comment>
+  </data>
+  <data name="DsmdamcOptionDisplaymode" xml:space="preserve">
+    <value>-displ={0}</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="FmtTsmAdminClientFileName" xml:space="preserve">
