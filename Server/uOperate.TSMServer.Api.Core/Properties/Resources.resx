@@ -130,7 +130,7 @@
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionNewlineAfterPrompt" xml:space="preserve">
-    <value>-newlineafter</value>
+    <value>-newlineafterp</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionNoConfirm" xml:space="preserve">

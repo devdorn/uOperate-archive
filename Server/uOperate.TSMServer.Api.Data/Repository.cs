@@ -5,6 +5,8 @@ using System.Linq;
 using System.Text;
 using System.Linq.Dynamic;
 using uOperate.TSMServer.Api.Models;
+using uOperate.TSMServer.Api.Core.Dsm;
+using System.Threading;
 
 namespace uOperate.TSMServer.Api.Data {
     public class Repository : IDisposable {
@@ -155,25 +157,49 @@ namespace uOperate.TSMServer.Api.Data {
         #region STGPools
 
         public string GetDummyStgPoolsForTsmServer(string serverId) {
-            
-            // TODO implement
-            var commandString = "0\t0\t0\n";
+            var interpreter = new DsmadmCommandProcessor();
 
+            //sAutoResetEvent waitHandle = new AutoResetEvent(false);
             var result = new StringBuilder();
-            var data = new List<StoragePool>();
-            var records = commandString.Split('\n');
-            foreach (string l in records) {
-                if (l.Trim() != "") {
-                    var fields = l.Split('\t');
-                    foreach (string s in fields) {
-                        // TODO: fill object
-                        result.AppendFormat("Feldwert = {0}", s);
-                    }
-                }
-            }
 
+            interpreter.TcpServerAddress = "bck-01.intern.urwtec.de";
+            interpreter.TcpPort = 1500;
+            interpreter.UserId = "admin";
+            interpreter.Password = "admin2012";
+            interpreter.TabDelimited = true;
+            interpreter.ProcessEnded += (sender, e) => {
+                // waitHandle.Set();
+                var x = e;
+            };
+
+            interpreter.OutputAvailable += (sender, e) => {
+                var data = new List<StoragePool>();
+                var records = e.Data.Split('\t');
+                foreach (string l in records) {
+                   // if (l.Trim() != "") {
+                        var fields = l.Split('\t');
+                        foreach (string s in fields) {
+                            // TODO: fill object
+                            result.AppendFormat("Feldwert = {0} ", s);
+                        }
+                  //  }
+                }
+            
+            };
+
+
+            interpreter.StartProcess();
+            interpreter.WriteTo("select * from stgpools");
+            interpreter.WriteTo("quit");
+            interpreter.DsmadmcProcess.WaitForExit();
+
+          
+
+            //swaitHandle.WaitOne();
             return result.ToString();  
         }
+
+       
 
         public object GetStoragePoolById(string serverId, string id) {
             throw new NotImplementedException();

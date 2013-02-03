@@ -58,6 +58,10 @@
     <Compile Include="RepositoryResult.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\uOperate.TSMServer.Api.Core\uOperate.TSMServer.Api.Core.csproj">
+      <Project>{c5e320fb-4af0-4fc6-840e-cd228f8eda5d}</Project>
+      <Name>uOperate.TSMServer.Api.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="..\uOperate.TSMServer.Api.Models\uOperate.TSMServer.Api.Models.csproj">
       <Project>{0b22b97b-032f-4ba5-b8b5-e91c8ddbce91}</Project>
       <Name>uOperate.TSMServer.Api.Models</Name>

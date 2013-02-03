@@ -23,7 +23,7 @@ namespace uOperate.TSMServer.Api.Controllers {
         }
 
 
-        public HttpResponseMessage GetStoragePoolsForServer(string serverId, string id) {
+        public HttpResponseMessage GetStoragePoolsForServer(string serverId) {
             ApiResult result = null;
             using (var repo = new Repository()) {
                 result = new ApiResult {
