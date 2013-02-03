@@ -10,6 +10,7 @@
 #import "RequestResultStatus.h"
 #import "TsmServer.h"
 #import "TsmServers.h"
+#import "OperationItemRefreshPostRequest.h"
 #import "Capability.h"
 #import "Drive.h"
 #import "Library.h"
@@ -108,6 +109,9 @@
                                                   forClass:[ActionCommand class]];
     [objectManager.mappingProvider setSerializationMapping:[CapabilityPostRequestWrapperMappings.RKObjectMapping inverseMapping]
                                                   forClass:[CapabilityPostRequestWrapper class]];
+    [objectManager.mappingProvider setSerializationMapping:[OperationItemRefreshPostRequestWrapperMappings.RKObjectMapping inverseMapping]
+                                                  forClass:[OperationItemRefreshPostRequestWrapper class]];
+
     [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
     [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
 
@@ -163,8 +167,11 @@
     
     [self loadObjectsAtResourcePath:serversRessourcePath
                          withServer:nil
-                  requestIdentifier:requestIdentifier
-                         usingBlock:block];
+                  withRequestFilter:nil
+                  withRequestIdentifier:requestIdentifier
+                          usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+                              block(data, error);
+                          }];
 }
 
 
@@ -182,7 +189,9 @@
 
     TsmServers *servers = [self loadLocalServers];
     
-    [self postObject:servers withServer:nil requestIdentifier:requestIdentifier usingBlock:block];
+    [self postObject:servers withServer:nil requestIdentifier:requestIdentifier usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+        block(data, error);
+    }];
 }
 
 
@@ -260,7 +269,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     
     [self postObject:actionCommand withServer:nil
    requestIdentifier:requestIdentifier
-          usingBlock:^(id data, NSError *error) {
+          usingBlock:^(id data, NSUInteger maxRecordCount,  NSError * error) {
         block(error);
     }];
 }
@@ -282,8 +291,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"capabilities"]
                          withServer:server
-                  requestIdentifier:requestIdentifier
-                         usingBlock:block];
+                  withRequestFilter:nil
+                  withRequestIdentifier:requestIdentifier
+                         usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+                             block(data, error);
+                         }];
 }
 
 
@@ -314,58 +326,56 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [router routeClass:[CapabilityPostRequestWrapper class]
         toResourcePath:[self ressourcePathForServer:server withPath:@"capabilities"] forMethod:RKRequestMethodPOST];
     
-    [self postObject:wrapper withServer:nil requestIdentifier:requestIdentifier  usingBlock:block];
+    [self postObject:wrapper withServer:nil requestIdentifier:requestIdentifier  usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+        block(data, error);
+    }];
 }
 
 #pragma mark - Processes
 - (void)loadCurrentProcessesForServer:(TsmServer *)server
                      andOperationItem:(OperationItem *)operationItem
          withRequestIdentifier:(id)requestIdentifier
-                      andBlock:(void (^)(id data, NSError * error))block {
+                      andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
     
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItem:operationItem];
-            block(data, nil);
+            block(data, data.count, nil);
         }];
         return;
     }
     
     NSString *requestPath = [NSString stringWithFormat:@"processes/item/%@", operationItem.itemId];
-//    NSDictionary *itemId = [NSDictionary dictionaryWithKeysAndObjects:@"itemId", operationItem.itemId, nil];
-//    requestPath = [requestPath stringByAppendingQueryParameters:itemId];
 
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:operationItem.server
-                  requestIdentifier:requestIdentifier
+                  withRequestFilter:nil
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
 - (void)loadCurrentProcessesForServer:(TsmServer *)server
                  andOperationItemType:(OperationItemType)operationItemType
                        withRequestIdentifier:(id)requestIdentifier
-                                    andBlock:(void (^)(id data, NSError * error))block {
+                                    andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItemType:operationItemType];
-            block(data, nil);
+            block(data, data.count, nil);
         }];
         return;
     }
 
     NSString *requestPath = [NSString stringWithFormat:@"processes/type/%@", [[NSNumber numberWithInt:operationItemType] stringValue]];
-//    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"type",
-//                            [[NSNumber numberWithInt:operationItemType] stringValue]
-//                            , nil];
-//    requestPath = [requestPath stringByAppendingQueryParameters:filter];
     
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:server
-                  requestIdentifier:requestIdentifier
+                  withRequestFilter:nil
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
@@ -387,7 +397,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self handleProcessRequestForServer:server
                            andProcessId:processId
                     withProcessHandling:ProcessHandlingTypeCancel
-                  withRequestIdentifier:self andBlock:block];
+                  withRequestIdentifier:self andBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+                      block(data, error);
+                  }];
     
 }
 
@@ -409,40 +421,76 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self handleProcessRequestForServer:server
                            andProcessId:processId
                     withProcessHandling:ProcessHandlingTypeReply
-                  withRequestIdentifier:self andBlock:block];
+                  withRequestIdentifier:self andBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+                      block(data, error);
+                  }];
 }
 
 - (void)handleProcessRequestForServer:(TsmServer *)server andProcessId:(NSString *)processId
                   withProcessHandling:(ProcessHandlingType)processHandling
                 withRequestIdentifier:(id)requestIdentifier
-                             andBlock:(void (^)(id data, NSError * error))block {
+                             andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
     
     // /servers/processes/[pid]/request/(0/1)
     NSString *requestPath = [NSString stringWithFormat:@"processes/%@/request/%@", processId, [[NSNumber numberWithInt:processHandling] stringValue]];
-//    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"request",
-//                            [[NSNumber numberWithInt:processHandling] stringValue]
-//                            , nil];
-//    requestPath = [requestPath stringByAppendingQueryParameters:filter];
+    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"request",
+                            [[NSNumber numberWithInt:processHandling] stringValue]
+                            , nil];
+    requestPath = [requestPath stringByAppendingQueryParameters:filter];
     
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
                          withServer:server
-                  requestIdentifier:requestIdentifier
+                  withRequestFilter:nil
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
 #pragma mark - Global OperationItem loading
+
 - (void)loadOperationItemsForServer:(TsmServer *)server
                withOperationItemTyp:(OperationItemType)operationItemType
+                         andOperationItemsToUpdate:(NSArray *)operationItems
+                     withRequestIdentifier:(id)requestIdentifier
+                                  andBlock:(void (^)(id data, NSError * error))block {
+    
+        
+    OperationItemRefreshPostRequestWrapper *wrapper = [[OperationItemRefreshPostRequestWrapper alloc] init];
+    for (OperationItem *item in operationItems) {
+        OperationItemRefreshPostRequest *req = [[OperationItemRefreshPostRequest alloc]
+                                                initWithItemIdentifier:item.itemId andType:item.operationItemType];
+        [wrapper.operationItems addObject:req];
+    }
+    
+    RKObjectRouter *router = self.objectManager.router;
+    
+    // Define a default resource path for HTTPPost to service
+    [router routeClass:[OperationItemRefreshPostRequestWrapper class]
+        toResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:operationItemType]] forMethod:RKRequestMethodPOST];
+    
+    [self postObject:wrapper withServer:nil
+   requestIdentifier:requestIdentifier
+          usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+        block(data, error);
+    }];
+}
+
+- (void)loadOperationItemsForServer:(TsmServer *)server
+               withOperationItemTyp:(OperationItemType)operationItemType
+                  withRequestFilter:(RequestFilter *)requestFilter
          withRequestIdentifier:(id)requestIdentifier
-                      andBlock:(void (^)(id data, NSError *error))block {
+                      andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
 
     switch (operationItemType) {
         case OperationItemTypeDrive: {
-            [self loadDrivesForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            [self loadDrivesForServer:server
+             withRequestFilter:requestFilter
+                withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
         case OperationItemTypeLibrary: {
-            [self loadLibrariesForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            [self loadLibrariesForServer:server
+                       withRequestFilter:requestFilter
+                   withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
         case OperationItemTypeLibraryVolume: {
@@ -450,15 +498,21 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
             break;
         }
         case OperationItemTypeDatamover: {
-            [self loadDatamoversForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            [self loadDatamoversForServer:server
+                        withRequestFilter:requestFilter
+                    withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
         case OperationItemTypePath: {
-            [self loadPathsForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            [self loadPathsForServer:server
+                   withRequestFilter:requestFilter
+               withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
         case OperationItemTypeStoragePool: {
-            [self loadStoragePoolsForServer:server withRequestIdentifier:requestIdentifier andBlock:block];
+            [self loadStoragePoolsForServer:server
+                          withRequestFilter:requestFilter
+                      withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
             
@@ -473,52 +527,55 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }
 }
 
-
-
 #pragma mark - Libraries
 - (void)loadLibrariesForServer:(TsmServer *)server
+             withRequestFilter:(RequestFilter *)requestFilter
          withRequestIdentifier:(id)requestIdentifier
-                      andBlock:(void (^)(id data, NSError *error))block {
+                      andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
 
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyLibrariesForServer:server];
-            block(data, nil);
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, nil);
         }];
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"libraries"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeLibrary]]
                          withServer:server
-                  requestIdentifier:requestIdentifier
+                  withRequestFilter:requestFilter
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
 - (void)loadLibraryVolumesForLibrary:(Library *)library
                           withFilter:(NSDictionary *)filter
                requestIdentifier:(id)requestIdentifier
-                            andBlock:(void (^)(id data, NSError *error))block {
+                            andBlock:(void (^)(id data, NSError * error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyLibraryVolumesForLibrary:library];
-            block(data, nil);
+            block([self filterLibraryVolumes:data withDictionary:filter], nil);
         }];
         return;
     }
 
     // Request Query
-    NSString *requestPath = @"libraryvolumes";
+    NSString *requestPath = [self ressourcePathForOperationItemTyp:OperationItemTypeLibraryVolume];
     if (filter) {
        requestPath = [requestPath stringByAppendingQueryParameters:filter];
     }
     
+    // TODO: build as RequestFilter (on server too!). Actual there are static parameters on the server interface!
     [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:requestPath]
               withServer:library.server
-              requestIdentifier:requestIdentifier
-                         usingBlock:^(id data, NSError *error) {
+                  withRequestFilter:nil
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
                              if (!error) {
                                  for (id obj in data) {
                                      if ([obj isKindOfClass:[LibraryVolume class]]) {
@@ -533,21 +590,25 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 #pragma mark - Drives
 
 - (void)loadDrivesForServer:(TsmServer *)server
+          withRequestFilter:(RequestFilter *)requestFilter
       withRequestIdentifier:(id)requestIdentifier
-                   andBlock:(void (^)(id data, NSError *error))block {
+                   andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyDrivesForServer:server];
-            block(data, nil);
+
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, nil);
         }];
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"drives"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeDrive]]
                          withServer:server
-                  requestIdentifier:requestIdentifier
+                  withRequestFilter:requestFilter
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
@@ -555,66 +616,197 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 #pragma mark - Datamovers
 
 - (void)loadDatamoversForServer:(TsmServer *)server
+              withRequestFilter:(RequestFilter *)requestFilter
       withRequestIdentifier:(id)requestIdentifier
-                   andBlock:(void (^)(id data, NSError *error))block {
+                   andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyDatamoversForServer:server];
-            block(data, nil);
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, nil);
         }];
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"datamovers"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server
+                                                        withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeDatamover]]
                          withServer:server
-                  requestIdentifier:requestIdentifier
+                  withRequestFilter:requestFilter
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
 #pragma mark - Paths
 
 - (void)loadPathsForServer:(TsmServer *)server
+            withRequestFilter:(RequestFilter *)requestFilter
           withRequestIdentifier:(id)requestIdentifier
-                       andBlock:(void (^)(id data, NSError *error))block {
+                       andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyPathsForServer:server];
-            block(data, nil);
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, nil);
         }];
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"paths"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypePath]]
                          withServer:server
-                  requestIdentifier:requestIdentifier
+                  withRequestFilter:requestFilter 
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
 #pragma mark - StoragePools
 
 - (void)loadStoragePoolsForServer:(TsmServer *)server
+                withRequestFilter:(RequestFilter *)requestFilter
      withRequestIdentifier:(id)requestIdentifier
-                  andBlock:(void (^)(id data, NSError *error))block {
+                  andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolsForServer:server];
-            block(data, nil);
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, nil);
         }];
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"storagepools"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeStoragePool]]
                          withServer:server
-                  requestIdentifier:requestIdentifier
+                  withRequestFilter:requestFilter
+                  withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
 
+
+#pragma mark - Helper
+
+- (NSString *)ressourcePathForOperationItemTyp:(OperationItemType )operationItemType {
+    NSString *result;
+    
+    switch (operationItemType) {
+        case OperationItemTypeAdminSchedule: {
+            result = @"adminSchedules";
+            break;
+        }
+        case OperationItemTypeArCopyGroup: {
+            result = @"arCopyGroups";
+            break;
+        }
+        case OperationItemTypeAssociation: {
+            result = @"associations";
+            break;
+        }
+        case OperationItemTypeBackupRestoreNode: {
+            result = @"backupRestoreNodes";
+            break;
+        }
+        case OperationItemTypeBaseTsmSchedule: {
+            result = @"baseTsmSchedules";
+            break;
+        }
+        case OperationItemTypeClientNode: {
+            result = @"clientNodes";
+            break;
+        }
+        case OperationItemTypeClientOptionSet: {
+            result = @"clientOptionSets";
+            break;
+        }
+        case OperationItemTypeClientSchedule: {
+            result = @"clientSchedules";
+            break;
+        }
+        case OperationItemTypeCollocationGroup: {
+            result = @"collocationGroups";
+            break;
+        }
+        case OperationItemTypeConnectedServer: {
+            result = @"connectedServers";
+            break;
+        }
+        case OperationItemTypeDatabaseLog: {
+            result = @"databaseLogs";
+            break;
+        }
+        case OperationItemTypeDatamover: {
+            result = @"datamovers";
+            break;
+        }
+        case OperationItemTypeDrive: {
+            result = @"drives";
+            break;
+        }
+        case OperationItemTypeLibrary: {
+            result = @"libraries";
+            break;
+        }
+        case OperationItemTypeLibraryVolume: {
+            result = @"libraryVolumes";
+            break;
+        }
+        case OperationItemTypeManagementClass: {
+            result = @"managementClasses";
+            break;
+        }
+        case OperationItemTypePath: {
+            result = @"paths";
+            break;
+        }
+        case OperationItemTypePolicySet: {
+            result = @"policySets";
+            break;
+        }
+        case OperationItemTypeServerScript: {
+            result = @"serverScripts";
+            break;
+        }
+        case OperationItemTypeStoragePool: {
+            result = @"storagePools";
+            break;
+        }
+        case OperationItemTypeStoragePoolVolume: {
+            result = @"storagePoolVolumes";
+            break;
+        }
+        case OperationItemTypeTsmAdministrator: {
+            result = @"tsmAdministrators";
+            break;
+        }
+        case OperationItemTypeTsmProcess: {
+            result = @"tsmProcesses";
+            break;
+        }
+        case OperationItemTypeTsmSession: {
+            result = @"tsmSessions";
+            break;
+        }
+        case OperationItemTypeUnknown: {
+            break;
+        }
+    }
+    
+    return result;
+}
+
+- (NSString *)ressourcePathForServer:(TsmServer *)server withPath:(NSString *)path {
+    NSString *result = [serversRessourcePath stringByAppendingFormat:@"/%@/%@", server.itemId, path];
+    return result;
+}
+
+- (NSString *)ressourcePathForLibrary:(Library *)library withPath:(NSString *)path {
+    NSString *result = [[self ressourcePathForServer:library.server
+                                            withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeLibrary]] stringByAppendingFormat:@"/%@/%@", library.libraryName, path];
+    return result;
+}
 
 #pragma mark - Request handling
 
@@ -624,17 +816,58 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [self.objectManager.requestQueue cancelRequest:request];
 }
 
-- (NSString *)ressourcePathForServer:(TsmServer *)server withPath:(NSString *)path {
-    NSString *result = [serversRessourcePath stringByAppendingFormat:@"/%@/%@", server.itemId, path];
-    return result;
-}
+- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath
+                       withServer:(TsmServer *)server
+                withRequestFilter:(RequestFilter *)requestFilter
+                withRequestIdentifier:(id)requestIdentifier
+                       usingBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
+    if (requestFilter) {
+        // check if we already have a "?"
+        NSString *querySymbol = @"?";
+        BOOL hasQuestionMark = (ressourcePath != nil
+                                && [ressourcePath rangeOfString:querySymbol].length > 0);
+        
+        if (hasQuestionMark) {
+            querySymbol = @"@";
+        }
 
-- (NSString *)ressourcePathForLibrary:(Library *)library withPath:(NSString *)path {
-    NSString *result = [[self ressourcePathForServer:library.server withPath:@"libraries"] stringByAppendingFormat:@"/%@/%@", library.libraryName, path];
-    return result;
-}
+       NSMutableDictionary *queryParams = [[NSMutableDictionary alloc] init];
+        
+        if (requestFilter.pageSize > 0) {
+            [queryParams setObject:[NSNumber numberWithInt:requestFilter.pageSize] forKey:@"pageSize"];
+        }
 
-- (void)loadObjectsAtResourcePath:(NSString *)ressourcePath withServer:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
+        if (requestFilter.pageIndex > 0) {
+            [queryParams setObject:[NSNumber numberWithInt:requestFilter.pageIndex] forKey:@"pageIndex"];
+        }
+
+        if (requestFilter.orderBy) {
+            [queryParams setObject:
+                                [NSString stringWithFormat:@"%@%@",
+                                 requestFilter.orderBy,
+                                 ((requestFilter.sortDirection == SortDirectionDescending) ? @" desc" : @"")
+                                 ] forKey:@"orderby"];
+        }
+        
+        if (requestFilter.filter.count > 0) {
+            NSString *filterParts = @"";
+            int counter = 0;
+            for (NSString *key in requestFilter.filter) {
+                filterParts = [filterParts stringByAppendingFormat:@"%@=%@", key, [requestFilter.filter objectForKey:key]];
+                if (counter < requestFilter.filter.count) {
+                    filterParts = [filterParts stringByAppendingString:@","];
+                }
+                counter++;
+            }
+           [queryParams setObject:filterParts forKey:@"filter"];
+        }
+        
+        ressourcePath = [NSString stringWithFormat:@"%@%@%@",
+                        ressourcePath,
+                        querySymbol,
+                        [queryParams stringWithURLEncodedEntries]];
+    }
+
 //    XLog(@"ressourcePath = %@", ressourcePath);
     
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
@@ -642,7 +875,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }];
 }
 
-- (void)postObject:(NSObject *)object withServer:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError *error))block {
+- (void)postObject:(NSObject *)object withServer:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
 
     [self.objectManager postObject:object usingBlock:^(RKObjectLoader *loader) {
         loader.targetObject = nil;
@@ -650,12 +883,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     }];
 }
 
-- (void)handleServiceCallWithLoader:(RKObjectLoader *)loader server:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSError * error))block {
+- (void)handleServiceCallWithLoader:(RKObjectLoader *)loader server:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
     
     self.currentChallenge = nil;
     NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[requestIdentifier hash]];
     
-    // we need to cancel requests, therfore we must be save them temporary
+    // we need to cancel requests, therefore we must be save them temporary
     if (![self.currentRequests objectForKey:newIdentifier]) {
         [self.currentRequests setObject:loader forKey:newIdentifier];
     }
@@ -790,18 +1023,18 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
                                             dictionaryWithObject:resultStatus.message
                                             forKey:NSLocalizedDescriptionKey]];
                 
-                block(nil, error);
+                block(nil, 0, error);
                 return;
             }
             
-            block([data mutableCopy], nil);
+            block([data mutableCopy], resultStatus.maxRecordCount, nil);
         }
     };
     
     loader.onDidFailLoadWithError = ^(NSError *error) {
         if (!isErrorHandled) {
 //            XLog(@"Error:%@", error);
-            block(nil, error);
+            block(nil, 0, error);
             isErrorHandled = YES;
         }
     };
@@ -811,7 +1044,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         if (!needsAuthentication) {
             if (!isErrorHandled) {
 //                XLog(@"Error:%@", error);
-                block(nil, error);
+                block(nil, 0, error);
                 isErrorHandled = YES;
             }
         }
@@ -957,8 +1190,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     for (int i = 0; i < 200; i++) {
         Drive *drive = [[Drive alloc] init];
         // list
-        [drive setLibraryName:[self stringWithString:@"A_Library Name" andCounter:10 * i]];
-        [drive setDriveName:[self stringWithString:@"B_Drive Name" andCounter:20 * i]];
+        [drive setLibraryName:[self stringWithString:@"A_Library Name" andCounter:i]];
+        [drive setDriveName:[self stringWithString:@"B_Drive Name" andCounter:i]];
         [drive setDeviceType:[self stringWithString:@"C_Device Typ" andCounter:30 * i]];
         [drive setElementId:[self stringWithString:@"D_Element Id" andCounter:40 * i]];
         [drive setAcsDriveId:[self stringWithString:@"E_Acs Drive Id" andCounter:50 * i]];

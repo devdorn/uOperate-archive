@@ -21,6 +21,7 @@
 + (BaseCell *)loadingCellforTableView:(UITableView *)tableView;
 + (BaseCell *)emptyCellforTableView:(UITableView *)tableView;
 + (BaseCell *)tableView:(UITableView *)tableView messageCellWithText:(NSString *)text;
++ (BaseCell *)loadMoreCellforTableView:(UITableView *)tableView;
 
 - (UITableViewCell *)handleMessageCell;
 - (void)setSelectedItem:(id)selectedItem;

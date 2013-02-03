@@ -34,16 +34,15 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         [HttpPost]
         public HttpResponseMessage GetCapabilitiesForOperationItem(string serverId, [FromBody]BaseOperationItems operationItems) {
-            //foreach (BaseOperationItem item in operationItems.List) {
-            //    Logging.Log.Info(string.Format("Request from '{0}' type '{1}' on server '{2}'", 
-            //        item.ItemId, item.OperationItemType.ToString("g"), serverId));
-            //}
-
             ApiResult result = null;
             using (var repo = new Repository()) {
+                var data = repo.GetCapabilitiesForOperationItems(serverId, operationItems);
                 result = new ApiResult {
                     Data = new {
-                        Capabilities = repo.GetCapabilitiesForOperationItems(serverId, operationItems)
+                        Capabilities = data
+                    },
+                    ResultStatus = new ResultStatus {
+                        MaxRecordCount = data.Count()
                     }
                 };
             }

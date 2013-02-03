@@ -18,4 +18,8 @@
 - (void)setUseDemoData:(BOOL)useDemoData;
 - (BOOL)useDemoData;
 
+- (void)setMaxRecordsPerPage:(NSUInteger)maxRecords;
+- (NSUInteger)maxRecordsPerPage;
+
+
 @end

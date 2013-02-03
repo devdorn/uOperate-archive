@@ -34,10 +34,8 @@ PATHS	LAST_UPDATE			        TIMESTAMP	0	0	FALSE	Last Update Date/Time
         public string Lun { get; set; }
         public int InitiatorId { get; set; }
         public string Directory { get; set; }
-        [JsonProperty("online")]
-        public bool IsOnline { get; set; }
-        [JsonProperty("autoDetect")]
-        public bool IsAutoDetect { get; set; }
+        public bool Online { get; set; }
+        public bool AutoDetect { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
     }

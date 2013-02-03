@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "ChallengeHandler.h"
 #import "OperationItem.h"
+#import "RequestFilter.h"
 
 @class TsmServer;
 @class TsmServers;
@@ -51,11 +52,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 - (void)loadCurrentProcessesForServer:(TsmServer *)server
                      andOperationItem:(OperationItem *)operationItem
                 withRequestIdentifier:(id)requestIdentifier
-                             andBlock:(void (^)(id data, NSError * error))block;
+                             andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block;
 - (void)loadCurrentProcessesForServer:(TsmServer *)server
                  andOperationItemType:(OperationItemType)operationItemType
                 withRequestIdentifier:(id)requestIdentifier
-                             andBlock:(void (^)(id data, NSError * error))block;
+                             andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block;
 
 - (void)cancelProcessForServer:(TsmServer *)server andProcessId:(NSString *)processId
          withRequestIdentifier:(id)requestIdentifier
@@ -68,32 +69,20 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 // global OperationItems loading
 - (void)loadOperationItemsForServer:(TsmServer *)server
                withOperationItemTyp:(OperationItemType)operationItemType
+                  withRequestFilter:(RequestFilter *)requestFilter
+              withRequestIdentifier:(id)requestIdentifier
+                           andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block;
+
+- (void)loadOperationItemsForServer:(TsmServer *)server
+               withOperationItemTyp:(OperationItemType)operationItemType
+          andOperationItemsToUpdate:(NSArray *)operationItems
               withRequestIdentifier:(id)requestIdentifier
                            andBlock:(void (^)(id data, NSError * error))block;
 
-// Libraries
-- (void)loadLibrariesForServer:(TsmServer *)server
-         withRequestIdentifier:(id)requestIdentifier
-                      andBlock:(void (^)(id data, NSError * error))block;
-
+// LibraryVolumes
 - (void)loadLibraryVolumesForLibrary:(Library *)library
                           withFilter:(NSDictionary *)filter
                    requestIdentifier:(id)requestIdentifier
-                            andBlock:(void (^)(id data, NSError * error))block;
-
-// Drives
-- (void)loadDrivesForServer:(TsmServer *)server
-      withRequestIdentifier:(id)requestIdentifier
-                   andBlock:(void (^)(id data, NSError * error))block;
-
-// Datamovers
-- (void)loadDatamoversForServer:(TsmServer *)server
-          withRequestIdentifier:(id)requestIdentifier
-                       andBlock:(void (^)(id data, NSError *error))block;
-
-// Paths
-- (void)loadPathsForServer:(TsmServer *)server
-     withRequestIdentifier:(id)requestIdentifier
-                  andBlock:(void (^)(id data, NSError *error))block;
+                            andBlock:(void (^)(id data, NSError *error))block;
 
 @end

@@ -59,7 +59,7 @@
     NSMutableArray *result = [NSMutableArray array];
     
     // ignore baseDisciptor in current sort request
-    if (key != @"moverName") {
+    if (![key isEqual: @"moverName"]) {
         [result addObject:currentDescriptor];
     }
     

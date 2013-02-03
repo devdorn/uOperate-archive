@@ -127,7 +127,7 @@ namespace uOperate.TSMServer.Api.Data {
                     DriveSerial = "DriveSerial",
                     DriveState = "DriveState",
                     ElementId = "ElementId",
-                    IsOnline = (i % 2 == 0),
+                    Online = (i % 2 == 0),
                     LastUpdate = DateTime.Now,
                     LastUpdateBy = "LastUpdateBy",
                     LibraryName = "LibraryName " + i,
@@ -249,20 +249,49 @@ namespace uOperate.TSMServer.Api.Data {
             var data = new List<Capability>();
 
             foreach (BaseOperationItem item in operationItems.List) {
-
+                int count = 0;
                 if (item.OperationItemType == OperationItemType.Library) {
-                    for (int i = 10100; i < 10106; ) {
-                        data.Add(new Capability(10100 + ++i));
+                    for (int i = 10100; i < 10106; i++) {
+                        data.Add(new Capability(10100 + ++count));
                     }
                 }
 
                 if (item.OperationItemType == OperationItemType.Drive) {
-                    for (int i = 10200; i < 10204; ) {
-                        data.Add(new Capability(10200 + ++i));
+
+                    for (int i = 10200; i < 10204; i++) {
+                        data.Add(new Capability(10200 + ++count));
                     }
                 }
             }
             return data;
+        }
+
+
+        public static IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, 
+            BaseOperationItems operationItems, OperationItemType operationItemType) {
+
+            IEnumerable<BaseOperationItem> data = null;
+            List<BaseOperationItem> result = new List<BaseOperationItem>();
+
+            if (operationItemType == OperationItemType.Drive) {
+                data = DemoData.GetDrivesForTsmServer(serverId);
+            }
+
+            if (operationItemType == OperationItemType.Library) {
+                data = DemoData.GetLibrariesForTsmServer(serverId);
+            }
+
+            foreach (BaseOperationItem item in operationItems.List) {
+                BaseOperationItem found = data.Where(o => o.ItemId == item.ItemId).FirstOrDefault();
+                if (found != null) {
+                    found.HasRunningProcesses = true;
+                    result.Add(found);
+                }
+            }
+
+            // .. tbd!
+
+            return result;
         }
     }
 }

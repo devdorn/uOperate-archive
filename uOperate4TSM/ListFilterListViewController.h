@@ -28,15 +28,15 @@ typedef enum {
 }
 
 @property (nonatomic) ListFilterPresentationMode listFilterPresentationMode;
-@property (nonatomic, strong) NSMutableArray *listFilterProperties;
+@property (nonatomic, strong) NSArray *listFilterProperties;
 @property (nonatomic, strong) ListFilterProperty *currentListFilterProperty;
 @property (nonatomic, strong)  UIBarButtonItem *cancelButton;
 @property (nonatomic, strong)  UIBarButtonItem *doneButton;
 @property (nonatomic, weak) id <ListFilterListViewControllerDelegate> delegate;
 
 
-- (id)initWithListFilterProperties:(NSMutableArray *)listFilterProperties andStyle:(UITableViewStyle)style;
-- (id)initWithListFilterProperties:(NSMutableArray *)listFilterProperties;
+- (id)initWithListFilterProperties:(NSArray *)listFilterProperties andStyle:(UITableViewStyle)style;
+- (id)initWithListFilterProperties:(NSArray *)listFilterProperties;
 - (id)initWithListFilterProperty:(ListFilterProperty *)listFilterProperty andStyle:(UITableViewStyle)style;
 - (id)initWithListFilterProperty:(ListFilterProperty *)listFilterProperty;
 

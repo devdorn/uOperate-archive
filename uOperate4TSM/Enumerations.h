@@ -13,7 +13,6 @@ typedef enum OperationItemType {
 	OperationItemTypeArCopyGroup,
 	OperationItemTypeAssociation,
 	OperationItemTypeBackupRestoreNode,
-	OperationItemTypeConnectedComputer,
 	OperationItemTypeClientNode,
 	OperationItemTypeClientOptionSet,
 	OperationItemTypeClientSchedule,

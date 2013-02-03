@@ -27,14 +27,21 @@
 
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
+#define kLastFilterKey @"LastFilterKey"
+#define kLastKeyLabelValueKey @"LastKeyLabelValueKey"
+#define kLastSortDirection @"LastSortDirection"
+
 @interface BaseOperationItemListViewController () {
     UITableViewStyle _style;
     UIView *_headerView;
     UILabel *_lastRefreshLabel;
     UIActionSheet *_actionSheet;
     BOOL _userRefresh;
+    BOOL _reloadCurrentRecordCount;
     BOOL _shouldClosePopoverOnInterfaceRotation;
     BOOL _isInit;
+    BOOL _isLoadMore;
+    NSMutableArray *_unfilteredData;
 }
 @end
 
@@ -44,21 +51,23 @@
     self = [super init];
     if (self) {
         _style = style;
-        
         self.selectedItems = [NSMutableArray array];
-        
-        [self setSortView:[[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 44.0)]];
-        [[self sortView] setDelegate:self];
-        [[self view] addSubview:[self sortView]];
-        
-        [self initNavigationBar];
-        [self initToolBar];
     }
     return self;
 }
 
 - (id)init {
     return [self initWithStyle:UITableViewStylePlain];
+}
+
+- (void)initSortView {
+    [self restoreSavedSort];
+    
+    self.sortView = [[SortView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, 44.0)];
+    self.sortView.delegate = self;
+    self.sortView.currenItemIndex = self.currenSortItemIndex;
+    self.sortView.currentSortDirection = self.currentSortDirection;
+    [[self view] addSubview:[self sortView]];
 }
 
 - (void)initNavigationBar {
@@ -83,11 +92,29 @@
                        action:@selector(toggleSortBar:)];
     self.sortButton.accessibilityLabel = @"Sort";
     
-    [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:
-                                                   [self refreshButton], 
-                                                   [self sortButton], 
-                                                   [self actionLogButton], nil] 
-                                         animated:YES];
+    
+    self.filterButton = [[UIBarButtonItem alloc]
+                       initWithTitle:@"Filter"
+                       style:UIBarButtonItemStylePlain
+                       target:self
+                       action:@selector(showFilterDialog:)];
+    self.filterButton.accessibilityLabel = @"Filter";
+    
+    NSMutableArray *navButtons = [[NSMutableArray alloc] init];
+    [navButtons addObject:self.refreshButton];
+    [navButtons addObject:self.sortButton];
+    
+    if (self.filterItems.count) {
+        [navButtons addObject:self.filterButton];
+        if (self.requestFilter.filter.count) {
+            // TODO: set korrekt image for "filtered" state
+            self.filterButton.title = @"Filtered!";
+        }
+    }
+    
+    [navButtons addObject:self.actionLogButton];
+    
+    [[self navigationItem] setRightBarButtonItems:navButtons animated:YES];
 }
 
 - (void)initToolBar {
@@ -98,7 +125,7 @@
     
     [self enableActionButton:NO];
     
-    [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, 200, 20)]];
+    [self setToolbarView:[[UIView alloc] initWithFrame:CGRectMake(0, 10, self.tableView.frame.size.width, 20)]];
     [[self toolbarView] setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
     [[self toolbarView] setBackgroundColor:[UIColor clearColor]];
     
@@ -109,12 +136,11 @@
     [[self toolbarViewLabel] setFont:[[UTThemeManager sharedTheme]toolBarFont]];
     [[self toolbarViewLabel] setAutoresizingMask:UIViewAutoresizingFlexibleWidth];
     
-    // Different colors for different colored toolbars (iPad / iPhone)
     [[self toolbarViewLabel] setTextColor: [[UTThemeManager sharedTheme]toolBarTextColor]];
     [[self toolbarView] addSubview:[self toolbarViewLabel]];
     
     UIBarButtonItem *spacer = [[UIBarButtonItem alloc] 
-                                initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace 
+                                initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace
                                 target:nil 
                                 action:nil];
     
@@ -169,11 +195,24 @@
     _lastRefreshLabel.accessibilityValue = self.formattedLastRefreshDate;
 }
 
+- (BOOL)shouldReloadFilteredDataFromServer {
+    return (self.hasMoreDataOnServer || self.currentPageIndex > 0);
+}
+
+- (BOOL)hasMoreDataOnServer {
+    return (self.maxRecordCount > self.sourceItems.count);
+}
+
+- (NSUInteger)nextPageIndex {
+    return (self.hasMoreDataOnServer) ? self.currentPageIndex +1 : self.currentPageIndex;
+}
+
 - (void)enableAllButtons:(BOOL)enable {
     [self enableActionButton:enable];
     [self enableActionLogButton:enable];
     [self enableRefreshButton:enable];
     [self enableSortButton:enable];
+    [self enableFilterButton:enable];
 }
 
 - (void)enableActionButton:(BOOL)enable {
@@ -201,15 +240,33 @@
                                                                                     : UIControlStateDisabled)];
 }
 
+- (void)enableFilterButton:(BOOL)enable {
+    [[self filterButton] setEnabled:enable];
+    // TODO: Image etc!
+}
+
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass] withRequestIdentifier:self
-                                                      andBlock:^(id data, NSError *error) {
+    RequestFilter *filter = [self.requestFilter copy];
+    
+    // make sure we load all data, if User hits refresh, sorts or filters  after paging
+    if (_reloadCurrentRecordCount) {
+        filter.pageIndex = 0;
+        filter.pageSize = (self.requestFilter.pageIndex +1) * self.requestFilter.pageSize;
+    }
+    
+    [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                          withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass]
+                                             withRequestFilter:filter
+                                         withRequestIdentifier:self
+                                                      andBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
       if (!error) {
           if (block) {
+              self.maxRecordCount = maxRecordCount;
               block(data);
           }
       } else {
           [SVProgressHUD dismiss];
+          self.maxRecordCount = 0;
           UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
               if (block) {
                   block(data);
@@ -229,14 +286,30 @@
         return;
     }
      self.loading = YES;
+    _userRefresh = [sender isEqual:self.refreshButton];
+
+    if (_userRefresh) {
+        _reloadCurrentRecordCount = _userRefresh;
+    }
+    
     [SVProgressHUD show];
     [self fetchOperationItemsWithBlock:^(id data) {
+        _reloadCurrentRecordCount = NO;
         self.loading = NO;
-        [self setSourceItems:data];
-        _userRefresh = [sender isEqual:self.refreshButton];
+        if (_isLoadMore) {
+            // add"
+           self.sourceItems = [[self.sourceItems arrayByAddingObjectsFromArray:data] mutableCopy];
+            _isLoadMore = NO;
+        } else {
+            self.sourceItems = data;
+        }
         
         if (self.sourceItems.count == 0) {
             [self enableAllButtons:NO];
+            // special handling, because we need to have the possibility to "unfilter"
+            if (self.maxRecordCount > 0 || _unfilteredData.count) {
+                [self enableFilterButton:YES];
+            }
         } else {
             [self enableAllButtons:YES];
             
@@ -245,8 +318,8 @@
                 [self.selectedItems removeAllObjects];
             }
             
-            //trigger sort!
-            if ([self sortView]) {
+            // trigger sort "clientside" if no server sort is nessesary
+            if ([self sortView] && !self.shouldReloadFilteredDataFromServer) {
                 [[self sortView] triggerSortWithCurrentValues];
             }
             
@@ -269,6 +342,28 @@
    [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
 }
 
+- (void)refreshSelectedData {
+    [[OperationsStore sharedStore]loadOperationItemsForServer:self.currentServer withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass] andOperationItemsToUpdate:self.selectedItems withRequestIdentifier:self andBlock:^(id data, NSError *error) {
+        
+        if (!error) {
+            // find items in current source
+            for (OperationItem *newItem in data) {
+                NSUInteger idx = [self.sourceItems indexOfObject:newItem];
+                if (idx != NSNotFound) {
+                    // replace them
+                    [self.sourceItems replaceObjectAtIndex:idx withObject:newItem];
+                }
+            }
+            
+            [self.tableView reloadData];
+            
+        } else {
+            UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+            [alert show];
+        }
+    }];
+}
+
 - (UITableViewCell *)handleMessageCell {
     if (self.hasNoResults) {
         if (self.isLoading) {
@@ -278,6 +373,26 @@
         }
     }
     return nil;
+}
+
+- (UITableViewCell *)handleLoadMoreCellWithIndexPath:(NSIndexPath *)indexPath {
+    if (self.hasMoreDataOnServer
+        && self.sourceItems.count == indexPath.row) {
+        return [BaseUITableViewController loadMoreCellforTableView:self.tableView];
+    }
+    return nil;
+}
+
+- (BOOL)handleLoadMoreActionWithIndexPath:(NSIndexPath *)indexPath {
+    BOOL result = NO;
+    if (self.hasMoreDataOnServer
+        && self.sourceItems.count == indexPath.row) {
+        self.currentPageIndex += 1;
+        _isLoadMore = YES;
+        [self refreshData];
+        result = YES;
+    }
+    return result;
 }
 
 - (void)showActionLog:(id)sender event:(UIEvent*)event {
@@ -301,20 +416,6 @@
     }
 }
 
-- (void)toggleSortBar:(id)sender {
-    if (!_sortView) {
-        return;
-    }
-
-    [self hidePopover];
-
-    if (_sortView.isHidden) {
-        [_sortView setHidden:NO animated:YES];
-    } else {
-        [_sortView setHidden:YES animated:YES];
-    }
-}
-
 - (void)hidePopover {
     if (self.infoPopover && self.infoPopover.isPopoverVisible) {
         [self.infoPopover dismissPopoverAnimated: YES];
@@ -323,11 +424,27 @@
 }
 
 - (void)updateStatusBarItemStatistic {
-    if (self.tableView.allowsSelection) {
-        [self setToolbarMessage:[NSString stringWithFormat:@"%d/%d", [[self sourceItems] count], [[self selectedItems] count]]];
+    NSString *message;
+    
+    NSString *itemCountString;
+    
+    if (self.hasMoreDataOnServer) {
+        itemCountString = [NSString stringWithFormat:@"%d (%d)", self.sourceItems.count, self.maxRecordCount];
     } else {
-        [self setToolbarMessage:[NSString stringWithFormat:@"%d", [[self sourceItems] count]]];
+        itemCountString = [NSString stringWithFormat:@"%d", self.sourceItems.count];
     }
+    
+    if (self.tableView.allowsSelection) {
+        message = [NSString stringWithFormat:@"%@/%d", itemCountString, self.selectedItems.count];
+    } else {
+        message = itemCountString;
+    }
+    
+    if (self.filterSummary) {
+        message = [message stringByAppendingFormat:@" Filter: %@", [self filterSummary]];
+    }
+    
+    [self setToolbarMessage:message];
 }
 
 - (void)setToolbarMessage:(NSString *)message {
@@ -365,10 +482,12 @@
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:OperationItemCell.cellIdentifier];
+    
+    [self initNavigationBar];
+    [self initToolBar];
 }
 
 - (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender  {
-    
     UINavigationController *navController = [[UINavigationController alloc]initWithRootViewController:viewController];
     
     if (Common.isIPad) {
@@ -504,9 +623,8 @@
         return;
     }
     
-    // attention: we open one level deeper. no popup!
+    // attention: we open one level deeper. no popup! THIS IS ALMOST DEPRICATED! Bad Design, so we don't use it for now....
     if (self.currentOperationItemAction.subOperationItemsController) {
-        // TODO:!
         if (Common.isIPad) {
             [self hidePopover];
         }
@@ -660,19 +778,23 @@
         [[OperationsStore sharedStore] executeCommand:command forServer:self.currentServer withRequestIdentifier:self andBlock:^(NSError *error) {
             [SVProgressHUD dismiss];
             
-            if (error) {
+            if (!error) {
+                if ([[self selectedItems] count] > 0) {
+                    // Reload all data! -> dpn't know if this could make sence....
+                    //[self refreshData];
+                    
+                    // reload only selected items!
+                    [self refreshSelectedData];
+                }
+                if (block) {
+                    block(nil);
+                }
+            } else {
                 if (block) {
                     block(error);
                 } else {
                     UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
                     [alert show];
-                }
-            } else {
-                if ([[self selectedItems] count] > 0) {
-                    [self refreshData];
-                }
-                if (block) {
-                    block(nil);
                 }
             }
         }];
@@ -686,9 +808,162 @@
 - (OperationItem *)operationItemForIndex:(NSUInteger)index {
     return ([self sourceItems]) ? [[self sourceItems] objectAtIndex:index] : nil;    
 }
-    
 
-#pragma mark - SortViewDelegate
+- (RequestFilter *)requestFilter {
+    if (!_requestFilter) {
+        _requestFilter = [[RequestFilter alloc]init];
+    }
+    
+    _requestFilter.pageIndex = self.currentPageIndex;
+    _requestFilter.pageSize = [[SettingsManager sharedManager] maxRecordsPerPage];
+    _requestFilter.filter = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterItems];
+    KeyLabelValue *sortItem = [self.sortItems objectAtIndex:self.currenSortItemIndex];
+    _requestFilter.orderBy = sortItem.key;
+    _requestFilter.sortDirection = self.currentSortDirection;
+    return _requestFilter;
+}
+
+#pragma mark - Filter
+- (NSArray *)filterItems {
+    if (!_filterItems) {
+        _filterItems = [self.sourceItemClass entityFilterProperties];
+        
+        if (_filterItems) {
+            [self refreshListFilterPropertyValuesFromUserDefault];
+        }
+    }
+    return _filterItems;
+}
+
+- (NSString *)keyPrefixForSavedFilterParameters {
+    return NSStringFromClass(self.sourceItemClass);
+}
+
+- (NSString *)filterSummary {
+    NSString *filterSummary;
+    NSMutableArray *helperArray = [[NSMutableArray alloc] init];
+    for (ListFilterProperty *listFilterProperty in self.filterItems) {
+        if (listFilterProperty.filterValue) {
+            [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, listFilterProperty.filterValue]];
+        }
+    }
+    if ([helperArray count]) {
+        filterSummary = [helperArray componentsJoinedByString:@", "];
+    }
+    
+    return filterSummary;
+}
+
+- (void)saveListFilterPropertiesAsUserDefault {
+    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self.filterItems];
+    [[SettingsStoreUserDefaults sharedStore]
+     setObject:myEncodedObject forKey:[self.keyPrefixForSavedFilterParameters stringByAppendingString:kLastFilterKey]];
+}
+
+- (void)refreshListFilterPropertyValuesFromUserDefault {
+    NSMutableArray *savedFilter = [[NSMutableArray alloc] init];
+    
+    NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
+                               objectForKey:[self.keyPrefixForSavedFilterParameters stringByAppendingString:kLastFilterKey]];
+    
+    if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
+        id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
+        if ([unarchived isKindOfClass:[NSMutableArray class]]) {
+            savedFilter = (NSMutableArray *) unarchived;
+        }
+    }
+    
+    for (ListFilterProperty *savedFilterProperty in savedFilter) {
+        NSUInteger foundIdx = [self.filterItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            if ([savedFilterProperty  isEqual:obj]) {
+                *stop = YES;
+                return YES;
+            }
+            return NO;
+        }];
+        
+        if (foundIdx != NSNotFound) {
+            ListFilterProperty *filterProperty = [self.filterItems objectAtIndex:foundIdx];
+            if (!filterProperty.filterValue) {
+                filterProperty.filterValue = savedFilterProperty.filterValue;
+            }
+        }
+    }
+}
+
+- (void)showFilterDialog:(id)sender {
+    ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:self.filterItems andStyle:UITableViewStyleGrouped];
+    filterController.delegate = self;
+    
+    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:filterController];
+    
+    [navController setModalPresentationStyle:UIModalPresentationFormSheet];
+    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+    
+    [self presentViewController:navController animated:YES completion:NULL];
+
+}
+
+- (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
+                       doneFiltering:(BOOL)done {
+    if (done) {
+        // save filter
+        [self saveListFilterPropertiesAsUserDefault];
+        // deselect all
+        [self deselectAll:nil];
+        
+        // decide if we have to sort on the server!
+        if (self.shouldReloadFilteredDataFromServer) {
+            _reloadCurrentRecordCount = YES;
+            [self refreshData];
+        } else {
+            // first save data
+            if (!_unfilteredData) {
+                _unfilteredData = [NSMutableArray arrayWithArray:self.sourceItems];
+            }
+            self.sourceItems =  [[Common filterArray:_unfilteredData usingRequestFilter:self.requestFilter] mutableCopy];
+            [[self tableView] reloadData];
+            [self updateStatusBarItemStatistic];
+        }
+    }
+    
+    // TODO: set korrekt filter image for state "filtered"
+    if (self.requestFilter.filter.count) {
+        self.filterButton.title = @"Filtered!";
+    } else {
+        self.filterButton.title = @"Filter";
+    }
+    
+    
+    [self dismissViewControllerAnimated:YES completion:NULL];
+}
+
+#pragma mark - Sort
+- (void)toggleSortBar:(id)sender {
+    if (!_sortView) {
+        return;
+    }
+    
+    [self hidePopover];
+    
+    if (_sortView.isHidden) {
+        [_sortView setHidden:NO animated:YES];
+    } else {
+        [_sortView setHidden:YES animated:YES];
+    }
+}
+
+- (NSArray *)sortItems {
+    if (!_sortItems) {
+        _sortItems = [self.sourceItemClass entitySortColumnTitles];
+    }
+    return _sortItems;
+}
+
+- (NSArray *)sortItemsForSortView:(SortView *)sortView {
+    return self.sortItems;
+}
+
 - (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
     // scrolls back to the top only, when not refreshed!
     if (!_userRefresh) {
@@ -697,16 +972,27 @@
         }
     }
     _userRefresh = NO;
+    
     KeyLabelValue *item = [self.sortItems objectAtIndex:index];
     if (item) {
-        [[self sourceItems] sortUsingDescriptors:[self.sourceItemClass sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
-        [[self tableView] reloadData];
+        self.currentSortDirection = sortDirection;
+        self.currenSortItemIndex = index;
+
+        // save sort
+        [self saveSortWithIndex:index];
+
+        // decide if we have to sort on the server!
+        if (self.shouldReloadFilteredDataFromServer) {
+            _reloadCurrentRecordCount = YES;
+            [self refreshData];
+        } else {
+            [[self sourceItems] sortUsingDescriptors:[self.sourceItemClass sortDescriptorsForKey:item.key sortDirection:sortDirection]];
+            [[self tableView] reloadData];
+        }
     }
 }
 
-
 - (NSString *)keyPrefixForSavedSortParameters {
-//    XLog(@"%@", NSStringFromClass(self.sourceItemClass));
     return NSStringFromClass(self.sourceItemClass);
 }
 
@@ -730,6 +1016,41 @@
     self.sortButton.image = [[UTThemeManager sharedTheme]sortBarButtonImageForState:UIControlStateSelected];
 }
 
+- (void)saveSortWithIndex:(NSUInteger)itemIndex {
+    KeyLabelValue *sortItem = [self.sortItems objectAtIndex:itemIndex];
+    
+    [[SettingsStoreUserDefaults sharedStore] setObject:sortItem.key forKey:[self.keyPrefixForSavedSortParameters stringByAppendingString:kLastKeyLabelValueKey]];
+    
+    [[SettingsStoreUserDefaults sharedStore] setInteger:_currentSortDirection forKey:[self.keyPrefixForSavedSortParameters stringByAppendingString:kLastSortDirection]];
+    
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
+}
+
+- (void)restoreSavedSort {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSString *lastKeyLabelValueKey = [defaults objectForKey:[self.keyPrefixForSavedSortParameters stringByAppendingString:kLastKeyLabelValueKey]];
+    
+    if (lastKeyLabelValueKey) {
+        self.currenSortItemIndex = [self.sortItems indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            if ([obj class] == [KeyLabelValue class]) {
+                if ([[(KeyLabelValue *)obj key] isEqual:lastKeyLabelValueKey]) {
+                    *stop = YES;
+                    return YES;
+                }
+            }
+            return NO;
+        }];
+        
+        if (self.currenSortItemIndex > self.sortItems.count -1) {
+            self.currenSortItemIndex = 0;
+        }
+    }
+    
+    id lastSortDirection = [defaults objectForKey:[self.keyPrefixForSavedSortParameters stringByAppendingString:kLastSortDirection]];
+    if (lastSortDirection) {
+        self.currentSortDirection =  [lastSortDirection intValue];
+    }
+}
 
 #pragma mark - ActionPropertiesViewControllerDelegate
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
@@ -834,6 +1155,17 @@
     [self setSelectedItem:[self.sourceItems objectAtIndex:indexPath.row]];
 }
 
+- (void)deselectAll:(id)sender {
+    [self.selectedItems removeAllObjects];
+    [self.tableView reloadData];
+}
+
+- (void)selectAll:(id)sender {
+    [self.selectedItems removeAllObjects];
+    [self.selectedItems addObjectsFromArray:self.sourceItems];
+    [self.tableView reloadData];
+}
+
 #pragma mark - TableViewDelegate
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -847,6 +1179,10 @@
     } else {
         self.noResults = NO;
         self.tableView.allowsSelection = YES;
+        if (self.hasMoreDataOnServer) {
+            // we need on more row for "loadMore cell"
+            count += 1;
+        }
     }
     return count;
 }
@@ -874,7 +1210,7 @@
 
 - (NSError *)errorForWrongDataSourceKey:(NSString *)dataSourceKey {
     return [NSError errorWithDomain:ERROR_DOMAIN code:-1
-                           userInfo:[NSDictionary                                                                            dictionaryWithObject:[NSString stringWithFormat:@"Worng dataSourceKey=%@", dataSourceKey]forKey:NSLocalizedDescriptionKey]];
+                           userInfo:[NSDictionary                                                                            dictionaryWithObject:[NSString stringWithFormat:@"Wrong dataSourceKey=%@", dataSourceKey]forKey:NSLocalizedDescriptionKey]];
 }
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {

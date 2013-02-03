@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "BaseUOperateModel.h"
 #import "TsmServer.h"
+#import "ListFilterProperty.h"
 
 @interface OperationItem : BaseUOperateModel
 
@@ -22,6 +23,7 @@
 
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
 + (NSArray *)entitySortColumnTitles;
++ (NSArray *)entityFilterProperties;
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version;
 + (OperationItemType)operationItemTypeForClass;
 

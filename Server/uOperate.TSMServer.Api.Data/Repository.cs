@@ -2,7 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using System.Text;
+using System.Linq.Dynamic;
 using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Data {
@@ -97,8 +98,12 @@ namespace uOperate.TSMServer.Api.Data {
         #endregion
 
         #region Libraries
-        public IEnumerable<Library> GetLibrariesForTsmServer(string serverId) {
-            return DemoData.GetLibrariesForTsmServer(serverId);
+        public RepositoryResult<Library> GetLibrariesForTsmServer(string serverId, DataFilter filter) {
+            var data = DemoData.GetLibrariesForTsmServer(serverId);
+            return new RepositoryResult<Library> {
+                Data = DataFilter.FilterData(data.AsQueryable(), filter).Cast<Library>().ToList(),
+                MaxRecordCount = data.Count()
+            };
         }
 
         public Library GetLibraryById(string serverId, string id) {
@@ -132,8 +137,12 @@ namespace uOperate.TSMServer.Api.Data {
         #endregion
 
         #region Drives
-        public IEnumerable<Drive> GetDrivesForTsmServer(string serverId) {
-            return DemoData.GetDrivesForTsmServer(serverId);
+        public RepositoryResult<Drive> GetDrivesForTsmServer(string serverId, DataFilter filter) {
+            var data = DemoData.GetDrivesForTsmServer(serverId);
+            return new RepositoryResult<Drive> {
+                Data = DataFilter.FilterData(data.AsQueryable(), filter).Cast<Drive>().ToList(),
+                MaxRecordCount = data.Count()
+            };
         }
 
         public Drive GetDriveById(string serverId, string id) {
@@ -142,6 +151,10 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         #endregion
+
+        public IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, BaseOperationItems operationItems, OperationItemType operationItemType) {
+            return DemoData.GetUpdatesForOperationItems(serverId, operationItems, operationItemType);
+        }
 
         public void Dispose() { }
 

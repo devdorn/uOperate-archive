@@ -21,8 +21,7 @@
     if (self) {
         self.sourceItemClass = [Path class];
         self.title = [Common localizedString:@"Paths" withLocalisationPrefix:@"PathListViewController"];
-        self.sortItems = [self.sourceItemClass entitySortColumnTitles];
-        [[self sortView] setSortItems:self.sortItems];
+        [self initSortView];
     }
     return self;
 }
@@ -47,13 +46,15 @@
     return result;
 }
 
-
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
                                           withBlock:(void (^)(id data, NSError * error))block {
     
     if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyLibraryList]) {
         [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
-                                              withOperationItemTyp:OperationItemTypeLibrary withRequestIdentifier:self                                                                  andBlock:^(id data, NSError *error)
+                                              withOperationItemTyp:OperationItemTypeLibrary
+                                                 withRequestFilter:self.requestFilter
+                                             withRequestIdentifier:self
+                                                          andBlock:^(id data, NSUInteger recordCount,  NSError *error)
          {
              block(data, error);
          }];
@@ -71,6 +72,11 @@
         return messageCell;
     }
     
+    UITableViewCell *loadMoreCell = [self handleLoadMoreCellWithIndexPath:indexPath];
+    if (loadMoreCell) {
+        return loadMoreCell;
+    }
+
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     
     [cell setDelegate:self];
@@ -104,6 +110,10 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
+        return;
+    }
+
     Path *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
     
     [self selectTableViewCellForCurrentItem:selectedItem

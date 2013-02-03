@@ -24,10 +24,30 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         public HttpResponseMessage GetLibrariesForServer(string serverId) {
             ApiResult result = null;
+
+            DataFilter dataFilter = new DataFilter(Request.GetQueryNameValuePairs());
+
+            using (var repo = new Repository()) {
+                RepositoryResult<Library> reproResult = repo.GetLibrariesForTsmServer(serverId, dataFilter);
+                result = new ApiResult {
+                    Data = new {
+                        Libraries = reproResult.Data
+                    },
+                    ResultStatus = new ResultStatus {
+                        MaxRecordCount = reproResult.MaxRecordCount
+                    }
+                };
+            }
+            return Request.CreateResponse(HttpStatusCode.OK, result);
+        }
+
+        [HttpPost]
+        public HttpResponseMessage GetUpdateForOperationItems(string serverId, [FromBody]BaseOperationItems operationItems) {
+            ApiResult result = null;
             using (var repo = new Repository()) {
                 result = new ApiResult {
                     Data = new {
-                        Libraries = repo.GetLibrariesForTsmServer(serverId)
+                        Libraries = repo.GetUpdatesForOperationItems(serverId, operationItems, OperationItemType.Library)
                     }
                 };
             }

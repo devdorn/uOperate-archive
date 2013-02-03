@@ -31,6 +31,8 @@
 		0112B52815DD5927004EDFB1 /* MobileCoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52215DD5927004EDFB1 /* MobileCoreServices.framework */; };
 		0112B52915DD5927004EDFB1 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52315DD5927004EDFB1 /* Security.framework */; };
 		0112B52A15DD5927004EDFB1 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0112B52415DD5927004EDFB1 /* SystemConfiguration.framework */; };
+		0115016F16BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 0115016E16BBD85200EFC9F9 /* OperationItemRefreshPostRequest.m */; };
+		0115017016BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 0115016E16BBD85200EFC9F9 /* OperationItemRefreshPostRequest.m */; };
 		01157E641575072E00253664 /* MessagesPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E631575072E00253664 /* MessagesPanelViewController.m */; };
 		01157E671575078900253664 /* StatusPanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E661575078900253664 /* StatusPanelViewController.m */; };
 		01157E6F15751BB300253664 /* OperationItemDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01157E6E15751BB300253664 /* OperationItemDetailViewController.m */; };
@@ -115,6 +117,8 @@
 		013CCA701628627F00418885 /* deselectall_btn@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013CCA6C1628627E00418885 /* deselectall_btn@2x.png */; };
 		013CCA711628627F00418885 /* deselectall_btn_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013CCA6D1628627E00418885 /* deselectall_btn_highlighted@2x.png */; };
 		013CCA74162C190500418885 /* DefaultButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 013CCA73162C190200418885 /* DefaultButton.m */; };
+		014D83B516B8109B0095236C /* RequestFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = 014D83B416B8109A0095236C /* RequestFilter.m */; };
+		014D83B616B8109B0095236C /* RequestFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = 014D83B416B8109A0095236C /* RequestFilter.m */; };
 		0150CD0D16089FDA0039F7CD /* popover_arrow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0150CD0C16089FDA0039F7CD /* popover_arrow@2x.png */; };
 		0150CD251609AE9A0039F7CD /* server_menu_bg@2x~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 0150CD231609AE9A0039F7CD /* server_menu_bg@2x~ipad.png */; };
 		0150CD261609AE9A0039F7CD /* server_menu_bg@2x~iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 0150CD241609AE9A0039F7CD /* server_menu_bg@2x~iphone.png */; };
@@ -832,6 +836,8 @@
 		0112B52215DD5927004EDFB1 /* MobileCoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MobileCoreServices.framework; path = System/Library/Frameworks/MobileCoreServices.framework; sourceTree = SDKROOT; };
 		0112B52315DD5927004EDFB1 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
 		0112B52415DD5927004EDFB1 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
+		0115016D16BBD85100EFC9F9 /* OperationItemRefreshPostRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemRefreshPostRequest.h; sourceTree = "<group>"; };
+		0115016E16BBD85200EFC9F9 /* OperationItemRefreshPostRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemRefreshPostRequest.m; sourceTree = "<group>"; };
 		01157E621575072E00253664 /* MessagesPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MessagesPanelViewController.h; sourceTree = "<group>"; };
 		01157E631575072E00253664 /* MessagesPanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MessagesPanelViewController.m; sourceTree = "<group>"; };
 		01157E651575078900253664 /* StatusPanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StatusPanelViewController.h; sourceTree = "<group>"; };
@@ -943,6 +949,8 @@
 		013CCA6D1628627E00418885 /* deselectall_btn_highlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "deselectall_btn_highlighted@2x.png"; sourceTree = "<group>"; };
 		013CCA73162C190200418885 /* DefaultButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DefaultButton.m; sourceTree = "<group>"; };
 		013CCA75162C1AC500418885 /* DefaultButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DefaultButton.h; sourceTree = "<group>"; };
+		014D83B316B810990095236C /* RequestFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RequestFilter.h; sourceTree = "<group>"; };
+		014D83B416B8109A0095236C /* RequestFilter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RequestFilter.m; sourceTree = "<group>"; };
 		0150CD0C16089FDA0039F7CD /* popover_arrow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "popover_arrow@2x.png"; sourceTree = "<group>"; };
 		0150CD231609AE9A0039F7CD /* server_menu_bg@2x~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "server_menu_bg@2x~ipad.png"; sourceTree = "<group>"; };
 		0150CD241609AE9A0039F7CD /* server_menu_bg@2x~iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "server_menu_bg@2x~iphone.png"; sourceTree = "<group>"; };
@@ -1789,15 +1797,15 @@
 		01A27797159A132300A3E0F6 /* OperationItemViewController */ = {
 			isa = PBXGroup;
 			children = (
-				0136C83D156A682D0085118A /* DriveListViewController.h */,
+				01BF8C6215D27C61003527BC /* CustomActionPopUpController.h */,
 				0136C83E156A682D0085118A /* DriveListViewController.m */,
+				0136C83D156A682D0085118A /* DriveListViewController.h */,
 				01B056FE158E1FD400837375 /* LibraryListViewController.h */,
 				01B056FF158E1FD400837375 /* LibraryListViewController.m */,
 				01E7127715BAC0B400CFF9F0 /* LibraryVolumeListViewController.h */,
 				01E7127815BAC0B500CFF9F0 /* LibraryVolumeListViewController.m */,
 				0136C892156CF0E80085118A /* BaseOperationItemListViewController.h */,
 				0136C893156CF0E80085118A /* BaseOperationItemListViewController.m */,
-				01BF8C6215D27C61003527BC /* CustomActionPopUpController.h */,
 				01A5896F169AE56E00356A5A /* DatamoverListViewController.h */,
 				01A58970169AE56E00356A5A /* DatamoverListViewController.m */,
 				01A58979169B09FC00356A5A /* PathListViewController.h */,
@@ -2080,8 +2088,12 @@
 				01A27795159A0C4400A3E0F6 /* User.m */,
 				01687AEC15E7CC6C004DFBFC /* Session.h */,
 				01687AED15E7CC6C004DFBFC /* Session.m */,
+				0115016D16BBD85100EFC9F9 /* OperationItemRefreshPostRequest.h */,
+				0115016E16BBD85200EFC9F9 /* OperationItemRefreshPostRequest.m */,
 				01A86A5F165A2EDB003F8412 /* RequestResultStatus.h */,
 				01F3E2B21653E52D005BE3F0 /* RequestResultStatus.m */,
+				014D83B316B810990095236C /* RequestFilter.h */,
+				014D83B416B8109A0095236C /* RequestFilter.m */,
 				018C424215E3D92500D620A8 /* ObjectMappings.m */,
 				018C424115E3D92500D620A8 /* ObjectMappings.h */,
 				01ABBFDF1576585500FDD481 /* Common */,
@@ -3133,6 +3145,8 @@
 				012CB6E716A6FF38000C4DEA /* BaseTextViewCell.m in Sources */,
 				012CB6EA16AEEAE4000C4DEA /* KIFTestScenario+StoragePool.m in Sources */,
 				012CB6ED16AEEB09000C4DEA /* KIFTestStep+StoragePool.m in Sources */,
+				014D83B616B8109B0095236C /* RequestFilter.m in Sources */,
+				0115017016BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3268,6 +3282,8 @@
 				012CB6D816A4351D000C4DEA /* StoragePoolListViewController.m in Sources */,
 				012CB6E216A6FED0000C4DEA /* TextViewCell.m in Sources */,
 				012CB6E616A6FF38000C4DEA /* BaseTextViewCell.m in Sources */,
+				014D83B516B8109B0095236C /* RequestFilter.m in Sources */,
+				0115016F16BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

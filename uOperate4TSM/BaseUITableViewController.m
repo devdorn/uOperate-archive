@@ -161,6 +161,10 @@
     }
 }
 
++ (BaseCell *)loadMoreCellforTableView:(UITableView *)tableView {
+    return [BaseUITableViewController tableView:tableView messageCellWithText:[Common localizedStringWithLocalisationPrefix:@"MessageCell.LoadMore"]];
+}
+
 + (BaseCell *)loadingCellforTableView:(UITableView *)tableView {
     return [BaseUITableViewController tableView:tableView messageCellWithText:[Common localizedStringWithLocalisationPrefix:@"MessageCell.Loading"]];
 }
