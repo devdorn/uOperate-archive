@@ -152,6 +152,38 @@ namespace uOperate.TSMServer.Api.Data {
 
         #endregion
 
+        #region STGPools
+
+        public string GetDummyStgPoolsForTsmServer(string serverId) {
+            
+            // TODO implement
+            var commandString = "0\t0\t0\n";
+
+            var result = new StringBuilder();
+            var data = new List<StoragePool>();
+            var records = commandString.Split('\n');
+            foreach (string l in records) {
+                if (l.Trim() != "") {
+                    var fields = l.Split('\t');
+                    foreach (string s in fields) {
+                        // TODO: fill object
+                        result.AppendFormat("Feldwert = {0}", s);
+                    }
+                }
+            }
+
+            return result.ToString();  
+        }
+
+        public object GetStoragePoolById(string serverId, string id) {
+            throw new NotImplementedException();
+        }
+
+        public RepositoryResult<Library> GetStoragePoolsForTsmServer(string serverId, DataFilter dataFilter) {
+            throw new NotImplementedException();
+        }
+        #endregion
+
         public IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, BaseOperationItems operationItems, OperationItemType operationItemType) {
             return DemoData.GetUpdatesForOperationItems(serverId, operationItems, operationItemType);
         }
@@ -159,5 +191,7 @@ namespace uOperate.TSMServer.Api.Data {
         public void Dispose() { }
 
         public void Save() { }
+
+       
     }
 }
