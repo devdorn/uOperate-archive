@@ -10,6 +10,8 @@
 using System;
 using System.Text;
 using System.Diagnostics;
+using System.Security;
+using System.Security.AccessControl;
 using Microsoft.Win32;
 
 namespace uOperate.TSMServer.Api.Core.Dsm {
@@ -54,18 +56,19 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          // Name der ausführbaren Datei ermitteln (steht in Registry)
          this.workingDirectory = string.Empty;
          this.fileName = string.Empty;
-         //using (RegistryKey r = Registry.LocalMachine.OpenSubKey(Properties.Resources.RegKeyTsmAdminClient)) {
-         //    if (r != null) {
-         //        string v = (string)r.GetValue(Properties.Resources.RegValueTsmAdminClientPath);
-         //        if (!string.IsNullOrEmpty(v)) {
-         //            this.workingDirectory = v;
-         //            this.fileName = string.Format(Properties.Resources.FmtTsmAdminClientFileName, v);
-         //        }
-         //    }
-         //}
 
-         this.workingDirectory = @"C:\Program Files\Tivoli\TSM\baclient";
-         this.fileName = string.Format(Properties.Resources.FmtTsmAdminClientFileName, this.workingDirectory);
+         //*** MS-BUG: using ( RegistryKey r = Registry.LocalMachine.OpenSubKey( Properties.Resources.RegKeyTsmAdminClient ) ) {
+         using ( RegistryKey hklm = RegistryKey.OpenBaseKey( Microsoft.Win32.RegistryHive.LocalMachine, RegistryView.Registry64 ) ) {
+            using ( RegistryKey r = hklm.OpenSubKey( Properties.Resources.RegKeyTsmAdminClient ) ) {
+               if ( r != null ) {
+                  string v = (string)r.GetValue( Properties.Resources.RegValueTsmAdminClientPath );
+                  if ( !string.IsNullOrEmpty( v ) ) {
+                     this.workingDirectory = v;
+                     this.fileName = string.Format( Properties.Resources.FmtTsmAdminClientFileName, v );
+                  }
+               }
+            }
+         }
       }
       #endregion
 
