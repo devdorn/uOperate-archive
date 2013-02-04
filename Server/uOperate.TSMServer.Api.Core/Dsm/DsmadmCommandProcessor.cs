@@ -391,9 +391,12 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
 
       private string BuildCommandLineArguments() {
          StringBuilder s = new StringBuilder( string.Empty );
+         // Achtung: Parsing basiert auf der Annahme, dass die Optionen -NOconfirm und 
+         //    -NEWLINEAFTERPrompt gesetzt sind. Alle anderen Optionen können über die 
+         //    entsprechenden Eigenschaften gesetzt werden.
          // -NOConfirm
          s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionNoConfirm );
-         // -NEWLINEAFTERprompt
+         // -NEWLINEAFTERPrompt
          s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionNewlineAfterPrompt );
          // -COMMAdelmited
          if ( this.commaDelmited == true ) {
@@ -444,6 +447,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          this.p.StartInfo.FileName = this.fileName;
          this.p.StartInfo.WorkingDirectory = this.workingDirectory;
          this.p.StartInfo.UseShellExecute = false;
+         this.p.StartInfo.CreateNoWindow = true;
          this.p.StartInfo.RedirectStandardInput = true;
          this.p.StartInfo.RedirectStandardOutput = true;
          this.p.StartInfo.RedirectStandardError = true;
