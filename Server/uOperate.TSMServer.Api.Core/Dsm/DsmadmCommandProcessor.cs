@@ -56,7 +56,6 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          // Name der ausführbaren Datei ermitteln (steht in Registry)
          this.workingDirectory = string.Empty;
          this.fileName = string.Empty;
-
          //*** MS-BUG: using ( RegistryKey r = Registry.LocalMachine.OpenSubKey( Properties.Resources.RegKeyTsmAdminClient ) ) {
          using ( RegistryKey hklm = RegistryKey.OpenBaseKey( Microsoft.Win32.RegistryHive.LocalMachine, RegistryView.Registry64 ) ) {
             using ( RegistryKey r = hklm.OpenSubKey( Properties.Resources.RegKeyTsmAdminClient ) ) {
