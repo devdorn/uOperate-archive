@@ -117,48 +117,48 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="DsmadmcOptionCommaDelemited" xml:space="preserve">
-    <value>-comma</value>
+  <data name="DsmadmcCommandQuit" xml:space="preserve">
+    <value>quit</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
-  <data name="DsmadmcOptionConsoleMode" xml:space="preserve">
-    <value>-con</value>
+  <data name="DsmadmcOptionAlwaysPrompt" xml:space="preserve">
+    <value>-ALWAYSPrompt</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionId" xml:space="preserve">
-    <value>-id={0}</value>
+    <value>-ID={0}</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionNewlineAfterPrompt" xml:space="preserve">
-    <value>-newlineafterp</value>
+    <value>-NEWLINEAFTERPrompt</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionNoConfirm" xml:space="preserve">
-    <value>-noc</value>
+    <value>-NOConfirm</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionPassword" xml:space="preserve">
-    <value>-pa={0}</value>
+    <value>-PAssword={0}</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionServerAddress" xml:space="preserve">
-    <value>-se={0}</value>
+    <value>-SErveraddress={0}</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionTabDelmited" xml:space="preserve">
-    <value>-tab</value>
+    <value>-TABdelimited</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionTcpPort" xml:space="preserve">
-    <value>-tcpp={0}</value>
+    <value>-TCPPort={0}</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmadmcOptionTcpServerAddress" xml:space="preserve">
-    <value>-tcps={0}</value>
+    <value>-TCPServeraddress={0}</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="DsmdamcOptionDisplaymode" xml:space="preserve">
-    <value>-displ={0}</value>
+    <value>-DISPLaymode=TABle</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="FmtTsmAdminClientFileName" xml:space="preserve">

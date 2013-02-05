@@ -61,25 +61,25 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -comma.
+        ///   Looks up a localized string similar to quit.
         /// </summary>
-        internal static string DsmadmcOptionCommaDelemited {
+        internal static string DsmadmcCommandQuit {
             get {
-                return ResourceManager.GetString("DsmadmcOptionCommaDelemited", resourceCulture);
+                return ResourceManager.GetString("DsmadmcCommandQuit", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -con.
+        ///   Looks up a localized string similar to -ALWAYSPrompt.
         /// </summary>
-        internal static string DsmadmcOptionConsoleMode {
+        internal static string DsmadmcOptionAlwaysPrompt {
             get {
-                return ResourceManager.GetString("DsmadmcOptionConsoleMode", resourceCulture);
+                return ResourceManager.GetString("DsmadmcOptionAlwaysPrompt", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -id={0}.
+        ///   Looks up a localized string similar to -ID={0}.
         /// </summary>
         internal static string DsmadmcOptionId {
             get {
@@ -88,7 +88,7 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -newlineafterp.
+        ///   Looks up a localized string similar to -NEWLINEAFTERPrompt.
         /// </summary>
         internal static string DsmadmcOptionNewlineAfterPrompt {
             get {
@@ -97,7 +97,7 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -noc.
+        ///   Looks up a localized string similar to -NOConfirm.
         /// </summary>
         internal static string DsmadmcOptionNoConfirm {
             get {
@@ -106,7 +106,7 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -pa={0}.
+        ///   Looks up a localized string similar to -PAssword={0}.
         /// </summary>
         internal static string DsmadmcOptionPassword {
             get {
@@ -115,7 +115,7 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -se={0}.
+        ///   Looks up a localized string similar to -SErveraddress={0}.
         /// </summary>
         internal static string DsmadmcOptionServerAddress {
             get {
@@ -124,7 +124,7 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -tab.
+        ///   Looks up a localized string similar to -TABdelimited.
         /// </summary>
         internal static string DsmadmcOptionTabDelmited {
             get {
@@ -133,7 +133,7 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -tcpp={0}.
+        ///   Looks up a localized string similar to -TCPPort={0}.
         /// </summary>
         internal static string DsmadmcOptionTcpPort {
             get {
@@ -142,7 +142,7 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -tcps={0}.
+        ///   Looks up a localized string similar to -TCPServeraddress={0}.
         /// </summary>
         internal static string DsmadmcOptionTcpServerAddress {
             get {
@@ -151,7 +151,7 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -displ={0}.
+        ///   Looks up a localized string similar to -DISPLaymode=TABle.
         /// </summary>
         internal static string DsmdamcOptionDisplaymode {
             get {

@@ -12,6 +12,15 @@ namespace DsmTest {
    class Program {
       static void Main( string[] args ) {
          DsmadmCommandProcessor dsm = new DsmadmCommandProcessor();
+         dsm.UserId = "admin";
+         dsm.Password = "admin2012";
+         dsm.TcpServerAddress = "bck-01.intern.urwtec.de";
+         dsm.StartProcess();
+         List<StringBuilder> l = dsm.WriteTo( "select * from stgpools" );
+         foreach ( StringBuilder s in l ) {
+            Console.WriteLine( s.ToString() );
+         }
+         dsm.StopProcess();
       }
    }
 }
