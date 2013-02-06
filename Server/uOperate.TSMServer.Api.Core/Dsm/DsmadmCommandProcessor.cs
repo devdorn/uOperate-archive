@@ -9,6 +9,7 @@
 // =============================================================================================
 using System;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Security;
@@ -191,6 +192,15 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             }
          }
       }
+
+      /// <summary>
+      /// Zeigt an, ob ein gestarteter dsmadmc-Prozess noch aktiv ist.
+      /// </summary>
+      public bool IsRunning {
+         get {
+            return ( ( this.p != null ) && ( this.p.HasExited == false ) );
+         }
+      }
       #endregion
 
 
@@ -201,7 +211,10 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// <exception cref="DsmadmException">
       /// Wird ausgelöst, wenn der Prozess bereits ausgeführt wird.
       /// </exception>
-      public void StartProcess() {
+      /// <returns>
+      /// Zeilenweise Ausgabe des Prozesses (Banner nach Start).
+      /// </returns>
+      public List<StringBuilder> StartProcess() {
          if ( ( this.p != null ) && ( this.p.HasExited == false ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessAlreadyRunning );
          }
@@ -220,7 +233,18 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          this.p.StartInfo.Arguments = BuildCommandLineArguments();
          // Starten des Prozesses
          p.Start();
-         // niy: alles bis zum ersten Prompt weglesen
+         // alles bis zum ersten Prompt als Ausgabe zurückgeben
+         List<StringBuilder> l = new List<StringBuilder>();
+         string s = string.Empty;
+         while ( ( s = this.p.StandardOutput.ReadLine() ) != null ) {
+            if ( Regex.IsMatch( s, @"^tsm:(\s+)([A-Z0-9\-_]{1,64})\>",
+               RegexOptions.CultureInvariant | RegexOptions.Compiled |
+               RegexOptions.IgnorePatternWhitespace ) == true ) {
+               break;
+            }
+            l.Add( new StringBuilder( s ) );
+         }
+         return ( l );
       }
 
       /// <summary>
@@ -262,10 +286,15 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             // Ausgabe direkt lesen
             // Durch die Option -NEWLINEAFTERPrompt wird jede Ausgabe mit einer
             // Leerzeile abgeschlossen. Im Zusammenspiel mit -ALWAYSPrompt kann
-            // der Start einer neuen Ausgabe bestimmt werden.
+            // der Start einer neuen Ausgabe mit Hilfe des Commandline-Promptes
+            // (tsm: servername>) bestimmt werden.
             string s = string.Empty;
             while ( ( s = this.p.StandardOutput.ReadLine() ) != null ) {
-               // NIY: Start neue Ausgabe
+               if ( Regex.IsMatch( s, @"^tsm:(\s+)([A-Z0-9\-_]{1,64})\>",
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled |
+                  RegexOptions.IgnorePatternWhitespace ) == true ) {
+                  break;
+               }
                l.Add( new StringBuilder( s ) );
             }
          }
