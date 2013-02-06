@@ -9,7 +9,11 @@
 // =============================================================================================
 using System;
 using System.Text;
+using System.Text.RegularExpressions;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Security;
+using System.Security.AccessControl;
 using Microsoft.Win32;
 
 namespace uOperate.TSMServer.Api.Core.Dsm {
@@ -24,48 +28,33 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
    public class DsmadmCommandProcessor {
 
       #region Constructors
-      /// <summary>
-      /// Standardkonstruktor.
-      /// </summary>
-      public DsmadmCommandProcessor()
-         : this( false ) {
-      }
 
       /// <summary>
       /// Konstruktor.
       /// </summary>
-      /// <param name="isConsole">
-      /// Legt fest, ob dsmadmc im Konsolenmodus betrieben werden soll (true) 
-      /// (siehe dazu: Tivoli Storage Mananager 5.5, Administrator’s 
-      /// Reference, Entering Administrative Commands).
-      /// </param>
-      public DsmadmCommandProcessor( bool isConsole ) {
+      public DsmadmCommandProcessor() {
          // Initialisierung der privaten Felder
          this.p = null;
-         this.isConsole = isConsole;
-         this.isRunning = false;
          this.userId = string.Empty;
          this.password = string.Empty;
          this.serverAddress = string.Empty;
          this.tcpPort = 0;
          this.tcpServerAddress = string.Empty;
-         this.commaDelmited = false;
-         this.tabDelmited = false;
          // Name der ausführbaren Datei ermitteln (steht in Registry)
          this.workingDirectory = string.Empty;
          this.fileName = string.Empty;
-         //using (RegistryKey r = Registry.LocalMachine.OpenSubKey(Properties.Resources.RegKeyTsmAdminClient)) {
-         //    if (r != null) {
-         //        string v = (string)r.GetValue(Properties.Resources.RegValueTsmAdminClientPath);
-         //        if (!string.IsNullOrEmpty(v)) {
-         //            this.workingDirectory = v;
-         //            this.fileName = string.Format(Properties.Resources.FmtTsmAdminClientFileName, v);
-         //        }
-         //    }
-         //}
-
-         this.workingDirectory = @"C:\Program Files\Tivoli\TSM\baclient";
-         this.fileName = string.Format(Properties.Resources.FmtTsmAdminClientFileName, this.workingDirectory);
+         //*** MS-BUG: using ( RegistryKey r = Registry.LocalMachine.OpenSubKey( Properties.Resources.RegKeyTsmAdminClient ) ) {
+         using ( RegistryKey hklm = RegistryKey.OpenBaseKey( Microsoft.Win32.RegistryHive.LocalMachine, RegistryView.Registry64 ) ) {
+            using ( RegistryKey r = hklm.OpenSubKey( Properties.Resources.RegKeyTsmAdminClient ) ) {
+               if ( r != null ) {
+                  string v = (string)r.GetValue( Properties.Resources.RegValueTsmAdminClientPath );
+                  if ( !string.IsNullOrEmpty( v ) ) {
+                     this.workingDirectory = v;
+                     this.fileName = string.Format( Properties.Resources.FmtTsmAdminClientFileName, v );
+                  }
+               }
+            }
+         }
       }
       #endregion
 
@@ -77,17 +66,6 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       public Process DsmadmcProcess {
          get {
             return ( this.p );
-         }
-      }
-
-      /// <summary>
-      /// Zeigt an, dsmadmc im Konsolenmode betrieben wird (siehe dazu: 
-      /// Tivoli Storage Mananager 5.5, Administrator’s Reference, Entering 
-      /// Administrative Commands). 
-      /// </summary>
-      public bool IsConsole {
-         get {
-            return ( this.isConsole );
          }
       }
 
@@ -110,15 +88,6 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       }
 
       /// <summary>
-      /// Zeigt an, ob der Prozess dsmadmc existiert.
-      /// </summary>
-      public bool IsRunning {
-         get {
-            return ( this.isRunning );
-         }
-      }
-
-      /// <summary>
       /// Kommandoazeilenoption dsmadmc: Administrative Benutzerkennung.
       /// </summary>
       /// <exception cref="DsmadmException">
@@ -129,7 +98,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             return ( this.userId );
          }
          set {
-            if ( this.isRunning == true ) {
+            if ( ( this.p != null ) && ( this.p.HasExited == false ) ) {
                throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "UserId" ) );
             }
             if ( string.IsNullOrEmpty( value ) == true ) {
@@ -152,7 +121,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             return ( this.password );
          }
          set {
-            if ( this.isRunning == true ) {
+            if ( ( this.p != null ) && ( this.p.HasExited == false ) ) {
                throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "Password" ) );
             }
             this.password = value;
@@ -171,7 +140,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             return ( this.serverAddress );
          }
          set {
-            if ( this.isRunning == true ) {
+            if ( ( this.p != null ) && ( this.p.HasExited == false ) ) {
                throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "ServerAddress" ) );
             }
             if ( string.IsNullOrEmpty( value ) == true ) {
@@ -194,7 +163,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             return ( this.tcpPort );
          }
          set {
-            if ( this.isRunning == true ) {
+            if ( ( this.p != null ) && ( this.p.HasExited == false ) ) {
                throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "TcpPort" ) );
             }
             this.tcpPort = value;
@@ -213,7 +182,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             return ( this.tcpServerAddress );
          }
          set {
-            if ( this.isRunning == true ) {
+            if ( ( this.p != null ) && ( this.p.HasExited == false ) ) {
                throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "TcpServerAddress" ) );
             }
             if ( string.IsNullOrEmpty( value ) == true ) {
@@ -225,56 +194,11 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       }
 
       /// <summary>
-      /// Kommandoazeilenoption dsmadmc: DISPLaymode
+      /// Zeigt an, ob ein gestarteter dsmadmc-Prozess noch aktiv ist.
       /// </summary>
-      /// <exception cref="DsmadmException">
-      /// Wird ausgelöst, wenn der Prozess bereits ausgeführt wird.
-      /// </exception>
-      public DsmadmDisplayMode DisplayMode {
+      public bool IsRunning {
          get {
-            return ( this.displayMode );
-         }
-         set {
-            if ( this.isRunning == true ) {
-               throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "DISPLaymode" ) );
-            }
-            this.displayMode = value;
-         }
-      }
-
-      /// <summary>
-      /// Kommandoazeilenoption dsmadmc: COMMAdelimited
-      /// </summary>
-      /// <exception cref="DsmadmException">
-      /// Wird ausgelöst, wenn der Prozess bereits ausgeführt wird.
-      /// </exception>
-      public bool CommaDelimited {
-         get {
-            return ( this.commaDelmited );
-         }
-         set {
-            if ( this.isRunning == true ) {
-               throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "COMMAdelmited" ) );
-            }
-            this.commaDelmited = value;
-         }
-      }
-
-      /// <summary>
-      /// Kommandoazeilenoption dsmadmc: TABdelimited
-      /// </summary>
-      /// <exception cref="DsmadmException">
-      /// Wird ausgelöst, wenn der Prozess bereits ausgeführt wird.
-      /// </exception>
-      public bool TabDelimited {
-         get {
-            return ( this.tabDelmited );
-         }
-         set {
-            if ( this.isRunning == true ) {
-               throw new DsmadmException( string.Format( Properties.Resources.MsgRunningProcessSetPropertyFailed, "TABdelmited" ) );
-            }
-            this.tabDelmited = value;
+            return ( ( this.p != null ) && ( this.p.HasExited == false ) );
          }
       }
       #endregion
@@ -282,58 +206,61 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
 
       #region Methods
       /// <summary>
-      /// Löst das Ereignis OutputAvailable aus.
-      /// </summary>
-      /// <param name="e">
-      /// Daten des Ereignisses.
-      /// </param>
-      protected virtual void OnOutputAvailable( DsmadmOutputEventArgs e ) {
-         EventHandler<DsmadmOutputEventArgs> h = this.OutputAvailable;
-         if ( h != null ) {
-            h( this, e );
-         }
-      }
-
-      /// <summary>
-      /// Löst das Ereignis ProcessEnded aus.
-      /// </summary>
-      /// <param name="e">
-      /// Daten des Ereignisses.
-      /// </param>
-      protected virtual void OnProcessEnded( DsmadmProcessEndedEventArgs e ) {
-         EventHandler<DsmadmProcessEndedEventArgs> h = this.ProcessEnded;
-         if ( h != null ) {
-            h( this, e );
-         }
-      }
-
-      /// <summary>
       /// Startet den dsmadmc Prozess.
       /// </summary>
       /// <exception cref="DsmadmException">
       /// Wird ausgelöst, wenn der Prozess bereits ausgeführt wird.
       /// </exception>
-      public void StartProcess() {
-         if ( this.isRunning == true ) {
+      /// <returns>
+      /// Zeilenweise Ausgabe des Prozesses (Banner nach Start).
+      /// </returns>
+      public List<StringBuilder> StartProcess() {
+         if ( ( this.p != null ) && ( this.p.HasExited == false ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessAlreadyRunning );
          }
-         InitializeProcess();
+         if ( string.IsNullOrEmpty( this.fileName ) == true ) {
+            throw new DsmadmException( Properties.Resources.MsgMissingTsmClient );
+         }
+         // Prozess initialisieren
+         this.p = new Process();
+         this.p.StartInfo.FileName = this.fileName;
+         this.p.StartInfo.WorkingDirectory = this.workingDirectory;
+         this.p.StartInfo.UseShellExecute = false;
+         this.p.StartInfo.CreateNoWindow = true;
+         this.p.StartInfo.RedirectStandardInput = true;
+         this.p.StartInfo.RedirectStandardOutput = true;
+         //this.p.StartInfo.RedirectStandardError = true;
+         this.p.StartInfo.Arguments = BuildCommandLineArguments();
+         // Starten des Prozesses
+         p.Start();
+         // alles bis zum ersten Prompt als Ausgabe zurückgeben
+         List<StringBuilder> l = new List<StringBuilder>();
+         string s = string.Empty;
+         while ( ( s = this.p.StandardOutput.ReadLine() ) != null ) {
+            if ( Regex.IsMatch( s, @"^tsm:(\s+)([A-Z0-9\-_]{1,64})\>",
+               RegexOptions.CultureInvariant | RegexOptions.Compiled |
+               RegexOptions.IgnorePatternWhitespace ) == true ) {
+               break;
+            }
+            l.Add( new StringBuilder( s ) );
+         }
+         return ( l );
       }
 
       /// <summary>
-      /// Stoppt den dsmadmc Prozess.
-      /// Managers.
+      /// Stoppt den dsmadmc Prozess. 
       /// </summary>
-      /// <exception cref="DsmadmException">
-      /// Wird ausgelöst, wenn der Prozess nicht existiert.
-      /// </exception>
       public void StopProcess() {
-         if ( this.isRunning == false ) {
-            throw new DsmadmException( Properties.Resources.MsgProcessNotRunning );
+         if ( ( this.p != null ) && ( this.p.HasExited == false ) ) {
+            // QUIT 
+            this.WriteTo( Properties.Resources.DsmadmcCommandQuit );
+            this.p.WaitForExit( 3000 );
+            if ( p.HasExited == false ) {
+               // Prozess reagiert nach 3 Sekunden nicht
+               this.p.Kill();
+               this.p = null;
+            }
          }
-         this.p.Kill();
-         this.isRunning = false;
-         this.p = null;
       }
 
       /// <summary>
@@ -345,36 +272,39 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// <exception cref="DsmadmException">
       /// Wird ausgelöst, wenn der Prozess nicht existiert.
       /// </exception>
-      public void WriteTo( string command ) {
-         if ( this.isRunning == false ) {
+      /// <returns>
+      /// Zeilenweise Ausgabe des Prozesses.
+      /// </returns>
+      public List<StringBuilder> WriteTo( string command ) {
+         if ( ( this.p != null ) && ( this.p.HasExited == true ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotRunning );
          }
+         List<StringBuilder> l = new List<StringBuilder>();
          // auf stdin schreiben
          if ( string.IsNullOrEmpty( command ) == false ) {
             this.p.StandardInput.WriteLine( command );
+            // Ausgabe direkt lesen
+            // Durch die Option -NEWLINEAFTERPrompt wird jede Ausgabe mit einer
+            // Leerzeile abgeschlossen. Im Zusammenspiel mit -ALWAYSPrompt kann
+            // der Start einer neuen Ausgabe mit Hilfe des Commandline-Promptes
+            // (tsm: servername>) bestimmt werden.
+            string s = string.Empty;
+            while ( ( s = this.p.StandardOutput.ReadLine() ) != null ) {
+               if ( Regex.IsMatch( s, @"^tsm:(\s+)([A-Z0-9\-_]{1,64})\>",
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled |
+                  RegexOptions.IgnorePatternWhitespace ) == true ) {
+                  break;
+               }
+               l.Add( new StringBuilder( s ) );
+            }
          }
+         return ( l );
       }
-      #endregion
-
-
-      #region Events
-      /// <summary>
-      /// Wird ausgelöst, wenn der dsmadmc Prozess auf stdout oder stderr
-      /// schreibt.
-      /// </summary>
-      public event EventHandler<DsmadmOutputEventArgs> OutputAvailable;
-
-      /// <summary>
-      /// Wird ausgelöst, wenn der dsmadmc Prozess beendet wird.
-      /// </summary>
-      public event EventHandler<DsmadmProcessEndedEventArgs> ProcessEnded;
       #endregion
 
 
       #region Private members (methods, properties, events, constructors, fields)
       private Process p;
-      private bool isRunning;
-      private bool isConsole;
       private string fileName;
       private string workingDirectory;
       private string userId;
@@ -382,33 +312,17 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       private string serverAddress;
       private ushort tcpPort;
       private string tcpServerAddress;
-      private DsmadmDisplayMode displayMode;
-      private bool commaDelmited;
-      private bool tabDelmited;
 
       private string BuildCommandLineArguments() {
          StringBuilder s = new StringBuilder( string.Empty );
-         // -NOConfirm
-         s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionNoConfirm );
-         // -NEWLINEAFTERprompt
-         s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionNewlineAfterPrompt );
-         // -COMMAdelmited
-         if ( this.commaDelmited == true ) {
-            s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionCommaDelemited );
-         }
-         // -TABdelmited
-         if ( this.tabDelmited == true ) {
-            s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionTabDelmited );
-         }
-         if ( this.displayMode == DsmadmDisplayMode.List ) {
-            s.AppendFormat( "{0}=lis ", Properties.Resources.DsmdamcOptionDisplaymode );
-         } else if ( this.displayMode == DsmadmDisplayMode.Table ) {
-            s.AppendFormat( "{0}=tab ", Properties.Resources.DsmdamcOptionDisplaymode );
-         }
-         // -CONsolemode
-         if ( this.isConsole == true ) {
-            s.AppendFormat( "{0} ", Properties.Resources.DsmadmcOptionConsoleMode );
-         }
+         // Das Parsing basiert auf der Annahme, dass die folgenden Optionen zur
+         // Ausgabeformatierung gesetzt sind. Alle anderen Optionen vor dem Starten 
+         // des Prozesses über die entsprechenden Eigenschaft gesetzt werden.
+         // -NOConfirm -NEWLINEAFTERPrompt -TABdelimited -DISPLaymode=TABle -ALWAYPrompt
+         s.AppendFormat( "{0} {1} {2} {3} {4} ", Properties.Resources.DsmadmcOptionNoConfirm,
+            Properties.Resources.DsmadmcOptionNewlineAfterPrompt, Properties.Resources.DsmadmcOptionTabDelmited,
+            Properties.Resources.DsmdamcOptionDisplaymode, Properties.Resources.DsmadmcOptionAlwaysPrompt );
+
          // -ID=userid
          if ( string.IsNullOrEmpty( this.userId ) == false ) {
             s.AppendFormat( "{0} ", string.Format( Properties.Resources.DsmadmcOptionId, this.userId ) );
@@ -430,58 +344,6 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             s.AppendFormat( "{0} ", string.Format( Properties.Resources.DsmadmcOptionTcpPort, this.tcpPort ) );
          }
          return ( s.ToString().Trim() );
-      }
-
-      private void InitializeProcess() {
-         if ( string.IsNullOrEmpty( this.fileName ) == true ) {
-            throw new DsmadmException( Properties.Resources.MsgMissingTsmClient );
-         }
-         // Prozess initialisieren
-         this.p = new Process();
-         this.p.StartInfo.FileName = this.fileName;
-         this.p.StartInfo.WorkingDirectory = this.workingDirectory;
-         this.p.StartInfo.UseShellExecute = false;
-         this.p.StartInfo.RedirectStandardInput = true;
-         this.p.StartInfo.RedirectStandardOutput = true;
-         this.p.StartInfo.RedirectStandardError = true;
-         this.p.StartInfo.Arguments = BuildCommandLineArguments();
-         // Umleitung stdout und stderr
-         p.OutputDataReceived += new DataReceivedEventHandler( StdoutHandler );
-         p.ErrorDataReceived += new DataReceivedEventHandler( StderrHandler );
-         // Behandlungsroutine für Prozessende
-         p.Exited += new EventHandler( ProcessExitedHandler );
-         try {
-            // Starten des Prozesses
-            p.Start();
-            // Asynchrones Lesen von stdout und stderr
-            p.BeginOutputReadLine();
-            p.BeginErrorReadLine();
-            this.isRunning = true;
-         } catch {
-            this.isRunning = false;
-            throw;
-         }
-      }
-
-      private void StdoutHandler( object sender, DataReceivedEventArgs e ) {
-         // OutputAvailable Ereignis für stdout auslösen
-         if ( string.IsNullOrEmpty( e.Data ) == false ) {
-            OnOutputAvailable( new DsmadmOutputEventArgs( e.Data, DsmadmOutputSource.Stdout ) );
-         }
-      }
-
-      private void StderrHandler( object sender, DataReceivedEventArgs e ) {
-         // OutputAvailable Ereignis für stderr auslösen
-         if ( string.IsNullOrEmpty( e.Data ) == false ) {
-            OnOutputAvailable( new DsmadmOutputEventArgs( e.Data, DsmadmOutputSource.Stderr ) );
-         }
-      }
-
-      private void ProcessExitedHandler( object sender, EventArgs e ) {
-         // Prozess wurde beendet
-         this.isRunning = false;
-         // ProcessEnded Ereignis auslösen
-         OnProcessEnded( new DsmadmProcessEndedEventArgs( this.p.ExitCode ) );
       }
       #endregion
    }
