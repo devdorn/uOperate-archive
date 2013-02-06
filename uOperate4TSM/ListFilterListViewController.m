@@ -64,6 +64,11 @@
 }
 
 
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    self.contentSizeForViewInPopover = self.view.frame.size;
+}
+
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     // we need to know when taped outside
@@ -239,6 +244,7 @@
 
         if (listFilterProperty.possibleFilterValues.count) {
             ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperty:listFilterProperty andStyle:self.tableView.style];
+            filterController.view.frame = self.view.frame;
             [[self navigationController] pushViewController:filterController animated:YES];
         }
         
