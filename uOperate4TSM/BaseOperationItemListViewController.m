@@ -980,6 +980,8 @@
 
         // save sort
         [self saveSortWithIndex:index];
+        // deselect all
+        [self deselectAll:nil];
 
         // decide if we have to sort on the server!
         if (self.shouldReloadFilteredDataFromServer) {
