@@ -7,6 +7,7 @@ using System.Linq.Dynamic;
 using uOperate.TSMServer.Api.Models;
 using uOperate.TSMServer.Api.Core.Dsm;
 using System.Threading;
+using System.Reflection;
 
 namespace uOperate.TSMServer.Api.Data {
     public class Repository : IDisposable {
@@ -157,49 +158,32 @@ namespace uOperate.TSMServer.Api.Data {
         #region STGPools
 
         public string GetDummyStgPoolsForTsmServer(string serverId) {
-            //var interpreter = new DsmadmCommandProcessor();
-
-            //sAutoResetEvent waitHandle = new AutoResetEvent(false);
             var result = new StringBuilder();
+            var storagePool = new StoragePool();
+            result.Append("\n\n***LAMBDA ATTRIBUTE TEST***\n\n");
+            result.AppendFormat("StoragePoolName = '{0}\n'", storagePool.TsmFieldName(v => v.StoragePoolName));
+            result.AppendFormat("StoragePoolType = '{0}'\n", storagePool.TsmFieldType(v => v.StoragePoolType));
 
-            //interpreter.TcpServerAddress = "bck-01.intern.urwtec.de";
-            //interpreter.TcpPort = 1500;
-            //interpreter.UserId = "admin";
-            //interpreter.Password = "admin2012";
-            //interpreter.TabDelimited = true;
-            //interpreter.ProcessEnded += (sender, e) => {
-            //    // waitHandle.Set();
-            //    var x = e;
-            //};
+            PropertyInfo[] propertyInfos = typeof(StoragePool).GetProperties();
+            Array.Sort(propertyInfos,
+                    delegate(PropertyInfo propertyInfo1, PropertyInfo propertyInfo2) {
+                        return propertyInfo1.Name.CompareTo(propertyInfo2.Name);
+                    });
 
-            //interpreter.OutputAvailable += (sender, e) => {
-            //    var data = new List<StoragePool>();
-            //    var records = e.Data.Split('\t');
-            //    foreach (string l in records) {
-            //       // if (l.Trim() != "") {
-            //            var fields = l.Split('\t');
-            //            foreach (string s in fields) {
-            //                // TODO: fill object
-            //                result.AppendFormat("Feldwert = {0} ", s);
-            //            }
-            //      //  }
-            //    }
-            
-            //};
+            result.Append("\n\n***GENERIC ATTRIBUTE TEST***\n\n");
+            foreach (PropertyInfo propertyInfo in propertyInfos) {
+                var val = propertyInfo.TsmFieldName<TsmDatabaseFieldAttribute>(true);
+                if (val != null) {
+                    result.AppendFormat("TsmFieldName = {0}\n", val);    
+                }
+                var t = propertyInfo.TsmFieldType<TsmDatabaseFieldAttribute>(true);
+                if (t != null) {
+                    result.AppendFormat("TsmFieldType = {0}\n", t);
+                }
+            }
 
-
-            //interpreter.StartProcess();
-            //interpreter.WriteTo("select * from stgpools");
-            //interpreter.WriteTo("quit");
-            //interpreter.DsmadmcProcess.WaitForExit();
-
-          
-
-            //swaitHandle.WaitOne();
             return result.ToString();  
         }
-
-       
 
         public object GetStoragePoolById(string serverId, string id) {
             throw new NotImplementedException();
@@ -217,7 +201,5 @@ namespace uOperate.TSMServer.Api.Data {
         public void Dispose() { }
 
         public void Save() { }
-
-       
     }
 }

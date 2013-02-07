@@ -49,7 +49,9 @@ STGPOOLS	RECLAMATIONTYPE			VARCHAR	9	0	FALSE	Reclamation Type
 STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT                                                                     
 */
     public class StoragePool : BaseOperationItem {
+        [TsmDatabaseField("STGPOOL_NAME")]
         public string StoragePoolName { get; set; }
+        [TsmDatabaseField("POOLTYPE", typeof(string))]
         public string StoragePoolType { get; set; }
         public string DeviceClassName { get; set; }
         public decimal EstimatedCapacity { get; set; }

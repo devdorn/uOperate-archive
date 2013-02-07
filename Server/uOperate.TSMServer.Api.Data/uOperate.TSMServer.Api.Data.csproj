@@ -50,6 +50,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DataExtensions.cs" />
     <Compile Include="DataFilter.cs" />
     <Compile Include="DemoData.cs" />
     <Compile Include="Dynamic.cs" />

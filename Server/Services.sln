@@ -29,6 +29,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConfigTest", "Test\ConfigTe
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DsmTest", "Test\DsmTest\DsmTest.csproj", "{08BD1F5C-913A-403A-B559-2D0F8FA17C75}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "uOperate.TSMServer.Api.Tests", "uOperate.TSMServer.Api.Tests\uOperate.TSMServer.Api.Tests.csproj", "{66FF986E-089C-4829-BCCE-B1AD9965EF2E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,10 @@ Global
 		{08BD1F5C-913A-403A-B559-2D0F8FA17C75}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{08BD1F5C-913A-403A-B559-2D0F8FA17C75}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{08BD1F5C-913A-403A-B559-2D0F8FA17C75}.Release|Any CPU.Build.0 = Release|Any CPU
+		{66FF986E-089C-4829-BCCE-B1AD9965EF2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66FF986E-089C-4829-BCCE-B1AD9965EF2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66FF986E-089C-4829-BCCE-B1AD9965EF2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66FF986E-089C-4829-BCCE-B1AD9965EF2E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -93,5 +99,6 @@ Global
 		{00A6886E-9DD6-46CE-BA88-E1BE1EBB3F0F} = {DCAF3132-90BA-4F6B-90FF-58B4BBA3291B}
 		{E96F3AF3-8DBA-4DC0-97CA-B568AEDB9A29} = {EE2B2DB0-E1EC-4359-8F14-1554AC4783F2}
 		{08BD1F5C-913A-403A-B559-2D0F8FA17C75} = {EE2B2DB0-E1EC-4359-8F14-1554AC4783F2}
+		{66FF986E-089C-4829-BCCE-B1AD9965EF2E} = {EE2B2DB0-E1EC-4359-8F14-1554AC4783F2}
 	EndGlobalSection
 EndGlobal

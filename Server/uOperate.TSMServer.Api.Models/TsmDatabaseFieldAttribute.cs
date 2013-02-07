@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace uOperate.TSMServer.Api.Models {
+    public class TsmDatabaseFieldAttribute : BaseDatabaseFieldAttribute {
+        public Type FieldType { get; set; }
+        public TsmDatabaseFieldAttribute(string name) : base(name) {}
+        public TsmDatabaseFieldAttribute(string name, Type fieldType)
+            : base(name) {
+                this.FieldType = fieldType;
+        }
+    }
+}
