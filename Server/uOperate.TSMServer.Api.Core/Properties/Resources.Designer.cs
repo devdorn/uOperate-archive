@@ -169,6 +169,15 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The command &apos;{0}&apos; could not be executed correctly. See property AdditionalInformation for native messages..
+        /// </summary>
+        internal static string MsgDsmadmcCommandFailed {
+            get {
+                return ResourceManager.GetString("MsgDsmadmcCommandFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to It seems that the Tivoli Storage Manager Administrative Client Software (Part of the Tivoli Storage Manager Backup-Archive Client Software) is not intalled on this system..
         /// </summary>
         internal static string MsgMissingTsmClient {
@@ -187,11 +196,29 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The specified dsmadmc process could not be determined..
+        /// </summary>
+        internal static string MsgProcessNotFound {
+            get {
+                return ResourceManager.GetString("MsgProcessNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The dsmadmc process is not running..
         /// </summary>
         internal static string MsgProcessNotRunning {
             get {
                 return ResourceManager.GetString("MsgProcessNotRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The dsmadmc process could not be started. Error message or Returncode is: {0}..
+        /// </summary>
+        internal static string MsgProcessNotStarted {
+            get {
+                return ResourceManager.GetString("MsgProcessNotStarted", resourceCulture);
             }
         }
         

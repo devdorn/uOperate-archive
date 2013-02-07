@@ -68,6 +68,7 @@ namespace uOperate.TSMServer.Api.Core.Configuration {
 
       #region Public and protected properties
       // ---------------------------------------------------------------------------------------
+      /// <summary>
       /// Id einer TSM-Instanz, welche die Instanz systemweit eindeutig identifiziert.
       /// Die Angabe innerhalb der Konfiguration ist zwingend.
       /// </summary>
@@ -78,6 +79,7 @@ namespace uOperate.TSMServer.Api.Core.Configuration {
          }
       }
 
+      /// <summary>
       /// Name einer TSM-Instanz, welcher als Anzeigename verwendet wird.
       /// Die Angabe innerhalb der Konfiguration ist zwingend.
       /// </summary>
@@ -88,6 +90,7 @@ namespace uOperate.TSMServer.Api.Core.Configuration {
          }
       }
 
+      /// <summary>
       /// Rollen einer TSM-Instanz.
       /// Die Angabe innerhalb der Konfiguration ist wahlfrei. Der Standardwert ist None.
       /// </summary>
@@ -98,6 +101,7 @@ namespace uOperate.TSMServer.Api.Core.Configuration {
          }
       }
 
+      /// <summary>
       /// Hostname oder IP-Adresse einer TSM-Instanz.
       /// Die Angabe innerhalb der Konfiguration ist zwingend.
       /// </summary>
@@ -108,6 +112,7 @@ namespace uOperate.TSMServer.Api.Core.Configuration {
          }
       }
 
+      /// <summary>
       /// Zu verwendender TCP-Port für den Verbindungsaufbau zu einer TSM-Instanz.
       /// Die Angabe innerhalb der Konfiguration ist wahlfrei. Der Standardwert ist 1500.
       /// </summary>
@@ -118,6 +123,7 @@ namespace uOperate.TSMServer.Api.Core.Configuration {
          }
       }
 
+      /// <summary>
       /// Zu verwendende Benutzerkennung für den Verbindungsaufbau zu einer TSM-Instanz.
       /// Die Angabe innerhalb der Konfiguration ist zwingend.
       /// </summary>
@@ -128,6 +134,7 @@ namespace uOperate.TSMServer.Api.Core.Configuration {
          }
       }
 
+      /// <summary>
       /// Zu verwendendes Passwort der Benutzerkennung für den Verbindungsaufbau zu einer 
       /// TSM-Instanz. Das Passwort liegt in verschlüsselter From in der Konfigurationsdatei
       /// vor. Die Angabe innerhalb der Konfiguration ist zwingend.

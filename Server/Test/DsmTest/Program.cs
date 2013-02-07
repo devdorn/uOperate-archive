@@ -11,33 +11,40 @@ namespace DsmTest {
 
    class Program {
       static void Main( string[] args ) {
-         DsmadmCommandProcessor dsm = new DsmadmCommandProcessor();
-         List<StringBuilder> lines = null;
-         dsm.UserId = "admin";
-         dsm.Password = "admin2012";
-         dsm.TcpServerAddress = "bck-01.intern.urwtec.de";
-         lines = dsm.StartProcess();
-         if ( dsm.IsRunning == true ) {
-            Console.WriteLine( "*** Prozess gestartet." );
-         } else {
-            Console.WriteLine( "*** Prozess konnte nicht gestartet werden." );
-         }
-         foreach ( StringBuilder s in lines ) {
-            Console.WriteLine( s.ToString() );
+
+         // Prozess erzeugen
+         Guid p = DsmadmProcessController.CreateProcessInstance( "admin", "admin2012",
+            "bck-01.intern.urwtec.de" );
+
+         // Query
+         Console.WriteLine( "--------------------------------------------------" );
+         Console.WriteLine( "- alle Storagepools                              -" );
+         Console.WriteLine( "--------------------------------------------------" );
+         List<string[]> l = DsmadmProcessController.Query( p, "select * from stgpools" );
+         foreach ( string[] a in l ) {
+            Console.WriteLine( "--------------------------------------------------" );
+            foreach ( string s in a ) {
+               Console.WriteLine( s );
+            }
          }
 
-         if ( dsm.IsRunning == true ) {
-            lines = dsm.WriteTo( "select * from stgpools" );
-            Console.WriteLine( "*** Ausgabe von 'select * from stgpools':" );
-            foreach ( StringBuilder s in lines ) {
-               if ( string.IsNullOrEmpty( s.ToString() ) == false ) {
-                  Console.WriteLine( s.ToString() );
-               }
+         // Execute
+         DsmadmProcessController.Execute( p, string.Format( "upd stgp BACKUPPOOL desc=\"Test {0}\"", DateTime.Now ) );
+
+         Console.WriteLine( "--------------------------------------------------" );
+         Console.WriteLine( "- BACKUPPOOL, neue DESCription                   -" );
+         Console.WriteLine( "--------------------------------------------------" );
+         l = DsmadmProcessController.Query( p, "select * from stgpools where stgpool_name = 'BACKUPPOOL'" );
+         foreach ( string[] a in l ) {
+            Console.WriteLine( "--------------------------------------------------" );
+            foreach ( string s in a ) {
+               Console.WriteLine( s );
             }
-            dsm.StopProcess();
          }
 
          Console.ReadKey();
+         // Shutdown
+         DsmadmProcessController.Shutdown();
       }
    }
 }
