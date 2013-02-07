@@ -9,8 +9,8 @@ using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Data {
     public static class DataExtensions {
-        public static string TsmFieldName<T>(this T obj, Expression<Func<T, string>> value, bool nullIfNotSet) {
-            var attr = GetCustomAttribute <T> (value);
+        public static string TsmFieldName<T>(this T obj, Expression<Func<T, string>> value, bool nullIfNotSet) where T : BaseOperationItem {
+            var attr = GetCustomAttribute<T>(value);
             if (attr != null && attr.Length > 0) {
                 return ((TsmDatabaseFieldAttribute)attr[0]).Name;
             } else {
@@ -23,14 +23,14 @@ namespace uOperate.TSMServer.Api.Data {
             }
         }
 
-        public static string TsmFieldName<T>(this T obj, Expression<Func<T, string>> value) {
+        public static string TsmFieldName<T>(this T obj, Expression<Func<T, string>> value) where T : BaseOperationItem {
             return obj.TsmFieldName<T>(value, false);
         }
 
-        public static Type TsmFieldType<T>(this T obj, Expression<Func<T, string>> value, bool nullIfNotSet) {
+        public static Type TsmFieldType<T>(this T obj, Expression<Func<T, string>> value, bool nullIfNotSet) where T : BaseOperationItem {
             var attr = GetCustomAttribute<T>(value);
             if (attr != null && attr.Length > 0) {
-                return ((TsmDatabaseFieldAttribute)attr[0]).FieldType;;
+                return ((TsmDatabaseFieldAttribute)attr[0]).FieldType; ;
             } else {
                 if (nullIfNotSet) {
                     return null;
@@ -41,7 +41,7 @@ namespace uOperate.TSMServer.Api.Data {
             }
         }
 
-        public static Type TsmFieldType<T>(this T obj, Expression<Func<T, string>> value) {
+        public static Type TsmFieldType<T>(this T obj, Expression<Func<T, string>> value) where T : BaseOperationItem {
             return obj.TsmFieldType<T>(value, false);
         }
 
@@ -78,7 +78,6 @@ namespace uOperate.TSMServer.Api.Data {
         public static Type TsmFieldType<T>(this PropertyInfo property) where T : TsmDatabaseFieldAttribute {
             return property.TsmFieldType<T>(false);
         }
-
 
         private static object[] GetCustomAttribute<T>(Expression<Func<T, string>> value) {
             var memberExpression = value.Body as MemberExpression;

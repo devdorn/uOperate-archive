@@ -12,15 +12,25 @@ using System.Reflection;
 namespace uOperate.TSMServer.Api.Data {
     public class Repository : IDisposable {
         protected ILog Logger;
+        private Guid context;
+        private TsmServer currentServer;
 
         private void InitLogger() {
             log4net.Config.XmlConfigurator.Configure();
             Logger = LogManager.GetLogger(GetType().FullName);
         }
 
-        public Repository() {
+        public Repository(string tsmServerId) {
             InitLogger();
+            currentServer = GetTsmServerById(tsmServerId);
+            // DUMMY!
+            currentServer.HostName = "bck-01.intern.urwtec.de";
+            if (currentServer != null) {
+                context = DsmadmProcessController.CreateProcessInstance("admin", "admin2012", currentServer.HostName);
+            }
         }
+
+        public Repository() : this(null) {}
 
         #region TsmServer
         public IEnumerable<TsmServer> GetTsmServers() {
@@ -36,11 +46,21 @@ namespace uOperate.TSMServer.Api.Data {
             return DemoData.GetUpdatedTsmServers(servers.List);
         }
 
-        public string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand command) {
+        public string ExecuteCommandOnCurrentTsmServer(ExecutionCommand command) {
+            return ExecuteCommandOnTsmServer(currentServer.Id, command);
+        }
+
+        private string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand command) {
             var result = string.Empty;
-
-            // if Error, than the error message is the result
-
+            try {
+                if (context != null) {
+                    DsmadmProcessController.Execute(context, command.Command);                    
+                }
+                // if Error, than the error message is the result
+            } catch (DsmadmException dsmEx) {
+                Logger.Error("Error in execution command", dsmEx);
+                result = dsmEx.Message;
+            }
             return result;
         }
 
@@ -189,8 +209,15 @@ namespace uOperate.TSMServer.Api.Data {
             throw new NotImplementedException();
         }
 
-        public RepositoryResult<Library> GetStoragePoolsForTsmServer(string serverId, DataFilter dataFilter) {
-            throw new NotImplementedException();
+        public RepositoryResult<StoragePool> GetStoragePoolsForCurrentTsmServer(DataFilter dataFilter) {
+            var result = new RepositoryResult<StoragePool>();
+
+            var data = QueryTsm<StoragePool>();
+
+            result.Data = data;
+            result.MaxRecordCount = data.Count();
+
+            return result;
         }
         #endregion
 
@@ -198,7 +225,67 @@ namespace uOperate.TSMServer.Api.Data {
             return DemoData.GetUpdatesForOperationItems(serverId, operationItems, operationItemType);
         }
 
-        public void Dispose() { }
+        public string GetTsmTableName<T>() {
+            var attr = typeof(T).GetCustomAttribute(typeof(TsmDatabaseTableNameAttribute));
+            string result;
+
+            if (attr != null) {
+                result = (attr as TsmDatabaseTableNameAttribute).Name;
+            } else {
+                result = typeof(T).Name;
+            }
+            return result;
+        }
+
+        public List<T> QueryTsm<T>() where T : BaseOperationItem {
+            if (context == null)
+                throw new ApplicationException("no process started");
+            
+            List<T> result = new List<T>();
+
+            PropertyInfo[] propertyInfos = typeof(T).GetProperties();
+            string tableName = GetTsmTableName<T>();
+
+            Array.Sort(propertyInfos,
+                    delegate(PropertyInfo propertyInfo1, PropertyInfo propertyInfo2) {
+                        return propertyInfo1.Name.CompareTo(propertyInfo2.Name);
+                    });
+
+            List<PropertyInfo> queriedProperties = new List<PropertyInfo>();
+            var fieldsString = new StringBuilder();
+            foreach (PropertyInfo propertyInfo in propertyInfos) {
+                var val = propertyInfo.TsmFieldName<TsmDatabaseFieldAttribute>(true);
+                if (val != null) {
+                    fieldsString.AppendFormat("{0}, ", val);
+                    queriedProperties.Add(propertyInfo);
+                }
+            }
+
+            var formatString = "select {0} from {1}";
+            //"select * from stgpools"
+            var queryText = fieldsString.ToString().TrimEnd(new []{' ', ','});
+            var query = string.Format(formatString, queryText, tableName);
+
+            var queryResult = DsmadmProcessController.Query(context, query);
+
+            foreach (var row in queryResult) {
+                var newObject = (T)Activator.CreateInstance(typeof(T));
+                var pi = queriedProperties;
+                var fieldCounter = 0;
+                foreach (var columnValue in row) {
+                    queriedProperties[fieldCounter].SetValue(newObject, columnValue);
+                    fieldCounter++;
+                }
+                result.Add(newObject);
+            }
+            return result;
+        }
+
+        public void Dispose() {
+            if (context != null && context != Guid.Empty) {
+               DsmadmProcessController.Shutdown(); 
+            }
+        }
 
         public void Save() { }
     }

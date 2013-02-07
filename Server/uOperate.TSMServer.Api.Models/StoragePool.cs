@@ -48,6 +48,7 @@ STGPOOLS	OFFSITERCLMLIMIT		VARCHAR	8	0	TRUE	Offsite Reclamation Limit
 STGPOOLS	RECLAMATIONTYPE			VARCHAR	9	0	FALSE	Reclamation Type                                                                
 STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT                                                                     
 */
+    [TsmDatabaseTableName("STGPOOLS")]
     public class StoragePool : BaseOperationItem {
         [TsmDatabaseField("STGPOOL_NAME")]
         public string StoragePoolName { get; set; }

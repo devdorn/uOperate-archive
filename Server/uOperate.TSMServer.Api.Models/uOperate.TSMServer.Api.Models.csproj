@@ -66,6 +66,7 @@
     <Compile Include="ConnectedServer.cs" />
     <Compile Include="BaseDatabaseFieldAttribute.cs" />
     <Compile Include="DatabaseLog.cs" />
+    <Compile Include="TsmDatabaseTableNameAttribute.cs" />
     <Compile Include="Datamover.cs" />
     <Compile Include="Drive.cs" />
     <Compile Include="Enums.cs" />

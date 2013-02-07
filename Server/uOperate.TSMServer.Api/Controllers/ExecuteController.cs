@@ -20,8 +20,8 @@ namespace uOperate.TSMServer.Api.Controllers {
             Logging.Log.InfoFormat("Command {0} on TsmServer {1}", commandString, serverId);
 
             var result = new ApiResult();
-            using (var repo = new Repository()) {
-                var errorString = repo.ExecuteCommandOnTsmServer(serverId, command);
+            using (var repo = new Repository(serverId)) {
+                var errorString = repo.ExecuteCommandOnCurrentTsmServer(command);
                 if (!string.IsNullOrWhiteSpace(errorString)) {
                     var status = new ResultStatus { Code = ResultStatusCodes.Error, Message = errorString };
                     result.ResultStatus = status;
