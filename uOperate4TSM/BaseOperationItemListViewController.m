@@ -894,18 +894,23 @@
 - (void)showFilterDialog:(id)sender {
     ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:self.filterItems andStyle:UITableViewStyleGrouped];
     filterController.delegate = self;
-    
-    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:filterController];
-    
-    [navController setModalPresentationStyle:UIModalPresentationFormSheet];
-    [navController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
-    
-    [self presentViewController:navController animated:YES completion:NULL];
+    filterController.modalInPopover = YES;
 
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(300, 300)
+                        : CGSizeMake(self.view.frame.size.width, self.view.frame.size.height));
+    filterController.view.frame = CGRectMake(0, 0, frameSize.width, frameSize.height);
+
+    _shouldClosePopoverOnInterfaceRotation = NO;
+    [self presentPopoverControllerWithViewController:filterController sender:sender];
 }
 
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
                        doneFiltering:(BOOL)done {
+
+    if (self.infoPopover && self.infoPopover.isPopoverVisible) {
+        [self hidePopover];
+    }
+    
     if (done) {
         // save filter
         [self saveListFilterPropertiesAsUserDefault];
