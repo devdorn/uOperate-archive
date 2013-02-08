@@ -18,8 +18,8 @@
 @property (nonatomic, copy) NSString *driveName;
 @property (nonatomic, copy) NSString *driveSerial;
 @property (nonatomic, copy) NSString *driveState;
-@property (nonatomic, copy) NSString *elementId;
-@property (nonatomic, getter = isOnline) BOOL online;
+@property (nonatomic) NSUInteger *elementId;
+@property (nonatomic, copy) NSString *online;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic, copy) NSString *libraryName;

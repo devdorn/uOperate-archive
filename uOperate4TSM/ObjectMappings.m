@@ -335,7 +335,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Drive class]];
-	[mapping mapAttributes:@"acsDriveId", @"allocatedTo", @"cleaningFrequency", @"deviceType", @"driveName", @"driveSerial", @"driveState", @"elementId", @"runningProcesses", @"online", @"itemId", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"operationItemType", @"readFormats", @"volumeName", @"writeFormats", nil];
+	[mapping mapAttributes:@"acsDriveId", @"allocatedTo", @"cleaningFrequency", @"deviceType", @"driveName", @"driveSerial", @"driveState", @"runningProcesses", @"online", @"itemId", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"operationItemType", @"readFormats", @"volumeName", @"writeFormats", nil];
 	return mapping;
 }
 @end

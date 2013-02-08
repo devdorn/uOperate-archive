@@ -11,7 +11,7 @@
 
 @interface ManagementClass : OperationItem
 
-@property (nonatomic) NSUInteger autoMigrateOnNonUse;
+@property (nonatomic) NSInteger autoMigrateOnNonUse;
 @property (nonatomic, copy) NSString *className;
 @property (nonatomic, copy) NSString *defaultManagementClass;
 @property (nonatomic, copy) NSString *managementClassDescription;

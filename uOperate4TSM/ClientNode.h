@@ -15,11 +15,11 @@
 @property (nonatomic) YesNoType aggregation;
 @property (nonatomic) FilespaceRenameType autoFilespaceRename;
 @property (nonatomic) YesNoType backupDeleteAllowed;
-@property (nonatomic) NSUInteger clientLevel;
+@property (nonatomic) NSInteger clientLevel;
 @property (nonatomic, copy) NSString *clientOSLevel;
-@property (nonatomic) NSUInteger clientRelease;
-@property (nonatomic) NSUInteger clientSubLevel;
-@property (nonatomic) NSUInteger clientVersion;
+@property (nonatomic) NSInteger clientRelease;
+@property (nonatomic) NSInteger clientSubLevel;
+@property (nonatomic) NSInteger clientVersion;
 @property (nonatomic, copy) NSString *collocationGroupName;
 @property (nonatomic, copy) NSString *contact;
 @property (nonatomic, copy) NSString *dataReadPath;

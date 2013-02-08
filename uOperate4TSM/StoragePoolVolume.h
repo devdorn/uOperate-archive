@@ -26,7 +26,7 @@
 @property (nonatomic, copy) NSString *mvsLanfreeCapable;
 @property (nonatomic) NSInteger numberOfReadErrors;
 @property (nonatomic) NSInteger numberOfTimesMounted;
-@property (nonatomic) UInt8 numberOfWritableSides;
+@property (nonatomic) NSInteger numberOfWritableSides;
 @property (nonatomic) NSInteger numberOfWriteErrors;
 @property (nonatomic, strong) NSDecimalNumber *pctReclaimableSpace;
 @property (nonatomic, strong) NSDecimalNumber *pctUtil;

@@ -1193,7 +1193,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [drive setLibraryName:[self stringWithString:@"A_Library Name" andCounter:i]];
         [drive setDriveName:[self stringWithString:@"B_Drive Name" andCounter:i]];
         [drive setDeviceType:[self stringWithString:@"C_Device Typ" andCounter:30 * i]];
-        [drive setElementId:[self stringWithString:@"D_Element Id" andCounter:40 * i]];
+        [drive setElementId:40 * i];
         [drive setAcsDriveId:[self stringWithString:@"E_Acs Drive Id" andCounter:50 * i]];
         [drive setDriveSerial:[self stringWithString:@"F_Drive Serial" andCounter:60 * i]];
         [drive setDriveState:[self stringWithString:@"G_Drive State" andCounter:70 * i]];
@@ -1201,7 +1201,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         // rest
         [drive setReadFormats:[self stringWithString:@"H_Read Formats" andCounter:80 * i]];
         [drive setWriteFormats:[self stringWithString:@"I_Write Formats" andCounter:90 * i]];
-        [drive setElementId:[self stringWithString:@"J_Element Id" andCounter:100 * i]];
+        [drive setElementId:100 * i];
         [drive setAllocatedTo:[self stringWithString:@"K_Allocated to" andCounter:110 * i]];
         [drive setLastUpdateBy:[self stringWithString:@"L_Last Updated by" andCounter:120 *i]];
         [drive setLastUpdate:[NSDate date]];        
@@ -1209,9 +1209,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         
         if (i % 3 == 0) {
             [drive setVolumeName:[self stringWithString:@"N_Volume Name" andCounter:140 * i]];
-            [drive setOnline:YES];        
+            [drive setOnline:@"Yes"];
         } else {
-            [drive setOnline:NO];        
+            [drive setOnline:@"No"];
         }
         
         drive.server = server;

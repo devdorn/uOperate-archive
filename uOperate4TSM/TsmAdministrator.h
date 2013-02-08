@@ -17,7 +17,7 @@
 @property (nonatomic, copy) NSString *clientOwnerPrivilege;
 @property (nonatomic, copy) NSString *contact;
 @property (nonatomic, copy) NSString *emailAddress;
-@property (nonatomic) UInt8 invalidSignOnCount;
+@property (nonatomic) NSInteger invalidSignOnCount;
 @property (nonatomic, strong) NSDate *lastAccessDate;
 @property (nonatomic) YesNoType locked;
 @property (nonatomic, copy) NSString *operatorPrivilege;

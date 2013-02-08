@@ -20,7 +20,7 @@
 @property (nonatomic) float durationOfLastSession;
 @property (nonatomic, copy) NSString *hLAddress;
 @property (nonatomic) float idleWaitLastSession;
-@property (nonatomic) NSUInteger invalidSignOnCount;
+@property (nonatomic) NSInteger invalidSignOnCount;
 @property (nonatomic, strong) NSDate *lastAccessDate;
 @property (nonatomic, copy) NSString *lLAddress;
 @property (nonatomic) YesNoType locked;

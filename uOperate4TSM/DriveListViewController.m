@@ -50,7 +50,9 @@
     cell.accessibilityLabel = drive.title;
     cell.accessibilityValue = [Common accessibilityValueForObject:drive staticValue:nil];
     
-    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:drive.isOnline];
+    bool isOnline = [Common string: drive.online isEqualToString:@"yes"];
+    
+    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:isOnline];
     [[cell rightImageView] setImage:statusImage];
     [cell setHideProcessIndicatorButton:!drive.hasRunningProcesses];
     

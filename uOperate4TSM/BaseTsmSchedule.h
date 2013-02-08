@@ -23,7 +23,7 @@
 @property (nonatomic, copy) NSString *month;
 @property (nonatomic) NSInteger period;
 @property (nonatomic, copy) NSString *periodUnits;
-@property (nonatomic) UInt8 priority;
+@property (nonatomic) NSInteger priority;
 @property (nonatomic, copy) NSString *profile;
 @property (nonatomic, copy) NSString *scheduleName;
 @property (nonatomic, copy) NSString *scheduleStyle;
