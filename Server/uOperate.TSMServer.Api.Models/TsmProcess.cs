@@ -13,7 +13,9 @@ PROCESSES	FILES_PROCESSED		INTEGER	0	0	TRUE	Files Processed
 PROCESSES	BYTES_PROCESSED		DECIMAL	18	0	TRUE	Bytes Processed                                                                 
 PROCESSES	STATUS			    VARCHAR	2000	0	FALSE	Status                                                                          
     */
+    [TsmDatabaseTableName("PROCESSES")]
     public class TsmProcess :BaseOperationItem {
+        [TsmDatabaseField("PROCESS_NUM", IsPrimaryKey = true)]
         public int ProcessNumber { get; set; }
         public string Description { get; set; }
         public DateTime StartDate { get; set; }

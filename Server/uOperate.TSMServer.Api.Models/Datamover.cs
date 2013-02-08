@@ -17,7 +17,9 @@ DATAMOVERS	ONLINE			    VARCHAR	40	0	FALSE	On-Line
 DATAMOVERS	LAST_UPDATE_BY		VARCHAR	64	0	FALSE	Last Update by (administrator)                                                  
 DATAMOVERS	LAST_UPDATE			TIMESTAMP	0	0	FALSE	Last Update Date/Time           
      * */
+    [TsmDatabaseTableName("DATAMOVERS")]
     public class Datamover : BaseOperationItem {
+        [TsmDatabaseField("MOVER_NAME", IsPrimaryKey = true)]
         public string MoverName { get; set; }
         public string MoverType { get; set; }
         public string HLAddress { get; set; }

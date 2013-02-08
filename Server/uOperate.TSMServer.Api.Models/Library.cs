@@ -25,7 +25,9 @@ LIBRARIES	WORMSCRATCH_CAT			INTEGER	0	0	TRUE	WORM Scratch Category
 LIBRARIES	RESETDRIVES			    ENUMERATED(YESNO_TYPE)	9	0	TRUE	Reset Drives                                                                    
 LIBRARIES	RELABELSCRATCH			ENUMERATED(YESNO_TYPE)	9	0	TRUE	Relabel Scratch                                                                      
      */
+    [TsmDatabaseTableName("LIBRARIES")]
     public class Library : BaseOperationItem {
+        [TsmDatabaseField("LIBRARY_NAME", IsPrimaryKey = true)]
         public string LibraryName { get; set; }
         public string LibraryType { get; set; }
         public int AcsId { get; set; }

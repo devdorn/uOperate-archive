@@ -25,7 +25,9 @@ ADMINS	PROFILE			    VARCHAR	500	0	TRUE	Managing profile
 ADMINS	PASSEXP			    INTEGER	0	0	FALSE	Password Expiration Period                                                      
 ADMINS	EMAIL_ADDRESS		VARCHAR	512	0	FALSE	Email Address                                                                   
      */
+    [TsmDatabaseTableName("ADMINS")]
     public class TsmAdministrator : BaseOperationItem {
+        [TsmDatabaseField("ADMIN_NAME", IsPrimaryKey = true)]
         public string AdministratorName { get; set; }
         public DateTime LastAccessDate { get; set; }
         public DateTime PasswordSetDate { get; set; }

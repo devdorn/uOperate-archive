@@ -22,6 +22,7 @@ LOG	LOG_POOL_PCT_WAIT			DECIMAL	5	2	FALSE	Log Pool Pct. Wait
 LOG	CONSUMPTION_MB			    DECIMAL	18	2	FALSE	Cumulative Consumption (MB)                                                     
 LOG	CONSUMPTION_DATE			TIMESTAMP	0	0	TRUE	Consumption Reset Date/Time                                                     
      */
+    [TsmDatabaseTableName("LOG")]
     public class DatabaseLog : BaseOperationItem {
         public int AvailableSpace { get; set; }
         public int AssignedCapacity { get; set; }

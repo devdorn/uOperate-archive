@@ -54,7 +54,10 @@ NODES	PROXY_TARGET			    VARCHAR	512	0	FALSE	Proxynode Target
 NODES	PROXY_AGENT			        VARCHAR	512	0	FALSE	Proxynode Agent                                                                 
 NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address                                                                   
      */
+    [TsmDatabaseTableName("NODES")]
     public class ClientNode : ConnectedComputer {
+        [TsmDatabaseField("NODE_NAME", IsPrimaryKey = true)]
+        public string NodeName { get; set; }
         public string PlatformName { get; set; }
         public string DomainName { get; set; }
         public string Contact { get; set; }

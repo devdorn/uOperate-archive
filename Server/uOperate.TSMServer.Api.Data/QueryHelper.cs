@@ -37,6 +37,10 @@ namespace uOperate.TSMServer.Api.Data {
             List<PropertyInfo> queriedProperties = new List<PropertyInfo>();
             var fieldsString = new StringBuilder();
             foreach (PropertyInfo propertyInfo in propertyInfos) {
+                // TODO check attribute Version against the current Servers Version!!
+                var version = propertyInfo.TsmFieldVersion<TsmDatabaseFieldAttribute>();
+                // TODO check attribute Version against the current Servers Version!!
+
                 var val = propertyInfo.TsmFieldName<TsmDatabaseFieldAttribute>(true);
                 if (val != null) {
                     fieldsString.AppendFormat("{0}, ", val);
@@ -54,6 +58,7 @@ namespace uOperate.TSMServer.Api.Data {
 
             foreach (var row in queryResult) {
                 var newObject = (T)Activator.CreateInstance(typeof(T));
+                newObject.ItemId = "";
 
                 var fieldCounter = 0;
                 foreach (var columnValue in row) {
@@ -62,8 +67,9 @@ namespace uOperate.TSMServer.Api.Data {
 
                     pi.SetValue(newObject, convertedValue);
                     // check, if we are the primary key > set this.ItemId
+                    // if we have more than on primary key (?) put them together.....
                     if (pi.TsmFieldIsKey<TsmDatabaseFieldAttribute>()) {
-                        newObject.ItemId = columnValue;
+                        newObject.ItemId += "~" + columnValue;
                     }
                     fieldCounter++;
                 }
@@ -102,6 +108,16 @@ namespace uOperate.TSMServer.Api.Data {
 
             if (type == typeof(DateTime)) {
                 result = DateTime.Parse(input);
+            }
+
+            if (type == typeof(YesNoType)) {
+                if (input.Equals("yes", StringComparison.InvariantCultureIgnoreCase)) {
+                    result = YesNoType.Yes;
+                } else if (input.Equals("no", StringComparison.InvariantCultureIgnoreCase)) {
+                    result = YesNoType.No;
+                } else { 
+                    result = YesNoType.Uncertain;
+                }
             }
 
             return result;

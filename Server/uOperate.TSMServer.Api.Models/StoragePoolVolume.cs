@@ -33,7 +33,9 @@ VOLUMES	BEGIN_RCLM_DATE		TIMESTAMP	0	0	TRUE	Begin Reclaim Period
 VOLUMES	END_RCLM_DATE		TIMESTAMP	0	0	TRUE	End Reclaim Period                                                              
 VOLUMES	VOL_ENCR_KEYMGR		VARCHAR	30	0	TRUE	Drive Encryption Key Manager                                                    
      */
+    [TsmDatabaseTableName("VOLUMES")]
     public class StoragePoolVolume : BaseOperationItem {
+        [TsmDatabaseField("VOLUME_NAME", IsPrimaryKey = true)]
         public string VolumeName { get; set; }
         public string StoragePoolName { get; set; }
         public string DeviceClassName { get; set; }

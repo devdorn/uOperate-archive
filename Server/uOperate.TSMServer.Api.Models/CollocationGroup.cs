@@ -12,7 +12,9 @@ COLLOCGROUP	CHG_TIME			        TIMESTAMP	0	0	TRUE	Last Update Date/Time
 COLLOCGROUP	CHG_ADMIN			        VARCHAR	30	0	TRUE	Last Update by (administrator)                                                  
 COLLOCGROUP	NODE_NAME			        VARCHAR	64	0	FALSE	Node Name                                                                       
      */
+    [TsmDatabaseTableName("COLLOCGROUP")]
     public class CollocationGroup : BaseOperationItem {
+        [TsmDatabaseField("COLLOCGROUP_NAME", IsPrimaryKey = true)]
         public string CollocationGroupName { get; set; }
         public string Description { get; set; }
         public string NodeName { get; set; }

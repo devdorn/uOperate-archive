@@ -19,9 +19,13 @@ MGMTCLASSES	CHG_TIME			TIMESTAMP	0	0	TRUE	Last Update Date/Time
 MGMTCLASSES	CHG_ADMIN			VARCHAR	30	0	TRUE	Last Update by (administrator)                                                  
 MGMTCLASSES	PROFILE			    VARCHAR	500	0	TRUE	Managing profile                                                                
      */
+    [TsmDatabaseTableName("MGMTCLASSES")]
     public class ManagementClass : BaseOperationItem {
+        [TsmDatabaseField("DOMAIN_NAME", IsPrimaryKey = true)]
         public string DomainName { get; set; }
+        [TsmDatabaseField("SET_NAME", IsPrimaryKey = true)]
         public string SetName { get; set; }
+        [TsmDatabaseField("CLASS_NAME", IsPrimaryKey = true)]
         public string ClassName { get; set; }
         public string DefaultManagementClass { get; set; }
         public string Description { get; set; }
@@ -32,5 +36,12 @@ MGMTCLASSES	PROFILE			    VARCHAR	500	0	TRUE	Managing profile
         public string Profile { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
+
+        // TODO: what exactly is the id? 
+        public string ItemId {
+            get {
+                return "TOBEDEFINED!!!";
+            }
+        }
     }
 }

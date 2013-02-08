@@ -27,7 +27,9 @@ SESSIONS	OUTPUT_VOL_ACCESS	VARCHAR	1024	0	TRUE	Current output volume(s)
 SESSIONS	LAST_VERB			VARCHAR	30	0	TRUE	Last Verb                                                                       
 SESSIONS	VERB_STATE			VARCHAR	20	0	TRUE	Verb State                                                                      
      */
+    [TsmDatabaseTableName("SESSIONS")]
     public class TsmSession : BaseOperationItem {
+        [TsmDatabaseField("SESSION_ID", IsPrimaryKey = true)]
         public int SessionId { get; set; }
         public DateTime StartDate { get; set; }
         public string CommunicationMethod { get; set; }

@@ -55,7 +55,16 @@ namespace uOperate.TSMServer.Api.Data {
             }
 
         }
-        
+
+        public static string TsmFieldVersion<T>(this T obj, Expression<Func<T, string>> value) where T : BaseOperationItem {
+            var attr = GetCustomAttribute<T>(value);
+            if (attr != null && attr.Length > 0) {
+                return ((TsmDatabaseFieldAttribute)attr[0]).Version;
+            } else {
+                return null;
+            }
+        }
+
         private static object[] GetCustomAttribute<T>(Expression<Func<T, string>> value) {
             var memberExpression = value.Body as MemberExpression;
             var attr = memberExpression.Member.GetCustomAttributes(typeof(BaseDatabaseFieldAttribute), true);
@@ -104,6 +113,15 @@ namespace uOperate.TSMServer.Api.Data {
                 return (attr[0] as T).IsPrimaryKey;
             } else {
                 return false;
+            }
+        }
+
+        public static string TsmFieldVersion<T>(this PropertyInfo property) where T : TsmDatabaseFieldAttribute {
+            var attr = property.GetCustomAttributes(typeof(T), false);
+            if (attr != null && attr.Length > 0) {
+                return (attr[0] as T).Version;
+            } else {
+                return null;
             }
         }
 

@@ -36,10 +36,13 @@ SERVERS	VVNODE_PWSET_TIME	TIMESTAMP	0	0	FALSE	Virtual Volume Password Set Date/T
 SERVERS	VVNODE_INVALID_PWC	SMALLINT	0	0	FALSE	Invalid Sign-on Count for Virtual Volume Node                                   
 SERVERS	VALIDATEPROTOCOL	VARCHAR	8	0	FALSE	Validate Protocol                                                               
      */
+    [TsmDatabaseTableName("SERVERS")]
     public class ConnectedServer : ConnectedComputer {
+        [TsmDatabaseField("SERVER_NAME", IsPrimaryKey = true)]
         public string ServerName { get; set; }
         public string Description { get; set; }
         public YesNoType AllowReplacement { get; set; }
+        public string NodeName { get; set; }
         public int GraceDeletionPeriod { get; set; }
         public string Profile { get; set; }
         public string ServerPasswordSet { get; set; }
