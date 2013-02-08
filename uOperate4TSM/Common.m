@@ -157,25 +157,25 @@
     return [f numberFromString:string];
 }
 
-+ (NSString *)stringFromYesNoType:(YesNoType)yesNoType {
-    NSString *result = @"";
-    switch (yesNoType) {
-        case YesNoTypeNo: {
-            result = @"No";
-            break;
-        }
-        case YesNoTypeYes: {
-            result = @"Yes";
-            break;
-        }
-        case YesNoTypeUncertain: {
-            result = @"Uncertain";
-            break;
-        }
-    }
-    
-    return result;
-}
+//+ (NSString *)stringFromYesNoType:(YesNoType)yesNoType {
+//    NSString *result = @"";
+//    switch (yesNoType) {
+//        case YesNoTypeNo: {
+//            result = @"No";
+//            break;
+//        }
+//        case YesNoTypeYes: {
+//            result = @"Yes";
+//            break;
+//        }
+//        case YesNoTypeUncertain: {
+//            result = @"Uncertain";
+//            break;
+//        }
+//    }
+//    
+//    return result;
+//}
 
 + (BOOL)isIPad {
     return ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad);

@@ -23,7 +23,7 @@
 + (NSString *)localizedBoolean:(BOOL)value;
 + (NSString *)booleanToString:(BOOL)value;
 + (NSNumber *)numberWithString:(NSString *)string;
-+ (NSString *)stringFromYesNoType:(YesNoType)yesNoType;
+//+ (NSString *)stringFromYesNoType:(YesNoType)yesNoType;
 
 + (NSString *)localizedStringWithLocalisationPrefix:(NSString *)prefix;
 + (NSString *)localizedString:(NSString *)string withLocalisationPrefix:(NSString *)prefix;

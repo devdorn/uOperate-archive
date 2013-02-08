@@ -13,7 +13,7 @@
 @interface ClientOptionSet : OperationItem
 
 @property (nonatomic, copy) NSString *force;
-@property (nonatomic) YesNoType obsolete;
+@property (nonatomic, copy) NSString *obsolete;
 @property (nonatomic, copy) NSString *optionName;
 @property (nonatomic, copy) NSString *optionSetName;
 @property (nonatomic, copy) NSString *optionValue;

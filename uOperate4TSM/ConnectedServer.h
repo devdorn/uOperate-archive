@@ -11,7 +11,7 @@
 
 @interface ConnectedServer : ConnectedComputer
 
-@property (nonatomic) YesNoType allowReplacement;
+@property (nonatomic, copy) NSString *allowReplacement;
 @property (nonatomic, copy) NSString *connectedServerDescription;
 @property (nonatomic) NSInteger graceDeletionPeriod;
 @property (nonatomic, copy) NSString *profile;

@@ -25,7 +25,7 @@
 @property (nonatomic, copy) NSString *profile;
 @property (nonatomic) NSInteger retainMinimumDays;
 @property (nonatomic, copy) NSString *retainVersion;
-@property (nonatomic) RetentionInitiation retentionInitiation;
+@property (nonatomic, copy) NSString *retentionInitiation;
 @property (nonatomic, copy) NSString *serialization;
 @property (nonatomic, copy) NSString *setName;
 

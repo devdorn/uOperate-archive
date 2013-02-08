@@ -1252,13 +1252,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [library setAutolabel:[self stringWithString:@"Autolabel" andCounter:50 * i]];
         
         if (i % 3 == 0) {
-            [library setShared:YES];        
-            [library setLanFree:NO];        
-            [library setObeyMountRetention:YES];
-            [library setRelabelScratch:YES];
+            [library setShared:@"Yes"];
+            [library setLanFree:@"No"];
+            [library setObeyMountRetention:@"Yes"];
+            [library setRelabelScratch:@"Yes"];
         } else {
-            [library setShared:NO];        
-            [library setLanFree:YES];
+            [library setShared:@"No"];
+            [library setLanFree:@"Yes"];
             [library setObeyMountRetention:NO];             
             [library setRelabelScratch:NO];
         }

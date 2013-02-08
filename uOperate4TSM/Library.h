@@ -14,19 +14,19 @@
 @property (nonatomic) NSInteger acsId;
 @property (nonatomic, copy) NSString *autolabel;
 @property (nonatomic, copy) NSString *externalMgr;
-@property (nonatomic) YesNoType lanFree;
+@property (nonatomic, copy) NSString *lanFree;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic, copy) NSString *libraryName;
 @property (nonatomic, copy) NSString *librarySerial;
 @property (nonatomic, copy) NSString *libraryType;
-@property (nonatomic) YesNoType obeyMountRetention;
+@property (nonatomic, copy) NSString *obeyMountRetention;
 @property (nonatomic, copy) NSString *primaryLibMgr;
 @property (nonatomic) NSInteger privateCategory;
-@property (nonatomic) YesNoType relabelScratch;
-@property (nonatomic) YesNoType resetDrives;
+@property (nonatomic, copy) NSString *relabelScratch;
+@property (nonatomic, copy) NSString *resetDrives;
 @property (nonatomic) NSInteger scratchCategory;
-@property (nonatomic) YesNoType shared;
+@property (nonatomic, copy) NSString *shared;
 @property (nonatomic) NSInteger wormScratchCat;
 
 @end

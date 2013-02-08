@@ -46,54 +46,54 @@ typedef enum SortDirection{
     SortDirectionDescending
 } SortDirection;
 
-typedef enum YesNoType{
-    YesNoTypeNo,
-    YesNoTypeYes,
-    YesNoTypeUncertain
-} YesNoType;
+//typedef enum YesNoType{
+//    YesNoTypeNo,
+//    YesNoTypeYes,
+//    YesNoTypeUncertain
+//} YesNoType;
 
-typedef enum RetentionInitiation{
-    RetentionInitiationCreation,
-    RetentionInitiationEvent
-} RetentionInitiation;
-
-typedef enum BackupStatus{
-    BackupStatusActiveVersion,
-    BackupStatusInactiveVersion,
-    BackupStatusUnknown
-} BackupStatus;
-
-typedef enum ObjectType{
-    ObjectTypeDir,
-    ObjectTypeFile,
-    ObjectTypeImage,
-    ObjectTypeBackupSetFull,
-    ObjectTypeImageBase,
-    ObjectTypeImageDelta,
-    ObjectTypeImageVolExtent,
-    ObjectTypeImageVolData,
-    ObjectTypeImageObfExtent,
-    ObjectTypeImageObgData,
-    ObjectTypeUnknown,
-    ObjectTypeGroupBase,
-    ObjectTypeGroupDiff,
-    ObjectTypeGroupList,
-    ObjectTypeToc,
-    ObjectTypeBackupSetDiff
-} ObjectType;
-
-typedef enum CompressType{
-    CompressTypeNo,
-    CompressTypeYes,
-    CompressTypeClient
-} CompressType;
-
-typedef enum FilespaceRenameType{
-    FilespaceRenameTypeNo,
-    FilespaceRenameTypeYes,
-    FilespaceRenameTypeClient
-} FilespaceRenameType;
-
+//typedef enum RetentionInitiation{
+//    RetentionInitiationCreation,
+//    RetentionInitiationEvent
+//} RetentionInitiation;
+//
+//typedef enum BackupStatus{
+//    BackupStatusActiveVersion,
+//    BackupStatusInactiveVersion,
+//    BackupStatusUnknown
+//} BackupStatus;
+//
+//typedef enum ObjectType{
+//    ObjectTypeDir,
+//    ObjectTypeFile,
+//    ObjectTypeImage,
+//    ObjectTypeBackupSetFull,
+//    ObjectTypeImageBase,
+//    ObjectTypeImageDelta,
+//    ObjectTypeImageVolExtent,
+//    ObjectTypeImageVolData,
+//    ObjectTypeImageObfExtent,
+//    ObjectTypeImageObgData,
+//    ObjectTypeUnknown,
+//    ObjectTypeGroupBase,
+//    ObjectTypeGroupDiff,
+//    ObjectTypeGroupList,
+//    ObjectTypeToc,
+//    ObjectTypeBackupSetDiff
+//} ObjectType;
+//
+//typedef enum CompressType{
+//    CompressTypeNo,
+//    CompressTypeYes,
+//    CompressTypeClient
+//} CompressType;
+//
+//typedef enum FilespaceRenameType{
+//    FilespaceRenameTypeNo,
+//    FilespaceRenameTypeYes,
+//    FilespaceRenameTypeClient
+//} FilespaceRenameType;
+//
 
 typedef enum DeviceClassAccessStrategie{
     DeviceClassAccessStrategieSequential,

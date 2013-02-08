@@ -11,19 +11,19 @@
 
 @interface ConnectedComputer : OperationItem
 
-@property (nonatomic) YesNoType archiveDeleteAllowed;
+@property (nonatomic, copy) NSString *archiveDeleteAllowed;
 @property (nonatomic, strong) NSDecimalNumber *bytesReceivedLastSession;
 @property (nonatomic, strong) NSDecimalNumber *bytesSendLastSession;
 @property (nonatomic, copy) NSString *communicationMethodLastSession;
 @property (nonatomic) float communicationWaitLastSession;
-@property (nonatomic) CompressType compression;
+@property (nonatomic, copy) NSString *compression;
 @property (nonatomic) float durationOfLastSession;
 @property (nonatomic, copy) NSString *hLAddress;
 @property (nonatomic) float idleWaitLastSession;
 @property (nonatomic) NSInteger invalidSignOnCount;
 @property (nonatomic, strong) NSDate *lastAccessDate;
 @property (nonatomic, copy) NSString *lLAddress;
-@property (nonatomic) YesNoType locked;
+@property (nonatomic, copy) NSString *locked;
 @property (nonatomic) float mediaWaitLastSession;
 @property (nonatomic, copy) NSString *nodeName;
 @property (nonatomic, strong) NSDate *passwordSetDate;

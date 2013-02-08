@@ -19,7 +19,7 @@
 @property (nonatomic, copy) NSString *emailAddress;
 @property (nonatomic) NSInteger invalidSignOnCount;
 @property (nonatomic, strong) NSDate *lastAccessDate;
-@property (nonatomic) YesNoType locked;
+@property (nonatomic, copy) NSString *locked;
 @property (nonatomic, copy) NSString *operatorPrivilege;
 @property (nonatomic) NSInteger passwordExpirationPeriod;
 @property (nonatomic, strong) NSDate *passwordSetDate;

@@ -12,9 +12,9 @@
 
 @interface ClientNode : ConnectedComputer
 
-@property (nonatomic) YesNoType aggregation;
-@property (nonatomic) FilespaceRenameType autoFilespaceRename;
-@property (nonatomic) YesNoType backupDeleteAllowed;
+@property (nonatomic, copy) NSString *aggregation;
+@property (nonatomic, copy) NSString *autoFilespaceRename;
+@property (nonatomic, copy) NSString *backupDeleteAllowed;
 @property (nonatomic) NSInteger clientLevel;
 @property (nonatomic, copy) NSString *clientOSLevel;
 @property (nonatomic) NSInteger clientRelease;
@@ -28,7 +28,7 @@
 @property (nonatomic, copy) NSString *emailAddress;
 @property (nonatomic, copy) NSString *guid;
 @property (nonatomic) float idleWaitLastSession;
-@property (nonatomic) YesNoType keepMountPoint;
+@property (nonatomic, copy) NSString *keepMountPoint;
 @property (nonatomic) NSInteger maximumMountPointsAllowed;
 @property (nonatomic, copy) NSString *nodeType;
 @property (nonatomic, copy) NSString *optionSet;
