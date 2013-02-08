@@ -59,6 +59,7 @@
     <Compile Include="Configuration\InstanceElement.cs" />
     <Compile Include="Configuration\InstanceElementCollection.cs" />
     <Compile Include="Configuration\InstanceRoles.cs" />
+    <Compile Include="DsmadmExceptionExtensions.cs" />
     <Compile Include="Dsm\DsmadmDisplayMode.cs" />
     <Compile Include="Dsm\DsmadmException.cs" />
     <Compile Include="Dsm\DsmadmOutputEventArgs.cs" />

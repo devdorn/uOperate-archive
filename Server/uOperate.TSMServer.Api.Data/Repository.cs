@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Linq.Dynamic;
 using uOperate.TSMServer.Api.Models;
+using uOperate.TSMServer.Api.Core;
 using uOperate.TSMServer.Api.Core.Dsm;
 using System.Threading;
 using System.Reflection;
@@ -58,12 +59,11 @@ namespace uOperate.TSMServer.Api.Data {
                 }
                 // if Error, than the error message is the result
             } catch (DsmadmException dsmEx) {
-                Logger.Error("Error in execution command", dsmEx);
+                Logger.Error(string.Format("Error in execution command:{0}\n", dsmEx.FormatedString()), dsmEx);
                 result = dsmEx.Message;
             }
             return result;
         }
-
         #endregion
 
         #region Processes
@@ -282,9 +282,7 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         public void Dispose() {
-            if (context != null && context != Guid.Empty) {
-               DsmadmProcessController.Shutdown(); 
-            }
+           
         }
 
         public void Save() { }
