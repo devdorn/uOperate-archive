@@ -27,11 +27,8 @@ CLIENTOPTS	WHEN_OBSOLETE			        VARCHAR	10	0	FALSE	When Obsolete?
         public YesNoType Obsolete { get; set; }
         public string WhenObsolete { get; set; }
 
-        // TODO: what exactly is the id? 
-        public string ItemId {
-            get {
-                return "TOBEDEFINED!!!";
-            }
+        public ClientOptionSet() {
+            this.OperationItemType = OperationItemType.ClientOptionSet;
         }
     }
 }

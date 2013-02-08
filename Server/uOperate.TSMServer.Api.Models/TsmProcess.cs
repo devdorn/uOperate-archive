@@ -22,5 +22,9 @@ PROCESSES	STATUS			    VARCHAR	2000	0	FALSE	Status
         public int FilesProcessed { get; set; }
         public decimal BytesProcessed { get; set; }
         public string Status { get; set; }
+
+        public TsmProcess() {
+            this.OperationItemType = OperationItemType.TsmProcess;
+        }
     }
 }

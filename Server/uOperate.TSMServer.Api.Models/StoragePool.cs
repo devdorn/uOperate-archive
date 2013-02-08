@@ -101,5 +101,9 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         
         // information comes from the deviceclass table. We have to query for DeviceClassName.... 
         public DeviceClassAccessStrategie DeviceClassAccessStrategie { get; set; }
+
+        public StoragePool() {
+            this.OperationItemType = OperationItemType.StoragePool;
+        }
     }
 }

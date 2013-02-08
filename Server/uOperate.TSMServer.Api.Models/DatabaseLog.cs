@@ -39,5 +39,9 @@ LOG	CONSUMPTION_DATE			TIMESTAMP	0	0	TRUE	Consumption Reset Date/Time
         public decimal LogPoolPctWait { get; set; }
         public decimal CumulativeConsumtion { get; set; }
         public DateTime ConsumptionResetDate { get; set; }
+
+        public DatabaseLog() {
+            this.OperationItemType = OperationItemType.DatabaseLog;
+        }
     }
 }

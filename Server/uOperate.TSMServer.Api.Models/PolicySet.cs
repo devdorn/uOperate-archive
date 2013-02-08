@@ -26,11 +26,8 @@ POLICYSETS	PROFILE			    VARCHAR	500	0	TRUE	Managing profile
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
 
-        // TODO: what exactly is the id? 
-        public string ItemId {
-            get {
-                return "TOBEDEFINED!!!";
-            }
+        public PolicySet() {
+            this.OperationItemType = OperationItemType.PolicySet;
         }
     }
 }

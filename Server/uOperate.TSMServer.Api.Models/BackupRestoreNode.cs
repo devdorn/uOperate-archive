@@ -35,11 +35,9 @@ BACKUPS	    CLASS_NAME			                    VARCHAR	30	0	FALSE	Mgmt Class Name
         public string Owner { get; set; }
         public string ClassName { get; set; }
 
-        // TODO: what exactly is the id? 
-        public string ItemId {
-            get {
-                return "TOBEDEFINED!!!";
-            }
+        public BackupRestoreNode() {
+            this.OperationItemType = OperationItemType.BackupRestoreNode;
         }
+
     }
 }

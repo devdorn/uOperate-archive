@@ -20,5 +20,10 @@ COLLOCGROUP	NODE_NAME			        VARCHAR	64	0	FALSE	Node Name
         public string NodeName { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
+
+
+        public CollocationGroup() {
+            this.OperationItemType = OperationItemType.CollocationGroup;
+        }
     }
 }

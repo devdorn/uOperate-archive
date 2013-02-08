@@ -46,5 +46,9 @@ ADMINS	EMAIL_ADDRESS		VARCHAR	512	0	FALSE	Email Address
         public string Profile { get; set; }
         public int PasswordExpirationPeriod { get; set; }
         public string EmailAddress { get; set; }
+
+        public TsmAdministrator() {
+            this.OperationItemType = OperationItemType.TsmAdministrator;
+        }
     }
 }

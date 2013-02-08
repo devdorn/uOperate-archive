@@ -30,5 +30,9 @@ DATAMOVERS	LAST_UPDATE			TIMESTAMP	0	0	FALSE	Last Update Date/Time
         public bool Online { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
+
+        public Datamover() {
+            this.OperationItemType = OperationItemType.Datamover;
+        }
     }
 }

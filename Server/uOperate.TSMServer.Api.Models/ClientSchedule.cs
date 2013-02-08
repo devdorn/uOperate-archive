@@ -37,11 +37,8 @@ CLIENT_SCHEDULES	WEEKOFMONTH			    VARCHAR	50	0	TRUE	Week of Month
         public string Options { get; set; }
         public string Objects { get; set; }
 
-        // TODO: what exactly is the id? 
-        public string ItemId {
-            get {
-                return "TOBEDEFINED!!!";
-            }
+        public ClientSchedule() {
+            this.OperationItemType = OperationItemType.ClientSchedule;
         }
     }
 }

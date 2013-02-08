@@ -62,5 +62,9 @@ VOLUMES	VOL_ENCR_KEYMGR		VARCHAR	30	0	TRUE	Drive Encryption Key Manager
         public string DriveEncryptionKeyManager { get; set; }
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
+
+        public StoragePoolVolume() {
+            this.OperationItemType = OperationItemType.StoragePoolVolume;
+        }
     }
 }

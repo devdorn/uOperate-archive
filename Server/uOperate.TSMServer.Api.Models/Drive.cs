@@ -44,13 +44,6 @@ DRIVES	VOLUME_NAME			        VARCHAR	1024	0	TRUE	Volume Name
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
 
-        // TODO: what exactly is the id? 
-        public string ItemId {
-            get {
-                return "TOBEDEFINED!!!";
-            }
-        }
-
         public Drive() {
             this.OperationItemType = OperationItemType.Drive;
         }

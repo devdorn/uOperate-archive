@@ -38,11 +38,8 @@ AR_COPYGROUPS	RETMIN			        INTEGER	0	0	TRUE	Retain Minimum Days
         public RetentionInitiation RetentionInitiation { get; set; }
         public int RetainMinimumDays { get; set; }
 
-        // TODO: what exactly is the id? 
-        public string ItemId {
-            get {
-                return "TOBEDEFINED!!!";
-            }
+        public ArCopyGroup() {
+            this.OperationItemType = OperationItemType.ArCopyGroup;
         }
     }
 }

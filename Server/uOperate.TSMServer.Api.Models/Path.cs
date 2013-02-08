@@ -44,11 +44,8 @@ PATHS	LAST_UPDATE			                TIMESTAMP	0	0	FALSE	Last Update Date/Time
         public string LastUpdateBy { get; set; }
         public DateTime LastUpdate { get; set; }
 
-        // TODO: what exactly is the id? 
-        public string ItemId {
-            get {
-                return "TOBEDEFINED!!!";
-            }
+        public Path() {
+            this.OperationItemType = OperationItemType.Path;
         }
     }
 }

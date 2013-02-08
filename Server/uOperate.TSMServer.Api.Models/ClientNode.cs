@@ -86,5 +86,10 @@ NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address
         public string ProxyNodeTarget { get; set; }
         public string ProxyNodeAgent { get; set; }
         public string EmailAddress { get; set; }
+
+        public ClientNode() {
+            this.OperationItemType = OperationItemType.ClientNode;
+        }
+
     }
 }

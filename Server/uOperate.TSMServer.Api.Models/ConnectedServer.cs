@@ -50,5 +50,10 @@ SERVERS	VALIDATEPROTOCOL	VARCHAR	8	0	FALSE	Validate Protocol
         public DateTime VirtualVolumePasswordSetDate { get; set; }
         public byte VirtualVolumeInvalidSignOnCount { get; set; }
         public string ValidateProtocol { get; set; }
+
+        public ConnectedServer() {
+            this.OperationItemType = OperationItemType.ConnectedServer;
+        }
+
     }
 }

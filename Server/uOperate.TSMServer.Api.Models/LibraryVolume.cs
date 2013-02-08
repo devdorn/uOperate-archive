@@ -35,12 +35,5 @@ LIBVOLUMES	MEDIATYPE			    VARCHAR	16	0	TRUE	Media Type
         public LibraryVolume() {
             this.OperationItemType = OperationItemType.LibraryVolume;
         }
-
-        // TODO: what exactly is the id? 
-        public string ItemId {
-            get {
-                return "TOBEDEFINED!!!";
-            }
-        }
     }
 }

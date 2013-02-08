@@ -50,5 +50,9 @@ SESSIONS	VERB_STATE			VARCHAR	20	0	TRUE	Verb State
         public string OutputVolAccess { get; set; }
         public string LastVerb { get; set; }
         public string VerbState { get; set; }
+
+        public TsmSession() {
+            this.OperationItemType = OperationItemType.TsmSession;
+        }
     }
 }
