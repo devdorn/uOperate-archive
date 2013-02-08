@@ -271,7 +271,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ClientSchedule class]];
-	[mapping mapAttributes:@"actions", @"lastUpdate", @"lastUpdateBy", @"dayOfMonth", @"dayOfWeek", @"domainName", @"duration", @"durationUnits", @"expiration", @"runningProcesses", @"itemId", @"month", @"objects", @"operationItemType", @"options", @"period", @"periodUnits", @"priority", @"profile", @"scheduleName", @"scheduleStyle", @"startDate", @"startTime", @"weekOfMonth", nil];
+	[mapping mapAttributes:@"action", @"lastUpdate", @"lastUpdateBy", @"dayOfMonth", @"dayOfWeek", @"domainName", @"duration", @"durationUnits", @"expiration", @"runningProcesses", @"itemId", @"month", @"objects", @"operationItemType", @"options", @"period", @"periodUnits", @"priority", @"profile", @"scheduleName", @"scheduleStyle", @"startDate", @"startTime", @"weekOfMonth", nil];
 
     [mapping mapKeyPath:@"description" toAttribute:@"baseTsmScheduleDescription"];
 	

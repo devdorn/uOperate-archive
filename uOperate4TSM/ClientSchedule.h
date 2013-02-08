@@ -11,7 +11,7 @@
 
 @interface ClientSchedule : BaseTsmSchedule
 
-@property (nonatomic, copy) NSString *actions;
+@property (nonatomic, copy) NSString *action;
 @property (nonatomic, copy) NSString *domainName;
 @property (nonatomic, copy) NSString *objects;
 @property (nonatomic, copy) NSString *options;
