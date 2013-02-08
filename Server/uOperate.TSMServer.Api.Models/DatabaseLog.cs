@@ -22,21 +22,41 @@ LOG	LOG_POOL_PCT_WAIT			DECIMAL	5	2	FALSE	Log Pool Pct. Wait
 LOG	CONSUMPTION_MB			    DECIMAL	18	2	FALSE	Cumulative Consumption (MB)                                                     
 LOG	CONSUMPTION_DATE			TIMESTAMP	0	0	TRUE	Consumption Reset Date/Time                                                     
      */
+    [TsmDatabaseTable("LOG")]
     public class DatabaseLog : BaseOperationItem {
+        [TsmDatabaseField("AVAIL_SPACE_MB")]
         public int AvailableSpace { get; set; }
+        [TsmDatabaseField("CAPACITY_MB")]
         public int AssignedCapacity { get; set; }
+        [TsmDatabaseField("MAX_EXTENSION_MB")]
         public int MaximumExtension { get; set; }
+        [TsmDatabaseField("MAX_REDUCTION_MB")]
         public int MaximumReduction { get; set; }
-        public byte PageSize { get; set; }
+        [TsmDatabaseField("PAGE_SIZE")]
+        public int PageSize { get; set; }
+        [TsmDatabaseField("USABLE_PAGES")]
         public int TotalUsablePages { get; set; }
+        [TsmDatabaseField("USED_PAGES")]
         public int UsedPages { get; set; }
+        [TsmDatabaseField("PCT_UTILIZED")]
         public decimal PctUtil { get; set; }
+        [TsmDatabaseField("MAX_PCT_UTILIZED")]
         public decimal MaxPctUtil { get; set; }
+        [TsmDatabaseField("PHYSICAL_VOLUMES")]
         public int PhysicalVolumes { get; set; }
+        [TsmDatabaseField("LOG_POOL_PAGES")]
         public int LogPoolPages { get; set; }
+        [TsmDatabaseField("LOG_POOL_PCT_UTIL")]
         public decimal LogPoolPctUtil { get; set; }
+        [TsmDatabaseField("LOG_POOL_PCT_WAIT")]
         public decimal LogPoolPctWait { get; set; }
+        [TsmDatabaseField("CONSUMPTION_MB")]
         public decimal CumulativeConsumtion { get; set; }
+        [TsmDatabaseField("CONSUMPTION_DATE")]
         public DateTime ConsumptionResetDate { get; set; }
+
+        public DatabaseLog() {
+            this.OperationItemType = OperationItemType.DatabaseLog;
+        }
     }
 }

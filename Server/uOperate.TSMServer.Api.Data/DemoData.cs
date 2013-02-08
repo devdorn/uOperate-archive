@@ -126,8 +126,8 @@ namespace uOperate.TSMServer.Api.Data {
                     DriveName = driveName,
                     DriveSerial = "DriveSerial",
                     DriveState = "DriveState",
-                    ElementId = "ElementId",
-                    Online = (i % 2 == 0),
+                    ElementId = i,
+                    Online = (i % 2 == 0) ? "Yes" : "No",
                     LastUpdate = DateTime.Now,
                     LastUpdateBy = "LastUpdateBy",
                     LibraryName = "LibraryName " + i,
@@ -172,8 +172,7 @@ namespace uOperate.TSMServer.Api.Data {
                     PrimaryLibMgr = "PrimaryLibMgr",
                     PrivateCategory = i,
                     ScratchCategory = i,
-                    WormScratchCat = i,
-                    WWNNumber = "WWNNumber"
+                    WormScratchCat = i
                 };
 
                 if (i % 3 == 0) {
@@ -186,7 +185,7 @@ namespace uOperate.TSMServer.Api.Data {
                     l.LibraryType = "SCSI";
                 }
 
-                YesNoType yesNo = (i % 3 == 0) ? YesNoType.Yes : YesNoType.No;
+                string yesNo = (i % 3 == 0) ? "Yes" : "No";
 
                 l.Shared = yesNo;
                 l.LanFree = yesNo;

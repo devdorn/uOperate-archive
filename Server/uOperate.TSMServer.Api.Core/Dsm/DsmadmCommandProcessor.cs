@@ -25,7 +25,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
    /// Tivoli Storage Managers bereitstellt.
    /// </summary>
    // -------------------------------------------------------------------------
-   public class DsmadmCommandProcessor {
+   internal class DsmadmCommandProcessor: IDisposable {
 
       #region Constructors
 
@@ -204,6 +204,18 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       #endregion
 
 
+      #region Interface implementations
+      #region IDisplosable
+      /// <summary>
+      /// <see cref="System.IDisposable.Dispose"/>
+      /// </summary>
+      public void Dispose() {
+         this.StopProcess();
+      }
+      #endregion
+      #endregion
+
+
       #region Methods
       /// <summary>
       /// Startet den dsmadmc Prozess.
@@ -242,7 +254,9 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
                RegexOptions.IgnorePatternWhitespace ) == true ) {
                break;
             }
-            l.Add( new StringBuilder( s ) );
+            if ( s.Trim() != string.Empty ) {
+               l.Add( new StringBuilder( s ) );
+            }
          }
          return ( l );
       }
@@ -251,16 +265,20 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// Stoppt den dsmadmc Prozess. 
       /// </summary>
       public void StopProcess() {
-         if ( ( this.p != null ) && ( this.p.HasExited == false ) ) {
-            // QUIT 
-            this.WriteTo( Properties.Resources.DsmadmcCommandQuit );
-            this.p.WaitForExit( 3000 );
-            if ( p.HasExited == false ) {
-               // Prozess reagiert nach 3 Sekunden nicht
-               this.p.Kill();
-               this.p = null;
+         try {
+            if ( ( this.p != null ) && ( this.p.HasExited == false ) ) {
+               // QUIT 
+               this.WriteTo( Properties.Resources.DsmadmcCommandQuit );
+               this.p.WaitForExit( 3000 );
+               if ( p.HasExited == false ) {
+                  // Prozess reagiert nach 3 Sekunden nicht
+                  this.p.Kill();
+               }
             }
+            this.p = null;
+         } catch {
          }
+         GC.SuppressFinalize( this );
       }
 
       /// <summary>
@@ -295,7 +313,9 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
                   RegexOptions.IgnorePatternWhitespace ) == true ) {
                   break;
                }
-               l.Add( new StringBuilder( s ) );
+               if ( s.Trim() != string.Empty) {
+                  l.Add( new StringBuilder( s ) );
+               }
             }
          }
          return ( l );

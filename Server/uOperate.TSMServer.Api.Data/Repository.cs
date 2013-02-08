@@ -5,21 +5,33 @@ using System.Linq;
 using System.Text;
 using System.Linq.Dynamic;
 using uOperate.TSMServer.Api.Models;
+using uOperate.TSMServer.Api.Core;
 using uOperate.TSMServer.Api.Core.Dsm;
 using System.Threading;
+using System.Reflection;
 
 namespace uOperate.TSMServer.Api.Data {
     public class Repository : IDisposable {
         protected ILog Logger;
+        private Guid context;
+        private TsmServer currentServer;
 
         private void InitLogger() {
             log4net.Config.XmlConfigurator.Configure();
             Logger = LogManager.GetLogger(GetType().FullName);
         }
 
-        public Repository() {
+        public Repository(string tsmServerId) {
             InitLogger();
+            currentServer = GetTsmServerById(tsmServerId);
+            // DUMMY!
+            currentServer.HostName = "bck-01.intern.urwtec.de";
+            if (currentServer != null) {
+                context = DsmadmProcessController.CreateProcessInstance("admin", "admin2012", currentServer.HostName);
+            }
         }
+
+        public Repository() : this(null) {}
 
         #region TsmServer
         public IEnumerable<TsmServer> GetTsmServers() {
@@ -35,14 +47,23 @@ namespace uOperate.TSMServer.Api.Data {
             return DemoData.GetUpdatedTsmServers(servers.List);
         }
 
-        public string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand command) {
-            var result = string.Empty;
-
-            // if Error, than the error message is the result
-
-            return result;
+        public string ExecuteCommandOnCurrentTsmServer(ExecutionCommand command) {
+            return ExecuteCommandOnTsmServer(currentServer.Id, command);
         }
 
+        private string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand command) {
+            var result = string.Empty;
+            try {
+                if (context != null) {
+                    DsmadmProcessController.Execute(context, command.Command);                    
+                }
+                // if Error, than the error message is the result
+            } catch (DsmadmException dsmEx) {
+                Logger.Error(string.Format("Error in execution command:{0}\n", dsmEx.FormatedString()), dsmEx);
+                result = dsmEx.Message;
+            }
+            return result;
+        }
         #endregion
 
         #region Processes
@@ -157,56 +178,53 @@ namespace uOperate.TSMServer.Api.Data {
         #region STGPools
 
         public string GetDummyStgPoolsForTsmServer(string serverId) {
-            //var interpreter = new DsmadmCommandProcessor();
-
-            //sAutoResetEvent waitHandle = new AutoResetEvent(false);
             var result = new StringBuilder();
+            var storagePool = new StoragePool();
+            result.Append("\n\n***LAMBDA ATTRIBUTE TEST***\n\n");
+            result.AppendFormat("StoragePoolName = '{0}\n'", storagePool.TsmFieldName(v => v.StoragePoolName));
 
-            //interpreter.TcpServerAddress = "bck-01.intern.urwtec.de";
-            //interpreter.TcpPort = 1500;
-            //interpreter.UserId = "admin";
-            //interpreter.Password = "admin2012";
-            //interpreter.TabDelimited = true;
-            //interpreter.ProcessEnded += (sender, e) => {
-            //    // waitHandle.Set();
-            //    var x = e;
-            //};
+            PropertyInfo[] propertyInfos = typeof(StoragePool).GetProperties();
+            Array.Sort(propertyInfos,
+                    delegate(PropertyInfo propertyInfo1, PropertyInfo propertyInfo2) {
+                        return propertyInfo1.Name.CompareTo(propertyInfo2.Name);
+                    });
 
-            //interpreter.OutputAvailable += (sender, e) => {
-            //    var data = new List<StoragePool>();
-            //    var records = e.Data.Split('\t');
-            //    foreach (string l in records) {
-            //       // if (l.Trim() != "") {
-            //            var fields = l.Split('\t');
-            //            foreach (string s in fields) {
-            //                // TODO: fill object
-            //                result.AppendFormat("Feldwert = {0} ", s);
-            //            }
-            //      //  }
-            //    }
-            
-            //};
+            result.Append("\n\n***GENERIC ATTRIBUTE TEST***\n\n");
+            foreach (PropertyInfo propertyInfo in propertyInfos) {
+                var val = propertyInfo.TsmFieldName<TsmDatabaseFieldAttribute>(true);
+                if (val != null) {
+                    result.AppendFormat("TsmFieldName = {0}\n", val);    
+                }
+            }
 
-
-            //interpreter.StartProcess();
-            //interpreter.WriteTo("select * from stgpools");
-            //interpreter.WriteTo("quit");
-            //interpreter.DsmadmcProcess.WaitForExit();
-
-          
-
-            //swaitHandle.WaitOne();
             return result.ToString();  
         }
-
-       
 
         public object GetStoragePoolById(string serverId, string id) {
             throw new NotImplementedException();
         }
 
-        public RepositoryResult<Library> GetStoragePoolsForTsmServer(string serverId, DataFilter dataFilter) {
-            throw new NotImplementedException();
+        public RepositoryResult<StoragePool> GetStoragePoolsForCurrentTsmServer(DataFilter dataFilter) {
+            var result = new RepositoryResult<StoragePool>();
+
+            var data = QueryHelper.QueryTsm<StoragePool>(context);
+
+            result.Data = data;
+            result.MaxRecordCount = data.Count();
+
+            return result;
+        }
+
+
+        public RepositoryResult<AdminSchedule> GetAdminSchedulesForCurrentTsmServer(DataFilter dataFilter) {
+            var result = new RepositoryResult<AdminSchedule>();
+
+            var data = QueryHelper.QueryTsm<AdminSchedule>(context);
+
+            result.Data = data;
+            result.MaxRecordCount = data.Count();
+
+            return result;
         }
         #endregion
 
@@ -214,10 +232,10 @@ namespace uOperate.TSMServer.Api.Data {
             return DemoData.GetUpdatesForOperationItems(serverId, operationItems, operationItemType);
         }
 
-        public void Dispose() { }
+        public void Dispose() {
+           
+        }
 
         public void Save() { }
-
-       
     }
 }

@@ -165,6 +165,10 @@
     <value>"{0}\dsmadmc.exe"</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
+  <data name="MsgDsmadmcCommandFailed" xml:space="preserve">
+    <value>The command '{0}' could not be executed correctly. See property AdditionalInformation for native messages.</value>
+    <comment>DsmadmCommandProcessor</comment>
+  </data>
   <data name="MsgMissingTsmClient" xml:space="preserve">
     <value>It seems that the Tivoli Storage Manager Administrative Client Software (Part of the Tivoli Storage Manager Backup-Archive Client Software) is not intalled on this system.</value>
     <comment>DsmadmCommandProcessor</comment>
@@ -173,8 +177,16 @@
     <value>The dsmadmc process is already running.</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
+  <data name="MsgProcessNotFound" xml:space="preserve">
+    <value>The specified dsmadmc process could not be determined.</value>
+    <comment>DsmadmCommandProcessor</comment>
+  </data>
   <data name="MsgProcessNotRunning" xml:space="preserve">
     <value>The dsmadmc process is not running.</value>
+    <comment>DsmadmCommandProcessor</comment>
+  </data>
+  <data name="MsgProcessNotStarted" xml:space="preserve">
+    <value>The dsmadmc process could not be started. Error message or Returncode is: {0}.</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
   <data name="MsgRunningProcessSetPropertyFailed" xml:space="preserve">

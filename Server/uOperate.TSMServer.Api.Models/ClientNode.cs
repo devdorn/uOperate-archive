@@ -54,34 +54,69 @@ NODES	PROXY_TARGET			    VARCHAR	512	0	FALSE	Proxynode Target
 NODES	PROXY_AGENT			        VARCHAR	512	0	FALSE	Proxynode Agent                                                                 
 NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address                                                                   
      */
+    [TsmDatabaseTable("NODES")]
     public class ClientNode : ConnectedComputer {
+        [TsmDatabaseField("NODE_NAME", IsPrimaryKey = true)]
+        public string NodeName { get; set; }
+        [TsmDatabaseField("PLATFORM_NAME")]
         public string PlatformName { get; set; }
+        [TsmDatabaseField("DOMAIN_NAME")]
         public string DomainName { get; set; }
+        [TsmDatabaseField("CONTACT")]
         public string Contact { get; set; }
-        public YesNoType BackupDeleteAllowed { get; set; }
-        public byte ClientVersion { get; set; }
-        public byte ClientRelease { get; set; }
-        public byte ClientLevel { get; set; }
-        public byte ClientSubLevel { get; set; }
+        [TsmDatabaseField("BACKDELETE")]
+        public string BackupDeleteAllowed { get; set; }
+        [TsmDatabaseField("CLIENT_VERSION")]
+        public int ClientVersion { get; set; }
+        [TsmDatabaseField("CLIENT_RELEASE")]
+        public int ClientRelease { get; set; }
+        [TsmDatabaseField("CLIENT_LEVEL")]
+        public int ClientLevel { get; set; }
+        [TsmDatabaseField("CLIENT_SUBLEVEL")]
+        public int ClientSubLevel { get; set; }
+        [TsmDatabaseField("CLIENT_OS_LEVEL")]
         public string ClientOSLevel { get; set; }
+        [TsmDatabaseField("OPTION_SET")]
         public string OptionSet { get; set; }
-        public YesNoType Aggregation { get; set; }
+        [TsmDatabaseField("AGGREGATION")]
+        public string Aggregation { get; set; }
+        [TsmDatabaseField("NODETYPE")]
         public string NodeType { get; set; }
+        [TsmDatabaseField("PASSEXP")]
         public int PasswordExpirationPeriod { get; set; }
-        public YesNoType KeepMountPoint { get; set; }
+        [TsmDatabaseField("KEEP_MP")]
+        public string KeepMountPoint { get; set; }
+        [TsmDatabaseField("MAX_MP_ALLOWED")]
         public int MaximumMountPointsAllowed { get; set; }
-        public FilespaceRenameType AutoFilespaceRename { get; set; }
+        [TsmDatabaseField("AUTO_FS_RENAME")]
+        public string AutoFilespaceRename { get; set; }
+        [TsmDatabaseField("VALIDATEPROTOCOL")]
         public string ValidateProtocol { get; set; }
+        [TsmDatabaseField("TCP_NAME")]
         public string TcpName { get; set; }
+        [TsmDatabaseField("TCP_ADDRESS")]
         public string TcpAddress { get; set; }
+        [TsmDatabaseField("GUID")]
         public string Guid { get; set; }
+        [TsmDatabaseField("TXNGROUPMAX")]
         public int TransactionGroupMax { get; set; }
+        [TsmDatabaseField("DATAWRITEPATH")]
         public string DataWritePath { get; set; }
+        [TsmDatabaseField("DATAREADPATH")]
         public string DataReadPath { get; set; }
+        [TsmDatabaseField("SESSION_INITIATION")]
         public string SessionInitiation { get; set; }
+        [TsmDatabaseField("COLLOCGROUP_NAME")]
         public string CollocationGroupName { get; set; }
+        [TsmDatabaseField("PROXY_TARGET")]
         public string ProxyNodeTarget { get; set; }
+        [TsmDatabaseField("PROXY_AGENT")]
         public string ProxyNodeAgent { get; set; }
+        [TsmDatabaseField("EMAIL_ADDRESS")]
         public string EmailAddress { get; set; }
+
+        public ClientNode() {
+            this.OperationItemType = OperationItemType.ClientNode;
+        }
     }
 }

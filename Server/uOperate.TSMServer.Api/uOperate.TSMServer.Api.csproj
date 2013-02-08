@@ -133,6 +133,10 @@
       <Project>{6e1af297-9106-4728-aa80-8d02b61dbce7}</Project>
       <Name>uOperate.TSMServer.Api.Common</Name>
     </ProjectReference>
+    <ProjectReference Include="..\uOperate.TSMServer.Api.Core\uOperate.TSMServer.Api.Core.csproj">
+      <Project>{c5e320fb-4af0-4fc6-840e-cd228f8eda5d}</Project>
+      <Name>uOperate.TSMServer.Api.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="..\uOperate.TSMServer.Api.Data\uOperate.TSMServer.Api.Data.csproj">
       <Project>{6b6b0f7e-ca45-42ba-b79b-90606f6d89eb}</Project>
       <Name>uOperate.TSMServer.Api.Data</Name>

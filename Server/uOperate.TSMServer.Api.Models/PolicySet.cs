@@ -14,13 +14,25 @@ POLICYSETS	CHG_TIME			TIMESTAMP	0	0	TRUE	Last Update Date/Time
 POLICYSETS	CHG_ADMIN			VARCHAR	30	0	TRUE	Last Update by (administrator)                                                  
 POLICYSETS	PROFILE			    VARCHAR	500	0	TRUE	Managing profile                                                                
      */
+    [TsmDatabaseTable("POLICYSETS")]
     public class PolicySet : BaseOperationItem {
+        [TsmDatabaseField("DOMAIN_NAME", IsPrimaryKey = true)]
         public string DomainName { get; set; }
+        [TsmDatabaseField("SET_NAME", IsPrimaryKey = true)]
         public string SetName { get; set; }
+        [TsmDatabaseField("DEFMGMTCLASS")]
         public string DefaultManagementClass { get; set; }
+        [TsmDatabaseField("DESCRIPTION")]
         public string Description { get; set; }
+        [TsmDatabaseField("PROFILE")]
         public string Profile { get; set; }
+        [TsmDatabaseField("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
+        [TsmDatabaseField("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
+
+        public PolicySet() {
+            this.OperationItemType = OperationItemType.PolicySet;
+        }
     }
 }

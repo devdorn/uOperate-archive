@@ -36,16 +36,25 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          Initialize();
       }
 
+      /// <summary>
+      /// Constructor.
+      /// </summary>
       public DsmadmException( string message )
          : base( message ) {
          Initialize();
       }
 
+      /// <summary>
+      /// Constructor.
+      /// </summary>
       public DsmadmException( string message, System.Exception inner )
          : base( message, inner ) {
          Initialize();
       }
 
+      /// <summary>
+      /// SConstructor.
+      /// </summary>
       protected DsmadmException( SerializationInfo info, StreamingContext context )
          : base( info, context ) {
          // Initialisierung der Instanz

@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 
 namespace uOperate.TSMServer.Api.Models {
-
     public class TsmServer {
         public string ServerName { get; set; }
         public string HostName { get; set; }

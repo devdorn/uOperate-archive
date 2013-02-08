@@ -54,53 +54,53 @@
         TsmSession
     }
 
-    public enum YesNoType {
-        No,
-        Yes,
-        Uncertain
-    }
+    //public enum YesNoType {
+    //    No,
+    //    Yes,
+    //    Uncertain
+    //}
 
-    public enum RetentionInitiation {
-        Creation,
-        Event
-    }
+    //public enum RetentionInitiation {
+    //    Creation,
+    //    Event
+    //}
 
-    public enum BackupStatus {
-        ActiveVersion,
-        InactiveVersion,
-        Unknown
-    }
+    //public enum BackupStatus {
+    //    ActiveVersion,
+    //    InactiveVersion,
+    //    Unknown
+    //}
 
-    public enum ObjectType {
-        Dir,
-        File,
-        Image,
-        BackupSetFull,
-        ImageBase,
-        ImageDelta,
-        ImageVolExtent,
-        ImageVolData,
-        ImageObfExtent,
-        ImageObgData,
-        Unknown,
-        GroupBase,
-        GroupDiff,
-        GroupList,
-        Toc,
-        BackupSetDiff
-    }
+    //public enum ObjectType {
+    //    Dir,
+    //    File,
+    //    Image,
+    //    BackupSetFull,
+    //    ImageBase,
+    //    ImageDelta,
+    //    ImageVolExtent,
+    //    ImageVolData,
+    //    ImageObfExtent,
+    //    ImageObgData,
+    //    Unknown,
+    //    GroupBase,
+    //    GroupDiff,
+    //    GroupList,
+    //    Toc,
+    //    BackupSetDiff
+    //}
 
-    public enum CompressType {
-        No,
-        Yes,
-        Client
-    }
+    //public enum CompressType {
+    //    No,
+    //    Yes,
+    //    Client
+    //}
 
-    public enum FilespaceRenameType {
-        No,
-        Yes,
-        Client
-    }
+    //public enum FilespaceRenameType {
+    //    No,
+    //    Yes,
+    //    Client
+    //}
 
     public enum DeviceClassAccessStrategie {
         Sequential,

@@ -5,19 +5,29 @@ using System.Net.Http;
 using System.Web.Http.Controllers;
 using System.Web.Http.Filters;
 using uOperate.TSMServer.Api.Common;
+using uOperate.TSMServer.Api.Core;
+using uOperate.TSMServer.Api.Core.Dsm;
 
 namespace uOperate.TSMServer.Api.Filters {
     public class ServiceResultExceptionFilter : ExceptionFilterAttribute {
 
         public override void OnException(HttpActionExecutedContext context) {
-            // TODO: check for special Errors! Don't throw all Messages
-            // unfiltered to the client!
-       
             var info = BuildLogEntry(context.ActionContext);
 
-            Logging.Log.Error(string.Format("\n{0}\n", info), context.Exception);
+            var errorLogString = "";
+            var errorMessageString = "";
 
-            ApiResult result = new ApiResult(ResultStatusCodes.Error, Resource.Error_Unexpected);
+            if (context.Exception is DsmadmException) {
+                errorLogString = ((DsmadmException)context.Exception).FormatedString();
+                errorMessageString = errorLogString;
+            } else { 
+                errorLogString = string.Format("\n{0}\n", info);
+                errorMessageString = Resource.Error_Unexpected;
+            }
+
+            Logging.Log.Error(errorLogString, context.Exception);
+            ApiResult result = new ApiResult(ResultStatusCodes.Error, errorMessageString);
+            
             context.Response =  context.Request.CreateResponse(HttpStatusCode.OK, result);
             base.OnException(context);
         }

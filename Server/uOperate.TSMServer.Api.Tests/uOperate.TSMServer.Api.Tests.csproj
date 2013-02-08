@@ -51,6 +51,7 @@
   </Choose>
   <ItemGroup>
     <Compile Include="CSharpToObjectiveC.cs" />
+    <Compile Include="RepositoryTests.cs" />
     <Compile Include="SecurityTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -58,6 +59,10 @@
     <None Include="client.p12" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\uOperate.TSMServer.Api.Data\uOperate.TSMServer.Api.Data.csproj">
+      <Project>{6b6b0f7e-ca45-42ba-b79b-90606f6d89eb}</Project>
+      <Name>uOperate.TSMServer.Api.Data</Name>
+    </ProjectReference>
     <ProjectReference Include="..\uOperate.TSMServer.Api.Models\uOperate.TSMServer.Api.Models.csproj">
       <Project>{0b22b97b-032f-4ba5-b8b5-e91c8ddbce91}</Project>
       <Name>uOperate.TSMServer.Api.Models</Name>
