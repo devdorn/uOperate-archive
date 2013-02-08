@@ -1476,7 +1476,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     storagePool.collocate = [self stringWithString:@"Collate" andCounter:20 * i];
     storagePool.reclamationThreshold = 30 * i+1;
     storagePool.maximumScratchVolumesAllowed = 40 * i+1;
-    storagePool.numberOfScratchColumesUsed = 50 * i+1;
+    storagePool.numberOfScratchVolumesUsed = 50 * i+1;
     storagePool.delayPeriodForVolumeReuse = 60 * i+1;
     storagePool.migrationInProgess = [self stringWithString:@"Migr. In Progess" andCounter:20 * i];
     storagePool.amountMigrated = NSDecimalNumber.maximumDecimalNumber; //[[NSDecimalNumber alloc] initWithDouble:9.5 * i+1];

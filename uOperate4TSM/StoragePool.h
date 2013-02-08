@@ -41,7 +41,7 @@
 @property (nonatomic, copy) NSString *migrationInProgess;
 @property (nonatomic) NSUInteger migrationProcesses;
 @property (nonatomic, copy) NSString *nextStoragePool;
-@property (nonatomic) NSInteger numberOfScratchColumesUsed;
+@property (nonatomic) NSInteger numberOfScratchVolumesUsed;
 @property (nonatomic, copy) NSString *offsiteReclamationLimit;
 @property (nonatomic, copy) NSString *overflowLocation;
 @property (nonatomic, strong) NSDecimalNumber *pctLogical;
