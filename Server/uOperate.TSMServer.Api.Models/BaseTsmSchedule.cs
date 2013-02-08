@@ -10,7 +10,7 @@ namespace uOperate.TSMServer.Api.Models {
         [TsmDatabaseField("DESCRIPTION")]
         public string Description { get; set; }
         [TsmDatabaseField("PRIORITY")]
-        public byte Priority { get; set; }
+        public int Priority { get; set; }
         [TsmDatabaseField("STARTDATE")]
         public DateTime StartDate { get; set; }
         [TsmDatabaseField("STARTTIME")]

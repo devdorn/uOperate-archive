@@ -14,7 +14,7 @@ CLIENTOPTS	FORCE			                VARCHAR	3	0	FALSE	Use Option Set Value (FORCE
 CLIENTOPTS	OBSOLETE			            ENUMERATED(YESNO_TYPE)	9	0	FALSE	Obsolete                                                                        
 CLIENTOPTS	WHEN_OBSOLETE			        VARCHAR	10	0	FALSE	When Obsolete?                                                                  
     */
-    [TsmDatabaseTableName("CLIENTOPTS")]
+    [TsmDatabaseTable("CLIENTOPTS")]
     public class ClientOptionSet : BaseOperationItem {
         [TsmDatabaseField("OPTIONSET_NAME", IsPrimaryKey = true)]
         public string OptionSetName { get; set; }
@@ -22,9 +22,13 @@ CLIENTOPTS	WHEN_OBSOLETE			        VARCHAR	10	0	FALSE	When Obsolete?
         public string OptionName { get; set; }
         [TsmDatabaseField("SEQNUMBER", IsPrimaryKey = true)]
         public int SequenceNumber { get; set; }
+        [TsmDatabaseField("OPTION_VALUE")]
         public string OptionValue { get; set; }
+        [TsmDatabaseField("FORCE")]
         public string Force { get; set; }
-        public YesNoType Obsolete { get; set; }
+        [TsmDatabaseField("OBSOLETE")]
+        public string Obsolete { get; set; }
+        [TsmDatabaseField("WHEN_OBSOLETE")]
         public string WhenObsolete { get; set; }
 
         public ClientOptionSet() {

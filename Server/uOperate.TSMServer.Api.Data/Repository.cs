@@ -182,7 +182,6 @@ namespace uOperate.TSMServer.Api.Data {
             var storagePool = new StoragePool();
             result.Append("\n\n***LAMBDA ATTRIBUTE TEST***\n\n");
             result.AppendFormat("StoragePoolName = '{0}\n'", storagePool.TsmFieldName(v => v.StoragePoolName));
-            result.AppendFormat("StoragePoolType = '{0}'\n", storagePool.TsmFieldType(v => v.StoragePoolType));
 
             PropertyInfo[] propertyInfos = typeof(StoragePool).GetProperties();
             Array.Sort(propertyInfos,
@@ -195,10 +194,6 @@ namespace uOperate.TSMServer.Api.Data {
                 var val = propertyInfo.TsmFieldName<TsmDatabaseFieldAttribute>(true);
                 if (val != null) {
                     result.AppendFormat("TsmFieldName = {0}\n", val);    
-                }
-                var t = propertyInfo.TsmFieldType<TsmDatabaseFieldAttribute>(true);
-                if (t != null) {
-                    result.AppendFormat("TsmFieldType = {0}\n", t);
                 }
             }
 

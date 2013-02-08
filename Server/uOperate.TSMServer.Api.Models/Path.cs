@@ -22,7 +22,7 @@ PATHS	ONLINE			                    VARCHAR	40	0	FALSE	On-Line
 PATHS	LAST_UPDATE_BY			            VARCHAR	64	0	FALSE	Last Update by (administrator)                                                  
 PATHS	LAST_UPDATE			                TIMESTAMP	0	0	FALSE	Last Update Date/Time                                                           
      */
-    [TsmDatabaseTableName("PATHS")]
+    [TsmDatabaseTable("PATHS")]
     public class Path : BaseOperationItem {
         [TsmDatabaseField("SOURCE_NAME", IsPrimaryKey = true)]
         public string SourceName { get; set; }
@@ -32,16 +32,25 @@ PATHS	LAST_UPDATE			                TIMESTAMP	0	0	FALSE	Last Update Date/Time
         public string DestinationName { get; set; }
         [TsmDatabaseField("DESTINATION_TYPE", IsPrimaryKey = true)]
         public string DestionationType { get; set; }
+        [TsmDatabaseField("LIBRARY_NAME")]
         public string LibraryName { get; set; }
+        [TsmDatabaseField("NODE_NAME")]
         public string NodeName { get; set; }
+        [TsmDatabaseField("DEVICE")]
         public string Device { get; set; }
+        [TsmDatabaseField("EXTERNAL_MANAGER")]
         public string ExternalManager { get; set; }
+        [TsmDatabaseField("LUN")]
         public string Lun { get; set; }
+        [TsmDatabaseField("INITIATOR_ID")]
         public int InitiatorId { get; set; }
+        [TsmDatabaseField("DIRECTORY")]
         public string Directory { get; set; }
-        public bool Online { get; set; }
-        public bool AutoDetect { get; set; }
+        [TsmDatabaseField("ONLINE")]
+        public string Online { get; set; }
+        [TsmDatabaseField("LAST_UPDATE_BY")]
         public string LastUpdateBy { get; set; }
+        [TsmDatabaseField("LAST_UPDATE")]
         public DateTime LastUpdate { get; set; }
 
         public Path() {

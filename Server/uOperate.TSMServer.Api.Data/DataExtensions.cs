@@ -28,24 +28,6 @@ namespace uOperate.TSMServer.Api.Data {
             return obj.TsmFieldName<T>(value, false);
         }
 
-        public static Type TsmFieldType<T>(this T obj, Expression<Func<T, string>> value, bool nullIfNotSet) where T : BaseOperationItem {
-            var attr = GetCustomAttribute<T>(value);
-            if (attr != null && attr.Length > 0) {
-                return ((TsmDatabaseFieldAttribute)attr[0]).FieldType; ;
-            } else {
-                if (nullIfNotSet) {
-                    return null;
-                } else {
-                    var memberExpression = value.Body as MemberExpression;
-                    return memberExpression.Member.GetType();
-                }
-            }
-        }
-
-        public static Type TsmFieldType<T>(this T obj, Expression<Func<T, string>> value) where T : BaseOperationItem {
-            return obj.TsmFieldType<T>(value, false);
-        }
-
         public static bool TsmFieldIsKey<T>(this T obj, Expression<Func<T, string>> value) where T : BaseOperationItem {
             var attr = GetCustomAttribute<T>(value);
             if (attr != null && attr.Length > 0) {
@@ -88,23 +70,6 @@ namespace uOperate.TSMServer.Api.Data {
 
         public static string TsmFieldName<T>(this PropertyInfo property) where T : BaseDatabaseFieldAttribute {
             return property.TsmFieldName<T>(false);
-        }
-
-        public static Type TsmFieldType<T>(this PropertyInfo property, bool nullIfNotSet) where T : TsmDatabaseFieldAttribute {
-            var attr = property.GetCustomAttributes(typeof(T), false);
-            if (attr != null && attr.Length > 0) {
-                return (attr[0] as T).FieldType;
-            } else {
-                if (nullIfNotSet) {
-                    return null;
-                } else {
-                    return property.PropertyType;
-                }
-            }
-        }
-
-        public static Type TsmFieldType<T>(this PropertyInfo property) where T : TsmDatabaseFieldAttribute {
-            return property.TsmFieldType<T>(false);
         }
 
         public static bool TsmFieldIsKey<T>(this PropertyInfo property) where T : TsmDatabaseFieldAttribute {

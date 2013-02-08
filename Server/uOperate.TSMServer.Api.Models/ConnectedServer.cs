@@ -36,24 +36,33 @@ SERVERS	VVNODE_PWSET_TIME	TIMESTAMP	0	0	FALSE	Virtual Volume Password Set Date/T
 SERVERS	VVNODE_INVALID_PWC	SMALLINT	0	0	FALSE	Invalid Sign-on Count for Virtual Volume Node                                   
 SERVERS	VALIDATEPROTOCOL	VARCHAR	8	0	FALSE	Validate Protocol                                                               
      */
-    [TsmDatabaseTableName("SERVERS")]
+    [TsmDatabaseTable("SERVERS")]
     public class ConnectedServer : ConnectedComputer {
         [TsmDatabaseField("SERVER_NAME", IsPrimaryKey = true)]
         public string ServerName { get; set; }
+        [TsmDatabaseField("DESCRIPTION")]
         public string Description { get; set; }
-        public YesNoType AllowReplacement { get; set; }
+        [TsmDatabaseField("ALLOWREPLACE")]
+        public string AllowReplacement { get; set; }
+        [TsmDatabaseField("NODE_NAME")]
         public string NodeName { get; set; }
+        [TsmDatabaseField("GRACE_DEL_PERIOD")]
         public int GraceDeletionPeriod { get; set; }
+        [TsmDatabaseField("PROFILE")]
         public string Profile { get; set; }
+        [TsmDatabaseField("SERVER_PWD_SET")]
         public string ServerPasswordSet { get; set; }
+        [TsmDatabaseField("VVNODE_PWD_SET")]
         public string VirtualVolumePasswordSet { get; set; }
+        [TsmDatabaseField("VVNODE_PWSET_TIME")]
         public DateTime VirtualVolumePasswordSetDate { get; set; }
-        public byte VirtualVolumeInvalidSignOnCount { get; set; }
+        [TsmDatabaseField("VVNODE_INVALID_PWC")]
+        public int VirtualVolumeInvalidSignOnCount { get; set; }
+        [TsmDatabaseField("VALIDATEPROTOCOL")]
         public string ValidateProtocol { get; set; }
 
         public ConnectedServer() {
             this.OperationItemType = OperationItemType.ConnectedServer;
         }
-
     }
 }

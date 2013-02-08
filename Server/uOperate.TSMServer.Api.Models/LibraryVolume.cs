@@ -18,18 +18,25 @@ LIBVOLUMES	CLEANINGS_LEFT			INTEGER	4	0	TRUE	Cleanings Left
 LIBVOLUMES	DEVTYPE			        VARCHAR	4	0	TRUE	Device Type                                                                     
 LIBVOLUMES	MEDIATYPE			    VARCHAR	16	0	TRUE	Media Type                                                                      
     */
-    [TsmDatabaseTableName("LIBVOLUMES")]
+    [TsmDatabaseTable("LIBVOLUMES")]
     public class LibraryVolume : BaseOperationItem {
         [TsmDatabaseField("LIBRARY_NAME", IsPrimaryKey = true)]
         public string LibraryName { get; set; }
         [TsmDatabaseField("VOLUME_NAME", IsPrimaryKey = true)]
         public string VolumeName { get; set; }
+        [TsmDatabaseField("STATUS")]
         public string Status { get; set; }
+        [TsmDatabaseField("OWNER")]
         public string Owner { get; set; }
+        [TsmDatabaseField("LAST_USE")]
         public string LastUse { get; set; }
+        [TsmDatabaseField("HOME_ELEMENT")]
         public int HomeElement { get; set; }
+        [TsmDatabaseField("CLEANINGS_LEFT")]
         public int CleaningsLeft { get; set; }
+        [TsmDatabaseField("DEVTYPE")]
         public string DevType { get; set; }
+        [TsmDatabaseField("MEDIATYPE")]
         public string MediaType { get; set; }
 
         public LibraryVolume() {

@@ -29,12 +29,15 @@ CLIENT_SCHEDULES	ENH_MONTH			    VARCHAR	50	0	TRUE	Month
 CLIENT_SCHEDULES	DAYOFMONTH			    VARCHAR	255	0	TRUE	Day of Month                                                                    
 CLIENT_SCHEDULES	WEEKOFMONTH			    VARCHAR	50	0	TRUE	Week of Month                                                                   
      */
-    [TsmDatabaseTableName("CLIENT_SCHEDULES")]
+    [TsmDatabaseTable("CLIENT_SCHEDULES")]
     public class ClientSchedule : BaseTsmSchedule {
         [TsmDatabaseField("DOMAIN_NAME", IsPrimaryKey = true)]
         public string DomainName { get; set; }
-        public string Actions { get; set; }
+        [TsmDatabaseField("ACTION")]
+        public string Action { get; set; }
+        [TsmDatabaseField("OPTIONS")]
         public string Options { get; set; }
+        [TsmDatabaseField("OBJECTS")]
         public string Objects { get; set; }
 
         public ClientSchedule() {

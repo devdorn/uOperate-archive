@@ -19,7 +19,7 @@ MGMTCLASSES	CHG_TIME			TIMESTAMP	0	0	TRUE	Last Update Date/Time
 MGMTCLASSES	CHG_ADMIN			VARCHAR	30	0	TRUE	Last Update by (administrator)                                                  
 MGMTCLASSES	PROFILE			    VARCHAR	500	0	TRUE	Managing profile                                                                
      */
-    [TsmDatabaseTableName("MGMTCLASSES")]
+    [TsmDatabaseTable("MGMTCLASSES")]
     public class ManagementClass : BaseOperationItem {
         [TsmDatabaseField("DOMAIN_NAME", IsPrimaryKey = true)]
         public string DomainName { get; set; }
@@ -27,14 +27,23 @@ MGMTCLASSES	PROFILE			    VARCHAR	500	0	TRUE	Managing profile
         public string SetName { get; set; }
         [TsmDatabaseField("CLASS_NAME", IsPrimaryKey = true)]
         public string ClassName { get; set; }
+        [TsmDatabaseField("DEFAULTMC")]
         public string DefaultManagementClass { get; set; }
+        [TsmDatabaseField("DESCRIPTION")]
         public string Description { get; set; }
+        [TsmDatabaseField("SPACEMGTECHNIQUE")]
         public string SpaceManagementTechnique { get; set; }
-        public byte AutoMigrateOnNonUse { get; set; }
+        [TsmDatabaseField("AUTOMIGNONUSE")]
+        public int AutoMigrateOnNonUse { get; set; }
+        [TsmDatabaseField("MIGREQUIRESBKUP")]
         public string MigrationRequiresBackup { get; set; }
+        [TsmDatabaseField("MIGDESTINATION")]
         public string MigrationDestination { get; set; }
+        [TsmDatabaseField("PROFILE")]
         public string Profile { get; set; }
+        [TsmDatabaseField("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
+        [TsmDatabaseField("CHG_ADMIN")]
         public DateTime LastUpdate { get; set; }
 
         public ManagementClass() {

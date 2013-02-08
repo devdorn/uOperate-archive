@@ -24,24 +24,37 @@ DRIVES	CLEAN_FREQ			        VARCHAR	10	0	TRUE	Cleaning Frequency (Gigabytes/ASNE
 DRIVES	DRIVE_SERIAL			    VARCHAR	64	0	FALSE	Serial Number                                                                   
 DRIVES	VOLUME_NAME			        VARCHAR	1024	0	TRUE	Volume Name                                                                          
      */
-    [TsmDatabaseTableName("DRIVES")]
+    [TsmDatabaseTable("DRIVES")]
     public class Drive : BaseOperationItem {
         [TsmDatabaseField("LIBRARY_NAME", IsPrimaryKey = true)]
         public string LibraryName { get; set; }
         [TsmDatabaseField("DRIVE_NAME", IsPrimaryKey = true)]
         public string DriveName { get; set; }
+        [TsmDatabaseField("DEVICE_TYPE")]
         public string DeviceType { get; set; }
-        public bool Online { get; set; }
+        [TsmDatabaseField("ONLINE")]
+        public string Online { get; set; }
+        [TsmDatabaseField("READ_FORMATS")]
         public string ReadFormats { get; set; }
+        [TsmDatabaseField("WRITE_FORMATS")]
         public string WriteFormats { get; set; }
-        public string ElementId { get; set; }
+        [TsmDatabaseField("ELEMENT")]
+        public int ElementId { get; set; }
+        [TsmDatabaseField("ACS_DRIVE_ID")]
         public string AcsDriveId { get; set; }
+        [TsmDatabaseField("DRIVE_SERIAL")]
         public string DriveSerial { get; set; }
+        [TsmDatabaseField("DRIVE_STATE")]
         public string DriveState { get; set; }
-        public string AllocatedTo { get; set; }       
+        [TsmDatabaseField("ALLOCATED_TO")]
+        public string AllocatedTo { get; set; }
+        [TsmDatabaseField("CLEAN_FREQ")]
         public string CleaningFrequency { get; set; }
+        [TsmDatabaseField("VOLUME_NAME")]
         public string VolumeName { get; set; }
+        [TsmDatabaseField("LAST_UPDATE_BY")]
         public string LastUpdateBy { get; set; }
+        [TsmDatabaseField("LAST_UPDATE")]
         public DateTime LastUpdate { get; set; }
 
         public Drive() {

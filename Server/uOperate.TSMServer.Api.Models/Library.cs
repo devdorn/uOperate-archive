@@ -25,27 +25,41 @@ LIBRARIES	WORMSCRATCH_CAT			INTEGER	0	0	TRUE	WORM Scratch Category
 LIBRARIES	RESETDRIVES			    ENUMERATED(YESNO_TYPE)	9	0	TRUE	Reset Drives                                                                    
 LIBRARIES	RELABELSCRATCH			ENUMERATED(YESNO_TYPE)	9	0	TRUE	Relabel Scratch                                                                      
      */
-    [TsmDatabaseTableName("LIBRARIES")]
+    [TsmDatabaseTable("LIBRARIES")]
     public class Library : BaseOperationItem {
         [TsmDatabaseField("LIBRARY_NAME", IsPrimaryKey = true)]
         public string LibraryName { get; set; }
+        [TsmDatabaseField("LIBRARY_TYPE")]
         public string LibraryType { get; set; }
+        [TsmDatabaseField("ACS_ID")]
         public int AcsId { get; set; }
+        [TsmDatabaseField("PRIVATE_CATEGORY")]
         public int PrivateCategory { get; set; }
+        [TsmDatabaseField("SCRATCH_CATEGORY")]
         public int ScratchCategory { get; set; }
+        [TsmDatabaseField("WORMSCRATCH_CAT")]
         public int WormScratchCat { get; set; }
+        [TsmDatabaseField("EXTERNAL_MGR")]
         public string ExternalMgr { get; set; }
-        public YesNoType Shared { get; set; }
-        public YesNoType LanFree { get; set; }
-        public YesNoType ObeyMountRetention { get; set; }
+        [TsmDatabaseField("SHARED")]
+        public string Shared { get; set; }
+        [TsmDatabaseField("LANFREE")]
+        public string LanFree { get; set; }
+        [TsmDatabaseField("OBEYMOUNTRETENTION")]
+        public string ObeyMountRetention { get; set; }
+        [TsmDatabaseField("PRIMARY_LIB_MGR")]
         public string PrimaryLibMgr { get; set; }
-        [JsonProperty("WWNNumber")]
-        public string WWNNumber { get; set; }
+        [TsmDatabaseField("LIBRARY_SERIAL")]
         public string LibrarySerial { get; set; }
+        [TsmDatabaseField("AUTOLABEL")]
         public string Autolabel { get; set; }
-        public YesNoType RelabelScratch { get; set; }
-        public YesNoType ResetDrives { get; set; }
+        [TsmDatabaseField("RELABELSCRATCH")]
+        public string RelabelScratch { get; set; }
+        [TsmDatabaseField("RESETDRIVES")]
+        public string ResetDrives { get; set; }
+        [TsmDatabaseField("LAST_UPDATE_BY")]
         public string LastUpdateBy { get; set; }
+        [TsmDatabaseField("LAST_UPDATE")]
         public DateTime LastUpdate { get; set; }
 
         public Library() {

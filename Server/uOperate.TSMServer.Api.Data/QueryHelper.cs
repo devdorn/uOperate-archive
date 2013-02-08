@@ -11,11 +11,11 @@ namespace uOperate.TSMServer.Api.Data {
     public static class QueryHelper {
 
         private static string GetTsmTableName<T>() {
-            var attr = typeof(T).GetCustomAttribute(typeof(TsmDatabaseTableNameAttribute));
+            var attr = typeof(T).GetCustomAttribute(typeof(TsmDatabaseTableAttribute));
             string result;
 
             if (attr != null) {
-                result = (attr as TsmDatabaseTableNameAttribute).Name;
+                result = (attr as TsmDatabaseTableAttribute).Name;
             } else {
                 result = typeof(T).Name;
             }
@@ -110,18 +110,16 @@ namespace uOperate.TSMServer.Api.Data {
                 result = DateTime.Parse(input);
             }
 
-            if (type == typeof(YesNoType)) {
-                if (input.Equals("yes", StringComparison.InvariantCultureIgnoreCase)) {
-                    result = YesNoType.Yes;
-                } else if (input.Equals("no", StringComparison.InvariantCultureIgnoreCase)) {
-                    result = YesNoType.No;
-                } else { 
-                    result = YesNoType.Uncertain;
-                }
+            //
+            // TODO: generic way for all enums!
+            // convert text to enum type (enum.par
+            //
+
+            if (type.IsEnum) {
+                result = Enum.Parse(type, input);
             }
 
             return result;
         }
-
     }
 }

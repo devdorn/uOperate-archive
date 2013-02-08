@@ -48,57 +48,102 @@ STGPOOLS	OFFSITERCLMLIMIT		VARCHAR	8	0	TRUE	Offsite Reclamation Limit
 STGPOOLS	RECLAMATIONTYPE			VARCHAR	9	0	FALSE	Reclamation Type                                                                
 STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT                                                                     
 */
-    [TsmDatabaseTableName("STGPOOLS")]
+    [TsmDatabaseTable("STGPOOLS")]
     public class StoragePool : BaseOperationItem {
-        [TsmDatabaseField("STGPOOL_NAME", IsPrimaryKey=true)]
+        [TsmDatabaseField("STGPOOL_NAME", IsPrimaryKey = true)]
         public string StoragePoolName { get; set; }
         [TsmDatabaseField("POOLTYPE")]
         public string StoragePoolType { get; set; }
+        [TsmDatabaseField("DEVCLASS")]
         public string DeviceClassName { get; set; }
         [TsmDatabaseField("EST_CAPACITY_MB")]
         public decimal EstimatedCapacity { get; set; }
+        [TsmDatabaseField("TRIGGER_PCT_UTIL")]
         public decimal SpaceTriggerUtil { get; set; }
+        [TsmDatabaseField("PCT_UTILIZED")]
         public decimal PctUtil { get; set; }
+        [TsmDatabaseField("PCT_MIGR")]
         public decimal PctMigr { get; set; }
+        [TsmDatabaseField("PCT_LOGICAL")]
         public decimal PctLogical { get; set; }
         [TsmDatabaseField("HIGHMIG")]
-        public byte HighMigPct { get; set; }
-        public byte LowMigPct { get; set; }
-        public byte MigrationProcesses { get; set; }
+        public int HighMigPct { get; set; }
+        [TsmDatabaseField("LOWMIG")]
+        public int LowMigPct { get; set; }
+        [TsmDatabaseField("MIGPROCESS")]
+        public int MigrationProcesses { get; set; }
+        [TsmDatabaseField("NEXTSTGPOOL")]
         public string NextStoragePool { get; set; }
+        [TsmDatabaseField("MAXSIZE")]
         public decimal MaximumSizeThreshold { get; set; }
+        [TsmDatabaseField("ACCESS")]
         public string Access { get; set; }
+        [TsmDatabaseField("DESCRIPTION")]
         public string Description { get; set; }
+        [TsmDatabaseField("OVFLOCATION")]
         public string OverflowLocation { get; set; }
+        [TsmDatabaseField("CACHE")]
         public string Cache { get; set; }
+        [TsmDatabaseField("COLLOCATE")]
         public string Collocate { get; set; }
-        public byte ReclamationThreshold { get; set; }
+        [TsmDatabaseField("RECLAIM")]
+        public int ReclamationThreshold { get; set; }
+        [TsmDatabaseField("MAXSCRATCH")]
         public int MaximumScratchVolumesAllowed { get; set; }
-        public int NumberOfScratchColumesUsed { get; set; }
-        public byte DelayPeriodForVolumeReuse { get; set; }
+        [TsmDatabaseField("NUMSCRATCHUSED")]
+        public int NumberOfScratchVolumesUsed { get; set; }
+        [TsmDatabaseField("REUSEDELAY")]
+        public int DelayPeriodForVolumeReuse { get; set; }
+        [TsmDatabaseField("MIGR_RUNNING")]
         public string MigrationInProgess { get; set; }
+        [TsmDatabaseField("MIGR_MB")]
         public decimal AmountMigrated { get; set; }
+        [TsmDatabaseField("MIGR_SECONDS")]
         public int ElapsedMigrationTime { get; set; }
+        [TsmDatabaseField("RECLAIMPROCESS")]
         public string ReclamationInProgress { get; set; }
+        [TsmDatabaseField("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
         [TsmDatabaseField("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
+        [TsmDatabaseField("RECLAIMSTGPOOL")]
         public string ReclaimStoragePool { get; set; }
+        [TsmDatabaseField("MIGDELAY")]
         public int MigrationDelay { get; set; }
+        [TsmDatabaseField("MIGCONTINUE")]
         public bool MigrationContinue { get; set; }
+        [TsmDatabaseField("DATAFORMAT")]
         public string StoragePoolDataFormat { get; set; }
+        [TsmDatabaseField("COPYSTGPOOLS")]
         public string CopyStoragePools { get; set; }
+        [TsmDatabaseField("ACTIVEDATASTGPOOLS")]
         public string ActiveDataPools { get; set; }
+        [TsmDatabaseField("COPYCONTINUE")]
         public bool ContinueCopyOnError { get; set; }
+        [TsmDatabaseField("CRCDATA")]
         public bool CRCData { get; set; }
-        public byte ReclamationProcesses { get; set; }
+        [TsmDatabaseField("RECLAIMPROCESS")]
+        public int ReclamationProcesses { get; set; }
+        [TsmDatabaseField("OFFSITERCLMLIMIT")]
         public string OffsiteReclamationLimit { get; set; }
+        [TsmDatabaseField("RECLAMATIONTYPE")]
         public string ReclamationType { get; set; }
+        [TsmDatabaseField("SHRED_COUNT")]
         public int ShredCount { get; set; }
-        public string AutoCopy { get; set; }
-        public bool DeDuplicateData { get; set; }
-        public int IdentifyProcess { get; set; }
-        
+
+        // TBD: wait for Herbert 14.01.13 /bdo
+
+        //[TsmDatabaseField("TBD", Version="6.2")]
+        //public string AutoCopy { get; set; }
+        //[TsmDatabaseField("TBD", Version="6.1")]
+        //public string DeDuplicateData { get; set; }
+        //[TsmDatabaseField("TBD", Version="6.1")]
+        //public int IdentifyProcess { get; set; }
+        //DUP_DATA_NOTSTORED 6.1
+        //DEUP_CLIENTDATA 6.2
+
+        // TBD: get data for deviceclass access 
+
         // information comes from the deviceclass table. We have to query for DeviceClassName.... 
         public DeviceClassAccessStrategie DeviceClassAccessStrategie { get; set; }
 

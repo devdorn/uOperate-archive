@@ -27,28 +27,47 @@ SESSIONS	OUTPUT_VOL_ACCESS	VARCHAR	1024	0	TRUE	Current output volume(s)
 SESSIONS	LAST_VERB			VARCHAR	30	0	TRUE	Last Verb                                                                       
 SESSIONS	VERB_STATE			VARCHAR	20	0	TRUE	Verb State                                                                      
      */
-    [TsmDatabaseTableName("SESSIONS")]
+    [TsmDatabaseTable("SESSIONS")]
     public class TsmSession : BaseOperationItem {
         [TsmDatabaseField("SESSION_ID", IsPrimaryKey = true)]
         public int SessionId { get; set; }
+        [TsmDatabaseField("START_TIME")]
         public DateTime StartDate { get; set; }
+        [TsmDatabaseField("COMMMETHOD")]
         public string CommunicationMethod { get; set; }
+        [TsmDatabaseField("STATE")]
         public string SessionState { get; set; }
+        [TsmDatabaseField("WAIT_SECONDS")]
         public int WaitTime { get; set; }
+        [TsmDatabaseField("BYTES_SENT")]
         public decimal BytesSent { get; set; }
+        [TsmDatabaseField("BYTES_RECEIVED")]
         public decimal BytesReceived { get; set; }
+        [TsmDatabaseField("SESSION_TYPE")]
         public string SessionType { get; set; }
+        [TsmDatabaseField("CLIENT_PLATFORM")]
         public string ClientPlatform { get; set; }
+        [TsmDatabaseField("CLIENT_NAME")]
         public string ClientName { get; set; }
+        [TsmDatabaseField("OWNER_NAME")]
         public string OwnerName { get; set; }
+        [TsmDatabaseField("MOUNT_POINT_WAIT")]
         public string MountPointWait { get; set; }
+        [TsmDatabaseField("INPUT_MOUNT_WAIT")]
         public string InputMountWait { get; set; }
+        [TsmDatabaseField("INPUT_VOL_WAIT")]
         public string InputVolWait { get; set; }
+        [TsmDatabaseField("INPUT_VOL_ACCESS")]
         public string InputVolAccess { get; set; }
+        [TsmDatabaseField("OUTPUT_MOUNT_WAIT")]
         public string OutputMountWait { get; set; }
+        [TsmDatabaseField("OUTPUT_VOL_WAIT")]
         public string OutputVolWait { get; set; }
+        [TsmDatabaseField("OUTPUT_VOL_ACCESS")]
         public string OutputVolAccess { get; set; }
+        [TsmDatabaseField("LAST_VERB")]
         public string LastVerb { get; set; }
+        [TsmDatabaseField("VERB_STATE")]
         public string VerbState { get; set; }
 
         public TsmSession() {

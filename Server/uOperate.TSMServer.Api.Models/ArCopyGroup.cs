@@ -19,7 +19,7 @@ AR_COPYGROUPS	PROFILE			        VARCHAR	500	0	TRUE	Managing profile
 AR_COPYGROUPS	RETINIT			        ENUMERATED(RETINITTYPE)	8	0	FALSE	Retention Initiation                                                            
 AR_COPYGROUPS	RETMIN			        INTEGER	0	0	TRUE	Retain Minimum Days                                                             
      */
-    [TsmDatabaseTableName("AR_COPYGROUPS")]
+    [TsmDatabaseTable("AR_COPYGROUPS")]
     public class ArCopyGroup : BaseOperationItem {
         [TsmDatabaseField("DOMAIN_NAME", IsPrimaryKey = true)]
         public string DomainName { get; set; }
@@ -29,13 +29,21 @@ AR_COPYGROUPS	RETMIN			        INTEGER	0	0	TRUE	Retain Minimum Days
         public string ClassName { get; set; }
         [TsmDatabaseField("COPYGROUP_NAME", IsPrimaryKey = true)]
         public string CopyGroupName { get; set; }
+        [TsmDatabaseField("RETVER")]
         public string RetainVersion { get; set; }
+        [TsmDatabaseField("SERIALIZATION")]
         public string Serialization { get; set; }
+        [TsmDatabaseField("DESCRIPTION")]
         public string Destination { get; set; }
+        [TsmDatabaseField("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
+        [TsmDatabaseField("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
+        [TsmDatabaseField("PROFILE")]
         public string Profile { get; set; }
-        public RetentionInitiation RetentionInitiation { get; set; }
+        [TsmDatabaseField("RETINIT")]
+        public string RetentionInitiation { get; set; }
+        [TsmDatabaseField("RETMIN")]
         public int RetainMinimumDays { get; set; }
 
         public ArCopyGroup() {
