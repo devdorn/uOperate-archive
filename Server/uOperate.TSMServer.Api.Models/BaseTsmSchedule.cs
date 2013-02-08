@@ -5,6 +5,7 @@ using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
     public class BaseTsmSchedule : BaseOperationItem {
+        [TsmDatabaseField("SCHEDULE_NAME", IsPrimaryKey = true)]
         public string ScheduleName { get; set; }
         public string Description { get; set; }
         public byte Priority { get; set; }

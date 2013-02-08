@@ -27,5 +27,19 @@ namespace uOperate.TSMServer.Api.Tests {
                  Debug.WriteLine(item.LastUpdate);
             }
         }
+
+        [TestMethod]
+        public void GetDataWithInheritedClassFromService() {
+            // First Test
+            DataFilter dataFilter = null;
+            RepositoryResult<AdminSchedule> reproResult;
+            using (var repo = new Repository(currentServerId)) {
+                reproResult = repo.GetAdminSchedulesForCurrentTsmServer(dataFilter);
+            }
+            foreach (var item in reproResult.Data) {
+                 Debug.WriteLine(item.ScheduleName);
+                 Debug.WriteLine(item.ItemId);
+            }
+        }
     }
 }

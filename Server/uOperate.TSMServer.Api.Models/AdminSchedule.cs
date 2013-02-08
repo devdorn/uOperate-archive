@@ -28,8 +28,16 @@ ADMIN_SCHEDULES	ENH_MONTH			VARCHAR	50	0	TRUE	Month
 ADMIN_SCHEDULES	DAYOFMONTH			VARCHAR	255	0	TRUE	Day of Month                                                                    
 ADMIN_SCHEDULES	WEEKOFMONTH			VARCHAR	50	0	TRUE	Week of Month                                                                   
      */
+    
+    [TsmDatabaseTableName("ADMIN_SCHEDULES")]
     public class AdminSchedule : BaseTsmSchedule {
         public string Command { get; set; }
-        public bool Active { get; set;}
+        public bool Active { get; set; }
+
+        public AdminSchedule() {
+            this.OperationItemType = OperationItemType.AdminSchedule;
+        }
+
     }
+
 }

@@ -219,6 +219,18 @@ namespace uOperate.TSMServer.Api.Data {
 
             return result;
         }
+
+
+        public RepositoryResult<AdminSchedule> GetAdminSchedulesForCurrentTsmServer(DataFilter dataFilter) {
+            var result = new RepositoryResult<AdminSchedule>();
+
+            var data = QueryHelper.QueryTsm<AdminSchedule>(context);
+
+            result.Data = data;
+            result.MaxRecordCount = data.Count();
+
+            return result;
+        }
         #endregion
 
         public IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, BaseOperationItems operationItems, OperationItemType operationItemType) {
