@@ -1249,7 +1249,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [library setPrivateCategory:(20 * i)];
         [library setScratchCategory:(30 * i)];
         [library setWormScratchCat:(40 * i)];
-        [library setWWNNumber:[self stringWithString:@"WWN" andCounter:50 * i]];
         [library setAutolabel:[self stringWithString:@"Autolabel" andCounter:50 * i]];
         
         if (i % 3 == 0) {
@@ -1440,9 +1439,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [path setLastUpdate:[NSDate date]];
         
         if (i % 3 == 0) {
-            path.online = YES;
+            path.online = @"Yes";
         } else {
-            path.online = NO;
+            path.online = @"No";
         }
 
         if (i % 2 == 0) {

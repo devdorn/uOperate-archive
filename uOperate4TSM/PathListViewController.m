@@ -86,7 +86,9 @@
     cell.accessibilityLabel = path.title;
     cell.accessibilityValue = [Common accessibilityValueForObject:path staticValue:nil];
     
-    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:path.isOnline];
+     bool isOnline = [Common string: path.online isEqualToString:@"yes"];
+    
+    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:isOnline];
     [[cell rightImageView] setImage:statusImage];
     [cell setHideProcessIndicatorButton:YES];
     

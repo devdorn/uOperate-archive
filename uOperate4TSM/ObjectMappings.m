@@ -347,8 +347,6 @@
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Library class]];
 	[mapping mapAttributes:@"acsId", @"autolabel", @"externalMgr", @"runningProcesses", @"itemId", @"lanFree", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"librarySerial", @"libraryType", @"obeyMountRetention", @"operationItemType", @"primaryLibMgr", @"privateCategory", @"relabelScratch", @"resetDrives", @"scratchCategory", @"shared", @"wormScratchCat", nil];
-    // we always get "camelCase" from service!
-    [mapping mapKeyPath:@"wwnNumber" toAttribute:@"WWNNumber"];
 	return mapping;
 }
 @end
@@ -384,7 +382,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Path class]];
-	[mapping mapAttributes:@"destinationName", @"destionationType", @"device", @"directory", @"externalManager", @"runningProcesses", @"initiatorId", @"itemId", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"lun", @"nodeName", @"online", @"operationItemType", @"sourceName", @"sourceType" @"autoDetect", nil];
+	[mapping mapAttributes:@"destinationName", @"destionationType", @"device", @"directory", @"externalManager", @"runningProcesses", @"initiatorId", @"itemId", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"lun", @"nodeName", @"online", @"operationItemType", @"sourceName", @"sourceType", nil];
 	return mapping;
 }
 @end

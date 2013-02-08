@@ -45,7 +45,7 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Directory" andValue:self.directory],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
-                              [[KeyLabelValue alloc]initWithLabel:@"Online" andValue:[Common localizedBoolean:self.isOnline]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Online" andValue:self.online],
                               nil];
     return result;
 }

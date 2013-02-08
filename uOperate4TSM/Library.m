@@ -48,7 +48,6 @@
                               [[KeyLabelValue alloc]initWithLabel:@"LanFree" andValue:[Common stringFromYesNoType:self.lanFree]],
                               [[KeyLabelValue alloc]initWithLabel:@"ObeyMountRetention" andValue:[Common stringFromYesNoType:self.obeyMountRetention]],
                               [[KeyLabelValue alloc]initWithLabel:@"Primary Library Manager" andValue:self.primaryLibMgr],
-                              [[KeyLabelValue alloc]initWithLabel:@"WWN" andValue:self.WWNNumber],
                               [[KeyLabelValue alloc]initWithLabel:@"Serial Number" andValue:self.librarySerial],
                               [[KeyLabelValue alloc]initWithLabel:@"AutoLabel" andValue:self.autolabel],
                               [[KeyLabelValue alloc]initWithLabel:@"Reset Drives" andValue:[Common stringFromYesNoType:self.resetDrives]],

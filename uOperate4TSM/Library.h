@@ -28,6 +28,5 @@
 @property (nonatomic) NSInteger scratchCategory;
 @property (nonatomic) YesNoType shared;
 @property (nonatomic) NSInteger wormScratchCat;
-@property (nonatomic, copy) NSString *WWNNumber;
 
 @end
