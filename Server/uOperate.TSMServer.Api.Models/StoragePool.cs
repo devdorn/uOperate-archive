@@ -6,7 +6,7 @@ using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
     /*
-TABNAME	    COLNAME	    IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
+TABNAME	    COLNAME	       IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
 STGPOOLS	STGPOOL_NAME	1	A	VARCHAR	31	0	FALSE	Storage Pool Name                                                               
 STGPOOLS	POOLTYPE			    VARCHAR	31	0	FALSE	Storage Pool Type                                                               
 STGPOOLS	DEVCLASS			    VARCHAR	31	0	FALSE	Device Class Name                                                               
@@ -50,16 +50,18 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
 */
     [TsmDatabaseTableName("STGPOOLS")]
     public class StoragePool : BaseOperationItem {
-        [TsmDatabaseField("STGPOOL_NAME")]
+        [TsmDatabaseField("STGPOOL_NAME", IsPrimaryKey=true)]
         public string StoragePoolName { get; set; }
-        [TsmDatabaseField("POOLTYPE", typeof(string))]
+        [TsmDatabaseField("POOLTYPE")]
         public string StoragePoolType { get; set; }
         public string DeviceClassName { get; set; }
+        [TsmDatabaseField("EST_CAPACITY_MB")]
         public decimal EstimatedCapacity { get; set; }
         public decimal SpaceTriggerUtil { get; set; }
         public decimal PctUtil { get; set; }
         public decimal PctMigr { get; set; }
         public decimal PctLogical { get; set; }
+        [TsmDatabaseField("HIGHMIG")]
         public byte HighMigPct { get; set; }
         public byte LowMigPct { get; set; }
         public byte MigrationProcesses { get; set; }
@@ -79,6 +81,7 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public int ElapsedMigrationTime { get; set; }
         public string ReclamationInProgress { get; set; }
         public string LastUpdateBy { get; set; }
+        [TsmDatabaseField("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
         public string ReclaimStoragePool { get; set; }
         public int MigrationDelay { get; set; }

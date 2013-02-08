@@ -24,8 +24,8 @@ namespace uOperate.TSMServer.Api.Tests {
             }
             foreach (var item in reproResult.Data) {
                  Debug.WriteLine(item.StoragePoolName);
+                 Debug.WriteLine(item.LastUpdate);
             }
         }
-
     }
 }

@@ -9,6 +9,7 @@ using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Data {
     public static class DataExtensions {
+        #region lambda
         public static string TsmFieldName<T>(this T obj, Expression<Func<T, string>> value, bool nullIfNotSet) where T : BaseOperationItem {
             var attr = GetCustomAttribute<T>(value);
             if (attr != null && attr.Length > 0) {
@@ -45,6 +46,24 @@ namespace uOperate.TSMServer.Api.Data {
             return obj.TsmFieldType<T>(value, false);
         }
 
+        public static bool TsmFieldIsKey<T>(this T obj, Expression<Func<T, string>> value) where T : BaseOperationItem {
+            var attr = GetCustomAttribute<T>(value);
+            if (attr != null && attr.Length > 0) {
+                return ((TsmDatabaseFieldAttribute)attr[0]).IsPrimaryKey; ;
+            } else {
+                return false;
+            }
+
+        }
+        
+        private static object[] GetCustomAttribute<T>(Expression<Func<T, string>> value) {
+            var memberExpression = value.Body as MemberExpression;
+            var attr = memberExpression.Member.GetCustomAttributes(typeof(BaseDatabaseFieldAttribute), true);
+            return attr;
+        }
+        #endregion
+
+        #region generic
         public static string TsmFieldName<T>(this PropertyInfo property, bool nullIfNotSet) where T : BaseDatabaseFieldAttribute {
             var attr = property.GetCustomAttributes(typeof(T), false);
             if (attr != null && attr.Length > 0) {
@@ -79,11 +98,16 @@ namespace uOperate.TSMServer.Api.Data {
             return property.TsmFieldType<T>(false);
         }
 
-        private static object[] GetCustomAttribute<T>(Expression<Func<T, string>> value) {
-            var memberExpression = value.Body as MemberExpression;
-            var attr = memberExpression.Member.GetCustomAttributes(typeof(BaseDatabaseFieldAttribute), true);
-            return attr;
+        public static bool TsmFieldIsKey<T>(this PropertyInfo property) where T : TsmDatabaseFieldAttribute {
+            var attr = property.GetCustomAttributes(typeof(T), false);
+            if (attr != null && attr.Length > 0) {
+                return (attr[0] as T).IsPrimaryKey;
+            } else {
+                return false;
+            }
         }
+
+        #endregion
 
     }
 }

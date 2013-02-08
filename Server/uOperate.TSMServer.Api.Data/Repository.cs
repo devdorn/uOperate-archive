@@ -212,7 +212,7 @@ namespace uOperate.TSMServer.Api.Data {
         public RepositoryResult<StoragePool> GetStoragePoolsForCurrentTsmServer(DataFilter dataFilter) {
             var result = new RepositoryResult<StoragePool>();
 
-            var data = QueryTsm<StoragePool>();
+            var data = QueryHelper.QueryTsm<StoragePool>(context);
 
             result.Data = data;
             result.MaxRecordCount = data.Count();
@@ -223,62 +223,6 @@ namespace uOperate.TSMServer.Api.Data {
 
         public IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, BaseOperationItems operationItems, OperationItemType operationItemType) {
             return DemoData.GetUpdatesForOperationItems(serverId, operationItems, operationItemType);
-        }
-
-        public string GetTsmTableName<T>() {
-            var attr = typeof(T).GetCustomAttribute(typeof(TsmDatabaseTableNameAttribute));
-            string result;
-
-            if (attr != null) {
-                result = (attr as TsmDatabaseTableNameAttribute).Name;
-            } else {
-                result = typeof(T).Name;
-            }
-            return result;
-        }
-
-        public List<T> QueryTsm<T>() where T : BaseOperationItem {
-            if (context == null)
-                throw new ApplicationException("no process started");
-            
-            List<T> result = new List<T>();
-
-            PropertyInfo[] propertyInfos = typeof(T).GetProperties();
-            string tableName = GetTsmTableName<T>();
-
-            Array.Sort(propertyInfos,
-                    delegate(PropertyInfo propertyInfo1, PropertyInfo propertyInfo2) {
-                        return propertyInfo1.Name.CompareTo(propertyInfo2.Name);
-                    });
-
-            List<PropertyInfo> queriedProperties = new List<PropertyInfo>();
-            var fieldsString = new StringBuilder();
-            foreach (PropertyInfo propertyInfo in propertyInfos) {
-                var val = propertyInfo.TsmFieldName<TsmDatabaseFieldAttribute>(true);
-                if (val != null) {
-                    fieldsString.AppendFormat("{0}, ", val);
-                    queriedProperties.Add(propertyInfo);
-                }
-            }
-
-            var formatString = "select {0} from {1}";
-            //"select * from stgpools"
-            var queryText = fieldsString.ToString().TrimEnd(new []{' ', ','});
-            var query = string.Format(formatString, queryText, tableName);
-
-            var queryResult = DsmadmProcessController.Query(context, query);
-
-            foreach (var row in queryResult) {
-                var newObject = (T)Activator.CreateInstance(typeof(T));
-                var pi = queriedProperties;
-                var fieldCounter = 0;
-                foreach (var columnValue in row) {
-                    queriedProperties[fieldCounter].SetValue(newObject, columnValue);
-                    fieldCounter++;
-                }
-                result.Add(newObject);
-            }
-            return result;
         }
 
         public void Dispose() {

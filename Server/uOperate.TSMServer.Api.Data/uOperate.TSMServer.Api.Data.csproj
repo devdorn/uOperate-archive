@@ -55,6 +55,7 @@
     <Compile Include="DemoData.cs" />
     <Compile Include="Dynamic.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QueryHelper.cs" />
     <Compile Include="Repository.cs" />
     <Compile Include="RepositoryResult.cs" />
   </ItemGroup>
