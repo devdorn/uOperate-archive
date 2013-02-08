@@ -12,8 +12,8 @@
 
 @interface BaseTsmSchedule : OperationItem
 
-@property (nonatomic, copy) NSString *changeAdmin;
-@property (nonatomic, strong) NSDate *changeTime;
+@property (nonatomic, strong) NSDate *lastUpdate;
+@property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic, copy) NSString *dayOfMonth;
 @property (nonatomic, copy) NSString *dayOfWeek;
 @property (nonatomic, copy) NSString *baseTsmScheduleDescription;
