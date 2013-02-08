@@ -50,7 +50,9 @@
     cell.accessibilityLabel = datamover.title;
     cell.accessibilityValue = [Common accessibilityValueForObject:datamover staticValue:nil];
     
-    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:datamover.isOnline];
+    bool isOnline = [Common string: datamover.online isEqualToString:@"yes"];
+    
+    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:isOnline];
     [[cell rightImageView] setImage:statusImage];
     [cell setHideProcessIndicatorButton:YES];
     

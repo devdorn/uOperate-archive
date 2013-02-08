@@ -324,7 +324,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Datamover class]];
-	[mapping mapAttributes:@"dataFormat", @"runningProcesses", @"hLAddress", @"itemId", @"lastUpdate", @"lastUpdateBy", @"lLAddress", @"moverName", @"moverType", @"online", @"operationItemType", @"userName", @"password", nil];
+	[mapping mapAttributes:@"dataFormat", @"runningProcesses", @"hLAddress", @"itemId", @"lastUpdate", @"lastUpdateBy", @"lLAddress", @"moverName", @"moverType", @"online", @"operationItemType", @"userName", nil];
 	return mapping;
 }
 @end

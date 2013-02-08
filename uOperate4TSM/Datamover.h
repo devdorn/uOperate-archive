@@ -18,8 +18,7 @@
 @property (nonatomic, copy) NSString *lLAddress;
 @property (nonatomic, copy) NSString *moverName;
 @property (nonatomic, copy) NSString *moverType;
-@property (nonatomic, getter = isOnline) BOOL online;
+@property (nonatomic, copy) NSString *online;
 @property (nonatomic, copy) NSString *userName;
-@property (nonatomic, copy) NSString *password;
 
 @end

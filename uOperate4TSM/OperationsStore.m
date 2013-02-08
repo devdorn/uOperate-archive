@@ -1403,9 +1403,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
         [datamover setLastUpdate:[NSDate date]];
         
         if (i % 3 == 0) {
-            datamover.online = YES;
+            datamover.online = @"Yes";
         } else {
-            datamover.online = NO;
+            datamover.online = @"No";
         }
         
         datamover.server = server;
