@@ -28,6 +28,7 @@
 @property (nonatomic, copy) NSString *scheduleName;
 @property (nonatomic, copy) NSString *scheduleStyle;
 @property (nonatomic, strong) NSDate *startDate;
+@property (nonatomic, strong) NSDate *startTime;
 @property (nonatomic, copy) NSString *weekOfMonth;
 
 @end

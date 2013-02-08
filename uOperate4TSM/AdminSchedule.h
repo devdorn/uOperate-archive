@@ -14,6 +14,6 @@
 
 @property (nonatomic, copy) NSString *command;
 @property (nonatomic, copy) NSString *adminScheduleDescription;
-@property (nonatomic, getter = isActive) BOOL active;
+@property (nonatomic, copy) NSString *active;
 
 @end
