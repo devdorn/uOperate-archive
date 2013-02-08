@@ -58,9 +58,13 @@
 @property (nonatomic, copy) NSString *storagePoolName;
 @property (nonatomic, copy) NSString *storagePoolType;
 @property (nonatomic) DeviceClassAccessStrategie deviceClassAccessStrategie;
-@property (nonatomic, copy) NSString *autoCopy;
-@property (nonatomic, getter = isDeDuplicateData) BOOL deDuplicateData;
-@property (nonatomic) NSInteger identifyProcess;
 
+// >>>>> TBD: wait for Herbert 14.01.13 /bdo
+@property (nonatomic, copy) NSString *autoCopy;
+@property (nonatomic, copy) NSString *deDuplicateData;
+@property (nonatomic) NSInteger identifyProcess;
+//DUP_DATA_NOTSTORED
+//DEUP_CLIENTDATA
+// <<<< TBD: wait for Herbert 14.01.13 /bdo
 
 @end

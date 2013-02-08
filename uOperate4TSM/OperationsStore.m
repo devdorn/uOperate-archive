@@ -1743,14 +1743,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
          No
          */
         if(i % 2 == 0) {
-            storagePool.deDuplicateData = YES;
+            storagePool.deDuplicateData = @"Yes";
         } else {
-            storagePool.deDuplicateData = NO;
+            storagePool.deDuplicateData = @"No";
         }
         
         /* DUPPROCESS	Processes for Identifying Duplicates ab TSM 6.1 */
         storagePool.identifyProcess = 100 * i+1;
-        
         
         storagePool.storagePoolDataFormat = dataFormat;
         storagePool.storagePoolType = pooltype;

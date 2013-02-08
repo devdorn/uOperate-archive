@@ -20,7 +20,7 @@
 @property (nonatomic, copy) NSString *driveEncryptionKeyManager;
 @property (nonatomic, strong) NSDate *endReclaimPeriod;
 @property (nonatomic, strong) NSDecimalNumber *estimatedCapacity;
-@property (nonatomic, copy) NSString *inErrorState;
+@property (nonatomic, copy) NSString *errorState;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic, copy) NSString *mvsLanfreeCapable;
