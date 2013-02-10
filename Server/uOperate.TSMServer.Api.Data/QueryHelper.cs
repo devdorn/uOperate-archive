@@ -54,27 +54,29 @@ namespace uOperate.TSMServer.Api.Data {
             var query = string.Format(formatString, queryText, tableName);
 
             // DUMMY!!!
-            var queryResult = DsmadmProcessController.Query(context, query);
+//hu            var queryResult = DsmadmProcessController.Query(context, query);
 
-            foreach (var row in queryResult) {
-                var newObject = (T)Activator.CreateInstance(typeof(T));
-                newObject.ItemId = "";
+//hu
+            //foreach (var row in queryResult) {
+            //    var newObject = (T)Activator.CreateInstance(typeof(T));
+            //    newObject.ItemId = "";
 
-                var fieldCounter = 0;
-                foreach (var columnValue in row) {
-                    PropertyInfo pi = queriedProperties[fieldCounter];
-                    object convertedValue = columnValue.ConvertToType(pi.PropertyType);
+            //    var fieldCounter = 0;
+            //    foreach (var columnValue in row) {
+            //        PropertyInfo pi = queriedProperties[fieldCounter];
+            //        object convertedValue = columnValue.ConvertToType(pi.PropertyType);
 
-                    pi.SetValue(newObject, convertedValue);
-                    // check, if we are the primary key > set this.ItemId
-                    // if we have more than on primary key (?) put them together.....
-                    if (pi.TsmFieldIsKey<TsmDatabaseFieldAttribute>()) {
-                        newObject.ItemId += "~" + columnValue;
-                    }
-                    fieldCounter++;
-                }
-                result.Add(newObject);
-            }
+            //        pi.SetValue(newObject, convertedValue);
+            //        // check, if we are the primary key > set this.ItemId
+            //        // if we have more than on primary key (?) put them together.....
+            //        if (pi.TsmFieldIsKey<TsmDatabaseFieldAttribute>()) {
+            //            newObject.ItemId += "~" + columnValue;
+            //        }
+            //        fieldCounter++;
+            //    }
+            //    result.Add(newObject);
+            //}
+//hu
             return result;
         }
 

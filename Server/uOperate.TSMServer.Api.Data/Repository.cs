@@ -27,7 +27,7 @@ namespace uOperate.TSMServer.Api.Data {
             // DUMMY!
             currentServer.HostName = "bck-01.intern.urwtec.de";
             if (currentServer != null) {
-                context = DsmadmProcessController.CreateProcessInstance("admin", "admin2012", currentServer.HostName);
+//hu                context = DsmadmProcessController.CreateProcessInstance("admin", "admin2012", currentServer.HostName);
             }
         }
 
@@ -54,13 +54,13 @@ namespace uOperate.TSMServer.Api.Data {
         private string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand command) {
             var result = string.Empty;
             try {
-                if (context != null) {
-                    DsmadmProcessController.Execute(context, command.Command);                    
-                }
-                // if Error, than the error message is the result
-            } catch (DsmadmException dsmEx) {
-                Logger.Error(string.Format("Error in execution command:{0}\n", dsmEx.FormatedString()), dsmEx);
-                result = dsmEx.Message;
+               if ( context != null ) {
+//hu                  DsmadmProcessController.Execute( context, command.Command );
+               }
+               // if Error, than the error message is the result
+            } catch ( DsmadmException dsmEx ) {
+               Logger.Error( string.Format( "Error in execution command:{0}\n", dsmEx.FormatedString() ), dsmEx );
+               result = dsmEx.Message;
             }
             return result;
         }
