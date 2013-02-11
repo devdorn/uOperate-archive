@@ -6,6 +6,12 @@
 //    This code and information is provided "as is" without warranty of any kind, either 
 //    expressed or implied, including but not limited to the implied warranties of 
 //    merchantability and or fitness for a particular purpose.
+// ---------------------------------------------------------------------------------------------
+// $Archive: $
+// $Author: $
+// $Date: $
+// $Modtime: $
+// $Revision: $
 // =============================================================================================
 using System;
 using System.Text;
@@ -17,199 +23,163 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
    #region Class DsmadmProcessController
    // ------------------------------------------------------------------------------------------
    /// <summary>
-   /// Short description of the class.
+   /// Klasse zur Steuerung eines dsmadmc-Prozesses.
    /// </summary>
    // ------------------------------------------------------------------------------------------
-   static public class DsmadmProcessController {
+   public class DsmadmProcessController: IDisposable {
 
       #region Constructors
       // ---------------------------------------------------------------------------------------
       /// <summary>
       /// Standard constructor.
       /// </summary>
-      static DsmadmProcessController() {
-         // Initialisierungen 
+      public DsmadmProcessController( string userId, string password, string tcpServerAddress,
+         ushort tcpPort = 0 ) {
+         // Session erzeugen
+         this.sessionGuid = Guid.NewGuid();
+         this.cli = DsmadmProcessPool.OpenSession( this.sessionGuid, userId, password, tcpServerAddress, tcpPort );
       }
       // ---------------------------------------------------------------------------------------
       #endregion
+
 
 
       #region Public and protected methods
       // ---------------------------------------------------------------------------------------
       /// <summary>
-      /// Erzeugt eine Instanz eines dsmadmc-Prozesses.
-      /// </summary>
-      /// <param name="userId">
-      /// Administrative Benutzerkennung  der Tivoli Storage Manager Instanz.
-      /// </param>
-      /// <param name="password">
-      /// Passwort der verwendeten Benutzerkennung.
-      /// </param>
-      /// <param name="tcpServerAddress">
-      /// TCP/IP Adresse (oder DNS Name) der Tivoli Storage Manager Instanz.
-      /// </param>
-      /// <param name="tcpPort">
-      /// TCP-Port der Tivoli Storage Manager Instanz.
-      /// </param>
-      /// <returns>
-      /// GUID, die den Prozess für weitere Operationen idenzifiziert.
-      /// </returns>
-      public static Guid CreateProcessInstance( string userId, string password, string tcpServerAddress,
-         ushort tcpPort = 0 ) {
-         Guid k;
-         lock ( lck ) {
-            // Prozess starten
-            DsmadmCommandProcessor c = new DsmadmCommandProcessor();
-            c.UserId = userId;
-            c.Password = password;
-            c.TcpServerAddress = tcpServerAddress;
-            c.TcpPort = tcpPort;
-            List<StringBuilder> l = c.StartProcess();
-            if ( c.IsRunning == false ) {
-               throw new DsmadmException( string.Format( Properties.Resources.MsgProcessNotStarted,
-                  c.DsmadmcProcess.ExitCode ) );
-            }
-            // eventuelle Fehlermeldungen prüfen
-            foreach ( StringBuilder s in l ) {
-               if ( Regex.IsMatch( s.ToString(), @"^ANS([0-9]{4})[DES]",
-               RegexOptions.CultureInvariant | RegexOptions.Compiled |
-               RegexOptions.IgnorePatternWhitespace ) == true ) {
-                  throw new DsmadmException( string.Format( Properties.Resources.MsgProcessNotStarted,
-                     s.ToString() ) );
-               }
-            }
-            // Prozess in Dictionary übernehmen
-            k = Guid.NewGuid();
-            dict.Add( k, c );
-         }
-         return ( k );
-      }
-
-      /// <summary>
-      /// Stoppt alle laufenden dsmadmc-Prozesse.
-      /// </summary>
-      public static void Shutdown() {
-         lock ( lck ) {
-            try {
-               // alle laufenden Prozesse stoppen
-               foreach ( KeyValuePair<Guid, DsmadmCommandProcessor> e in dict ) {
-                  try {
-                     if ( e.Value.IsRunning == true ) {
-                        e.Value.StopProcess();
-                        //dict[e.Key] = null;
-                     }
-                  } catch {
-                  }
-               }
-            } finally {
-               // Dictonary-Einträge löschen
-               dict.Clear();
-            }
-         }
-      }
-
-
-      /// <summary>
-      /// Führt ein Tivoli Storage Manager Kommando in einem dsmadmc-Prozess aus.
-      /// </summary>
-      /// <param name="k">
-      /// GUID des zu verwendenden dsmadmc-Prozesses.
-      /// </param>
-      /// <param name="command">
-      /// Auszuführendes Kommando.
-      /// </param>
-      /// <exception cref="DsmadmException">
-      /// Wird ausgelöst, wenn der angegebene Prozess nicht existiert bzw. wenn das angegebene
-      /// Kommando fehlerhaft ausgeführt wurde.
-      /// </exception>
-      public static void Execute( Guid k, string command ) {
-         lock ( lck ) {
-            DsmadmCommandProcessor c;
-            try {
-               c = dict[k];
-            } catch ( System.Exception e ) {
-               throw new DsmadmException( Properties.Resources.MsgProcessNotFound, e );
-            }
-            List<StringBuilder> l = c.WriteTo( command );
-            int n = 1;
-            DsmadmException x = null;
-            foreach ( StringBuilder s in l ) {
-               if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[DES]",
-               RegexOptions.CultureInvariant | RegexOptions.Compiled |
-               RegexOptions.IgnorePatternWhitespace ) == true ) {
-                  if ( x == null ) {
-                     x = new DsmadmException( string.Format(
-                        Properties.Resources.MsgDsmadmcCommandFailed, command ) );
-                  }
-                  x.AdditionalInformation.Add( string.Format( "Native-{0}", n ), s.ToString() );
-               }
-            }
-            if ( x != null ) {
-               throw x;
-            }
-         }
-      }
-
-      /// <summary>
       /// Führt ein Tivoli Storage Manager Kommando in einem dsmadmc-Prozess aus. Die 
       /// Ausgabe des Kommandos wird als Query-Ergebnis bewertet.
       /// </summary>
-      /// <param name="k">
-      /// GUID des zu verwendenden dsmadmc-Prozesses.
-      /// </param>
-      /// <param name="command">
+      /// <param name="str">
       /// Auszuführendes Kommando.
       /// </param>
       /// <exception cref="DsmadmException">
       /// Wird ausgelöst, wenn der angegebene Prozess nicht existiert bzw. wenn das angegebene
       /// Kommando fehlerhaft ausgeführt wurde.
       /// </exception>
-      public static List<string[]> Query( Guid k, string command ) {
+      /// <returns>
+      /// Liste von String-Arrays. Jedes String-Array stellt einen Datensatz dar.
+      /// </returns>
+      public List<string[]> Query( string str ) {
+         // Prüfung, ob Session ok ist
+         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
+            throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
+         }
+         int n = 1;
+         DsmadmException e = null;
          List<string[]> r = new List<string[]>();
-         lock ( lck ) {
-            DsmadmCommandProcessor c;
-            try {
-               c = dict[k];
-            } catch ( System.Exception e ) {
-               throw new DsmadmException( Properties.Resources.MsgProcessNotFound, e );
-            }
-            List<StringBuilder> l = c.WriteTo( command );
-            int n = 1;
-            DsmadmException x = null;
-            foreach ( StringBuilder s in l ) {
-               if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
-                  RegexOptions.CultureInvariant | RegexOptions.Compiled |
-                  RegexOptions.IgnorePatternWhitespace ) == true ) {
-                  // Die Meldung (ANR2034E, no record) und Meldungen der Kagegorie W und I werden 
-                  // ignoriert. 
-                  string t = s.ToString().Substring( 0, 8 );
-                  if ( ( t == "ANR2034E" ) || ( t.Substring( 7, 1 ) == "I" ) ||
-                     ( t.Substring( 7, 1 ) == "W" ) ) {
-                     continue;
-                  }
-                  if ( x == null ) {
-                     x = new DsmadmException( string.Format(
-                        Properties.Resources.MsgDsmadmcCommandFailed, command ) );
-                  }
-                  x.AdditionalInformation.Add( string.Format( "Native-{0}", n ), s.ToString() );
+         // Query-Kommando ausführen
+         List<StringBuilder> l = this.cli.WriteTo( str );
+         foreach ( StringBuilder s in l ) {
+            if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
+               RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
+               // Die Meldung (ANR2034E, no record) und Meldungen der Kagegorie W und I werden ignoriert. 
+               string t = s.ToString().Substring( 0, 8 );
+               if ( ( t == "ANR2034E" ) || ( t.Substring( 7, 1 ) == "I" ) ||
+                  ( t.Substring( 7, 1 ) == "W" ) ) {
+                  continue;
                }
-               r.Add( s.ToString().Split( '\t' ) );
+               if ( e == null ) {
+                  e = new DsmadmException( string.Format( Properties.Resources.MsgDsmadmcCommandFailed, str ) );
+               }
+               e.AdditionalInformation.Add( string.Format( "Native-{0:00}", n++ ), s.ToString() );
             }
-            if ( x != null ) {
-               throw x;
-            }
+            r.Add( s.ToString().Split( '\t' ) );
+         }
+         if ( e != null ) {
+            throw e;
          }
          return ( r );
       }
 
+      /// <summary>
+      /// Führt ein Tivoli Storage Manager Kommando in einem dsmadmc-Prozess aus.
+      /// </summary>
+      /// <param name="str">
+      /// Auszuführendes Kommando.
+      /// </param>
+      /// <exception cref="DsmadmException">
+      /// Wird ausgelöst, wenn der angegebene Prozess nicht existiert bzw. wenn das angegebene
+      /// Kommando fehlerhaft ausgeführt wurde.
+      /// </exception>
+      public void Execute( string str ) {
+         // Prüfung, ob Session ok ist
+         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
+            throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
+         }
+         int n = 1;
+         DsmadmException e = null;
+         // Kommando ausführen
+         List<StringBuilder> l = this.cli.WriteTo( str );
+         foreach ( StringBuilder s in l ) {
+            if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[DES]",
+            RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
+               if ( e == null ) {
+                  e = new DsmadmException( string.Format( Properties.Resources.MsgDsmadmcCommandFailed, str ) );
+               }
+               e.AdditionalInformation.Add( string.Format( "Native-{0:00}", n++ ), s.ToString() );
+            }
+         }
+         // wenn das Kommando fehlerhaft ausgeführt wurde, Exception auslösen
+         if ( e != null ) {
+            throw e;
+         }
+      }
       // ---------------------------------------------------------------------------------------
       #endregion
 
 
+
+      #region Interface implementations
+      // ---------------------------------------------------------------------------------------
+      #region IDisposable
+      /// <summary>
+      /// <see cref="System.IDisposable.Dispose"/>
+      /// </summary>
+      public void Dispose() {
+         // vorhandene Session schließen
+         CloseSession();
+      }
+      #endregion
+      // ---------------------------------------------------------------------------------------
+      #endregion
+
+
+
       #region Internal and private fields
       // ---------------------------------------------------------------------------------------
-      private static object lck = new object();
-      private static Dictionary<Guid, DsmadmCommandProcessor> dict = new Dictionary<Guid, DsmadmCommandProcessor>();
+      private Guid sessionGuid;
+      private DsmadmCommandProcessor cli;
+      // ---------------------------------------------------------------------------------------
+      #endregion
+
+
+
+      #region Internal and private methods
+      // ---------------------------------------------------------------------------------------
+      /// <summary>
+      /// Gibt einen dsmadmc-Prozess für die Wiederverwendung frei.
+      /// </summary>
+      /// <param name="remainInPool">
+      /// Der verwendete Prozess verbleibt zur Wiederverwendung im Prozess-Pool (true). Der 
+      /// Prozess sollte nur dann aus dem Prozess-Pool entfernt werden (false), wenn das
+      /// zugrunde liegende CLI nicht mehr zuverlässig reagiert (ein solches Verhalten kann
+      /// innerhalb der Prozess- und Poolverwaltung nicht erkannt werden).
+      /// </param>
+      public void CloseSession( bool remainInPool = true ) {
+         try {
+            if ( this.sessionGuid == Guid.Empty ) {
+               // keine geöffnete Session
+               return;
+            }
+            // Session schließen und Session-GUID verwerfen
+            DsmadmProcessPool.CloseSession( this.sessionGuid );
+            this.sessionGuid = Guid.Empty;
+            this.cli = null;
+         } finally {
+            GC.SuppressFinalize( this );
+         }
+      }
       // ---------------------------------------------------------------------------------------
       #endregion
    }
