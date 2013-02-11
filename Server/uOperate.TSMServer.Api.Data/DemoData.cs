@@ -241,12 +241,12 @@ namespace uOperate.TSMServer.Api.Data {
 
             data.Add(new Capability(10100));
             data.Add(new Capability(10200));
+            data.Add(new Capability(20100));
             return data;
         }
 
         public static IEnumerable<Capability> GetCapabilitiesForOperationItems(string serverId, BaseOperationItems operationItems) {
             var data = new List<Capability>();
-
             foreach (BaseOperationItem item in operationItems.List) {
                 int count = 0;
                 if (item.OperationItemType == OperationItemType.Library) {
@@ -259,6 +259,13 @@ namespace uOperate.TSMServer.Api.Data {
 
                     for (int i = 10200; i < 10204; i++) {
                         data.Add(new Capability(10200 + ++count));
+                    }
+                }
+
+                if (item.OperationItemType == OperationItemType.StoragePool) {
+
+                    for (int i = 20100; i < 20108; i++) {
+                        data.Add(new Capability(20100 + ++count));
                     }
                 }
             }
