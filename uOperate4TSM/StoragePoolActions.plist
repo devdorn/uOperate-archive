@@ -5,7 +5,7 @@
 <!-- Backup storagepool -->
     <dict>
         <key>Identifier</key>
-		<integer>20201</integer>
+		<integer>20101</integer>
         <key>Name</key>
 		<string>BAckup STGpool</string>
 		<key>Title</key>
@@ -85,7 +85,7 @@
 <!-- copy active data -->
     <dict>
         <key>Identifier</key>
-		<integer>20202</integer>
+		<integer>20102</integer>
         <key>Name</key>
 		<string>COPY ACTIVEdata</string>
 		<key>Title</key>
@@ -165,7 +165,7 @@
 <!-- migrate storagepool -->
     <dict>
         <key>Identifier</key>
-		<integer>20203</integer>
+		<integer>20103</integer>
         <key>Name</key>
 		<string>MIGrate STGpool</string>
 		<key>Title</key>
@@ -219,7 +219,7 @@
 <!-- reclaim storagepool -->
     <dict>
         <key>Identifier</key>
-		<integer>20204</integer>
+		<integer>20104</integer>
         <key>Name</key>
 		<string>RECLaim STGpool</string>
 		<key>Title</key>
@@ -266,7 +266,7 @@
 <!-- rename storagepool -->
     <dict>
         <key>Identifier</key>
-		<integer>20205</integer>
+		<integer>20105</integer>
         <key>Name</key>
 		<string>REName STGpool</string>
 		<key>Title</key>
@@ -297,7 +297,7 @@
 <!-- restore storagepool -->
     <dict>
         <key>Identifier</key>
-		<integer>20206</integer>
+		<integer>20106</integer>
         <key>Name</key>
 		<string>RESTORE STGpool</string>
 		<key>Title</key>
@@ -388,7 +388,7 @@
 <!-- update storagepool -->
     <dict>
         <key>Identifier</key>
-		<integer>20207</integer>
+		<integer>20107</integer>
         <key>Name</key>
 		<string>UPDate STGpool</string>
 		<key>Title</key>

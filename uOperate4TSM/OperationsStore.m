@@ -1484,7 +1484,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     storagePool.reclamationInProgress = [self stringWithString:@"Recl.In Progess" andCounter:20 * i];
     storagePool.migrationDelay = 80 * i+1;
     storagePool.migrationContinue = (i % 2) ? @"Yes" : @"No";
-    storagePool.continueCopyOnError = (i % 2);
+    storagePool.continueCopyOnError = (i % 2) ? @"Yes" : @"No";;
     storagePool.cRCData = (i % 2) ? @"Yes" : @"No";
     storagePool.reclamationProcesses = 90 * i+1;
     storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Recl. Limit" andCounter:20 * i];

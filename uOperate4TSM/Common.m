@@ -524,24 +524,58 @@
 
 + (BOOL)isValidOperationIdentifier:(int)operationIdentifier forPart:(int)part
                  inIdentifiersList:(NSArray *)capabilityIdentifiers {
-    // get part of identifier
-    int identifierPart = [Common getPart:part fromOperationIdentifier:operationIdentifier];
-    if (identifierPart < 0) {
-        return NO;
-    }
+
+    NSUInteger idx = NSNotFound;
     
-    // find part in capabilityIdentifiers
-    NSUInteger idx = [capabilityIdentifiers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-        if ([obj isKindOfClass:[Capability class]]) {
-            int compareIdentifierPart = [Common getPart:part fromOperationIdentifier: ((Capability *)obj).identifier];
-            if (compareIdentifierPart == identifierPart) {
-                *stop = YES;
-                return YES;
+    if (part == CapabilityPartAction) {
+        // we have to check all
+        idx = [capabilityIdentifiers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            if ([obj isKindOfClass:[Capability class]]) {
+                if (((Capability *)obj).identifier == operationIdentifier) {
+                    *stop = YES;
+                    return YES;
+                }
             }
-        }
-        return NO;
-    }];
-    return (idx < capabilityIdentifiers.count);
+            return NO;
+        }];
+    } else if (part == CapabilityPartMenuItem) {
+        idx = [capabilityIdentifiers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            if ([obj isKindOfClass:[Capability class]]) {
+                if ([Common getPart:CapabilityPartMenuGroup fromOperationIdentifier:((Capability *)obj).identifier]
+                     ==
+                    [Common getPart:CapabilityPartMenuGroup fromOperationIdentifier:operationIdentifier]
+                    
+                    &&
+                    
+                    [Common getPart:CapabilityPartMenuItem fromOperationIdentifier:((Capability *)obj).identifier]
+                    ==
+                    [Common getPart:CapabilityPartMenuItem fromOperationIdentifier:operationIdentifier]
+                    )
+                {
+                    *stop = YES;
+                    return YES;
+                }
+            }
+            return NO;
+        }];
+    } else {
+        idx = [capabilityIdentifiers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+            if ([obj isKindOfClass:[Capability class]]) {
+                if ([obj isKindOfClass:[Capability class]]) {
+                    if ([Common getPart:CapabilityPartMenuGroup fromOperationIdentifier:((Capability *)obj).identifier]
+                        ==
+                        [Common getPart:CapabilityPartMenuGroup fromOperationIdentifier:operationIdentifier])
+                    {
+                        *stop = YES;
+                        return YES;
+                    }
+                }
+            }
+            return NO;
+        }];
+
+    }
+    return (idx != NSNotFound);
 }
 
 + (BOOL)isValidOperationIdentifier:(int)operationIdentifier inIdentifiersList:(NSArray *)capabilityIdentifiers {
@@ -554,7 +588,7 @@
         }
         return NO;
     }];
-    return (idx < capabilityIdentifiers.count);
+    return (idx != NSNotFound);
 }
 
 
