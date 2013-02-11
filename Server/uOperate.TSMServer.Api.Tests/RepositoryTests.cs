@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Diagnostics;
 using uOperate.TSMServer.Api.Data;
 using uOperate.TSMServer.Api.Models;
+using System.Reflection;
 
 namespace uOperate.TSMServer.Api.Tests {
     [TestClass]
@@ -20,25 +21,24 @@ namespace uOperate.TSMServer.Api.Tests {
             DataFilter dataFilter = null;
             RepositoryResult<StoragePool> reproResult;
             using (var repo = new Repository(currentServerId)) {
-                reproResult = repo.GetStoragePoolsForCurrentTsmServer(dataFilter);
+                reproResult = repo.GetListForType<StoragePool>(dataFilter);
             }
-            foreach (var item in reproResult.Data) {
-                 Debug.WriteLine(item.StoragePoolName);
-                 Debug.WriteLine(item.LastUpdate);
-            }
-        }
 
-        [TestMethod]
-        public void GetDataWithInheritedClassFromService() {
-            // First Test
-            DataFilter dataFilter = null;
-            RepositoryResult<AdminSchedule> reproResult;
-            using (var repo = new Repository(currentServerId)) {
-                reproResult = repo.GetAdminSchedulesForCurrentTsmServer(dataFilter);
-            }
+            var result = new StringBuilder();
             foreach (var item in reproResult.Data) {
-                 Debug.WriteLine(item.ScheduleName);
-                 Debug.WriteLine(item.ItemId);
+
+                PropertyInfo[] propertyInfos = typeof(StoragePool).GetProperties();
+                // sort properties by name
+                Array.Sort(propertyInfos,
+                        delegate(PropertyInfo propertyInfo1, PropertyInfo propertyInfo2) {
+                            return propertyInfo1.Name.CompareTo(propertyInfo2.Name);
+                        });
+
+                foreach (PropertyInfo propertyInfo in propertyInfos) {
+                    result.AppendFormat("{0} = {1}\n", propertyInfo.Name, propertyInfo.GetValue(item));
+                }
+
+                Debug.WriteLine(result.ToString());
             }
         }
     }

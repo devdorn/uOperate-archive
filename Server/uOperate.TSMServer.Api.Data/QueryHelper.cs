@@ -22,7 +22,12 @@ namespace uOperate.TSMServer.Api.Data {
             return result;
         }
 
-        public static List<T> QueryTsm<T>(Guid context) where T : BaseOperationItem {
+        public static List<T> QueryAllFields<T>(DsmadmProcessController tsmController)
+            /*where T : BaseOperationItem*/ {
+
+            if (typeof(T).BaseType != typeof(BaseOperationItem)) {
+                throw new ArgumentException("<T> must be an BaseOprationItem");
+            }
 
             List<T> result = new List<T>();
 
@@ -49,67 +54,74 @@ namespace uOperate.TSMServer.Api.Data {
             }
 
             var formatString = "select {0} from {1}";
-            //"select * from stgpools"
+            //"select [column, column,...] from stgpools"
             var queryText = fieldsString.ToString().TrimEnd(new[] { ' ', ',' });
             var query = string.Format(formatString, queryText, tableName);
 
-            // DUMMY!!!
-//hu            var queryResult = DsmadmProcessController.Query(context, query);
+            var queryResult = tsmController.Query(query);
 
-//hu
-            //foreach (var row in queryResult) {
-            //    var newObject = (T)Activator.CreateInstance(typeof(T));
-            //    newObject.ItemId = "";
+            foreach (var row in queryResult) {
+                var newObject = (T)Activator.CreateInstance(typeof(T));
+                var itemIdProp = typeof(T).GetProperty("ItemId");
 
-            //    var fieldCounter = 0;
-            //    foreach (var columnValue in row) {
-            //        PropertyInfo pi = queriedProperties[fieldCounter];
-            //        object convertedValue = columnValue.ConvertToType(pi.PropertyType);
+                var fieldCounter = 0;
+                foreach (var columnValue in row) {
+                    PropertyInfo pi = queriedProperties[fieldCounter];
+                    object convertedValue = columnValue.ConvertToType(pi.PropertyType);
 
-            //        pi.SetValue(newObject, convertedValue);
-            //        // check, if we are the primary key > set this.ItemId
-            //        // if we have more than on primary key (?) put them together.....
-            //        if (pi.TsmFieldIsKey<TsmDatabaseFieldAttribute>()) {
-            //            newObject.ItemId += "~" + columnValue;
-            //        }
-            //        fieldCounter++;
-            //    }
-            //    result.Add(newObject);
-            //}
-//hu
+                    pi.SetValue(newObject, convertedValue);
+                    // check, if we are the primary key > set this.ItemId
+                    // if we have more than on primary key (?) put them together.....
+                    if (pi.TsmFieldIsKey<TsmDatabaseFieldAttribute>()) {
+                        var val = itemIdProp.GetValue(newObject) as string;
+                        if (string.IsNullOrWhiteSpace(val)) {
+                            val = columnValue;
+                        } else {
+                            val += "~" + columnValue;
+                        }
+
+                        itemIdProp.SetValue(newObject, val);
+                    }
+                    fieldCounter++;
+                }
+                result.Add(newObject);
+            }
+
             return result;
         }
 
         public static object ConvertToType(this string input, Type type) {
+
             object result = input;
+            bool notNull = !string.IsNullOrWhiteSpace(input);
 
             if (type == typeof(Boolean)) {
-                result = Boolean.Parse(input);
+                result = (notNull) ? Boolean.Parse(input) : false;
             }
 
             if (type == typeof(Decimal)) {
-                result = Decimal.Parse(input);
+                result = (notNull) ? Decimal.Parse(input) : 0;
             }
 
             if (type == typeof(byte)) {
-                result = Byte.Parse(input);
+                result = (notNull) ? Byte.Parse(input) : 0;
             }
 
             if (type == typeof(float)
                 || type == typeof(double)) {
-                result = Double.Parse(input);
+                result = (notNull) ? Double.Parse(input) : 0.0;
             }
 
             if (type == typeof(int)) {
-                result = Int32.Parse(input);
+                result = (notNull) ? Int32.Parse(input) : 0;
             }
 
             if (type == typeof(byte)) {
-                result = Byte.Parse(input);
+                result = (notNull) ? Byte.Parse(input) : 0;
             }
 
             if (type == typeof(DateTime)) {
-                result = DateTime.Parse(input);
+                result = (notNull) ? DateTime.Parse(input) : DateTime.MinValue;
             }
 
             //
@@ -118,7 +130,7 @@ namespace uOperate.TSMServer.Api.Data {
             //
 
             if (type.IsEnum) {
-                result = Enum.Parse(type, input);
+                result = (string.IsNullOrWhiteSpace(input)) ? Enum.Parse(type, input) : string.Empty;
             }
 
             return result;

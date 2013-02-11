@@ -61,10 +61,13 @@ namespace uOperate.TSMServer.Api.Data {
             }
         }
 
-        public IQueryable FilterData(IQueryable data) {
-            IQueryable result = data;
+
+        public IQueryable<T> FilterData<T>(IEnumerable<T> data) {
+            IQueryable<T> result = data.AsQueryable();
             if (this.OrderBy != null) {
-                result = (this.IsOrderDescending) ? result.OrderBy(this.OrderBy + " desc") : result.OrderBy(this.OrderBy);
+                result = (this.IsOrderDescending) 
+                    ? result.OrderBy(this.OrderBy + " desc") 
+                    : result.OrderBy(this.OrderBy);
             }
 
             if (this.Filter != null) {
@@ -72,19 +75,35 @@ namespace uOperate.TSMServer.Api.Data {
 
                 var counter = 0;
                 foreach (var keyValue in this.Filter) {
-                    // TODO: handle boolen, number and "unsharp search "!
+                    //keep it since we know, that we don't need it for queries!
+                    //bool isString = keyValue.Value.Select(s => Char.IsLetter(s)).Count() > 0;
+                    //http://weblogs.asp.net/scottgu/archive/2008/01/07/dynamic-linq-part-1-using-the-linq-dynamic-query-library.aspx
+                    // seems, that we don't need to use "" on string values?
+                    
                     result = result.Where(string.Format("{0} == @{1}", keyValue.Key, counter), keyValue.Value);
                     counter++;
                 }
             }
-            if (this.PageSize > 0) {
-                result = result.Skip(this.PageIndex * this.PageSize).Take(this.PageSize);
-            }
-
+            
             return result;
         }
 
-        public static IQueryable FilterData(IQueryable data, DataFilter filter) {
+        public List<T> PageData<T>(List<T> data) {
+            IEnumerable<T> result = data;
+            if (this.PageSize > 0) {
+                result = data.Skip(this.PageIndex * this.PageSize).Take(this.PageSize);
+            }
+            return result.ToList();
+        }
+
+        public static List<T> PageData<T>(List<T> data, DataFilter filter) {
+            if (filter == null) {
+                return data;
+            }
+            return filter.PageData(data);
+        }
+
+        public static IQueryable<T> FilterData<T>(IEnumerable<T> data, DataFilter filter) {
             return filter.FilterData(data);
         }
     }

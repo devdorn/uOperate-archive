@@ -25,10 +25,8 @@ namespace uOperate.TSMServer.Api.Controllers {
         public HttpResponseMessage GetLibrariesForServer(string serverId) {
             ApiResult result = null;
 
-            DataFilter dataFilter = new DataFilter(Request.GetQueryNameValuePairs());
-
             using (var repo = new Repository()) {
-                RepositoryResult<Library> reproResult = repo.GetLibrariesForTsmServer(serverId, dataFilter);
+                RepositoryResult<Library> reproResult = repo.GetLibrariesForTsmServer(serverId, DataFilter);
                 result = new ApiResult {
                     Data = new {
                         Libraries = reproResult.Data
