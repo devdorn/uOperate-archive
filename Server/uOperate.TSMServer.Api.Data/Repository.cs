@@ -12,26 +12,40 @@ using System.Reflection;
 
 namespace uOperate.TSMServer.Api.Data {
     public class Repository : IDisposable {
-        protected ILog Logger;
-        private Guid context;
+        private ILog logger;
         private TsmServer currentServer;
+        private DsmadmProcessController tsmController;
 
         private void InitLogger() {
             log4net.Config.XmlConfigurator.Configure();
-            Logger = LogManager.GetLogger(GetType().FullName);
+            logger = LogManager.GetLogger(GetType().FullName);
         }
 
-        public Repository(string tsmServerId) {
-            InitLogger();
+        public Repository(string tsmServerId, string username, string password) {
+            if (string.IsNullOrWhiteSpace(tsmServerId)) {
+                // if we have no server id, than we don't run in the context of any tsmserver
+                // this could be for eg. when we want the list of tsmserver (out of the configuration file)
+                return;
+            }
+
             currentServer = GetTsmServerById(tsmServerId);
+            // TODO: Get the user Details form (a) config-file or b) execution context (?)
+
             // DUMMY!
             currentServer.HostName = "bck-01.intern.urwtec.de";
-            if (currentServer != null) {
-//hu                context = DsmadmProcessController.CreateProcessInstance("admin", "admin2012", currentServer.HostName);
+            if (string.IsNullOrWhiteSpace(username)) {
+                username = "admin";
             }
+            
+            if (string.IsNullOrWhiteSpace(password)) {
+                password = "admin2012";
+            }
+
+            tsmController = new DsmadmProcessController(username, password, currentServer.HostName);
         }
 
-        public Repository() : this(null) {}
+        public Repository(string tsmServerId) : this(tsmServerId, null, null){}
+        public Repository() : this(null) { }
 
         #region TsmServer
         public IEnumerable<TsmServer> GetTsmServers() {
@@ -51,16 +65,14 @@ namespace uOperate.TSMServer.Api.Data {
             return ExecuteCommandOnTsmServer(currentServer.Id, command);
         }
 
-        private string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand command) {
+        private string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand executeCmd) {
             var result = string.Empty;
             try {
-               if ( context != null ) {
-//hu                  DsmadmProcessController.Execute( context, command.Command );
-               }
-               // if Error, than the error message is the result
-            } catch ( DsmadmException dsmEx ) {
-               Logger.Error( string.Format( "Error in execution command:{0}\n", dsmEx.FormatedString() ), dsmEx );
-               result = dsmEx.Message;
+                tsmController.Execute(executeCmd.Command);
+                // if Error, than the error message is the result
+            } catch (DsmadmException dsmEx) {
+                logger.Error(string.Format("Error in execution command:{0}\n", dsmEx.FormatedString()), dsmEx);
+                result = dsmEx.Message;
             }
             return result;
         }
@@ -123,8 +135,9 @@ namespace uOperate.TSMServer.Api.Data {
         #region Libraries
         public RepositoryResult<Library> GetLibrariesForTsmServer(string serverId, DataFilter filter) {
             var data = DemoData.GetLibrariesForTsmServer(serverId);
+            var filtered = DataFilter.FilterData(data, filter).ToList();
             return new RepositoryResult<Library> {
-                Data = DataFilter.FilterData(data.AsQueryable(), filter).Cast<Library>().ToList(),
+                Data = DataFilter.PageData(filtered, filter),
                 MaxRecordCount = data.Count()
             };
         }
@@ -162,8 +175,9 @@ namespace uOperate.TSMServer.Api.Data {
         #region Drives
         public RepositoryResult<Drive> GetDrivesForTsmServer(string serverId, DataFilter filter) {
             var data = DemoData.GetDrivesForTsmServer(serverId);
+            var filtered = DataFilter.FilterData(data, filter).ToList();
             return new RepositoryResult<Drive> {
-                Data = DataFilter.FilterData(data.AsQueryable(), filter).Cast<Drive>().ToList(),
+                Data = DataFilter.PageData(filtered, filter),
                 MaxRecordCount = data.Count()
             };
         }
@@ -193,39 +207,66 @@ namespace uOperate.TSMServer.Api.Data {
             foreach (PropertyInfo propertyInfo in propertyInfos) {
                 var val = propertyInfo.TsmFieldName<TsmDatabaseFieldAttribute>(true);
                 if (val != null) {
-                    result.AppendFormat("TsmFieldName = {0}\n", val);    
+                    result.AppendFormat("TsmFieldName = {0}\n", val);
                 }
             }
 
-            return result.ToString();  
+            return result.ToString();
         }
 
         public object GetStoragePoolById(string serverId, string id) {
             throw new NotImplementedException();
         }
 
-        public RepositoryResult<StoragePool> GetStoragePoolsForCurrentTsmServer(DataFilter dataFilter) {
-            var result = new RepositoryResult<StoragePool>();
+        public RepositoryResult<StoragePool> GetStoragePools(DataFilter filter) {
+            // get the rough data from tsmserver without filter
+            var roughData = QueryHelper.QueryAllFields<StoragePool>(tsmController);
 
-            var data = QueryHelper.QueryTsm<StoragePool>(context);
+            // do the filtering
+            List<StoragePool> data = null;
 
-            result.Data = data;
-            result.MaxRecordCount = data.Count();
+            if (filter != null) {
+                data = DataFilter.FilterData(roughData, filter).ToList();
+            } else {
+                data = roughData;
+            }
+
+            // prepare the result
+            var result = new RepositoryResult<StoragePool> {
+                Data = DataFilter.PageData(data, filter),
+                MaxRecordCount = data.Count()
+            };
 
             return result;
         }
 
+        #endregion
 
-        public RepositoryResult<AdminSchedule> GetAdminSchedulesForCurrentTsmServer(DataFilter dataFilter) {
-            var result = new RepositoryResult<AdminSchedule>();
 
-            var data = QueryHelper.QueryTsm<AdminSchedule>(context);
+        #region generic
 
-            result.Data = data;
-            result.MaxRecordCount = data.Count();
+        public RepositoryResult<T> GetListForType<T>(DataFilter filter) {
+            // get the rough data from tsmserver without filter
+            var roughData = QueryHelper.QueryAllFields<T>(tsmController);
+
+            // do the filtering
+            List<T> data = null;
+
+            if (filter != null) {
+                data = DataFilter.FilterData(roughData, filter).ToList();
+            } else {
+                data = roughData;
+            }
+
+            // prepare the result
+            var result = new RepositoryResult<T> {
+                Data = DataFilter.PageData(data, filter),
+                MaxRecordCount = data.Count()
+            };
 
             return result;
         }
+
         #endregion
 
         public IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, BaseOperationItems operationItems, OperationItemType operationItemType) {
@@ -233,9 +274,9 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         public void Dispose() {
-           
+            if (tsmController != null) {
+                tsmController.Dispose();
+            }
         }
-
-        public void Save() { }
     }
 }

@@ -111,7 +111,7 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         [TsmDatabaseField("MIGDELAY")]
         public int MigrationDelay { get; set; }
         [TsmDatabaseField("MIGCONTINUE")]
-        public bool MigrationContinue { get; set; }
+        public string MigrationContinue { get; set; }
         [TsmDatabaseField("DATAFORMAT")]
         public string StoragePoolDataFormat { get; set; }
         [TsmDatabaseField("COPYSTGPOOLS")]
@@ -119,9 +119,9 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         [TsmDatabaseField("ACTIVEDATASTGPOOLS")]
         public string ActiveDataPools { get; set; }
         [TsmDatabaseField("COPYCONTINUE")]
-        public bool ContinueCopyOnError { get; set; }
+        public string ContinueCopyOnError { get; set; }
         [TsmDatabaseField("CRCDATA")]
-        public bool CRCData { get; set; }
+        public string CRCData { get; set; }
         [TsmDatabaseField("RECLAIMPROCESS")]
         public int ReclamationProcesses { get; set; }
         [TsmDatabaseField("OFFSITERCLMLIMIT")]
