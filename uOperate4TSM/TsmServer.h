@@ -23,6 +23,7 @@ typedef enum {
 }TsmServerStatus;
 
 @interface TsmServer : BaseUOperateModel <NSCopying>
+@property (nonatomic, strong) id serverId;
 @property (nonatomic, copy) NSString *serverName;
 @property (nonatomic, copy) NSString *hostName;
 @property (nonatomic, copy) NSArray *roles;

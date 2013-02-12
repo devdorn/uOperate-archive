@@ -52,11 +52,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
 - (void)loadCurrentProcessesForServer:(TsmServer *)server
                      andOperationItem:(OperationItem *)operationItem
                 withRequestIdentifier:(id)requestIdentifier
-                             andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block;
+                             andBlock:(void (^)(id data, NSError *error))block;
 - (void)loadCurrentProcessesForServer:(TsmServer *)server
                  andOperationItemType:(OperationItemType)operationItemType
                 withRequestIdentifier:(id)requestIdentifier
-                             andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block;
+                             andBlock:(void (^)(id data, NSError *error))block;
 
 - (void)cancelProcessForServer:(TsmServer *)server andProcessId:(NSString *)processId
          withRequestIdentifier:(id)requestIdentifier

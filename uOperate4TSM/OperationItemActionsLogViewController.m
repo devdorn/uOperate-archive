@@ -92,7 +92,7 @@
     self.loading = YES;
     [[OperationsStore sharedStore] loadCurrentProcessesForServer:self.currentServer
                                                 andOperationItem:self.currentOperationItem
-                                                  withRequestIdentifier:self andBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
+                                                  withRequestIdentifier:self andBlock:^(id data, NSError *error) {
         self.loading = NO;
         if (!error) {
             self.sourceItems = data;
@@ -110,7 +110,7 @@
     [[OperationsStore sharedStore] loadCurrentProcessesForServer:self.currentServer
                                             andOperationItemType:self.currentOperationItemType
                                            withRequestIdentifier:self
-                                                        andBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
+                                                        andBlock:^(id data, NSError *error) {
         self.loading = NO;        
         if (!error) {
             self.sourceItems = data;

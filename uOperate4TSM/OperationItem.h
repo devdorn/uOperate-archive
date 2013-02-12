@@ -18,6 +18,7 @@
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, getter = hasRunningProcesses) BOOL runningProcesses;
 @property (nonatomic, readonly) OperationItemType operationItemType;
+@property (nonatomic, copy) NSString *name;
 @property (nonatomic, copy) NSString *contextString;
 
 
