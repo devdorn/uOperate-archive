@@ -56,63 +56,63 @@ NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address
      */
     [TsmDatabaseTable("NODES")]
     public class ClientNode : ConnectedComputer {
-        [TsmDatabaseField("NODE_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("NODE_NAME", IsPrimaryKey = true)]
         public string NodeName { get; set; }
-        [TsmDatabaseField("PLATFORM_NAME")]
+        [TsmFieldContext("PLATFORM_NAME")]
         public string PlatformName { get; set; }
-        [TsmDatabaseField("DOMAIN_NAME")]
+        [TsmFieldContext("DOMAIN_NAME")]
         public string DomainName { get; set; }
-        [TsmDatabaseField("CONTACT")]
+        [TsmFieldContext("CONTACT")]
         public string Contact { get; set; }
-        [TsmDatabaseField("BACKDELETE")]
+        [TsmFieldContext("BACKDELETE")]
         public string BackupDeleteAllowed { get; set; }
-        [TsmDatabaseField("CLIENT_VERSION")]
+        [TsmFieldContext("CLIENT_VERSION")]
         public int ClientVersion { get; set; }
-        [TsmDatabaseField("CLIENT_RELEASE")]
+        [TsmFieldContext("CLIENT_RELEASE")]
         public int ClientRelease { get; set; }
-        [TsmDatabaseField("CLIENT_LEVEL")]
+        [TsmFieldContext("CLIENT_LEVEL")]
         public int ClientLevel { get; set; }
-        [TsmDatabaseField("CLIENT_SUBLEVEL")]
+        [TsmFieldContext("CLIENT_SUBLEVEL")]
         public int ClientSubLevel { get; set; }
-        [TsmDatabaseField("CLIENT_OS_LEVEL")]
+        [TsmFieldContext("CLIENT_OS_LEVEL")]
         public string ClientOSLevel { get; set; }
-        [TsmDatabaseField("OPTION_SET")]
+        [TsmFieldContext("OPTION_SET")]
         public string OptionSet { get; set; }
-        [TsmDatabaseField("AGGREGATION")]
+        [TsmFieldContext("AGGREGATION")]
         public string Aggregation { get; set; }
-        [TsmDatabaseField("NODETYPE")]
+        [TsmFieldContext("NODETYPE")]
         public string NodeType { get; set; }
-        [TsmDatabaseField("PASSEXP")]
+        [TsmFieldContext("PASSEXP")]
         public int PasswordExpirationPeriod { get; set; }
-        [TsmDatabaseField("KEEP_MP")]
+        [TsmFieldContext("KEEP_MP")]
         public string KeepMountPoint { get; set; }
-        [TsmDatabaseField("MAX_MP_ALLOWED")]
+        [TsmFieldContext("MAX_MP_ALLOWED")]
         public int MaximumMountPointsAllowed { get; set; }
-        [TsmDatabaseField("AUTO_FS_RENAME")]
+        [TsmFieldContext("AUTO_FS_RENAME")]
         public string AutoFilespaceRename { get; set; }
-        [TsmDatabaseField("VALIDATEPROTOCOL")]
+        [TsmFieldContext("VALIDATEPROTOCOL")]
         public string ValidateProtocol { get; set; }
-        [TsmDatabaseField("TCP_NAME")]
+        [TsmFieldContext("TCP_NAME")]
         public string TcpName { get; set; }
-        [TsmDatabaseField("TCP_ADDRESS")]
+        [TsmFieldContext("TCP_ADDRESS")]
         public string TcpAddress { get; set; }
-        [TsmDatabaseField("GUID")]
+        [TsmFieldContext("GUID")]
         public string Guid { get; set; }
-        [TsmDatabaseField("TXNGROUPMAX")]
+        [TsmFieldContext("TXNGROUPMAX")]
         public int TransactionGroupMax { get; set; }
-        [TsmDatabaseField("DATAWRITEPATH")]
+        [TsmFieldContext("DATAWRITEPATH")]
         public string DataWritePath { get; set; }
-        [TsmDatabaseField("DATAREADPATH")]
+        [TsmFieldContext("DATAREADPATH")]
         public string DataReadPath { get; set; }
-        [TsmDatabaseField("SESSION_INITIATION")]
+        [TsmFieldContext("SESSION_INITIATION")]
         public string SessionInitiation { get; set; }
-        [TsmDatabaseField("COLLOCGROUP_NAME")]
+        [TsmFieldContext("COLLOCGROUP_NAME")]
         public string CollocationGroupName { get; set; }
-        [TsmDatabaseField("PROXY_TARGET")]
+        [TsmFieldContext("PROXY_TARGET")]
         public string ProxyNodeTarget { get; set; }
-        [TsmDatabaseField("PROXY_AGENT")]
+        [TsmFieldContext("PROXY_AGENT")]
         public string ProxyNodeAgent { get; set; }
-        [TsmDatabaseField("EMAIL_ADDRESS")]
+        [TsmFieldContext("EMAIL_ADDRESS")]
         public string EmailAddress { get; set; }
 
         public ClientNode() {

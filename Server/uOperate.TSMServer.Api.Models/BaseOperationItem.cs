@@ -10,6 +10,11 @@ namespace uOperate.TSMServer.Api.Models {
         public bool HasRunningProcesses { get; set; }
         public OperationItemType OperationItemType { get; set; }
         public string ItemId { get; set; }
+        public Dictionary<string, string> ItemKeys { get; set; }
+
+        public BaseOperationItem() {
+            this.ItemKeys = new Dictionary<string, string>();
+        }
     }
 
     public class BaseOperationItems {

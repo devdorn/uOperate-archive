@@ -20,23 +20,23 @@ LIBVOLUMES	MEDIATYPE			    VARCHAR	16	0	TRUE	Media Type
     */
     [TsmDatabaseTable("LIBVOLUMES")]
     public class LibraryVolume : BaseOperationItem {
-        [TsmDatabaseField("LIBRARY_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("LIBRARY_NAME", IsPrimaryKey = true)]
         public string LibraryName { get; set; }
-        [TsmDatabaseField("VOLUME_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("VOLUME_NAME", IsPrimaryKey = true)]
         public string VolumeName { get; set; }
-        [TsmDatabaseField("STATUS")]
+        [TsmFieldContext("STATUS")]
         public string Status { get; set; }
-        [TsmDatabaseField("OWNER")]
+        [TsmFieldContext("OWNER")]
         public string Owner { get; set; }
-        [TsmDatabaseField("LAST_USE")]
+        [TsmFieldContext("LAST_USE")]
         public string LastUse { get; set; }
-        [TsmDatabaseField("HOME_ELEMENT")]
+        [TsmFieldContext("HOME_ELEMENT")]
         public int HomeElement { get; set; }
-        [TsmDatabaseField("CLEANINGS_LEFT")]
+        [TsmFieldContext("CLEANINGS_LEFT")]
         public int CleaningsLeft { get; set; }
-        [TsmDatabaseField("DEVTYPE")]
+        [TsmFieldContext("DEVTYPE")]
         public string DevType { get; set; }
-        [TsmDatabaseField("MEDIATYPE")]
+        [TsmFieldContext("MEDIATYPE")]
         public string MediaType { get; set; }
 
         public LibraryVolume() {

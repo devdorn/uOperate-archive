@@ -38,27 +38,27 @@ SERVERS	VALIDATEPROTOCOL	VARCHAR	8	0	FALSE	Validate Protocol
      */
     [TsmDatabaseTable("SERVERS")]
     public class ConnectedServer : ConnectedComputer {
-        [TsmDatabaseField("SERVER_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("SERVER_NAME", IsPrimaryKey = true)]
         public string ServerName { get; set; }
-        [TsmDatabaseField("DESCRIPTION")]
+        [TsmFieldContext("DESCRIPTION")]
         public string Description { get; set; }
-        [TsmDatabaseField("ALLOWREPLACE")]
+        [TsmFieldContext("ALLOWREPLACE")]
         public string AllowReplacement { get; set; }
-        [TsmDatabaseField("NODE_NAME")]
+        [TsmFieldContext("NODE_NAME")]
         public string NodeName { get; set; }
-        [TsmDatabaseField("GRACE_DEL_PERIOD")]
+        [TsmFieldContext("GRACE_DEL_PERIOD")]
         public int GraceDeletionPeriod { get; set; }
-        [TsmDatabaseField("PROFILE")]
+        [TsmFieldContext("PROFILE")]
         public string Profile { get; set; }
-        [TsmDatabaseField("SERVER_PWD_SET")]
+        [TsmFieldContext("SERVER_PWD_SET")]
         public string ServerPasswordSet { get; set; }
-        [TsmDatabaseField("VVNODE_PWD_SET")]
+        [TsmFieldContext("VVNODE_PWD_SET")]
         public string VirtualVolumePasswordSet { get; set; }
-        [TsmDatabaseField("VVNODE_PWSET_TIME")]
+        [TsmFieldContext("VVNODE_PWSET_TIME")]
         public DateTime VirtualVolumePasswordSetDate { get; set; }
-        [TsmDatabaseField("VVNODE_INVALID_PWC")]
+        [TsmFieldContext("VVNODE_INVALID_PWC")]
         public int VirtualVolumeInvalidSignOnCount { get; set; }
-        [TsmDatabaseField("VALIDATEPROTOCOL")]
+        [TsmFieldContext("VALIDATEPROTOCOL")]
         public string ValidateProtocol { get; set; }
 
         public ConnectedServer() {

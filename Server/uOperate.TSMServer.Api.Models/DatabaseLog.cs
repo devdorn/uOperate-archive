@@ -24,35 +24,35 @@ LOG	CONSUMPTION_DATE			TIMESTAMP	0	0	TRUE	Consumption Reset Date/Time
      */
     [TsmDatabaseTable("LOG")]
     public class DatabaseLog : BaseOperationItem {
-        [TsmDatabaseField("AVAIL_SPACE_MB")]
+        [TsmFieldContext("AVAIL_SPACE_MB")]
         public int AvailableSpace { get; set; }
-        [TsmDatabaseField("CAPACITY_MB")]
+        [TsmFieldContext("CAPACITY_MB")]
         public int AssignedCapacity { get; set; }
-        [TsmDatabaseField("MAX_EXTENSION_MB")]
+        [TsmFieldContext("MAX_EXTENSION_MB")]
         public int MaximumExtension { get; set; }
-        [TsmDatabaseField("MAX_REDUCTION_MB")]
+        [TsmFieldContext("MAX_REDUCTION_MB")]
         public int MaximumReduction { get; set; }
-        [TsmDatabaseField("PAGE_SIZE")]
+        [TsmFieldContext("PAGE_SIZE")]
         public int PageSize { get; set; }
-        [TsmDatabaseField("USABLE_PAGES")]
+        [TsmFieldContext("USABLE_PAGES")]
         public int TotalUsablePages { get; set; }
-        [TsmDatabaseField("USED_PAGES")]
+        [TsmFieldContext("USED_PAGES")]
         public int UsedPages { get; set; }
-        [TsmDatabaseField("PCT_UTILIZED")]
+        [TsmFieldContext("PCT_UTILIZED")]
         public decimal PctUtil { get; set; }
-        [TsmDatabaseField("MAX_PCT_UTILIZED")]
+        [TsmFieldContext("MAX_PCT_UTILIZED")]
         public decimal MaxPctUtil { get; set; }
-        [TsmDatabaseField("PHYSICAL_VOLUMES")]
+        [TsmFieldContext("PHYSICAL_VOLUMES")]
         public int PhysicalVolumes { get; set; }
-        [TsmDatabaseField("LOG_POOL_PAGES")]
+        [TsmFieldContext("LOG_POOL_PAGES")]
         public int LogPoolPages { get; set; }
-        [TsmDatabaseField("LOG_POOL_PCT_UTIL")]
+        [TsmFieldContext("LOG_POOL_PCT_UTIL")]
         public decimal LogPoolPctUtil { get; set; }
-        [TsmDatabaseField("LOG_POOL_PCT_WAIT")]
+        [TsmFieldContext("LOG_POOL_PCT_WAIT")]
         public decimal LogPoolPctWait { get; set; }
-        [TsmDatabaseField("CONSUMPTION_MB")]
+        [TsmFieldContext("CONSUMPTION_MB")]
         public decimal CumulativeConsumtion { get; set; }
-        [TsmDatabaseField("CONSUMPTION_DATE")]
+        [TsmFieldContext("CONSUMPTION_DATE")]
         public DateTime ConsumptionResetDate { get; set; }
 
         public DatabaseLog() {

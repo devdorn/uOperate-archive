@@ -21,29 +21,29 @@ AR_COPYGROUPS	RETMIN			        INTEGER	0	0	TRUE	Retain Minimum Days
      */
     [TsmDatabaseTable("AR_COPYGROUPS")]
     public class ArCopyGroup : BaseOperationItem {
-        [TsmDatabaseField("DOMAIN_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("DOMAIN_NAME", IsPrimaryKey = true)]
         public string DomainName { get; set; }
-        [TsmDatabaseField("SET_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("SET_NAME", IsPrimaryKey = true)]
         public string SetName { get; set; }
-        [TsmDatabaseField("CLASS_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("CLASS_NAME", IsPrimaryKey = true)]
         public string ClassName { get; set; }
-        [TsmDatabaseField("COPYGROUP_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("COPYGROUP_NAME", IsPrimaryKey = true)]
         public string CopyGroupName { get; set; }
-        [TsmDatabaseField("RETVER")]
+        [TsmFieldContext("RETVER")]
         public string RetainVersion { get; set; }
-        [TsmDatabaseField("SERIALIZATION")]
+        [TsmFieldContext("SERIALIZATION")]
         public string Serialization { get; set; }
-        [TsmDatabaseField("DESCRIPTION")]
+        [TsmFieldContext("DESCRIPTION")]
         public string Destination { get; set; }
-        [TsmDatabaseField("CHG_ADMIN")]
+        [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("CHG_TIME")]
+        [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
-        [TsmDatabaseField("PROFILE")]
+        [TsmFieldContext("PROFILE")]
         public string Profile { get; set; }
-        [TsmDatabaseField("RETINIT")]
+        [TsmFieldContext("RETINIT")]
         public string RetentionInitiation { get; set; }
-        [TsmDatabaseField("RETMIN")]
+        [TsmFieldContext("RETMIN")]
         public int RetainMinimumDays { get; set; }
 
         public ArCopyGroup() {

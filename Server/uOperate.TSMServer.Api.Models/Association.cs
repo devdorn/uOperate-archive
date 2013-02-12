@@ -14,15 +14,15 @@ ASSOCIATIONS	CHG_ADMIN			    VARCHAR	30	0	FALSE	Last Update by (administrator)
      */
     [TsmDatabaseTable("ASSOCIATIONS")]
     public class Association : BaseOperationItem {
-        [TsmDatabaseField("DOMAIN_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("DOMAIN_NAME", IsPrimaryKey = true)]
         public string DomainName { get; set; }
-        [TsmDatabaseField("SCHEDULE_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("SCHEDULE_NAME", IsPrimaryKey = true)]
         public string ScheduleName { get; set; }
-        [TsmDatabaseField("NODE_NAME")]
+        [TsmFieldContext("NODE_NAME")]
         public string NodeName { get; set; }
-        [TsmDatabaseField("CHG_ADMIN")]
+        [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("CHG_TIME")]
+        [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
 
         public Association() {

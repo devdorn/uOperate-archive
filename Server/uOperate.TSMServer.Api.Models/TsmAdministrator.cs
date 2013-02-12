@@ -27,41 +27,41 @@ ADMINS	EMAIL_ADDRESS		VARCHAR	512	0	FALSE	Email Address
      */
     [TsmDatabaseTable("ADMINS")]
     public class TsmAdministrator : BaseOperationItem {
-        [TsmDatabaseField("ADMIN_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("ADMIN_NAME", IsPrimaryKey = true)]
         public string AdministratorName { get; set; }
-        [TsmDatabaseField("LASTACC_TIME")]
+        [TsmFieldContext("LASTACC_TIME")]
         public DateTime LastAccessDate { get; set; }
-        [TsmDatabaseField("PWSET_TIME")]
+        [TsmFieldContext("PWSET_TIME")]
         public DateTime PasswordSetDate { get; set; }
-        [TsmDatabaseField("CONTACT")]
+        [TsmFieldContext("CONTACT")]
         public string Contact { get; set; }
-        [TsmDatabaseField("LOCKED")]
+        [TsmFieldContext("LOCKED")]
         public string Locked { get; set; }
-        [TsmDatabaseField("INVALID_PW_COUNT")]
+        [TsmFieldContext("INVALID_PW_COUNT")]
         public int InvalidSignOnCount { get; set; }
-        [TsmDatabaseField("SYSTEM_PRIV")]
+        [TsmFieldContext("SYSTEM_PRIV")]
         public string SystemPrivilege { get; set; }
-        [TsmDatabaseField("POLICY_PRIV")]
+        [TsmFieldContext("POLICY_PRIV")]
         public string PolicyPrivilege { get; set; }
-        [TsmDatabaseField("STORAGE_PRIV")]
+        [TsmFieldContext("STORAGE_PRIV")]
         public string StoragePrivilege { get; set; }
-        [TsmDatabaseField("ANALYST_PRIV")]
+        [TsmFieldContext("ANALYST_PRIV")]
         public string AnalystPrivilege { get; set; }
-        [TsmDatabaseField("OPERATOR_PRIV")]
+        [TsmFieldContext("OPERATOR_PRIV")]
         public string OperatorPrivilege { get; set; }
-        [TsmDatabaseField("CLIENT_ACCESS")]
+        [TsmFieldContext("CLIENT_ACCESS")]
         public string ClientAccessPrivilege { get; set; }
-        [TsmDatabaseField("CLIENT_OWNER")]
+        [TsmFieldContext("CLIENT_OWNER")]
         public string ClientOwnerPrivilege { get; set; }
-        [TsmDatabaseField("REG_TIME")]
+        [TsmFieldContext("REG_TIME")]
         public DateTime RegistrationDate { get; set; }
-        [TsmDatabaseField("REG_ADMIN")]
+        [TsmFieldContext("REG_ADMIN")]
         public string RegisteringAdmin { get; set; }
-        [TsmDatabaseField("PROFILE")]
+        [TsmFieldContext("PROFILE")]
         public string Profile { get; set; }
-        [TsmDatabaseField("PASSEXP")]
+        [TsmFieldContext("PASSEXP")]
         public int PasswordExpirationPeriod { get; set; }
-        [TsmDatabaseField("EMAIL_ADDRESS")]
+        [TsmFieldContext("EMAIL_ADDRESS")]
         public string EmailAddress { get; set; }
 
         public TsmAdministrator() {

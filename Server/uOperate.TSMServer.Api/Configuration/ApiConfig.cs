@@ -25,6 +25,12 @@ namespace uOperate.TSMServer.Api.Configuration {
             config.Filters.Add(new ServiceResultExceptionFilter());
 
             var json = config.Formatters.JsonFormatter;
+            
+            // we need a special conveerter because the current 
+            // version of JSON converts keys in dictionaries camelCase also. We don't want that
+            json.SerializerSettings.Converters.Add(new DictionaryKeysAreNotPropertyNamesJsonConverter());
+            
+            // defaultl handling of ptoperties > camelCase
             json.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
             // to make sure, that browser request returns json to
             json.SupportedMediaTypes.Add(new MediaTypeHeaderValue("text/html"));

@@ -6,41 +6,41 @@ using System.Threading.Tasks;
 
 namespace uOperate.TSMServer.Api.Models {
     public class ConnectedComputer : BaseOperationItem {
-        [TsmDatabaseField("COMPRESSION")]
+        [TsmFieldContext("COMPRESSION")]
         public string Compression { get; set; }
-        [TsmDatabaseField("DOMAIN_NAME")]
+        [TsmFieldContext("DOMAIN_NAME")]
         public string HLAddress { get; set; }
-        [TsmDatabaseField("DOMAIN_NAME")]
+        [TsmFieldContext("DOMAIN_NAME")]
         public string LLAddress { get; set; }
-        [TsmDatabaseField("LOCKED")]
+        [TsmFieldContext("LOCKED")]
         public string Locked { get; set; }
-        [TsmDatabaseField("LASTACC_TIME")]
+        [TsmFieldContext("LASTACC_TIME")]
         public DateTime LastAccessDate { get; set; }
-        [TsmDatabaseField("ARCHDELETE")]
+        [TsmFieldContext("ARCHDELETE")]
         public string ArchiveDeleteAllowed { get; set; }
-        [TsmDatabaseField("URL")]
+        [TsmFieldContext("URL")]
         public string Url { get; set; }
-        [TsmDatabaseField("REG_TIME")]
+        [TsmFieldContext("REG_TIME")]
         public DateTime RegistrationDate { get; set; }
-        [TsmDatabaseField("REG_ADMIN")]
+        [TsmFieldContext("REG_ADMIN")]
         public string RegisteringAdmin { get; set; }
-        [TsmDatabaseField("LASTSESS_COMMMETH")]
+        [TsmFieldContext("LASTSESS_COMMMETH")]
         public string CommunicationMethodLastSession { get; set; }
-        [TsmDatabaseField("LASTSESS_RECVD")]
+        [TsmFieldContext("LASTSESS_RECVD")]
         public decimal BytesReceivedLastSession { get; set; }
-        [TsmDatabaseField("LASTSESS_SENT")]
+        [TsmFieldContext("LASTSESS_SENT")]
         public decimal BytesSendLastSession { get; set; }
-        [TsmDatabaseField("LASTSESS_DURATION")]
+        [TsmFieldContext("LASTSESS_DURATION")]
         public float DurationOfLastSession { get; set; }
-        [TsmDatabaseField("LASTSESS_IDLEWAIT")]
+        [TsmFieldContext("LASTSESS_IDLEWAIT")]
         public float IdleWaitLastSession { get; set; }
-        [TsmDatabaseField("LASTSESS_COMMWAIT")]
+        [TsmFieldContext("LASTSESS_COMMWAIT")]
         public float CommunicationWaitLastSession { get; set; }
-        [TsmDatabaseField("LASTSESS_MEDIAWAIT")]
+        [TsmFieldContext("LASTSESS_MEDIAWAIT")]
         public float MediaWaitLastSession { get; set; }
-        [TsmDatabaseField("PWSET_TIME")]
+        [TsmFieldContext("PWSET_TIME")]
         public DateTime PasswordSetDate { get; set; }
-        [TsmDatabaseField("INVALID_PW_COUNT")]
+        [TsmFieldContext("INVALID_PW_COUNT")]
         public int InvalidSignOnCount { get; set; }
     }
 }

@@ -29,45 +29,45 @@ SESSIONS	VERB_STATE			VARCHAR	20	0	TRUE	Verb State
      */
     [TsmDatabaseTable("SESSIONS")]
     public class TsmSession : BaseOperationItem {
-        [TsmDatabaseField("SESSION_ID", IsPrimaryKey = true)]
+        [TsmFieldContext("SESSION_ID", IsPrimaryKey = true)]
         public int SessionId { get; set; }
-        [TsmDatabaseField("START_TIME")]
+        [TsmFieldContext("START_TIME")]
         public DateTime StartDate { get; set; }
-        [TsmDatabaseField("COMMMETHOD")]
+        [TsmFieldContext("COMMMETHOD")]
         public string CommunicationMethod { get; set; }
-        [TsmDatabaseField("STATE")]
+        [TsmFieldContext("STATE")]
         public string SessionState { get; set; }
-        [TsmDatabaseField("WAIT_SECONDS")]
+        [TsmFieldContext("WAIT_SECONDS")]
         public int WaitTime { get; set; }
-        [TsmDatabaseField("BYTES_SENT")]
+        [TsmFieldContext("BYTES_SENT")]
         public decimal BytesSent { get; set; }
-        [TsmDatabaseField("BYTES_RECEIVED")]
+        [TsmFieldContext("BYTES_RECEIVED")]
         public decimal BytesReceived { get; set; }
-        [TsmDatabaseField("SESSION_TYPE")]
+        [TsmFieldContext("SESSION_TYPE")]
         public string SessionType { get; set; }
-        [TsmDatabaseField("CLIENT_PLATFORM")]
+        [TsmFieldContext("CLIENT_PLATFORM")]
         public string ClientPlatform { get; set; }
-        [TsmDatabaseField("CLIENT_NAME")]
+        [TsmFieldContext("CLIENT_NAME")]
         public string ClientName { get; set; }
-        [TsmDatabaseField("OWNER_NAME")]
+        [TsmFieldContext("OWNER_NAME")]
         public string OwnerName { get; set; }
-        [TsmDatabaseField("MOUNT_POINT_WAIT")]
+        [TsmFieldContext("MOUNT_POINT_WAIT")]
         public string MountPointWait { get; set; }
-        [TsmDatabaseField("INPUT_MOUNT_WAIT")]
+        [TsmFieldContext("INPUT_MOUNT_WAIT")]
         public string InputMountWait { get; set; }
-        [TsmDatabaseField("INPUT_VOL_WAIT")]
+        [TsmFieldContext("INPUT_VOL_WAIT")]
         public string InputVolWait { get; set; }
-        [TsmDatabaseField("INPUT_VOL_ACCESS")]
+        [TsmFieldContext("INPUT_VOL_ACCESS")]
         public string InputVolAccess { get; set; }
-        [TsmDatabaseField("OUTPUT_MOUNT_WAIT")]
+        [TsmFieldContext("OUTPUT_MOUNT_WAIT")]
         public string OutputMountWait { get; set; }
-        [TsmDatabaseField("OUTPUT_VOL_WAIT")]
+        [TsmFieldContext("OUTPUT_VOL_WAIT")]
         public string OutputVolWait { get; set; }
-        [TsmDatabaseField("OUTPUT_VOL_ACCESS")]
+        [TsmFieldContext("OUTPUT_VOL_ACCESS")]
         public string OutputVolAccess { get; set; }
-        [TsmDatabaseField("LAST_VERB")]
+        [TsmFieldContext("LAST_VERB")]
         public string LastVerb { get; set; }
-        [TsmDatabaseField("VERB_STATE")]
+        [TsmFieldContext("VERB_STATE")]
         public string VerbState { get; set; }
 
         public TsmSession() {

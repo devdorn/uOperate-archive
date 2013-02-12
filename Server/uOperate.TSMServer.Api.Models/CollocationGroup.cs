@@ -14,15 +14,15 @@ COLLOCGROUP	NODE_NAME			        VARCHAR	64	0	FALSE	Node Name
      */
     [TsmDatabaseTable("COLLOCGROUP")]
     public class CollocationGroup : BaseOperationItem {
-        [TsmDatabaseField("COLLOCGROUP_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("COLLOCGROUP_NAME", IsPrimaryKey = true)]
         public string CollocationGroupName { get; set; }
-        [TsmDatabaseField("DESCRIPTION")]
+        [TsmFieldContext("DESCRIPTION")]
         public string Description { get; set; }
-        [TsmDatabaseField("NODE_NAME")]
+        [TsmFieldContext("NODE_NAME")]
         public string NodeName { get; set; }
-        [TsmDatabaseField("CHG_ADMIN")]
+        [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("CHG_TIME")]
+        [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
 
         public CollocationGroup() {

@@ -19,23 +19,23 @@ DATAMOVERS	LAST_UPDATE			TIMESTAMP	0	0	FALSE	Last Update Date/Time
      * */
     [TsmDatabaseTable("DATAMOVERS")]
     public class Datamover : BaseOperationItem {
-        [TsmDatabaseField("MOVER_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("MOVER_NAME", IsPrimaryKey = true)]
         public string MoverName { get; set; }
-        [TsmDatabaseField("TYPE")]
+        [TsmFieldContext("TYPE")]
         public string MoverType { get; set; }
-        [TsmDatabaseField("HL_ADDRESS")]
+        [TsmFieldContext("HL_ADDRESS")]
         public string HLAddress { get; set; }
-        [TsmDatabaseField("LL_ADDRESS")]
+        [TsmFieldContext("LL_ADDRESS")]
         public string LLAddress { get; set; }
-        [TsmDatabaseField("USER_NAME")]
+        [TsmFieldContext("USER_NAME")]
         public string UserName { get; set; }
-        [TsmDatabaseField("DATA_FORMAT")]
+        [TsmFieldContext("DATA_FORMAT")]
         public string DataFormat { get; set; }
-        [TsmDatabaseField("ONLINE")]
+        [TsmFieldContext("ONLINE")]
         public string Online { get; set; }
-        [TsmDatabaseField("LAST_UPDATE_BY")]
+        [TsmFieldContext("LAST_UPDATE_BY")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("LAST_UPDATE")]
+        [TsmFieldContext("LAST_UPDATE")]
         public DateTime LastUpdate { get; set; }
 
         public Datamover() {
