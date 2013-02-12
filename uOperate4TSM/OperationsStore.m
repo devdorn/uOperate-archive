@@ -116,7 +116,6 @@
     [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
 
     /* OperationItems */
-    [objectManager.mappingProvider setMapping:BaseTsmScheduleMappings.RKObjectMapping forKeyPath:@"data.baseTsmSchedules"];
     [objectManager.mappingProvider setMapping:AdminScheduleMappings.RKObjectMapping forKeyPath:@"data.adminSchedules"];
     [objectManager.mappingProvider setMapping:ArCopyGroupMappings.RKObjectMapping forKeyPath:@"data.arCopyGroups"];
     [objectManager.mappingProvider setMapping:AssociationMappings.RKObjectMapping forKeyPath:@"data.associations"];
@@ -316,7 +315,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     
     CapabilityPostRequestWrapper *wrapper = [[CapabilityPostRequestWrapper alloc] init];
     for (OperationItem *item in operationItems) {
-        CapabilityPostRequest *req = [[CapabilityPostRequest alloc] initWithItemIdentifier:item.itemId andType:item.operationItemType];
+        CapabilityPostRequest *req = [[CapabilityPostRequest alloc] initWithItemIdentifier:item.itemKeys andType:item.operationItemType];
         [wrapper.list addObject:req];
     }
     
@@ -457,7 +456,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     OperationItemRefreshPostRequestWrapper *wrapper = [[OperationItemRefreshPostRequestWrapper alloc] init];
     for (OperationItem *item in operationItems) {
         OperationItemRefreshPostRequest *req = [[OperationItemRefreshPostRequest alloc]
-                                                initWithItemIdentifier:item.itemId andType:item.operationItemType];
+                                                initWithItemIdentifier:item.itemKeys andType:item.operationItemType];
         [wrapper.operationItems addObject:req];
     }
     

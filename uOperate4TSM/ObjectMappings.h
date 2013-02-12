@@ -36,8 +36,6 @@
 
 /* OperationItems */
 
-@interface BaseTsmScheduleMappings : ObjectMappings @end
-
 @interface AdminScheduleMappings : ObjectMappings @end
 
 @interface ArCopyGroupMappings : ObjectMappings @end

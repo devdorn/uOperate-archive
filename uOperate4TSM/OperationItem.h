@@ -14,7 +14,7 @@
 @interface OperationItem : BaseUOperateModel
 
 @property (nonatomic, weak) TsmServer *server;
-@property (nonatomic, strong) id itemId;
+@property (nonatomic, strong) NSDictionary *itemKeys;
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, getter = hasRunningProcesses) BOOL runningProcesses;
 @property (nonatomic, readonly) OperationItemType operationItemType;

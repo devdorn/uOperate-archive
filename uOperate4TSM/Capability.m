@@ -34,10 +34,10 @@
 
 @implementation CapabilityPostRequest
 
-- (id)initWithItemIdentifier:(id)itemId andType:(OperationItemType)type {
+- (id)initWithItemIdentifier:(NSDictionary *)itemKeys andType:(OperationItemType)type {
     self = [super init];
     if (self) {
-        self.itemId = itemId;
+        self.itemKeys = itemKeys;
         self.operationItemType = type;
     }
     return self;

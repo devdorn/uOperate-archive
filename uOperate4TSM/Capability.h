@@ -28,8 +28,8 @@ typedef enum {
 @end
 
 @interface CapabilityPostRequest : NSObject
-@property (nonatomic, strong) id itemId;
+@property (nonatomic, strong) NSDictionary *itemKeys;
 @property (nonatomic) OperationItemType operationItemType;
 
-- (id)initWithItemIdentifier:(id)itemId andType:(OperationItemType) type;
+- (id)initWithItemIdentifier:(NSDictionary *)itemKeys andType:(OperationItemType) type;
 @end

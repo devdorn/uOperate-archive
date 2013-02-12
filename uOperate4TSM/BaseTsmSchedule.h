@@ -16,7 +16,7 @@
 @property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic, copy) NSString *dayOfMonth;
 @property (nonatomic, copy) NSString *dayOfWeek;
-@property (nonatomic, copy) NSString *baseTsmScheduleDescription;
+@property (nonatomic, copy) NSString *scheduleDescription;
 @property (nonatomic) NSInteger duration;
 @property (nonatomic, copy) NSString *durationUnits;
 @property (nonatomic, strong) NSDate *expiration;
