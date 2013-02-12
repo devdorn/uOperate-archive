@@ -140,7 +140,7 @@ namespace uOperate.TSMServer.Api.Data {
         #region Libraries
         public RepositoryResult<Library> GetLibrariesForTsmServer(string serverId, DataFilter filter) {
             var data = DemoData.GetLibrariesForTsmServer(serverId);
-            var filtered = DataFilter.FilterData(data, filter).ToList();
+            var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<Library> {
                 Data = DataFilter.PageData(filtered, filter),
                 MaxRecordCount = data.Count()
@@ -176,7 +176,7 @@ namespace uOperate.TSMServer.Api.Data {
         #region Drives
         public RepositoryResult<Drive> GetDrivesForTsmServer(string serverId, DataFilter filter) {
             var data = DemoData.GetDrivesForTsmServer(serverId);
-            var filtered = DataFilter.FilterData(data, filter).ToList();
+            var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<Drive> {
                 Data = DataFilter.PageData(filtered, filter),
                 MaxRecordCount = data.Count()
@@ -257,6 +257,19 @@ namespace uOperate.TSMServer.Api.Data {
 
             return result;
         }
+
+        public RepositoryResult<T> GetUpdatedItem<T>(BaseOperationItem item) {
+            var itemResult = QueryHelper.QueryItem<T>(tsmController, item);
+            var data = new List<T>() { itemResult };
+
+            // prepare the result
+            var result = new RepositoryResult<T> {
+                Data = data
+            };
+
+            return result;
+        }
+
 
         #endregion
 
