@@ -58,8 +58,8 @@ namespace uOperate.TSMServer.Api.Data {
             var rand = new Random();
             foreach (var server in servers) {
                 counter = rand.Next(3);
-                //if (string.IsNullOrWhiteSpace(server.ItemId)) {
-                //    server.ItemId = string.Empty;
+                //if (string.IsNullOrWhiteSpace(server.Name)) {
+                //    server.Name = string.Empty;
                 //}
                 var updatedServer = serverListComplete.FirstOrDefault(s => s.Id.Equals(server.Id, StringComparison.CurrentCultureIgnoreCase));
                 if (updatedServer != null) {
@@ -94,11 +94,11 @@ namespace uOperate.TSMServer.Api.Data {
                 if (i % 3 == 0) {
                     logEntry.ProcessStatus = TsmServerProcessStatus.Waiting;
                     logEntry.OperationType = OperationItemType.Library;
-                    logEntry.OperationItemId = "LibraryName_" + i + "_" + serverId;
+                    logEntry.OperationItemName = "LibraryName_" + i + "_" + serverId;
                 } else {
                     logEntry.ProcessStatus = TsmServerProcessStatus.Running;
                     logEntry.OperationType = OperationItemType.Drive;
-                    logEntry.OperationItemId = "DriveName_" + i + "_" + serverId;
+                    logEntry.OperationItemName = "DriveName_" + i + "_" + serverId;
                 }
 
                 logEntries.Add(logEntry);
@@ -136,9 +136,8 @@ namespace uOperate.TSMServer.Api.Data {
                 };
 
                 d.HasRunningProcesses =
-                    (processes.FirstOrDefault(p => p.OperationItemId == d.DriveName) != null);
+                    (processes.FirstOrDefault(p => p.OperationItemName == d.Name) != null);
 
-                d.ItemId = d.DriveName;
                 d.ItemKeys = d.GetContextKeysForDataBaseQuery();
                 
                 if (i % 4 == 0) {
@@ -194,9 +193,9 @@ namespace uOperate.TSMServer.Api.Data {
                 l.RelabelScratch = yesNo;
 
                 l.HasRunningProcesses =
-                   (processes.FirstOrDefault(p => p.OperationItemId == l.LibraryName) != null);
+                   (processes.FirstOrDefault(p => p.OperationItemName == l.Name) != null);
 
-                l.ItemId = l.LibraryName;
+                l.ItemKeys = l.GetContextKeysForDataBaseQuery();
 
                 libraries.Add(l);
             }
@@ -230,7 +229,7 @@ namespace uOperate.TSMServer.Api.Data {
                     lv.Status = "scratch";
                 }
 
-                lv.ItemId = lv.VolumeName;
+                lv.ItemKeys = lv.GetContextKeysForDataBaseQuery();
 
                 libraryVolumes.Add(lv);
             }
@@ -287,7 +286,7 @@ namespace uOperate.TSMServer.Api.Data {
             }
 
             foreach (BaseOperationItem item in operationItems.List) {
-                BaseOperationItem found = data.Where(o => o.ItemKeys.Equals(item.ItemKeys)).FirstOrDefault();
+                BaseOperationItem found = data.Where(o => o.Name.Equals(item.Name)).FirstOrDefault();
                 if (found != null) {
                     found.HasRunningProcesses = true;
                     result.Add(found);

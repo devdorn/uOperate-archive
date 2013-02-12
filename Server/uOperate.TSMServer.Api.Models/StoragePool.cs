@@ -145,7 +145,22 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         // TBD: get data for deviceclass access 
 
         // information comes from the deviceclass table. We have to query for DeviceClassName.... 
+        // select *, (select ACCESS_STRATEGY from devclasses where DEVCLASS_NAME = stgpools.DEVCLASS) as ACCESS_STRATEGY from stgpools
+        [TsmFieldContext("(select ACCESS_STRATEGY from devclasses where DEVCLASS_NAME = stgpools.DEVCLASS) as ACCESS_STRATEGY")]
         public DeviceClassAccessStrategie DeviceClassAccessStrategie { get; set; }
+
+        private string name;
+        public override string Name {
+            get {
+                if (name == null) {
+                    name = this.StoragePoolName;
+                }
+                return name;
+            }
+            set {
+                name = value;
+            }
+        }
 
         public StoragePool() {
             this.OperationItemType = OperationItemType.StoragePool;

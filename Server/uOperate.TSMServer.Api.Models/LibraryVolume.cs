@@ -39,6 +39,19 @@ LIBVOLUMES	MEDIATYPE			    VARCHAR	16	0	TRUE	Media Type
         [TsmFieldContext("MEDIATYPE")]
         public string MediaType { get; set; }
 
+        private string name;
+        public override string Name {
+            get {
+                if (name == null) {
+                    name = this.VolumeName;
+                }
+                return name;
+            }
+            set {
+                name = value;
+            }
+        }
+
         public LibraryVolume() {
             this.OperationItemType = OperationItemType.LibraryVolume;
         }

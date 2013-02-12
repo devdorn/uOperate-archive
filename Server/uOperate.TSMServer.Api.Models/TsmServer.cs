@@ -8,7 +8,7 @@ namespace uOperate.TSMServer.Api.Models {
         public List<TsmServerRole> Roles { get; set; }
         public TsmServerStatus Status { get; set; }
         public string Version { get; set; }
-        [JsonProperty("itemId")]
+        [JsonProperty("serverId")]
         public string Id { get; set; }
     }
 

@@ -66,13 +66,16 @@ namespace uOperate.TSMServer.Api.Controllers {
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
 
-        [GET("item/{itemId}")]
-        public HttpResponseMessage GetProcessesForServerAndOperationItem(string serverId, string itemId) {
+
+        [HttpPost]
+        [POST("items")]
+        public HttpResponseMessage GetProcessesForServerAndOperationItem(string serverId, 
+            [FromBody]BaseOperationItems operationItems) {
             ApiResult result = null;
             using (var repo = new Repository()) {
                 result = new ApiResult {
                     Data = new {
-                        OperationItemActionLogEntries = repo.GetProcessesForTsmServerWithFilter(serverId, OperationItemType.NotSet, itemId)
+                        OperationItemActionLogEntries = repo.GetProcessesForTsmServerWithFilter(serverId, OperationItemType.NotSet, operationItems.List.First())
                     }
                 };
             }

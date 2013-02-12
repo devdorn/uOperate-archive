@@ -10,37 +10,85 @@ using uOperate.TSMServer.Api.Core.Dsm;
 namespace uOperate.TSMServer.Api.Data {
     public static class QueryHelper {
 
-        private static string GetTsmTableName<T>() {
-            var attr = typeof(T).GetCustomAttribute(typeof(TsmDatabaseTableAttribute));
-            string result;
+        public static T QueryItem<T>(DsmadmProcessController tsmController, BaseOperationItem item) {
+            if (typeof(T).BaseType != typeof(BaseOperationItem)) {
+                throw new ArgumentException("<T> must be an BaseOperationItem");
+            }
 
-            if (attr != null) {
-                result = (attr as TsmDatabaseTableAttribute).Name;
-            } else {
-                result = typeof(T).Name;
+            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(null);
+            var queryFields = GetQueryFieldsString(queriedProperties);
+            var whereClause = new StringBuilder();
+            var contextKeys = item.GetContextKeysForOperationItem(true);
+            
+            var count = contextKeys.Count();
+            var counter = 0;
+            foreach (var ck in contextKeys) {
+                counter++;
+                var noString = ck.PropertyType != typeof(string);
+                whereClause.AppendFormat("{0}={1}", ck.Key, (noString) ? ck.Value : string.Format("\"{0}\"", ck.Value));
+                if (counter < count) {
+                    whereClause.Append(" and ");    
+                }
+            }
+
+            var formatString = "select {0} from {1} where {2}";
+            var query = string.Format(formatString, queryFields, GetTsmTableName<T>(), whereClause);
+
+            var queryResult = tsmController.Query(query);
+            List<T> result = GetObjectsForQueryResult<T>(queryResult, queriedProperties);
+
+            return result.Single();
+        }
+
+        public static List<T> QueryAllItems<T>(DsmadmProcessController tsmController) {
+            if (typeof(T).BaseType != typeof(BaseOperationItem)) {
+                throw new ArgumentException("<T> must be an BaseOperationItem");
+            }
+
+            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(null);
+            var queryFields = GetQueryFieldsString(queriedProperties);
+            var formatString = "select {0} from {1}";
+            var query = string.Format(formatString, queryFields, GetTsmTableName<T>());
+
+            var queryResult = tsmController.Query(query);
+            List<T> result = GetObjectsForQueryResult<T>(queryResult, queriedProperties);
+
+            return result;
+        }
+
+        public static Dictionary<string, string> GetContextKeysForDataBaseQuery(this BaseOperationItem obj) {
+            return GetContextKeysForOperationItem(obj, true).ToKeysDictionary();
+        }
+
+        public static Dictionary<string, string> GetContextKeysForCommandProcessing(this BaseOperationItem obj) {
+            return GetContextKeysForOperationItem(obj, false).ToKeysDictionary();
+        }
+
+        private static Dictionary<string, string>ToKeysDictionary(this List<ContextKey> contextKeys){
+            Dictionary<string, string> result = new Dictionary<string, string>();
+            foreach (var ck in contextKeys) {
+                result.Add(ck.Key, ck.Value);
             }
             return result;
         }
 
-        public static List<T> QueryAllFields<T>(DsmadmProcessController tsmController)
-            /*where T : BaseOperationItem*/ {
-
-            if (typeof(T).BaseType != typeof(BaseOperationItem)) {
-                throw new ArgumentException("<T> must be an BaseOprationItem");
+        private static string GetQueryFieldsString(List<PropertyInfo> queriedProperties) {
+            var fieldsString = new StringBuilder();
+            foreach (PropertyInfo propertyInfo in queriedProperties) {
+                var fieldName = propertyInfo.TsmFieldName<TsmFieldContextAttribute>(true);
+                fieldsString.AppendFormat("{0}, ", fieldName);
             }
+            return fieldsString.ToString().TrimEnd(new[] { ' ', ',' });
+        }
 
-            List<T> result = new List<T>();
-
+        private static List<PropertyInfo> GetAllQueryableProperties<T>(string serverVersion) {
             PropertyInfo[] propertyInfos = typeof(T).GetProperties();
-            string tableName = GetTsmTableName<T>();
-
             Array.Sort(propertyInfos,
                     delegate(PropertyInfo propertyInfo1, PropertyInfo propertyInfo2) {
                         return propertyInfo1.Name.CompareTo(propertyInfo2.Name);
                     });
 
-            List<PropertyInfo> queriedProperties = new List<PropertyInfo>();
-            var fieldsString = new StringBuilder();
+            List<PropertyInfo> result = new List<PropertyInfo>();
             foreach (PropertyInfo propertyInfo in propertyInfos) {
                 // TODO check attribute Version against the current Servers Version!!
                 var version = propertyInfo.TsmFieldVersion<TsmFieldContextAttribute>();
@@ -48,18 +96,14 @@ namespace uOperate.TSMServer.Api.Data {
 
                 var val = propertyInfo.TsmFieldName<TsmFieldContextAttribute>(true);
                 if (val != null) {
-                    fieldsString.AppendFormat("{0}, ", val);
-                    queriedProperties.Add(propertyInfo);
+                    result.Add(propertyInfo);
                 }
             }
+            return result;
+        }
 
-            var formatString = "select {0} from {1}";
-            //"select [column, column,...] from stgpools"
-            var queryText = fieldsString.ToString().TrimEnd(new[] { ' ', ',' });
-            var query = string.Format(formatString, queryText, tableName);
-
-            var queryResult = tsmController.Query(query);
-
+        private static List<T> GetObjectsForQueryResult<T>(List<string[]> queryResult, List<PropertyInfo> queriedProperties) {
+            List<T> result = new List<T>();
             foreach (var row in queryResult) {
                 var newObject = Activator.CreateInstance(typeof(T));
                 var fieldCounter = 0;
@@ -69,18 +113,16 @@ namespace uOperate.TSMServer.Api.Data {
                     pi.SetValue(newObject, convertedValue);
                     fieldCounter++;
                 }
-                
+
                 var itemKeysProp = typeof(T).GetProperty("ItemKeys");
-                ((BaseOperationItem)newObject).ItemKeys = ((BaseOperationItem) newObject).GetContextKeysForDataBaseQuery();
-             
+                ((BaseOperationItem)newObject).ItemKeys = ((BaseOperationItem)newObject).GetContextKeysForDataBaseQuery();
+
                 result.Add((T)newObject);
             }
-
             return result;
         }
 
-        public static object ConvertToType(this string input, Type type) {
-
+        private static object ConvertToType(this string input, Type type) {
             object result = input;
             bool notNull = !string.IsNullOrWhiteSpace(input);
 
@@ -113,45 +155,51 @@ namespace uOperate.TSMServer.Api.Data {
                 result = (notNull) ? DateTime.Parse(input) : DateTime.MinValue;
             }
 
-            //
-            // TODO: generic way for all enums!
-            // convert text to enum type (enum.par
-            //
-
-            if (type.IsEnum) {
-                result = (string.IsNullOrWhiteSpace(input)) ? Enum.Parse(type, input) : string.Empty;
+            if (type == typeof(DeviceClassAccessStrategie)) {
+                result = Enum.Parse(typeof(DeviceClassAccessStrategie), input);
             }
 
             return result;
         }
 
-
-        private static Dictionary<string, string> GetContextKeysForOperationItem(this BaseOperationItem obj, bool forDatabase) {
+        private static List<ContextKey> GetContextKeysForOperationItem(this BaseOperationItem obj, bool forDatabase) {
             // build the list of keys out of the attribute for the DB
-            var result = new Dictionary<string, string>();
+            var result = new List<ContextKey>();
             PropertyInfo[] propertyInfos = obj.GetType().GetProperties();
             foreach (PropertyInfo pi in propertyInfos) {
                 if (pi.TsmFieldIsKey<TsmFieldContextAttribute>()) {
-                    string key = null;
+                    ContextKey contextKey = new ContextKey();
                     if (forDatabase) {
-                        key = pi.TsmFieldName<TsmFieldContextAttribute>(true);
-                    } else { 
-                        key = pi.TsmFieldCommandContextName<TsmFieldContextAttribute>();
+                        contextKey.Key = pi.TsmFieldName<TsmFieldContextAttribute>(true);
+                    } else {
+                        contextKey.Key = pi.TsmFieldCommandContextName<TsmFieldContextAttribute>();
                     }
 
-                    var value = pi.GetValue(obj) as string;
-                    result.Add(key, value);
+                    contextKey.Value = pi.GetValue(obj) as string;
+                    contextKey.PropertyType = pi.PropertyType;
+
+                    result.Add(contextKey);
                 }
             }
             return result;
         }
 
-        public static Dictionary<string, string> GetContextKeysForDataBaseQuery(this BaseOperationItem obj) {
-            return GetContextKeysForOperationItem(obj, true);
-        }
+        private static string GetTsmTableName<T>() {
+            var attr = typeof(T).GetCustomAttribute(typeof(TsmDatabaseTableAttribute));
+            string result;
 
-        public static Dictionary<string, string> GetContextKeysForCommandProcessing(this BaseOperationItem obj) {
-            return GetContextKeysForOperationItem(obj, false);
+            if (attr != null) {
+                result = (attr as TsmDatabaseTableAttribute).Name;
+            } else {
+                result = typeof(T).Name;
+            }
+            return result;
         }
+    }
+
+    public class ContextKey {
+        public Type PropertyType { get; set; }
+        public string Key { get; set; }
+        public string Value { get; set; }
     }
 }

@@ -69,7 +69,7 @@ namespace uOperate.TSMServer.Api.Data {
         private string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand executeCmd) {
             var result = string.Empty;
             try {
-                tsmController.Execute(executeCmd.Command);
+                //tsmController.Execute(executeCmd.Command);
                 // if Error, than the error message is the result
             } catch (DsmadmException dsmEx) {
                 var formated = dsmEx.FormatedString();
@@ -82,15 +82,18 @@ namespace uOperate.TSMServer.Api.Data {
 
         #region Processes
 
-        public IEnumerable<ActionLogEntry> GetProcessesForTsmServerWithFilter(string serverId, OperationItemType type, string itemId) {
+        public IEnumerable<ActionLogEntry> GetProcessesForTsmServerWithFilter(string serverId, 
+            OperationItemType type, BaseOperationItem operationItem) {
+            // DUMMY!!!!! We have to Use itemKeys etc!
             var data = DemoData.GetActionLogEntriesForTsmServer(serverId);
 
             if (type != OperationItemType.NotSet) {
                 data = data.Where(al => al.OperationType == type);
             }
 
-            if (!string.IsNullOrWhiteSpace(itemId)) {
-                data = data.Where(al => al.OperationItemId.Equals(itemId, StringComparison.CurrentCultureIgnoreCase));
+            if (operationItem != null) {
+                data = data.Where(al => al.OperationItemName.Equals(operationItem.Name, 
+                    StringComparison.CurrentCultureIgnoreCase));
             }
 
             return data;
@@ -137,19 +140,15 @@ namespace uOperate.TSMServer.Api.Data {
         #region Libraries
         public RepositoryResult<Library> GetLibrariesForTsmServer(string serverId, DataFilter filter) {
             var data = DemoData.GetLibrariesForTsmServer(serverId);
-            var filtered = DataFilter.FilterData(data, filter).ToList();
+            var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<Library> {
                 Data = DataFilter.PageData(filtered, filter),
                 MaxRecordCount = data.Count()
             };
         }
 
-        public Library GetLibraryById(string serverId, string id) {
-            return DemoData.GetLibrariesForTsmServer(serverId)
-                    .FirstOrDefault(l => l.ItemId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
-        }
-
-        public IEnumerable<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId, string volumeName, string status, string owner) {
+        public IEnumerable<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId, 
+            string volumeName, string status, string owner) {
             var data = DemoData.GetLibraryVolumesForLibrary(serverId, libraryId);
 
             if (!string.IsNullOrWhiteSpace(volumeName)) {
@@ -169,7 +168,7 @@ namespace uOperate.TSMServer.Api.Data {
 
         public LibraryVolume GetLibraryVolumeById(string serverId, string libraryId, string id) {
             return DemoData.GetLibraryVolumesForLibrary(serverId, libraryId)
-                    .FirstOrDefault(lv => lv.ItemId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
+                    .FirstOrDefault(lv => lv.Name.Equals(id, StringComparison.CurrentCultureIgnoreCase));
         }
 
         #endregion
@@ -177,16 +176,11 @@ namespace uOperate.TSMServer.Api.Data {
         #region Drives
         public RepositoryResult<Drive> GetDrivesForTsmServer(string serverId, DataFilter filter) {
             var data = DemoData.GetDrivesForTsmServer(serverId);
-            var filtered = DataFilter.FilterData(data, filter).ToList();
+            var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<Drive> {
                 Data = DataFilter.PageData(filtered, filter),
                 MaxRecordCount = data.Count()
             };
-        }
-
-        public Drive GetDriveById(string serverId, string id) {
-            return DemoData.GetDrivesForTsmServer(serverId)
-                       .FirstOrDefault(d => d.ItemId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
         }
 
         #endregion
@@ -216,13 +210,9 @@ namespace uOperate.TSMServer.Api.Data {
             return result.ToString();
         }
 
-        public object GetStoragePoolById(string serverId, string id) {
-            throw new NotImplementedException();
-        }
-
         public RepositoryResult<StoragePool> GetStoragePools(DataFilter filter) {
             // get the rough data from tsmserver without filter
-            var roughData = QueryHelper.QueryAllFields<StoragePool>(tsmController);
+            var roughData = QueryHelper.QueryAllItems<StoragePool>(tsmController);
 
             // do the filtering
             List<StoragePool> data = null;
@@ -244,12 +234,11 @@ namespace uOperate.TSMServer.Api.Data {
 
         #endregion
 
-
-        #region generic
+        #region Generic Data Lists
 
         public RepositoryResult<T> GetListForType<T>(DataFilter filter) {
             // get the rough data from tsmserver without filter
-            var roughData = QueryHelper.QueryAllFields<T>(tsmController);
+            var roughData = QueryHelper.QueryAllItems<T>(tsmController);
 
             // do the filtering
             List<T> data = null;
@@ -268,6 +257,19 @@ namespace uOperate.TSMServer.Api.Data {
 
             return result;
         }
+
+        public RepositoryResult<T> GetUpdatedItem<T>(BaseOperationItem item) {
+            var itemResult = QueryHelper.QueryItem<T>(tsmController, item);
+            var data = new List<T>() { itemResult };
+
+            // prepare the result
+            var result = new RepositoryResult<T> {
+                Data = data
+            };
+
+            return result;
+        }
+
 
         #endregion
 

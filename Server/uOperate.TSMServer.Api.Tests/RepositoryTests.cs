@@ -41,5 +41,23 @@ namespace uOperate.TSMServer.Api.Tests {
                 Debug.WriteLine(result.ToString());
             }
         }
+
+
+        [TestMethod]
+        public void SingleItemQuery() {
+            // First Test
+            DataFilter dataFilter = null;
+            RepositoryResult<Drive> reproResult;
+            using (var repo = new Repository(currentServerId)) {
+                reproResult = repo.GetDrivesForTsmServer(currentServerId, dataFilter);
+
+                var libr = reproResult.Data.First();
+
+                var newLibr = repo.GetUpdatedItem<Drive>(libr);
+
+            }
+
+            
+        }
     }
 }
