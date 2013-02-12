@@ -155,13 +155,8 @@ namespace uOperate.TSMServer.Api.Data {
                 result = (notNull) ? DateTime.Parse(input) : DateTime.MinValue;
             }
 
-            //
-            // TODO: generic way for all enums!
-            // convert text to enum type (enum.par
-            //
-
-            if (type.IsEnum) {
-                result = (string.IsNullOrWhiteSpace(input)) ? Enum.Parse(type, input) : string.Empty;
+            if (type == typeof(DeviceClassAccessStrategie)) {
+                result = Enum.Parse(typeof(DeviceClassAccessStrategie), input);
             }
 
             return result;
