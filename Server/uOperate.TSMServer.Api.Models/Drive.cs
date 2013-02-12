@@ -26,35 +26,35 @@ DRIVES	VOLUME_NAME			        VARCHAR	1024	0	TRUE	Volume Name
      */
     [TsmDatabaseTable("DRIVES")]
     public class Drive : BaseOperationItem {
-        [TsmDatabaseField("LIBRARY_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("LIBRARY_NAME", CommandContextName="library_name",  IsPrimaryKey = true)]
         public string LibraryName { get; set; }
-        [TsmDatabaseField("DRIVE_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("DRIVE_NAME", CommandContextName="drive_name", IsPrimaryKey = true)]
         public string DriveName { get; set; }
-        [TsmDatabaseField("DEVICE_TYPE")]
+        [TsmFieldContext("DEVICE_TYPE")]
         public string DeviceType { get; set; }
-        [TsmDatabaseField("ONLINE")]
+        [TsmFieldContext("ONLINE")]
         public string Online { get; set; }
-        [TsmDatabaseField("READ_FORMATS")]
+        [TsmFieldContext("READ_FORMATS")]
         public string ReadFormats { get; set; }
-        [TsmDatabaseField("WRITE_FORMATS")]
+        [TsmFieldContext("WRITE_FORMATS")]
         public string WriteFormats { get; set; }
-        [TsmDatabaseField("ELEMENT")]
+        [TsmFieldContext("ELEMENT")]
         public int ElementId { get; set; }
-        [TsmDatabaseField("ACS_DRIVE_ID")]
+        [TsmFieldContext("ACS_DRIVE_ID")]
         public string AcsDriveId { get; set; }
-        [TsmDatabaseField("DRIVE_SERIAL")]
+        [TsmFieldContext("DRIVE_SERIAL")]
         public string DriveSerial { get; set; }
-        [TsmDatabaseField("DRIVE_STATE")]
+        [TsmFieldContext("DRIVE_STATE")]
         public string DriveState { get; set; }
-        [TsmDatabaseField("ALLOCATED_TO")]
+        [TsmFieldContext("ALLOCATED_TO")]
         public string AllocatedTo { get; set; }
-        [TsmDatabaseField("CLEAN_FREQ")]
+        [TsmFieldContext("CLEAN_FREQ")]
         public string CleaningFrequency { get; set; }
-        [TsmDatabaseField("VOLUME_NAME")]
+        [TsmFieldContext("VOLUME_NAME")]
         public string VolumeName { get; set; }
-        [TsmDatabaseField("LAST_UPDATE_BY")]
+        [TsmFieldContext("LAST_UPDATE_BY")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("LAST_UPDATE")]
+        [TsmFieldContext("LAST_UPDATE")]
         public DateTime LastUpdate { get; set; }
 
         public Drive() {

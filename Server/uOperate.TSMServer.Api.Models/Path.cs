@@ -24,33 +24,33 @@ PATHS	LAST_UPDATE			                TIMESTAMP	0	0	FALSE	Last Update Date/Time
      */
     [TsmDatabaseTable("PATHS")]
     public class Path : BaseOperationItem {
-        [TsmDatabaseField("SOURCE_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("SOURCE_NAME", IsPrimaryKey = true)]
         public string SourceName { get; set; }
-        [TsmDatabaseField("SOURCE_TYPE", IsPrimaryKey = true)]
+        [TsmFieldContext("SOURCE_TYPE", IsPrimaryKey = true)]
         public string SourceType { get; set; }
-        [TsmDatabaseField("DESTINATION_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("DESTINATION_NAME", IsPrimaryKey = true)]
         public string DestinationName { get; set; }
-        [TsmDatabaseField("DESTINATION_TYPE", IsPrimaryKey = true)]
+        [TsmFieldContext("DESTINATION_TYPE", IsPrimaryKey = true)]
         public string DestionationType { get; set; }
-        [TsmDatabaseField("LIBRARY_NAME")]
+        [TsmFieldContext("LIBRARY_NAME")]
         public string LibraryName { get; set; }
-        [TsmDatabaseField("NODE_NAME")]
+        [TsmFieldContext("NODE_NAME")]
         public string NodeName { get; set; }
-        [TsmDatabaseField("DEVICE")]
+        [TsmFieldContext("DEVICE")]
         public string Device { get; set; }
-        [TsmDatabaseField("EXTERNAL_MANAGER")]
+        [TsmFieldContext("EXTERNAL_MANAGER")]
         public string ExternalManager { get; set; }
-        [TsmDatabaseField("LUN")]
+        [TsmFieldContext("LUN")]
         public string Lun { get; set; }
-        [TsmDatabaseField("INITIATOR_ID")]
+        [TsmFieldContext("INITIATOR_ID")]
         public int InitiatorId { get; set; }
-        [TsmDatabaseField("DIRECTORY")]
+        [TsmFieldContext("DIRECTORY")]
         public string Directory { get; set; }
-        [TsmDatabaseField("ONLINE")]
+        [TsmFieldContext("ONLINE")]
         public string Online { get; set; }
-        [TsmDatabaseField("LAST_UPDATE_BY")]
+        [TsmFieldContext("LAST_UPDATE_BY")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("LAST_UPDATE")]
+        [TsmFieldContext("LAST_UPDATE")]
         public DateTime LastUpdate { get; set; }
 
         public Path() {

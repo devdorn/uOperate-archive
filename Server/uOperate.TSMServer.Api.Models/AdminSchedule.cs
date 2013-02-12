@@ -30,9 +30,9 @@ ADMIN_SCHEDULES	WEEKOFMONTH			VARCHAR	50	0	TRUE	Week of Month
      */
     [TsmDatabaseTable("ADMIN_SCHEDULES")]
     public class AdminSchedule : BaseTsmSchedule {
-        [TsmDatabaseField("COMMAND")]
+        [TsmFieldContext("COMMAND")]
         public string Command { get; set; }
-        [TsmDatabaseField("ACTIVE")]
+        [TsmFieldContext("ACTIVE")]
         public string Active { get; set; }
 
         public AdminSchedule() {

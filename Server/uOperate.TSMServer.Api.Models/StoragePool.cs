@@ -50,85 +50,85 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
 */
     [TsmDatabaseTable("STGPOOLS")]
     public class StoragePool : BaseOperationItem {
-        [TsmDatabaseField("STGPOOL_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("STGPOOL_NAME", IsPrimaryKey = true)]
         public string StoragePoolName { get; set; }
-        [TsmDatabaseField("POOLTYPE")]
+        [TsmFieldContext("POOLTYPE")]
         public string StoragePoolType { get; set; }
-        [TsmDatabaseField("DEVCLASS")]
+        [TsmFieldContext("DEVCLASS")]
         public string DeviceClassName { get; set; }
-        [TsmDatabaseField("EST_CAPACITY_MB")]
+        [TsmFieldContext("EST_CAPACITY_MB")]
         public decimal EstimatedCapacity { get; set; }
-        [TsmDatabaseField("TRIGGER_PCT_UTIL")]
+        [TsmFieldContext("TRIGGER_PCT_UTIL")]
         public decimal SpaceTriggerUtil { get; set; }
-        [TsmDatabaseField("PCT_UTILIZED")]
+        [TsmFieldContext("PCT_UTILIZED")]
         public decimal PctUtil { get; set; }
-        [TsmDatabaseField("PCT_MIGR")]
+        [TsmFieldContext("PCT_MIGR")]
         public decimal PctMigr { get; set; }
-        [TsmDatabaseField("PCT_LOGICAL")]
+        [TsmFieldContext("PCT_LOGICAL")]
         public decimal PctLogical { get; set; }
-        [TsmDatabaseField("HIGHMIG")]
+        [TsmFieldContext("HIGHMIG")]
         public int HighMigPct { get; set; }
-        [TsmDatabaseField("LOWMIG")]
+        [TsmFieldContext("LOWMIG")]
         public int LowMigPct { get; set; }
-        [TsmDatabaseField("MIGPROCESS")]
+        [TsmFieldContext("MIGPROCESS")]
         public int MigrationProcesses { get; set; }
-        [TsmDatabaseField("NEXTSTGPOOL")]
+        [TsmFieldContext("NEXTSTGPOOL")]
         public string NextStoragePool { get; set; }
-        [TsmDatabaseField("MAXSIZE")]
+        [TsmFieldContext("MAXSIZE")]
         public decimal MaximumSizeThreshold { get; set; }
-        [TsmDatabaseField("ACCESS")]
+        [TsmFieldContext("ACCESS")]
         public string Access { get; set; }
-        [TsmDatabaseField("DESCRIPTION")]
+        [TsmFieldContext("DESCRIPTION")]
         public string Description { get; set; }
-        [TsmDatabaseField("OVFLOCATION")]
+        [TsmFieldContext("OVFLOCATION")]
         public string OverflowLocation { get; set; }
-        [TsmDatabaseField("CACHE")]
+        [TsmFieldContext("CACHE")]
         public string Cache { get; set; }
-        [TsmDatabaseField("COLLOCATE")]
+        [TsmFieldContext("COLLOCATE")]
         public string Collocate { get; set; }
-        [TsmDatabaseField("RECLAIM")]
+        [TsmFieldContext("RECLAIM")]
         public int ReclamationThreshold { get; set; }
-        [TsmDatabaseField("MAXSCRATCH")]
+        [TsmFieldContext("MAXSCRATCH")]
         public int MaximumScratchVolumesAllowed { get; set; }
-        [TsmDatabaseField("NUMSCRATCHUSED")]
+        [TsmFieldContext("NUMSCRATCHUSED")]
         public int NumberOfScratchVolumesUsed { get; set; }
-        [TsmDatabaseField("REUSEDELAY")]
+        [TsmFieldContext("REUSEDELAY")]
         public int DelayPeriodForVolumeReuse { get; set; }
-        [TsmDatabaseField("MIGR_RUNNING")]
+        [TsmFieldContext("MIGR_RUNNING")]
         public string MigrationInProgess { get; set; }
-        [TsmDatabaseField("MIGR_MB")]
+        [TsmFieldContext("MIGR_MB")]
         public decimal AmountMigrated { get; set; }
-        [TsmDatabaseField("MIGR_SECONDS")]
+        [TsmFieldContext("MIGR_SECONDS")]
         public int ElapsedMigrationTime { get; set; }
-        [TsmDatabaseField("RECLAIMPROCESS")]
+        [TsmFieldContext("RECLAIMPROCESS")]
         public string ReclamationInProgress { get; set; }
-        [TsmDatabaseField("CHG_ADMIN")]
+        [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("CHG_TIME")]
+        [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
-        [TsmDatabaseField("RECLAIMSTGPOOL")]
+        [TsmFieldContext("RECLAIMSTGPOOL")]
         public string ReclaimStoragePool { get; set; }
-        [TsmDatabaseField("MIGDELAY")]
+        [TsmFieldContext("MIGDELAY")]
         public int MigrationDelay { get; set; }
-        [TsmDatabaseField("MIGCONTINUE")]
+        [TsmFieldContext("MIGCONTINUE")]
         public string MigrationContinue { get; set; }
-        [TsmDatabaseField("DATAFORMAT")]
+        [TsmFieldContext("DATAFORMAT")]
         public string StoragePoolDataFormat { get; set; }
-        [TsmDatabaseField("COPYSTGPOOLS")]
+        [TsmFieldContext("COPYSTGPOOLS")]
         public string CopyStoragePools { get; set; }
-        [TsmDatabaseField("ACTIVEDATASTGPOOLS")]
+        [TsmFieldContext("ACTIVEDATASTGPOOLS")]
         public string ActiveDataPools { get; set; }
-        [TsmDatabaseField("COPYCONTINUE")]
+        [TsmFieldContext("COPYCONTINUE")]
         public string ContinueCopyOnError { get; set; }
-        [TsmDatabaseField("CRCDATA")]
+        [TsmFieldContext("CRCDATA")]
         public string CRCData { get; set; }
-        [TsmDatabaseField("RECLAIMPROCESS")]
+        [TsmFieldContext("RECLAIMPROCESS")]
         public int ReclamationProcesses { get; set; }
-        [TsmDatabaseField("OFFSITERCLMLIMIT")]
+        [TsmFieldContext("OFFSITERCLMLIMIT")]
         public string OffsiteReclamationLimit { get; set; }
-        [TsmDatabaseField("RECLAMATIONTYPE")]
+        [TsmFieldContext("RECLAMATIONTYPE")]
         public string ReclamationType { get; set; }
-        [TsmDatabaseField("SHRED_COUNT")]
+        [TsmFieldContext("SHRED_COUNT")]
         public int ShredCount { get; set; }
 
         // TBD: wait for Herbert 14.01.13 /bdo

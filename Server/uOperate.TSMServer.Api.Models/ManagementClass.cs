@@ -21,29 +21,29 @@ MGMTCLASSES	PROFILE			    VARCHAR	500	0	TRUE	Managing profile
      */
     [TsmDatabaseTable("MGMTCLASSES")]
     public class ManagementClass : BaseOperationItem {
-        [TsmDatabaseField("DOMAIN_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("DOMAIN_NAME", IsPrimaryKey = true)]
         public string DomainName { get; set; }
-        [TsmDatabaseField("SET_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("SET_NAME", IsPrimaryKey = true)]
         public string SetName { get; set; }
-        [TsmDatabaseField("CLASS_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("CLASS_NAME", IsPrimaryKey = true)]
         public string ClassName { get; set; }
-        [TsmDatabaseField("DEFAULTMC")]
+        [TsmFieldContext("DEFAULTMC")]
         public string DefaultManagementClass { get; set; }
-        [TsmDatabaseField("DESCRIPTION")]
+        [TsmFieldContext("DESCRIPTION")]
         public string Description { get; set; }
-        [TsmDatabaseField("SPACEMGTECHNIQUE")]
+        [TsmFieldContext("SPACEMGTECHNIQUE")]
         public string SpaceManagementTechnique { get; set; }
-        [TsmDatabaseField("AUTOMIGNONUSE")]
+        [TsmFieldContext("AUTOMIGNONUSE")]
         public int AutoMigrateOnNonUse { get; set; }
-        [TsmDatabaseField("MIGREQUIRESBKUP")]
+        [TsmFieldContext("MIGREQUIRESBKUP")]
         public string MigrationRequiresBackup { get; set; }
-        [TsmDatabaseField("MIGDESTINATION")]
+        [TsmFieldContext("MIGDESTINATION")]
         public string MigrationDestination { get; set; }
-        [TsmDatabaseField("PROFILE")]
+        [TsmFieldContext("PROFILE")]
         public string Profile { get; set; }
-        [TsmDatabaseField("CHG_ADMIN")]
+        [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("CHG_ADMIN")]
+        [TsmFieldContext("CHG_ADMIN")]
         public DateTime LastUpdate { get; set; }
 
         public ManagementClass() {

@@ -26,7 +26,7 @@ namespace uOperate.TSMServer.Api.Core {
         /// </summary>
         public static string FormatedString(this DsmadmException exception) {
             var result = new StringBuilder();
-            result.AppendFormat("Error on server:'{0}'\n'{1}'\n", exception.MachineName, exception.Message);
+            result.AppendFormat("Error on server:{0}\n{1}\n", exception.MachineName, exception.Message);
             result.Append("Additional Information:\n");
             foreach (var key in exception.AdditionalInformation.AllKeys) {
                 result.AppendFormat("{0}= ", key);

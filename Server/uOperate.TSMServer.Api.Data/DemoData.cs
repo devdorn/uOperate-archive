@@ -139,7 +139,8 @@ namespace uOperate.TSMServer.Api.Data {
                     (processes.FirstOrDefault(p => p.OperationItemId == d.DriveName) != null);
 
                 d.ItemId = d.DriveName;
-
+                d.ItemKeys = d.GetContextKeysForDataBaseQuery();
+                
                 if (i % 4 == 0) {
                     d.VolumeName = "VolumeName " + i;
                 }
@@ -256,14 +257,12 @@ namespace uOperate.TSMServer.Api.Data {
                 }
 
                 if (item.OperationItemType == OperationItemType.Drive) {
-
                     for (int i = 10200; i < 10204; i++) {
                         data.Add(new Capability(10200 + ++count));
                     }
                 }
 
                 if (item.OperationItemType == OperationItemType.StoragePool) {
-
                     for (int i = 20100; i < 20108; i++) {
                         data.Add(new Capability(20100 + ++count));
                     }
@@ -288,7 +287,7 @@ namespace uOperate.TSMServer.Api.Data {
             }
 
             foreach (BaseOperationItem item in operationItems.List) {
-                BaseOperationItem found = data.Where(o => o.ItemId == item.ItemId).FirstOrDefault();
+                BaseOperationItem found = data.Where(o => o.ItemKeys.Equals(item.ItemKeys)).FirstOrDefault();
                 if (found != null) {
                     found.HasRunningProcesses = true;
                     result.Add(found);

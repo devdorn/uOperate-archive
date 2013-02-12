@@ -14,15 +14,15 @@ SCRIPTS	    CHG_ADMIN		                    VARCHAR	30	0	TRUE	Last Update by (adm
      */
     [TsmDatabaseTable("SCRIPTS")]
     public class ServerScript : BaseOperationItem {
-        [TsmDatabaseField("NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("NAME", IsPrimaryKey = true)]
         public string ScriptName { get; set; }
-        [TsmDatabaseField("LINE", IsPrimaryKey = true)]
+        [TsmFieldContext("LINE", IsPrimaryKey = true)]
         public int LineNumber { get; set; }
-        [TsmDatabaseField("COMMAND")]
+        [TsmFieldContext("COMMAND")]
         public string Command { get; set; }
-        [TsmDatabaseField("CHG_ADMIN")]
+        [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("CHG_TIME")]
+        [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
 
         public ServerScript() {

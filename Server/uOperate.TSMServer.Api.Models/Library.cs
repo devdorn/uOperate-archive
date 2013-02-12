@@ -27,39 +27,39 @@ LIBRARIES	RELABELSCRATCH			ENUMERATED(YESNO_TYPE)	9	0	TRUE	Relabel Scratch
      */
     [TsmDatabaseTable("LIBRARIES")]
     public class Library : BaseOperationItem {
-        [TsmDatabaseField("LIBRARY_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("LIBRARY_NAME", IsPrimaryKey = true)]
         public string LibraryName { get; set; }
-        [TsmDatabaseField("LIBRARY_TYPE")]
+        [TsmFieldContext("LIBRARY_TYPE")]
         public string LibraryType { get; set; }
-        [TsmDatabaseField("ACS_ID")]
+        [TsmFieldContext("ACS_ID")]
         public int AcsId { get; set; }
-        [TsmDatabaseField("PRIVATE_CATEGORY")]
+        [TsmFieldContext("PRIVATE_CATEGORY")]
         public int PrivateCategory { get; set; }
-        [TsmDatabaseField("SCRATCH_CATEGORY")]
+        [TsmFieldContext("SCRATCH_CATEGORY")]
         public int ScratchCategory { get; set; }
-        [TsmDatabaseField("WORMSCRATCH_CAT")]
+        [TsmFieldContext("WORMSCRATCH_CAT")]
         public int WormScratchCat { get; set; }
-        [TsmDatabaseField("EXTERNAL_MGR")]
+        [TsmFieldContext("EXTERNAL_MGR")]
         public string ExternalMgr { get; set; }
-        [TsmDatabaseField("SHARED")]
+        [TsmFieldContext("SHARED")]
         public string Shared { get; set; }
-        [TsmDatabaseField("LANFREE")]
+        [TsmFieldContext("LANFREE")]
         public string LanFree { get; set; }
-        [TsmDatabaseField("OBEYMOUNTRETENTION")]
+        [TsmFieldContext("OBEYMOUNTRETENTION")]
         public string ObeyMountRetention { get; set; }
-        [TsmDatabaseField("PRIMARY_LIB_MGR")]
+        [TsmFieldContext("PRIMARY_LIB_MGR")]
         public string PrimaryLibMgr { get; set; }
-        [TsmDatabaseField("LIBRARY_SERIAL")]
+        [TsmFieldContext("LIBRARY_SERIAL")]
         public string LibrarySerial { get; set; }
-        [TsmDatabaseField("AUTOLABEL")]
+        [TsmFieldContext("AUTOLABEL")]
         public string Autolabel { get; set; }
-        [TsmDatabaseField("RELABELSCRATCH")]
+        [TsmFieldContext("RELABELSCRATCH")]
         public string RelabelScratch { get; set; }
-        [TsmDatabaseField("RESETDRIVES")]
+        [TsmFieldContext("RESETDRIVES")]
         public string ResetDrives { get; set; }
-        [TsmDatabaseField("LAST_UPDATE_BY")]
+        [TsmFieldContext("LAST_UPDATE_BY")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("LAST_UPDATE")]
+        [TsmFieldContext("LAST_UPDATE")]
         public DateTime LastUpdate { get; set; }
 
         public Library() {

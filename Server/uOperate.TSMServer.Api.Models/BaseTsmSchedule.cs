@@ -5,41 +5,41 @@ using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
     public class BaseTsmSchedule : BaseOperationItem {
-        [TsmDatabaseField("SCHEDULE_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("SCHEDULE_NAME", IsPrimaryKey = true)]
         public string ScheduleName { get; set; }
-        [TsmDatabaseField("DESCRIPTION")]
+        [TsmFieldContext("DESCRIPTION")]
         public string Description { get; set; }
-        [TsmDatabaseField("PRIORITY")]
+        [TsmFieldContext("PRIORITY")]
         public int Priority { get; set; }
-        [TsmDatabaseField("STARTDATE")]
+        [TsmFieldContext("STARTDATE")]
         public DateTime StartDate { get; set; }
-        [TsmDatabaseField("STARTTIME")]
+        [TsmFieldContext("STARTTIME")]
         public DateTime StartTime { get; set; }
-        [TsmDatabaseField("DURATION")]
+        [TsmFieldContext("DURATION")]
         public int Duration { get; set; }
-        [TsmDatabaseField("DURUNITS")]
+        [TsmFieldContext("DURUNITS")]
         public string DurationUnits { get; set; }
-        [TsmDatabaseField("PERIOD")]
+        [TsmFieldContext("PERIOD")]
         public int Period { get; set; }
-        [TsmDatabaseField("PERUNITS")]
+        [TsmFieldContext("PERUNITS")]
         public string PeriodUnits { get; set; }
-        [TsmDatabaseField("DAYOFWEEK")]
+        [TsmFieldContext("DAYOFWEEK")]
         public string DayOfWeek { get; set; }
-        [TsmDatabaseField("EXPIRATION")]
+        [TsmFieldContext("EXPIRATION")]
         public DateTime Expiration { get; set; }
-        [TsmDatabaseField("CHG_TIME")]
+        [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
-        [TsmDatabaseField("CHG_ADMIN")]
+        [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("PROFILE")]
+        [TsmFieldContext("PROFILE")]
         public string Profile { get; set; }
-        [TsmDatabaseField("SCHED_STYLE")]
+        [TsmFieldContext("SCHED_STYLE")]
         public string ScheduleStyle { get; set; }
-        [TsmDatabaseField("ENH_MONTH")]
+        [TsmFieldContext("ENH_MONTH")]
         public string Month { get; set; }
-        [TsmDatabaseField("DAYOFMONTH")]
+        [TsmFieldContext("DAYOFMONTH")]
         public string DayOfMonth { get; set; }
-        [TsmDatabaseField("WEEKOFMONTH")]
+        [TsmFieldContext("WEEKOFMONTH")]
         public string WeekOfMonth { get; set; }
     }
 }

@@ -64,7 +64,7 @@
     <Compile Include="CollocationGroup.cs" />
     <Compile Include="ConnectedComputer.cs" />
     <Compile Include="ConnectedServer.cs" />
-    <Compile Include="BaseDatabaseFieldAttribute.cs" />
+    <Compile Include="BaseFieldContextAttribute.cs" />
     <Compile Include="DatabaseLog.cs" />
     <Compile Include="TsmDatabaseTableNameAttribute.cs" />
     <Compile Include="Datamover.cs" />
@@ -76,7 +76,7 @@
     <Compile Include="ManagementClass.cs" />
     <Compile Include="Path.cs" />
     <Compile Include="PolicySet.cs" />
-    <Compile Include="TsmDatabaseFieldAttribute.cs" />
+    <Compile Include="TsmFieldContextAttribute.cs" />
     <Compile Include="TsmProcess.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ServerScript.cs" />

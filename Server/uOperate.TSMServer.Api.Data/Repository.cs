@@ -22,6 +22,7 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         public Repository(string tsmServerId, string username, string password) {
+            InitLogger();
             if (string.IsNullOrWhiteSpace(tsmServerId)) {
                 // if we have no server id, than we don't run in the context of any tsmserver
                 // this could be for eg. when we want the list of tsmserver (out of the configuration file)
@@ -71,8 +72,9 @@ namespace uOperate.TSMServer.Api.Data {
                 tsmController.Execute(executeCmd.Command);
                 // if Error, than the error message is the result
             } catch (DsmadmException dsmEx) {
-                logger.Error(string.Format("Error in execution command:{0}\n", dsmEx.FormatedString()), dsmEx);
-                result = dsmEx.Message;
+                var formated = dsmEx.FormatedString();
+                logger.Error(string.Format("Error in execution command:{0}\n", formated), dsmEx);
+                result = formated;
             }
             return result;
         }
@@ -205,7 +207,7 @@ namespace uOperate.TSMServer.Api.Data {
 
             result.Append("\n\n***GENERIC ATTRIBUTE TEST***\n\n");
             foreach (PropertyInfo propertyInfo in propertyInfos) {
-                var val = propertyInfo.TsmFieldName<TsmDatabaseFieldAttribute>(true);
+                var val = propertyInfo.TsmFieldName<TsmFieldContextAttribute>(true);
                 if (val != null) {
                     result.AppendFormat("TsmFieldName = {0}\n", val);
                 }

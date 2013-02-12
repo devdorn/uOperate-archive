@@ -93,6 +93,7 @@
     <Compile Include="Configuration\UOperateConfigurationSection.cs" />
     <Compile Include="Configuration\WindowsServiceConfigurationElement.cs" />
     <Compile Include="Controllers\StoragePoolsController.cs" />
+    <Compile Include="DictionaryKeysAreNotPropertyNamesJsonConverter.cs" />
     <Compile Include="HttpApiService.cs" />
     <Compile Include="Configuration\AttributeRouting.cs">
       <SubType>Code</SubType>

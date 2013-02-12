@@ -21,29 +21,29 @@ BACKUPS	    CLASS_NAME			                    VARCHAR	30	0	FALSE	Mgmt Class Name
     */
     [TsmDatabaseTable("BACKUPS")]
     public class BackupRestoreNode : BaseOperationItem {
-        [TsmDatabaseField("NODE_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("NODE_NAME", IsPrimaryKey = true)]
         public string NodeName { get; set; }
-        [TsmDatabaseField("FILESPACE_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("FILESPACE_NAME", IsPrimaryKey = true)]
         public string FilespaceName { get; set; }
-        [TsmDatabaseField("FILESPACE_ID", IsPrimaryKey = true)]
+        [TsmFieldContext("FILESPACE_ID", IsPrimaryKey = true)]
         public int FilespaceId { get; set; }
-        [TsmDatabaseField("STATE", IsPrimaryKey = true)]
+        [TsmFieldContext("STATE", IsPrimaryKey = true)]
         public string FileState { get; set; }
-        [TsmDatabaseField("TYPE", IsPrimaryKey = true)]
+        [TsmFieldContext("TYPE", IsPrimaryKey = true)]
         public string ObjectType { get; set; }
-        [TsmDatabaseField("HL_NAME")]
+        [TsmFieldContext("HL_NAME")]
         public string HLName { get; set; }
-        [TsmDatabaseField("LL_NAME")]
+        [TsmFieldContext("LL_NAME")]
         public string LLName { get; set; }
-        [TsmDatabaseField("OBJECT_ID")]
+        [TsmFieldContext("OBJECT_ID")]
         public decimal ObjectId { get; set; }
-        [TsmDatabaseField("BACKUP_DATE")]
+        [TsmFieldContext("BACKUP_DATE")]
         public DateTime BackupDate { get; set; }
-        [TsmDatabaseField("DEACTIVATE_DATE")]
+        [TsmFieldContext("DEACTIVATE_DATE")]
         public DateTime DeactivateDate { get; set; }
-        [TsmDatabaseField("OWNER")]
+        [TsmFieldContext("OWNER")]
         public string Owner { get; set; }
-        [TsmDatabaseField("CLASS_NAME")]
+        [TsmFieldContext("CLASS_NAME")]
         public string ClassName { get; set; }
 
         public BackupRestoreNode() {

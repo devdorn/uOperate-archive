@@ -43,10 +43,10 @@ namespace uOperate.TSMServer.Api.Data {
             var fieldsString = new StringBuilder();
             foreach (PropertyInfo propertyInfo in propertyInfos) {
                 // TODO check attribute Version against the current Servers Version!!
-                var version = propertyInfo.TsmFieldVersion<TsmDatabaseFieldAttribute>();
+                var version = propertyInfo.TsmFieldVersion<TsmFieldContextAttribute>();
                 // TODO check attribute Version against the current Servers Version!!
 
-                var val = propertyInfo.TsmFieldName<TsmDatabaseFieldAttribute>(true);
+                var val = propertyInfo.TsmFieldName<TsmFieldContextAttribute>(true);
                 if (val != null) {
                     fieldsString.AppendFormat("{0}, ", val);
                     queriedProperties.Add(propertyInfo);
@@ -61,30 +61,19 @@ namespace uOperate.TSMServer.Api.Data {
             var queryResult = tsmController.Query(query);
 
             foreach (var row in queryResult) {
-                var newObject = (T)Activator.CreateInstance(typeof(T));
-                var itemIdProp = typeof(T).GetProperty("ItemId");
-
+                var newObject = Activator.CreateInstance(typeof(T));
                 var fieldCounter = 0;
                 foreach (var columnValue in row) {
                     PropertyInfo pi = queriedProperties[fieldCounter];
                     object convertedValue = columnValue.ConvertToType(pi.PropertyType);
-
                     pi.SetValue(newObject, convertedValue);
-                    // check, if we are the primary key > set this.ItemId
-                    // if we have more than on primary key (?) put them together.....
-                    if (pi.TsmFieldIsKey<TsmDatabaseFieldAttribute>()) {
-                        var val = itemIdProp.GetValue(newObject) as string;
-                        if (string.IsNullOrWhiteSpace(val)) {
-                            val = columnValue;
-                        } else {
-                            val += "~" + columnValue;
-                        }
-
-                        itemIdProp.SetValue(newObject, val);
-                    }
                     fieldCounter++;
                 }
-                result.Add(newObject);
+                
+                var itemKeysProp = typeof(T).GetProperty("ItemKeys");
+                ((BaseOperationItem)newObject).ItemKeys = ((BaseOperationItem) newObject).GetContextKeysForDataBaseQuery();
+             
+                result.Add((T)newObject);
             }
 
             return result;
@@ -134,6 +123,35 @@ namespace uOperate.TSMServer.Api.Data {
             }
 
             return result;
+        }
+
+
+        private static Dictionary<string, string> GetContextKeysForOperationItem(this BaseOperationItem obj, bool forDatabase) {
+            // build the list of keys out of the attribute for the DB
+            var result = new Dictionary<string, string>();
+            PropertyInfo[] propertyInfos = obj.GetType().GetProperties();
+            foreach (PropertyInfo pi in propertyInfos) {
+                if (pi.TsmFieldIsKey<TsmFieldContextAttribute>()) {
+                    string key = null;
+                    if (forDatabase) {
+                        key = pi.TsmFieldName<TsmFieldContextAttribute>(true);
+                    } else { 
+                        key = pi.TsmFieldCommandContextName<TsmFieldContextAttribute>();
+                    }
+
+                    var value = pi.GetValue(obj) as string;
+                    result.Add(key, value);
+                }
+            }
+            return result;
+        }
+
+        public static Dictionary<string, string> GetContextKeysForDataBaseQuery(this BaseOperationItem obj) {
+            return GetContextKeysForOperationItem(obj, true);
+        }
+
+        public static Dictionary<string, string> GetContextKeysForCommandProcessing(this BaseOperationItem obj) {
+            return GetContextKeysForOperationItem(obj, false);
         }
     }
 }

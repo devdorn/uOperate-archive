@@ -35,57 +35,57 @@ VOLUMES	VOL_ENCR_KEYMGR		VARCHAR	30	0	TRUE	Drive Encryption Key Manager
      */
     [TsmDatabaseTable("VOLUMES")]
     public class StoragePoolVolume : BaseOperationItem {
-        [TsmDatabaseField("VOLUME_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("VOLUME_NAME", IsPrimaryKey = true)]
         public string VolumeName { get; set; }
-        [TsmDatabaseField("STGPOOL_NAME")]
+        [TsmFieldContext("STGPOOL_NAME")]
         public string StoragePoolName { get; set; }
-        [TsmDatabaseField("DEVCLASS_NAME")]
+        [TsmFieldContext("DEVCLASS_NAME")]
         public string DeviceClassName { get; set; }
-        [TsmDatabaseField("EST_CAPACITY_MB")]
+        [TsmFieldContext("EST_CAPACITY_MB")]
         public decimal EstimatedCapacity { get; set; }
-        [TsmDatabaseField("SCALEDCAP_APPLIED")]
+        [TsmFieldContext("SCALEDCAP_APPLIED")]
         public int ScaledCapacityApplied { get; set; }
-        [TsmDatabaseField("PCT_UTILIZED")]
+        [TsmFieldContext("PCT_UTILIZED")]
         public decimal PctUtil { get; set; }
-        [TsmDatabaseField("STATUS")]
+        [TsmFieldContext("STATUS")]
         public string VolumeStatus { get; set; }
-        [TsmDatabaseField("ACCESS")]
+        [TsmFieldContext("ACCESS")]
         public string Access { get; set; }
-        [TsmDatabaseField("PCT_RECLAIM")]
+        [TsmFieldContext("PCT_RECLAIM")]
         public decimal PctReclaimableSpace { get; set; }
-        [TsmDatabaseField("SCRATCH")]
+        [TsmFieldContext("SCRATCH")]
         public string ScratchVolume { get; set; }
-        [TsmDatabaseField("ERROR_STATE")]
+        [TsmFieldContext("ERROR_STATE")]
         public string ErrorState { get; set; }
-        [TsmDatabaseField("NUM_SIDES")]
+        [TsmFieldContext("NUM_SIDES")]
         public int NumberOfWritableSides { get; set; }
-        [TsmDatabaseField("TIMES_MOUNTED")]
+        [TsmFieldContext("TIMES_MOUNTED")]
         public int NumberOfTimesMounted { get; set; }
-        [TsmDatabaseField("WRITE_PASS")]
+        [TsmFieldContext("WRITE_PASS")]
         public int WritePassNumber { get; set; }
-        [TsmDatabaseField("LAST_WRITE_DATE")]
+        [TsmFieldContext("LAST_WRITE_DATE")]
         public DateTime DateLastWritten { get; set; }
-        [TsmDatabaseField("LAST_READ_DATE")]
+        [TsmFieldContext("LAST_READ_DATE")]
         public DateTime DateLastRead { get; set; }
-        [TsmDatabaseField("PENDING_DATE")]
+        [TsmFieldContext("PENDING_DATE")]
         public DateTime DateBecamePending { get; set; }
-        [TsmDatabaseField("WRITE_ERRORS")]
+        [TsmFieldContext("WRITE_ERRORS")]
         public int NumberOfWriteErrors { get; set; }
-        [TsmDatabaseField("READ_ERRORS")]
+        [TsmFieldContext("READ_ERRORS")]
         public int NumberOfReadErrors { get; set; }
-        [TsmDatabaseField("LOCATION")]
+        [TsmFieldContext("LOCATION")]
         public string VolumeLocation { get; set; }
-        [TsmDatabaseField("MVSLF_CAPABLE")]
+        [TsmFieldContext("MVSLF_CAPABLE")]
         public string MvsLanfreeCapable { get; set; }
-        [TsmDatabaseField("BEGIN_RCLM_DATE")]
+        [TsmFieldContext("BEGIN_RCLM_DATE")]
         public DateTime BeginReclaimPeriod { get; set; }
-        [TsmDatabaseField("END_RCLM_DATE")]
+        [TsmFieldContext("END_RCLM_DATE")]
         public DateTime EndReclaimPeriod { get; set; }
-        [TsmDatabaseField("VOL_ENCR_KEYMGR")]
+        [TsmFieldContext("VOL_ENCR_KEYMGR")]
         public string DriveEncryptionKeyManager { get; set; }
-        [TsmDatabaseField("CHG_ADMIN")]
+        [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
-        [TsmDatabaseField("CHG_TIME")]
+        [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
 
         public StoragePoolVolume() {

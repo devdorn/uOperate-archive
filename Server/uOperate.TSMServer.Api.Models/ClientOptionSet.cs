@@ -16,19 +16,19 @@ CLIENTOPTS	WHEN_OBSOLETE			        VARCHAR	10	0	FALSE	When Obsolete?
     */
     [TsmDatabaseTable("CLIENTOPTS")]
     public class ClientOptionSet : BaseOperationItem {
-        [TsmDatabaseField("OPTIONSET_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("OPTIONSET_NAME", IsPrimaryKey = true)]
         public string OptionSetName { get; set; }
-        [TsmDatabaseField("OPTION_NAME", IsPrimaryKey = true)]
+        [TsmFieldContext("OPTION_NAME", IsPrimaryKey = true)]
         public string OptionName { get; set; }
-        [TsmDatabaseField("SEQNUMBER", IsPrimaryKey = true)]
+        [TsmFieldContext("SEQNUMBER", IsPrimaryKey = true)]
         public int SequenceNumber { get; set; }
-        [TsmDatabaseField("OPTION_VALUE")]
+        [TsmFieldContext("OPTION_VALUE")]
         public string OptionValue { get; set; }
-        [TsmDatabaseField("FORCE")]
+        [TsmFieldContext("FORCE")]
         public string Force { get; set; }
-        [TsmDatabaseField("OBSOLETE")]
+        [TsmFieldContext("OBSOLETE")]
         public string Obsolete { get; set; }
-        [TsmDatabaseField("WHEN_OBSOLETE")]
+        [TsmFieldContext("WHEN_OBSOLETE")]
         public string WhenObsolete { get; set; }
 
         public ClientOptionSet() {
