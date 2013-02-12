@@ -46,7 +46,6 @@
                                                              andBlock:^(id data, NSError *error) {
         if (!error) {
             self.loading = NO;
-            self.sourceItems = data;
             self.operationsMenu = [[OperationsMenu alloc] initWithServer:self.currentServer
                                                 andCapabilityIdentifiers:data];
             [[self tableView] reloadData];

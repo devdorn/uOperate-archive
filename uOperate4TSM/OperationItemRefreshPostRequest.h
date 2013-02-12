@@ -9,9 +9,9 @@
 #import <Foundation/Foundation.h>
 
 @interface OperationItemRefreshPostRequest : NSObject
-@property (nonatomic, strong) id itemId;
+@property (nonatomic, strong) NSDictionary *itemKeys;
 @property (nonatomic) OperationItemType operationItemType;
-- (id)initWithItemIdentifier:(id)itemId andType:(OperationItemType) type;
+- (id)initWithItemIdentifier:(NSDictionary *)itemKeys andType:(OperationItemType) type;
 @end
 
 @interface OperationItemRefreshPostRequestWrapper : NSObject

@@ -18,6 +18,13 @@
     self.contextString = [Common stringWithSpacesQuoted:driveName];
 }
 
+
+//-(NSString *)contextString {
+//    return [NSString stringWithFormat:@"%@ %@",
+//            [Common stringWithSpacesQuoted:self.libraryName],
+//            [Common stringWithSpacesQuoted:self.driveName]];
+//}
+
 - (OperationItemType)operationItemType {
     return [Drive operationItemTypeForClass];
 }

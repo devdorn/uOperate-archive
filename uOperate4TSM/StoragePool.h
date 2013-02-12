@@ -16,7 +16,7 @@
 @property (nonatomic, strong) NSDecimalNumber *amountMigrated;
 @property (nonatomic, copy) NSString *cache;
 @property (nonatomic, copy) NSString *collocate;
-@property (nonatomic) BOOL continueCopyOnError;
+@property (nonatomic, copy) NSString *continueCopyOnError;
 
 // Property renamed because of compiler Error:
 // property's synthesized getter follows Cocoa naming convention for returning 'owned' objects
