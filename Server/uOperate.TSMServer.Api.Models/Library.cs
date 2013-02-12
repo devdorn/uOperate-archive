@@ -9,7 +9,7 @@ namespace uOperate.TSMServer.Api.Models {
 TABNAME	    COLNAME	    IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
 LIBRARIES	LIBRARY_NAME	1	A	VARCHAR	30	0	FALSE	Library Name                                                                    
 LIBRARIES	LIBRARY_TYPE			VARCHAR	10	0	FALSE	Library Type                                                                    
-LIBRARIES	ACS_ID			        INTEGER	0	0	TRUE	ACS ItemId                                                                          
+LIBRARIES	ACS_ID			        INTEGER	0	0	TRUE	ACS Name                                                                          
 LIBRARIES	PRIVATE_CATEGORY		INTEGER	0	0	TRUE	Private Category                                                                
 LIBRARIES	SCRATCH_CATEGORY		INTEGER	0	0	TRUE	Scratch Category                                                                
 LIBRARIES	EXTERNAL_MGR			VARCHAR	1024	0	TRUE	External Manager                                                                
@@ -61,6 +61,19 @@ LIBRARIES	RELABELSCRATCH			ENUMERATED(YESNO_TYPE)	9	0	TRUE	Relabel Scratch
         public string LastUpdateBy { get; set; }
         [TsmFieldContext("LAST_UPDATE")]
         public DateTime LastUpdate { get; set; }
+
+        private string name;
+        public override string Name {
+            get {
+                if (name == null) {
+                    name = this.LibraryName;
+                }
+                return name;
+            }
+            set {
+                name = value;
+            }
+        }
 
         public Library() {
             this.OperationItemType = OperationItemType.Library;

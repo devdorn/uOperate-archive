@@ -15,6 +15,6 @@ namespace uOperate.TSMServer.Api.Models {
         [JsonIgnore]
         public OperationItemType OperationType { get; set; }
         [JsonIgnore]
-        public string OperationItemId { get; set; }
+        public string OperationItemName { get; set; }
     }
 }
