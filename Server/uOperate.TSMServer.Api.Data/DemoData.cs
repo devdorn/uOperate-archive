@@ -286,7 +286,7 @@ namespace uOperate.TSMServer.Api.Data {
             }
 
             foreach (BaseOperationItem item in operationItems.List) {
-                BaseOperationItem found = data.Where(o => o.ItemKeys.Equals(item.ItemKeys)).FirstOrDefault();
+                BaseOperationItem found = data.Where(o => o.Name.Equals(item.Name)).FirstOrDefault();
                 if (found != null) {
                     found.HasRunningProcesses = true;
                     result.Add(found);

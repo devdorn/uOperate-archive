@@ -212,7 +212,7 @@ namespace uOperate.TSMServer.Api.Data {
 
         public RepositoryResult<StoragePool> GetStoragePools(DataFilter filter) {
             // get the rough data from tsmserver without filter
-            var roughData = QueryHelper.QueryAllFields<StoragePool>(tsmController);
+            var roughData = QueryHelper.QueryAllItems<StoragePool>(tsmController);
 
             // do the filtering
             List<StoragePool> data = null;
@@ -238,7 +238,7 @@ namespace uOperate.TSMServer.Api.Data {
 
         public RepositoryResult<T> GetListForType<T>(DataFilter filter) {
             // get the rough data from tsmserver without filter
-            var roughData = QueryHelper.QueryAllFields<T>(tsmController);
+            var roughData = QueryHelper.QueryAllItems<T>(tsmController);
 
             // do the filtering
             List<T> data = null;
