@@ -58,7 +58,7 @@
     
     OperationItem *operationItem = object;
     
-    BOOL result = [self.itemId isEqualToString:operationItem.itemId];
+    BOOL result = [self.name isEqualToString:operationItem.name];
     return result;
 }
 

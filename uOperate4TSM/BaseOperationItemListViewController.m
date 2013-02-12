@@ -767,7 +767,7 @@
         //                 [self.currentOperationItemAction.operationItems count]);
         
         ActionCommand *command = [[ActionCommand alloc] init];
-        command.serverId = self.currentServer.itemId;
+        command.serverId = self.currentServer.serverId;
         command.commandString = self.currentOperationItemAction.executionCommand;
         
         [[OperationsStore sharedStore] executeCommand:command forServer:self.currentServer withRequestIdentifier:self andBlock:^(NSError *error) {

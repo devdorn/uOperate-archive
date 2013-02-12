@@ -14,7 +14,7 @@
 - (id)initWithServerId:(NSString *)serverId {
     self = [super init];
     if (self) {
-        self.itemId = serverId;
+        self.serverId = serverId;
     }
     return self;
 }
@@ -64,7 +64,7 @@
         [copy setStatus:self.status];
         [copy setVersion:self.version];
         [copy setTitle:self.title];
-        [copy setItemId:self.itemId];
+        [copy setServerId:self.serverId];
     }
     return copy;
 }
@@ -78,7 +78,7 @@
     
     TsmServer *server = object;
     
-    BOOL result = [self.itemId isEqualToString:server.itemId];
+    BOOL result = [self.serverId isEqualToString:server.serverId];
     return result;
 }
 

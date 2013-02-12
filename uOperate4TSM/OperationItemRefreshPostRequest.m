@@ -9,9 +9,10 @@
 #import "OperationItemRefreshPostRequest.h"
 
 @implementation OperationItemRefreshPostRequest
-- (id)initWithItemIdentifier:(NSDictionary *)itemKeys andType:(OperationItemType)type {
+- (id)initWithName:(NSString *)name itemIdentifierKeys:(NSDictionary *)itemKeys andType:(OperationItemType)type {
     self = [super init];
     if (self) {
+        self.name = name;
         self.itemKeys = itemKeys;
         self.operationItemType = type;
     }

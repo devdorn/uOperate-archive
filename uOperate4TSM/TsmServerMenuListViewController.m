@@ -412,7 +412,7 @@
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         TsmServer *selectedServer = [self.sourceItems objectAtIndex:[indexPath row]];
         NSString *lastServerId = [[SettingsStoreUserDefaults sharedStore] objectForKey:kLastServerId];
-        if ([Common string:selectedServer.itemId isEqualToString:lastServerId]) {
+        if ([Common string:selectedServer.serverId isEqualToString:lastServerId]) {
             [[SettingsStoreUserDefaults sharedStore] setObject:nil forKey:kLastServerId];
             [[SettingsStoreUserDefaults sharedStore] synchronize];
         }
@@ -464,7 +464,7 @@
     TsmServer *currentServer = [self.sourceItems objectAtIndex:[indexPath row]]; 
     [Session sharedSession].currentServer = currentServer;
     
-    [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer itemId] forKey:kLastServerId];
+    [[SettingsStoreUserDefaults sharedStore] setObject:[currentServer serverId] forKey:kLastServerId];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
     
     if (![self splitViewController]){
