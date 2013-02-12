@@ -44,7 +44,12 @@
             currentX += textLabelSize.width + horizontalSpace;
             
             UILabel *valueLabel = [[UILabel alloc] initWithFrame:CGRectMake(currentX, currentY, 0, 0)];
-            [valueLabel setText:[Common convertToString:[lv value]]];
+            if (lv.value && ![lv.value isEqual:@""]) {
+                [valueLabel setText:[Common convertToString:[lv value]]];
+            } else {
+                // o.k., we need a litle space to get the correct formatting, if no value is given!
+                [valueLabel setText:@" "];
+            }
             [valueLabel setFont:[[UTThemeManager sharedTheme]fontOfSize:12.0f]];
             [valueLabel setTextColor:[[UTThemeManager sharedTheme]textColorForInformationView]];
             [valueLabel setBackgroundColor:[UIColor clearColor]];
