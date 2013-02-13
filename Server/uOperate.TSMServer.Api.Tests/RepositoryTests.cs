@@ -50,14 +50,21 @@ namespace uOperate.TSMServer.Api.Tests {
             RepositoryResult<Drive> reproResult;
             using (var repo = new Repository(currentServerId)) {
                 reproResult = repo.GetDrivesForTsmServer(currentServerId, dataFilter);
-
-                var libr = reproResult.Data.First();
-
-                var newLibr = repo.GetUpdatedItem<Drive>(libr);
-
+                var drv = reproResult.Data.First();
+                var newdrv = repo.GetUpdatedItem<Drive>(drv);
             }
+        }
 
-            
+        [TestMethod]
+        public void MultipleItemsQuery() {
+            // First Test
+            DataFilter dataFilter = null;
+            RepositoryResult<Drive> reproResult;
+            using (var repo = new Repository(currentServerId)) {
+                reproResult = repo.GetDrivesForTsmServer(currentServerId, dataFilter);
+                var drvs = reproResult.Data.GetRange(0, 5);
+                var newDrvs = repo.GetUpdatedItems<Drive>(drvs.ToList());
+            }
         }
     }
 }

@@ -268,10 +268,17 @@ namespace uOperate.TSMServer.Api.Data {
             var result = new RepositoryResult<T> {
                 Data = data
             };
-
             return result;
         }
 
+        public RepositoryResult<T> GetUpdatedItems<T>(List<T> items) {
+            var data = QueryHelper.QueryItems<T>(tsmController, items);
+            // prepare the result
+            var result = new RepositoryResult<T> {
+                Data = data
+            };
+            return result;
+        }
 
         #endregion
 

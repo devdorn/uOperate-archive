@@ -19,15 +19,40 @@ namespace uOperate.TSMServer.Api.Data {
             var queryFields = GetQueryFieldsString(queriedProperties);
             var whereClause = new StringBuilder();
             var contextKeys = item.GetContextKeysForOperationItem(true);
-            
-            var count = contextKeys.Count();
+
+            whereClause.Append(GetWhereClauseForContextKeys(contextKeys));
+
+            var formatString = "select {0} from {1} where {2}";
+            var query = string.Format(formatString, queryFields, GetTsmTableName<T>(), whereClause);
+
+            var queryResult = tsmController.Query(query);
+            List<T> result = GetObjectsForQueryResult<T>(queryResult, queriedProperties);
+
+            return result.Single();
+        }
+
+        public static List<T> QueryItems<T>(DsmadmProcessController tsmController, IEnumerable<T> items) {
+            if (typeof(T).BaseType != typeof(BaseOperationItem)) {
+                throw new ArgumentException("<T> must be an BaseOperationItem");
+            }
+
+            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(null);
+            var queryFields = GetQueryFieldsString(queriedProperties);
+            var whereClause = new StringBuilder();
+
+            var count = items.Count();
             var counter = 0;
-            foreach (var ck in contextKeys) {
+            foreach (var item in items) {
                 counter++;
-                var noString = ck.PropertyType != typeof(string);
-                whereClause.AppendFormat("{0}={1}", ck.Key, (noString) ? ck.Value : string.Format("\"{0}\"", ck.Value));
+
+                var contextKeys = (item as BaseOperationItem).GetContextKeysForOperationItem(true);
+
+                whereClause.Append("(");
+                whereClause.Append(GetWhereClauseForContextKeys(contextKeys));
+                whereClause.Append(")");
+
                 if (counter < count) {
-                    whereClause.Append(" and ");    
+                    whereClause.Append(" or ");
                 }
             }
 
@@ -37,7 +62,7 @@ namespace uOperate.TSMServer.Api.Data {
             var queryResult = tsmController.Query(query);
             List<T> result = GetObjectsForQueryResult<T>(queryResult, queriedProperties);
 
-            return result.Single();
+            return result;
         }
 
         public static List<T> QueryAllItems<T>(DsmadmProcessController tsmController) {
@@ -62,6 +87,23 @@ namespace uOperate.TSMServer.Api.Data {
 
         public static Dictionary<string, string> GetContextKeysForCommandProcessing(this BaseOperationItem obj) {
             return GetContextKeysForOperationItem(obj, false).ToKeysDictionary();
+        }
+
+        private static string GetWhereClauseForContextKeys(List<ContextKey> contextKeys) {
+            StringBuilder whereClause = new StringBuilder();
+
+            var count = contextKeys.Count();
+            var counter = 0;
+            foreach (var ck in contextKeys) {
+                counter++;
+                var noString = ck.PropertyType != typeof(string);
+                whereClause.AppendFormat("{0}={1}", ck.Key, (noString)
+                    ? ck.Value : string.Format("'{0}'", ck.Value));
+                if (counter < count) {
+                    whereClause.Append(" and ");
+                }
+            }
+            return whereClause.ToString();
         }
 
         private static Dictionary<string, string>ToKeysDictionary(this List<ContextKey> contextKeys){
