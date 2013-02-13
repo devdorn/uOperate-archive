@@ -132,21 +132,21 @@ STGPOOLS	SHRED_COUNT			    INTEGER	0	0	TRUE	SHRED_COUNT
         public int ShredCount { get; set; }
 
         // TBD: wait for Herbert 14.01.13 /bdo
-
-        //[TsmDatabaseField("TBD", Version="6.2")]
-        //public string AutoCopy { get; set; }
-        //[TsmDatabaseField("TBD", Version="6.1")]
-        //public string DeDuplicateData { get; set; }
-        //[TsmDatabaseField("TBD", Version="6.1")]
-        //public int IdentifyProcess { get; set; }
-        //DUP_DATA_NOTSTORED 6.1
-        //DEUP_CLIENTDATA 6.2
-
-        // TBD: get data for deviceclass access 
+        
+        [TsmFieldContext("DEDUP_DATA", Version = "6.1")]
+        public string DeDuplicateData { get; set; }
+        [TsmFieldContext("DUPPROCESS", Version = "6.1")]
+        public int IdentifyProcess { get; set; }
+        [TsmFieldContext("DUP_DATA_NOTSTORED", Version = "6.1")]
+        public string DuplicationDataNotStored { get; set; }
+        [TsmFieldContext("AUTOCOPY", Version = "6.2")]
+        public string AutoCopy { get; set; }
+        [TsmFieldContext("DEUP_CLIENTDATA", Version = "6.2")]
+        public string DeDuplicateClientData { get; set; }
+    
 
         // information comes from the deviceclass table. We have to query for DeviceClassName.... 
-        // select *, (select ACCESS_STRATEGY from devclasses where DEVCLASS_NAME = stgpools.DEVCLASS) as ACCESS_STRATEGY from stgpools
-        [TsmFieldContext("(select ACCESS_STRATEGY from devclasses where DEVCLASS_NAME = stgpools.DEVCLASS) as ACCESS_STRATEGY")]
+        [TsmFieldContext("(select ACCESS_STRATEGY from devclasses where DEVCLASS_NAME=stgpools.DEVCLASS) as ACCESS_STRATEGY")]
         public DeviceClassAccessStrategie DeviceClassAccessStrategie { get; set; }
 
         private string name;

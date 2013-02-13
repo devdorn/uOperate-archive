@@ -10,12 +10,12 @@ using uOperate.TSMServer.Api.Core.Dsm;
 namespace uOperate.TSMServer.Api.Data {
     public static class QueryHelper {
 
-        public static T QueryItem<T>(DsmadmProcessController tsmController, BaseOperationItem item) {
+        public static T QueryItem<T>(DsmadmProcessController tsmController, BaseOperationItem item, string serverVersion) {
             if (typeof(T).BaseType != typeof(BaseOperationItem)) {
                 throw new ArgumentException("<T> must be an BaseOperationItem");
             }
 
-            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(null);
+            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(serverVersion);
             var queryFields = GetQueryFieldsString(queriedProperties);
             var whereClause = new StringBuilder();
             var contextKeys = item.GetContextKeysForOperationItem(true);
@@ -31,12 +31,12 @@ namespace uOperate.TSMServer.Api.Data {
             return result.Single();
         }
 
-        public static List<T> QueryItems<T>(DsmadmProcessController tsmController, IEnumerable<T> items) {
+        public static List<T> QueryItems<T>(DsmadmProcessController tsmController, IEnumerable<T> items, string serverVersion) {
             if (typeof(T).BaseType != typeof(BaseOperationItem)) {
                 throw new ArgumentException("<T> must be an BaseOperationItem");
             }
 
-            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(null);
+            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(serverVersion);
             var queryFields = GetQueryFieldsString(queriedProperties);
             var whereClause = new StringBuilder();
 
@@ -65,12 +65,12 @@ namespace uOperate.TSMServer.Api.Data {
             return result;
         }
 
-        public static List<T> QueryAllItems<T>(DsmadmProcessController tsmController) {
+        public static List<T> QueryAllItems<T>(DsmadmProcessController tsmController, string serverVersion) {
             if (typeof(T).BaseType != typeof(BaseOperationItem)) {
                 throw new ArgumentException("<T> must be an BaseOperationItem");
             }
 
-            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(null);
+            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(serverVersion);
             var queryFields = GetQueryFieldsString(queriedProperties);
             var formatString = "select {0} from {1}";
             var query = string.Format(formatString, queryFields, GetTsmTableName<T>());
@@ -132,9 +132,13 @@ namespace uOperate.TSMServer.Api.Data {
 
             List<PropertyInfo> result = new List<PropertyInfo>();
             foreach (PropertyInfo propertyInfo in propertyInfos) {
-                // TODO check attribute Version against the current Servers Version!!
+                // don't query fields, the server version didn't offer...
                 var version = propertyInfo.TsmFieldVersion<TsmFieldContextAttribute>();
-                // TODO check attribute Version against the current Servers Version!!
+                if (!string.IsNullOrWhiteSpace(version)) {
+                    if (Convert.ToDouble(serverVersion) < Convert.ToDouble(version)) {
+                        continue;
+                    }
+                }
 
                 var val = propertyInfo.TsmFieldName<TsmFieldContextAttribute>(true);
                 if (val != null) {
