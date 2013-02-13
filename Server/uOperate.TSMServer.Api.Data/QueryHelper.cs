@@ -10,26 +10,17 @@ using uOperate.TSMServer.Api.Core.Dsm;
 namespace uOperate.TSMServer.Api.Data {
     public static class QueryHelper {
 
-        public static T QueryItem<T>(DsmadmProcessController tsmController, BaseOperationItem item) {
+        public static T QueryItem<T>(DsmadmProcessController tsmController, BaseOperationItem item, string serverVersion) {
             if (typeof(T).BaseType != typeof(BaseOperationItem)) {
                 throw new ArgumentException("<T> must be an BaseOperationItem");
             }
 
-            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(null);
+            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(serverVersion);
             var queryFields = GetQueryFieldsString(queriedProperties);
             var whereClause = new StringBuilder();
             var contextKeys = item.GetContextKeysForOperationItem(true);
-            
-            var count = contextKeys.Count();
-            var counter = 0;
-            foreach (var ck in contextKeys) {
-                counter++;
-                var noString = ck.PropertyType != typeof(string);
-                whereClause.AppendFormat("{0}={1}", ck.Key, (noString) ? ck.Value : string.Format("\"{0}\"", ck.Value));
-                if (counter < count) {
-                    whereClause.Append(" and ");    
-                }
-            }
+
+            whereClause.Append(GetWhereClauseForContextKeys(contextKeys));
 
             var formatString = "select {0} from {1} where {2}";
             var query = string.Format(formatString, queryFields, GetTsmTableName<T>(), whereClause);
@@ -40,12 +31,48 @@ namespace uOperate.TSMServer.Api.Data {
             return result.Single();
         }
 
-        public static List<T> QueryAllItems<T>(DsmadmProcessController tsmController) {
+        public static List<T> QueryItems<T>(DsmadmProcessController tsmController, IEnumerable<T> items, string serverVersion) {
             if (typeof(T).BaseType != typeof(BaseOperationItem)) {
                 throw new ArgumentException("<T> must be an BaseOperationItem");
             }
 
-            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(null);
+            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(serverVersion);
+            var queryFields = GetQueryFieldsString(queriedProperties);
+            var whereClause = new StringBuilder();
+
+            var count = items.Count();
+            var counter = 0;
+            foreach (var item in items) {
+                counter++;
+
+                //var contextKeys = (item as BaseOperationItem).ItemKeys;
+
+                var contextKeys = (item as BaseOperationItem).GetContextKeysForOperationItem(true);
+
+                whereClause.Append("(");
+                whereClause.Append(GetWhereClauseForContextKeys(contextKeys));
+                whereClause.Append(")");
+
+                if (counter < count) {
+                    whereClause.Append(" or ");
+                }
+            }
+
+            var formatString = "select {0} from {1} where {2}";
+            var query = string.Format(formatString, queryFields, GetTsmTableName<T>(), whereClause);
+
+            var queryResult = tsmController.Query(query);
+            List<T> result = GetObjectsForQueryResult<T>(queryResult, queriedProperties);
+
+            return result;
+        }
+
+        public static List<T> QueryAllItems<T>(DsmadmProcessController tsmController, string serverVersion) {
+            if (typeof(T).BaseType != typeof(BaseOperationItem)) {
+                throw new ArgumentException("<T> must be an BaseOperationItem");
+            }
+
+            List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(serverVersion);
             var queryFields = GetQueryFieldsString(queriedProperties);
             var formatString = "select {0} from {1}";
             var query = string.Format(formatString, queryFields, GetTsmTableName<T>());
@@ -62,6 +89,23 @@ namespace uOperate.TSMServer.Api.Data {
 
         public static Dictionary<string, string> GetContextKeysForCommandProcessing(this BaseOperationItem obj) {
             return GetContextKeysForOperationItem(obj, false).ToKeysDictionary();
+        }
+
+        private static string GetWhereClauseForContextKeys(List<ContextKey> contextKeys) {
+            StringBuilder whereClause = new StringBuilder();
+
+            var count = contextKeys.Count();
+            var counter = 0;
+            foreach (var ck in contextKeys) {
+                counter++;
+                var noString = ck.PropertyType != typeof(string);
+                whereClause.AppendFormat("{0}={1}", ck.Key, (noString)
+                    ? ck.Value : string.Format("'{0}'", ck.Value));
+                if (counter < count) {
+                    whereClause.Append(" and ");
+                }
+            }
+            return whereClause.ToString();
         }
 
         private static Dictionary<string, string>ToKeysDictionary(this List<ContextKey> contextKeys){
@@ -90,9 +134,13 @@ namespace uOperate.TSMServer.Api.Data {
 
             List<PropertyInfo> result = new List<PropertyInfo>();
             foreach (PropertyInfo propertyInfo in propertyInfos) {
-                // TODO check attribute Version against the current Servers Version!!
+                // don't query fields, the server version didn't offer...
                 var version = propertyInfo.TsmFieldVersion<TsmFieldContextAttribute>();
-                // TODO check attribute Version against the current Servers Version!!
+                if (!string.IsNullOrWhiteSpace(version)) {
+                    if (Convert.ToDouble(serverVersion) < Convert.ToDouble(version)) {
+                        continue;
+                    }
+                }
 
                 var val = propertyInfo.TsmFieldName<TsmFieldContextAttribute>(true);
                 if (val != null) {
@@ -176,8 +224,13 @@ namespace uOperate.TSMServer.Api.Data {
                     }
 
                     contextKey.Value = pi.GetValue(obj) as string;
+                    if (string.IsNullOrWhiteSpace(contextKey.Value)) {
+                        // fallback, if we are comming from "GetUpdatedItems", where w only have BaseOperationItem
+                        if (obj.ItemKeys.ContainsKey(contextKey.Key)) {
+                            contextKey.Value = obj.ItemKeys[contextKey.Key];    
+                        }
+                    }
                     contextKey.PropertyType = pi.PropertyType;
-
                     result.Add(contextKey);
                 }
             }

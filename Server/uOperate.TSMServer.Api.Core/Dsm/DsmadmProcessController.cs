@@ -98,20 +98,25 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// <param name="str">
       /// Auszuführendes Kommando.
       /// </param>
+      /// <returns>
+      /// Response des Servers als Liste von StringBuilder-Objekten.
+      /// </returns>
       /// <exception cref="DsmadmException">
       /// Wird ausgelöst, wenn der angegebene Prozess nicht existiert bzw. wenn das angegebene
       /// Kommando fehlerhaft ausgeführt wurde.
       /// </exception>
-      public void Execute( string str ) {
+      public List<StringBuilder> Execute( string str ) {
          // Prüfung, ob Session ok ist
          if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
          }
+         List<StringBuilder> r = new List<StringBuilder>();
          int n = 1;
          DsmadmException e = null;
          // Kommando ausführen
          List<StringBuilder> l = this.cli.WriteTo( str );
          foreach ( StringBuilder s in l ) {
+            // Ausführung auf Fehler prüfen
             if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[DES]",
             RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
                if ( e == null ) {
@@ -119,11 +124,18 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
                }
                e.AdditionalInformation.Add( string.Format( "Native-{0:00}", n++ ), s.ToString() );
             }
+            // alle Ausgaben übernehmen
+            if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
+               RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
+               r.Add( s );
+            }
          }
          // wenn das Kommando fehlerhaft ausgeführt wurde, Exception auslösen
          if ( e != null ) {
             throw e;
          }
+         // Response des Servers zurückliefern
+         return ( r );
       }
       // ---------------------------------------------------------------------------------------
       #endregion

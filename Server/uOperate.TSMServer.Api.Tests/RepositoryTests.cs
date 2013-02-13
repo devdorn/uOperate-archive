@@ -17,15 +17,14 @@ namespace uOperate.TSMServer.Api.Tests {
 
         [TestMethod]
         public void GetDataFromService() {
-            // First Test
             DataFilter dataFilter = null;
-            RepositoryResult<StoragePool> reproResult;
+            RepositoryResult<StoragePool> repoResult;
             using (var repo = new Repository(currentServerId)) {
-                reproResult = repo.GetListForType<StoragePool>(dataFilter);
+                repoResult = repo.GetListForType<StoragePool>(dataFilter);
             }
 
             var result = new StringBuilder();
-            foreach (var item in reproResult.Data) {
+            foreach (var item in repoResult.Data) {
 
                 PropertyInfo[] propertyInfos = typeof(StoragePool).GetProperties();
                 // sort properties by name
@@ -45,19 +44,24 @@ namespace uOperate.TSMServer.Api.Tests {
 
         [TestMethod]
         public void SingleItemQuery() {
-            // First Test
             DataFilter dataFilter = null;
-            RepositoryResult<Drive> reproResult;
+            RepositoryResult<StoragePool> repoResult;
             using (var repo = new Repository(currentServerId)) {
-                reproResult = repo.GetDrivesForTsmServer(currentServerId, dataFilter);
-
-                var libr = reproResult.Data.First();
-
-                var newLibr = repo.GetUpdatedItem<Drive>(libr);
-
+                repoResult = repo.GetListForType<StoragePool>(dataFilter);
+                var item = repoResult.Data.First();
+                var newItem = repo.GetUpdatedItem<StoragePool>(item);
             }
+        }
 
-            
+        [TestMethod]
+        public void MultipleItemsQuery() {
+            DataFilter dataFilter = null;
+            RepositoryResult<StoragePool> repoResult;
+            using (var repo = new Repository(currentServerId)) {
+                repoResult = repo.GetListForType<StoragePool>(dataFilter);
+                var items = repoResult.Data.GetRange(0, Math.Min(repoResult.Data.Count, 5));
+                var newItems = repo.GetUpdatedItems<StoragePool>(items.ToList());
+            }
         }
     }
 }

@@ -28,7 +28,10 @@ namespace DsmTest {
             }
 
             // Execute
-            pc.Execute( string.Format( "upd stgp BACKUPPOOL desc=\"Test {0}\"", DateTime.Now ) );
+            List<StringBuilder> r = pc.Execute( string.Format( "upd stgp BACKUPPOOL desc=\"Test {0}\"", DateTime.Now ) );
+            foreach ( StringBuilder s in r ) {
+               Console.WriteLine( s.ToString() );
+            }
             Console.WriteLine( "--------------------------------------------------" );
             Console.WriteLine( "- BACKUPPOOL, neue DESCription                   -" );
             Console.WriteLine( "--------------------------------------------------" );

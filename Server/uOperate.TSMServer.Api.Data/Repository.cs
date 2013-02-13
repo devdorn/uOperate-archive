@@ -33,6 +33,7 @@ namespace uOperate.TSMServer.Api.Data {
             // TODO: Get the user Details form (a) config-file or b) execution context (?)
 
             // DUMMY!
+            currentServer.Version = "5.5";
             currentServer.HostName = "bck-01.intern.urwtec.de";
             if (string.IsNullOrWhiteSpace(username)) {
                 username = "admin";
@@ -62,21 +63,26 @@ namespace uOperate.TSMServer.Api.Data {
             return DemoData.GetUpdatedTsmServers(servers.List);
         }
 
-        public string ExecuteCommandOnCurrentTsmServer(ExecutionCommand command) {
+        public ExecutionCommand ExecuteCommandOnCurrentTsmServer(ExecutionCommand command) {
             return ExecuteCommandOnTsmServer(currentServer.Id, command);
         }
 
-        private string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand executeCmd) {
-            var result = string.Empty;
+        private ExecutionCommand ExecuteCommandOnTsmServer(string serverId, ExecutionCommand executeCmd) {
+            var result = "";
             try {
-                //tsmController.Execute(executeCmd.Command);
+                // tsmController.Execute(executeCmd.Command);
                 // if Error, than the error message is the result
+                // TODO: tel. 12.02.13 > get warnings, infos, and errors back always!
+                // Result for the User. Display it on the client
+                result = "well done!" + DateTime.Now;
             } catch (DsmadmException dsmEx) {
                 var formated = dsmEx.FormatedString();
                 logger.Error(string.Format("Error in execution command:{0}\n", formated), dsmEx);
                 result = formated;
             }
-            return result;
+            
+            executeCmd.Result = result;
+            return executeCmd;
         }
         #endregion
 
@@ -212,7 +218,7 @@ namespace uOperate.TSMServer.Api.Data {
 
         public RepositoryResult<StoragePool> GetStoragePools(DataFilter filter) {
             // get the rough data from tsmserver without filter
-            var roughData = QueryHelper.QueryAllItems<StoragePool>(tsmController);
+            var roughData = QueryHelper.QueryAllItems<StoragePool>(tsmController, currentServer.Version);
 
             // do the filtering
             List<StoragePool> data = null;
@@ -238,7 +244,7 @@ namespace uOperate.TSMServer.Api.Data {
 
         public RepositoryResult<T> GetListForType<T>(DataFilter filter) {
             // get the rough data from tsmserver without filter
-            var roughData = QueryHelper.QueryAllItems<T>(tsmController);
+            var roughData = QueryHelper.QueryAllItems<T>(tsmController, currentServer.Version);
 
             // do the filtering
             List<T> data = null;
@@ -259,17 +265,24 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         public RepositoryResult<T> GetUpdatedItem<T>(BaseOperationItem item) {
-            var itemResult = QueryHelper.QueryItem<T>(tsmController, item);
+            var itemResult = QueryHelper.QueryItem<T>(tsmController, item, currentServer.Version);
             var data = new List<T>() { itemResult };
 
             // prepare the result
             var result = new RepositoryResult<T> {
                 Data = data
             };
-
             return result;
         }
 
+        public RepositoryResult<T> GetUpdatedItems<T>(List<T> items) {
+            var data = QueryHelper.QueryItems<T>(tsmController, items, currentServer.Version);
+            // prepare the result
+            var result = new RepositoryResult<T> {
+                Data = data
+            };
+            return result;
+        }
 
         #endregion
 
@@ -282,5 +295,7 @@ namespace uOperate.TSMServer.Api.Data {
                 tsmController.Dispose();
             }
         }
+
+        
     }
 }

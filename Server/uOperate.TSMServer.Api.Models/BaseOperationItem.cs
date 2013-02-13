@@ -19,7 +19,7 @@ namespace uOperate.TSMServer.Api.Models {
 
     public class BaseOperationItems {
         [JsonProperty("operationItems")]
-        public IEnumerable<BaseOperationItem> List;
+        public List<BaseOperationItem> List;
 
         public BaseOperationItems() {
             this.List = new List<BaseOperationItem>();
