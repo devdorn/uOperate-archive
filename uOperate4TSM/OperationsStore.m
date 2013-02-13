@@ -115,6 +115,8 @@
     [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
     [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
 
+    [objectManager.mappingProvider setMapping:ActionCommandMappings.RKObjectMapping forKeyPath:@"data.executionCommand"];
+    
     /* OperationItems */
     [objectManager.mappingProvider setMapping:AdminScheduleMappings.RKObjectMapping forKeyPath:@"data.adminSchedules"];
     [objectManager.mappingProvider setMapping:ArCopyGroupMappings.RKObjectMapping forKeyPath:@"data.arCopyGroups"];
@@ -250,12 +252,12 @@
 
 - (void)executeCommand:(ActionCommand *)actionCommand
           forServer:(TsmServer*)server
-withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))block {
+withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            block(nil);
+            block(nil, nil);
         }];
         return;
     }
@@ -266,10 +268,17 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))
     [router routeClass:[ActionCommand class]
         toResourcePath:[self ressourcePathForServer:server withPath:@"execute"] forMethod:RKRequestMethodPOST];
     
-    [self postObject:actionCommand withServer:nil
+    [self postObject:actionCommand
+          withServer:nil
    requestIdentifier:requestIdentifier
-          usingBlock:^(id data, NSUInteger maxRecordCount,  NSError * error) {
-        block(error);
+          usingBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
+              if (![data isKindOfClass:[NSArray class]]
+                  || [data count] != 1) {
+                  block(nil, error);
+              } else {
+                  NSArray *newData = ((NSArray *)data);
+                  block(newData.lastObject, error);
+              }
     }];
 }
 

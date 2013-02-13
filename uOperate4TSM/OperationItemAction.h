@@ -21,7 +21,8 @@
 @property (nonatomic) BOOL needOperationItem;
 @property (nonatomic, strong) NSArray *operationItems;
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
-@property (nonatomic, copy) NSString *executionCommand;
+@property (nonatomic, copy, readonly) NSString *executionCommand;
+@property (nonatomic, copy, readonly) NSArray *executionCommands;
 @property (nonatomic, copy) NSString *customPopUpController;
 @property (nonatomic, copy) NSString *subOperationItemsController;
 @property (nonatomic, getter = isUpdateAction) BOOL updateAction;
