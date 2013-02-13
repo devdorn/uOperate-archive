@@ -74,7 +74,7 @@ namespace uOperate.TSMServer.Api.Data {
                 // if Error, than the error message is the result
                 // TODO: tel. 12.02.13 > get warnings, infos, and errors back always!
                 // Result for the User. Display it on the client
-                result = "well done!" + DateTime.Now;
+                result = "well done at " + DateTime.Now.TimeOfDay;
             } catch (DsmadmException dsmEx) {
                 var formated = dsmEx.FormatedString();
                 logger.Error(string.Format("Error in execution command:{0}\n", formated), dsmEx);
