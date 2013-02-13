@@ -620,9 +620,7 @@
                 [alert show];
             } else {
                 // TODO: show result!
-                for (ActionCommand *command in data) {
-                    XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
-                }
+                [self showCommandExecutionResultDialog:data];
             }
         }];
         return;
@@ -764,10 +762,7 @@
 - (void)postCommandWithBlock:(void (^)(id data, NSError * error))block {
     if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {
         [SVProgressHUD show];
-        //            XLog(@"Proceed Action %@ for %d OperationItems",
-        //                [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count],
-        //                 [self.currentOperationItemAction.operationItems count]);
-        
+
         __block NSMutableArray *results = [[NSMutableArray alloc] init];
         __block NSError *executionError;
         __block NSInteger commandExecutions = self.currentOperationItemAction.executionCommands.count;
@@ -794,26 +789,6 @@
                     [SVProgressHUD dismiss];
                 }
             }
-            
-//            if (!error) {
-//                if ([[self selectedItems] count] > 0) {
-//                    // Reload all data! -> dpn't know if this could make sence....
-//                    //[self refreshData];
-//                    
-//                    // reload only selected items!
-//                    [self refreshSelectedData];
-//                }
-//                if (block) {
-//                    block(data, nil);
-//                }
-//            } else {
-//                if (block) {
-//                    block(data, error);
-//                } else {
-//                    UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
-//                    [alert show];
-//                }
-//            }
         };
         
         for (NSString *commandString in self.currentOperationItemAction.executionCommands) {
@@ -825,6 +800,17 @@
         }
     }
 }
+
+- (void)showCommandExecutionResultDialog:(id) resultData{
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    for (ActionCommand *command in resultData) {
+        [result addObject:[NSString stringWithFormat:@"%@\nResult:%@\n", command.commandString, command.resultString]];
+        //                    XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+    }
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Result" message:[result componentsJoinedByString:@"\n"] onOk:^{}];
+    [alert show];
+}
+
 
 - (OperationItem *)operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
     return [self operationItemForIndex:[indexPath row]];
@@ -1114,9 +1100,7 @@
             } else {
                 [self dismissModalViewControllerAnimated:NO];
                 // TODO: show result!
-                for (ActionCommand *command in data) {
-                    XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
-                }
+                [self showCommandExecutionResultDialog:data];
             }
         }];
     } else {
@@ -1127,7 +1111,7 @@
 
 #pragma mark - Table Helper
 
-- (void)selectTableViewCellForCurrentItem:(id)currentItem 
+- (void)selectTableViewCellForCurrentItem:(id)currentItem
                   forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath{
 
     // uncheck handling

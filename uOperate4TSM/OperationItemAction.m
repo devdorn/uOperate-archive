@@ -126,7 +126,7 @@
     for (OperationItem *operationItem in self.operationItems) {
         NSString *command = [NSString stringWithFormat:@"%@ %@ %@", self.name,
          operationItem.contextString, [parameterCommandsArray componentsJoinedByString:@" "]];
-        [result addObject:command];
+        [result addObject:[command stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]]];
     }
 
     return result;
