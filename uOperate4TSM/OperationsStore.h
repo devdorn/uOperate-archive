@@ -45,8 +45,8 @@
 
 // Command
 - (void)executeCommand:(ActionCommand *)actionCommand
-          forServer:(TsmServer*)server
-withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(NSError * error))block;
+             forServer:(TsmServer*)server
+ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError *error))block;
 
 // Processes
 - (void)loadCurrentProcessesForServer:(TsmServer *)server

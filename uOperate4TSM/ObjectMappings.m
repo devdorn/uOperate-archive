@@ -116,6 +116,7 @@
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ActionCommand class]];
     [mapping mapKeyPath:@"serverId" toAttribute:@"serverId"];
     [mapping mapKeyPath:@"command" toAttribute:@"commandString"];
+    [mapping mapKeyPath:@"result" toAttribute:@"resultString"];
     return mapping;
 }
 

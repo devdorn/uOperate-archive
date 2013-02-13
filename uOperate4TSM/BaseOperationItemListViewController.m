@@ -614,32 +614,40 @@
     if (self.currentOperationItemAction.isParameterless
         && !self.currentOperationItemAction.customPopUpController
         && !self.currentOperationItemAction.subOperationItemsController) {
-        [self postCommandWithMessage:message];
+        [self postCommandWithMessage:message andBlock:^(id data, NSError *error) {
+            if (error) {
+                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+                [alert show];
+            } else {
+                // TODO: show result!
+                [self showCommandExecutionResultDialog:data];
+            }
+        }];
         return;
     }
     
     // attention: we open one level deeper. no popup! THIS IS ALMOST DEPRICATED! Bad Design, so we don't use it for now....
-    if (self.currentOperationItemAction.subOperationItemsController) {
-        if (Common.isIPad) {
-            [self hidePopover];
-        }
-        
-        BaseOperationItemListViewController *operationsController = nil;
-        Class viewControllerClass = NSClassFromString(self.currentOperationItemAction.subOperationItemsController);
-        
-        operationsController = [[viewControllerClass alloc] init];
-        
-        if ([operationsController respondsToSelector:@selector(setCurrentServer:)]) {
-            [operationsController performSelector:@selector(setCurrentServer:) withObject:self.currentServer];
-        }
-        if ([operationsController respondsToSelector:@selector(setParentOperationItem:)]) {
-            [operationsController performSelector:@selector(setParentOperationItem:) withObject:[self.currentOperationItemAction.operationItems  objectAtIndex:0]];
-        }
-
-        [[self navigationController] pushViewController:operationsController animated:YES];
-        
-        return;
-    }
+//    if (self.currentOperationItemAction.subOperationItemsController) {
+//        if (Common.isIPad) {
+//            [self hidePopover];
+//        }
+//        
+//        BaseOperationItemListViewController *operationsController = nil;
+//        Class viewControllerClass = NSClassFromString(self.currentOperationItemAction.subOperationItemsController);
+//        
+//        operationsController = [[viewControllerClass alloc] init];
+//        
+//        if ([operationsController respondsToSelector:@selector(setCurrentServer:)]) {
+//            [operationsController performSelector:@selector(setCurrentServer:) withObject:self.currentServer];
+//        }
+//        if ([operationsController respondsToSelector:@selector(setParentOperationItem:)]) {
+//            [operationsController performSelector:@selector(setParentOperationItem:) withObject:[self.currentOperationItemAction.operationItems  objectAtIndex:0]];
+//        }
+//
+//        [[self navigationController] pushViewController:operationsController animated:YES];
+//        
+//        return;
+//    }
     
     // popup/parameter handling
     UINavigationController *navigationController;
@@ -737,64 +745,72 @@
     }
 }
 
-- (void)postCommandForPropertyDialogWithBlock:(void (^)(NSError * error))block {
-    if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {
-    
-    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.ActionExecute.title"]
-                                                                            message:self.currentOperationItemAction.executionCommand
-       onOk:^{
-           [self postCommandWithBlock:block];
-       } onCancel:^{}];
-    [alert show];
-    }
+- (void)postCommandForPropertyDialogWithBlock:(void (^)(id data, NSError * error))block {
+    [self postCommandWithMessage:self.currentOperationItemAction.executionCommand andBlock:block];
 }
 
-- (void)postCommandWithMessage:(NSString *)message {
+- (void)postCommandWithMessage:(NSString *)message andBlock:(void (^)(id data, NSError * error))block{
     UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.ActionExecute.title"]
                                                                         message:message
     onOk:^{
-        [self postCommandWithBlock:nil];
+        [self postCommandWithBlock:block];
     } onCancel:^{}];
     
     [alert show];
 }
 
-- (void)postCommandWithBlock:(void (^)(NSError * error))block {
+- (void)postCommandWithBlock:(void (^)(id data, NSError * error))block {
     if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {
         [SVProgressHUD show];
-        //            XLog(@"Proceed Action %@ for %d OperationItems",
-        //                [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count],
-        //                 [self.currentOperationItemAction.operationItems count]);
+
+        __block NSMutableArray *results = [[NSMutableArray alloc] init];
+        __block NSError *executionError;
+        __block NSInteger commandExecutions = self.currentOperationItemAction.executionCommands.count;
+        __block NSInteger commandExecutionsCounter = 0;
         
-        ActionCommand *command = [[ActionCommand alloc] init];
-        command.serverId = self.currentServer.serverId;
-        command.commandString = self.currentOperationItemAction.executionCommand;
-        
-        [[OperationsStore sharedStore] executeCommand:command forServer:self.currentServer withRequestIdentifier:self andBlock:^(NSError *error) {
-            [SVProgressHUD dismiss];
-            
-            if (!error) {
-                if ([[self selectedItems] count] > 0) {
+        void (^executeCommand) (id data, NSError *error) = ^(id data, NSError *error) {
+            if (data) {
+                commandExecutionsCounter++;
+                [results addObject:data];
+                if (commandExecutionsCounter == commandExecutions) {
+                    // we'r done
                     // Reload all data! -> dpn't know if this could make sence....
                     //[self refreshData];
-                    
+
                     // reload only selected items!
                     [self refreshSelectedData];
-                }
-                if (block) {
-                    block(nil);
+                    block(results, error);
+                    [SVProgressHUD dismiss];
                 }
             } else {
-                if (block) {
-                    block(error);
-                } else {
-                    UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
-                    [alert show];
+                if (error && !executionError) {
+                    executionError = error;
+                    block(nil, executionError);
+                    [SVProgressHUD dismiss];
                 }
             }
-        }];
+        };
+        
+        for (NSString *commandString in self.currentOperationItemAction.executionCommands) {
+            ActionCommand *command = [[ActionCommand alloc] init];
+            command.serverId = self.currentServer.serverId;
+            command.commandString = commandString;
+            
+            [[OperationsStore sharedStore] executeCommand:command forServer:self.currentServer withRequestIdentifier:self andBlock:executeCommand];
+        }
     }
 }
+
+- (void)showCommandExecutionResultDialog:(id) resultData{
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    for (ActionCommand *command in resultData) {
+        [result addObject:[NSString stringWithFormat:@"%@\nResult:%@\n", command.commandString, command.resultString]];
+        //                    XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+    }
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Result" message:[result componentsJoinedByString:@"\n"] onOk:^{}];
+    [alert show];
+}
+
 
 - (OperationItem *)operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
     return [self operationItemForIndex:[indexPath row]];
@@ -1077,12 +1093,14 @@
     if (operationItemAction) {
         [operationItemAction saveChoosenParameterValuesAsUserDefault];
 //        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
-        [self postCommandForPropertyDialogWithBlock:^(NSError *error) {
+        [self postCommandForPropertyDialogWithBlock:^(id data, NSError *error) {
             if (error) {
                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
                 [alert show];
             } else {
                 [self dismissModalViewControllerAnimated:NO];
+                // TODO: show result!
+                [self showCommandExecutionResultDialog:data];
             }
         }];
     } else {
@@ -1093,7 +1111,7 @@
 
 #pragma mark - Table Helper
 
-- (void)selectTableViewCellForCurrentItem:(id)currentItem 
+- (void)selectTableViewCellForCurrentItem:(id)currentItem
                   forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath{
 
     // uncheck handling

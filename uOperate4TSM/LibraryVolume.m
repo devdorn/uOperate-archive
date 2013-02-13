@@ -18,8 +18,14 @@
 - (void)setVolumeName:(NSString *)volumeName {
     _volumeName = volumeName;
     self.title = volumeName;
-    self.contextString = [Common stringWithSpacesQuoted:volumeName];
 }
+
+- (NSString *)contextString {
+    return [NSString stringWithFormat:@"%@ %@",
+            [Common stringWithSpacesQuoted:self.libraryName],
+            [Common stringWithSpacesQuoted:self.volumeName]];
+}
+
 
 - (NSArray *)labelValueListFromObject {
    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:

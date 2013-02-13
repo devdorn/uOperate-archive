@@ -80,27 +80,58 @@
 }
 
 - (NSString *)executionCommand {
+    return [self.executionCommands objectAtIndex:0];
+//   keep it, since we are sure, that there is not need for that anymore
+//    NSMutableArray *parameterCommandsArray = [[NSMutableArray alloc] init];
+//    for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
+//        for (OperationItemActionParameter *parameter in group.visibleParameters) {
+//            NSString *command = parameter.executionCommand;
+//            if (command) {
+//                [parameterCommandsArray addObject:command];                
+//            }
+//        }
+//    }
+//    
+//    NSMutableArray *operationItemTitles = [[NSMutableArray alloc] init];
+//    for (OperationItem *operationItem in self.operationItems) {
+//        [operationItemTitles addObject:operationItem.contextString];
+//    }
+//    
+//    if (self.isUpdateAction && parameterCommandsArray.count == 0) {
+//        return @"";
+//    }
+//    
+//    return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [parameterCommandsArray componentsJoinedByString:@" "]];
+}
+
+
+- (NSArray *)executionCommands {
     NSMutableArray *parameterCommandsArray = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
         for (OperationItemActionParameter *parameter in group.visibleParameters) {
             NSString *command = parameter.executionCommand;
             if (command) {
-                [parameterCommandsArray addObject:command];                
+                [parameterCommandsArray addObject:command];
             }
         }
     }
     
-    NSMutableArray *operationItemTitles = [[NSMutableArray alloc] init];
-    for (OperationItem *operationItem in self.operationItems) {
-        [operationItemTitles addObject:operationItem.contextString];
-    }
-    
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+
     if (self.isUpdateAction && parameterCommandsArray.count == 0) {
-        return @"";
+        [result addObject:@""];
+        return result;
     }
-    
-    return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [parameterCommandsArray componentsJoinedByString:@" "]];
+
+    for (OperationItem *operationItem in self.operationItems) {
+        NSString *command = [NSString stringWithFormat:@"%@ %@ %@", self.name,
+         operationItem.contextString, [parameterCommandsArray componentsJoinedByString:@" "]];
+        [result addObject:[command stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]]];
+    }
+
+    return result;
 }
+
 
 - (BOOL)isValidForExecution {
     BOOL isValid = YES;
