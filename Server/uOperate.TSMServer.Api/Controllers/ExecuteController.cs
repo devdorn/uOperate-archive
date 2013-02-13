@@ -13,19 +13,18 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         // POST api/servers/[serverId]/execute
         public HttpResponseMessage PostCommand(string serverId, [FromBody] ExecutionCommand command) {
-            var commandString = "";
-            if (command != null) {
-                commandString = command.Command;
-            }
-            Logging.Log.InfoFormat("Command {0} on TsmServer {1}", commandString, serverId);
-
-            var result = new ApiResult();
+            //var commandString = "";
+            //if (command != null) {
+            //    commandString = command.Command;
+            //}
+            //Logging.Log.InfoFormat("Command {0} on TsmServer {1}", commandString, serverId);
+            ApiResult result = null;
             using (var repo = new Repository(serverId)) {
-                var errorString = repo.ExecuteCommandOnCurrentTsmServer(command);
-                if (!string.IsNullOrWhiteSpace(errorString)) {
-                    var status = new ResultStatus { Code = ResultStatusCodes.Error, Message = errorString };
-                    result.ResultStatus = status;
-                }
+                result = new ApiResult {
+                    Data = new {
+                        ExecutionCommand = repo.ExecuteCommandOnCurrentTsmServer(command)
+                    }
+                };
             }
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }

@@ -63,23 +63,26 @@ namespace uOperate.TSMServer.Api.Data {
             return DemoData.GetUpdatedTsmServers(servers.List);
         }
 
-        public string ExecuteCommandOnCurrentTsmServer(ExecutionCommand command) {
+        public ExecutionCommand ExecuteCommandOnCurrentTsmServer(ExecutionCommand command) {
             return ExecuteCommandOnTsmServer(currentServer.Id, command);
         }
 
-        private string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand executeCmd) {
-            var result = string.Empty;
+        private ExecutionCommand ExecuteCommandOnTsmServer(string serverId, ExecutionCommand executeCmd) {
+            var result = "";
             try {
                 // tsmController.Execute(executeCmd.Command);
                 // if Error, than the error message is the result
                 // TODO: tel. 12.02.13 > get warnings, infos, and errors back always!
                 // Result for the User. Display it on the client
+                result = "well done!" + DateTime.Now;
             } catch (DsmadmException dsmEx) {
                 var formated = dsmEx.FormatedString();
                 logger.Error(string.Format("Error in execution command:{0}\n", formated), dsmEx);
                 result = formated;
             }
-            return result;
+            
+            executeCmd.Result = result;
+            return executeCmd;
         }
         #endregion
 
