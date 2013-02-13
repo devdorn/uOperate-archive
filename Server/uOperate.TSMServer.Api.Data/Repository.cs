@@ -70,7 +70,7 @@ namespace uOperate.TSMServer.Api.Data {
         private string ExecuteCommandOnTsmServer(string serverId, ExecutionCommand executeCmd) {
             var result = string.Empty;
             try {
-                tsmController.Execute(executeCmd.Command);
+                // tsmController.Execute(executeCmd.Command);
                 // if Error, than the error message is the result
                 // TODO: tel. 12.02.13 > get warnings, infos, and errors back always!
                 // Result for the User. Display it on the client
@@ -292,5 +292,7 @@ namespace uOperate.TSMServer.Api.Data {
                 tsmController.Dispose();
             }
         }
+
+        
     }
 }

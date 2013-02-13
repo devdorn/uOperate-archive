@@ -45,6 +45,8 @@ namespace uOperate.TSMServer.Api.Data {
             foreach (var item in items) {
                 counter++;
 
+                //var contextKeys = (item as BaseOperationItem).ItemKeys;
+
                 var contextKeys = (item as BaseOperationItem).GetContextKeysForOperationItem(true);
 
                 whereClause.Append("(");
@@ -222,8 +224,13 @@ namespace uOperate.TSMServer.Api.Data {
                     }
 
                     contextKey.Value = pi.GetValue(obj) as string;
+                    if (string.IsNullOrWhiteSpace(contextKey.Value)) {
+                        // fallback, if we are comming from "GetUpdatedItems", where w only have BaseOperationItem
+                        if (obj.ItemKeys.ContainsKey(contextKey.Key)) {
+                            contextKey.Value = obj.ItemKeys[contextKey.Key];    
+                        }
+                    }
                     contextKey.PropertyType = pi.PropertyType;
-
                     result.Add(contextKey);
                 }
             }
