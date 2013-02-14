@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface ConnectedComputer : OperationItem
+@interface ConnectedComputer : BaseOperationItem
 
 @property (nonatomic, copy) NSString *archiveDeleteAllowed;
 @property (nonatomic, strong) NSDecimalNumber *bytesReceivedLastSession;

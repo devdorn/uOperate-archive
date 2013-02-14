@@ -8,9 +8,9 @@
 
 #import <Foundation/Foundation.h>
 
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface Association : OperationItem
+@interface Association : BaseOperationItem
 
 @property (nonatomic, copy) NSString *domainName;
 @property (nonatomic, strong) NSDate *lastUpdate;

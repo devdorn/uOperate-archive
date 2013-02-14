@@ -6,10 +6,10 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationItemDetail."
 
-@implementation OperationItem
+@implementation BaseOperationItem
 
 + (NSArray *)entitySortColumnTitles {
     [NSException raise:@"Unimplemented"
@@ -31,13 +31,13 @@
     return OperationItemTypeUnknown;
 }
 
-- (NSArray *)labelValueListFromObject {
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSNumber *)version {
     [NSException raise:@"Unimplemented"
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
 
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSNumber *)version {
+- (NSArray *)labelValueListFromObject {
     [NSException raise:@"Unimplemented"
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
@@ -49,16 +49,24 @@
     return OperationItemTypeUnknown;
 }
 
+- (NSString *)additionalParameterValuesForAction:(OperationItemAction *)operationItemAction {
+    return nil;
+}
+
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    return nil;
+}
+
 #pragma mark -
 
 - (BOOL)isEqual:(id)object {
-    if (![object isKindOfClass:[OperationItem class]]) {
+    if (![object isKindOfClass:[BaseOperationItem class]]) {
         return NO;
     }
     
-    OperationItem *operationItem = object;
+    BaseOperationItem *operationItem = object;
     
-    BOOL result = [self.name isEqualToString:operationItem.name];
+    BOOL result = [self.itemKeys isEqualToDictionary:operationItem.itemKeys];
     return result;
 }
 

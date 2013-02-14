@@ -65,6 +65,10 @@
 
 #pragma mark - TableView
 
+- (NSInteger)maximumSelectionCount {
+    return [self.sourceItems count];
+}
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     
     UITableViewCell *messageCell = [self handleMessageCell];
@@ -110,22 +114,4 @@
     
     return cell;
 }
-
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
-        return;
-    }
-
-    Path *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
-    
-    [self selectTableViewCellForCurrentItem:selectedItem
-                    forMaxiumSelectionCount:[self.sourceItems count]
-                                atIndexPath:indexPath];
-    // Update status bar
-    [self updateStatusBarItemStatistic];
-    
-    self.currentActions = [self operationItemActionsForSelectedOperationItems];
-    [self enableActionButton:([self.currentActions count] > 0)];
-}
-
 @end

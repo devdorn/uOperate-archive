@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface CollocationGroup : OperationItem
+@interface CollocationGroup : BaseOperationItem
 
 @property (nonatomic, copy) NSString *collocationGroupName;
 @property (nonatomic, copy) NSString *collocationGroupDescription;

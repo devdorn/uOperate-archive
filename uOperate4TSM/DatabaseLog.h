@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface DatabaseLog : OperationItem
+@interface DatabaseLog : BaseOperationItem
 
 @property (nonatomic) NSInteger assignedCapacity;
 @property (nonatomic) NSInteger availableSpace;

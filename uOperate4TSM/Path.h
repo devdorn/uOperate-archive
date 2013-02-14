@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface Path : OperationItem
+@interface Path : BaseOperationItem
 
 @property (nonatomic, copy) NSString *destinationName;
 @property (nonatomic, copy) NSString *destionationType;

@@ -6,7 +6,7 @@
 		<key>Identifier</key>
 		<integer>10201</integer>
 		<key>Name</key>
-		<string>SET DRIVE ONLINE</string>
+		<string>UPDATE DRIVE</string>
 		<key>Title</key>
 		<string>set %d drive(s) online</string>
 	</dict>
@@ -14,7 +14,7 @@
 		<key>Identifier</key>
 		<integer>10202</integer>
 		<key>Name</key>
-		<string>SET DRIVE OFFLINE</string>
+		<string>UPDATE DRIVE</string>
 		<key>Title</key>
 		<string>set %d drive(s) offline</string>
 	</dict>

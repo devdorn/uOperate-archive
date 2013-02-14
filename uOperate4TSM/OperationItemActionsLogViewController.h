@@ -9,15 +9,15 @@
 #import <Foundation/Foundation.h>
 #import "BaseUITableViewController.h"
 #import "OperationItemActionsLogCell.h"
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
 @interface OperationItemActionsLogViewController : BaseUITableViewController <OperationItemActionsLogCellDelegate> 
 
 @property (nonatomic, strong) TsmServer *currentServer;
-@property (nonatomic, strong) OperationItem *currentOperationItem;
+@property (nonatomic, strong) BaseOperationItem *currentOperationItem;
 @property (nonatomic) OperationItemType currentOperationItemType;
 
-- (id)initWithServer:(TsmServer *)server andOperationItem:(OperationItem *)operationItem andFrame:(CGRect)frame;
+- (id)initWithServer:(TsmServer *)server andOperationItem:(BaseOperationItem *)operationItem andFrame:(CGRect)frame;
 - (id)initWithServer:(TsmServer *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame;
 
 @end

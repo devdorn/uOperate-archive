@@ -6,7 +6,7 @@
 		<key>Identifier</key>
 		<integer>10301</integer>
 		<key>Name</key>
-		<string>SET DATAMOVER ONLINE</string>
+		<string>UPDATE DATAMOVER</string>
 		<key>Title</key>
 		<string>set %d datamover(s) online</string>
 	</dict>
@@ -14,7 +14,7 @@
 		<key>Identifier</key>
 		<integer>10302</integer>
 		<key>Name</key>
-		<string>SET DATAMOVER OFFLINE</string>
+		<string>UPDATE DATAMOVER</string>
 		<key>Title</key>
 		<string>set %d datamover(s) offline</string>
 	</dict>

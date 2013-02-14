@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface ManagementClass : OperationItem
+@interface ManagementClass : BaseOperationItem
 
 @property (nonatomic) NSInteger autoMigrateOnNonUse;
 @property (nonatomic, copy) NSString *className;

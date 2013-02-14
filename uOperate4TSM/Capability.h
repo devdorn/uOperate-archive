@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
 typedef enum {
     CapabilityPartAction = 0,

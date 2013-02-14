@@ -8,7 +8,7 @@
 
 #import "OperationItemAction.h"
 #import "OperationItemActionParameterGroup.h"
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 #import "Capability.h"
 
 @implementation OperationItemAction
@@ -81,29 +81,7 @@
 
 - (NSString *)executionCommand {
     return [self.executionCommands objectAtIndex:0];
-//   keep it, since we are sure, that there is not need for that anymore
-//    NSMutableArray *parameterCommandsArray = [[NSMutableArray alloc] init];
-//    for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
-//        for (OperationItemActionParameter *parameter in group.visibleParameters) {
-//            NSString *command = parameter.executionCommand;
-//            if (command) {
-//                [parameterCommandsArray addObject:command];                
-//            }
-//        }
-//    }
-//    
-//    NSMutableArray *operationItemTitles = [[NSMutableArray alloc] init];
-//    for (OperationItem *operationItem in self.operationItems) {
-//        [operationItemTitles addObject:operationItem.contextString];
-//    }
-//    
-//    if (self.isUpdateAction && parameterCommandsArray.count == 0) {
-//        return @"";
-//    }
-//    
-//    return [NSString stringWithFormat:@"%@ %@ %@", self.name, [operationItemTitles componentsJoinedByString:@" "], [parameterCommandsArray componentsJoinedByString:@" "]];
 }
-
 
 - (NSArray *)executionCommands {
     NSMutableArray *parameterCommandsArray = [[NSMutableArray alloc] init];
@@ -123,9 +101,25 @@
         return result;
     }
 
-    for (OperationItem *operationItem in self.operationItems) {
-        NSString *command = [NSString stringWithFormat:@"%@ %@ %@", self.name,
-         operationItem.contextString, [parameterCommandsArray componentsJoinedByString:@" "]];
+    for (BaseOperationItem *operationItem in self.operationItems) {
+        NSString *parameterValuesString;
+        if (parameterCommandsArray.count == 0) {
+            // ask operationItem for Command additions
+            parameterValuesString = [operationItem additionalParameterValuesForAction:self];
+            if (!parameterValuesString) {
+                parameterValuesString = @"";
+            }
+        } else {
+            parameterValuesString = [parameterCommandsArray componentsJoinedByString:@" "];
+        }
+
+        // ask operationItem for Command context
+        NSString *contextString = [operationItem contextStringForAction:self];
+        if (!contextString) {
+            contextString = @"";
+        }
+        
+        NSString *command = [NSString stringWithFormat:@"%@ %@ %@", self.name, contextString, parameterValuesString];
         [result addObject:[command stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]]];
     }
 

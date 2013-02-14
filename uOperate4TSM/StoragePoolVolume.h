@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface StoragePoolVolume : OperationItem
+@interface StoragePoolVolume : BaseOperationItem
 
 @property (nonatomic, copy) NSString *access;
 @property (nonatomic, strong) NSDate *beginReclaimPeriod;

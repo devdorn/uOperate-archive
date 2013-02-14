@@ -232,22 +232,4 @@
     return cell;
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
-        return;
-    }
-
-    Library *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
-    
-    [self selectTableViewCellForCurrentItem:selectedItem
-                    forMaxiumSelectionCount:1
-                                atIndexPath:indexPath];
-    
-    // Update status bar
-    [self updateStatusBarItemStatistic];
-
-    self.currentActions = [self operationItemActionsForSelectedOperationItems];
-    [self enableActionButton:([self.currentActions count] > 0)];
-}
-
 @end

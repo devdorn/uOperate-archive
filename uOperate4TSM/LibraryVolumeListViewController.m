@@ -23,7 +23,7 @@
 
 @implementation LibraryVolumeListViewController
 
-- (id)initWithOperationItem:(OperationItem *)operationItem {
+- (id)initWithOperationItem:(BaseOperationItem *)operationItem {
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
          self.sourceItemClass = [LibraryVolume class];

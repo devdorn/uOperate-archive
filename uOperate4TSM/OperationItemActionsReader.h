@@ -7,7 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
 @class OperationItemAction;
 @class OperationItemActionParameter;

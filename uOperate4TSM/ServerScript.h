@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface ServerScript : OperationItem
+@interface ServerScript : BaseOperationItem
 
 @property (nonatomic, copy) NSString *command;
 @property (nonatomic, strong) NSDate *lastUpdate;

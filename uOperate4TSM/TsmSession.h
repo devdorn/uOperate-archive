@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface TsmSession : OperationItem
+@interface TsmSession : BaseOperationItem
 
 @property (nonatomic, strong) NSDecimalNumber *bytesReceived;
 @property (nonatomic, strong) NSDecimalNumber *bytesSent;

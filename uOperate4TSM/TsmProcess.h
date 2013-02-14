@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface TsmProcess : OperationItem
+@interface TsmProcess : BaseOperationItem
 
 @property (nonatomic, strong) NSDecimalNumber *bytesProcessed;
 @property (nonatomic, copy) NSString *tsmProcessDescription;

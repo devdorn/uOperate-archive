@@ -6,7 +6,7 @@
 		<key>Identifier</key>
 		<integer>10401</integer>
 		<key>Name</key>
-		<string>SET PATH ONLINE</string>
+		<string>UPDATE PATH</string>
 		<key>Title</key>
 		<string>set %d path(s) online</string>
 	</dict>
@@ -14,7 +14,7 @@
 		<key>Identifier</key>
 		<integer>10402</integer>
 		<key>Name</key>
-		<string>SET PATH OFFLINE</string>
+		<string>UPDATE PATH</string>
 		<key>Title</key>
 		<string>set %d path(s) offline</string>
 	</dict>

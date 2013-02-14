@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "ChallengeHandler.h"
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 #import "RequestFilter.h"
 
 @class TsmServer;
@@ -50,7 +50,7 @@
 
 // Processes
 - (void)loadCurrentProcessesForServer:(TsmServer *)server
-                     andOperationItem:(OperationItem *)operationItem
+                     andOperationItem:(BaseOperationItem *)operationItem
                 withRequestIdentifier:(id)requestIdentifier
                              andBlock:(void (^)(id data, NSError *error))block;
 - (void)loadCurrentProcessesForServer:(TsmServer *)server

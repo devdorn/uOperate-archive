@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface Drive : OperationItem
+@interface Drive : BaseOperationItem
 
 @property (nonatomic, copy) NSString *acsDriveId;
 @property (nonatomic, copy) NSString *allocatedTo;

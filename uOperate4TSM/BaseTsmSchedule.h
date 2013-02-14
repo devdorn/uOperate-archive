@@ -8,9 +8,9 @@
 
 #import <Foundation/Foundation.h>
 
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface BaseTsmSchedule : OperationItem
+@interface BaseTsmSchedule : BaseOperationItem
 
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;

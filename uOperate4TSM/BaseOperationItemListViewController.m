@@ -166,7 +166,7 @@
     [[SettingsStoreUserDefaults sharedStore] synchronize];
 }
 
-- (void)setParentOperationItem:(OperationItem *)parentOperationItem {
+- (void)setParentOperationItem:(BaseOperationItem *)parentOperationItem {
     if (parentOperationItem) {
         self.title = [self.title stringByAppendingFormat:@" (%@)", parentOperationItem.title];
     }
@@ -342,7 +342,7 @@
         
         if (!error) {
             // find items in current source
-            for (OperationItem *newItem in data) {
+            for (BaseOperationItem *newItem in data) {
                 NSUInteger idx = [self.sourceItems indexOfObject:newItem];
                 if (idx != NSNotFound) {
                     // replace them
@@ -545,7 +545,7 @@
 
 - (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
     // get the item for the index path
-    OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
+    BaseOperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
     
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(400, 500)
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
@@ -559,7 +559,7 @@
 }
 
 - (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-    OperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
+    BaseOperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
     
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
@@ -574,7 +574,7 @@
 }
 
 - (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
-    OperationItem *detail = [self operationItemForIndex:0];
+    BaseOperationItem *detail = [self operationItemForIndex:0];
     
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
@@ -774,7 +774,7 @@
                 [results addObject:data];
                 if (commandExecutionsCounter == commandExecutions) {
                     // we'r done
-                    // Reload all data! -> dpn't know if this could make sence....
+                    // Reload all data! -> don't know if this make sence at some time....
                     //[self refreshData];
 
                     // reload only selected items!
@@ -812,11 +812,11 @@
 }
 
 
-- (OperationItem *)operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
+- (BaseOperationItem *)operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
     return [self operationItemForIndex:[indexPath row]];
 }
 
-- (OperationItem *)operationItemForIndex:(NSUInteger)index {
+- (BaseOperationItem *)operationItemForIndex:(NSUInteger)index {
     return ([self sourceItems]) ? [[self sourceItems] objectAtIndex:index] : nil;    
 }
 
@@ -1081,9 +1081,6 @@
     // This means, that the current parameter value maybe only temporary, so always check
     // hasValidParameterValue if you want to work with parameter values!
     
-    [NSException raise:@"Unimplemented"
-                format:ERROR_STRING, NSStringFromSelector(_cmd)];
-    
     return YES;
 }
 
@@ -1187,6 +1184,25 @@
 }
 
 #pragma mark - TableViewDelegate
+
+- (NSInteger)maximumSelectionCount {
+    return 1;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
+        return;
+    }
+    
+    [self selectTableViewCellForCurrentItem:[[self sourceItems] objectAtIndex:indexPath.row]
+                    forMaxiumSelectionCount:self.maximumSelectionCount
+                                atIndexPath:indexPath];
+    // Update status bar
+    [self updateStatusBarItemStatistic];
+    
+    self.currentActions = [self operationItemActionsForSelectedOperationItems];
+    [self enableActionButton:([self.currentActions count] > 0)];
+}
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     NSInteger count = self.sourceItems.count;
