@@ -153,28 +153,13 @@ namespace uOperate.TSMServer.Api.Data {
             };
         }
 
-        public IEnumerable<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId, 
-            string volumeName, string status, string owner) {
+        public RepositoryResult<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId, DataFilter filter) {
             var data = DemoData.GetLibraryVolumesForLibrary(serverId, libraryId);
-
-            if (!string.IsNullOrWhiteSpace(volumeName)) {
-                data = data.Where(lv => lv.VolumeName.Contains(volumeName));
-            }
-
-            if (!string.IsNullOrWhiteSpace(status)) {
-                data = data.Where(lv => lv.Status.Equals(status, StringComparison.CurrentCultureIgnoreCase));
-            }
-
-            if (!string.IsNullOrWhiteSpace(owner)) {
-                data = data.Where(lv => lv.Owner.Equals(owner, StringComparison.CurrentCultureIgnoreCase));
-            }
-
-            return data;
-        }
-
-        public LibraryVolume GetLibraryVolumeById(string serverId, string libraryId, string id) {
-            return DemoData.GetLibraryVolumesForLibrary(serverId, libraryId)
-                    .FirstOrDefault(lv => lv.Name.Equals(id, StringComparison.CurrentCultureIgnoreCase));
+            var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
+            return new RepositoryResult<LibraryVolume> {
+                Data = DataFilter.PageData(filtered, filter),
+                MaxRecordCount = data.Count()
+            };
         }
 
         #endregion
@@ -295,7 +280,6 @@ namespace uOperate.TSMServer.Api.Data {
                 tsmController.Dispose();
             }
         }
-
         
     }
 }
