@@ -23,11 +23,11 @@
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 
-- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
-    return YES;
-}
-
 #pragma mark - TableView
+
+- (NSInteger)maximumSelectionCount {
+    return [self.sourceItems count];
+}
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     
@@ -81,23 +81,6 @@
     }
     
     return cell;
-}
-
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
-        return;
-    }
-    
-    Drive *selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
-    
-    [self selectTableViewCellForCurrentItem:selectedItem 
-                    forMaxiumSelectionCount:[self.sourceItems count] 
-                                atIndexPath:indexPath];    
-    // Update status bar
-    [self updateStatusBarItemStatistic];
-
-    self.currentActions = [self operationItemActionsForSelectedOperationItems];
-    [self enableActionButton:([self.currentActions count] > 0)];
 }
 
 @end

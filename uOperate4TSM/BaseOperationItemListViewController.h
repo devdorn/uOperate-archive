@@ -94,6 +94,7 @@
 - (void)presentPopoverControllerWithViewController:(UIViewController *)viewController sender:(id)sender;
 - (NSError *)errorForWrongDataSourceKey:(NSString *)dataSourceKey;
 
+- (NSInteger)maximumSelectionCount;
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectTableViewCellForCurrentItem:(id)currentItem forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath;

@@ -774,7 +774,7 @@
                 [results addObject:data];
                 if (commandExecutionsCounter == commandExecutions) {
                     // we'r done
-                    // Reload all data! -> dpn't know if this could make sence....
+                    // Reload all data! -> don't know if this make sence at some time....
                     //[self refreshData];
 
                     // reload only selected items!
@@ -1081,9 +1081,6 @@
     // This means, that the current parameter value maybe only temporary, so always check
     // hasValidParameterValue if you want to work with parameter values!
     
-    [NSException raise:@"Unimplemented"
-                format:ERROR_STRING, NSStringFromSelector(_cmd)];
-    
     return YES;
 }
 
@@ -1187,6 +1184,25 @@
 }
 
 #pragma mark - TableViewDelegate
+
+- (NSInteger)maximumSelectionCount {
+    return 1;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
+        return;
+    }
+    
+    [self selectTableViewCellForCurrentItem:[[self sourceItems] objectAtIndex:indexPath.row]
+                    forMaxiumSelectionCount:self.maximumSelectionCount
+                                atIndexPath:indexPath];
+    // Update status bar
+    [self updateStatusBarItemStatistic];
+    
+    self.currentActions = [self operationItemActionsForSelectedOperationItems];
+    [self enableActionButton:([self.currentActions count] > 0)];
+}
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     NSInteger count = self.sourceItems.count;

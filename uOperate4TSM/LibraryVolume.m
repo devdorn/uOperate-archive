@@ -20,7 +20,7 @@
     self.title = volumeName;
 }
 
-- (NSString *)contextString {
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
     return [NSString stringWithFormat:@"%@ %@",
             [Common stringWithSpacesQuoted:self.libraryName],
             [Common stringWithSpacesQuoted:self.volumeName]];

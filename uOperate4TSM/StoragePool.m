@@ -18,7 +18,10 @@
 - (void)setStoragePoolName:(NSString *)storagePoolName {
     _storagePoolName = storagePoolName;
     self.title = storagePoolName;
-    self.contextString = [Common stringWithSpacesQuoted:storagePoolName];
+}
+
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    return [Common stringWithSpacesQuoted:self.storagePoolName];
 }
 
 - (OperationItemType)operationItemType {

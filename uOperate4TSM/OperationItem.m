@@ -31,13 +31,13 @@
     return OperationItemTypeUnknown;
 }
 
-- (NSArray *)labelValueListFromObject {
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSNumber *)version {
     [NSException raise:@"Unimplemented"
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
 
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSNumber *)version {
+- (NSArray *)labelValueListFromObject {
     [NSException raise:@"Unimplemented"
                 format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
@@ -49,6 +49,10 @@
     return OperationItemTypeUnknown;
 }
 
+- (NSString *)additionalParameterValuesForAction:(OperationItemAction *)operationItemAction {
+    return nil;
+}
+
 #pragma mark -
 
 - (BOOL)isEqual:(id)object {
@@ -57,6 +61,8 @@
     }
     
     OperationItem *operationItem = object;
+    
+    // TODO: compair itemKeys for equality!
     
     BOOL result = [self.name isEqualToString:operationItem.name];
     return result;

@@ -17,10 +17,39 @@
     self.title = driveName;
 }
 
-- (NSString *)contextString {
-    return [NSString stringWithFormat:@"%@ %@",
-            [Common stringWithSpacesQuoted:self.libraryName],
-            [Common stringWithSpacesQuoted:self.driveName]];
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    // only if not dismount volume
+    if (operationItemAction.identifier != 10203) {
+        return [NSString stringWithFormat:@"%@ %@",
+                [Common stringWithSpacesQuoted:self.libraryName],
+                [Common stringWithSpacesQuoted:self.driveName]];
+    }
+    return nil;
+}
+
+- (NSString *)additionalParameterValuesForAction:(OperationItemAction *)operationItemAction {
+    NSString *result = nil;
+    
+    switch (operationItemAction.identifier) {
+        case 10201:{
+            //online
+            result = @"ONLine=Yes";
+            break;
+        }
+        case 10202:{
+            //offline
+            result = @"ONLine=No";
+            break;
+        }
+
+        case 10203:{
+            //dismount volume
+            result = self.volumeName;
+            break;
+        }
+    }
+    
+    return result;
 }
 
 - (OperationItemType)operationItemType {
@@ -100,13 +129,23 @@
 #pragma mark - Actions
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
-//    XLog();  
-    
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeDrive 
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeDrive
                                                                                      andOperationItems:operationItems];
 
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
-
+    
+    BOOL hasVolume = YES;
+    for (OperationItem *item in operationItems) {
+        hasVolume &= (((Drive*)item).volumeName.length);
+    }
+    
+    if (!hasVolume) {
+        // check item dependent actions
+        OperationItemAction *dismountVol = [OperationItemActionsReader operationItemActionForName:@"DISMOUNT VOLUME"
+                                                                                          inArray:result];
+        dismountVol.hidden = YES;
+    }
+    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
     return result;

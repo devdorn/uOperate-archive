@@ -16,7 +16,29 @@
 - (void)setMoverName:(NSString *)moverName {
     _moverName = moverName;
     self.title = moverName;
-    self.contextString = [Common stringWithSpacesQuoted:moverName];
+}
+
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    return [Common stringWithSpacesQuoted:self.moverName];
+}
+
+- (NSString *)additionalParameterValuesForAction:(OperationItemAction *)operationItemAction {
+    NSString *result = nil;
+    
+    switch (operationItemAction.identifier) {
+        case 10301:{
+            //online
+            result = @"ONLine=Yes";
+            break;
+        }
+        case 10302:{
+            //offline
+            result = @"ONLine=No";
+            break;
+        }
+    }
+    
+    return result;
 }
 
 - (OperationItemType)operationItemType {

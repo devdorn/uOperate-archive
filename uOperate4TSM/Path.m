@@ -13,7 +13,11 @@
 
 @implementation Path
 
--(NSString *)contextString {
+- (NSString *)title {
+    return [NSString stringWithFormat:@"%@ %@", self.sourceName, self.destinationName];
+}
+
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
     return [NSString stringWithFormat:@"%@ %@ SRCType=%@ DESTType=%@",
             [Common stringWithSpacesQuoted:self.sourceName],
             [Common stringWithSpacesQuoted:self.destinationName],
@@ -21,10 +25,25 @@
             self.destionationType];
 }
 
--(NSString *)title {
-    return [NSString stringWithFormat:@"%@ %@", self.sourceName, self.destinationName];
-}
 
+- (NSString *)additionalParameterValuesForAction:(OperationItemAction *)operationItemAction {
+    NSString *result = nil;
+    
+    switch (operationItemAction.identifier) {
+        case 10401:{
+            //online
+            result = @"ONLine=Yes";
+            break;
+        }
+        case 10402:{
+            //offline
+            result = @"ONLine=No";
+            break;
+        }
+    }
+    
+    return result;
+}
 
 - (OperationItemType)operationItemType {
     return [Path operationItemTypeForClass];

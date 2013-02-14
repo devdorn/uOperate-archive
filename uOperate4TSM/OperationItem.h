@@ -10,6 +10,8 @@
 #import "BaseUOperateModel.h"
 #import "TsmServer.h"
 #import "ListFilterProperty.h"
+#import "OperationItemAction.h"
+
 
 @interface OperationItem : BaseUOperateModel
 
@@ -19,8 +21,6 @@
 @property (nonatomic, getter = hasRunningProcesses) BOOL runningProcesses;
 @property (nonatomic, readonly) OperationItemType operationItemType;
 @property (nonatomic, copy) NSString *name;
-@property (nonatomic, copy) NSString *contextString;
-
 
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection;
 + (NSArray *)entitySortColumnTitles;
@@ -29,5 +29,7 @@
 + (OperationItemType)operationItemTypeForClass;
 
 - (NSArray *)labelValueListFromObject;
+- (NSString *)additionalParameterValuesForAction:(OperationItemAction *)operationItemAction;
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction;
 
 @end
