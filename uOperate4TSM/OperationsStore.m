@@ -323,7 +323,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     }
     
     CapabilityPostRequestWrapper *wrapper = [[CapabilityPostRequestWrapper alloc] init];
-    for (OperationItem *item in operationItems) {
+    for (BaseOperationItem *item in operationItems) {
         CapabilityPostRequest *req = [[CapabilityPostRequest alloc] initWithItemIdentifier:item.itemKeys andType:item.operationItemType];
         [wrapper.list addObject:req];
     }
@@ -341,7 +341,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 
 #pragma mark - Processes
 - (void)loadCurrentProcessesForServer:(TsmServer *)server
-                     andOperationItem:(OperationItem *)operationItem
+                     andOperationItem:(BaseOperationItem *)operationItem
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError * error))block {
     
@@ -473,7 +473,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
         
     OperationItemRefreshPostRequestWrapper *wrapper = [[OperationItemRefreshPostRequestWrapper alloc] init];
-    for (OperationItem *item in operationItems) {
+    for (BaseOperationItem *item in operationItems) {
         OperationItemRefreshPostRequest *req = [[OperationItemRefreshPostRequest alloc]
                                                 initWithName:item.name itemIdentifierKeys:item.itemKeys andType:item.operationItemType];;
         [wrapper.operationItems addObject:req];
@@ -1018,8 +1018,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                     return NO;
                 }
                 
-                if ([evaluatedObject isKindOfClass:[OperationItem class]]) {
-                    ((OperationItem*)evaluatedObject).server = server;
+                if ([evaluatedObject isKindOfClass:[BaseOperationItem class]]) {
+                    ((BaseOperationItem *)evaluatedObject).server = server;
                     return YES;
                 }
                 
@@ -1188,6 +1188,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         libVol.library = library;
         libVol.name = libVol.title;
+        libVol.itemKeys = @{ @"Name" : libVol.name };
         
         [result addObject:libVol];
     }
@@ -1226,6 +1227,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         drive.server = server;
         drive.name = drive.title;
+        drive.itemKeys = @{ @"Name" : drive.name };
         drive.runningProcesses = (i % 4);
         
         [result addObject:drive];
@@ -1278,6 +1280,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 
         library.server = server;
         library.name = library.title;
+        library.itemKeys = @{ @"Name" : library.name };
         library.runningProcesses = (i % 4);
         
         [result addObject:library];
@@ -1375,7 +1378,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     return result;
 }
 
-- (NSMutableArray *)dummyProcessEntriesWithOperationItem:(OperationItem *)operationItem {
+- (NSMutableArray *)dummyProcessEntriesWithOperationItem:(BaseOperationItem *)operationItem {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     
     for (int i = 0; i < 5; i++) {
@@ -1419,6 +1422,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         datamover.server = server;
         datamover.name = datamover.title;
+        datamover.itemKeys = @{ @"Name" : datamover.name };
         
         [result addObject:datamover];
     }
@@ -1464,6 +1468,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 
         path.server = server;
         path.name = path.title;
+        path.itemKeys = @{ @"Name" : path.name };
         
         [result addObject:path];
     }
@@ -1785,6 +1790,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         storagePool.server = server;
         storagePool.name = storagePool.title;
+        storagePool.itemKeys = @{ @"Name" : storagePool.name };
         storagePool.runningProcesses = (i % 4);
         
         [result addObject:storagePool];

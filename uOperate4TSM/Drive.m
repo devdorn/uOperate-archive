@@ -135,7 +135,7 @@
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
     BOOL hasVolume = YES;
-    for (OperationItem *item in operationItems) {
+    for (BaseOperationItem *item in operationItems) {
         hasVolume &= (((Drive*)item).volumeName.length);
     }
     

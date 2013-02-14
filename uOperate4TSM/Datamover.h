@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface Datamover : OperationItem
+@interface Datamover : BaseOperationItem
 
 @property (nonatomic, copy) NSString *dataFormat;
 @property (nonatomic, copy) NSString *hLAddress;

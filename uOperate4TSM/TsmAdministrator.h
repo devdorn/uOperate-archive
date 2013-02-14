@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface TsmAdministrator : OperationItem
+@interface TsmAdministrator : BaseOperationItem
 
 @property (nonatomic, copy) NSString *administratorName;
 @property (nonatomic, copy) NSString *analystPrivilege;

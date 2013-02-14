@@ -11,7 +11,7 @@
 #import "OperationItemActionParameterValue.h"
 
 #import "SettingsStoreUserDefaults.h"
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 #import "OperationItemAction.h"
 #import "OperationItemActionParameterComplexValue.h"
 
@@ -144,7 +144,7 @@
         OperationItemAction *action = paramGroup.operationItemAction;
         
         // set the the parameter key
-        OperationItem *operationItem;
+        BaseOperationItem *operationItem;
         
         // if single select, we remember the choices for this item
         if (action.operationItems.count == 1) {
@@ -160,7 +160,7 @@
 
 #pragma mark -
 - (NSString *)generateKeyForCurrentParameterWithAction:(OperationItemAction *)action 
-                                      andOperationItem:(OperationItem *)operationItem {
+                                      andOperationItem:(BaseOperationItem *)operationItem {
     NSString *result = @"";
     
     // if single select, we remember the choices for this item
@@ -307,7 +307,7 @@
     }
     
     OperationItemActionParameterComplexValue *result = [[OperationItemActionParameterComplexValue alloc] init];
-    OperationItem *currentOperationItem = [self.operationItems objectAtIndex:0];
+    BaseOperationItem *currentOperationItem = [self.operationItems objectAtIndex:0];
     
     NSString *currentValue;
     

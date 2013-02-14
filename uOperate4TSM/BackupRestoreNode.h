@@ -8,9 +8,9 @@
 
 #import <Foundation/Foundation.h>
 
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface BackupRestoreNode : OperationItem
+@interface BackupRestoreNode : BaseOperationItem
 
 @property (nonatomic, strong) NSDate *backupDate;
 @property (nonatomic, copy) NSString *className;

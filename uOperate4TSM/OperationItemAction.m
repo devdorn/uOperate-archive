@@ -8,7 +8,7 @@
 
 #import "OperationItemAction.h"
 #import "OperationItemActionParameterGroup.h"
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 #import "Capability.h"
 
 @implementation OperationItemAction
@@ -101,7 +101,7 @@
         return result;
     }
 
-    for (OperationItem *operationItem in self.operationItems) {
+    for (BaseOperationItem *operationItem in self.operationItems) {
         NSString *parameterValuesString;
         if (parameterCommandsArray.count == 0) {
             // ask operationItem for Command additions

@@ -7,7 +7,7 @@
 //
 
 #import "OperationItemActionParametersViewController.h"
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 #import "OperationItemAction.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
@@ -184,7 +184,7 @@
     NSString *sectionTitle = [[[[self operationItemAction] visibleParameterGroups] objectAtIndex:section] title];
     if (section == 0) {
         NSMutableArray *multibleTitels = [[NSMutableArray alloc] init];
-        for (OperationItem *opItem in self.operationItemAction.operationItems) {
+        for (BaseOperationItem *opItem in self.operationItemAction.operationItems) {
             [multibleTitels addObject:opItem.title];
         }
         

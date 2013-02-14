@@ -13,7 +13,7 @@
 @class SoftwareVersionRange;
 @class OperationItemActionParameterComplexValue;
 @class OperationItemAction;
-@class OperationItem;
+@class BaseOperationItem;
 
 #define kStaticListParameter @"StaticListParameter"
 #define kDynamicListParameter @"DynamicListParameter"
@@ -64,7 +64,7 @@
 - (BOOL)isManualParameterType;
 
 - (NSString *)generateKeyForCurrentParameterWithAction:(OperationItemAction *)action 
-                                      andOperationItem:(OperationItem *)operationItem;
+                                      andOperationItem:(BaseOperationItem *)operationItem;
 
 - (OperationItemActionParameterValue *)operationItemActionParameterValidValueAtIndex:(NSUInteger)index;
 - (OperationItemActionParameterValue *)operationItemActionParameterDefaultValue;

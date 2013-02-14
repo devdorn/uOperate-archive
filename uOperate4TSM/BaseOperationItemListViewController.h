@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "BaseViewController.h"
 #import "OperationItemActionParametersViewController.h"
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 #import "OperationItemCell.h"
 #import "SortView.h"
 #import "ListFilterListViewController.h"
@@ -44,7 +44,7 @@
 @property (nonatomic, strong) NSArray *filterItems;
 @property (nonatomic, getter = hasNoResults) BOOL noResults;
 @property (nonatomic, getter = isLoading) BOOL loading;
-@property (nonatomic, strong) OperationItem *parentOperationItem;
+@property (nonatomic, strong) BaseOperationItem *parentOperationItem;
 @property (nonatomic, strong) RequestFilter *requestFilter;
 @property (nonatomic) NSUInteger maxRecordCount;
 @property (nonatomic) NSUInteger currentPageIndex;

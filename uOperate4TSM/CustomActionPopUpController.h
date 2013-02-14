@@ -9,5 +9,5 @@
 #import <Foundation/Foundation.h>
 
 @protocol CustomActionPopUpController <NSObject>
-- (id)initWithOperationItem:(OperationItem *)operationItem;
+- (id)initWithOperationItem:(BaseOperationItem *)operationItem;
 @end

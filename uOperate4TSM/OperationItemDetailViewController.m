@@ -13,7 +13,7 @@
 
 @implementation OperationItemDetailViewController
 
-- (id)initWithDetailObject:(OperationItem *)detailObject andFrame:(CGRect)frame {
+- (id)initWithDetailObject:(BaseOperationItem *)detailObject andFrame:(CGRect)frame {
     self = [super init];
     if (self) {
         // iPhones need "done" Button

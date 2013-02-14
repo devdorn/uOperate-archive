@@ -13,7 +13,7 @@
 #import "OperationItemAction.h"
 
 
-@interface OperationItem : BaseUOperateModel
+@interface BaseOperationItem : BaseUOperateModel
 
 @property (nonatomic, weak) TsmServer *server;
 @property (nonatomic, strong) NSDictionary *itemKeys;

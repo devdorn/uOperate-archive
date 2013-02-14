@@ -6,10 +6,10 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationItemDetail."
 
-@implementation OperationItem
+@implementation BaseOperationItem
 
 + (NSArray *)entitySortColumnTitles {
     [NSException raise:@"Unimplemented"
@@ -53,18 +53,20 @@
     return nil;
 }
 
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    return nil;
+}
+
 #pragma mark -
 
 - (BOOL)isEqual:(id)object {
-    if (![object isKindOfClass:[OperationItem class]]) {
+    if (![object isKindOfClass:[BaseOperationItem class]]) {
         return NO;
     }
     
-    OperationItem *operationItem = object;
+    BaseOperationItem *operationItem = object;
     
-    // TODO: compair itemKeys for equality!
-    
-    BOOL result = [self.name isEqualToString:operationItem.name];
+    BOOL result = [self.itemKeys isEqualToDictionary:operationItem.itemKeys];
     return result;
 }
 

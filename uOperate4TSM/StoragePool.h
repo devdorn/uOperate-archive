@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface StoragePool : OperationItem
+@interface StoragePool : BaseOperationItem
 
 @property (nonatomic, copy) NSString *access;
 @property (nonatomic, copy) NSString *activeDataPools;

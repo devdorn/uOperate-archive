@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface PolicySet : OperationItem
+@interface PolicySet : BaseOperationItem
 
 @property (nonatomic, copy) NSString *defaultManagementClass;
 @property (nonatomic, copy) NSString *policySetDescription;

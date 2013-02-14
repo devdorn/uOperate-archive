@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface Library : OperationItem
+@interface Library : BaseOperationItem
 
 @property (nonatomic) NSInteger acsId;
 @property (nonatomic, copy) NSString *autolabel;

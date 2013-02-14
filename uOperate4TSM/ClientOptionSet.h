@@ -8,9 +8,9 @@
 
 #import <Foundation/Foundation.h>
 
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface ClientOptionSet : OperationItem
+@interface ClientOptionSet : BaseOperationItem
 
 @property (nonatomic, copy) NSString *force;
 @property (nonatomic, copy) NSString *obsolete;

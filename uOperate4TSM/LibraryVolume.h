@@ -7,14 +7,14 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
 #define kOwnerFilterName @"owner"
 #define kOwnerFilterTitle @"Owner"
 
 @class Library; 
 
-@interface LibraryVolume : OperationItem
+@interface LibraryVolume : BaseOperationItem
 
 @property (nonatomic) NSInteger cleaningsLeft;
 @property (nonatomic, copy) NSString *devType;

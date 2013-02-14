@@ -7,9 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "OperationItem.h"
+#import "BaseOperationItem.h"
 
-@interface ArCopyGroup : OperationItem
+@interface ArCopyGroup : BaseOperationItem
 
 @property (nonatomic, copy) NSString *className;
 
