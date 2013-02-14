@@ -58,6 +58,7 @@
 @property (nonatomic, copy) NSString *keyPrefixForSavedSortParameters;
 @property (nonatomic, copy) NSString *keyPrefixForSavedFilterParameters;
 @property (nonatomic, copy) NSString *filterSummary;
+@property (nonatomic) BOOL reloadCurrentRecordCount;
 
 - (id)initWithStyle:(UITableViewStyle)style;
 

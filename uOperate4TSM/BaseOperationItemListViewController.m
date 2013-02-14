@@ -37,7 +37,6 @@
     UILabel *_lastRefreshLabel;
     UIActionSheet *_actionSheet;
     BOOL _userRefresh;
-    BOOL _reloadCurrentRecordCount;
     BOOL _shouldClosePopoverOnInterfaceRotation;
     BOOL _isInit;
     BOOL _isLoadMore;
@@ -248,7 +247,7 @@
     RequestFilter *filter = [self.requestFilter copy];
     
     // make sure we load all data, if User hits refresh, sorts or filters  after paging
-    if (_reloadCurrentRecordCount) {
+    if (self.reloadCurrentRecordCount) {
         filter.pageIndex = 0;
         filter.pageSize = (self.requestFilter.pageIndex +1) * self.requestFilter.pageSize;
     }
@@ -288,12 +287,12 @@
     _userRefresh = [sender isEqual:self.refreshButton];
 
     if (_userRefresh) {
-        _reloadCurrentRecordCount = _userRefresh;
+        self.reloadCurrentRecordCount = _userRefresh;
     }
     
     [SVProgressHUD show];
     [self fetchOperationItemsWithBlock:^(id data) {
-        _reloadCurrentRecordCount = NO;
+        self.reloadCurrentRecordCount = NO;
         self.loading = NO;
         if (_isLoadMore) {
             // add"
@@ -805,7 +804,7 @@
     NSMutableArray *result = [[NSMutableArray alloc] init];
     for (ActionCommand *command in resultData) {
         [result addObject:[NSString stringWithFormat:@"%@\nResult:%@\n", command.commandString, command.resultString]];
-        //                    XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+        XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
     }
     UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Result" message:[result componentsJoinedByString:@"\n"] onOk:^{}];
     [alert show];
@@ -930,7 +929,7 @@
         
         // decide if we have to sort on the server!
         if (self.shouldReloadFilteredDataFromServer) {
-            _reloadCurrentRecordCount = YES;
+            self.reloadCurrentRecordCount = YES;
             [self refreshData];
         } else {
             // first save data
@@ -943,7 +942,7 @@
         }
     }
     
-    // TODO: set korrekt filter image for state "filtered"
+    // TODO: set correkt filter image for state "filtered"
     if (self.requestFilter.filter.count) {
         self.filterButton.title = @"Filtered!";
     } else {
@@ -1001,7 +1000,7 @@
 
         // decide if we have to sort on the server!
         if (self.shouldReloadFilteredDataFromServer) {
-            _reloadCurrentRecordCount = YES;
+            self.reloadCurrentRecordCount = YES;
             [self refreshData];
         } else {
             [[self sourceItems] sortUsingDescriptors:[self.sourceItemClass sortDescriptorsForKey:item.key sortDirection:sortDirection]];

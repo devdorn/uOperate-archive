@@ -21,6 +21,11 @@
 
 #define kEmptyResult @"EmptyResult"
 
+@interface LibraryVolumeListViewController () {
+    NSMutableArray *_unfilteredData;
+}
+@end
+
 @implementation LibraryVolumeListViewController
 
 - (id)initWithOperationItem:(BaseOperationItem *)operationItem {
@@ -47,8 +52,8 @@
 - (id)initWithLibrary:(Library *)library selectionMode:(LibraryVolumesSelectionMode)selectionMode andPreSelectedLibraryVolumes:(NSArray *)preselectedLibraryVolumeNames {
     self = [self initWithOperationItem:library];
     if (self) {
-
         self.selectionMode = selectionMode;
+        
         // we need to re-init navigation bar, bacause of selectionMode dependencys
         [self initNavigationBar];
 
@@ -174,24 +179,35 @@
     [SVProgressHUD dismiss];
     self.loading = NO;
     
-    NSDictionary *filterDict = (_allData) ? nil : [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterItems];
-
+    if (_allData) {
+        self.requestFilter.filter = nil;
+    }
+    
+    RequestFilter *filter = [self.requestFilter copy];
+    
+    // make sure we load all data, if User hits refresh, sorts or filters  after paging
+    if (self.reloadCurrentRecordCount) {
+        filter.pageIndex = 0;
+        filter.pageSize = (self.requestFilter.pageIndex +1) * self.requestFilter.pageSize;
+    }
+    
     // only load data, if the filter dictionary contains values or we explicit request all data
-    if (_allData || filterDict.count) {
+    if (_allData || self.requestFilter.filter.count) {
             self.loading = YES;
            [[OperationsStore sharedStore] loadLibraryVolumesForLibrary:self.currentLibrary
-                                                            withFilter:filterDict
+                                                     withRequestFilter:filter
                                                      requestIdentifier:self
-                                                              andBlock:^(id data, NSError *error) {
-            self.loading = NO;
+                                                              andBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
             if (!error) {
                 [self preselectItems:data  withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
 
                 if (block) {
-                     block(data);
+                    self.maxRecordCount = maxRecordCount;
+                    block(data);
                  }
              } else {
                  [SVProgressHUD dismiss];
+                 self.maxRecordCount = 0;
                  UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
                      if (block) {
                          block(nil);
@@ -209,19 +225,29 @@
 }
 
 - (void)updateStatusBarItemStatistic {
-    NSString *message;;
+    NSString *message;
     
-    if (self.selectionMode == LibraryVolumesSelectionModeNone) {
-        message = [NSString stringWithFormat:@"%d", self.sourceItems.count];
+    NSString *itemCountString;
+    
+    if (self.hasMoreDataOnServer) {
+        itemCountString = [NSString stringWithFormat:@"%d (%d)", self.sourceItems.count, self.maxRecordCount];
     } else {
-        message = [NSString stringWithFormat:@"%d/%d", self.sourceItems.count, self.selectedItems.count];
+        itemCountString = [NSString stringWithFormat:@"%d", self.sourceItems.count];
     }
-
-    if ([self filterSummary]) {
+    
+    if (self.selectionMode != LibraryVolumesSelectionModeNone) {
+        message = [NSString stringWithFormat:@"%@/%d", itemCountString, self.selectedItems.count];
+    } else {
+        message = itemCountString;
+    }
+    
+    if (self.filterSummary) {
         message = [message stringByAppendingFormat:@" Filter: %@", [self filterSummary]];
     }
+    
     [self setToolbarMessage:message];
 }
+
 
 #pragma mark - SortViewDelegate
 
@@ -251,9 +277,23 @@
         // save filter
         [self saveListFilterPropertiesAsUserDefault];
         // deselect all
-//        [self deselectAll:nil];
-        [self refreshData];
+        [self deselectAll:nil];
+        
+        // decide if we have to sort on the server!
+        if (self.shouldReloadFilteredDataFromServer) {
+            self.reloadCurrentRecordCount = YES;
+            [self refreshData];
+        } else {
+            // first save data
+            if (!_unfilteredData) {
+                _unfilteredData = [NSMutableArray arrayWithArray:self.sourceItems];
+            }
+            self.sourceItems =  [[Common filterArray:_unfilteredData usingRequestFilter:self.requestFilter] mutableCopy];
+            [[self tableView] reloadData];
+            [self updateStatusBarItemStatistic];
+        }
     }
+    
     [self dismissViewControllerAnimated:YES completion:NULL];
 }
 
@@ -386,14 +426,18 @@
         return cell;
     }
 
-    if (self.hasNoResults) {
-        BaseCell *cell = [BaseUITableViewController emptyCellforTableView:self.tableView];
-        
+    UITableViewCell *messageCell = [self handleMessageCell];
+    if (messageCell) {
         // no results and no filter. User has the option to tap for all data
-        if (![self filterSummary]) {
-            cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"LibraryVolumeListViewController.emptyResultCell.textLabel.text"];
+        if (!self.requestFilter.filter.count) {
+            messageCell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"LibraryVolumeListViewController.emptyResultCell.textLabel.text"];
         }
-        return cell;
+        return messageCell;
+    }
+    
+    UITableViewCell *loadMoreCell = [self handleLoadMoreCellWithIndexPath:indexPath];
+    if (loadMoreCell) {
+        return loadMoreCell;
     }
     
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
@@ -490,14 +534,17 @@
             return;
         }
         
+        if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
+            return;
+        }
+        
         NSInteger maxSelectedItems = [Common maxSelectedItemsForLibraryVolumesSelectionMode:self.selectionMode];
         if (maxSelectedItems == 0) {
             [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
             return;
         }
         
-        LibraryVolume *selectedLibraryVolume = [[self sourceItems] objectAtIndex:indexPath.row];
-        [self selectTableViewCellForCurrentItem:selectedLibraryVolume 
+        [self selectTableViewCellForCurrentItem:[[self sourceItems] objectAtIndex:indexPath.row] 
                         forMaxiumSelectionCount:maxSelectedItems 
                                     atIndexPath:indexPath];
         
