@@ -149,7 +149,7 @@ namespace uOperate.TSMServer.Api.Data {
             var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<Library> {
                 Data = DataFilter.PageData(filtered, filter),
-                MaxRecordCount = data.Count()
+                MaxRecordCount = filtered.Count()
             };
         }
 
@@ -158,7 +158,7 @@ namespace uOperate.TSMServer.Api.Data {
             var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<LibraryVolume> {
                 Data = DataFilter.PageData(filtered, filter),
-                MaxRecordCount = data.Count()
+                MaxRecordCount = filtered.Count()
             };
         }
 
@@ -170,7 +170,7 @@ namespace uOperate.TSMServer.Api.Data {
             var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<Drive> {
                 Data = DataFilter.PageData(filtered, filter),
-                MaxRecordCount = data.Count()
+                MaxRecordCount = filtered.Count()
             };
         }
 
@@ -178,46 +178,23 @@ namespace uOperate.TSMServer.Api.Data {
 
         #region STGPools
 
-        public string GetDummyStgPoolsForTsmServer(string serverId) {
-            var result = new StringBuilder();
-            var storagePool = new StoragePool();
-            result.Append("\n\n***LAMBDA ATTRIBUTE TEST***\n\n");
-            result.AppendFormat("StoragePoolName = '{0}\n'", storagePool.TsmFieldName(v => v.StoragePoolName));
-
-            PropertyInfo[] propertyInfos = typeof(StoragePool).GetProperties();
-            Array.Sort(propertyInfos,
-                    delegate(PropertyInfo propertyInfo1, PropertyInfo propertyInfo2) {
-                        return propertyInfo1.Name.CompareTo(propertyInfo2.Name);
-                    });
-
-            result.Append("\n\n***GENERIC ATTRIBUTE TEST***\n\n");
-            foreach (PropertyInfo propertyInfo in propertyInfos) {
-                var val = propertyInfo.TsmFieldName<TsmFieldContextAttribute>(true);
-                if (val != null) {
-                    result.AppendFormat("TsmFieldName = {0}\n", val);
-                }
-            }
-
-            return result.ToString();
-        }
-
         public RepositoryResult<StoragePool> GetStoragePools(DataFilter filter) {
             // get the rough data from tsmserver without filter
             var roughData = QueryHelper.QueryAllItems<StoragePool>(tsmController, currentServer.Version);
 
             // do the filtering
-            List<StoragePool> data = null;
+            List<StoragePool> filtered = null;
 
             if (filter != null) {
-                data = DataFilter.FilterData(roughData, filter).ToList();
+                filtered = DataFilter.FilterData(roughData, filter).ToList();
             } else {
-                data = roughData;
+                filtered = roughData;
             }
 
             // prepare the result
             var result = new RepositoryResult<StoragePool> {
-                Data = DataFilter.PageData(data, filter),
-                MaxRecordCount = data.Count()
+                Data = DataFilter.PageData(filtered, filter),
+                MaxRecordCount = filtered.Count()
             };
 
             return result;
@@ -232,18 +209,18 @@ namespace uOperate.TSMServer.Api.Data {
             var roughData = QueryHelper.QueryAllItems<T>(tsmController, currentServer.Version);
 
             // do the filtering
-            List<T> data = null;
+            List<T> filtered = null;
 
             if (filter != null) {
-                data = DataFilter.FilterData(roughData, filter).ToList();
+                filtered = DataFilter.FilterData(roughData, filter).ToList();
             } else {
-                data = roughData;
+                filtered = roughData;
             }
 
             // prepare the result
             var result = new RepositoryResult<T> {
-                Data = DataFilter.PageData(data, filter),
-                MaxRecordCount = data.Count()
+                Data = DataFilter.PageData(filtered, filter),
+                MaxRecordCount = filtered.Count()
             };
 
             return result;
