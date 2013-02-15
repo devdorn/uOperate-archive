@@ -164,7 +164,6 @@
 }
 
 - (void)showFilterDialog:(id)sender {
-
     // TODO: refactor! Dynamic Data should be loaded if filter is choosen (in the ListFilterController!)
     [SVProgressHUD show];
     [[OperationsStore sharedStore] loadServersWithRequestIdentifier:self andBlock:^(id data, NSError *error) {
@@ -227,7 +226,7 @@
                 return NO;
             }];
             
-            if (foundIdx < [sourceItems count]) {
+            if (foundIdx != NSNotFound) {
                 LibraryVolume *libraryVolume = [sourceItems objectAtIndex:foundIdx];
                 // check if count of selected item is ok
                 if (self.selectedItems.count < maxSelectedItems
@@ -254,9 +253,6 @@
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    // base class usually calls the HUD and sets status, but in this case, we want to do it.
-    [SVProgressHUD dismiss];
-    
     RequestFilter *filter = [self.requestFilter copy];
     
     // make sure we load all data, if User hits refresh, sorts or filters  after paging
@@ -266,30 +262,32 @@
     }
     
     [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
-                                             withOperationItemTyp:OperationItemTypeLibraryVolume
+                                          withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass]
                                              withRequestFilter:filter
-                                            withRequestIdentifier:self
-                                                         andBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
-        if (!error) {
-            [self preselectItems:data  withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
-            
-            if (block) {
-                self.maxRecordCount = maxRecordCount;
-                self.maxFilteredRecordCount = maxFilteredRecordCount;
-                block(data);
-             }
-         } else {
-             [SVProgressHUD dismiss];
-             self.maxRecordCount = 0;
-             self.maxFilteredRecordCount = 0;
-             UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                 if (block) {
-                     block(nil);
-                 }
-             }];
-             [alert show];
-         }
-     }];
+                                         withRequestIdentifier:self
+                                                      andBlock:^(id data, NSUInteger maxRecordCount,  NSUInteger maxFilteredRecordCount, NSError *error) {
+      if (!error) {
+          if (block) {
+              // TODO: think about another possibility without copying the whole fetchOperationItemsWithBlock: function only because of this code line:
+              [self preselectItems:data withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
+              // TODO: think about another possibility without copying the whole fetchOperationItemsWithBlock: function only because of this code line:
+              
+              self.maxRecordCount = maxRecordCount;
+              self.maxFilteredRecordCount = maxFilteredRecordCount;
+              block(data);
+          }
+      } else {
+          [SVProgressHUD dismiss];
+          self.maxRecordCount = 0;
+          self.maxFilteredRecordCount = 0;
+          UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+              if (block) {
+                  block(data);
+              }
+          }];
+          [alert show];
+      }
+  }];
 }
 
 - (void)updateStatusBarItemStatistic {

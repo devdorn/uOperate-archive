@@ -1177,12 +1177,14 @@
 - (void)deselectAll:(id)sender {
     [self.selectedItems removeAllObjects];
     [self.tableView reloadData];
+    [self updateStatusBarItemStatistic];
 }
 
 - (void)selectAll:(id)sender {
     [self.selectedItems removeAllObjects];
     [self.selectedItems addObjectsFromArray:self.sourceItems];
     [self.tableView reloadData];
+    [self updateStatusBarItemStatistic];
 }
 
 #pragma mark - TableViewDelegate
