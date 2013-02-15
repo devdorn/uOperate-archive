@@ -10,10 +10,13 @@ namespace uOperate.TSMServer.Api.Controllers {
     public class StoragePoolsController : AuthorizedApiController {
 
         public HttpResponseMessage GetListForServer(string serverId) {
-            var reproResult = GetList<StoragePool>(serverId);
+            var repoResult = GetList<StoragePool>(serverId);
             var result = new ApiResult {
-                Data = new { StoragePools = reproResult.Data },
-                ResultStatus = { MaxRecordCount = reproResult.MaxRecordCount }
+                Data = new { StoragePools = repoResult.Data },
+                ResultStatus = {
+                    MaxRecordCount = repoResult.MaxRecordCount,
+                    MaxFilteredRecordCount = repoResult.MaxFilteredRecordCount
+                }
             };
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }

@@ -16,20 +16,20 @@ namespace uOperate.TSMServer.Api.Controllers {
             ApiResult result = null;
             
             using (var repo = new Repository()) {
-                RepositoryResult<Drive> reproResult = repo.GetDrivesForTsmServer(serverId, DataFilter);
+                RepositoryResult<Drive> repoResult = repo.GetDrivesForTsmServer(serverId, DataFilter);
 
                 result = new ApiResult {
                     Data = new {
-                        Drives = reproResult.Data
+                        Drives = repoResult.Data
                     },
                     ResultStatus = new ResultStatus {
-                        MaxRecordCount = reproResult.MaxRecordCount
+                        MaxRecordCount = repoResult.MaxRecordCount,
+                        MaxFilteredRecordCount = repoResult.MaxFilteredRecordCount
                     }
                 };
             }
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
-
 
         [HttpPost]
         public HttpResponseMessage GetUpdateForOperationItems(string serverId, [FromBody]BaseOperationItems operationItems) {
