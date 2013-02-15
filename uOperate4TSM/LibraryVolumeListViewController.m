@@ -179,7 +179,7 @@
     RequestFilter *result = super.requestFilter;
     
     // add default filter
-    NSString *key = @"LIBRARY_NAME";
+    NSString *key = @"libraryName";
     if (![result.filter objectForKey:key]) {
         [result.filter setValue:self.currentLibrary.libraryName forKey:key];
     }
