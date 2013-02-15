@@ -105,10 +105,7 @@
     
     if (self.filterItems.count) {
         [navButtons addObject:self.filterButton];
-        if (self.requestFilter.filter.count) {
-            // TODO: set korrekt image for "filtered" state
-            self.filterButton.title = @"Filtered!";
-        }
+        [self handleFilterButtonDisplay];
     }
     
     [navButtons addObject:self.actionLogButton];
@@ -946,14 +943,18 @@
         }
     }
     
+    [self handleFilterButtonDisplay];
+    
+    [self dismissViewControllerAnimated:YES completion:NULL];
+}
+
+- (void)handleFilterButtonDisplay {
     // TODO: set korrekt filter image for state "filtered"
     if (self.requestFilter.filter.count) {
         self.filterButton.title = @"Filtered!";
     } else {
         self.filterButton.title = @"Filter";
     }
-    
-    [self dismissViewControllerAnimated:YES completion:NULL];
 }
 
 #pragma mark - Sort

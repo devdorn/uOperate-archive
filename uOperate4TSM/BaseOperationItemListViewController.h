@@ -66,6 +66,7 @@
 - (NSDate *)lastRefreshDate;
 - (void)setLastRefreshDate:(NSDate *)refreshDate;
 
+- (void)handleFilterButtonDisplay;
 - (void)saveListFilterPropertiesAsUserDefault;
 - (void)refreshListFilterPropertyValuesFromUserDefault;
 

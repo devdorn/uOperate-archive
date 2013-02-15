@@ -19,6 +19,8 @@
 
 #import "SVProgressHUD.h"
 
+#define kLibraryFilterKey @"libraryName"
+
 @implementation LibraryVolumeListViewController
 
 - (id)initWithOperationItem:(BaseOperationItem *)operationItem {
@@ -97,10 +99,7 @@
         [navButtons addObject:self.sortButton];
         if (self.filterItems.count) {
             [navButtons addObject:self.filterButton];
-            if (self.requestFilter.filter.count) {
-                // TODO: set korrekt image for "filtered" state
-                self.filterButton.title = @"Filtered!";
-            }
+            [self handleFilterButtonDisplay];
         }
     } else {
         [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
@@ -109,10 +108,7 @@
         [navButtons addObject:self.sortButton];
         if (self.filterItems.count) {
             [navButtons addObject:self.filterButton];
-            if (self.requestFilter.filter.count) {
-                // TODO: set korrekt image for "filtered" state
-                self.filterButton.title = @"Filtered!";
-            }
+            [self handleFilterButtonDisplay];
         }
     }
     
@@ -239,17 +235,27 @@
     }
 }
 
-
 - (RequestFilter *)requestFilter {
     RequestFilter *result = super.requestFilter;
     
     // add default filter
-    NSString *key = @"libraryName";
-    if (![result.filter objectForKey:key]) {
-        [result.filter setValue:self.currentLibrary.libraryName forKey:key];
+    if (![result.filter objectForKey:kLibraryFilterKey]) {
+        [result.filter setValue:self.currentLibrary.libraryName forKey:kLibraryFilterKey];
     }
     
     return result;
+}
+
+- (void)handleFilterButtonDisplay {
+    // TODO: set korrekt filter image for state "filtered"
+    if (self.requestFilter.filter.count
+        && !(self.requestFilter.filter.count == 1
+            && [self.requestFilter.filter objectForKey:kLibraryFilterKey])
+        ) {
+        self.filterButton.title = @"Filtered!";
+    } else {
+        self.filterButton.title = @"Filter";
+    }
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
@@ -317,15 +323,6 @@
 
 #pragma mark - SortViewDelegate
 
-- (void)sortView:(SortView *)sortView didSelectSortItemAtIndex:(NSInteger)index withDirection:(SortDirection)sortDirection{
-    [super sortView:sortView didSelectSortItemAtIndex:index withDirection:sortDirection];
-    KeyLabelValue *item = [self.sortItems objectAtIndex:index];
-    if (item) {
-        [self.sourceItems sortUsingDescriptors:[LibraryVolume sortDescriptorsForKey:[item key] sortDirection:sortDirection]];
-        [self.tableView reloadData];
-    }
-}
-
 - (NSString *)keyPrefixForSavedSortParameters {
     return [NSString stringWithFormat:@"%@%@", NSStringFromClass(self.sourceItemClass), self.currentLibrary.title];
 }
@@ -346,15 +343,7 @@
 
     if (self.noResults) {
         [cell setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
-    } else {
-// In case, we decide, alternating colors!
-//            if (indexPath.row % 2 == 0) {
-//                [cell.backgroundView setBackgroundColor:[[UTThemeManager sharedTheme] alternateCellBackgroundColor]];
-//            } else {
-//                [cell.backgroundView setBackgroundColor:[[UTThemeManager sharedTheme] cellBackgroundColor]];
-//            }
-        }
-    
+    }
 }
 
 - (void)deselectAll:(id)sender {
@@ -368,44 +357,43 @@
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    UIView *headerView;
+    UIView *headerView = [UTThemeManager tableView:self.tableView
+                     viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
+    
+    DefaultButton *button = [DefaultButton buttonWithType:UIButtonTypeCustom];
+    
+    SEL selector = nil;
+    
+    // only in "multi-select" mode VOLList we could "select all"
+    BOOL multiSelectionEnabled = (self.selectionMode == LibraryVolumesSelectionModeVOLList) && (self.sourceItems.count > 0);
+    
+    // attention: we could (in this case) have selected items AND no sourceItems (because of per-selection mode!),
+    // so we have to check both cases
+    BOOL canDeselect = multiSelectionEnabled && self.selectedItems.count;
+    BOOL canSelect = multiSelectionEnabled && !self.selectedItems.count;
+    
+    // select / deselect all
+    if (canSelect) {
+        selector = @selector(selectAll:);
+        [[UTThemeManager sharedTheme]setImagesForSelectAllButton:button];
+    } else  if (canDeselect) {
+        selector = @selector(deselectAll:);
+        [[UTThemeManager sharedTheme]setImagesForDeselectAllButton:button];
+    }
 
-        headerView = [UTThemeManager tableView:self.tableView viewForHeaderWithSectionTitle:[self tableView:tableView titleForHeaderInSection:section]];
-        
-        DefaultButton *button = [DefaultButton buttonWithType:UIButtonTypeCustom];
-        
-        SEL selector = nil;
-        
-        // only in "multi-select" mode VOLList we could "select all"
-        BOOL multiSelectionEnabled = (self.selectionMode == LibraryVolumesSelectionModeVOLList) && (self.sourceItems.count > 0);
-        
-        // attention: we could (in this case) have selected items AND no sourceItems (because of per-selection mode!),
-        // so we have to check both cases
-        BOOL canDeselect = multiSelectionEnabled && self.selectedItems.count;
-        BOOL canSelect = multiSelectionEnabled && !self.selectedItems.count;
-        
-        // select / deselect all
-        if (canSelect) {
-            selector = @selector(selectAll:);
-            [[UTThemeManager sharedTheme]setImagesForSelectAllButton:button];
-        } else  if (canDeselect) {
-            selector = @selector(deselectAll:);
-            [[UTThemeManager sharedTheme]setImagesForDeselectAllButton:button];
+    if (selector) {
+        // re-adjust size
+        [button sizeToFit];
+        CGFloat rightButtonMargin = 10.0f;
+        if (Common.isIPad) {
+            rightButtonMargin = 30.0f;
         }
 
-        if (selector) {
-            // re-adjust size
-            [button sizeToFit];
-            CGFloat rightButtonMargin = 10.0f;
-            if (Common.isIPad) {
-                rightButtonMargin = 30.0f;
-            }
-
-            CGFloat positionFromRight = (headerView.frame.size.width - rightButtonMargin - button.frame.size.width);
-            button.frame = CGRectMake(positionFromRight, 0, button.frame.size.width, button.frame.size.height);
-            [button addTarget:self action:selector forControlEvents:UIControlEventTouchUpInside];
-            [headerView addSubview:button];
-        }
+        CGFloat positionFromRight = (headerView.frame.size.width - rightButtonMargin - button.frame.size.width);
+        button.frame = CGRectMake(positionFromRight, 0, button.frame.size.width, button.frame.size.height);
+        [button addTarget:self action:selector forControlEvents:UIControlEventTouchUpInside];
+        [headerView addSubview:button];
+    }
     return headerView;
 }
 
