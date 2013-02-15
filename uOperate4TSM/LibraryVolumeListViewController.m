@@ -31,7 +31,7 @@
 - (id)initWithOperationItem:(BaseOperationItem *)operationItem {
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
-         self.sourceItemClass = [LibraryVolume class];
+        self.sourceItemClass = [LibraryVolume class];
         // we are only shown in the context of a Library, therefore we are shown in a popUp an ther, we have
         // a simpler table layout. So reset the baseclass stuff
         self.tableView.separatorColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
@@ -174,15 +174,28 @@
     }
 }
 
+
+- (RequestFilter *)requestFilter {
+    RequestFilter *result = super.requestFilter;
+    
+    // add default filter
+    NSString *key = @"libraryName";
+    if (![result.filter objectForKey:key]) {
+        [result.filter setValue:self.currentLibrary.libraryName forKey:key];
+    }
+    
+    return result;
+}
+
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
     // base class usually calls the HUD and sets status, but in this case, we want to do it.
     [SVProgressHUD dismiss];
     self.loading = NO;
     
     if (_allData) {
-        self.requestFilter.filter = nil;
+        self.requestFilter.filter =  [[NSMutableDictionary alloc] init];
     }
-    
+
     RequestFilter *filter = [self.requestFilter copy];
     
     // make sure we load all data, if User hits refresh, sorts or filters  after paging
@@ -194,10 +207,10 @@
     // only load data, if the filter dictionary contains values or we explicit request all data
     if (_allData || self.requestFilter.filter.count) {
             self.loading = YES;
-           [[OperationsStore sharedStore] loadLibraryVolumesForLibrary:self.currentLibrary
-                                                     withRequestFilter:filter
-                                                     requestIdentifier:self
-                                                              andBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
+           [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                                 withOperationItemTyp:OperationItemTypeLibraryVolume withRequestFilter:filter
+                                                withRequestIdentifier:self
+                                                             andBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
             if (!error) {
                 [self preselectItems:data  withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
 

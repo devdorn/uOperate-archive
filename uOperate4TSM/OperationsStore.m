@@ -512,7 +512,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             break;
         }
         case OperationItemTypeLibraryVolume: {
-            // ignore
+            [self loadLibraryVolumesForServer:server
+                        withRequestFilter:requestFilter
+                    withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
         case OperationItemTypeDatamover: {
@@ -568,35 +570,26 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                          usingBlock:block];
 }
 
-- (void)loadLibraryVolumesForLibrary:(Library *)library
-                          withRequestFilter:(RequestFilter *)requestFilter
-               requestIdentifier:(id)requestIdentifier
-                            andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSError * error))block {
+- (void)loadLibraryVolumesForServer:(TsmServer *)server
+                  withRequestFilter:(RequestFilter *)requestFilter
+              withRequestIdentifier:(id)requestIdentifier
+                           andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSError * error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] dummyLibraryVolumesForLibrary:library];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyLibraryVolumesForServer:server];
             NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
             block(filteredData, data.count, nil);
         }];
         return;
     }
 
-    [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeLibraryVolume]]
-              withServer:library.server
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeLibraryVolume]]
+                         withServer:server
                   withRequestFilter:requestFilter
               withRequestIdentifier:requestIdentifier
-                         usingBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
-                             if (!error) {
-                                 for (id obj in data) {
-                                     if ([obj isKindOfClass:[LibraryVolume class]]) {
-                                         ((LibraryVolume *) obj).library = library;
-                                     }
-                                 }
-                             }
-                             block(data, maxRecordCount, error);
-    }];
+                         usingBlock:block];
 }
 
 #pragma mark - Drives
@@ -1156,7 +1149,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     return data;
 }
 
-- (NSMutableArray *)dummyLibraryVolumesForLibrary:(Library *)library {
+- (NSMutableArray *)dummyLibraryVolumesForServer:(TsmServer *)server {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 100 ; i++) {
         LibraryVolume *libVol = [[LibraryVolume alloc] init];
@@ -1180,8 +1173,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         [libVol setVolumeName:[self stringWithString:@"VolumeName" andCounter:10 * i]];                
         
-        libVol.library = library;
         libVol.name = libVol.title;
+        libVol.server = server;
         libVol.itemKeys = @{ @"Name" : libVol.name };
         
         [result addObject:libVol];
@@ -1282,10 +1275,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     return result;
 }
-
-//- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters {
-//    return [[Common filterArray:libraryVolumes withDictionary:filters withOR:NO andExactMatch:YES] mutableCopy];
-//}
 
 - (NSString *)stringWithString:(NSString *)string andCounter:(int)counter {
    return [NSString stringWithFormat:[string stringByAppendingString:@"_%d"], counter];
