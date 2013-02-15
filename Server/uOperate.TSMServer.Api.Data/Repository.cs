@@ -153,8 +153,12 @@ namespace uOperate.TSMServer.Api.Data {
             };
         }
 
-        public RepositoryResult<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, string libraryId, DataFilter filter) {
-            var data = DemoData.GetLibraryVolumesForLibrary(serverId, libraryId);
+        public RepositoryResult<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, DataFilter filter) {
+            string libraryName = "";
+            if (filter.Filter.ContainsKey("LIBRARY_NAME")) {
+                libraryName = filter.Filter["LIBRARY_NAME"];
+            }
+            var data = DemoData.GetLibraryVolumesForLibrary(serverId, libraryName);
             var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<LibraryVolume> {
                 Data = DataFilter.PageData(filtered, filter),

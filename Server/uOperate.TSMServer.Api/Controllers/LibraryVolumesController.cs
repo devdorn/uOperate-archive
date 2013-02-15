@@ -11,14 +11,12 @@ using uOperate.TSMServer.Api.Data;
 using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Controllers {
-    [RoutePrefix("api/tsmservers/{serverId}/libraries/{libraryId}/libraryvolumes")]
     public class LibraryVolumesController : AuthorizedApiController {
-        [GET("")]
-        public HttpResponseMessage GetLibraryVolumesForLibrary(string serverId, string libraryId) {
+        public HttpResponseMessage GetLibraryVolumesForServer(string serverId) {
             ApiResult result = null;
 
             using (var repo = new Repository()) {
-                RepositoryResult<LibraryVolume> reproResult = repo.GetLibraryVolumesForLibrary(serverId, libraryId, DataFilter);
+                RepositoryResult<LibraryVolume> reproResult = repo.GetLibraryVolumesForLibrary(serverId, DataFilter);
 
                 result = new ApiResult {
                     Data = new {
