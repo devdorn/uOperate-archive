@@ -155,8 +155,10 @@ namespace uOperate.TSMServer.Api.Data {
 
         public RepositoryResult<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, DataFilter filter) {
             string libraryName = "";
-            if (filter.Filter.ContainsKey("LIBRARY_NAME")) {
-                libraryName = filter.Filter["LIBRARY_NAME"];
+            // maybe whe should use this filter at the TSMServer in a where clause?
+            // then we need to translate the property name to TSMFieldName
+            if (filter.Filter.ContainsKey("libraryName")) {
+                libraryName = filter.Filter["libraryName"];
             }
             var data = DemoData.GetLibraryVolumesForLibrary(serverId, libraryName);
             var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
