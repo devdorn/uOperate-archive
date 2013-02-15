@@ -569,29 +569,23 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 }
 
 - (void)loadLibraryVolumesForLibrary:(Library *)library
-                          withFilter:(NSDictionary *)filter
+                          withRequestFilter:(RequestFilter *)requestFilter
                requestIdentifier:(id)requestIdentifier
-                            andBlock:(void (^)(id data, NSError * error))block {
+                            andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSError * error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyLibraryVolumesForLibrary:library];
-            block([self filterLibraryVolumes:data withDictionary:filter], nil);
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, nil);
         }];
         return;
     }
 
-    // Request Query
-    NSString *requestPath = [self ressourcePathForOperationItemTyp:OperationItemTypeLibraryVolume];
-    if (filter) {
-       requestPath = [requestPath stringByAppendingQueryParameters:filter];
-    }
-    
-    // TODO: build as RequestFilter (on server too!). Actual there are static parameters on the server interface!
-    [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:requestPath]
+    [self loadObjectsAtResourcePath:[self ressourcePathForLibrary:library withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeLibraryVolume]]
               withServer:library.server
-                  withRequestFilter:nil
+                  withRequestFilter:requestFilter
               withRequestIdentifier:requestIdentifier
                          usingBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
                              if (!error) {
@@ -601,7 +595,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                                      }
                                  }
                              }
-                             block(data, error);
+                             block(data, maxRecordCount, error);
     }];
 }
 
@@ -1289,9 +1283,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     return result;
 }
 
-- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters {
-    return [[Common filterArray:libraryVolumes withDictionary:filters withOR:NO andExactMatch:YES] mutableCopy];
-}
+//- (NSMutableArray *)filterLibraryVolumes:(NSArray *)libraryVolumes withDictionary:(NSDictionary *)filters {
+//    return [[Common filterArray:libraryVolumes withDictionary:filters withOR:NO andExactMatch:YES] mutableCopy];
+//}
 
 - (NSString *)stringWithString:(NSString *)string andCounter:(int)counter {
    return [NSString stringWithFormat:[string stringByAppendingString:@"_%d"], counter];
