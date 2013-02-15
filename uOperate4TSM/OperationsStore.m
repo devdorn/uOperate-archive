@@ -170,7 +170,7 @@
                          withServer:nil
                   withRequestFilter:nil
                   withRequestIdentifier:requestIdentifier
-                          usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+                          usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
                               block(data, error);
                           }];
 }
@@ -190,7 +190,9 @@
 
     TsmServers *servers = [self loadLocalServers];
     
-    [self postObject:servers withServer:nil requestIdentifier:requestIdentifier usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+    [self postObject:servers withServer:nil
+   requestIdentifier:requestIdentifier
+          usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
         block(data, error);
     }];
 }
@@ -271,7 +273,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     [self postObject:actionCommand
           withServer:nil
    requestIdentifier:requestIdentifier
-          usingBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
+          usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount,  NSError *error) {
               if (![data isKindOfClass:[NSArray class]]
                   || [data count] != 1) {
                   block(nil, error);
@@ -301,7 +303,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                          withServer:server
                   withRequestFilter:nil
                   withRequestIdentifier:requestIdentifier
-                         usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+                         usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
                              block(data, error);
                          }];
 }
@@ -334,7 +336,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     [router routeClass:[CapabilityPostRequestWrapper class]
         toResourcePath:[self ressourcePathForServer:server withPath:@"capabilities"] forMethod:RKRequestMethodPOST];
     
-    [self postObject:wrapper withServer:nil requestIdentifier:requestIdentifier  usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+    [self postObject:wrapper withServer:nil requestIdentifier:requestIdentifier
+          usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
         block(data, error);
     }];
 }
@@ -367,7 +370,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         toResourcePath:[self ressourcePathForServer:server withPath:@"processes/items"] forMethod:RKRequestMethodPOST];
     
     [self postObject:wrapper withServer:server  requestIdentifier:requestIdentifier
-          usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+          usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
               block(data, error);
           }];
 }
@@ -392,7 +395,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                          withServer:server
                   withRequestFilter:nil
                   withRequestIdentifier:requestIdentifier
-                         usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+                         usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
                              block(data, error);
                          }];
 }
@@ -415,7 +418,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     [self handleProcessRequestForServer:server
                            andProcessId:processId
                     withProcessHandling:ProcessHandlingTypeCancel
-                  withRequestIdentifier:self andBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+                  withRequestIdentifier:self andBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
                       block(data, error);
                   }];
     
@@ -439,7 +442,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     [self handleProcessRequestForServer:server
                            andProcessId:processId
                     withProcessHandling:ProcessHandlingTypeReply
-                  withRequestIdentifier:self andBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+                  withRequestIdentifier:self andBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
                       block(data, error);
                   }];
 }
@@ -447,7 +450,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 - (void)handleProcessRequestForServer:(TsmServer *)server andProcessId:(NSString *)processId
                   withProcessHandling:(ProcessHandlingType)processHandling
                 withRequestIdentifier:(id)requestIdentifier
-                             andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
+                             andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError * error))block {
     
     // /servers/processes/[pid]/request/(0/1)
     NSString *requestPath = [NSString stringWithFormat:@"processes/%@/request/%@", processId, [[NSNumber numberWithInt:processHandling] stringValue]];
@@ -487,7 +490,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     [self postObject:wrapper withServer:nil
    requestIdentifier:requestIdentifier
-          usingBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
+          usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
         block(data, error);
     }];
 }
@@ -496,7 +499,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                withOperationItemTyp:(OperationItemType)operationItemType
                   withRequestFilter:(RequestFilter *)requestFilter
          withRequestIdentifier:(id)requestIdentifier
-                      andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
+                      andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
 
     switch (operationItemType) {
         case OperationItemTypeDrive: {
@@ -551,14 +554,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 - (void)loadLibrariesForServer:(TsmServer *)server
              withRequestFilter:(RequestFilter *)requestFilter
          withRequestIdentifier:(id)requestIdentifier
-                      andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
+                      andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
 
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyLibrariesForServer:server];
             NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
-            block(filteredData, data.count, nil);
+            block(filteredData, data.count, filteredData.count, nil);
         }];
         return;
     }
@@ -573,14 +576,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 - (void)loadLibraryVolumesForServer:(TsmServer *)server
                   withRequestFilter:(RequestFilter *)requestFilter
               withRequestIdentifier:(id)requestIdentifier
-                           andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSError * error))block {
+                           andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError * error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyLibraryVolumesForServer:server];
             NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
-            block(filteredData, data.count, nil);
+            block(filteredData, data.count, filteredData.count, nil);
         }];
         return;
     }
@@ -597,7 +600,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 - (void)loadDrivesForServer:(TsmServer *)server
           withRequestFilter:(RequestFilter *)requestFilter
       withRequestIdentifier:(id)requestIdentifier
-                   andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
+                   andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
@@ -605,7 +608,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             NSMutableArray *data = [[OperationsStore sharedStore] dummyDrivesForServer:server];
 
             NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
-            block(filteredData, data.count, nil);
+            block(filteredData, data.count, filteredData.count, nil);
         }];
         return;
     }
@@ -623,14 +626,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 - (void)loadDatamoversForServer:(TsmServer *)server
               withRequestFilter:(RequestFilter *)requestFilter
       withRequestIdentifier:(id)requestIdentifier
-                   andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
+                   andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyDatamoversForServer:server];
             NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
-            block(filteredData, data.count, nil);
+            block(filteredData, data.count, filteredData.count, nil);
         }];
         return;
     }
@@ -648,14 +651,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 - (void)loadPathsForServer:(TsmServer *)server
             withRequestFilter:(RequestFilter *)requestFilter
           withRequestIdentifier:(id)requestIdentifier
-                       andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
+                       andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyPathsForServer:server];
             NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
-            block(filteredData, data.count, nil);
+            block(filteredData, data.count, filteredData.count, nil);
         }];
         return;
     }
@@ -672,14 +675,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 - (void)loadStoragePoolsForServer:(TsmServer *)server
                 withRequestFilter:(RequestFilter *)requestFilter
      withRequestIdentifier:(id)requestIdentifier
-                  andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block {
+                  andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolsForServer:server];
             NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
-            block(filteredData, data.count, nil);
+            block(filteredData, data.count, filteredData.count, nil);
         }];
         return;
     }
@@ -807,12 +810,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     return result;
 }
 
-- (NSString *)ressourcePathForLibrary:(Library *)library withPath:(NSString *)path {
-    NSString *result = [[self ressourcePathForServer:library.server
-                                            withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeLibrary]] stringByAppendingFormat:@"/%@/%@", library.libraryName, path];
-    return result;
-}
-
 #pragma mark - Request handling
 
 - (void)cancelRequestWithRequestIdentifier:(id)requestIdentifier {
@@ -825,7 +822,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                        withServer:(TsmServer *)server
                 withRequestFilter:(RequestFilter *)requestFilter
                 withRequestIdentifier:(id)requestIdentifier
-                       usingBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
+                       usingBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError * error))block {
     if (requestFilter) {
         // check if we already have a "?"
         NSString *querySymbol = @"?";
@@ -880,7 +877,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     }];
 }
 
-- (void)postObject:(NSObject *)object withServer:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
+- (void)postObject:(NSObject *)object withServer:(TsmServer *)server requestIdentifier:(id)requestIdentifier
+        usingBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError * error))block {
 
     [self.objectManager postObject:object usingBlock:^(RKObjectLoader *loader) {
         loader.targetObject = nil;
@@ -888,7 +886,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     }];
 }
 
-- (void)handleServiceCallWithLoader:(RKObjectLoader *)loader server:(TsmServer *)server requestIdentifier:(id)requestIdentifier usingBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError * error))block {
+- (void)handleServiceCallWithLoader:(RKObjectLoader *)loader
+                             server:(TsmServer *)server
+                  requestIdentifier:(id)requestIdentifier
+                         usingBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError * error))block {
     
     self.currentChallenge = nil;
     NSNumber *newIdentifier = [NSNumber numberWithUnsignedInt:[requestIdentifier hash]];
@@ -1028,11 +1029,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                                             dictionaryWithObject:resultStatus.message
                                             forKey:NSLocalizedDescriptionKey]];
                 
-                block(nil, 0, error);
+                block(nil, 0, 0, error);
                 return;
             }
             
-            block([data mutableCopy], resultStatus.maxRecordCount, nil);
+            block([data mutableCopy], resultStatus.maxRecordCount, resultStatus.maxFilteredRecordCount, nil);
         }
     };
     
@@ -1041,7 +1042,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         if (!needsAuthentication) {
             if (!isErrorHandled) {
 //                XLog(@"Error:%@", error);
-                block(nil, 0, error);
+                block(nil, 0, 0, error);
                 isErrorHandled = YES;
             }
         }

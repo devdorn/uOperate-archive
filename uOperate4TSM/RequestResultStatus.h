@@ -13,5 +13,6 @@
 @property (nonatomic) NSInteger code;
 @property (nonatomic, copy) NSString *message;
 @property (nonatomic) NSInteger maxRecordCount;
+@property (nonatomic) NSInteger maxFilteredRecordCount;
 
 @end

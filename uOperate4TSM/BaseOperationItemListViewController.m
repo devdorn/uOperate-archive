@@ -256,15 +256,17 @@
                                           withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass]
                                              withRequestFilter:filter
                                          withRequestIdentifier:self
-                                                      andBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
+                                                      andBlock:^(id data, NSUInteger maxRecordCount,  NSUInteger maxFilteredRecordCount, NSError *error) {
       if (!error) {
           if (block) {
               self.maxRecordCount = maxRecordCount;
+              self.maxFilteredRecordCount = maxFilteredRecordCount;
               block(data);
           }
       } else {
           [SVProgressHUD dismiss];
           self.maxRecordCount = 0;
+          self.maxFilteredRecordCount = 0;
           UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
               if (block) {
                   block(data);
@@ -371,7 +373,9 @@
 
 - (UITableViewCell *)handleLoadMoreCellWithIndexPath:(NSIndexPath *)indexPath {
     if (self.hasMoreDataOnServer
-        && self.sourceItems.count == indexPath.row) {
+        && self.maxFilteredRecordCount > indexPath.row
+        && self.sourceItems.count == indexPath.row)
+    {
         return [BaseUITableViewController loadMoreCellforTableView:self.tableView];
     }
     return nil;
@@ -942,13 +946,12 @@
         }
     }
     
-    // TODO: set correkt filter image for state "filtered"
+    // TODO: set korrekt filter image for state "filtered"
     if (self.requestFilter.filter.count) {
         self.filterButton.title = @"Filtered!";
     } else {
         self.filterButton.title = @"Filter";
     }
-    
     
     [self dismissViewControllerAnimated:YES completion:NULL];
 }
@@ -1214,7 +1217,7 @@
     } else {
         self.noResults = NO;
         self.tableView.allowsSelection = YES;
-        if (self.hasMoreDataOnServer) {
+        if (self.hasMoreDataOnServer && self.maxFilteredRecordCount > self.sourceItems.count) {
             // we need on more row for "loadMore cell"
             count += 1;
         }

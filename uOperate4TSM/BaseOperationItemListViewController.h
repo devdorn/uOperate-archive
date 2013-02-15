@@ -47,6 +47,7 @@
 @property (nonatomic, strong) BaseOperationItem *parentOperationItem;
 @property (nonatomic, strong) RequestFilter *requestFilter;
 @property (nonatomic) NSUInteger maxRecordCount;
+@property (nonatomic) NSUInteger maxFilteredRecordCount;
 @property (nonatomic) NSUInteger currentPageIndex;
 @property (nonatomic, readonly) NSUInteger nextPageIndex;
 

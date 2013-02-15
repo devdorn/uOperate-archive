@@ -71,7 +71,7 @@
                withOperationItemTyp:(OperationItemType)operationItemType
                   withRequestFilter:(RequestFilter *)requestFilter
               withRequestIdentifier:(id)requestIdentifier
-                           andBlock:(void (^)(id data, NSUInteger maxRecordCount,  NSError *error))block;
+                           andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block;
 
 - (void)loadOperationItemsForServer:(TsmServer *)server
                withOperationItemTyp:(OperationItemType)operationItemType

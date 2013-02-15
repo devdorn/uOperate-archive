@@ -54,7 +54,7 @@
                                               withOperationItemTyp:OperationItemTypeLibrary
                                                  withRequestFilter:self.requestFilter
                                              withRequestIdentifier:self
-                                                          andBlock:^(id data, NSUInteger recordCount,  NSError *error)
+                                                          andBlock:^(id data, NSUInteger recordCount, NSUInteger maxFilteredRecordCount, NSError *error)
          {
              block(data, error);
          }];
