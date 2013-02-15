@@ -31,7 +31,7 @@
 - (id)initWithOperationItem:(BaseOperationItem *)operationItem {
     self = [super initWithStyle:UITableViewStyleGrouped];
     if (self) {
-         self.sourceItemClass = [LibraryVolume class];
+        self.sourceItemClass = [LibraryVolume class];
         // we are only shown in the context of a Library, therefore we are shown in a popUp an ther, we have
         // a simpler table layout. So reset the baseclass stuff
         self.tableView.separatorColor = [[UTThemeManager sharedTheme]tableBackgroundColor];
@@ -180,7 +180,12 @@
     self.loading = NO;
     
     if (_allData) {
-        self.requestFilter.filter = nil;
+        self.requestFilter.filter = [[NSDictionary alloc] init];
+    }
+
+    // default filter
+    if (![self.requestFilter.filter objectForKey:@"LIBRARY_NAME"]) {
+        [self.requestFilter.filter setValue:self.currentLibrary.libraryName forKey:@"LIBRARY_NAME"];
     }
     
     RequestFilter *filter = [self.requestFilter copy];
@@ -194,10 +199,10 @@
     // only load data, if the filter dictionary contains values or we explicit request all data
     if (_allData || self.requestFilter.filter.count) {
             self.loading = YES;
-           [[OperationsStore sharedStore] loadLibraryVolumesForLibrary:self.currentLibrary
-                                                     withRequestFilter:filter
-                                                     requestIdentifier:self
-                                                              andBlock:^(id data, NSUInteger maxRecordCount,  NSError *error) {
+           [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                                 withOperationItemTyp:OperationItemTypeLibraryVolume withRequestFilter:filter
+                                                withRequestIdentifier:self
+                                                             andBlock:^(id data, NSUInteger maxRecordCount, NSError *error) {
             if (!error) {
                 [self preselectItems:data  withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
 

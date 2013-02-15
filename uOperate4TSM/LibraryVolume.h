@@ -26,6 +26,6 @@
 @property (nonatomic, copy) NSString *status;
 @property (nonatomic, copy) NSString *volumeName;
 
-@property (nonatomic, weak) Library *library;
+//@property (nonatomic, weak) Library *library;
 
 @end

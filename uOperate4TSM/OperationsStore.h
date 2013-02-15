@@ -79,10 +79,4 @@
               withRequestIdentifier:(id)requestIdentifier
                            andBlock:(void (^)(id data, NSError * error))block;
 
-// special handling for LibraryVolumes
-- (void)loadLibraryVolumesForLibrary:(Library *)library
-                   withRequestFilter:(RequestFilter *)requestFilter
-                   requestIdentifier:(id)requestIdentifier
-                            andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSError * error))block;
-
 @end
