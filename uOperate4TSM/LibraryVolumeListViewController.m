@@ -174,20 +174,28 @@
     }
 }
 
+
+- (RequestFilter *)requestFilter {
+    RequestFilter *result = super.requestFilter;
+    
+    // add default filter
+    NSString *key = @"LIBRARY_NAME";
+    if (![result.filter objectForKey:key]) {
+        [result.filter setValue:self.currentLibrary.libraryName forKey:key];
+    }
+    
+    return result;
+}
+
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
     // base class usually calls the HUD and sets status, but in this case, we want to do it.
     [SVProgressHUD dismiss];
     self.loading = NO;
     
     if (_allData) {
-        self.requestFilter.filter = [[NSDictionary alloc] init];
+        self.requestFilter.filter =  [[NSMutableDictionary alloc] init];
     }
 
-    // default filter
-    if (![self.requestFilter.filter objectForKey:@"LIBRARY_NAME"]) {
-        [self.requestFilter.filter setValue:self.currentLibrary.libraryName forKey:@"LIBRARY_NAME"];
-    }
-    
     RequestFilter *filter = [self.requestFilter copy];
     
     // make sure we load all data, if User hits refresh, sorts or filters  after paging
