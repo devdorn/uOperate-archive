@@ -14,13 +14,14 @@ namespace uOperate.TSMServer.Api.Controllers {
             ApiResult result = null;
 
             using (var repo = new Repository()) {
-                RepositoryResult<Library> reproResult = repo.GetLibrariesForTsmServer(serverId, DataFilter);
+                RepositoryResult<Library> repoResult = repo.GetLibrariesForTsmServer(serverId, DataFilter);
                 result = new ApiResult {
                     Data = new {
-                        Libraries = reproResult.Data
+                        Libraries = repoResult.Data
                     },
                     ResultStatus = new ResultStatus {
-                        MaxRecordCount = reproResult.MaxRecordCount
+                        MaxRecordCount = repoResult.MaxRecordCount,
+                        MaxFilteredRecordCount = repoResult.MaxFilteredRecordCount
                     }
                 };
             }

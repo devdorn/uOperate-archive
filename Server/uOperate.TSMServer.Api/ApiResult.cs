@@ -54,6 +54,7 @@ namespace uOperate.TSMServer.Api {
         public ResultStatusCodes Code;
         public string Message = string.Empty;
         public int MaxRecordCount;
+        public int MaxFilteredRecordCount;
 
         public ResultStatus() {
             this.Code = ResultStatusCodes.Ok;

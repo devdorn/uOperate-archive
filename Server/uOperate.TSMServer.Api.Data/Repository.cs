@@ -149,20 +149,24 @@ namespace uOperate.TSMServer.Api.Data {
             var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<Library> {
                 Data = DataFilter.PageData(filtered, filter),
-                MaxRecordCount = filtered.Count()
+                MaxFilteredRecordCount = filtered.Count(),
+                MaxRecordCount = data.Count()
             };
         }
 
         public RepositoryResult<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, DataFilter filter) {
             string libraryName = "";
-            if (filter.Filter.ContainsKey("LIBRARY_NAME")) {
-                libraryName = filter.Filter["LIBRARY_NAME"];
+            // maybe whe should use this filter at the TSMServer in a where clause?
+            // then we need to translate the property name to TSMFieldName
+            if (filter.Filter.ContainsKey("libraryName")) {
+                libraryName = filter.Filter["libraryName"];
             }
             var data = DemoData.GetLibraryVolumesForLibrary(serverId, libraryName);
             var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<LibraryVolume> {
                 Data = DataFilter.PageData(filtered, filter),
-                MaxRecordCount = filtered.Count()
+                MaxFilteredRecordCount = filtered.Count(),
+                MaxRecordCount = data.Count()
             };
         }
 
@@ -174,7 +178,8 @@ namespace uOperate.TSMServer.Api.Data {
             var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<Drive> {
                 Data = DataFilter.PageData(filtered, filter),
-                MaxRecordCount = filtered.Count()
+                MaxFilteredRecordCount = filtered.Count(),
+                MaxRecordCount = data.Count()
             };
         }
 
@@ -198,7 +203,8 @@ namespace uOperate.TSMServer.Api.Data {
             // prepare the result
             var result = new RepositoryResult<StoragePool> {
                 Data = DataFilter.PageData(filtered, filter),
-                MaxRecordCount = filtered.Count()
+                MaxFilteredRecordCount = filtered.Count(),
+                MaxRecordCount = roughData.Count()
             };
 
             return result;
@@ -224,7 +230,8 @@ namespace uOperate.TSMServer.Api.Data {
             // prepare the result
             var result = new RepositoryResult<T> {
                 Data = DataFilter.PageData(filtered, filter),
-                MaxRecordCount = filtered.Count()
+                MaxFilteredRecordCount = filtered.Count(),
+                MaxRecordCount = roughData.Count()
             };
 
             return result;

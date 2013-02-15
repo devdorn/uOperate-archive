@@ -72,16 +72,12 @@ namespace uOperate.TSMServer.Api.Data {
 
             if (this.Filter != null) {
                 var filterString = new StringBuilder();
-
-                var counter = 0;
                 foreach (var keyValue in this.Filter) {
                     //keep it since we know, that we don't need it for queries!
                     //bool isString = keyValue.Value.Select(s => Char.IsLetter(s)).Count() > 0;
                     //http://weblogs.asp.net/scottgu/archive/2008/01/07/dynamic-linq-part-1-using-the-linq-dynamic-query-library.aspx
                     // seems, that we don't need to use "" on string values?
-                    
-                    result = result.Where(string.Format("{0} == @{1}", keyValue.Key, counter), keyValue.Value);
-                    counter++;
+                    result = result.Where(string.Format("{0} == @0", keyValue.Key), keyValue.Value);
                 }
             }
             
