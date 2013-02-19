@@ -1133,6 +1133,16 @@
 - (NSMutableArray *)selectedItems {
     if (!_selectedItems) {
         _selectedItems = [[NSMutableArray alloc] init];
+    } else {
+        // make sure we got the latest data
+        NSMutableArray *freshSelectedItems = [[NSMutableArray alloc] init];
+        for (id item in _selectedItems) {
+            NSUInteger idx = [self.sourceItems indexOfObject:item];
+            if (idx != NSNotFound) {
+                [freshSelectedItems addObject:[self.sourceItems objectAtIndex:idx]];
+            }
+        }
+        _selectedItems = freshSelectedItems;
     }
     return _selectedItems;
 }
