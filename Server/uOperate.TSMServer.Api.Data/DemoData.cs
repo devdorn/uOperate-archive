@@ -135,9 +135,6 @@ namespace uOperate.TSMServer.Api.Data {
                     WriteFormats = "WriteFormats",
                 };
 
-                d.HasRunningProcesses =
-                    (processes.FirstOrDefault(p => p.OperationItemName == d.Name) != null);
-
                 d.ItemKeys = d.GetContextKeysForDataBaseQuery();
                 
                 if (i % 4 == 0) {
@@ -191,9 +188,6 @@ namespace uOperate.TSMServer.Api.Data {
                 l.LanFree = yesNo;
                 l.ObeyMountRetention = yesNo;
                 l.RelabelScratch = yesNo;
-
-                l.HasRunningProcesses =
-                   (processes.FirstOrDefault(p => p.OperationItemName == l.Name) != null);
 
                 l.ItemKeys = l.GetContextKeysForDataBaseQuery();
 
@@ -288,7 +282,6 @@ namespace uOperate.TSMServer.Api.Data {
             foreach (BaseOperationItem item in operationItems.List) {
                 BaseOperationItem found = data.Where(o => o.Name.Equals(item.Name)).FirstOrDefault();
                 if (found != null) {
-                    found.HasRunningProcesses = true;
                     result.Add(found);
                 }
             }

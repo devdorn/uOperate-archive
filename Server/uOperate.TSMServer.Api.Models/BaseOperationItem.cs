@@ -6,8 +6,6 @@ using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
     public class BaseOperationItem {
-        [JsonProperty("runningProcesses")]
-        public bool HasRunningProcesses { get; set; }
         public OperationItemType OperationItemType { get; set; }
         public virtual string Name { get; set; }
         public Dictionary<string, string> ItemKeys { get; set; }
