@@ -762,9 +762,10 @@
                     // Reload all data! -> don't know if this make sence at some time....
                     //[self refreshData];
 
+                    block(results, error);
                     // reload only selected items!
                     [self refreshSelectedData];
-                    block(results, error);
+
                     [SVProgressHUD dismiss];
                 }
             } else {
@@ -789,9 +790,15 @@
 - (void)showCommandExecutionResultDialog:(id) resultData{
     NSMutableArray *result = [[NSMutableArray alloc] init];
     for (ActionCommand *command in resultData) {
-        [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
-        XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+        if (command.resultString.length > 0) {
+            [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
+            XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+        }
     }
+    if (result.count == 0) {
+        [result addObject:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.CommandExecutionResultDialog.noResult"]];
+    }
+    
     UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.CommandExecutionResultDialog.title"]
                                                                            message:[result componentsJoinedByString:@"\n"] onOk:^{}];
     [alert show];
