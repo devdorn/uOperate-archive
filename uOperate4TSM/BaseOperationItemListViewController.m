@@ -789,10 +789,11 @@
 - (void)showCommandExecutionResultDialog:(id) resultData{
     NSMutableArray *result = [[NSMutableArray alloc] init];
     for (ActionCommand *command in resultData) {
-        [result addObject:[NSString stringWithFormat:@"%@\nResult:%@\n", command.commandString, command.resultString]];
+        [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
         XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
     }
-    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Result" message:[result componentsJoinedByString:@"\n"] onOk:^{}];
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.CommandExecutionResultDialog.title"]
+                                                                           message:[result componentsJoinedByString:@"\n"] onOk:^{}];
     [alert show];
 }
 
