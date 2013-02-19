@@ -15,8 +15,8 @@ namespace uOperate.TSMServer.Api.Controllers {
         public HttpResponseMessage GetLibraryVolumesForServer(string serverId) {
             ApiResult result = null;
 
-            using (var repo = new Repository()) {
-                RepositoryResult<LibraryVolume> repoResult = repo.GetLibraryVolumesForLibrary(serverId, DataFilter);
+            using (var repo = new Repository(serverId)) {
+                RepositoryResult<LibraryVolume> repoResult = repo.GetLibraryVolumes(DataFilter);
 
                 result = new ApiResult {
                     Data = new {

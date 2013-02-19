@@ -70,11 +70,14 @@ namespace uOperate.TSMServer.Api.Data {
         private ExecutionCommand ExecuteCommandOnTsmServer(string serverId, ExecutionCommand executeCmd) {
             var result = "";
             try {
-                // tsmController.Execute(executeCmd.Command);
+                var executeResults = tsmController.Execute(executeCmd.Command);
                 // if Error, than the error message is the result
-                // TODO: tel. 12.02.13 > get warnings, infos, and errors back always!
-                // Result for the User. Display it on the client
-                result = "well done at " + DateTime.Now.TimeOfDay;
+                //result = "well done at " + DateTime.Now.TimeOfDay;
+
+                foreach (var item in executeResults) {
+                    result += item.ToString() + "\n";   
+                }
+
             } catch (DsmadmException dsmEx) {
                 var formated = dsmEx.FormatedString();
                 logger.Error(string.Format("Error in execution command:{0}\n", formated), dsmEx);
@@ -144,24 +147,29 @@ namespace uOperate.TSMServer.Api.Data {
         #endregion
 
         #region Libraries
-        public RepositoryResult<Library> GetLibrariesForTsmServer(string serverId, DataFilter filter) {
-            var data = DemoData.GetLibrariesForTsmServer(serverId);
-            var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
-            return new RepositoryResult<Library> {
-                Data = DataFilter.PageData(filtered, filter),
-                MaxFilteredRecordCount = filtered.Count(),
-                MaxRecordCount = data.Count()
-            };
+        public RepositoryResult<Library> GetLibraries(DataFilter filter) {
+            var result =  this.GetListForType<Library>(filter);
+            // dummy
+            if (result.Data.Count == 0) {
+                var data = DemoData.GetLibrariesForTsmServer(currentServer.Id);
+                var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
+                result =  new RepositoryResult<Library> {
+                    Data = DataFilter.PageData(filtered, filter),
+                    MaxFilteredRecordCount = filtered.Count(),
+                    MaxRecordCount = data.Count()
+                };
+            }
+            return result;
         }
 
-        public RepositoryResult<LibraryVolume> GetLibraryVolumesForLibrary(string serverId, DataFilter filter) {
+        public RepositoryResult<LibraryVolume> GetLibraryVolumes(DataFilter filter) {
             string libraryName = "";
             // maybe whe should use this filter at the TSMServer in a where clause?
             // then we need to translate the property name to TSMFieldName
             if (filter.Filter.ContainsKey("libraryName")) {
                 libraryName = filter.Filter["libraryName"];
             }
-            var data = DemoData.GetLibraryVolumesForLibrary(serverId, libraryName);
+            var data = DemoData.GetLibraryVolumesForLibrary(currentServer.Id, libraryName);
             var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<LibraryVolume> {
                 Data = DataFilter.PageData(filtered, filter),
@@ -173,8 +181,8 @@ namespace uOperate.TSMServer.Api.Data {
         #endregion
 
         #region Drives
-        public RepositoryResult<Drive> GetDrivesForTsmServer(string serverId, DataFilter filter) {
-            var data = DemoData.GetDrivesForTsmServer(serverId);
+        public RepositoryResult<Drive> GetDrives(DataFilter filter) {
+            var data = DemoData.GetDrivesForTsmServer(currentServer.Id);
             var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
             return new RepositoryResult<Drive> {
                 Data = DataFilter.PageData(filtered, filter),

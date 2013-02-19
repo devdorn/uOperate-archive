@@ -13,8 +13,8 @@ namespace uOperate.TSMServer.Api.Controllers {
         public HttpResponseMessage GetLibrariesForServer(string serverId) {
             ApiResult result = null;
 
-            using (var repo = new Repository()) {
-                RepositoryResult<Library> repoResult = repo.GetLibrariesForTsmServer(serverId, DataFilter);
+            using (var repo = new Repository(serverId)) {
+                RepositoryResult<Library> repoResult = repo.GetLibraries(DataFilter);
                 result = new ApiResult {
                     Data = new {
                         Libraries = repoResult.Data

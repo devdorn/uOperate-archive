@@ -14,9 +14,9 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         public HttpResponseMessage GetDrivesForServer(string serverId) {
             ApiResult result = null;
-            
-            using (var repo = new Repository()) {
-                RepositoryResult<Drive> repoResult = repo.GetDrivesForTsmServer(serverId, DataFilter);
+
+            using (var repo = new Repository(serverId)) {
+                RepositoryResult<Drive> repoResult = repo.GetDrives(DataFilter);
 
                 result = new ApiResult {
                     Data = new {
