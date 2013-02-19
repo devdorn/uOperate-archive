@@ -201,8 +201,6 @@
     cell.accessibilityLabel = storagePool.title;
     cell.accessibilityValue = [Common accessibilityValueForObject:storagePool staticValue:nil];
     
-    [cell setHideProcessIndicatorButton:!storagePool.hasRunningProcesses];
-    
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:storagePool.storagePoolName, storagePool.storagePoolType, nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
     

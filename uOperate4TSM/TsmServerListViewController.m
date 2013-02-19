@@ -127,7 +127,6 @@
 
 // we don't need this information, only for the delegate
 - (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {}
-- (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {}
 
 #pragma mark - Table view data source
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -140,7 +139,6 @@
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     [cell setAccessoryType:UITableViewCellAccessoryCheckmark];
     [cell setHideInfoButton:YES];
-    [cell setHideProcessIndicatorButton:YES];
     cell.delegate = self;
     
     TsmServer *server = [self.sourceItems objectAtIndex:[indexPath row]];

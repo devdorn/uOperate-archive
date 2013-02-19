@@ -178,7 +178,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[AdminSchedule class]];
-	[mapping mapAttributes:@"lastUpdate", @"lastUpdateBy", @"command", @"dayOfMonth", @"dayOfWeek", @"duration", @"durationUnits", @"expiration", @"runningProcesses", @"active", @"itemKeys", @"month", @"operationItemType", @"period", @"periodUnits", @"priority", @"profile", @"scheduleName", @"scheduleStyle", @"startDate", @"startTime", @"weekOfMonth", @"name", nil];
+	[mapping mapAttributes:@"lastUpdate", @"lastUpdateBy", @"command", @"dayOfMonth", @"dayOfWeek", @"duration", @"durationUnits", @"expiration",@"active", @"itemKeys", @"month", @"operationItemType", @"period", @"periodUnits", @"priority", @"profile", @"scheduleName", @"scheduleStyle", @"startDate", @"startTime", @"weekOfMonth", @"name", nil];
 
     [mapping mapKeyPath:@"description" toAttribute:@"scheduleDescription"];
     
@@ -192,7 +192,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ArCopyGroup class]];
-	[mapping mapAttributes:@"className", @"copyGroupName", @"destination", @"domainName", @"runningProcesses", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"profile", @"retainMinimumDays", @"retainVersion", @"retentionInitiation", @"serialization", @"setName", @"name", nil];
+	[mapping mapAttributes:@"className", @"copyGroupName", @"destination", @"domainName",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"profile", @"retainMinimumDays", @"retainVersion", @"retentionInitiation", @"serialization", @"setName", @"name", nil];
 	return mapping;
 }
 @end
@@ -203,7 +203,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Association class]];
-	[mapping mapAttributes:@"domainName", @"runningProcesses", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"nodeName", @"operationItemType", @"scheduleName", @"name", nil];
+	[mapping mapAttributes:@"domainName",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"nodeName", @"operationItemType", @"scheduleName", @"name", nil];
 	return mapping;
 }
 @end
@@ -214,7 +214,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[BackupRestoreNode class]];
-	[mapping mapAttributes:@"backupDate", @"className", @"deactivateDate", @"filespaceId", @"filespaceName", @"fileState", @"runningProcesses", @"hLName", @"itemKeys", @"lLName", @"nodeName", @"objectId", @"objectType", @"operationItemType", @"owner", @"name", nil];
+	[mapping mapAttributes:@"backupDate", @"className", @"deactivateDate", @"filespaceId", @"filespaceName", @"fileState",@"hLName", @"itemKeys", @"lLName", @"nodeName", @"objectId", @"objectType", @"operationItemType", @"owner", @"name", nil];
 	return mapping;
 }
 @end
@@ -225,7 +225,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ConnectedComputer class]];
-	[mapping mapAttributes:@"archiveDeleteAllowed", @"bytesReceivedLastSession", @"bytesSendLastSession", @"communicationMethodLastSession", @"communicationWaitLastSession", @"compression", @"durationOfLastSession", @"runningProcesses", @"hLAddress", @"idleWaitLastSession", @"invalidSignOnCount", @"itemKeys", @"lastAccessDate", @"lLAddress", @"locked", @"mediaWaitLastSession", @"nodeName", @"operationItemType", @"passwordSetDate", @"registeringAdmin", @"registrationDate", @"url", @"name", nil];
+	[mapping mapAttributes:@"archiveDeleteAllowed", @"bytesReceivedLastSession", @"bytesSendLastSession", @"communicationMethodLastSession", @"communicationWaitLastSession", @"compression", @"durationOfLastSession",@"hLAddress", @"idleWaitLastSession", @"invalidSignOnCount", @"itemKeys", @"lastAccessDate", @"lLAddress", @"locked", @"mediaWaitLastSession", @"nodeName", @"operationItemType", @"passwordSetDate", @"registeringAdmin", @"registrationDate", @"url", @"name", nil];
 	return mapping;
 }
 @end
@@ -236,7 +236,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ClientNode class]];
-	[mapping mapAttributes:@"aggregation", @"archiveDeleteAllowed", @"autoFilespaceRename", @"backupDeleteAllowed", @"bytesReceivedLastSession", @"bytesSendLastSession", @"clientLevel", @"clientOSLevel", @"clientRelease", @"clientSubLevel", @"clientVersion", @"collocationGroupName", @"communicationMethodLastSession", @"communicationWaitLastSession", @"compression", @"contact", @"dataReadPath", @"dataWritePath", @"domainName", @"durationOfLastSession", @"emailAddress", @"guid", @"runningProcesses", @"hLAddress", @"idleWaitLastSession", @"invalidSignOnCount", @"itemKeys", @"keepMountPoint", @"lastAccessDate", @"lLAddress", @"locked", @"maximumMountPointsAllowed", @"mediaWaitLastSession", @"nodeName", @"nodeType", @"operationItemType", @"optionSet", @"passwordExpirationPeriod", @"passwordSetDate", @"platformName", @"proxyNodeAgent", @"proxyNodeTarget", @"registeringAdmin", @"registrationDate", @"sessionInitiation", @"tcpAddress", @"tcpName", @"transactionGroupMax", @"url", @"validateProtocol", @"name", nil];
+	[mapping mapAttributes:@"aggregation", @"archiveDeleteAllowed", @"autoFilespaceRename", @"backupDeleteAllowed", @"bytesReceivedLastSession", @"bytesSendLastSession", @"clientLevel", @"clientOSLevel", @"clientRelease", @"clientSubLevel", @"clientVersion", @"collocationGroupName", @"communicationMethodLastSession", @"communicationWaitLastSession", @"compression", @"contact", @"dataReadPath", @"dataWritePath", @"domainName", @"durationOfLastSession", @"emailAddress", @"guid",@"hLAddress", @"idleWaitLastSession", @"invalidSignOnCount", @"itemKeys", @"keepMountPoint", @"lastAccessDate", @"lLAddress", @"locked", @"maximumMountPointsAllowed", @"mediaWaitLastSession", @"nodeName", @"nodeType", @"operationItemType", @"optionSet", @"passwordExpirationPeriod", @"passwordSetDate", @"platformName", @"proxyNodeAgent", @"proxyNodeTarget", @"registeringAdmin", @"registrationDate", @"sessionInitiation", @"tcpAddress", @"tcpName", @"transactionGroupMax", @"url", @"validateProtocol", @"name", nil];
 	return mapping;
 }
 @end
@@ -247,7 +247,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ClientOptionSet class]];
-	[mapping mapAttributes:@"force", @"runningProcesses", @"itemKeys", @"obsolete", @"operationItemType", @"optionName", @"optionSetName", @"optionValue", @"sequenceNumber", @"whenObsolete", @"name", nil];
+	[mapping mapAttributes:@"force",@"itemKeys", @"obsolete", @"operationItemType", @"optionName", @"optionSetName", @"optionValue", @"sequenceNumber", @"whenObsolete", @"name", nil];
 	return mapping;
 }
 @end
@@ -258,7 +258,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ClientSchedule class]];
-	[mapping mapAttributes:@"action", @"lastUpdate", @"lastUpdateBy", @"dayOfMonth", @"dayOfWeek", @"domainName", @"duration", @"durationUnits", @"expiration", @"runningProcesses", @"itemKeys", @"month", @"objects", @"operationItemType", @"options", @"period", @"periodUnits", @"priority", @"profile", @"scheduleName", @"scheduleStyle", @"startDate", @"startTime", @"weekOfMonth", @"name", nil];
+	[mapping mapAttributes:@"action", @"lastUpdate", @"lastUpdateBy", @"dayOfMonth", @"dayOfWeek", @"domainName", @"duration", @"durationUnits", @"expiration",@"itemKeys", @"month", @"objects", @"operationItemType", @"options", @"period", @"periodUnits", @"priority", @"profile", @"scheduleName", @"scheduleStyle", @"startDate", @"startTime", @"weekOfMonth", @"name", nil];
 
     [mapping mapKeyPath:@"description" toAttribute:@"scheduleDescription"];
 	
@@ -272,7 +272,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[CollocationGroup class]];
-	[mapping mapAttributes:@"collocationGroupName", @"runningProcesses", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"nodeName", @"operationItemType", @"name", nil];
+	[mapping mapAttributes:@"collocationGroupName",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"nodeName", @"operationItemType", @"name", nil];
     
     [mapping mapKeyPath:@"description" toAttribute:@"collocationGroupDescription"];
     
@@ -286,7 +286,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ConnectedServer class]];
-	[mapping mapAttributes:@"allowReplacement", @"archiveDeleteAllowed", @"bytesReceivedLastSession", @"bytesSendLastSession", @"communicationMethodLastSession", @"communicationWaitLastSession", @"compression", @"durationOfLastSession", @"graceDeletionPeriod", @"runningProcesses", @"hLAddress", @"idleWaitLastSession", @"invalidSignOnCount", @"itemKeys", @"lastAccessDate", @"lLAddress", @"locked", @"mediaWaitLastSession", @"nodeName", @"operationItemType", @"passwordSetDate", @"profile", @"registeringAdmin", @"registrationDate", @"serverName", @"serverPasswordSet", @"url", @"validateProtocol", @"virtualVolumeInvalidSignOnCount", @"virtualVolumePasswordSet", @"virtualVolumePasswordSetDate", @"name", nil];
+	[mapping mapAttributes:@"allowReplacement", @"archiveDeleteAllowed", @"bytesReceivedLastSession", @"bytesSendLastSession", @"communicationMethodLastSession", @"communicationWaitLastSession", @"compression", @"durationOfLastSession", @"graceDeletionPeriod",@"hLAddress", @"idleWaitLastSession", @"invalidSignOnCount", @"itemKeys", @"lastAccessDate", @"lLAddress", @"locked", @"mediaWaitLastSession", @"nodeName", @"operationItemType", @"passwordSetDate", @"profile", @"registeringAdmin", @"registrationDate", @"serverName", @"serverPasswordSet", @"url", @"validateProtocol", @"virtualVolumeInvalidSignOnCount", @"virtualVolumePasswordSet", @"virtualVolumePasswordSetDate", @"name", nil];
     
     [mapping mapKeyPath:@"description" toAttribute:@"connectedServerDescription"];
     
@@ -300,7 +300,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[DatabaseLog class]];
-	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"consumptionResetDate", @"cumulativeConsumtion", @"runningProcesses", @"itemKeys", @"logPoolPages", @"logPoolPctUtil", @"logPoolPctWait", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"operationItemType", @"pageSize", @"pctUtil", @"physicalVolumes", @"totalUsablePages", @"usedPages", @"name", nil];
+	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"consumptionResetDate", @"cumulativeConsumtion",@"itemKeys", @"logPoolPages", @"logPoolPctUtil", @"logPoolPctWait", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"operationItemType", @"pageSize", @"pctUtil", @"physicalVolumes", @"totalUsablePages", @"usedPages", @"name", nil];
 	return mapping;
 }
 @end
@@ -311,7 +311,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Datamover class]];
-	[mapping mapAttributes:@"dataFormat", @"runningProcesses", @"hLAddress", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"lLAddress", @"moverName", @"moverType", @"online", @"operationItemType", @"userName", nil];
+	[mapping mapAttributes:@"dataFormat",@"hLAddress", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"lLAddress", @"moverName", @"moverType", @"online", @"operationItemType", @"userName", nil];
 	return mapping;
 }
 @end
@@ -322,7 +322,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Drive class]];
-	[mapping mapAttributes:@"acsDriveId", @"allocatedTo", @"cleaningFrequency", @"deviceType", @"driveName", @"driveSerial", @"driveState", @"runningProcesses", @"online", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"operationItemType", @"readFormats", @"volumeName", @"writeFormats", @"name", nil];
+	[mapping mapAttributes:@"acsDriveId", @"allocatedTo", @"cleaningFrequency", @"deviceType", @"driveName", @"driveSerial", @"driveState",@"online", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"operationItemType", @"readFormats", @"volumeName", @"writeFormats", @"name", nil];
 	return mapping;
 }
 @end
@@ -333,7 +333,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Library class]];
-	[mapping mapAttributes:@"acsId", @"autolabel", @"externalMgr", @"runningProcesses", @"itemKeys", @"lanFree", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"librarySerial", @"libraryType", @"obeyMountRetention", @"operationItemType", @"primaryLibMgr", @"privateCategory", @"relabelScratch", @"resetDrives", @"scratchCategory", @"shared", @"wormScratchCat", @"name", nil];
+	[mapping mapAttributes:@"acsId", @"autolabel", @"externalMgr",@"itemKeys", @"lanFree", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"librarySerial", @"libraryType", @"obeyMountRetention", @"operationItemType", @"primaryLibMgr", @"privateCategory", @"relabelScratch", @"resetDrives", @"scratchCategory", @"shared", @"wormScratchCat", @"name", nil];
 	return mapping;
 }
 @end
@@ -344,7 +344,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[LibraryVolume class]];
-	[mapping mapAttributes:@"cleaningsLeft", @"devType", @"runningProcesses", @"homeElement", @"itemKeys", @"lastUse", @"libraryName", @"mediaType", @"operationItemType", @"owner", @"status", @"volumeName", @"name", nil];
+	[mapping mapAttributes:@"cleaningsLeft", @"devType",@"homeElement", @"itemKeys", @"lastUse", @"libraryName", @"mediaType", @"operationItemType", @"owner", @"status", @"volumeName", @"name", nil];
 	return mapping;
 }
 @end
@@ -355,7 +355,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ManagementClass class]];
-	[mapping mapAttributes:@"autoMigrateOnNonUse", @"className", @"defaultManagementClass", @"domainName", @"runningProcesses", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"migrationDestination", @"migrationRequiresBackup", @"operationItemType", @"profile", @"setName", @"spaceManagementTechnique", @"name", nil];
+	[mapping mapAttributes:@"autoMigrateOnNonUse", @"className", @"defaultManagementClass", @"domainName",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"migrationDestination", @"migrationRequiresBackup", @"operationItemType", @"profile", @"setName", @"spaceManagementTechnique", @"name", nil];
     
     [mapping mapKeyPath:@"description" toAttribute:@"managementClassDescription"];
     
@@ -369,7 +369,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Path class]];
-	[mapping mapAttributes:@"destinationName", @"destionationType", @"device", @"directory", @"externalManager", @"runningProcesses", @"initiatorId", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"lun", @"nodeName", @"online", @"operationItemType", @"sourceName", @"sourceType", @"name", nil];
+	[mapping mapAttributes:@"destinationName", @"destionationType", @"device", @"directory", @"externalManager",@"initiatorId", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"lun", @"nodeName", @"online", @"operationItemType", @"sourceName", @"sourceType", @"name", nil];
 	return mapping;
 }
 @end
@@ -380,7 +380,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[PolicySet class]];
-	[mapping mapAttributes:@"defaultManagementClass", @"domainName", @"runningProcesses", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"profile", @"setName", @"name", nil];
+	[mapping mapAttributes:@"defaultManagementClass", @"domainName",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"profile", @"setName", @"name", nil];
     
     [mapping mapKeyPath:@"description" toAttribute:@"policySetDescription"];
     
@@ -394,7 +394,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmProcess class]];
-	[mapping mapAttributes:@"bytesProcessed", @"filesProcessed", @"runningProcesses", @"itemKeys", @"operationItemType", @"processNumber", @"startDate", @"status", @"name", nil];
+	[mapping mapAttributes:@"bytesProcessed", @"filesProcessed",@"itemKeys", @"operationItemType", @"processNumber", @"startDate", @"status", @"name", nil];
     
     [mapping mapKeyPath:@"description" toAttribute:@"tsmProcessDescription"];
     
@@ -408,7 +408,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ServerScript class]];
-	[mapping mapAttributes:@"command", @"runningProcesses", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"lineNumber", @"operationItemType", @"scriptName", @"name", nil];
+	[mapping mapAttributes:@"command",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"lineNumber", @"operationItemType", @"scriptName", @"name", nil];
 	return mapping;
 }
 @end
@@ -419,7 +419,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[StoragePool class]];
-	[mapping mapAttributes:@"access", @"activeDataPools", @"amountMigrated", @"cache", @"collocate", @"continueCopyOnError", @"cRCData", @"delayPeriodForVolumeReuse", @"deviceClassName", @"elapsedMigrationTime", @"estimatedCapacity", @"runningProcesses", @"highMigPct", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"lowMigPct", @"maximumScratchVolumesAllowed", @"maximumSizeThreshold", @"migrationContinue", @"migrationDelay", @"migrationInProgess", @"migrationProcesses", @"nextStoragePool", @"numberOfScratchVolumesUsed", @"offsiteReclamationLimit", @"operationItemType", @"overflowLocation", @"pctLogical", @"pctMigr", @"pctUtil", @"reclaimStoragePool", @"reclamationInProgress", @"reclamationProcesses", @"reclamationThreshold", @"reclamationType", @"shredCount", @"spaceTriggerUtil", @"storagePoolDataFormat", @"storagePoolName", @"storagePoolType", @"deviceClassAccessStrategie", @"autoCopy", @"deDuplicateData", @"identifyProcess", @"name", nil];
+	[mapping mapAttributes:@"access", @"activeDataPools", @"amountMigrated", @"cache", @"collocate", @"continueCopyOnError", @"cRCData", @"delayPeriodForVolumeReuse", @"deviceClassName", @"elapsedMigrationTime", @"estimatedCapacity",@"highMigPct", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"lowMigPct", @"maximumScratchVolumesAllowed", @"maximumSizeThreshold", @"migrationContinue", @"migrationDelay", @"migrationInProgess", @"migrationProcesses", @"nextStoragePool", @"numberOfScratchVolumesUsed", @"offsiteReclamationLimit", @"operationItemType", @"overflowLocation", @"pctLogical", @"pctMigr", @"pctUtil", @"reclaimStoragePool", @"reclamationInProgress", @"reclamationProcesses", @"reclamationThreshold", @"reclamationType", @"shredCount", @"spaceTriggerUtil", @"storagePoolDataFormat", @"storagePoolName", @"storagePoolType", @"deviceClassAccessStrategie", @"autoCopy", @"deDuplicateData", @"identifyProcess", @"name", nil];
 
     [mapping mapKeyPath:@"description" toAttribute:@"storagePoolDescription"];
     [mapping mapKeyPath:@"copyStoragePools" toAttribute:@"cpyStoragePools"];
@@ -434,7 +434,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[StoragePoolVolume class]];
-	[mapping mapAttributes:@"access", @"beginReclaimPeriod", @"dateBecamePending", @"dateLastRead", @"dateLastWritten", @"deviceClassName", @"driveEncryptionKeyManager", @"endReclaimPeriod", @"estimatedCapacity", @"runningProcesses", @"errorState", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"mvsLanfreeCapable", @"numberOfReadErrors", @"numberOfTimesMounted", @"numberOfWritableSides", @"numberOfWriteErrors", @"operationItemType", @"pctReclaimableSpace", @"pctUtil", @"scaledCapacityApplied", @"scratchVolume", @"storagePoolName", @"volumeLocation", @"volumeName", @"volumeStatus", @"writePassNumber", @"name", nil];
+	[mapping mapAttributes:@"access", @"beginReclaimPeriod", @"dateBecamePending", @"dateLastRead", @"dateLastWritten", @"deviceClassName", @"driveEncryptionKeyManager", @"endReclaimPeriod", @"estimatedCapacity",@"errorState", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"mvsLanfreeCapable", @"numberOfReadErrors", @"numberOfTimesMounted", @"numberOfWritableSides", @"numberOfWriteErrors", @"operationItemType", @"pctReclaimableSpace", @"pctUtil", @"scaledCapacityApplied", @"scratchVolume", @"storagePoolName", @"volumeLocation", @"volumeName", @"volumeStatus", @"writePassNumber", @"name", nil];
 	return mapping;
 }
 @end
@@ -445,7 +445,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmAdministrator class]];
-	[mapping mapAttributes:@"administratorName", @"analystPrivilege", @"clientAccessPrivilege", @"clientOwnerPrivilege", @"contact", @"emailAddress", @"runningProcesses", @"invalidSignOnCount", @"itemKeys", @"lastAccessDate", @"locked", @"operationItemType", @"operatorPrivilege", @"passwordExpirationPeriod", @"passwordSetDate", @"policyPrivilege", @"profile", @"registeringAdmin", @"registrationDate", @"storagePrivilege", @"systemPrivilege", @"name", nil];
+	[mapping mapAttributes:@"administratorName", @"analystPrivilege", @"clientAccessPrivilege", @"clientOwnerPrivilege", @"contact", @"emailAddress",@"invalidSignOnCount", @"itemKeys", @"lastAccessDate", @"locked", @"operationItemType", @"operatorPrivilege", @"passwordExpirationPeriod", @"passwordSetDate", @"policyPrivilege", @"profile", @"registeringAdmin", @"registrationDate", @"storagePrivilege", @"systemPrivilege", @"name", nil];
 	return mapping;
 }
 @end
@@ -456,7 +456,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmSession class]];
-	[mapping mapAttributes:@"bytesReceived", @"bytesSent", @"clientName", @"clientPlatform", @"communicationMethod", @"runningProcesses", @"inputMountWait", @"inputVolAccess", @"inputVolWait", @"itemKeys", @"lastVerb", @"mountPointWait", @"operationItemType", @"outputMountWait", @"outputVolAccess", @"outputVolWait", @"ownerName", @"sessionId", @"sessionState", @"sessionType", @"startDate", @"verbState", @"waitTime", @"name", nil];
+	[mapping mapAttributes:@"bytesReceived", @"bytesSent", @"clientName", @"clientPlatform", @"communicationMethod",@"inputMountWait", @"inputVolAccess", @"inputVolWait", @"itemKeys", @"lastVerb", @"mountPointWait", @"operationItemType", @"outputMountWait", @"outputVolAccess", @"outputVolWait", @"ownerName", @"sessionId", @"sessionState", @"sessionType", @"startDate", @"verbState", @"waitTime", @"name", nil];
 	return mapping;
 }
 @end

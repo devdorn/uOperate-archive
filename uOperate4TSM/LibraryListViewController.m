@@ -215,7 +215,6 @@
     cell.accessibilityValue = [Common accessibilityValueForObject:library staticValue:nil];
     
     [[cell headlineLabel]setText:[library libraryName]];
-    [cell setHideProcessIndicatorButton:!library.hasRunningProcesses];
 
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:[library libraryType], [library primaryLibMgr], [library externalMgr], nil];
     [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];

@@ -54,7 +54,6 @@
     
     UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:isOnline];
     [[cell rightImageView] setImage:statusImage];
-    [cell setHideProcessIndicatorButton:!drive.hasRunningProcesses];
     
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];

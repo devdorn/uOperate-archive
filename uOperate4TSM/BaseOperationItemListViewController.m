@@ -558,21 +558,6 @@
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
-- (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-    BaseOperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
-    
-    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
-                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
-    
-    // Create a new DetailViewController and set its item
-    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithServer:self.currentServer andOperationItem:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-    
-    [detailController setTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"], [detail title]]];
-    
-    _shouldClosePopoverOnInterfaceRotation = YES;
-    [self presentPopoverControllerWithViewController:detailController sender:sender];
-}
-
 - (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
     BaseOperationItem *detail = [self operationItemForIndex:0];
     
@@ -582,7 +567,7 @@
     // Create a new DetailViewController and set its item
     OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithServer:self.currentServer andOperationItemType:detail.operationItemType andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
-    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.2"]];
+    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"]];
     
     _shouldClosePopoverOnInterfaceRotation = NO;
     [self presentPopoverControllerWithViewController:detailController sender:sender];

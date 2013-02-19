@@ -38,12 +38,11 @@
     [super awakeFromNib];
     _defaultLabelWidth = self.headlineLabel.frame.size.width;
     
-    self.symbolLabel.hidden = YES;
     UIFont *urwTecSymbol = [UIFont fontWithName:@"UrwTec Symbol" size:36.0];
     self.symbolLabel.backgroundColor = [UIColor clearColor];
-    [self.symbolLabel setFont:urwTecSymbol];
+    self.symbolLabel.font = urwTecSymbol;
+    self.symbolLabel.text = @"";
 
-    [[UTThemeManager sharedTheme]setImagesForProcessLogButton:self.processInfoButton];
     [[UTThemeManager sharedTheme]setImagesForInfoButton:self.infoButton];
 }
 
@@ -83,45 +82,37 @@
 }
 
 - (void)layoutSubviews {
-//    XLog();
     [super layoutSubviews];
 
-    if (self.isSimpleStyle) {
-        self.hideProcessIndicatorButton = YES;
-    } else {
-        // we need the checkmark / content stay positioned. Without the change of the width, the images would look "unsettled"
-        self.contentView.width = self.width - self.accessoryView.width - DEFAULT_MARGIN_RIGHT;
+    // we need the checkmark / content stay positioned. Without the change of the width, the images would look "unsettled"
+    self.contentView.width = self.width - self.accessoryView.width - DEFAULT_MARGIN_RIGHT;
 
-        _deviderImageView.left = self.contentView.right - _deviderImageView.width;
-        _deviderImageView.height = self.height;
-        
-        CGFloat processInfoButtonRight = _deviderImageView.left - MARGIN;
-        
-        // only, if we have status icons
-        if (self.rightImageView.image) {
-            self.rightImageView.right = _deviderImageView.right - MARGIN;
-            
-            if (!_statusDeviderImageView) {
-                _statusDeviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
-                [self.contentView addSubview:_statusDeviderImageView];
-            }
-            
-            _statusDeviderImageView.left = self.rightImageView.left - (self.contentView.right - self.rightImageView.right - _statusDeviderImageView.width);
-            _statusDeviderImageView.height = self.height;
-            
-            processInfoButtonRight = _statusDeviderImageView.left - MARGIN;
-        }
+    _deviderImageView.left = self.contentView.right - _deviderImageView.width;
+    _deviderImageView.height = self.height;
     
-        CGFloat maxLeft = self.processInfoButton.left;
-        self.processInfoButton.right = processInfoButtonRight;
-        if (!self.symbolLabel.hidden) {
-            self.symbolLabel.right = self.processInfoButton.left - 5.0;
-            maxLeft = self.symbolLabel.left;
+    CGFloat symbolLabelRight = _deviderImageView.left - MARGIN;
+    
+    // only, if we have status icons
+    if (self.rightImageView.image) {
+        self.rightImageView.right = _deviderImageView.right - MARGIN;
+        
+        if (!_statusDeviderImageView) {
+            _statusDeviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
+            [self.contentView addSubview:_statusDeviderImageView];
         }
         
-        _defaultLabelWidth =  maxLeft - 2 * MARGIN - ((!self.infoButton.isHidden) ? self.infoButton.right : 0);
-        [self setLabelWidth:_defaultLabelWidth];
+        _statusDeviderImageView.left = self.rightImageView.left - (self.contentView.right - self.rightImageView.right - _statusDeviderImageView.width);
+        _statusDeviderImageView.height = self.height;
+        
+        symbolLabelRight = _statusDeviderImageView.left - MARGIN;
     }
+
+    CGFloat maxLeft = self.symbolLabel.left;
+    self.symbolLabel.right = symbolLabelRight;
+    
+    _defaultLabelWidth =  maxLeft - 2 * MARGIN - ((!self.infoButton.isHidden) ? self.infoButton.right : 0);
+    [self setLabelWidth:_defaultLabelWidth];
+    
 }
 
 - (void)setLabelWidth:(CGFloat)width {
@@ -149,25 +140,6 @@
      _hideInfoButton = hide;
 }
 
-- (void)setHideProcessIndicatorButton:(BOOL)hide {
-    CGFloat x = self.processInfoButton.frame.origin.x;
-    if (hide) {
-        if (!_hideProcessIndicatorButton) {
-            self.headlineLabel.frame = [Common frame:self.headlineLabel.frame expantToRight:x + self.processInfoButton.frame.size.width];
-            self.subline1Label.frame = [Common frame:self.subline1Label.frame expantToRight:x + self.processInfoButton.frame.size.width];
-            self.subline2Label.frame = [Common frame:self.subline2Label.frame expantToRight:x + self.processInfoButton.frame.size.width];
-        }
-    } else {
-        if (_hideProcessIndicatorButton) {
-            self.headlineLabel.frame = [Common frame:self.headlineLabel.frame expantToRight:x - (_defaultLabelWidth + MARGIN)];
-            self.subline1Label.frame = [Common frame:self.subline1Label.frame expantToRight:x - (_defaultLabelWidth + MARGIN)];
-            self.subline2Label.frame = [Common frame:self.subline2Label.frame expantToRight:x - (_defaultLabelWidth + MARGIN)];
-        }
-    }
-    [[self processInfoButton] setHidden:hide];
-    _hideProcessIndicatorButton = hide;
-}
-
 
 - (NSIndexPath *)indexPath {
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemCellDelegate)]) {
@@ -179,12 +151,6 @@
 - (IBAction)showItemInfo:(id)sender {
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemCellDelegate)]) {
         [self.delegate showItemInfo:sender forCellAtIndexPath:[self indexPath]];
-    }
-}
-
-- (IBAction)showProcessInfo:(id)sender {
-    if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationItemCellDelegate)]) {
-        [self.delegate showItemProcessesInfo:sender forCellAtIndexPath:[self indexPath]];
     }
 }
 
@@ -254,7 +220,6 @@
 //    XLog();
     [super setHighlighted:highlighted animated:animated];
     self.infoButton.highlighted = NO;
-    self.processInfoButton.highlighted = NO;
     // ok, this seems a little strange (I know!). But since we couldn't save the "selected" state
     // in the cell, and we don't want to change any controller logic for specific cells,....
     // short: when ios want's to highlight a cell, that means the cell is "selected" in our case
@@ -267,10 +232,8 @@
 - (void)setSelectedStateForImages:(BOOL)selected {
 //    XLog(@"selected = %@", [Common localizedBoolean:selected]);
     if (selected) {
-        [self.processInfoButton setImage:[[UTThemeManager sharedTheme]processLogButtonImageForState:UIControlStateSelected] forState:UIControlStateNormal];
         [self.infoButton setImage:[[UTThemeManager sharedTheme]infoButtonImageForState:UIControlStateSelected] forState:UIControlStateNormal];
     } else {
-        [self.processInfoButton setImage:[[UTThemeManager sharedTheme]processLogButtonImageForState:UIControlStateNormal] forState:UIControlStateNormal];
         [self.infoButton setImage:[[UTThemeManager sharedTheme]infoButtonImageForState:UIControlStateNormal] forState:UIControlStateNormal];
     }
 }
@@ -278,7 +241,6 @@
 
 - (void)setAccessibilityLabel:(NSString *)accessibilityLabel {
     [super setAccessibilityLabel:accessibilityLabel];
-    self.processInfoButton.accessibilityLabel = [NSString stringWithFormat:@"Processes for %@", accessibilityLabel];
     self.infoButton.accessibilityLabel = [NSString stringWithFormat:@"Info for %@", accessibilityLabel];
 }
 
@@ -288,7 +250,6 @@
     self.subline2Label = nil;
     self.rightImageView = nil;
     self.infoButton = nil;
-    self.processInfoButton = nil;
     self.symbolLabel = nil;
     self.delegate = nil;
 }

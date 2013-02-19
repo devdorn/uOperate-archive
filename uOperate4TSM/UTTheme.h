@@ -126,7 +126,6 @@
 - (UIBarButtonItem *)actionBarButtonWithTarget:(id)target action:(SEL)selector;
 - (UIBarButtonItem *)settingsBarButtonWithTarget:(id)target action:(SEL)selector;
 
-- (UIButton *)setImagesForProcessLogButton:(UIButton *)button;
 - (UIButton *)setImagesForInfoButton:(UIButton *)button;
 - (UIButton *)setImagesForSelectAllButton:(UIButton *)button;
 - (UIButton *)setImagesForDeselectAllButton:(UIButton *)button;

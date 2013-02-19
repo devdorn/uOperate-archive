@@ -612,22 +612,6 @@
     return barButton;
 }
 
-- (UIButton *)setImagesForProcessLogButton:(UIButton *)button {
-    UIImage *image = [self processLogButtonImageForState:UIControlStateNormal];
-    [button setImage:image forState:UIControlStateNormal];
-    
-    image = [self processLogButtonImageForState:UIControlStateSelected];
-    [button setImage:image forState:UIControlStateSelected];
-    
-    image = [self processLogButtonImageForState:UIControlStateHighlighted];
-    [button setImage:image forState:UIControlStateHighlighted];
-    
-    image = [self processLogButtonImageForState:UIControlStateDisabled];
-    [button setImage:image forState:UIControlStateDisabled];
-    
-    return button;
-}
-
 - (UIButton *)setImagesForInfoButton:(UIButton *)button {
     UIImage *image = [self infoButtonImageForState:UIControlStateNormal];
     [button setImage:image forState:UIControlStateNormal];
