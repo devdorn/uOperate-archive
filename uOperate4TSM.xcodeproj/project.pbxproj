@@ -148,8 +148,8 @@
 		0173253A166CE9EB0084A598 /* TsmServerMenuListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01732539166CE9EA0084A598 /* TsmServerMenuListViewController.m */; };
 		0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */; };
 		017BD3D11599D7CC00846200 /* OperationsQuickInfoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D01599D7CC00846200 /* OperationsQuickInfoViewController.m */; };
-		017BD3D51599D9B400846200 /* OperationItemActionsLogCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */; };
-		017BD3D71599D9D700846200 /* OperationItemActionsLogCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */; };
+		017BD3D51599D9B400846200 /* OperationsQuickInfoCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* OperationsQuickInfoCell.m */; };
+		017BD3D71599D9D700846200 /* OperationsQuickInfoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D61599D9D700846200 /* OperationsQuickInfoCell.xib */; };
 		01839E3815DBA1B600753A95 /* AuthenticationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01839E3615DBA1B600753A95 /* AuthenticationViewController.m */; };
 		0189D44A16314F0B00A84A2B /* next_btn_highlighted.png in Resources */ = {isa = PBXBuildFile; fileRef = 0189D44716314F0B00A84A2B /* next_btn_highlighted.png */; };
 		0189D44B16314F0B00A84A2B /* next_btn_selected.png in Resources */ = {isa = PBXBuildFile; fileRef = 0189D44816314F0B00A84A2B /* next_btn_selected.png */; };
@@ -345,7 +345,7 @@
 		01B46A99167A43DD00BA09C9 /* GlobalCategories.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D899021594B82200D3C775 /* GlobalCategories.m */; };
 		01B46A9A167A43DD00BA09C9 /* RoundedRectView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D8990C15984E1200D3C775 /* RoundedRectView.m */; };
 		01B46A9B167A43DD00BA09C9 /* OperationsQuickInfoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D01599D7CC00846200 /* OperationsQuickInfoViewController.m */; };
-		01B46A9C167A43DD00BA09C9 /* OperationItemActionsLogCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */; };
+		01B46A9C167A43DD00BA09C9 /* OperationsQuickInfoCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* OperationsQuickInfoCell.m */; };
 		01B46A9D167A43DD00BA09C9 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27795159A0C4400A3E0F6 /* User.m */; };
 		01B46A9E167A43DD00BA09C9 /* OperationItemActionParameterGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */; };
 		01B46A9F167A43DD00BA09C9 /* OperationItemActionsReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 01192429159C4EFF0007F253 /* OperationItemActionsReader.m */; };
@@ -439,7 +439,7 @@
 		01B46AF9167A43DD00BA09C9 /* OperationsMenu.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0136C859156AB6A60085118A /* OperationsMenu.plist */; };
 		01B46AFA167A43DD00BA09C9 /* OperationItemCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01A6E5B31588F0D5002FB79B /* OperationItemCell.xib */; };
 		01B46AFB167A43DD00BA09C9 /* FormFieldCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01B0EBB215935B8A001836C9 /* FormFieldCell.xib */; };
-		01B46AFC167A43DD00BA09C9 /* OperationItemActionsLogCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */; };
+		01B46AFC167A43DD00BA09C9 /* OperationsQuickInfoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D61599D9D700846200 /* OperationsQuickInfoCell.xib */; };
 		01B46AFD167A43DD00BA09C9 /* LibraryActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119242B159C55D20007F253 /* LibraryActions.plist */; };
 		01B46AFE167A43DD00BA09C9 /* DriveActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119242D159DE9330007F253 /* DriveActions.plist */; };
 		01B46AFF167A43DD00BA09C9 /* VolRangeAndVolListView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01E40C0515A74ED100ADD71B /* VolRangeAndVolListView.xib */; };
@@ -989,9 +989,9 @@
 		0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterGroup.m; sourceTree = "<group>"; };
 		017BD3CF1599D7CC00846200 /* OperationsQuickInfoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsQuickInfoViewController.h; sourceTree = "<group>"; };
 		017BD3D01599D7CC00846200 /* OperationsQuickInfoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsQuickInfoViewController.m; sourceTree = "<group>"; };
-		017BD3D31599D9B400846200 /* OperationItemActionsLogCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionsLogCell.h; sourceTree = "<group>"; };
-		017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionsLogCell.m; sourceTree = "<group>"; };
-		017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = OperationItemActionsLogCell.xib; sourceTree = "<group>"; };
+		017BD3D31599D9B400846200 /* OperationsQuickInfoCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsQuickInfoCell.h; sourceTree = "<group>"; };
+		017BD3D41599D9B400846200 /* OperationsQuickInfoCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsQuickInfoCell.m; sourceTree = "<group>"; };
+		017BD3D61599D9D700846200 /* OperationsQuickInfoCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = OperationsQuickInfoCell.xib; sourceTree = "<group>"; };
 		017E724215A493440004210D /* BaseUOperateModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BaseUOperateModel.h; sourceTree = "<group>"; };
 		01839E3515DBA1B600753A95 /* AuthenticationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AuthenticationViewController.h; sourceTree = "<group>"; };
 		01839E3615DBA1B600753A95 /* AuthenticationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AuthenticationViewController.m; sourceTree = "<group>"; };
@@ -1685,9 +1685,9 @@
 				01A6E5B11588F0D5002FB79B /* OperationItemCell.h */,
 				01A6E5B21588F0D5002FB79B /* OperationItemCell.m */,
 				01A6E5B31588F0D5002FB79B /* OperationItemCell.xib */,
-				017BD3D31599D9B400846200 /* OperationItemActionsLogCell.h */,
-				017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */,
-				017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */,
+				017BD3D31599D9B400846200 /* OperationsQuickInfoCell.h */,
+				017BD3D41599D9B400846200 /* OperationsQuickInfoCell.m */,
+				017BD3D61599D9D700846200 /* OperationsQuickInfoCell.xib */,
 				01F8A03815FA23BD004D7FEC /* ServerMenuCell.h */,
 				01F8A03915FA23BE004D7FEC /* ServerMenuCell.m */,
 				01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */,
@@ -2514,7 +2514,7 @@
 				01B46AF9167A43DD00BA09C9 /* OperationsMenu.plist in Resources */,
 				01B46AFA167A43DD00BA09C9 /* OperationItemCell.xib in Resources */,
 				01B46AFB167A43DD00BA09C9 /* FormFieldCell.xib in Resources */,
-				01B46AFC167A43DD00BA09C9 /* OperationItemActionsLogCell.xib in Resources */,
+				01B46AFC167A43DD00BA09C9 /* OperationsQuickInfoCell.xib in Resources */,
 				01B46AFD167A43DD00BA09C9 /* LibraryActions.plist in Resources */,
 				01B46AFE167A43DD00BA09C9 /* DriveActions.plist in Resources */,
 				01B46AFF167A43DD00BA09C9 /* VolRangeAndVolListView.xib in Resources */,
@@ -2730,7 +2730,7 @@
 				0136C85A156AB6A60085118A /* OperationsMenu.plist in Resources */,
 				01A6E5B51588F0D5002FB79B /* OperationItemCell.xib in Resources */,
 				01B0EBB315935B8B001836C9 /* FormFieldCell.xib in Resources */,
-				017BD3D71599D9D700846200 /* OperationItemActionsLogCell.xib in Resources */,
+				017BD3D71599D9D700846200 /* OperationsQuickInfoCell.xib in Resources */,
 				0119242C159C55D20007F253 /* LibraryActions.plist in Resources */,
 				0119242E159DE9330007F253 /* DriveActions.plist in Resources */,
 				01E40C0615A74ED200ADD71B /* VolRangeAndVolListView.xib in Resources */,
@@ -3049,7 +3049,7 @@
 				01B46A99167A43DD00BA09C9 /* GlobalCategories.m in Sources */,
 				01B46A9A167A43DD00BA09C9 /* RoundedRectView.m in Sources */,
 				01B46A9B167A43DD00BA09C9 /* OperationsQuickInfoViewController.m in Sources */,
-				01B46A9C167A43DD00BA09C9 /* OperationItemActionsLogCell.m in Sources */,
+				01B46A9C167A43DD00BA09C9 /* OperationsQuickInfoCell.m in Sources */,
 				01B46A9D167A43DD00BA09C9 /* User.m in Sources */,
 				01B46A9E167A43DD00BA09C9 /* OperationItemActionParameterGroup.m in Sources */,
 				01B46A9F167A43DD00BA09C9 /* OperationItemActionsReader.m in Sources */,
@@ -3198,7 +3198,7 @@
 				01D899031594B82200D3C775 /* GlobalCategories.m in Sources */,
 				01D8990D15984E1200D3C775 /* RoundedRectView.m in Sources */,
 				017BD3D11599D7CC00846200 /* OperationsQuickInfoViewController.m in Sources */,
-				017BD3D51599D9B400846200 /* OperationItemActionsLogCell.m in Sources */,
+				017BD3D51599D9B400846200 /* OperationsQuickInfoCell.m in Sources */,
 				01A27796159A0C4400A3E0F6 /* User.m in Sources */,
 				0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */,
 				0119242A159C4EFF0007F253 /* OperationItemActionsReader.m in Sources */,

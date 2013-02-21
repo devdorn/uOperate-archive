@@ -1,5 +1,5 @@
 //
-//  OperationItemActionsLog.h
+//  OperationsQuickInfoViewController.h
 //  uOperate4TSM
 //
 //  Created by Bernhard Dorn on 26.06.12.
@@ -8,10 +8,10 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseUITableViewController.h"
-#import "OperationItemActionsLogCell.h"
+#import "OperationsQuickInfoCell.h"
 #import "TsmServer.h"
 
-@interface OperationsQuickInfoViewController : BaseUITableViewController <OperationItemActionsLogCellDelegate> 
+@interface OperationsQuickInfoViewController : BaseUITableViewController <OperationsQuickInfoCellDelegate> 
 
 @property (nonatomic, strong) TsmServer *currentServer;
 

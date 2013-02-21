@@ -1,5 +1,5 @@
 //
-//  OperationItemActionsLog.m
+//  OperationsQuickInfoViewController.m
 //  uOperate4TSM
 //
 //  Created by Bernhard Dorn on 26.06.12.
@@ -7,7 +7,7 @@
 //
 
 #import "OperationsQuickInfoViewController.h"
-#import "OperationItemActionsLogCell.h"
+#import "OperationsQuickInfoCell.h"
 #import "OperationsQuickInfoEntry.h"
 #import "OperationsStore.h"
 #import "UIView+Size.h"
@@ -39,7 +39,7 @@
             [[self navigationItem] setLeftBarButtonItem:doneItem];
         }
         self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
-        self.tableView.rowHeight = OperationItemActionsLogCell.rowHeight;
+        self.tableView.rowHeight = OperationsQuickInfoCell.rowHeight;
         self.showAlternateCellColoring = YES;
     }
     return self;
@@ -50,10 +50,10 @@
     [super viewDidLoad];
     
     // Load the NIB files
-    UINib *nib = [UINib nibWithNibName:OperationItemActionsLogCell.nibName bundle:nil];
+    UINib *nib = [UINib nibWithNibName:OperationsQuickInfoCell.nibName bundle:nil];
     
     // Register this NIB which contains the cell
-    [[self tableView] registerNib:nib forCellReuseIdentifier:OperationItemActionsLogCell.cellIdentifier];
+    [[self tableView] registerNib:nib forCellReuseIdentifier:OperationsQuickInfoCell.cellIdentifier];
 }
 
 - (void)refreshData {
@@ -87,7 +87,7 @@
                                                        completion:NULL];
 }
 
-#pragma mark - OperationItemActionsLogCellDelegate
+#pragma mark - OperationsQuickInfoCellDelegate
 
 - (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell {
     return [[self tableView] indexPathForCell:cell];
@@ -100,7 +100,7 @@
     _alertView = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"OperationsQuickInfoViewController.AlertView.CancelProcess.title"]
                                                                             message:logEntry.processItemTitle
        onOk:^{
-           OperationItemActionsLogCell *cell = (OperationItemActionsLogCell *) [self.tableView cellForRowAtIndexPath:indexPath];
+           OperationsQuickInfoCell *cell = (OperationsQuickInfoCell *) [self.tableView cellForRowAtIndexPath:indexPath];
            [cell showActivity:YES];
            
            [[OperationsStore sharedStore]cancelProcessForServer:self.currentServer
@@ -128,7 +128,7 @@
     _alertView = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"OperationsQuickInfoViewController.AlertView.ReplyProcess.title"]
                                                                             message:logEntry.processItemTitle
                                                                                onOk:^{
-       OperationItemActionsLogCell *cell = (OperationItemActionsLogCell *) [self.tableView cellForRowAtIndexPath:indexPath];
+       OperationsQuickInfoCell *cell = (OperationsQuickInfoCell *) [self.tableView cellForRowAtIndexPath:indexPath];
        [cell showActivity:YES];
        
        [[OperationsStore sharedStore]replyProcessForServer:self.currentServer
@@ -157,7 +157,7 @@
         return messageCell;
     }
     
-    OperationItemActionsLogCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemActionsLogCell.cellIdentifier];
+    OperationsQuickInfoCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationsQuickInfoCell.cellIdentifier];
     cell.delegate = self;
     
     OperationsQuickInfoEntry *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
