@@ -19,7 +19,13 @@ typedef enum {
     ProcessHandlingTypeReply = 1
 } ProcessHandlingType;
 
-@interface OperationItemActionLogEntry : NSObject
+typedef enum {
+    QuickInfoTypeSession = 0,
+    QuickInfoTypeProcess = 1,
+    QuickInfoTypeRequest = 2
+} QuickInfoType;
+
+@interface OperationsQuickInfoEntry : NSObject
 
 @property (nonatomic, copy) NSString *processItemTitle;
 @property (nonatomic, copy) NSString *processDescription;
@@ -27,5 +33,6 @@ typedef enum {
 @property (nonatomic) ProcessStatus processStatus;
 @property (nonatomic, copy) NSString *processId;
 @property (nonatomic, copy) NSString *requestId;
+@property (nonatomic) QuickInfoType quickInfoType;
 
 @end

@@ -13,7 +13,7 @@
 #import "TsmServers.h"
 #import "OperationItemRefreshPostRequest.h"
 #import "Capability.h"
-#import "OperationItemActionLogEntry.h"
+#import "OperationsQuickInfoEntry.h"
 #import "ActionCommand.h"
 #import "AdminSchedule.h"
 #import "ArCopyGroup.h"
@@ -159,13 +159,13 @@
 @end
 
 
-#pragma mark - OperationItemActionLogEntryMappings
+#pragma mark - OperationsQuickInfoEntryMappings
 
-@implementation OperationItemActionLogEntryMappings
+@implementation OperationsQuickInfoEntryMappings
 
 + (RKObjectMapping *)RKObjectMapping {
-    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[OperationItemActionLogEntry class]];
-    [mapping mapAttributes:@"processItemTitle", @"processDescription", @"processStatusText", @"processStatus", @"processId", @"requestId", nil];
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[OperationsQuickInfoEntry class]];
+    [mapping mapAttributes:@"processItemTitle", @"processDescription", @"processStatusText", @"processStatus", @"processId", @"requestId", @"quickInfoType", nil];
     return mapping;
 }
 

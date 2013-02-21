@@ -46,6 +46,10 @@
 
 - (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text {
     
+    if ([text isEqualToString:@"\n"]) {
+        return NO;
+    }
+    
     if (!self.validationExpressions.count) {
         return YES;
     }

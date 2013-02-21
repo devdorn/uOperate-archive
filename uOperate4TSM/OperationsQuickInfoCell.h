@@ -1,5 +1,5 @@
 //
-//  OperationItemActionsLogCell.h
+//  OperationsQuickInfoCell.h
 //  uOperate4TSM
 //
 //  Created by Bernhard Dorn on 26.06.12.
@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@protocol OperationItemActionsLogCellDelegate <NSObject>
+@protocol OperationsQuickInfoCellDelegate <NSObject>
 
 - (void)cancelProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)replyProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
@@ -16,9 +16,9 @@
 
 @end
 
-@interface OperationItemActionsLogCell : UITableViewCell
+@interface OperationsQuickInfoCell : UITableViewCell
 
-@property (nonatomic, weak) id<OperationItemActionsLogCellDelegate> delegate;
+@property (nonatomic, weak) id<OperationsQuickInfoCellDelegate> delegate;
 
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
 @property (weak, nonatomic) IBOutlet UITextView *contentTextView;
