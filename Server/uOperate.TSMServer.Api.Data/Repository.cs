@@ -82,26 +82,14 @@ namespace uOperate.TSMServer.Api.Data {
         }
         #endregion
 
-        #region Processes
+        #region QuickInfos
 
-        public IEnumerable<ActionLogEntry> GetProcessesForTsmServerWithFilter(string serverId,
-            OperationItemType type, BaseOperationItem operationItem) {
-            // DUMMY!!!!! We have to Use itemKeys etc!
-            var data = DemoData.GetActionLogEntriesForTsmServer(serverId);
-
-            if (type != OperationItemType.NotSet) {
-                data = data.Where(al => al.OperationType == type);
-            }
-
-            if (operationItem != null) {
-                data = data.Where(al => al.OperationItemName.Equals(operationItem.Name,
-                    StringComparison.CurrentCultureIgnoreCase));
-            }
-
+        public IEnumerable<OperationsQuickInfoEntry> GetQuickInfos() {
+            var data = DemoData.GetQuickInfosForTsmServer(currentServer.Id);
             return data;
         }
 
-        public ActionLogEntry HandleProcessForTsmServer(string serverId, string id, TsmServerProcessHandlingType type) {
+        public OperationsQuickInfoEntry HandleProcessForTsmServer(string id, TsmServerProcessHandlingType type) {
             switch (type) {
                 case TsmServerProcessHandlingType.NotSet:
                     break;
@@ -113,18 +101,14 @@ namespace uOperate.TSMServer.Api.Data {
                     break;
             }
 
-            var data = DemoData.GetActionLogEntriesForTsmServer(serverId)
+            var data = DemoData.GetQuickInfosForTsmServer(currentServer.Id)
                     .FirstOrDefault(p => p.ProcessId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
 
             return data;
         }
 
-        public IEnumerable<ActionLogEntry> GetProcessesForTsmServer(string serverId) {
-            return DemoData.GetActionLogEntriesForTsmServer(serverId);
-        }
-
-        public ActionLogEntry GetProcessById(string serverId, string id) {
-            return DemoData.GetActionLogEntriesForTsmServer(serverId).FirstOrDefault(ae => ae.ProcessId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
+        public IEnumerable<OperationsQuickInfoEntry> GetQuickInfosForTsmServer() {
+            return DemoData.GetQuickInfosForTsmServer(currentServer.Id);
         }
 
         #endregion

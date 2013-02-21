@@ -109,7 +109,7 @@
     <Compile Include="Controllers\ExecuteController.cs" />
     <Compile Include="Controllers\LibrariesController.cs" />
     <Compile Include="Controllers\LibraryVolumesController.cs" />
-    <Compile Include="Controllers\ProcessesController.cs" />
+    <Compile Include="Controllers\QuickInfosController.cs" />
     <Compile Include="Controllers\RegistrationController.cs" />
     <Compile Include="Controllers\TsmServersController.cs" />
     <Compile Include="Filters\BasicAuthenticationAttribute.cs" />
