@@ -108,7 +108,7 @@
 		013B927C158F641500F43568 /* OperationItemAction.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B927B158F641500F43568 /* OperationItemAction.m */; };
 		013B927F158F649400F43568 /* OperationItemActionParameter.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B927E158F649400F43568 /* OperationItemActionParameter.m */; };
 		013B9283158F64E900F43568 /* OperationItemActionParameterValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */; };
-		013B9286158F68B000F43568 /* OperationItemActionLogEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */; };
+		013B9286158F68B000F43568 /* OperationsQuickInfoEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9285158F68B000F43568 /* OperationsQuickInfoEntry.m */; };
 		013CCA66162852CD00418885 /* checkmark_small@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013CCA64162852CD00418885 /* checkmark_small@2x.png */; };
 		013CCA67162852CD00418885 /* checkmark_small_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013CCA65162852CD00418885 /* checkmark_small_highlighted@2x.png */; };
 		013CCA6916285ABB00418885 /* content_bg@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013CCA6816285ABB00418885 /* content_bg@2x.png */; };
@@ -147,7 +147,7 @@
 		01687B2715EE8662004DFBFC /* devdornCA.der in Resources */ = {isa = PBXBuildFile; fileRef = 01687B2615EE8661004DFBFC /* devdornCA.der */; };
 		0173253A166CE9EB0084A598 /* TsmServerMenuListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01732539166CE9EA0084A598 /* TsmServerMenuListViewController.m */; };
 		0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */; };
-		017BD3D11599D7CC00846200 /* OperationItemActionsLogViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */; };
+		017BD3D11599D7CC00846200 /* OperationsQuickInfoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D01599D7CC00846200 /* OperationsQuickInfoViewController.m */; };
 		017BD3D51599D9B400846200 /* OperationItemActionsLogCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */; };
 		017BD3D71599D9D700846200 /* OperationItemActionsLogCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */; };
 		01839E3815DBA1B600753A95 /* AuthenticationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01839E3615DBA1B600753A95 /* AuthenticationViewController.m */; };
@@ -339,12 +339,12 @@
 		01B46A93167A43DD00BA09C9 /* OperationItemAction.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B927B158F641500F43568 /* OperationItemAction.m */; };
 		01B46A94167A43DD00BA09C9 /* OperationItemActionParameter.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B927E158F649400F43568 /* OperationItemActionParameter.m */; };
 		01B46A95167A43DD00BA09C9 /* OperationItemActionParameterValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */; };
-		01B46A96167A43DD00BA09C9 /* OperationItemActionLogEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */; };
+		01B46A96167A43DD00BA09C9 /* OperationsQuickInfoEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = 013B9285158F68B000F43568 /* OperationsQuickInfoEntry.m */; };
 		01B46A97167A43DD00BA09C9 /* OperationItemActionParameterValuesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B0EBAD159203DD001836C9 /* OperationItemActionParameterValuesViewController.m */; };
 		01B46A98167A43DD00BA09C9 /* FormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B0EBB015935B17001836C9 /* FormFieldCell.m */; };
 		01B46A99167A43DD00BA09C9 /* GlobalCategories.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D899021594B82200D3C775 /* GlobalCategories.m */; };
 		01B46A9A167A43DD00BA09C9 /* RoundedRectView.m in Sources */ = {isa = PBXBuildFile; fileRef = 01D8990C15984E1200D3C775 /* RoundedRectView.m */; };
-		01B46A9B167A43DD00BA09C9 /* OperationItemActionsLogViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */; };
+		01B46A9B167A43DD00BA09C9 /* OperationsQuickInfoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D01599D7CC00846200 /* OperationsQuickInfoViewController.m */; };
 		01B46A9C167A43DD00BA09C9 /* OperationItemActionsLogCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */; };
 		01B46A9D167A43DD00BA09C9 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27795159A0C4400A3E0F6 /* User.m */; };
 		01B46A9E167A43DD00BA09C9 /* OperationItemActionParameterGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */; };
@@ -938,8 +938,8 @@
 		013B927E158F649400F43568 /* OperationItemActionParameter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameter.m; sourceTree = "<group>"; };
 		013B9281158F64E900F43568 /* OperationItemActionParameterValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParameterValue.h; sourceTree = "<group>"; };
 		013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterValue.m; sourceTree = "<group>"; };
-		013B9284158F68B000F43568 /* OperationItemActionLogEntry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionLogEntry.h; sourceTree = "<group>"; };
-		013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionLogEntry.m; sourceTree = "<group>"; };
+		013B9284158F68B000F43568 /* OperationsQuickInfoEntry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsQuickInfoEntry.h; sourceTree = "<group>"; };
+		013B9285158F68B000F43568 /* OperationsQuickInfoEntry.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsQuickInfoEntry.m; sourceTree = "<group>"; };
 		013CCA64162852CD00418885 /* checkmark_small@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "checkmark_small@2x.png"; sourceTree = "<group>"; };
 		013CCA65162852CD00418885 /* checkmark_small_highlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "checkmark_small_highlighted@2x.png"; sourceTree = "<group>"; };
 		013CCA6816285ABB00418885 /* content_bg@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "content_bg@2x.png"; sourceTree = "<group>"; };
@@ -987,8 +987,8 @@
 		01732539166CE9EA0084A598 /* TsmServerMenuListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TsmServerMenuListViewController.m; sourceTree = "<group>"; };
 		0179C96C159B403C00253105 /* OperationItemActionParameterGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParameterGroup.h; sourceTree = "<group>"; };
 		0179C96D159B403C00253105 /* OperationItemActionParameterGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterGroup.m; sourceTree = "<group>"; };
-		017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionsLogViewController.h; sourceTree = "<group>"; };
-		017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionsLogViewController.m; sourceTree = "<group>"; };
+		017BD3CF1599D7CC00846200 /* OperationsQuickInfoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationsQuickInfoViewController.h; sourceTree = "<group>"; };
+		017BD3D01599D7CC00846200 /* OperationsQuickInfoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationsQuickInfoViewController.m; sourceTree = "<group>"; };
 		017BD3D31599D9B400846200 /* OperationItemActionsLogCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionsLogCell.h; sourceTree = "<group>"; };
 		017BD3D41599D9B400846200 /* OperationItemActionsLogCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionsLogCell.m; sourceTree = "<group>"; };
 		017BD3D61599D9D700846200 /* OperationItemActionsLogCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = OperationItemActionsLogCell.xib; sourceTree = "<group>"; };
@@ -1473,8 +1473,8 @@
 				01A27797159A132300A3E0F6 /* OperationItemViewController */,
 				01157E6D15751BB300253664 /* OperationItemDetailViewController.h */,
 				01157E6E15751BB300253664 /* OperationItemDetailViewController.m */,
-				017BD3D01599D7CC00846200 /* OperationItemActionsLogViewController.m */,
-				017BD3CF1599D7CC00846200 /* OperationItemActionsLogViewController.h */,
+				017BD3D01599D7CC00846200 /* OperationsQuickInfoViewController.m */,
+				017BD3CF1599D7CC00846200 /* OperationsQuickInfoViewController.h */,
 				0104CFE915BEF497008B7C77 /* ListFilterListViewController.h */,
 				0104CFEA15BEF497008B7C77 /* ListFilterListViewController.m */,
 				015B58031666705200150723 /* ActionsTableViewController.h */,
@@ -1778,8 +1778,8 @@
 				013B9282158F64E900F43568 /* OperationItemActionParameterValue.m */,
 				01B8611415ADB2810016A101 /* OperationItemActionParameterComplexValue.h */,
 				01B8611515ADB2810016A101 /* OperationItemActionParameterComplexValue.m */,
-				013B9284158F68B000F43568 /* OperationItemActionLogEntry.h */,
-				013B9285158F68B000F43568 /* OperationItemActionLogEntry.m */,
+				013B9284158F68B000F43568 /* OperationsQuickInfoEntry.h */,
+				013B9285158F68B000F43568 /* OperationsQuickInfoEntry.m */,
 			);
 			name = OperationItemAction;
 			sourceTree = "<group>";
@@ -3043,12 +3043,12 @@
 				01B46A93167A43DD00BA09C9 /* OperationItemAction.m in Sources */,
 				01B46A94167A43DD00BA09C9 /* OperationItemActionParameter.m in Sources */,
 				01B46A95167A43DD00BA09C9 /* OperationItemActionParameterValue.m in Sources */,
-				01B46A96167A43DD00BA09C9 /* OperationItemActionLogEntry.m in Sources */,
+				01B46A96167A43DD00BA09C9 /* OperationsQuickInfoEntry.m in Sources */,
 				01B46A97167A43DD00BA09C9 /* OperationItemActionParameterValuesViewController.m in Sources */,
 				01B46A98167A43DD00BA09C9 /* FormFieldCell.m in Sources */,
 				01B46A99167A43DD00BA09C9 /* GlobalCategories.m in Sources */,
 				01B46A9A167A43DD00BA09C9 /* RoundedRectView.m in Sources */,
-				01B46A9B167A43DD00BA09C9 /* OperationItemActionsLogViewController.m in Sources */,
+				01B46A9B167A43DD00BA09C9 /* OperationsQuickInfoViewController.m in Sources */,
 				01B46A9C167A43DD00BA09C9 /* OperationItemActionsLogCell.m in Sources */,
 				01B46A9D167A43DD00BA09C9 /* User.m in Sources */,
 				01B46A9E167A43DD00BA09C9 /* OperationItemActionParameterGroup.m in Sources */,
@@ -3192,12 +3192,12 @@
 				013B927C158F641500F43568 /* OperationItemAction.m in Sources */,
 				013B927F158F649400F43568 /* OperationItemActionParameter.m in Sources */,
 				013B9283158F64E900F43568 /* OperationItemActionParameterValue.m in Sources */,
-				013B9286158F68B000F43568 /* OperationItemActionLogEntry.m in Sources */,
+				013B9286158F68B000F43568 /* OperationsQuickInfoEntry.m in Sources */,
 				01B0EBAE159203DF001836C9 /* OperationItemActionParameterValuesViewController.m in Sources */,
 				01B0EBB115935B17001836C9 /* FormFieldCell.m in Sources */,
 				01D899031594B82200D3C775 /* GlobalCategories.m in Sources */,
 				01D8990D15984E1200D3C775 /* RoundedRectView.m in Sources */,
-				017BD3D11599D7CC00846200 /* OperationItemActionsLogViewController.m in Sources */,
+				017BD3D11599D7CC00846200 /* OperationsQuickInfoViewController.m in Sources */,
 				017BD3D51599D9B400846200 /* OperationItemActionsLogCell.m in Sources */,
 				01A27796159A0C4400A3E0F6 /* User.m in Sources */,
 				0179C96E159B403C00253105 /* OperationItemActionParameterGroup.m in Sources */,

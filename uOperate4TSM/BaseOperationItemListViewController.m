@@ -10,7 +10,7 @@
 #import "SortView.h"
 #import "KeyLabelValue.h"
 #import "OperationItemDetailViewController.h"
-#import "OperationItemActionsLogViewController.h"
+#import "OperationsQuickInfoViewController.h"
 #import "OperationItemAction.h"
 #import "OperationsStore.h"
 #import "SVProgressHUD.h"
@@ -559,15 +559,13 @@
 }
 
 - (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
-    BaseOperationItem *detail = [self operationItemForIndex:0];
-    
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item
-    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithServer:self.currentServer andOperationItemType:detail.operationItemType andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    OperationsQuickInfoViewController *detailController = [[OperationsQuickInfoViewController alloc] initWithServer:self.currentServer andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
-    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"]];
+    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationsQuickInfoViewController.title.1"]];
     
     _shouldClosePopoverOnInterfaceRotation = NO;
     [self presentPopoverControllerWithViewController:detailController sender:sender];

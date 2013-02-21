@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "OperationItemActionLogEntry.h"
+#import "OperationsQuickInfoEntry.h"
 
-@implementation OperationItemActionLogEntry
+@implementation OperationsQuickInfoEntry
 @end
