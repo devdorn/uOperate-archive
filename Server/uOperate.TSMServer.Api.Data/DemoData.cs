@@ -235,6 +235,8 @@ namespace uOperate.TSMServer.Api.Data {
 
             data.Add(new Capability(10100));
             data.Add(new Capability(10200));
+            data.Add(new Capability(10300));
+            data.Add(new Capability(10400));
             data.Add(new Capability(20100));
             return data;
         }
@@ -251,6 +253,18 @@ namespace uOperate.TSMServer.Api.Data {
 
                 if (item.OperationItemType == OperationItemType.Drive) {
                     for (int i = 10200; i < 10204; i++) {
+                        data.Add(new Capability(10200 + ++count));
+                    }
+                }
+
+                if (item.OperationItemType == OperationItemType.Datamover) {
+                    for (int i = 10300; i < 10304; i++) {
+                        data.Add(new Capability(10200 + ++count));
+                    }
+                }
+
+                if (item.OperationItemType == OperationItemType.Path) {
+                    for (int i = 10400; i < 10304; i++) {
                         data.Add(new Capability(10200 + ++count));
                     }
                 }

@@ -92,6 +92,8 @@
     <Compile Include="Configuration\TsmServerConfigurationElementCollection.cs" />
     <Compile Include="Configuration\UOperateConfigurationSection.cs" />
     <Compile Include="Configuration\WindowsServiceConfigurationElement.cs" />
+    <Compile Include="Controllers\PathsController.cs" />
+    <Compile Include="Controllers\DatamoversController.cs" />
     <Compile Include="Controllers\StoragePoolsController.cs" />
     <Compile Include="DictionaryKeysAreNotPropertyNamesJsonConverter.cs" />
     <Compile Include="HttpApiService.cs" />
