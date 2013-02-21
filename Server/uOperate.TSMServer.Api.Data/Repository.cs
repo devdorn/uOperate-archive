@@ -107,10 +107,6 @@ namespace uOperate.TSMServer.Api.Data {
             return data;
         }
 
-        public IEnumerable<OperationsQuickInfoEntry> GetQuickInfosForTsmServer() {
-            return DemoData.GetQuickInfosForTsmServer(currentServer.Id);
-        }
-
         #endregion
 
         #region Capabilites
@@ -123,85 +119,37 @@ namespace uOperate.TSMServer.Api.Data {
         }
         #endregion
 
-        #region Libraries
-        public RepositoryResult<Library> GetLibraries(DataFilter filter) {
-            var result = this.GetListForType<Library>(filter);
-            // dummy
-            if (result.Data.Count == 0) {
-                var data = DemoData.GetLibrariesForTsmServer(currentServer.Id);
-                var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
-                result = new RepositoryResult<Library> {
-                    Data = DataFilter.PageData(filtered, filter),
-                    MaxFilteredRecordCount = filtered.Count(),
-                    MaxRecordCount = data.Count()
-                };
-            }
-            return result;
-        }
-
-        public RepositoryResult<LibraryVolume> GetLibraryVolumes(DataFilter filter) {
-            string libraryName = "";
-            // maybe whe should use this filter at the TSMServer in a where clause?
-            // then we need to translate the property name to TSMFieldName
-            if (filter.Filter.ContainsKey("libraryName")) {
-                libraryName = filter.Filter["libraryName"];
-            }
-            var data = DemoData.GetLibraryVolumesForLibrary(currentServer.Id, libraryName);
-            var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
-            return new RepositoryResult<LibraryVolume> {
-                Data = DataFilter.PageData(filtered, filter),
-                MaxFilteredRecordCount = filtered.Count(),
-                MaxRecordCount = data.Count()
-            };
-        }
-
-        #endregion
-
-        #region Drives
-        public RepositoryResult<Drive> GetDrives(DataFilter filter) {
-            var data = DemoData.GetDrivesForTsmServer(currentServer.Id);
-            var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
-            return new RepositoryResult<Drive> {
-                Data = DataFilter.PageData(filtered, filter),
-                MaxFilteredRecordCount = filtered.Count(),
-                MaxRecordCount = data.Count()
-            };
-        }
-
-        #endregion
-
-        #region STGPools
-
-        public RepositoryResult<StoragePool> GetStoragePools(DataFilter filter) {
-            // get the rough data from tsmserver without filter
-            var roughData = QueryHelper.QueryAllItems<StoragePool>(tsmController, currentServer.Version);
-
-            // do the filtering
-            List<StoragePool> filtered = null;
-
-            if (filter != null) {
-                filtered = DataFilter.FilterData(roughData, filter).ToList();
-            } else {
-                filtered = roughData;
-            }
-
-            // prepare the result
-            var result = new RepositoryResult<StoragePool> {
-                Data = DataFilter.PageData(filtered, filter),
-                MaxFilteredRecordCount = filtered.Count(),
-                MaxRecordCount = roughData.Count()
-            };
-
-            return result;
-        }
-
-        #endregion
-
         #region Generic Data Lists
+
+        public List<T> HandleDummyData<T>(DataFilter filter) {
+            if (typeof(T) == typeof(Library)) {
+                return DemoData.GetLibrariesForTsmServer(currentServer.Id).Cast<T>().ToList();
+            }
+
+            if (typeof(T) == typeof(Drive)) {
+                return DemoData.GetDrivesForTsmServer(currentServer.Id).Cast<T>().ToList();
+            }
+
+            if (typeof(T) == typeof(LibraryVolume)) {
+                string libraryName = "";
+                if (filter.Filter.ContainsKey("libraryName")) {
+                    libraryName = filter.Filter["libraryName"];
+                }
+                return DemoData.GetLibraryVolumesForLibrary(currentServer.Id, libraryName).Cast<T>().ToList();
+            }
+
+            return new List<T>();
+        }
+
 
         public RepositoryResult<T> GetListForType<T>(DataFilter filter) {
             // get the rough data from tsmserver without filter
             var roughData = QueryHelper.QueryAllItems<T>(tsmController, currentServer.Version);
+
+            // DUMMY!!
+            if (roughData.Count == 0) {
+                roughData = HandleDummyData<T>(filter);
+            }
 
             // do the filtering
             List<T> filtered = null;
