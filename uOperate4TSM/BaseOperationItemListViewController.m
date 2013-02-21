@@ -791,8 +791,9 @@
     NSMutableArray *result = [[NSMutableArray alloc] init];
     for (ActionCommand *command in resultData) {
         if (command.resultString.length > 0) {
-            [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
-            XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+//            [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
+//            XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+            [result addObject:[NSString stringWithFormat:@"%@\n", command.resultString]];
         }
     }
     if (result.count == 0) {
