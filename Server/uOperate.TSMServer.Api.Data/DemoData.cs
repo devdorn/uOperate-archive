@@ -94,12 +94,15 @@ namespace uOperate.TSMServer.Api.Data {
                 };
 
                 if (i % 3 == 0) {
-                    logEntry.ProcessStatus = TsmServerProcessStatus.Waiting;
                     logEntry.QuickInfoType = OperationsQuickInfoType.Request;
                 }
 
                 if (i % 4 == 0) {
                     logEntry.QuickInfoType = OperationsQuickInfoType.Session;
+                }
+
+                if (logEntry.QuickInfoType == OperationsQuickInfoType.Request) {
+                    logEntry.ProcessStatus = TsmServerProcessStatus.Waiting;
                 }
 
                 logEntries.Add(logEntry);
