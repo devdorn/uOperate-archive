@@ -94,7 +94,6 @@
     
     UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:isOnline];
     [[cell rightImageView] setImage:statusImage];
-    [cell setHideProcessIndicatorButton:YES];
     
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:path.sourceName, path.sourceType, nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];

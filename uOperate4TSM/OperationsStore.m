@@ -1216,7 +1216,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         drive.server = server;
         drive.name = drive.title;
         drive.itemKeys = @{ @"Name" : drive.name };
-        drive.runningProcesses = (i % 4);
         
         [result addObject:drive];
     }
@@ -1269,7 +1268,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         library.server = server;
         library.name = library.title;
         library.itemKeys = @{ @"Name" : library.name };
-        library.runningProcesses = (i % 4);
         
         [result addObject:library];
     }
@@ -1775,7 +1773,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         storagePool.server = server;
         storagePool.name = storagePool.title;
         storagePool.itemKeys = @{ @"Name" : storagePool.name };
-        storagePool.runningProcesses = (i % 4);
         
         [result addObject:storagePool];
     }

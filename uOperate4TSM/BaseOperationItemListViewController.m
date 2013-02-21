@@ -558,21 +558,6 @@
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
-- (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-    BaseOperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
-    
-    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
-                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
-    
-    // Create a new DetailViewController and set its item
-    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithServer:self.currentServer andOperationItem:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-    
-    [detailController setTitle:[NSString stringWithFormat:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"], [detail title]]];
-    
-    _shouldClosePopoverOnInterfaceRotation = YES;
-    [self presentPopoverControllerWithViewController:detailController sender:sender];
-}
-
 - (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
     BaseOperationItem *detail = [self operationItemForIndex:0];
     
@@ -582,7 +567,7 @@
     // Create a new DetailViewController and set its item
     OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithServer:self.currentServer andOperationItemType:detail.operationItemType andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
-    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.2"]];
+    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"]];
     
     _shouldClosePopoverOnInterfaceRotation = NO;
     [self presentPopoverControllerWithViewController:detailController sender:sender];
@@ -777,9 +762,10 @@
                     // Reload all data! -> don't know if this make sence at some time....
                     //[self refreshData];
 
+                    block(results, error);
                     // reload only selected items!
                     [self refreshSelectedData];
-                    block(results, error);
+
                     [SVProgressHUD dismiss];
                 }
             } else {
@@ -804,10 +790,17 @@
 - (void)showCommandExecutionResultDialog:(id) resultData{
     NSMutableArray *result = [[NSMutableArray alloc] init];
     for (ActionCommand *command in resultData) {
-        [result addObject:[NSString stringWithFormat:@"%@\nResult:%@\n", command.commandString, command.resultString]];
-        XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+        if (command.resultString.length > 0) {
+            [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
+            XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+        }
     }
-    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Result" message:[result componentsJoinedByString:@"\n"] onOk:^{}];
+    if (result.count == 0) {
+        [result addObject:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.CommandExecutionResultDialog.noResult"]];
+    }
+    
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.CommandExecutionResultDialog.title"]
+                                                                           message:[result componentsJoinedByString:@"\n"] onOk:^{}];
     [alert show];
 }
 
@@ -1140,6 +1133,16 @@
 - (NSMutableArray *)selectedItems {
     if (!_selectedItems) {
         _selectedItems = [[NSMutableArray alloc] init];
+    } else {
+        // make sure we got the latest data
+        NSMutableArray *freshSelectedItems = [[NSMutableArray alloc] init];
+        for (id item in _selectedItems) {
+            NSUInteger idx = [self.sourceItems indexOfObject:item];
+            if (idx != NSNotFound) {
+                [freshSelectedItems addObject:[self.sourceItems objectAtIndex:idx]];
+            }
+        }
+        _selectedItems = freshSelectedItems;
     }
     return _selectedItems;
 }

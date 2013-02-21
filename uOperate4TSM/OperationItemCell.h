@@ -10,7 +10,6 @@
 @protocol OperationItemCellDelegate <NSObject>
 
 - (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
-- (void)showItemProcessesInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
 - (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell;
 
 @end
@@ -20,7 +19,6 @@
 @property (weak, nonatomic) id controller;
 @property (nonatomic, weak) id<OperationItemCellDelegate> delegate;
 @property (nonatomic) BOOL hideInfoButton;
-@property (nonatomic) BOOL hideProcessIndicatorButton;
 @property (nonatomic, getter=isSimpleStyle) BOOL simpleCellStyle;
 
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
@@ -29,10 +27,8 @@
 @property (weak, nonatomic) IBOutlet UILabel *symbolLabel;
 @property (weak, nonatomic) IBOutlet UIImageView *rightImageView;
 @property (weak, nonatomic) IBOutlet UIButton *infoButton;
-@property (weak, nonatomic) IBOutlet UIButton *processInfoButton;
 
 - (IBAction)showItemInfo:(id)sender;
-- (IBAction)showProcessInfo:(id)sender;
 - (void)setSelectedStyle:(id)selected;
 - (BOOL)isCheckmarked;
 - (void)setIsCheckmarked:(BOOL)check;

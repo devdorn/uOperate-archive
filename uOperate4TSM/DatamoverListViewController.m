@@ -52,8 +52,6 @@
     
     UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:isOnline];
     [[cell rightImageView] setImage:statusImage];
-    [cell setHideProcessIndicatorButton:YES];
-    
     [[cell headlineLabel]setText:datamover.moverName];
     
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:datamover.moverType, nil];
