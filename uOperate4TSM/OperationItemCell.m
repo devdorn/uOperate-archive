@@ -42,6 +42,7 @@
     self.symbolLabel.backgroundColor = [UIColor clearColor];
     self.symbolLabel.font = urwTecSymbol;
     self.symbolLabel.text = @"";
+    self.symbolLabel.hidden = YES;
 
     [[UTThemeManager sharedTheme]setImagesForInfoButton:self.infoButton];
 }

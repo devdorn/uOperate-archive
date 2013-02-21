@@ -17,7 +17,6 @@
 @property (nonatomic, strong) BaseOperationItem *currentOperationItem;
 @property (nonatomic) OperationItemType currentOperationItemType;
 
-- (id)initWithServer:(TsmServer *)server andOperationItem:(BaseOperationItem *)operationItem andFrame:(CGRect)frame;
 - (id)initWithServer:(TsmServer *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame;
 
 @end

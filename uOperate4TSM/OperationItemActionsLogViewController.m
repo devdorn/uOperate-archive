@@ -13,30 +13,16 @@
 #import "UIView+Size.h"
 
 @interface OperationItemActionsLogViewController() {
-    BOOL _isItemMode;
     UTAlertView *_alertView;
 }
 @end
 
 @implementation OperationItemActionsLogViewController
 
-- (id)initWithServer:(TsmServer *)server andOperationItem:(BaseOperationItem *)operationItem andFrame:(CGRect)frame {
-    self = [self initWithStyle:UITableViewStylePlain];
-    if (self) {
-        self.currentServer = server;
-        _isItemMode = YES;
-        self.currentOperationItem = operationItem;
-        self.view.frame = frame;
-        [self refreshData];
-    }
-    return self;
-}
-
 - (id)initWithServer:(TsmServer *)server andOperationItemType:(OperationItemType)operationItemType andFrame:(CGRect)frame {
     self = [self initWithStyle:UITableViewStylePlain];
     if (self) {
         self.currentServer = server;
-        _isItemMode = NO;
         self.currentOperationItemType = operationItemType;
         self.view.frame = frame;
         [self refreshData];
@@ -72,11 +58,7 @@
 }
 
 - (void)refreshData {
-    if (_isItemMode) {
-        [self refreshDataForItem];
-    } else {
-        [self refreshDataForItemType];
-    }
+    [self refreshDataForItemType];
 }
 
 - (void)viewDidDisappear:(BOOL)animated{
@@ -86,23 +68,6 @@
     }
     // since we are a popUp with no "close"
     [[OperationsStore sharedStore] cancelRequestWithRequestIdentifier:self];
-}
-
-- (void)refreshDataForItem {
-    self.loading = YES;
-    [[OperationsStore sharedStore] loadCurrentProcessesForServer:self.currentServer
-                                                andOperationItem:self.currentOperationItem
-                                                  withRequestIdentifier:self andBlock:^(id data, NSError *error) {
-        self.loading = NO;
-        if (!error) {
-            self.sourceItems = data;
-            [self.tableView reloadData];
-        } else {
-            _alertView = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-            }];
-            [_alertView show];
-        }
-    }];
 }
 
 - (void)refreshDataForItemType {
@@ -206,8 +171,8 @@
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.processItemTitle, logEntry.processDescription];
     cell.contentTextView.text = logEntry.processStatusText;
     
-    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:logEntry.processStatus];
-    [cell.statusImageView setImage:statusImage];
+//    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:logEntry.processStatus];
+//    [cell.statusImageView setImage:statusImage];
     cell.cancelButton.hidden = NO;
     cell.replyButton.hidden = NO;
     

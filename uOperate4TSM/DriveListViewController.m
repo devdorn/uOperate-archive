@@ -55,7 +55,7 @@
     UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:isOnline];
     [[cell rightImageView] setImage:statusImage];
     
-    NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:[drive libraryName], [drive driveName], nil];
+    NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:drive.libraryName, drive.driveName, nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
 
     if (drive.volumeName) {
@@ -66,10 +66,11 @@
         cell.symbolLabel.hidden = YES;
     }
     
-    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:[drive deviceType], [drive elementId], [drive acsDriveId], nil];
+    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:drive.deviceType,
+                                     [NSNumber numberWithUnsignedInteger:drive.elementId], drive.acsDriveId, nil];
     [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
 
-    NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:[drive driveSerial], [drive driveState], nil];
+    NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:drive.driveSerial, drive.driveState, nil];
     [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
 
     if ([[self selectedItems] containsObject:drive]) {
