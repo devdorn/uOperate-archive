@@ -50,7 +50,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ActionLogEntry.cs" />
+    <Compile Include="OperationsQuickInfoEntry.cs" />
     <Compile Include="AdminSchedule.cs" />
     <Compile Include="ArCopyGroup.cs" />
     <Compile Include="Association.cs" />

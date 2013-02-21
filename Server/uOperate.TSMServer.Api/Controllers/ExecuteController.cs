@@ -13,11 +13,6 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         // POST api/servers/[serverId]/execute
         public HttpResponseMessage PostCommand(string serverId, [FromBody] ExecutionCommand command) {
-            //var commandString = "";
-            //if (command != null) {
-            //    commandString = command.Command;
-            //}
-            //Logging.Log.InfoFormat("Command {0} on TsmServer {1}", commandString, serverId);
             ApiResult result = null;
             using (var repo = new Repository(serverId)) {
                 result = new ApiResult {

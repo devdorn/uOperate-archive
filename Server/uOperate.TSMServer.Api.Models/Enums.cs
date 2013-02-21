@@ -54,6 +54,12 @@
         TsmSession
     }
 
+    public enum OperationsQuickInfoType {
+        Session,
+        Process,
+        Request
+    }
+
     //public enum YesNoType {
     //    No,
     //    Yes,
