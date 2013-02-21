@@ -11,9 +11,14 @@
 #import "OperationsQuickInfoEntry.h"
 #import "OperationsStore.h"
 #import "UIView+Size.h"
+#import "SettingsStoreUserDefaults.h"
+
+#define kLastQuickInfoPanelIndex @"LastQuickPanelIndex"
 
 @interface OperationsQuickInfoViewController() {
     UTAlertView *_alertView;
+    UISegmentedControl *_segmentedControl;
+    NSMutableArray *_unfilteredData;
 }
 @end
 
@@ -54,6 +59,8 @@
     
     // Register this NIB which contains the cell
     [[self tableView] registerNib:nib forCellReuseIdentifier:OperationsQuickInfoCell.cellIdentifier];
+    
+    [self initSegmentedControl];
 }
 
 - (void)refreshData {
@@ -64,7 +71,9 @@
     {
         self.loading = NO;
         if (!error) {
-            self.sourceItems = data;
+            _unfilteredData = data;
+            // already filtered!
+            self.sourceItems = [self filterdDataForQuickInfoType:[_segmentedControl selectedSegmentIndex]];
             [self.tableView reloadData];
         } else {
             _alertView = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
@@ -85,6 +94,46 @@
 - (void)done:(id)sender {
     [[self presentingViewController]dismissViewControllerAnimated:YES                                                       
                                                        completion:NULL];
+}
+
+- (void)initSegmentedControl {
+    _segmentedControl = [[UISegmentedControl alloc]
+                         initWithItems:[NSArray arrayWithObjects:
+                                        [Common localizedString:@"Sessions" withLocalisationPrefix:@"TsmServerMenuListViewController"],
+                                        [Common localizedString:@"Processes" withLocalisationPrefix:@"TsmServerMenuListViewController"],
+                                        [Common localizedString:@"Requests" withLocalisationPrefix:@"TsmServerMenuListViewController"]
+                                        , nil]];
+    [_segmentedControl setSegmentedControlStyle:UISegmentedControlStyleBar];
+    [_segmentedControl addTarget:self
+                          action:@selector(showPanel:)
+                forControlEvents:UIControlEventValueChanged];
+    
+    NSInteger lastPanelIndex = [[SettingsStoreUserDefaults sharedStore] integerForKey:kLastQuickInfoPanelIndex];
+    if (lastPanelIndex) {
+        [_segmentedControl setSelectedSegmentIndex:lastPanelIndex];
+    } else {
+        [_segmentedControl setSelectedSegmentIndex:0];
+    }
+    
+    [[self navigationItem] setTitleView:_segmentedControl];
+
+}
+
+- (void)showPanel:(id)sender {
+    NSUInteger idx = [_segmentedControl selectedSegmentIndex];
+    [[SettingsStoreUserDefaults sharedStore] setInteger:idx forKey:kLastQuickInfoPanelIndex];
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
+
+    // filter data
+    self.sourceItems = [self filterdDataForQuickInfoType:idx];
+    [self.tableView reloadData];
+}
+
+- (NSMutableArray *)filterdDataForQuickInfoType:(QuickInfoType)type {
+    // filter data
+    return [[Common filterArray:_unfilteredData
+                        withKey:@"quickInfoType"
+                       hasValue: [NSNumber numberWithInt:type]] mutableCopy];
 }
 
 #pragma mark - OperationsQuickInfoCellDelegate
