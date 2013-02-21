@@ -117,6 +117,10 @@
 		013CCA701628627F00418885 /* deselectall_btn@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013CCA6C1628627E00418885 /* deselectall_btn@2x.png */; };
 		013CCA711628627F00418885 /* deselectall_btn_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 013CCA6D1628627E00418885 /* deselectall_btn_highlighted@2x.png */; };
 		013CCA74162C190500418885 /* DefaultButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 013CCA73162C190200418885 /* DefaultButton.m */; };
+		014387D016D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */; };
+		014387D116D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */; };
+		014387D416D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387D316D680DF00AFFBC5 /* StoragePoolVolumeListViewController.m */; };
+		014387D516D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387D316D680DF00AFFBC5 /* StoragePoolVolumeListViewController.m */; };
 		014D83B516B8109B0095236C /* RequestFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = 014D83B416B8109A0095236C /* RequestFilter.m */; };
 		014D83B616B8109B0095236C /* RequestFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = 014D83B416B8109A0095236C /* RequestFilter.m */; };
 		0150CD0D16089FDA0039F7CD /* popover_arrow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0150CD0C16089FDA0039F7CD /* popover_arrow@2x.png */; };
@@ -949,6 +953,10 @@
 		013CCA6D1628627E00418885 /* deselectall_btn_highlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "deselectall_btn_highlighted@2x.png"; sourceTree = "<group>"; };
 		013CCA73162C190200418885 /* DefaultButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DefaultButton.m; sourceTree = "<group>"; };
 		013CCA75162C1AC500418885 /* DefaultButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DefaultButton.h; sourceTree = "<group>"; };
+		014387CE16D679A400AFFBC5 /* StoragePoolsMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolsMenuViewController.h; sourceTree = "<group>"; };
+		014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolsMenuViewController.m; sourceTree = "<group>"; };
+		014387D216D680DE00AFFBC5 /* StoragePoolVolumeListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolVolumeListViewController.h; sourceTree = "<group>"; };
+		014387D316D680DF00AFFBC5 /* StoragePoolVolumeListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolVolumeListViewController.m; sourceTree = "<group>"; };
 		014D83B316B810990095236C /* RequestFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RequestFilter.h; sourceTree = "<group>"; };
 		014D83B416B8109A0095236C /* RequestFilter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RequestFilter.m; sourceTree = "<group>"; };
 		0150CD0C16089FDA0039F7CD /* popover_arrow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "popover_arrow@2x.png"; sourceTree = "<group>"; };
@@ -1812,6 +1820,10 @@
 				01A5897A169B09FC00356A5A /* PathListViewController.m */,
 				012CB6D616A4351D000C4DEA /* StoragePoolListViewController.h */,
 				012CB6D716A4351D000C4DEA /* StoragePoolListViewController.m */,
+				014387CE16D679A400AFFBC5 /* StoragePoolsMenuViewController.h */,
+				014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */,
+				014387D216D680DE00AFFBC5 /* StoragePoolVolumeListViewController.h */,
+				014387D316D680DF00AFFBC5 /* StoragePoolVolumeListViewController.m */,
 			);
 			name = OperationItemViewController;
 			sourceTree = "<group>";
@@ -3147,6 +3159,8 @@
 				012CB6ED16AEEB09000C4DEA /* KIFTestStep+StoragePool.m in Sources */,
 				014D83B616B8109B0095236C /* RequestFilter.m in Sources */,
 				0115017016BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */,
+				014387D116D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */,
+				014387D516D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3284,6 +3298,8 @@
 				012CB6E616A6FF38000C4DEA /* BaseTextViewCell.m in Sources */,
 				014D83B516B8109B0095236C /* RequestFilter.m in Sources */,
 				0115016F16BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */,
+				014387D016D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */,
+				014387D416D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

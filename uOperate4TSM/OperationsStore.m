@@ -505,14 +505,16 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             break;
         }
             
-        case OperationItemTypeUnknown:{
-            // ignore
+        default:{
+            NSError *error = [NSError
+                              errorWithDomain:ERROR_DOMAIN
+                              code:-1
+                              userInfo:[NSDictionary
+                                        dictionaryWithObject:[NSString stringWithFormat:@"Operationtype: %d not supported.", operationItemType]
+                                        forKey:NSLocalizedDescriptionKey]];
+            block(nil, 0, 0, error);
             break;
         }
-           
-//        default:{
-//            break;
-//        }
     }
 }
 

@@ -80,7 +80,7 @@
 				<key>Title</key>
 				<string>Storagepool Volumes</string>
 				<key>ViewController</key>
-				<string>StoragePoolVolumeListViewController</string>
+				<string>StoragePoolsMenuViewController</string>
 			</dict>
 		</array>
 	</dict>

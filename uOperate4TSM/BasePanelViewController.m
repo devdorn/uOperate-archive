@@ -7,7 +7,6 @@
 //
 
 #import "BasePanelViewController.h"
-#import "TsmServer.h"
 
 @implementation BasePanelViewController
 @synthesize currentServer = _currentServer;
