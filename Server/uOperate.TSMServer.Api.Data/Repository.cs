@@ -38,7 +38,7 @@ namespace uOperate.TSMServer.Api.Data {
             if (string.IsNullOrWhiteSpace(username)) {
                 username = "admin";
             }
-            
+
             if (string.IsNullOrWhiteSpace(password)) {
                 password = "admin2012";
             }
@@ -46,7 +46,7 @@ namespace uOperate.TSMServer.Api.Data {
             tsmController = new DsmadmProcessController(username, password, currentServer.HostName);
         }
 
-        public Repository(string tsmServerId) : this(tsmServerId, null, null){}
+        public Repository(string tsmServerId) : this(tsmServerId, null, null) { }
         public Repository() : this(null) { }
 
         #region TsmServer
@@ -69,21 +69,14 @@ namespace uOperate.TSMServer.Api.Data {
 
         private ExecutionCommand ExecuteCommandOnTsmServer(string serverId, ExecutionCommand executeCmd) {
             var result = "";
-            try {
-                var executeResults = tsmController.Execute(executeCmd.Command);
-                // if Error, than the error message is the result
-                //result = "well done at " + DateTime.Now.TimeOfDay;
+            var executeResults = tsmController.Execute(executeCmd.Command);
+            // if Error, than the error message is the result
+            //result = "well done at " + DateTime.Now.TimeOfDay;
 
-                foreach (var item in executeResults) {
-                    result += item.ToString() + "\n";   
-                }
-
-            } catch (DsmadmException dsmEx) {
-                var formated = dsmEx.FormatedString();
-                logger.Error(string.Format("Error in execution command:{0}\n", formated), dsmEx);
-                result = formated;
+            foreach (var item in executeResults) {
+                result += item.ToString() + "\n";
             }
-            
+
             executeCmd.Result = result;
             return executeCmd;
         }
@@ -91,7 +84,7 @@ namespace uOperate.TSMServer.Api.Data {
 
         #region Processes
 
-        public IEnumerable<ActionLogEntry> GetProcessesForTsmServerWithFilter(string serverId, 
+        public IEnumerable<ActionLogEntry> GetProcessesForTsmServerWithFilter(string serverId,
             OperationItemType type, BaseOperationItem operationItem) {
             // DUMMY!!!!! We have to Use itemKeys etc!
             var data = DemoData.GetActionLogEntriesForTsmServer(serverId);
@@ -101,7 +94,7 @@ namespace uOperate.TSMServer.Api.Data {
             }
 
             if (operationItem != null) {
-                data = data.Where(al => al.OperationItemName.Equals(operationItem.Name, 
+                data = data.Where(al => al.OperationItemName.Equals(operationItem.Name,
                     StringComparison.CurrentCultureIgnoreCase));
             }
 
@@ -148,12 +141,12 @@ namespace uOperate.TSMServer.Api.Data {
 
         #region Libraries
         public RepositoryResult<Library> GetLibraries(DataFilter filter) {
-            var result =  this.GetListForType<Library>(filter);
+            var result = this.GetListForType<Library>(filter);
             // dummy
             if (result.Data.Count == 0) {
                 var data = DemoData.GetLibrariesForTsmServer(currentServer.Id);
                 var filtered = (filter != null) ? DataFilter.FilterData(data, filter).ToList() : data.ToList();
-                result =  new RepositoryResult<Library> {
+                result = new RepositoryResult<Library> {
                     Data = DataFilter.PageData(filtered, filter),
                     MaxFilteredRecordCount = filtered.Count(),
                     MaxRecordCount = data.Count()
@@ -276,6 +269,6 @@ namespace uOperate.TSMServer.Api.Data {
                 tsmController.Dispose();
             }
         }
-        
+
     }
 }

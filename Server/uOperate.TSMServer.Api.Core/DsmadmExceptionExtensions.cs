@@ -30,7 +30,7 @@ namespace uOperate.TSMServer.Api.Core {
             result.AppendFormat("Error on server: {0}\n", exception.MachineName);
             //result.Append("Additional Information:\n");
             foreach (var key in exception.AdditionalInformation.AllKeys) {
-                result.AppendFormat("{0}= ", key);
+                //result.AppendFormat("{0}= ", key);
                 var values = exception.AdditionalInformation.GetValues(key);
                 foreach (var value in values) {
                     result.AppendFormat("{0} ", value);
