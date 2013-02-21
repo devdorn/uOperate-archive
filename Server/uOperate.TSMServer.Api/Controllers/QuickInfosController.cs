@@ -19,7 +19,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             using (var repo = new Repository(serverId)) {
                 result = new ApiResult {
                     Data = new {
-                        OperationsQuickInfoEntries = repo.GetQuickInfosForTsmServer()
+                        OperationsQuickInfoEntries = repo.GetQuickInfos()
                     }
                 };
             }
