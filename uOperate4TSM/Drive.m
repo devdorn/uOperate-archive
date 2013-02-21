@@ -43,7 +43,7 @@
         }
         case 10203:{
             //dismount volume
-            result = self.volumeName;
+            result = [Common stringWithSpacesQuoted:self.volumeName];
             break;
         }
     }

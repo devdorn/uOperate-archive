@@ -565,8 +565,6 @@
     // Create a new DetailViewController and set its item
     OperationsQuickInfoViewController *detailController = [[OperationsQuickInfoViewController alloc] initWithServer:self.currentServer andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
-    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationsQuickInfoViewController.title.1"]];
-    
     _shouldClosePopoverOnInterfaceRotation = NO;
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
@@ -729,7 +727,8 @@
 }
 
 - (void)postCommandForPropertyDialogWithBlock:(void (^)(id data, NSError * error))block {
-    [self postCommandWithMessage:self.currentOperationItemAction.executionCommand andBlock:block];
+    //self.currentOperationItemAction.executionCommand < to much!
+    [self postCommandWithMessage:self.currentOperationItemAction.title andBlock:block];
 }
 
 - (void)postCommandWithMessage:(NSString *)message andBlock:(void (^)(id data, NSError * error))block{
