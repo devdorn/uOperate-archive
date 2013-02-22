@@ -10,7 +10,6 @@
 #import "OperationsMenu.h"
 #import "MenuGroup.h"
 #import "MenuOperation.h"
-#import "TsmServer.h"
 #import "OperationsMenuCell.h"
 #import "SVProgressHUD.h"
 #import "OperationsStore.h"
@@ -29,10 +28,6 @@
     [self setTitle:headline];
 
     [self refreshData];
-}
-
-- (void)viewDidLoad {
-    [super viewDidLoad];
 }
 
 - (void)refreshData {

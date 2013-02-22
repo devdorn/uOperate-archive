@@ -92,6 +92,8 @@
     <Compile Include="Configuration\TsmServerConfigurationElementCollection.cs" />
     <Compile Include="Configuration\UOperateConfigurationSection.cs" />
     <Compile Include="Configuration\WindowsServiceConfigurationElement.cs" />
+    <Compile Include="Controllers\PathsController.cs" />
+    <Compile Include="Controllers\DatamoversController.cs" />
     <Compile Include="Controllers\StoragePoolsController.cs" />
     <Compile Include="DictionaryKeysAreNotPropertyNamesJsonConverter.cs" />
     <Compile Include="HttpApiService.cs" />
@@ -107,7 +109,7 @@
     <Compile Include="Controllers\ExecuteController.cs" />
     <Compile Include="Controllers\LibrariesController.cs" />
     <Compile Include="Controllers\LibraryVolumesController.cs" />
-    <Compile Include="Controllers\ProcessesController.cs" />
+    <Compile Include="Controllers\QuickInfosController.cs" />
     <Compile Include="Controllers\RegistrationController.cs" />
     <Compile Include="Controllers\TsmServersController.cs" />
     <Compile Include="Filters\BasicAuthenticationAttribute.cs" />

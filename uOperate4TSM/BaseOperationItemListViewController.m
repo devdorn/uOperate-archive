@@ -10,7 +10,7 @@
 #import "SortView.h"
 #import "KeyLabelValue.h"
 #import "OperationItemDetailViewController.h"
-#import "OperationItemActionsLogViewController.h"
+#import "OperationsQuickInfoViewController.h"
 #import "OperationItemAction.h"
 #import "OperationsStore.h"
 #import "SVProgressHUD.h"
@@ -559,15 +559,11 @@
 }
 
 - (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
-    BaseOperationItem *detail = [self operationItemForIndex:0];
-    
     CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item
-    OperationItemActionsLogViewController *detailController = [[OperationItemActionsLogViewController alloc] initWithServer:self.currentServer andOperationItemType:detail.operationItemType andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
-    
-    [detailController setTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.OperationItemActionsLogViewController.title.1"]];
+    OperationsQuickInfoViewController *detailController = [[OperationsQuickInfoViewController alloc] initWithServer:self.currentServer andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
     _shouldClosePopoverOnInterfaceRotation = NO;
     [self presentPopoverControllerWithViewController:detailController sender:sender];
@@ -731,7 +727,8 @@
 }
 
 - (void)postCommandForPropertyDialogWithBlock:(void (^)(id data, NSError * error))block {
-    [self postCommandWithMessage:self.currentOperationItemAction.executionCommand andBlock:block];
+    //self.currentOperationItemAction.executionCommand < to much!
+    [self postCommandWithMessage:self.currentOperationItemAction.title andBlock:block];
 }
 
 - (void)postCommandWithMessage:(NSString *)message andBlock:(void (^)(id data, NSError * error))block{
@@ -791,8 +788,9 @@
     NSMutableArray *result = [[NSMutableArray alloc] init];
     for (ActionCommand *command in resultData) {
         if (command.resultString.length > 0) {
-            [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
-            XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+//            [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
+//            XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+            [result addObject:[NSString stringWithFormat:@"%@\n", command.resultString]];
         }
     }
     if (result.count == 0) {

@@ -22,7 +22,7 @@
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
 #import "ListFilterProperty.h"
-#import "OperationItemActionLogEntry.h"
+#import "OperationsQuickInfoEntry.h"
 #import "ActionCommand.h"
 #import "Session.h"
 #import <RestKit/RestKit.h>
@@ -113,7 +113,7 @@
                                                   forClass:[OperationItemRefreshPostRequestWrapper class]];
 
     [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
-    [objectManager.mappingProvider setMapping:OperationItemActionLogEntryMappings.RKObjectMapping forKeyPath:@"data.operationItemActionLogEntries"];
+    [objectManager.mappingProvider setMapping:OperationsQuickInfoEntryMappings.RKObjectMapping forKeyPath:@"data.operationsQuickInfoEntries"];
 
     [objectManager.mappingProvider setMapping:ActionCommandMappings.RKObjectMapping forKeyPath:@"data.executionCommand"];
     
@@ -342,56 +342,22 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     }];
 }
 
-#pragma mark - Processes
-- (void)loadCurrentProcessesForServer:(TsmServer *)server
-                     andOperationItem:(BaseOperationItem *)operationItem
+#pragma mark - QuickInfo
+
+- (void)loadQuickInfoForServer:(TsmServer *)server
          withRequestIdentifier:(id)requestIdentifier
-                      andBlock:(void (^)(id data, NSError * error))block {
-    
+                      andBlock:(void (^)(id data, NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItem:operationItem];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyQuickInfo];
             block(data, nil);
         }];
         return;
     }
     
-    OperationItemRefreshPostRequestWrapper *wrapper = [[OperationItemRefreshPostRequestWrapper alloc] init];
-    OperationItemRefreshPostRequest *req = [[OperationItemRefreshPostRequest alloc]
-                                            initWithName:operationItem.name itemIdentifierKeys:operationItem.itemKeys andType:operationItem.operationItemType];
-    [wrapper.operationItems addObject:req];
-    
-    RKObjectRouter *router = self.objectManager.router;
-    
-    // Define a default resource path for HTTPPost to service
-    [router routeClass:[OperationItemRefreshPostRequestWrapper class]
-        toResourcePath:[self ressourcePathForServer:server withPath:@"processes/items"] forMethod:RKRequestMethodPOST];
-    
-    [self postObject:wrapper withServer:server  requestIdentifier:requestIdentifier
-          usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
-              block(data, error);
-          }];
-}
-
-- (void)loadCurrentProcessesForServer:(TsmServer *)server
-                 andOperationItemType:(OperationItemType)operationItemType
-                       withRequestIdentifier:(id)requestIdentifier
-                                    andBlock:(void (^)(id data, NSError * error))block {
-    
-    if ([[SettingsManager sharedManager] useDemoData]){
-        // just want the block to run during the next iteration of the main loop
-        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] dummyProcessEntriesWithOperationItemType:operationItemType];
-            block(data, nil);
-        }];
-        return;
-    }
-
-    NSString *requestPath = [NSString stringWithFormat:@"processes/type/%@", [[NSNumber numberWithInt:operationItemType] stringValue]];
-    
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"quickInfos"]
                          withServer:server
                   withRequestFilter:nil
                   withRequestIdentifier:requestIdentifier
@@ -452,8 +418,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                 withRequestIdentifier:(id)requestIdentifier
                              andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError * error))block {
     
-    // /servers/processes/[pid]/request/(0/1)
-    NSString *requestPath = [NSString stringWithFormat:@"processes/%@/request/%@", processId, [[NSNumber numberWithInt:processHandling] stringValue]];
+    // /servers/[serverid]/quickInfos/[pid]?request=(0/1)
+    NSString *requestPath = [NSString stringWithFormat:@"quickInfos/%@", processId];
     NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"request",
                             [[NSNumber numberWithInt:processHandling] stringValue]
                             , nil];
@@ -539,14 +505,16 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             break;
         }
             
-        case OperationItemTypeUnknown:{
-            // ignore
+        default:{
+            NSError *error = [NSError
+                              errorWithDomain:ERROR_DOMAIN
+                              code:-1
+                              userInfo:[NSDictionary
+                                        dictionaryWithObject:[NSString stringWithFormat:@"Operationtype: %d not supported.", operationItemType]
+                                        forKey:NSLocalizedDescriptionKey]];
+            block(nil, 0, 0, error);
             break;
         }
-           
-//        default:{
-//            break;
-//        }
     }
 }
 
@@ -1339,10 +1307,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     return @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
 }
 
-- (NSMutableArray *)dummyProcessEntriesWithOperationItemType:(OperationItemType)operationItemType {
+- (NSMutableArray *)dummyQuickInfo {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 5; i++) {
-        OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
+        OperationsQuickInfoEntry *entry = [[OperationsQuickInfoEntry alloc] init];
         
         entry.processId = [NSString stringWithFormat:@"37%d00", i];
         entry.processItemTitle = entry.processId;
@@ -1364,7 +1332,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     NSMutableArray *result = [[NSMutableArray alloc]init];
     
     for (int i = 0; i < 5; i++) {
-        OperationItemActionLogEntry *entry = [[OperationItemActionLogEntry alloc] init];
+        OperationsQuickInfoEntry *entry = [[OperationsQuickInfoEntry alloc] init];
         entry.processItemTitle = operationItem.title;
         entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
         entry.processStatusText = [self dummyDescription];

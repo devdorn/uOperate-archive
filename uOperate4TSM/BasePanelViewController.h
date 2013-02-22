@@ -8,8 +8,8 @@
 
 #import <UIKit/UIKit.h>
 #import "BaseUITableViewController.h"
+#import "TsmServer.h"
 
-@class TsmServer;
 @interface BasePanelViewController : BaseUITableViewController<UISplitViewControllerDelegate>
 
 @property (nonatomic, strong) TsmServer *currentServer;

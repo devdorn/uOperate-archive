@@ -12,22 +12,16 @@ using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Controllers {
     public class LibraryVolumesController : AuthorizedApiController {
-        public HttpResponseMessage GetLibraryVolumesForServer(string serverId) {
-            ApiResult result = null;
 
-            using (var repo = new Repository(serverId)) {
-                RepositoryResult<LibraryVolume> repoResult = repo.GetLibraryVolumes(DataFilter);
-
-                result = new ApiResult {
-                    Data = new {
-                        LibraryVolumes = repoResult.Data
-                    },
-                    ResultStatus = new ResultStatus {
-                        MaxRecordCount = repoResult.MaxRecordCount,
-                        MaxFilteredRecordCount = repoResult.MaxFilteredRecordCount
-                    }
-                };
-            }
+        public HttpResponseMessage GetListForServer(string serverId) {
+            var repoResult = GetList<LibraryVolume>(serverId);
+            var result = new ApiResult {
+                Data = new { LibraryVolumes = repoResult.Data },
+                ResultStatus = {
+                    MaxRecordCount = repoResult.MaxRecordCount,
+                    MaxFilteredRecordCount = repoResult.MaxFilteredRecordCount
+                }
+            };
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
     }

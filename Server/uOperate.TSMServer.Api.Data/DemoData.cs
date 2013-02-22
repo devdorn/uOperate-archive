@@ -75,30 +75,34 @@ namespace uOperate.TSMServer.Api.Data {
             return serverListUpdated;
         }
 
-        public static IEnumerable<ActionLogEntry> GetActionLogEntriesForTsmServer(string serverId) {
-            var logEntries = new List<ActionLogEntry>();
+        public static IEnumerable<OperationsQuickInfoEntry> GetQuickInfosForTsmServer(string serverId) {
+            var logEntries = new List<OperationsQuickInfoEntry>();
             if (string.IsNullOrWhiteSpace(serverId)) {
                 return logEntries;
             }
 
-            for (int i = 0; i < 50; i++) {
+            for (int i = 0; i < 30; i++) {
                 var processId = string.Format("{0:0000}", i);
-                var logEntry = new ActionLogEntry {
+                var logEntry = new OperationsQuickInfoEntry {
                     ProcessDescription = string.Format("Process called at TsmServer = {0}", serverId),
                     ProcessId = processId,
                     ProcessItemTitle = processId,
                     RequestId = i.ToString(),
-                    ProcessStatusText = LongDummyText
+                    ProcessStatusText = LongDummyText,
+                    ProcessStatus = TsmServerProcessStatus.Running,
+                    QuickInfoType = OperationsQuickInfoType.Process
                 };
 
                 if (i % 3 == 0) {
+                    logEntry.QuickInfoType = OperationsQuickInfoType.Request;
+                }
+
+                if (i % 4 == 0) {
+                    logEntry.QuickInfoType = OperationsQuickInfoType.Session;
+                }
+
+                if (logEntry.QuickInfoType == OperationsQuickInfoType.Request) {
                     logEntry.ProcessStatus = TsmServerProcessStatus.Waiting;
-                    logEntry.OperationType = OperationItemType.Library;
-                    logEntry.OperationItemName = "LibraryName_" + i + "_" + serverId;
-                } else {
-                    logEntry.ProcessStatus = TsmServerProcessStatus.Running;
-                    logEntry.OperationType = OperationItemType.Drive;
-                    logEntry.OperationItemName = "DriveName_" + i + "_" + serverId;
                 }
 
                 logEntries.Add(logEntry);
@@ -114,7 +118,7 @@ namespace uOperate.TSMServer.Api.Data {
                 return drives;
             }
 
-            var processes = DemoData.GetActionLogEntriesForTsmServer(serverId);
+            var processes = DemoData.GetQuickInfosForTsmServer(serverId);
 
             for (int i = 0; i < 100; i++) {
                 var driveName = "DriveName_" + i + "_" + serverId;
@@ -154,7 +158,7 @@ namespace uOperate.TSMServer.Api.Data {
                 return libraries;
             }
 
-            var processes = DemoData.GetActionLogEntriesForTsmServer(serverId);
+            var processes = DemoData.GetQuickInfosForTsmServer(serverId);
 
             for (int i = 0; i < 100; i++) {
                 var libraryName = "LibraryName_" + i + "_" + serverId;
@@ -235,6 +239,8 @@ namespace uOperate.TSMServer.Api.Data {
 
             data.Add(new Capability(10100));
             data.Add(new Capability(10200));
+            data.Add(new Capability(10300));
+            data.Add(new Capability(10400));
             data.Add(new Capability(20100));
             return data;
         }
@@ -251,6 +257,18 @@ namespace uOperate.TSMServer.Api.Data {
 
                 if (item.OperationItemType == OperationItemType.Drive) {
                     for (int i = 10200; i < 10204; i++) {
+                        data.Add(new Capability(10200 + ++count));
+                    }
+                }
+
+                if (item.OperationItemType == OperationItemType.Datamover) {
+                    for (int i = 10300; i < 10304; i++) {
+                        data.Add(new Capability(10200 + ++count));
+                    }
+                }
+
+                if (item.OperationItemType == OperationItemType.Path) {
+                    for (int i = 10400; i < 10304; i++) {
                         data.Add(new Capability(10200 + ++count));
                     }
                 }

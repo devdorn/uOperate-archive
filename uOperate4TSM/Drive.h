@@ -18,7 +18,7 @@
 @property (nonatomic, copy) NSString *driveName;
 @property (nonatomic, copy) NSString *driveSerial;
 @property (nonatomic, copy) NSString *driveState;
-@property (nonatomic) NSUInteger *elementId;
+@property (nonatomic) NSUInteger elementId;
 @property (nonatomic, copy) NSString *online;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;

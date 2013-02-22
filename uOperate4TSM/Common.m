@@ -206,14 +206,14 @@
     return trimmedString;
 }
 
-+ (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key hasValue:(NSString *)value {
++ (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key hasValue:(id)value {
     return [self filterArray:sourceArray
               withDictionary:[[NSDictionary alloc] initWithObjectsAndKeys:value, key, nil]
                       withOR:NO
                andExactMatch:YES];
 }
 
-+ (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value {
++ (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key containsValue:(id)value {
     return [self filterArray:sourceArray withDictionary:[[NSDictionary alloc] initWithObjectsAndKeys:value, key, nil]];
 }
 

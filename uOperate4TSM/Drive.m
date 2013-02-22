@@ -41,10 +41,9 @@
             result = @"ONLine=No";
             break;
         }
-
         case 10203:{
             //dismount volume
-            result = self.volumeName;
+            result = [Common stringWithSpacesQuoted:self.volumeName];
             break;
         }
     }
@@ -136,7 +135,8 @@
     
     BOOL hasVolume = YES;
     for (BaseOperationItem *item in operationItems) {
-        hasVolume &= (((Drive*)item).volumeName.length);
+        Drive *drv = (Drive *)item;
+        hasVolume &= drv.volumeName.length > 0;
     }
     
     if (!hasVolume) {

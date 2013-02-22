@@ -48,13 +48,8 @@
              forServer:(TsmServer*)server
  withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError *error))block;
 
-// Processes
-- (void)loadCurrentProcessesForServer:(TsmServer *)server
-                     andOperationItem:(BaseOperationItem *)operationItem
-                withRequestIdentifier:(id)requestIdentifier
-                             andBlock:(void (^)(id data, NSError *error))block;
-- (void)loadCurrentProcessesForServer:(TsmServer *)server
-                 andOperationItemType:(OperationItemType)operationItemType
+// quickInfo
+- (void)loadQuickInfoForServer:(TsmServer *)server
                 withRequestIdentifier:(id)requestIdentifier
                              andBlock:(void (^)(id data, NSError *error))block;
 
