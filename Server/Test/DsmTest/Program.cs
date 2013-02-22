@@ -15,11 +15,10 @@ namespace DsmTest {
          using ( DsmadmProcessController pc = new DsmadmProcessController( "admin", "admin2012",
             "bck-01.intern.urwtec.de" ) ) {
 
-            // Query
             Console.WriteLine( "--------------------------------------------------" );
-            Console.WriteLine( "- alle Storagepools                              -" );
+            Console.WriteLine( "- Server Aktivitäten                             -" );
             Console.WriteLine( "--------------------------------------------------" );
-            List<string[]> l = pc.Query( "select * from stgpools" );
+            List<string[]> l = pc.GetServerActivities();
             foreach ( string[] a in l ) {
                Console.WriteLine( "--------------------------------------------------" );
                foreach ( string s in a ) {
@@ -28,21 +27,21 @@ namespace DsmTest {
             }
 
             // Execute
-            List<StringBuilder> r = pc.Execute( string.Format( "upd stgp BACKUPPOOL desc=\"Test {0}\"", DateTime.Now ) );
-            foreach ( StringBuilder s in r ) {
-               Console.WriteLine( s.ToString() );
-            }
-            Console.WriteLine( "--------------------------------------------------" );
-            Console.WriteLine( "- BACKUPPOOL, neue DESCription                   -" );
-            Console.WriteLine( "--------------------------------------------------" );
-            // Query zur Überprüfung
-            pc.Query( "select * from stgpools where stgpool_name = 'BACKUPPOOL'" );
-            foreach ( string[] a in l ) {
-               Console.WriteLine( "--------------------------------------------------" );
-               foreach ( string s in a ) {
-                  Console.WriteLine( s );
-               }
-            }
+            //List<string> r = pc.Execute( string.Format( "upd stgp BACKUPPOOL desc=\"Test {0}\"", DateTime.Now ) );
+            //foreach ( string s in r ) {
+            //   Console.WriteLine( s.ToString() );
+            //}
+            //Console.WriteLine( "--------------------------------------------------" );
+            //Console.WriteLine( "- BACKUPPOOL, neue DESCription                   -" );
+            //Console.WriteLine( "--------------------------------------------------" );
+            //// Query zur Überprüfung
+            //pc.Query( "select * from stgpools where stgpool_name = 'BACKUPPOOL'" );
+            //foreach ( string[] a in l ) {
+            //   Console.WriteLine( "--------------------------------------------------" );
+            //   foreach ( string s in a ) {
+            //      Console.WriteLine( s );
+            //   }
+            //}
          }
          Console.ReadKey();
       }

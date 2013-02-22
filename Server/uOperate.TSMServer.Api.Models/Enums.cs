@@ -13,18 +13,6 @@
         Warning = 2
     }
 
-    public enum TsmServerProcessStatus {
-        Error = 0,
-        Running = 1,
-        Waiting = 2
-    }
-
-    public enum TsmServerProcessHandlingType {
-        NotSet = -1,
-        Cancel = 0,
-        Reply = 1
-    }
-
     public enum OperationItemType {
         NotSet = -1,
         Unknown,
@@ -54,7 +42,7 @@
         TsmSession
     }
 
-    public enum OperationsQuickInfoType {
+    public enum ActivityType {
         Session,
         Process,
         Request

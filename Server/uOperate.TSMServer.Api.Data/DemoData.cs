@@ -75,34 +75,27 @@ namespace uOperate.TSMServer.Api.Data {
             return serverListUpdated;
         }
 
-        public static IEnumerable<OperationsQuickInfoEntry> GetQuickInfosForTsmServer(string serverId) {
-            var logEntries = new List<OperationsQuickInfoEntry>();
+        public static IEnumerable<ServerActivity> GetServerActivitiesForTsmServer(string serverId) {
+            var logEntries = new List<ServerActivity>();
             if (string.IsNullOrWhiteSpace(serverId)) {
                 return logEntries;
             }
 
             for (int i = 0; i < 30; i++) {
                 var processId = string.Format("{0:0000}", i);
-                var logEntry = new OperationsQuickInfoEntry {
-                    ProcessDescription = string.Format("Process called at TsmServer = {0}", serverId),
-                    ProcessId = processId,
-                    ProcessItemTitle = processId,
-                    RequestId = i.ToString(),
-                    ProcessStatusText = LongDummyText,
-                    ProcessStatus = TsmServerProcessStatus.Running,
-                    QuickInfoType = OperationsQuickInfoType.Process
+                var logEntry = new ServerActivity {
+                    Description = LongDummyText,
+                    Title = string.Format("Process called at TsmServer = {0}", serverId),
+                    Id = i.ToString(),
+                    ActivityType = ActivityType.Process
                 };
 
                 if (i % 3 == 0) {
-                    logEntry.QuickInfoType = OperationsQuickInfoType.Request;
+                    logEntry.ActivityType = ActivityType.Request;
                 }
 
                 if (i % 4 == 0) {
-                    logEntry.QuickInfoType = OperationsQuickInfoType.Session;
-                }
-
-                if (logEntry.QuickInfoType == OperationsQuickInfoType.Request) {
-                    logEntry.ProcessStatus = TsmServerProcessStatus.Waiting;
+                    logEntry.ActivityType = ActivityType.Session;
                 }
 
                 logEntries.Add(logEntry);
@@ -118,7 +111,7 @@ namespace uOperate.TSMServer.Api.Data {
                 return drives;
             }
 
-            var processes = DemoData.GetQuickInfosForTsmServer(serverId);
+            var processes = DemoData.GetServerActivitiesForTsmServer(serverId);
 
             for (int i = 0; i < 100; i++) {
                 var driveName = "DriveName_" + i + "_" + serverId;
@@ -158,7 +151,7 @@ namespace uOperate.TSMServer.Api.Data {
                 return libraries;
             }
 
-            var processes = DemoData.GetQuickInfosForTsmServer(serverId);
+            var processes = DemoData.GetServerActivitiesForTsmServer(serverId);
 
             for (int i = 0; i < 100; i++) {
                 var libraryName = "LibraryName_" + i + "_" + serverId;
@@ -307,6 +300,10 @@ namespace uOperate.TSMServer.Api.Data {
             // .. tbd!
 
             return result;
+        }
+
+        internal static object GetServerActivities(string p) {
+            throw new NotImplementedException();
         }
     }
 }

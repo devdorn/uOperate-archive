@@ -73,10 +73,14 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          foreach ( StringBuilder s in l ) {
             if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
                RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
-               // Die Meldung (ANR2034E, no record) und Meldungen der Kagegorie W und I werden ignoriert. 
+               // Die Meldungen 
+               // ANR2034E, no record (select, query)
+               // ANR0944E, no active processes (query process)
+               // und Meldungen der Kagegorie W und I werden ignoriert. 
                string t = s.ToString().Substring( 0, 8 );
-               if ( ( t == "ANR2034E" ) || ( t.Substring( 7, 1 ) == "I" ) ||
-                  ( t.Substring( 7, 1 ) == "W" ) ) {
+               if ( ( t == "ANR2034E" ) ||
+                  ( t == "ANR0944E" ) ||
+                  ( t.Substring( 7, 1 ) == "I" ) || ( t.Substring( 7, 1 ) == "W" ) ) {
                   continue;
                }
                if ( e == null ) {
@@ -99,18 +103,18 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// Auszuführendes Kommando.
       /// </param>
       /// <returns>
-      /// Response des Servers als Liste von StringBuilder-Objekten.
+      /// Response des Servers als Liste von String-Objekten.
       /// </returns>
       /// <exception cref="DsmadmException">
       /// Wird ausgelöst, wenn der angegebene Prozess nicht existiert bzw. wenn das angegebene
       /// Kommando fehlerhaft ausgeführt wurde.
       /// </exception>
-      public List<StringBuilder> Execute( string str ) {
+      public List<string> Execute( string str ) {
          // Prüfung, ob Session ok ist
          if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
          }
-         List<StringBuilder> r = new List<StringBuilder>();
+         List<string> r = new List<string>();
          int n = 1;
          DsmadmException e = null;
          // Kommando ausführen
@@ -127,7 +131,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             // alle Ausgaben übernehmen
             if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
                RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
-               r.Add( s );
+               r.Add( s.ToString() );
             }
          }
          // wenn das Kommando fehlerhaft ausgeführt wurde, Exception auslösen
@@ -135,6 +139,53 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             throw e;
          }
          // Response des Servers zurückliefern
+         return ( r );
+      }
+
+      /// <summary>
+      /// Ermittelt die Aktivitäten der TSM-Server-Instanz (Prozesse, Sessions und ausstehende
+      /// Requests).
+      /// </summary>
+      /// <returns>
+      /// Liste von String-Arrays. Jedes String-Array stellt eine Serveraktivität dar.
+      ///   ActivityType - Typ der Aktivität (P=Process, S=Session, R=Request) 
+      ///   Id - Id (Process-Id, Session-Id, Request-Id)
+      ///   Title - Kurzbeschreibung der Aktivität
+      ///   Text - Beschreibung der Aktivität
+      /// </returns>
+      /// <exception cref="DsmadmException">
+      /// Wird ausgelöst, wenn die Kommandos zur Ermittlung der Serveraktivitäten fehlerhaft 
+      /// ausgeführt wurde oder wenn der dsmadmc-Prozess nicht existiert.
+      /// </exception>
+      public List<string[]> GetServerActivities() {
+         // Prüfung, ob Session ok ist
+         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
+            throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
+         }
+         List<string[]> r = new List<string[]>(); // Rückgabe
+         List<string[]> qra; // query result als Array
+         List<string> qr; // query result als Liste;
+         // Prozesse
+         qra = Query( Properties.Resources.TsmCmdQueryProcess );
+         foreach ( string[] s in qra ) {
+            r.Add( new string[] { "P", s[0], s[1], s[2] } );
+         }
+         // Sessions
+         qra = Query( Properties.Resources.TsmCmdQuerySession );
+         foreach ( string[] s in qra ) {
+            r.Add( new string[] { "S", s[0], s[8], string.Format( Properties.Resources.FmtSessionTxt,
+               s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11], s[12] ) } );
+         }
+         // Requests
+         // Das Kommando query request liefert keine Liste sondern nur ANR-Meldungen, die 
+         // interpretiert werden müssen. 
+         qr = Execute( Properties.Resources.TsmCmdQueryRequest );
+         foreach ( string s in qr ) {
+            if ( Regex.IsMatch( s, @"^ANR([0-9]{4})I ([0-9]{3}):",               
+               RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
+            r.Add( new string[] { "R", s.Substring( 9, 3 ), Properties.Resources.TxtRequestTxt, s } );
+            }
+         }
          return ( r );
       }
       // ---------------------------------------------------------------------------------------

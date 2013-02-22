@@ -161,6 +161,22 @@
     <value>-DISPLaymode=TABle</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
+  <data name="FmtSessionTxt" xml:space="preserve">
+    <value>              Sess Number: {0}
+             Comm. Method: {1}
+               Sess State: {2}
+                Wait Time: {3} 
+               Bytes Sent: {4}
+              Bytes Recvd: {5}
+                Sess Type: {6}
+                 Platform: {7}
+              Client Name: {8}
+      Media Access Status: {9}
+                User Name: {10}
+Date/Time First Data Sent: {11}
+   Proxy By Storage Agent: {12}</value>
+    <comment>DsmadmProcessController - GetServerActivities</comment>
+  </data>
   <data name="FmtTsmAdminClientFileName" xml:space="preserve">
     <value>"{0}\dsmadmc.exe"</value>
     <comment>DsmadmCommandProcessor</comment>
@@ -200,5 +216,21 @@
   <data name="RegValueTsmAdminClientPath" xml:space="preserve">
     <value>Path</value>
     <comment>DsmadmCommandProcessor</comment>
+  </data>
+  <data name="TsmCmdQueryProcess" xml:space="preserve">
+    <value>q pr</value>
+    <comment>DsmadmProcessController - GetServerActivities</comment>
+  </data>
+  <data name="TsmCmdQueryRequest" xml:space="preserve">
+    <value>q req</value>
+    <comment>DsmadmProcessController - GetServerActivities</comment>
+  </data>
+  <data name="TsmCmdQuerySession" xml:space="preserve">
+    <value>q se f=d</value>
+    <comment>DsmadmProcessController - GetServerActivities</comment>
+  </data>
+  <data name="TxtRequestTxt" xml:space="preserve">
+    <value>Requests outstanding</value>
+    <comment>DsmadmProcessController - GetServerActivities</comment>
   </data>
 </root>
