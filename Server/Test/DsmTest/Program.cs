@@ -15,29 +15,16 @@ namespace DsmTest {
          using ( DsmadmProcessController pc = new DsmadmProcessController( "admin", "admin2012",
             "bck-01.intern.urwtec.de" ) ) {
 
-            // Query
-            //Console.WriteLine( "--------------------------------------------------" );
-            //Console.WriteLine( "- alle Storagepools                              -" );
-            //Console.WriteLine( "--------------------------------------------------" );
-            //List<string[]> l = pc.Query( "select * from stgpools" );
-            //foreach ( string[] a in l ) {
-            //   Console.WriteLine( "--------------------------------------------------" );
-            //   foreach ( string s in a ) {
-            //      Console.WriteLine( s );
-            //   }
-            //}
-
             Console.WriteLine( "--------------------------------------------------" );
-            Console.WriteLine( "- query session                                  -" );
+            Console.WriteLine( "- Server Aktivitäten                             -" );
             Console.WriteLine( "--------------------------------------------------" );
-            List<string[]> l = pc.Query( "query process" );
+            List<string[]> l = pc.GetServerActivities();
             foreach ( string[] a in l ) {
                Console.WriteLine( "--------------------------------------------------" );
                foreach ( string s in a ) {
                   Console.WriteLine( s );
                }
             }
-
 
             // Execute
             //List<string> r = pc.Execute( string.Format( "upd stgp BACKUPPOOL desc=\"Test {0}\"", DateTime.Now ) );

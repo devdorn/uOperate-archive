@@ -160,6 +160,27 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to               Sess Number: {0}
+        ///             Comm. Method: {1}
+        ///               Sess State: {2}
+        ///                Wait Time: {3} 
+        ///               Bytes Sent: {4}
+        ///              Bytes Recvd: {5}
+        ///                Sess Type: {6}
+        ///                 Platform: {7}
+        ///              Client Name: {8}
+        ///      Media Access Status: {9}
+        ///                User Name: {10}
+        ///Date/Time First Data Sent: {11}
+        ///   Proxy By Storage Agent: {12}.
+        /// </summary>
+        internal static string FmtSessionTxt {
+            get {
+                return ResourceManager.GetString("FmtSessionTxt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to &quot;{0}\dsmadmc.exe&quot;.
         /// </summary>
         internal static string FmtTsmAdminClientFileName {
@@ -246,6 +267,42 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         internal static string RegValueTsmAdminClientPath {
             get {
                 return ResourceManager.GetString("RegValueTsmAdminClientPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to q pr.
+        /// </summary>
+        internal static string TsmCmdQueryProcess {
+            get {
+                return ResourceManager.GetString("TsmCmdQueryProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to q req.
+        /// </summary>
+        internal static string TsmCmdQueryRequest {
+            get {
+                return ResourceManager.GetString("TsmCmdQueryRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to q se f=d.
+        /// </summary>
+        internal static string TsmCmdQuerySession {
+            get {
+                return ResourceManager.GetString("TsmCmdQuerySession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Requests outstanding.
+        /// </summary>
+        internal static string TxtRequestTxt {
+            get {
+                return ResourceManager.GetString("TxtRequestTxt", resourceCulture);
             }
         }
     }
