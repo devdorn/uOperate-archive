@@ -216,10 +216,18 @@
 
 #pragma mark - ServerActivitiesRequestParameterViewControllerDelegate
 - (void)commandForCurrentRequest:(NSString *)commandString atIndexPath:(NSIndexPath *)indexPath {
-    [self dismissModalViewControllerAnimated:YES];
     if (commandString) {
-        [self postCommandWithCommandString:commandString forIndexPath:indexPath];
+        _alertView = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoViewController.AlertView.CancelProcess.title"]
+                                                                        message:commandString
+                                                                           onOk:^
+                      {
+                          [self postCommandWithCommandString:commandString forIndexPath:indexPath];
+                      } onCancel:^{}];
+        
+        [_alertView show];
     }
+    
+    [self dismissModalViewControllerAnimated:YES];
 }
 
 #pragma mark - TableViewDelegate

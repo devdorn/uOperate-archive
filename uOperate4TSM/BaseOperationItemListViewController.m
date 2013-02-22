@@ -559,7 +559,7 @@
 }
 
 - (void)showServerActivities:(id)sender {
-    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(400, 320)
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(400, 500)
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item
