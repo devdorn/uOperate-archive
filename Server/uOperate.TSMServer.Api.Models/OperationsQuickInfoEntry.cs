@@ -5,13 +5,11 @@ using System.Linq;
 using System.Web;
 
 namespace uOperate.TSMServer.Api.Models {
-    public class OperationsQuickInfoEntry {
-        public string ProcessItemTitle { get; set; }
-        public string ProcessDescription { get; set; }
-        public string ProcessStatusText { get; set; }
-        public TsmServerProcessStatus ProcessStatus { get; set; }
-        public string ProcessId { get; set; }
-        public string RequestId { get; set; }
-        public OperationsQuickInfoType QuickInfoType { get; set; }
+    public class ServerActivity {
+        [JsonProperty("activityId")]
+        public string Id { get; set; }
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public ActivityType ActivityType { get; set; }
     }
 }

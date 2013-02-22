@@ -82,27 +82,35 @@ namespace uOperate.TSMServer.Api.Data {
         }
         #endregion
 
-        #region QuickInfos
+        #region GetServerActivities
 
-        public IEnumerable<OperationsQuickInfoEntry> GetQuickInfos() {
-            var data = DemoData.GetQuickInfosForTsmServer(currentServer.Id);
-            return data;
-        }
+        public IEnumerable<ServerActivity> GetServerActivities() {
+            /*    
+                ActivityType - Typ der Aktivität (P=Process, S=Session, R=Request)
+                Id - process_number, session_number, request_number
+                Title - Kurzbeschreibung/Titel der Aktivität
+                Text - Beschreibung der Aktivität
+            */
+            var queryResult = tsmController.GetServerActivities();
 
-        public OperationsQuickInfoEntry HandleProcessForTsmServer(string id, TsmServerProcessHandlingType type) {
-            switch (type) {
-                case TsmServerProcessHandlingType.NotSet:
-                    break;
-                case TsmServerProcessHandlingType.Cancel:
-                    break;
-                case TsmServerProcessHandlingType.Reply:
-                    break;
-                default:
-                    break;
+            var data = new List<ServerActivity>();
+            foreach (var row in queryResult) {
+                var activity = new ServerActivity();
+                var typeString = row[0];
+                if (typeString.ToLowerInvariant().Equals("s")) {
+                    activity.ActivityType = ActivityType.Session;
+                } else if (typeString.ToLowerInvariant().Equals("p")) {
+                    activity.ActivityType = ActivityType.Process;
+                } else {
+                    activity.ActivityType = ActivityType.Request;
+                }
+
+                activity.Id = row[1];
+                activity.Title = row[2];
+                activity.Description = row[3];
+
+                data.Add(activity);
             }
-
-            var data = DemoData.GetQuickInfosForTsmServer(currentServer.Id)
-                    .FirstOrDefault(p => p.ProcessId.Equals(id, StringComparison.CurrentCultureIgnoreCase));
 
             return data;
         }
@@ -201,6 +209,5 @@ namespace uOperate.TSMServer.Api.Data {
                 tsmController.Dispose();
             }
         }
-
     }
 }
