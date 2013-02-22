@@ -22,7 +22,7 @@
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
 #import "ListFilterProperty.h"
-#import "OperationsQuickInfoEntry.h"
+#import "ServerActivity.h"
 #import "ActionCommand.h"
 #import "Session.h"
 #import <RestKit/RestKit.h>
@@ -113,7 +113,7 @@
                                                   forClass:[OperationItemRefreshPostRequestWrapper class]];
 
     [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
-    [objectManager.mappingProvider setMapping:OperationsQuickInfoEntryMappings.RKObjectMapping forKeyPath:@"data.operationsQuickInfoEntries"];
+    [objectManager.mappingProvider setMapping:ServerActivityMappings.RKObjectMapping forKeyPath:@"data.serverActivities"];
 
     [objectManager.mappingProvider setMapping:ActionCommandMappings.RKObjectMapping forKeyPath:@"data.executionCommand"];
     
@@ -342,22 +342,22 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     }];
 }
 
-#pragma mark - QuickInfo
+#pragma mark - Server Activities
 
-- (void)loadQuickInfoForServer:(TsmServer *)server
+- (void)loadServerActivitiesForServer:(TsmServer *)server
          withRequestIdentifier:(id)requestIdentifier
                       andBlock:(void (^)(id data, NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] dummyQuickInfo];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyServerActivity];
             block(data, nil);
         }];
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"quickInfos"]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"serverActivities"]
                          withServer:server
                   withRequestFilter:nil
                   withRequestIdentifier:requestIdentifier
@@ -366,71 +366,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                          }];
 }
 
-- (void)cancelProcessForServer:(TsmServer *)server andProcessId:(NSString *)processId
-         withRequestIdentifier:(id)requestIdentifier
-                      andBlock:(void (^)(id data, NSError * error))block{
-    
-    if ([[SettingsManager sharedManager] useDemoData]){
-        // just want the block to run during the next iteration of the main loop
-        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            RequestResultStatus *status = [[RequestResultStatus alloc]init];
-            status.code = 0;
-            
-            block(status, nil);
-        }];
-        return;
-    }
-
-    [self handleProcessRequestForServer:server
-                           andProcessId:processId
-                    withProcessHandling:ProcessHandlingTypeCancel
-                  withRequestIdentifier:self andBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
-                      block(data, error);
-                  }];
-    
-}
-
-- (void)replyProcessForServer:(TsmServer *)server andProcessId:(NSString *)processId
-        withRequestIdentifier:(id)requestIdentifier
-                     andBlock:(void (^)(id data, NSError * error))block {
-    
-    if ([[SettingsManager sharedManager] useDemoData]){
-        // just want the block to run during the next iteration of the main loop
-        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            RequestResultStatus *status = [[RequestResultStatus alloc]init];
-            status.code = 0;
-            
-            block(status, nil);
-        }];
-        return;
-    }
-    
-    [self handleProcessRequestForServer:server
-                           andProcessId:processId
-                    withProcessHandling:ProcessHandlingTypeReply
-                  withRequestIdentifier:self andBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
-                      block(data, error);
-                  }];
-}
-
-- (void)handleProcessRequestForServer:(TsmServer *)server andProcessId:(NSString *)processId
-                  withProcessHandling:(ProcessHandlingType)processHandling
-                withRequestIdentifier:(id)requestIdentifier
-                             andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError * error))block {
-    
-    // /servers/[serverid]/quickInfos/[pid]?request=(0/1)
-    NSString *requestPath = [NSString stringWithFormat:@"quickInfos/%@", processId];
-    NSDictionary *filter = [NSDictionary dictionaryWithKeysAndObjects:@"request",
-                            [[NSNumber numberWithInt:processHandling] stringValue]
-                            , nil];
-    requestPath = [requestPath stringByAppendingQueryParameters:filter];
-    
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:requestPath]
-                         withServer:server
-                  withRequestFilter:nil
-                  withRequestIdentifier:requestIdentifier
-                         usingBlock:block];
-}
 
 #pragma mark - Global OperationItem loading
 
@@ -1307,40 +1242,19 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     return @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce condimentum venenatis molestie. Aliquam pellentesque cursus augue eget ultricies. Donec gravida massa sit amet nisi lacinia vel semper libero hendrerit. Aenean eget diam vitae dui molestie commodo vel vitae sapien. Nullam at leo sed sapien dignissim convallis eget eleifend ipsum. Nunc ornare, diam eget faucibus adipiscing, tortor magna bibendum libero, ac hendrerit diam risus vitae diam. Donec elit enim, hendrerit eget adipiscing a, varius vel neque. Curabitur eget est nec arcu pellentesque pellentesque quis sit amet nunc. Proin velit risus, vehicula et venenatis laoreet, accumsan ac justo. Phasellus varius faucibus odio nec dapibus. Sed ac porttitor turpis. Morbi in nibh quis augue consequat hendrerit.";
 }
 
-- (NSMutableArray *)dummyQuickInfo {
+- (NSMutableArray *)dummyServerActivity {
     NSMutableArray *result = [[NSMutableArray alloc]init];
     for (int i = 0; i < 5; i++) {
-        OperationsQuickInfoEntry *entry = [[OperationsQuickInfoEntry alloc] init];
+        ServerActivity *entry = [[ServerActivity alloc] init];
         
-        entry.processId = [NSString stringWithFormat:@"37%d00", i];
-        entry.processItemTitle = entry.processId;
-        entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
-        entry.processStatusText = [self dummyDescription];
-        
-        if (i % 2 == 0) {
-            entry.processStatus = ProcessStatusWaiting;
-        } else {
-            entry.processStatus = ProcessStatusRunning;
-        }
-        
-        [result addObject:entry];
-    }
-    return result;
-}
-
-- (NSMutableArray *)dummyProcessEntriesWithOperationItem:(BaseOperationItem *)operationItem {
-    NSMutableArray *result = [[NSMutableArray alloc]init];
-    
-    for (int i = 0; i < 5; i++) {
-        OperationsQuickInfoEntry *entry = [[OperationsQuickInfoEntry alloc] init];
-        entry.processItemTitle = operationItem.title;
-        entry.processDescription = [NSString stringWithFormat:@"dummy action %d", i];
-        entry.processStatusText = [self dummyDescription];
+        entry.activityId = [NSString stringWithFormat:@"37%d00", i];
+        entry.title = @"Title....";
+        entry.activityDescription = [NSString stringWithFormat:@"dummy action %d", i];
         
         if (i % 2 == 0) {
-            entry.processStatus = ProcessStatusWaiting;
+            entry.serverActivityType = ServerActivityTypeSession;
         } else {
-            entry.processStatus = ProcessStatusRunning;
+            entry.serverActivityType = ServerActivityTypeRequest;
         }
         
         [result addObject:entry];

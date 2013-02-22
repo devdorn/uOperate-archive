@@ -8,7 +8,7 @@
 
 #import "OperationsQuickInfoViewController.h"
 #import "OperationsQuickInfoCell.h"
-#import "OperationsQuickInfoEntry.h"
+#import "ServerActivity.h"
 #import "OperationsStore.h"
 #import "UIView+Size.h"
 #import "SettingsStoreUserDefaults.h"
@@ -65,7 +65,7 @@
 
 - (void)refreshData {
     self.loading = YES;
-    [[OperationsStore sharedStore] loadQuickInfoForServer:self.currentServer
+    [[OperationsStore sharedStore] loadServerActivitiesForServer:self.currentServer
                                            withRequestIdentifier:self
                                                         andBlock:^(id data, NSError *error)
     {
@@ -73,7 +73,7 @@
         if (!error) {
             _unfilteredData = data;
             // already filtered!
-            self.sourceItems = [self filterdDataForQuickInfoType:[_segmentedControl selectedSegmentIndex]];
+            self.sourceItems = [self filterdDataForServerActivityType:[_segmentedControl selectedSegmentIndex]];
             [self.tableView reloadData];
         } else {
             _alertView = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
@@ -123,16 +123,14 @@
     NSUInteger idx = [_segmentedControl selectedSegmentIndex];
     [[SettingsStoreUserDefaults sharedStore] setInteger:idx forKey:kLastQuickInfoPanelIndex];
     [[SettingsStoreUserDefaults sharedStore] synchronize];
-
-    // filter data
-    self.sourceItems = [self filterdDataForQuickInfoType:idx];
+    self.sourceItems = [self filterdDataForServerActivityType:idx];
     [self.tableView reloadData];
 }
 
-- (NSMutableArray *)filterdDataForQuickInfoType:(QuickInfoType)type {
+- (NSMutableArray *)filterdDataForServerActivityType:(ServerActivityType)type {
     // filter data
     return [[Common filterArray:_unfilteredData
-                        withKey:@"quickInfoType"
+                        withKey:@"serverActivityType"
                        hasValue: [NSNumber numberWithInt:type]] mutableCopy];
 }
 
@@ -143,56 +141,38 @@
 }
 
 - (void)cancelProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-    OperationsQuickInfoEntry *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
+    ServerActivity *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
 //    XLog(@"cancel process for entry: %@", logEntry.processItemTitle);
     
     _alertView = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"OperationsQuickInfoViewController.AlertView.CancelProcess.title"]
-                                                                            message:logEntry.processItemTitle
+                                                                            message:logEntry.title
        onOk:^{
            OperationsQuickInfoCell *cell = (OperationsQuickInfoCell *) [self.tableView cellForRowAtIndexPath:indexPath];
            [cell showActivity:YES];
            
-           [[OperationsStore sharedStore]cancelProcessForServer:self.currentServer
-                                                   andProcessId:logEntry.processId
-                                          withRequestIdentifier:self
-                                                       andBlock:^(id data, NSError *error) {
-              [cell showActivity:NO];
-              
-              if (error) {
-                  _alertView = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
-                  [_alertView show];
-              } else {
-                  [self refreshData];
-              }
-          }];
+           // TODO!!
+           
+           [cell showActivity:NO];
+           [self refreshData];
+           
        } onCancel:^{}];
     
     [_alertView show];
 }
 
 - (void)replyProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-    OperationsQuickInfoEntry *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
+    ServerActivity *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
 //    XLog(@"reply process for entry: %@", logEntry.processItemTitle);
     
     _alertView = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"OperationsQuickInfoViewController.AlertView.ReplyProcess.title"]
-                                                                            message:logEntry.processItemTitle
-                                                                               onOk:^{
+                                                                            message:logEntry.title
+                                                                               onOk:^
+    {
        OperationsQuickInfoCell *cell = (OperationsQuickInfoCell *) [self.tableView cellForRowAtIndexPath:indexPath];
        [cell showActivity:YES];
        
-       [[OperationsStore sharedStore]replyProcessForServer:self.currentServer
-                                               andProcessId:logEntry.processId
-                                      withRequestIdentifier:self
-                                                   andBlock:^(id data, NSError *error) {
-           [cell showActivity:NO];
-           
-           if (error) {
-               _alertView = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
-               [_alertView show];
-           } else {
-               [self refreshData];
-           }
-       }];
+        // TODO!
+       [cell showActivity:NO];
     
     } onCancel:^{}];
     
@@ -209,31 +189,15 @@
     OperationsQuickInfoCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationsQuickInfoCell.cellIdentifier];
     cell.delegate = self;
     
-    OperationsQuickInfoEntry *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
-    cell.accessibilityLabel = logEntry.processId;
+    ServerActivity *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
+    cell.accessibilityLabel = logEntry.activityId;
     
-    cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.processItemTitle, logEntry.processDescription];
-    cell.contentTextView.text = logEntry.processStatusText;
+    cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.activityId, logEntry.title];
+    cell.contentTextView.text = logEntry.activityDescription;
     
-//    UIImage *statusImage = [[UTThemeManager sharedTheme]statusImageForStatus:logEntry.processStatus];
-//    [cell.statusImageView setImage:statusImage];
-    cell.cancelButton.hidden = NO;
-    cell.replyButton.hidden = NO;
-    
-    switch (logEntry.processStatus) {
-        case ProcessStatusRunning: {
+    if (logEntry.serverActivityType == ServerActivityTypeProcess
+        || logEntry.serverActivityType == ServerActivityTypeSession) {
             cell.replyButton.hidden = YES;
-            break;
-        }
-        case ProcessStatusWaiting: {
-            cell.replyButton.hidden = NO;
-            break;
-        }
-        case ProcessStatusCompletedError: {
-            cell.replyButton.hidden = YES;
-            cell.cancelButton.hidden = YES;
-            break;
-        }
     }
     
     return cell;

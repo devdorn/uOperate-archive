@@ -34,8 +34,7 @@
 
 -(void)awakeFromNib {
     [super awakeFromNib];   
-    // only for Libraries
-    self.replyButton.hidden = YES;
+
     self.replyButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationsQuickInfoCell.replyButton.titleLabel.text"];
     self.cancelButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationsQuickInfoCell.cancelButton.titleLabel.text"];
     
@@ -51,7 +50,6 @@
     [[UTThemeManager sharedTheme]setColorsForButtonStates:self.replyButton];
     
     [self.cancelButton setTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"OperationsQuickInfoCell"] forState:UIControlStateNormal];
-    
     [self.replyButton setTitle:[Common localizedString:@"Reply" withLocalisationPrefix:@"OperationsQuickInfoCell"] forState:UIControlStateNormal];
     
     _deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];

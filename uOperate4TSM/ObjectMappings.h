@@ -31,7 +31,7 @@
 
 @interface CapabilityPostRequestWrapperMappings : ObjectMappings @end
 
-@interface OperationsQuickInfoEntryMappings : ObjectMappings @end
+@interface ServerActivityMappings : ObjectMappings @end
 
 
 /* OperationItems */

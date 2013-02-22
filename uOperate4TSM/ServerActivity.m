@@ -6,7 +6,7 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "OperationsQuickInfoEntry.h"
+#import "ServerActivity.h"
 
-@implementation OperationsQuickInfoEntry
+@implementation ServerActivity
 @end
