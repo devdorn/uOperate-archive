@@ -9,6 +9,7 @@ namespace uOperate.TSMServer.Api.Models {
         [JsonProperty("activityId")]
         public string Id { get; set; }
         public string Title { get; set; }
+        [JsonProperty("activityDescription")]
         public string Description { get; set; }
         public ActivityType ActivityType { get; set; }
     }
