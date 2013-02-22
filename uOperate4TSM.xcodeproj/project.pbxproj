@@ -747,6 +747,8 @@
 		01F8A01B15FA12F9004D7FEC /* grayArrow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A00715FA12F9004D7FEC /* grayArrow@2x.png */; };
 		01F8A03A15FA23C0004D7FEC /* ServerMenuCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01F8A03915FA23BE004D7FEC /* ServerMenuCell.m */; };
 		01F8A03C15FA2509004D7FEC /* ServerMenuCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */; };
+		01FA71BE16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FA71BD16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m */; };
+		01FA71BF16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FA71BD16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m */; };
 		01FCCA7E16946A630071E921 /* TestHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FCCA7D16946A630071E921 /* TestHelper.m */; };
 		01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01FF5A1815B2F32F00D6C318 /* TestActions.plist */; };
 		01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */; };
@@ -1357,6 +1359,8 @@
 		01F8A03815FA23BD004D7FEC /* ServerMenuCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerMenuCell.h; sourceTree = "<group>"; };
 		01F8A03915FA23BE004D7FEC /* ServerMenuCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerMenuCell.m; sourceTree = "<group>"; };
 		01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ServerMenuCell.xib; sourceTree = "<group>"; };
+		01FA71BC16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerActivitiesRequestParameterViewController.h; sourceTree = "<group>"; };
+		01FA71BD16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerActivitiesRequestParameterViewController.m; sourceTree = "<group>"; };
 		01FCCA7C16946A630071E921 /* TestHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TestHelper.h; sourceTree = "<group>"; };
 		01FCCA7D16946A630071E921 /* TestHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TestHelper.m; sourceTree = "<group>"; };
 		01FF5A1815B2F32F00D6C318 /* TestActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TestActions.plist; sourceTree = "<group>"; };
@@ -2265,6 +2269,8 @@
 				01AB951315C846C9001F7285 /* TsmServerListViewController.m */,
 				017BD3CF1599D7CC00846200 /* ServerActivitiesQuickInfoViewController.h */,
 				017BD3D01599D7CC00846200 /* ServerActivitiesQuickInfoViewController.m */,
+				01FA71BC16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.h */,
+				01FA71BD16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m */,
 				0136C840156A7BC00085118A /* EmptyViewController.h */,
 				0136C841156A7BC00085118A /* EmptyViewController.m */,
 				010E719F15CA68F2003FD6A7 /* EmptyPanelViewController.h */,
@@ -3161,6 +3167,7 @@
 				0115017016BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */,
 				014387D116D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */,
 				014387D516D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */,
+				01FA71BF16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3300,6 +3307,7 @@
 				0115016F16BBD85300EFC9F9 /* OperationItemRefreshPostRequest.m in Sources */,
 				014387D016D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */,
 				014387D416D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */,
+				01FA71BE16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

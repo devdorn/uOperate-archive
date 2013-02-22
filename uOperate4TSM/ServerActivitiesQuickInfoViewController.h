@@ -10,8 +10,9 @@
 #import "BaseUITableViewController.h"
 #import "ServerActivityQuickInfoCell.h"
 #import "TsmServer.h"
+#import "ServerActivitiesRequestParameterViewController.h"
 
-@interface ServerActivitiesQuickInfoViewController : BaseUITableViewController <ServerActivityQuickInfoCellDelegate> 
+@interface ServerActivitiesQuickInfoViewController : BaseUITableViewController <ServerActivityQuickInfoCellDelegate, ServerActivitiesRequestParameterViewControllerDelegate>
 
 @property (nonatomic, strong) TsmServer *currentServer;
 

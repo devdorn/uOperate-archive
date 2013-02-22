@@ -51,7 +51,6 @@
     return self;
 }
 
-
 - (void)viewDidLoad {
     [super viewDidLoad];
     
@@ -62,6 +61,11 @@
     [[self tableView] registerNib:nib forCellReuseIdentifier:ServerActivityQuickInfoCell.cellIdentifier];
     
     [self initSegmentedControl];
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    self.contentSizeForViewInPopover = self.view.frame.size;
 }
 
 - (void)refreshData {
@@ -143,6 +147,7 @@
 
 - (void)cancel:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
     ServerActivity *activityEntry = [[self sourceItems] objectAtIndex:indexPath.row];
+    self.selectedItem = activityEntry;
 
     NSString *activityTypeText;
     if (activityEntry.serverActivityType == ServerActivityTypeSession) {
@@ -155,56 +160,66 @@
 
     if (activityEntry.serverActivityType != ServerActivityTypeRequest) {
         __block NSString *commandString = [NSString stringWithFormat:@"CANcel %@ %@", activityTypeText, activityEntry.activityId];
-        ActionCommand *command = [[ActionCommand alloc] initWithServerId:self.currentServer.serverId andCommandString:commandString];
 
         _alertView = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoViewController.AlertView.CancelProcess.title"]
                                                                         message:commandString
                                                                            onOk:^
         {
-           ServerActivityQuickInfoCell *cell = (ServerActivityQuickInfoCell *) [self.tableView cellForRowAtIndexPath:indexPath];
-           [cell showActivity:YES];
-           
-            [[OperationsStore sharedStore] executeCommand:command forServer:self.currentServer withRequestIdentifier:self andBlock:^(id data, NSError *error)
-            {
-                if (data) {
-                    [Common showCommandExecutionResultDialog:@[data]];
-                } else {
-                    if (error) {
-                        UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
-                        [alert show];
-                    }
-                }
-                [cell showActivity:NO];
-                [self refreshData];
-            }];
+            [self postCommandWithCommandString:commandString forIndexPath:indexPath];
         } onCancel:^{}];
 
         [_alertView show];
     } else {
-        // TODO: for request open new controller for optional parameters!
+        [self showParameterDialogForRequestCommandType:RequestCommandTypeCancel andIndexPath:indexPath];
     }
 }
 
+- (void)postCommandWithCommandString:(NSString *)commandString forIndexPath:(NSIndexPath *)indexPath {
+    __block ServerActivityQuickInfoCell *cell = (ServerActivityQuickInfoCell *) [self.tableView cellForRowAtIndexPath:indexPath];
+    [cell showActivity:YES];
+    
+    ActionCommand *command = [[ActionCommand alloc] initWithServerId:self.currentServer.serverId andCommandString:commandString];
+    [[OperationsStore sharedStore] executeCommand:command
+                                        forServer:self.currentServer
+                            withRequestIdentifier:self
+                                         andBlock:^(id data, NSError *error)
+     {
+         if (data) {
+             [Common showCommandExecutionResultDialog:@[data]];
+         } else {
+             if (error) {
+                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+                 [alert show];
+             }
+         }
+         [cell showActivity:NO];
+         [self refreshData];
+     }];
+}
+
 - (void)reply:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-    ServerActivity *logEntry = [[self sourceItems] objectAtIndex:indexPath.row];
-    // TODO: open new controller for additional parameters!
+    self.selectedItem = [[self sourceItems] objectAtIndex:indexPath.row];
+    [self showParameterDialogForRequestCommandType:RequestCommandTypeReply andIndexPath:indexPath];
+}
+
+- (void)showParameterDialogForRequestCommandType:(RequestCommandType)requestCommandType andIndexPath:(NSIndexPath *)indexPath{
+    ServerActivitiesRequestParameterViewController *controller = [[ServerActivitiesRequestParameterViewController alloc] initWithRequest:self.selectedItem requestCommandType:requestCommandType andIndexPath:indexPath];
+    controller.delegate = self;
+
+    UINavigationController *navigationController = [[UINavigationController alloc]
+                                                    initWithRootViewController:controller];
+
+    [navigationController setModalPresentationStyle:UIModalPresentationCurrentContext];
     
-////    XLog(@"reply process for entry: %@", logEntry.processItemTitle);
-//    
-//    _alertView = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoViewController.AlertView.ReplyProcess.title"]
-//                                                                            message:logEntry.title
-//                                                                               onOk:^
-//    {
-//       ServerActivityQuickInfoCell *cell = (ServerActivityQuickInfoCell *) [self.tableView cellForRowAtIndexPath:indexPath];
-//       [cell showActivity:YES];
-//       
-//        // TODO!
-//       [cell showActivity:NO];
-//    
-//    } onCancel:^{}];
-//    
-//    [_alertView show];
-    
+    [self presentViewController:navigationController animated:YES completion:NULL];
+}
+
+#pragma mark - ServerActivitiesRequestParameterViewControllerDelegate
+- (void)commandForCurrentRequest:(NSString *)commandString atIndexPath:(NSIndexPath *)indexPath {
+    [self dismissModalViewControllerAnimated:YES];
+    if (commandString) {
+        [self postCommandWithCommandString:commandString forIndexPath:indexPath];
+    }
 }
 
 #pragma mark - TableViewDelegate
@@ -223,10 +238,7 @@
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.activityId, logEntry.title];
     cell.contentTextView.text = logEntry.activityDescription;
     
-    if (logEntry.serverActivityType == ServerActivityTypeProcess
-        || logEntry.serverActivityType == ServerActivityTypeSession) {
-            cell.replyButton.hidden = YES;
-    }
+    cell.replyButton.hidden = !(logEntry.serverActivityType == ServerActivityTypeRequest);
     
     return cell;
 }

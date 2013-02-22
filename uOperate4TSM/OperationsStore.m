@@ -1244,16 +1244,19 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 
 - (NSMutableArray *)dummyServerActivity {
     NSMutableArray *result = [[NSMutableArray alloc]init];
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 20; i++) {
         ServerActivity *entry = [[ServerActivity alloc] init];
         
         entry.activityId = [NSString stringWithFormat:@"37%d00", i];
-        entry.title = @"Title....";
-        entry.activityDescription = [NSString stringWithFormat:@"dummy action %d", i];
+        entry.title = @"Lorem ipsum title";
+        entry.activityDescription = [self dummyDescription];
+        entry.serverActivityType = ServerActivityTypeProcess;
         
-        if (i % 2 == 0) {
+        if (i % 3 == 0) {
             entry.serverActivityType = ServerActivityTypeSession;
-        } else {
+        }
+        
+        if (i % 4 == 0) {
             entry.serverActivityType = ServerActivityTypeRequest;
         }
         
