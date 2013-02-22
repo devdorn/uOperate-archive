@@ -74,7 +74,7 @@ namespace uOperate.TSMServer.Api.Data {
             //result = "well done at " + DateTime.Now.TimeOfDay;
 
             foreach (var item in executeResults) {
-                result += item.ToString() + "\n";
+                result += item + "\n";
             }
 
             executeCmd.Result = result;
