@@ -14,4 +14,6 @@
 @property (nonatomic, copy) NSString *commandString;
 @property (nonatomic, copy) NSString *resultString;
 
+- (id)initWithServerId:(NSString *)serverId andCommandString:(NSString *)commandString;
+
 @end

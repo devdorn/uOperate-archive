@@ -614,6 +614,24 @@
     
 }
 
++ (void)showCommandExecutionResultDialog:(id)resultData{
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    for (ActionCommand *command in resultData) {
+        if (command.resultString.length > 0) {
+            //            [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
+            //            XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
+            [result addObject:[NSString stringWithFormat:@"%@\n", command.resultString]];
+        }
+    }
+    if (result.count == 0) {
+        [result addObject:[Common localizedStringWithLocalisationPrefix:@"CommandExecutionResultDialog.noResult"]];
+    }
+    
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:[Common localizedStringWithLocalisationPrefix:@"CommandExecutionResultDialog.title"]
+                          message:[result componentsJoinedByString:@"\n"] onOk:^{}];
+    [alert show];
+}
+
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
                         CGColorRef  endColor) {
     CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();

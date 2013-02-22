@@ -1,42 +1,42 @@
 //
-//  OperationsQuickInfoCell.m
+//  ServerActivityQuickInfoCell.m
 //  uOperate4TSM
 //
 //  Created by Bernhard Dorn on 26.06.12.
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "OperationsQuickInfoCell.h"
+#import "ServerActivityQuickInfoCell.h"
 #import "UIView+Size.h"
 
 #define MARGIN 10.0f
 
-@interface OperationsQuickInfoCell () {
+@interface ServerActivityQuickInfoCell () {
     NSIndexPath *_indexPath;
     UIImageView *_deviderImageView;
 }
 
 @end
 
-@implementation OperationsQuickInfoCell
+@implementation ServerActivityQuickInfoCell
 
 + (CGFloat)rowHeight {
     return 119.0;
 }
 
 + (NSString *)cellIdentifier {
-    return @"OperationsQuickInfoCell";
+    return @"ServerActivityQuickInfoCell";
 }
 
 + (NSString *)nibName {
-    return @"OperationsQuickInfoCell";
+    return @"ServerActivityQuickInfoCell";
 }
 
 -(void)awakeFromNib {
     [super awakeFromNib];   
 
-    self.replyButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationsQuickInfoCell.replyButton.titleLabel.text"];
-    self.cancelButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationsQuickInfoCell.cancelButton.titleLabel.text"];
+    self.replyButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoCell.replyButton.titleLabel.text"];
+    self.cancelButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoCell.cancelButton.titleLabel.text"];
     
     self.backgroundView = [[UTThemeManager sharedTheme] styledCellBackgroundView];
     self.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForOperationItemCell];
@@ -49,8 +49,8 @@
     [[UTThemeManager sharedTheme]setColorsForButtonStates:self.cancelButton];
     [[UTThemeManager sharedTheme]setColorsForButtonStates:self.replyButton];
     
-    [self.cancelButton setTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"OperationsQuickInfoCell"] forState:UIControlStateNormal];
-    [self.replyButton setTitle:[Common localizedString:@"Reply" withLocalisationPrefix:@"OperationsQuickInfoCell"] forState:UIControlStateNormal];
+    [self.cancelButton setTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"ServerActivityQuickInfoCell"] forState:UIControlStateNormal];
+    [self.replyButton setTitle:[Common localizedString:@"Reply" withLocalisationPrefix:@"ServerActivityQuickInfoCell"] forState:UIControlStateNormal];
     
     _deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
     
@@ -88,7 +88,7 @@
 }
 
 - (NSIndexPath *)indexPath {
-    if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationsQuickInfoCellDelegate)]) {
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(ServerActivityQuickInfoCellDelegate)]) {
         _indexPath  = [self.delegate indexPathForCell:self];
     }
     return _indexPath;
@@ -97,8 +97,6 @@
 - (void)showActivity:(BOOL)show {
     self.activityIndicatorView.hidden = !show;
     if (show) {
-        self.cancelButton.hidden = YES;
-        self.replyButton.hidden = YES;
         [self.activityIndicatorView startAnimating];
     } else {
         [self.activityIndicatorView stopAnimating];
@@ -106,14 +104,14 @@
 }
 
 - (IBAction)cancel:(id)sender {
-    if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationsQuickInfoCellDelegate)]) {
-        [self.delegate cancelProcess:self forCellAtIndexPath:[self indexPath]];
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(ServerActivityQuickInfoCellDelegate)]) {
+        [self.delegate cancel:self forCellAtIndexPath:[self indexPath]];
     }
 }
 
 - (IBAction)reply:(id)sender {
-    if (self.delegate && [self.delegate conformsToProtocol:@protocol(OperationsQuickInfoCellDelegate)]) {
-        [self.delegate replyProcess:self forCellAtIndexPath:[self indexPath]];
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(ServerActivityQuickInfoCellDelegate)]) {
+        [self.delegate reply:self forCellAtIndexPath:[self indexPath]];
     }
 }
 

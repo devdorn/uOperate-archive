@@ -10,4 +10,13 @@
 
 @implementation ActionCommand
 
+- (id)initWithServerId:(NSString *)serverId andCommandString:(NSString *)commandString {
+    self = [super init];
+    if (self) {
+        self.serverId = serverId;
+        self.commandString = commandString;
+    }
+    return self;
+}
+
 @end

@@ -10,7 +10,7 @@
 #import "SortView.h"
 #import "KeyLabelValue.h"
 #import "OperationItemDetailViewController.h"
-#import "OperationsQuickInfoViewController.h"
+#import "ServerActivitiesQuickInfoViewController.h"
 #import "OperationItemAction.h"
 #import "OperationsStore.h"
 #import "SVProgressHUD.h"
@@ -81,7 +81,7 @@
                           initWithImage:[[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal]
                           style:UIBarButtonItemStylePlain
                           target:self
-                          action:@selector(showActionLog:event:)];
+                          action:@selector(showServerActivitiesInfo:event:)];
     self.actionLogButton.accessibilityLabel = @"Action log";
 
     self.sortButton = [[UIBarButtonItem alloc]
@@ -390,7 +390,7 @@
     return result;
 }
 
-- (void)showActionLog:(id)sender event:(UIEvent*)event {
+- (void)showServerActivitiesInfo:(id)sender event:(UIEvent*)event {
     UIImage *selected = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateSelected];
     UIImage *normal = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
 
@@ -402,7 +402,7 @@
      
         // workarround, because we need a sender with "bounds", which BarButton doesn't have
         // [[event.allTouches anyObject] view]
-        [self showItemProcessesInfoForCurrentOperationItemType:sender];
+        [self showServerActivities:sender];
     } else {
         if (Common.isIPad) {
             self.actionLogButton.image = normal;
@@ -558,12 +558,12 @@
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
-- (void)showItemProcessesInfoForCurrentOperationItemType:(id)sender {
-    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(600, 520) 
+- (void)showServerActivities:(id)sender {
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(400, 320)
                         : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
     
     // Create a new DetailViewController and set its item
-    OperationsQuickInfoViewController *detailController = [[OperationsQuickInfoViewController alloc] initWithServer:self.currentServer andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+    ServerActivitiesQuickInfoViewController *detailController = [[ServerActivitiesQuickInfoViewController alloc] initWithServer:self.currentServer andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
     _shouldClosePopoverOnInterfaceRotation = NO;
     [self presentPopoverControllerWithViewController:detailController sender:sender];
@@ -600,8 +600,7 @@
                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
                 [alert show];
             } else {
-                // TODO: show result!
-                [self showCommandExecutionResultDialog:data];
+                [Common showCommandExecutionResultDialog:data];
             }
         }];
         return;
@@ -783,25 +782,6 @@
         }
     }
 }
-
-- (void)showCommandExecutionResultDialog:(id) resultData{
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-    for (ActionCommand *command in resultData) {
-        if (command.resultString.length > 0) {
-//            [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
-//            XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
-            [result addObject:[NSString stringWithFormat:@"%@\n", command.resultString]];
-        }
-    }
-    if (result.count == 0) {
-        [result addObject:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.CommandExecutionResultDialog.noResult"]];
-    }
-    
-    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.CommandExecutionResultDialog.title"]
-                                                                           message:[result componentsJoinedByString:@"\n"] onOk:^{}];
-    [alert show];
-}
-
 
 - (BaseOperationItem *)operationItemForRowAtIndexPath:(NSIndexPath *)indexPath {
     return [self operationItemForIndex:[indexPath row]];
@@ -1083,19 +1063,16 @@
     // override/re-implement, if you want something special....
     if (operationItemAction) {
         [operationItemAction saveChoosenParameterValuesAsUserDefault];
-//        XLog(@"Done with operationItemAction %@", [operationItemAction name]);
         [self postCommandForPropertyDialogWithBlock:^(id data, NSError *error) {
             if (error) {
                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
                 [alert show];
             } else {
                 [self dismissModalViewControllerAnimated:NO];
-                // TODO: show result!
-                [self showCommandExecutionResultDialog:data];
+                [Common showCommandExecutionResultDialog:data];
             }
         }];
     } else {
-//        XLog(@"Cancel");
         [self dismissModalViewControllerAnimated:NO];
     }
 }

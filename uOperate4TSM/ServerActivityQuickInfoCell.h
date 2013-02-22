@@ -1,5 +1,5 @@
 //
-//  OperationsQuickInfoCell.h
+//  ServerActivityQuickInfoCell.h
 //  uOperate4TSM
 //
 //  Created by Bernhard Dorn on 26.06.12.
@@ -8,17 +8,17 @@
 
 #import <UIKit/UIKit.h>
 
-@protocol OperationsQuickInfoCellDelegate <NSObject>
+@protocol ServerActivityQuickInfoCellDelegate <NSObject>
 
-- (void)cancelProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
-- (void)replyProcess:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
+- (void)cancel:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
+- (void)reply:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
 - (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell;
 
 @end
 
-@interface OperationsQuickInfoCell : UITableViewCell
+@interface ServerActivityQuickInfoCell : UITableViewCell
 
-@property (nonatomic, weak) id<OperationsQuickInfoCellDelegate> delegate;
+@property (nonatomic, weak) id<ServerActivityQuickInfoCellDelegate> delegate;
 
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
 @property (weak, nonatomic) IBOutlet UITextView *contentTextView;

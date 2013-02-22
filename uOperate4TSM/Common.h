@@ -8,6 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "RequestFilter.h"
+#import "ActionCommand.h"
 
 @interface Common : NSObject
 
@@ -60,6 +61,8 @@
 + (BOOL)isValidOperationIdentifier:(int)operationIdentifier
                  inIdentifiersList:(NSArray *)capabilityIdentifiers;
 + (NSString *)accessibilityValueForObject:(id)object staticValue:(NSString *)staticValue;
+
++ (void)showCommandExecutionResultDialog:(id)resultData;
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
                         CGColorRef  endColor);
