@@ -168,27 +168,43 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          // Prozesse
          qra = Query( Properties.Resources.TsmCmdQueryProcess );
          foreach ( string[] s in qra ) {
-            r.Add( new string[] { "P", s[0], s[1], s[2] } );
+
+            r.Add( new string[] { "P", ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
+               ( ( string.IsNullOrWhiteSpace( s[1] ) == true ) ? string.Empty : s[11] ),    
+               string.Format(Properties.Resources.FmtProcessTxt,
+                  ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
+                  ( ( string.IsNullOrWhiteSpace( s[1] ) == true ) ? string.Empty : s[1] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[2] ) == true ) ? string.Empty : s[2] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[3] ) == true ) ? string.Empty : s[3] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[4] ) == true ) ? string.Empty : s[4] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[5] ) == true ) ? string.Empty : s[5] ))} );
          }
          // Sessions
          qra = Query( Properties.Resources.TsmCmdQuerySession );
          foreach ( string[] s in qra ) {
-            r.Add( new string[] { "S", ((string.IsNullOrWhiteSpace(s[0]) == true) ? string.Empty : s[0]), 
-               ((string.IsNullOrWhiteSpace(s[8]) == true) ? string.Empty : s[8]), 
-               string.Format( Properties.Resources.FmtSessionTxt,
-                  ((string.IsNullOrWhiteSpace(s[0]) == true) ? string.Empty : s[0]), 
-                  ((string.IsNullOrWhiteSpace(s[1]) == true) ? string.Empty : s[1]), 
-                  ((string.IsNullOrWhiteSpace(s[2]) == true) ? string.Empty : s[2]), 
-                  ((string.IsNullOrWhiteSpace(s[3]) == true) ? string.Empty : s[3]), 
-                  ((string.IsNullOrWhiteSpace(s[4]) == true) ? string.Empty : s[4]), 
-                  ((string.IsNullOrWhiteSpace(s[5]) == true) ? string.Empty : s[5]), 
-                  ((string.IsNullOrWhiteSpace(s[6]) == true) ? string.Empty : s[6]), 
-                  ((string.IsNullOrWhiteSpace(s[7]) == true) ? string.Empty : s[7]), 
-                  ((string.IsNullOrWhiteSpace(s[8]) == true) ? string.Empty : s[8]), 
-                  ((string.IsNullOrWhiteSpace(s[9]) == true) ? string.Empty : s[9]), 
-                  ((string.IsNullOrWhiteSpace(s[10]) == true) ? string.Empty : s[10]), 
-                  ((string.IsNullOrWhiteSpace(s[11]) == true) ? string.Empty : s[11]), 
-                  ((string.IsNullOrWhiteSpace(s[12]) == true) ? string.Empty : s[12]) ) } );
+            r.Add( new string[] { "S", ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
+               ( ( string.IsNullOrWhiteSpace( s[9] ) == true ) ? string.Empty : s[9] ),    
+               string.Format(Properties.Resources.FmtSessionTxt,
+                  ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
+                  ( ( string.IsNullOrWhiteSpace( s[1] ) == true ) ? string.Empty : s[1] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[2] ) == true ) ? string.Empty : s[2] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[3] ) == true ) ? string.Empty : s[3] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[4] ) == true ) ? string.Empty : s[4] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[5] ) == true ) ? string.Empty : s[5] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[6] ) == true ) ? string.Empty : s[6] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[7] ) == true ) ? string.Empty : s[7] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[8] ) == true ) ? string.Empty : s[8] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[9] ) == true ) ? string.Empty : s[9] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[10] ) == true ) ? string.Empty : s[10] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[11] ) == true ) ? string.Empty : s[11] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[12] ) == true ) ? string.Empty : s[12] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[13] ) == true ) ? string.Empty : s[13] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[14] ) == true ) ? string.Empty : s[14] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[15] ) == true ) ? string.Empty : s[15] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[16] ) == true ) ? string.Empty : s[16] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[17] ) == true ) ? string.Empty : s[17] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[18] ) == true ) ? string.Empty : s[18] ),                  
+                  ( ( string.IsNullOrWhiteSpace( s[19] ) == true ) ? string.Empty : s[19] ))} );
          }
          // Requests
          // Das Kommando query request liefert keine Liste sondern nur ANR-Meldungen, die 
