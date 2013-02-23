@@ -170,7 +170,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          foreach ( string[] s in qra ) {
 
             r.Add( new string[] { "P", ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
-               ( ( string.IsNullOrWhiteSpace( s[1] ) == true ) ? string.Empty : s[11] ),    
+               ( ( string.IsNullOrWhiteSpace( s[1] ) == true ) ? string.Empty : s[1] ),    
                string.Format(Properties.Resources.FmtProcessTxt,
                   ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
                   ( ( string.IsNullOrWhiteSpace( s[1] ) == true ) ? string.Empty : s[1] ),                  
