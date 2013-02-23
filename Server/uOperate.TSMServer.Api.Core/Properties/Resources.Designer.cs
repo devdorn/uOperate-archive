@@ -292,6 +292,24 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to select date_time, severity, substr(message,1,8) as message_id, message from actlog where date_time &gt;= &apos;{0}&apos; and process = {1}.
+        /// </summary>
+        internal static string TsmCmdFollowTheProcess {
+            get {
+                return ResourceManager.GetString("TsmCmdFollowTheProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to select date_time, severity, substr(message,1,8) as message_id, message from actlog where date_time &gt;= &apos;{0}&apos; and session = {1}.
+        /// </summary>
+        internal static string TsmCmdFollowTheSession {
+            get {
+                return ResourceManager.GetString("TsmCmdFollowTheSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to select process_num, process, start_time, files_processed, bytes_processed, status from processes order by process_num.
         /// </summary>
         internal static string TsmCmdQueryProcess {

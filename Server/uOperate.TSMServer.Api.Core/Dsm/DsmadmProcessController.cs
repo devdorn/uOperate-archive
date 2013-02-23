@@ -150,6 +150,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// Liste von String-Arrays. Jedes String-Array stellt eine Serveraktivität dar.
       ///   ActivityType - Typ der Aktivität (P=Process, S=Session, R=Request) 
       ///   Id - Id (Process-Id, Session-Id, Request-Id)
+      ///   StartDateTime - Startdatum/Uhrzeit (für Prozesse und Sessions, leer bei Requests)
       ///   Title - Kurzbeschreibung der Aktivität
       ///   Text - Beschreibung der Aktivität
       /// </returns>
@@ -168,8 +169,8 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          // Prozesse
          qra = Query( Properties.Resources.TsmCmdQueryProcess );
          foreach ( string[] s in qra ) {
-
             r.Add( new string[] { "P", ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
+               ( ( string.IsNullOrWhiteSpace( s[2] ) == true ) ? string.Empty : s[2] ),
                ( ( string.IsNullOrWhiteSpace( s[1] ) == true ) ? string.Empty : s[1] ),    
                string.Format(Properties.Resources.FmtProcessTxt,
                   ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
@@ -183,6 +184,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          qra = Query( Properties.Resources.TsmCmdQuerySession );
          foreach ( string[] s in qra ) {
             r.Add( new string[] { "S", ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
+               ( ( string.IsNullOrWhiteSpace( s[1] ) == true ) ? string.Empty : s[1] ),    
                ( ( string.IsNullOrWhiteSpace( s[9] ) == true ) ? string.Empty : s[9] ),    
                string.Format(Properties.Resources.FmtSessionTxt,
                   ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
@@ -213,8 +215,82 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          foreach ( string s in qr ) {
             if ( Regex.IsMatch( s, @"^ANR([0-9]{4})I ([0-9]{3}):",
                RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
-               r.Add( new string[] { "R", s.Substring( 9, 3 ), Properties.Resources.TxtRequestTxt, s } );
+               r.Add( new string[] { "R", s.Substring( 9, 3 ), string.Empty, Properties.Resources.TxtRequestTxt, s } );
             }
+         }
+         return ( r );
+      }
+
+      /// <summary>
+      /// Liefert alle Einträge in der Activitylog einer TSM-Server-Instanz zu einem Prozess. 
+      /// </summary>
+      /// <param name="processId">
+      /// Id des Prozesses zu dem die Activitylog-Einträge ermittelt werden sollen.
+      /// </param>
+      /// <param name="startDateTime">
+      /// Startdatum/Uhrzeit des Prozesses als String (Format: YYYY-MM-DD HH:MM:SS[.000000]).  
+      /// </param>
+      /// <returns>
+      /// Liste von String-Arrays. Jedes String-Array stellt einen Activitylog-Eintrag dar.
+      ///   Startdatum/Uhrzeit - Datum und Uhrzeit der Meldung
+      ///   Severity - der Schweregrad I, W, E, S oder D
+      ///   Message-Id - Bspl: ANR0034I
+      ///   Message - der Text
+      /// </returns>
+      /// <exception cref="DsmadmException">
+      /// Wird ausgelöst, wenn die Kommandos zur Ermittlung der Activitylog-Einträge fehlerhaft 
+      /// ausgeführt wurde oder wenn der dsmadmc-Prozess nicht existiert.
+      /// </exception>
+      public List<string[]> FollowTheProcess( int processId, string startDateTime ) {
+         // Prüfung, ob Session ok ist
+         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
+            throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
+         }
+         List<string[]> r = new List<string[]>(); // Rückgabe
+         // Activitylog-Einträge
+         List<string[]> qra = Query( string.Format( Properties.Resources.TsmCmdFollowTheProcess, startDateTime, processId ) );
+         foreach ( string[] s in qra ) {
+            r.Add( new string[] { ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
+               ( ( string.IsNullOrWhiteSpace( s[1] ) == true ) ? string.Empty : s[1] ),
+               ( ( string.IsNullOrWhiteSpace( s[2] ) == true ) ? string.Empty : s[2] ),    
+               ( ( string.IsNullOrWhiteSpace( s[2] ) == true ) ? string.Empty : s[3] )} );
+         }
+         return ( r );
+      }
+
+      /// <summary>
+      /// Liefert alle Einträge in der Activitylog einer TSM-Server-Instanz zu einer Session. 
+      /// </summary>
+      /// <param name="sessionId">
+      /// Id der Session zu der die Activitylog-Einträge ermittelt werden sollen.
+      /// </param>
+      /// <param name="startDateTime">
+      /// Startdatum/Uhrzeit der Session als String (Format: YYYY-MM-DD HH:MM:SS[.000000]).  
+      /// </param>
+      /// <returns>
+      /// Liste von String-Arrays. Jedes String-Array stellt einen Activitylog-Eintrag dar.
+      ///   Startdatum/Uhrzeit - Datum und Uhrzeit der Meldung
+      ///   Severity - der Schweregrad I, W, E, S oder D
+      ///   Message-Id - Bspl: ANR0034I
+      ///   Message - der Text
+      /// </returns>
+      /// <exception cref="DsmadmException">
+      /// Wird ausgelöst, wenn die Kommandos zur Ermittlung der Activitylog-Einträge fehlerhaft 
+      /// ausgeführt wurde oder wenn der dsmadmc-Prozess nicht existiert.
+      /// </exception>
+      public List<string[]> FollowTheSession( int sessionId, string startDateTime ) {
+         // Prüfung, ob Session ok ist
+         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
+            throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
+         }
+         List<string[]> r = new List<string[]>(); // Rückgabe
+         // Activitylog-Einträge
+         List<string[]> qra = Query( string.Format( Properties.Resources.TsmCmdFollowTheSession, startDateTime, sessionId ) );
+         foreach ( string[] s in qra ) {
+            r.Add( new string[] { ( ( string.IsNullOrWhiteSpace( s[0] ) == true ) ? string.Empty : s[0] ),
+               ( ( string.IsNullOrWhiteSpace( s[1] ) == true ) ? string.Empty : s[1] ),
+               ( ( string.IsNullOrWhiteSpace( s[2] ) == true ) ? string.Empty : s[2] ),    
+               ( ( string.IsNullOrWhiteSpace( s[2] ) == true ) ? string.Empty : s[3] )} );
          }
          return ( r );
       }

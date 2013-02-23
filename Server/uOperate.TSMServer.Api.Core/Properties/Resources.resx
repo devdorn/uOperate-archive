@@ -233,6 +233,14 @@ Verb State: {19}</value>
     <value>Path</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
+  <data name="TsmCmdFollowTheProcess" xml:space="preserve">
+    <value>select date_time, severity, substr(message,1,8) as message_id, message from actlog where date_time &gt;= '{0}' and process = {1}</value>
+    <comment>DsmadmProcessController - GetServerActivities</comment>
+  </data>
+  <data name="TsmCmdFollowTheSession" xml:space="preserve">
+    <value>select date_time, severity, substr(message,1,8) as message_id, message from actlog where date_time &gt;= '{0}' and session = {1}</value>
+    <comment>DsmadmProcessController - GetServerActivities</comment>
+  </data>
   <data name="TsmCmdQueryProcess" xml:space="preserve">
     <value>select process_num, process, start_time, files_processed, bytes_processed, status from processes order by process_num</value>
     <comment>DsmadmProcessController - GetServerActivities</comment>
