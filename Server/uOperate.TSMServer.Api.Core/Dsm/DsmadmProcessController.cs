@@ -173,17 +173,31 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          // Sessions
          qra = Query( Properties.Resources.TsmCmdQuerySession );
          foreach ( string[] s in qra ) {
-            r.Add( new string[] { "S", s[0], s[8], string.Format( Properties.Resources.FmtSessionTxt,
-               s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11], s[12] ) } );
+            r.Add( new string[] { "S", ((string.IsNullOrWhiteSpace(s[0]) == true) ? string.Empty : s[0]), 
+               ((string.IsNullOrWhiteSpace(s[8]) == true) ? string.Empty : s[8]), 
+               string.Format( Properties.Resources.FmtSessionTxt,
+                  ((string.IsNullOrWhiteSpace(s[0]) == true) ? string.Empty : s[0]), 
+                  ((string.IsNullOrWhiteSpace(s[1]) == true) ? string.Empty : s[1]), 
+                  ((string.IsNullOrWhiteSpace(s[2]) == true) ? string.Empty : s[2]), 
+                  ((string.IsNullOrWhiteSpace(s[3]) == true) ? string.Empty : s[3]), 
+                  ((string.IsNullOrWhiteSpace(s[4]) == true) ? string.Empty : s[4]), 
+                  ((string.IsNullOrWhiteSpace(s[5]) == true) ? string.Empty : s[5]), 
+                  ((string.IsNullOrWhiteSpace(s[6]) == true) ? string.Empty : s[6]), 
+                  ((string.IsNullOrWhiteSpace(s[7]) == true) ? string.Empty : s[7]), 
+                  ((string.IsNullOrWhiteSpace(s[8]) == true) ? string.Empty : s[8]), 
+                  ((string.IsNullOrWhiteSpace(s[9]) == true) ? string.Empty : s[9]), 
+                  ((string.IsNullOrWhiteSpace(s[10]) == true) ? string.Empty : s[10]), 
+                  ((string.IsNullOrWhiteSpace(s[11]) == true) ? string.Empty : s[11]), 
+                  ((string.IsNullOrWhiteSpace(s[12]) == true) ? string.Empty : s[12]) ) } );
          }
          // Requests
          // Das Kommando query request liefert keine Liste sondern nur ANR-Meldungen, die 
          // interpretiert werden müssen. 
          qr = Execute( Properties.Resources.TsmCmdQueryRequest );
          foreach ( string s in qr ) {
-            if ( Regex.IsMatch( s, @"^ANR([0-9]{4})I ([0-9]{3}):",               
+            if ( Regex.IsMatch( s, @"^ANR([0-9]{4})I ([0-9]{3}):",
                RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
-            r.Add( new string[] { "R", s.Substring( 9, 3 ), Properties.Resources.TxtRequestTxt, s } );
+               r.Add( new string[] { "R", s.Substring( 9, 3 ), Properties.Resources.TxtRequestTxt, s } );
             }
          }
          return ( r );

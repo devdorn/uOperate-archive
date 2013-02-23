@@ -160,19 +160,19 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to               Sess Number: {0}
-        ///             Comm. Method: {1}
-        ///               Sess State: {2}
-        ///                Wait Time: {3} 
-        ///               Bytes Sent: {4}
-        ///              Bytes Recvd: {5}
-        ///                Sess Type: {6}
-        ///                 Platform: {7}
-        ///              Client Name: {8}
-        ///      Media Access Status: {9}
-        ///                User Name: {10}
+        ///   Looks up a localized string similar to Sess Number: {0}
+        ///Comm. Method: {1}
+        ///Sess State: {2}
+        ///Wait Time: {3} 
+        ///Bytes Sent: {4}
+        ///Bytes Recvd: {5}
+        ///Sess Type: {6}
+        ///Platform: {7}
+        ///Client Name: {8}
+        ///Media Access Status: {9}
+        ///User Name: {10}
         ///Date/Time First Data Sent: {11}
-        ///   Proxy By Storage Agent: {12}.
+        ///Proxy By Storage Agent: {12}.
         /// </summary>
         internal static string FmtSessionTxt {
             get {
