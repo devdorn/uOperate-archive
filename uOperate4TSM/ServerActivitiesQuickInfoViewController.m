@@ -13,7 +13,7 @@
 #import "UIView+Size.h"
 #import "SettingsStoreUserDefaults.h"
 #import "ActionCommand.h"
-#import "ServerActivityLogMessageListViewController.h"
+#import "ServerActivityQuickInfoLogMessageListViewController.h"
 
 #define kLastQuickInfoPanelIndex @"LastQuickPanelIndex"
 
@@ -205,7 +205,7 @@
 
 
 - (void)follow:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
-    ServerActivityLogMessageListViewController *controller = [[ServerActivityLogMessageListViewController alloc]
+    ServerActivityQuickInfoLogMessageListViewController *controller = [[ServerActivityQuickInfoLogMessageListViewController alloc]
                                                               initWithActivity:[[self sourceItems] objectAtIndex:indexPath.row]];
     
     UINavigationController *navigationController = [[UINavigationController alloc]

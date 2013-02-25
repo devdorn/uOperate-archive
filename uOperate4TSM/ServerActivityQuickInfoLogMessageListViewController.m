@@ -6,24 +6,24 @@
 //  Copyright (c) 2013 UrwTec GmbH. All rights reserved.
 //
 
-#import "ServerActivityLogMessageListViewController.h"
+#import "ServerActivityQuickInfoLogMessageListViewController.h"
 #import "OperationsStore.h"
 #import "Session.h"
 #import "SVProgressHUD.h"
 #import "ServerActivityLogMessage.h"
+#import "ServerActivityLogMessageQuickInfoCell.h"
 
-@interface ServerActivityLogMessageListViewController (){
+@interface ServerActivityQuickInfoLogMessageListViewController (){
     BOOL _frameHackProcessed;
 }
 @end
 
-@implementation ServerActivityLogMessageListViewController
+@implementation ServerActivityQuickInfoLogMessageListViewController
 
 - (id)initWithActivity:(ServerActivity *)activity {
-    self = [super initWithStyle:UITableViewStyleGrouped];
+    self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
-        self.title = @"Messages";
-        
+        self.title = [NSString stringWithFormat:@"%@ %@", [Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoLogMessageListViewController.title"], activity.activityId];
         self.currentActivity = activity;
         
         self.requestFilter.filter = [[NSDictionary alloc]
@@ -37,11 +37,25 @@
         
         [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
                                              animated:YES];
+        
+        self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+        self.tableView.rowHeight = ServerActivityLogMessageQuickInfoCell.rowHeight;
+        self.showAlternateCellColoring = YES;
 
         [self refreshData];
 
     }
     return self;
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    // Load the NIB files
+    UINib *nib = [UINib nibWithNibName:ServerActivityLogMessageQuickInfoCell.nibName bundle:nil];
+    
+    // Register this NIB which contains the cell
+    [[self tableView] registerNib:nib forCellReuseIdentifier:ServerActivityLogMessageQuickInfoCell.cellIdentifier];
 }
 
 - (void)viewWillLayoutSubviews {
@@ -101,7 +115,6 @@
 
 #pragma TableView
 
-
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *messageCell = [self handleMessageCell];
     if (messageCell) {
@@ -113,25 +126,20 @@
         return loadMoreCell;
     }
     
-    BaseCell *cell;
-    
-    static NSString *cellIdentifier = @"activityLogCell";
-
-    cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
-    if (!cell) {
-        cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:cellIdentifier];
-    }
     ServerActivityLogMessage *message = [self.sourceItems objectAtIndex:indexPath.row];
     
-    cell.detailTextLabel.text = message.messageId;
-    cell.textLabel.text = message.message;
+    ServerActivityLogMessageQuickInfoCell *cell = [tableView dequeueReusableCellWithIdentifier:ServerActivityLogMessageQuickInfoCell.cellIdentifier];
     
+    cell.accessibilityLabel = message.messageId;
+    
+    cell.headlineLabel.text = [NSString stringWithFormat:@"%@ - %@", message.startDate, message.messageId];
+    cell.contentTextView.text = message.message;
+
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
 }
-
 
 @end

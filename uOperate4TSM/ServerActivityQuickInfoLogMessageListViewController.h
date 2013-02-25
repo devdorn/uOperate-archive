@@ -10,7 +10,7 @@
 #import "BaseUITableViewController.h"
 #import "ServerActivity.h"
 
-@interface ServerActivityLogMessageListViewController : BaseUITableViewController
+@interface ServerActivityQuickInfoLogMessageListViewController : BaseUITableViewController
 
 @property (nonatomic, strong)  ServerActivity *currentActivity;
 @property (nonatomic, strong)  UIBarButtonItem *doneButton;
