@@ -86,10 +86,11 @@ namespace uOperate.TSMServer.Api.Data {
 
         public IEnumerable<ServerActivity> GetServerActivities() {
             /*    
-                ActivityType - Typ der Aktivität (P=Process, S=Session, R=Request)
-                Id - process_number, session_number, request_number
-                Title - Kurzbeschreibung/Titel der Aktivität
-                Text - Beschreibung der Aktivität
+               ActivityType - Typ der Aktivität (P=Process, S=Session, R=Request) 
+               Id - Id (Process-Id, Session-Id, Request-Id)
+               StartDateTime - Startdatum/Uhrzeit (für Prozesse und Sessions, leer bei Requests)
+               Title - Kurzbeschreibung der Aktivität
+               Text - Beschreibung der Aktivität
             */
             var queryResult = tsmController.GetServerActivities();
 
@@ -106,12 +107,41 @@ namespace uOperate.TSMServer.Api.Data {
                 }
 
                 activity.Id = row[1];
-                activity.Title = row[2];
-                activity.Description = row[3];
+                activity.StartDate = row[2]; 
+                activity.Title = row[3];
+                activity.Description = row[4];
 
                 data.Add(activity);
             }
 
+            return data;
+        }
+
+        public IEnumerable<ServerActivityLogMessage> FollowServerActivity(int id, ActivityType type, string startDate) {
+            /*    
+                Startdatum/Uhrzeit - Datum und Uhrzeit der Meldung
+                Severity - der Schweregrad I, W, E, S oder D
+                Message-Id - Bspl: ANR0034I
+                Message - der Text
+            */
+            var queryResult = new List<string[]>();
+            if (type == ActivityType.Process) {
+                queryResult = tsmController.FollowTheProcess(id, startDate);
+            } else if (type == ActivityType.Session) {
+                queryResult = tsmController.FollowTheSession(id, startDate);
+            }
+            
+            var data = new List<ServerActivityLogMessage>();
+            foreach (var row in queryResult) {
+                var log = new ServerActivityLogMessage();
+
+                log.StartDate = row[0];
+                log.Severity = row[1];
+                log.Id = row[2];
+                log.Message = row[3];
+
+                data.Add(log);
+            }
             return data;
         }
 

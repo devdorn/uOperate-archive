@@ -11,6 +11,7 @@ namespace uOperate.TSMServer.Api.Models {
         public string Title { get; set; }
         [JsonProperty("activityDescription")]
         public string Description { get; set; }
+        public string StartDate { get; set; }
         public ActivityType ActivityType { get; set; }
     }
 }
