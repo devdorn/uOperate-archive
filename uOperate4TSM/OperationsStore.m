@@ -110,8 +110,8 @@
                                                   forClass:[OperationItemRefreshPostRequestWrapper class]];
 
     [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
-    [objectManager.mappingProvider setMapping:ServerActivityMappings.RKObjectMapping forKeyPath:@"data.serverActivityLogMessages"];
-        [objectManager.mappingProvider setMapping:ServerActivityLogMessageMappings.RKObjectMapping forKeyPath:@"data.serverActivities"];
+    [objectManager.mappingProvider setMapping:ServerActivityMappings.RKObjectMapping forKeyPath:@"data.serverActivities"];
+    [objectManager.mappingProvider setMapping:ServerActivityLogMessageMappings.RKObjectMapping forKeyPath:@"data.serverActivityLogMessages"];
 
     [objectManager.mappingProvider setMapping:ActionCommandMappings.RKObjectMapping forKeyPath:@"data.executionCommand"];
     
