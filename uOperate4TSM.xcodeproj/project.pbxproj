@@ -769,6 +769,8 @@
 		01FA71DB16DB6B1C002B6EF7 /* btn_icon_funnel_selected.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D216DB6B1C002B6EF7 /* btn_icon_funnel_selected.png */; };
 		01FA71DC16DB6B1C002B6EF7 /* btn_icon_funnel.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D316DB6B1C002B6EF7 /* btn_icon_funnel.png */; };
 		01FA71DD16DB6B1C002B6EF7 /* btn_icon_funnel.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D316DB6B1C002B6EF7 /* btn_icon_funnel.png */; };
+		01FA71E016DB772B002B6EF7 /* ServerActivityLogMessage.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FA71DF16DB772B002B6EF7 /* ServerActivityLogMessage.m */; };
+		01FA71E116DB772B002B6EF7 /* ServerActivityLogMessage.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FA71DF16DB772B002B6EF7 /* ServerActivityLogMessage.m */; };
 		01FCCA7E16946A630071E921 /* TestHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FCCA7D16946A630071E921 /* TestHelper.m */; };
 		01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01FF5A1815B2F32F00D6C318 /* TestActions.plist */; };
 		01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */; };
@@ -1391,6 +1393,8 @@
 		01FA71D116DB6B1C002B6EF7 /* btn_icon_funnel_highlighted.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = btn_icon_funnel_highlighted.png; path = "Downsampled images/btn_icon_funnel_highlighted.png"; sourceTree = "<group>"; };
 		01FA71D216DB6B1C002B6EF7 /* btn_icon_funnel_selected.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = btn_icon_funnel_selected.png; path = "Downsampled images/btn_icon_funnel_selected.png"; sourceTree = "<group>"; };
 		01FA71D316DB6B1C002B6EF7 /* btn_icon_funnel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = btn_icon_funnel.png; path = "Downsampled images/btn_icon_funnel.png"; sourceTree = "<group>"; };
+		01FA71DE16DB772A002B6EF7 /* ServerActivityLogMessage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerActivityLogMessage.h; sourceTree = "<group>"; };
+		01FA71DF16DB772B002B6EF7 /* ServerActivityLogMessage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerActivityLogMessage.m; sourceTree = "<group>"; };
 		01FCCA7C16946A630071E921 /* TestHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TestHelper.h; sourceTree = "<group>"; };
 		01FCCA7D16946A630071E921 /* TestHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TestHelper.m; sourceTree = "<group>"; };
 		01FF5A1815B2F32F00D6C318 /* TestActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TestActions.plist; sourceTree = "<group>"; };
@@ -1798,6 +1802,8 @@
 				01B46A551676149500BA09C9 /* ServerScript.m */,
 				013B9284158F68B000F43568 /* ServerActivity.h */,
 				013B9285158F68B000F43568 /* ServerActivity.m */,
+				01FA71DE16DB772A002B6EF7 /* ServerActivityLogMessage.h */,
+				01FA71DF16DB772B002B6EF7 /* ServerActivityLogMessage.m */,
 				01B46A57167614E300BA09C9 /* StoragePool.h */,
 				01B46A58167614E600BA09C9 /* StoragePool.m */,
 				01B46A5A1676153C00BA09C9 /* StoragePoolVolume.h */,
@@ -3228,6 +3234,7 @@
 				014387D116D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */,
 				014387D516D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */,
 				01FA71BF16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m in Sources */,
+				01FA71E116DB772B002B6EF7 /* ServerActivityLogMessage.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3368,6 +3375,7 @@
 				014387D016D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */,
 				014387D416D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */,
 				01FA71BE16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m in Sources */,
+				01FA71E016DB772B002B6EF7 /* ServerActivityLogMessage.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

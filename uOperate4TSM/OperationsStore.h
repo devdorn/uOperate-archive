@@ -10,11 +10,10 @@
 #import "ChallengeHandler.h"
 #import "BaseOperationItem.h"
 #import "RequestFilter.h"
-
-@class TsmServer;
-@class TsmServers;
-@class Library;
-@class ActionCommand;
+#import "TsmServer.h"
+#import "TsmServers.h"
+#import "ActionCommand.h"
+#import "ServerActivity.h"
 
 @interface OperationsStore : NSObject <ChallengeHandlerDelegate>
 
@@ -52,6 +51,11 @@
 - (void)loadServerActivitiesForServer:(TsmServer *)server
                 withRequestIdentifier:(id)requestIdentifier
                              andBlock:(void (^)(id data, NSError *error))block;
+
+- (void)loadServerActivitiyLogMessagesForServer:(TsmServer *)server
+                                   withActivity:(ServerActivity *)activity
+                          withRequestIdentifier:(id)requestIdentifier
+                                       andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSError *error))block;
 
 // global OperationItems loading
 - (void)loadOperationItemsForServer:(TsmServer *)server

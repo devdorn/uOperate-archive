@@ -16,7 +16,10 @@
 @property (nonatomic) BOOL showAlternateCellColoring;
 @property (nonatomic, getter = hasNoResults) BOOL noResults;
 @property (nonatomic, getter = isLoading) BOOL loading;
-
+@property (nonatomic) NSUInteger maxRecordCount;
+@property (nonatomic) NSUInteger maxFilteredRecordCount;
+@property (nonatomic) NSUInteger currentPageIndex;
+@property (nonatomic, readonly) NSUInteger nextPageIndex;
 
 + (BaseCell *)loadingCellforTableView:(UITableView *)tableView;
 + (BaseCell *)emptyCellforTableView:(UITableView *)tableView;
