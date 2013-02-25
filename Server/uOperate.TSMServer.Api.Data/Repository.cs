@@ -124,8 +124,8 @@ namespace uOperate.TSMServer.Api.Data {
                 Message-Id - Bspl: ANR0034I
                 Message - der Text
             */
-            int id = Convert.ToInt32(filter.Filter["id"]);
-            ServerActivityType type = (ServerActivityType) Enum.Parse(typeof(ServerActivityType), filter.Filter["type"]);
+            int id = Convert.ToInt32(filter.Filter["activityId"]);
+            ServerActivityType type = (ServerActivityType)Enum.Parse(typeof(ServerActivityType), filter.Filter["serverActivityType"]);
             var startDate = filter.Filter["startDate"];
 
             var queryResult = new List<string[]>();
