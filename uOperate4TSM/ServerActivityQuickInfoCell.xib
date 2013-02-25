@@ -139,13 +139,36 @@
 									<int key="NSfFlags">16</int>
 								</object>
 							</object>
-							<object class="IBUIButton" id="60475586">
+							<object class="IBUIButton" id="687016426">
 								<reference key="NSNextResponder" ref="806219036"/>
 								<int key="NSvFlags">265</int>
 								<string key="NSFrame">{{196, 29}, {82, 30}}</string>
 								<reference key="NSSuperview" ref="806219036"/>
 								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="931969766"/>
+								<string key="NSReuseIdentifierKey">_NS:9</string>
+								<bool key="IBUIOpaque">NO</bool>
+								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
+								<int key="IBUIContentHorizontalAlignment">0</int>
+								<int key="IBUIContentVerticalAlignment">0</int>
+								<int key="IBUIButtonType">1</int>
+								<string key="IBUINormalTitle">Folgen</string>
+								<reference key="IBUIHighlightedTitleColor" ref="930618287"/>
+								<object class="NSColor" key="IBUINormalTitleColor">
+									<int key="NSColorSpace">1</int>
+									<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+								</object>
+								<reference key="IBUINormalTitleShadowColor" ref="404538208"/>
+								<reference key="IBUIFontDescription" ref="658352659"/>
+								<reference key="IBUIFont" ref="297915555"/>
+							</object>
+							<object class="IBUIButton" id="60475586">
+								<reference key="NSNextResponder" ref="806219036"/>
+								<int key="NSvFlags">265</int>
+								<string key="NSFrame">{{196, 29}, {82, 30}}</string>
+								<reference key="NSSuperview" ref="806219036"/>
+								<reference key="NSWindow"/>
+								<reference key="NSNextKeyView" ref="687016426"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -271,6 +294,14 @@
 					<int key="connectionID">24</int>
 				</object>
 				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">followButton</string>
+						<reference key="source" ref="315388659"/>
+						<reference key="destination" ref="687016426"/>
+					</object>
+					<int key="connectionID">28</int>
+				</object>
+				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchEventConnection" key="connection">
 						<string key="label">cancel:</string>
 						<reference key="source" ref="24396629"/>
@@ -287,6 +318,15 @@
 						<int key="IBEventType">7</int>
 					</object>
 					<int key="connectionID">21</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchEventConnection" key="connection">
+						<string key="label">follow:</string>
+						<reference key="source" ref="687016426"/>
+						<reference key="destination" ref="315388659"/>
+						<int key="IBEventType">7</int>
+					</object>
+					<int key="connectionID">29</int>
 				</object>
 			</array>
 			<object class="IBMutableOrderedSet" key="objectRecords">
@@ -318,6 +358,7 @@
 							<reference ref="931969766"/>
 							<reference ref="24396629"/>
 							<reference ref="698283501"/>
+							<reference ref="687016426"/>
 						</array>
 						<reference key="parent" ref="0"/>
 					</object>
@@ -351,6 +392,11 @@
 						<reference key="object" ref="931969766"/>
 						<reference key="parent" ref="315388659"/>
 					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">27</int>
+						<reference key="object" ref="687016426"/>
+						<reference key="parent" ref="315388659"/>
+					</object>
 				</array>
 			</object>
 			<dictionary class="NSMutableDictionary" key="flattenedProperties">
@@ -361,6 +407,7 @@
 				<string key="2.CustomClassName">ServerActivityQuickInfoCell</string>
 				<string key="2.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="23.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="27.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="3.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="4.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="6.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
@@ -371,7 +418,7 @@
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">24</int>
+			<int key="maxID">29</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
@@ -380,11 +427,16 @@
 					<string key="superclassName">UITableViewCell</string>
 					<dictionary class="NSMutableDictionary" key="actions">
 						<string key="cancel:">id</string>
+						<string key="follow:">id</string>
 						<string key="reply:">id</string>
 					</dictionary>
 					<dictionary class="NSMutableDictionary" key="actionInfosByName">
 						<object class="IBActionInfo" key="cancel:">
 							<string key="name">cancel:</string>
+							<string key="candidateClassName">id</string>
+						</object>
+						<object class="IBActionInfo" key="follow:">
+							<string key="name">follow:</string>
 							<string key="candidateClassName">id</string>
 						</object>
 						<object class="IBActionInfo" key="reply:">
@@ -396,6 +448,7 @@
 						<string key="activityIndicatorView">UIActivityIndicatorView</string>
 						<string key="cancelButton">UIButton</string>
 						<string key="contentTextView">UITextView</string>
+						<string key="followButton">UIButton</string>
 						<string key="headlineLabel">UILabel</string>
 						<string key="replyButton">UIButton</string>
 						<string key="statusImageView">UIImageView</string>
@@ -412,6 +465,10 @@
 						<object class="IBToOneOutletInfo" key="contentTextView">
 							<string key="name">contentTextView</string>
 							<string key="candidateClassName">UITextView</string>
+						</object>
+						<object class="IBToOneOutletInfo" key="followButton">
+							<string key="name">followButton</string>
+							<string key="candidateClassName">UIButton</string>
 						</object>
 						<object class="IBToOneOutletInfo" key="headlineLabel">
 							<string key="name">headlineLabel</string>

@@ -12,6 +12,7 @@
 
 - (void)cancel:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)reply:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
+- (void)follow:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath;
 - (NSIndexPath *)indexPathForCell:(UITableViewCell *)cell;
 
 @end
@@ -24,11 +25,13 @@
 @property (weak, nonatomic) IBOutlet UITextView *contentTextView;
 @property (weak, nonatomic) IBOutlet UIButton *replyButton;
 @property (weak, nonatomic) IBOutlet UIButton *cancelButton;
+@property (weak, nonatomic) IBOutlet UIButton *followButton;
 @property (weak, nonatomic) IBOutlet UIImageView *statusImageView;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *activityIndicatorView;
 
 - (IBAction)cancel:(id)sender;
 - (IBAction)reply:(id)sender;
+- (IBAction)follow:(id)sender;
 
 - (void)showActivity:(BOOL)show;
 
