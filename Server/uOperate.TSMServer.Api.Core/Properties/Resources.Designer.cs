@@ -160,19 +160,40 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to               Sess Number: {0}
-        ///             Comm. Method: {1}
-        ///               Sess State: {2}
-        ///                Wait Time: {3} 
-        ///               Bytes Sent: {4}
-        ///              Bytes Recvd: {5}
-        ///                Sess Type: {6}
-        ///                 Platform: {7}
-        ///              Client Name: {8}
-        ///      Media Access Status: {9}
-        ///                User Name: {10}
-        ///Date/Time First Data Sent: {11}
-        ///   Proxy By Storage Agent: {12}.
+        ///   Looks up a localized string similar to Process Number: {0}
+        ///Process Description: {1}
+        ///Start Date/Time: {2}
+        ///Files Processed: {3}
+        ///Bytes Processed: {4}
+        ///Status: {5}.
+        /// </summary>
+        internal static string FmtProcessTxt {
+            get {
+                return ResourceManager.GetString("FmtProcessTxt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sess Number: {0}
+        ///Start Date/Time: {1}
+        ///Comm. Method: {2}
+        ///Sess State: {3}
+        ///Wait Time: {4}
+        ///Bytes Sent: {5}
+        ///Bytes Recvd: {6}
+        ///Sess Type: {7}
+        ///Platform: {8}
+        ///Client Name: {9}
+        ///User Name: {10}
+        ///Waiting for mount point(s): {11}
+        ///Waiting for mount of input volume(s): {12}
+        ///Waiting for input volume(s): {13}
+        ///Waiting for mount of input volume(s): {14}
+        ///Waiting for mount of output volume(s): {15}
+        ///Waiting for output volume(s): {16}
+        ///Current output volume(s): {17}
+        ///Last Verb: {18}
+        ///Verb State: {19}.
         /// </summary>
         internal static string FmtSessionTxt {
             get {
@@ -271,7 +292,25 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to q pr.
+        ///   Looks up a localized string similar to select date_time, severity, substr(message,1,8) as message_id, message from actlog where date_time &gt;= &apos;{0}&apos; and process = {1}.
+        /// </summary>
+        internal static string TsmCmdFollowTheProcess {
+            get {
+                return ResourceManager.GetString("TsmCmdFollowTheProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to select date_time, severity, substr(message,1,8) as message_id, message from actlog where date_time &gt;= &apos;{0}&apos; and session = {1}.
+        /// </summary>
+        internal static string TsmCmdFollowTheSession {
+            get {
+                return ResourceManager.GetString("TsmCmdFollowTheSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to select process_num, process, start_time, files_processed, bytes_processed, status from processes order by process_num.
         /// </summary>
         internal static string TsmCmdQueryProcess {
             get {
@@ -289,7 +328,7 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to q se f=d.
+        ///   Looks up a localized string similar to select session_id, start_time, commmethod, state, wait_seconds, bytes_sent, bytes_received, session_type, client_platform, client_name, owner_name, mount_point_wait, input_mount_wait, input_vol_wait, input_vol_access, output_mount_wait, output_vol_wait, output_vol_access, last_verb, verb_state from sessions order by session_id.
         /// </summary>
         internal static string TsmCmdQuerySession {
             get {
