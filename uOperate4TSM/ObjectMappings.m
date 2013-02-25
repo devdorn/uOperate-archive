@@ -14,6 +14,7 @@
 #import "OperationItemRefreshPostRequest.h"
 #import "Capability.h"
 #import "ServerActivity.h"
+#import "ServerActivityLogMessage.h"
 #import "ActionCommand.h"
 #import "AdminSchedule.h"
 #import "ArCopyGroup.h"
@@ -165,7 +166,19 @@
 
 + (RKObjectMapping *)RKObjectMapping {
     RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ServerActivity class]];
-    [mapping mapAttributes:@"activityId", @"title", @"activityDescription", @"serverActivityType", nil];
+    [mapping mapAttributes:@"activityId", @"title", @"activityDescription", @"serverActivityType", @"startDate", nil];
+    return mapping;
+}
+
+@end
+
+#pragma mark - ServerActivityLogMessageMappings
+
+@implementation ServerActivityLogMessageMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+    RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ServerActivityLogMessage class]];
+    [mapping mapAttributes:@"messageId", @"startDate", @"message", @"severity", nil];
     return mapping;
 }
 

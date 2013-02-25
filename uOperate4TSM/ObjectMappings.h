@@ -33,6 +33,8 @@
 
 @interface ServerActivityMappings : ObjectMappings @end
 
+@interface ServerActivityLogMessageMappings : ObjectMappings @end
+
 
 /* OperationItems */
 

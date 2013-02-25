@@ -7,6 +7,7 @@
 //
 
 #import "BaseUITableViewController.h"
+#import "SettingsManager.h"
 
 @implementation BaseUITableViewController
 
@@ -33,6 +34,10 @@
     [self.tableView reloadData];
 }
 
+- (void)refreshData {
+    
+}
+
 #pragma mark - TableViewHelper
 - (UITableViewCell *)handleMessageCell {
     if (self.hasNoResults) {
@@ -43,6 +48,28 @@
         }
     }
     return nil;
+}
+
+- (UITableViewCell *)handleLoadMoreCellWithIndexPath:(NSIndexPath *)indexPath {
+    if (self.hasMoreDataOnServer
+        && self.maxFilteredRecordCount > indexPath.row
+        && self.sourceItems.count == indexPath.row)
+    {
+        return [BaseUITableViewController loadMoreCellforTableView:self.tableView];
+    }
+    return nil;
+}
+
+- (BOOL)handleLoadMoreActionWithIndexPath:(NSIndexPath *)indexPath {
+    BOOL result = NO;
+    if (self.hasMoreDataOnServer
+        && self.sourceItems.count == indexPath.row) {
+        self.currentPageIndex += 1;
+        self.loadMore = YES;
+        [self refreshData];
+        result = YES;
+    }
+    return result;
 }
 
 - (NSMutableArray *)selectedItems {
@@ -125,6 +152,27 @@
     [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
 }
 
+- (BOOL)shouldReloadFilteredDataFromServer {
+    return (self.hasMoreDataOnServer || self.currentPageIndex > 0);
+}
+
+- (BOOL)hasMoreDataOnServer {
+    return (self.maxRecordCount > self.sourceItems.count);
+}
+
+- (NSUInteger)nextPageIndex {
+    return (self.hasMoreDataOnServer) ? self.currentPageIndex +1 : self.currentPageIndex;
+}
+
+- (RequestFilter *)requestFilter {
+    if (!_requestFilter) {
+        _requestFilter = [[RequestFilter alloc]init];
+    }
+
+    _requestFilter.pageIndex = self.currentPageIndex;
+    _requestFilter.pageSize = [[SettingsManager sharedManager] maxRecordsPerPage];
+    return _requestFilter;
+}
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     NSInteger count = self.sourceItems.count;
@@ -137,6 +185,10 @@
     } else {
         self.noResults = NO;
         self.tableView.allowsSelection = YES;
+        if (self.hasMoreDataOnServer && self.maxFilteredRecordCount > self.sourceItems.count) {
+            // we need on more row for "loadMore cell"
+            count += 1;
+        }
     }
     return count;
 }

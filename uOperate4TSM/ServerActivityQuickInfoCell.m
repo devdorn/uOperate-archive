@@ -35,9 +35,6 @@
 -(void)awakeFromNib {
     [super awakeFromNib];   
 
-    self.replyButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoCell.replyButton.titleLabel.text"];
-    self.cancelButton.titleLabel.text = [Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoCell.cancelButton.titleLabel.text"];
-    
     self.backgroundView = [[UTThemeManager sharedTheme] styledCellBackgroundView];
     self.backgroundColor = [[UTThemeManager sharedTheme] backgroundColorForOperationItemCell];
     self.accessoryType = UITableViewCellAccessoryNone;
@@ -48,9 +45,15 @@
     
     [[UTThemeManager sharedTheme]setColorsForButtonStates:self.cancelButton];
     [[UTThemeManager sharedTheme]setColorsForButtonStates:self.replyButton];
+    [[UTThemeManager sharedTheme]setColorsForButtonStates:self.followButton];
     
-    [self.cancelButton setTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"ServerActivityQuickInfoCell"] forState:UIControlStateNormal];
-    [self.replyButton setTitle:[Common localizedString:@"Reply" withLocalisationPrefix:@"ServerActivityQuickInfoCell"] forState:UIControlStateNormal];
+    [self.replyButton setTitle:[Common
+        localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoCell.replyButton.titleLabel.text"]
+                      forState:UIControlStateNormal];
+    [self.cancelButton setTitle:[Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoCell.cancelButton.titleLabel.text"]
+                       forState:UIControlStateNormal];
+    [self.followButton setTitle:[Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoCell.followButton.titleLabel.text"]
+                       forState:UIControlStateNormal];
     
     _deviderImageView = [[UIImageView alloc]initWithImage:[[UTThemeManager sharedTheme]tableDividerImage]];
     
@@ -74,6 +77,7 @@
     
     self.cancelButton.right = _deviderImageView.left - MARGIN;
     self.replyButton.right = self.cancelButton.right;
+    self.followButton.right = self.cancelButton.right;
     
     self.contentTextView.frame = CGRectMake(MARGIN,
                                             self.contentTextView.frame.origin.y,
@@ -115,10 +119,17 @@
     }
 }
 
+- (IBAction)follow:(id)sender {
+    if (self.delegate && [self.delegate conformsToProtocol:@protocol(ServerActivityQuickInfoCellDelegate)]) {
+        [self.delegate follow:self forCellAtIndexPath:[self indexPath]];
+    }
+}
+
 - (void)setAccessibilityLabel:(NSString *)accessibilityLabel {
     [super setAccessibilityLabel:accessibilityLabel];
     self.cancelButton.accessibilityLabel = [NSString stringWithFormat:@"Cancel process %@", accessibilityLabel];
     self.replyButton.accessibilityLabel = [NSString stringWithFormat:@"Reply process %@", accessibilityLabel];
+    self.followButton.accessibilityLabel = [NSString stringWithFormat:@"Follow process %@", accessibilityLabel];
 }
 
 - (void)dealloc {
@@ -128,8 +139,8 @@
     self.activityIndicatorView = nil;
     self.replyButton = nil;
     self.cancelButton = nil;
+    self.followButton = nil;
     self.statusImageView = nil;
-
     self.delegate = nil;
 }
 @end

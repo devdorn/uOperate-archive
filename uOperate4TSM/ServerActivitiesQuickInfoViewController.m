@@ -13,6 +13,7 @@
 #import "UIView+Size.h"
 #import "SettingsStoreUserDefaults.h"
 #import "ActionCommand.h"
+#import "ServerActivityQuickInfoLogMessageListViewController.h"
 
 #define kLastQuickInfoPanelIndex @"LastQuickPanelIndex"
 
@@ -202,6 +203,19 @@
     [self showParameterDialogForRequestCommandType:RequestCommandTypeReply andIndexPath:indexPath];
 }
 
+
+- (void)follow:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
+    ServerActivityQuickInfoLogMessageListViewController *controller = [[ServerActivityQuickInfoLogMessageListViewController alloc]
+                                                              initWithActivity:[[self sourceItems] objectAtIndex:indexPath.row]];
+    
+    UINavigationController *navigationController = [[UINavigationController alloc]
+                                                    initWithRootViewController:controller];
+    
+    [navigationController setModalPresentationStyle:UIModalPresentationCurrentContext];
+    
+    [self presentViewController:navigationController animated:YES completion:NULL];
+}
+
 - (void)showParameterDialogForRequestCommandType:(RequestCommandType)requestCommandType andIndexPath:(NSIndexPath *)indexPath{
     ServerActivitiesRequestParameterViewController *controller = [[ServerActivitiesRequestParameterViewController alloc] initWithRequest:self.selectedItem requestCommandType:requestCommandType andIndexPath:indexPath];
     controller.delegate = self;
@@ -246,7 +260,10 @@
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@, %@", logEntry.activityId, logEntry.title];
     cell.contentTextView.text = logEntry.activityDescription;
     
+    // litle dirty, but....
+    // reply button only on requsts, follow button on non-request activities
     cell.replyButton.hidden = !(logEntry.serverActivityType == ServerActivityTypeRequest);
+    cell.followButton.hidden = !cell.replyButton.hidden;
     
     return cell;
 }

@@ -18,6 +18,7 @@ typedef enum {
 
 @property (nonatomic, copy) NSString *activityId;
 @property (nonatomic, copy) NSString *title;
+@property (nonatomic, copy) NSString *startDate;
 @property (nonatomic, copy) NSString *activityDescription;
 @property (nonatomic) ServerActivityType serverActivityType;
 

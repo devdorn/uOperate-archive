@@ -8,8 +8,6 @@
 
 #import "OperationsStore.h"
 #import "RequestResultStatus.h"
-#import "TsmServer.h"
-#import "TsmServers.h"
 #import "OperationItemRefreshPostRequest.h"
 #import "Capability.h"
 #import "Drive.h"
@@ -22,8 +20,7 @@
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
 #import "ListFilterProperty.h"
-#import "ServerActivity.h"
-#import "ActionCommand.h"
+#import "ServerActivityLogMessage.h"
 #import "Session.h"
 #import <RestKit/RestKit.h>
 
@@ -113,7 +110,8 @@
                                                   forClass:[OperationItemRefreshPostRequestWrapper class]];
 
     [objectManager.mappingProvider setMapping:CapabilityMappings.RKObjectMapping forKeyPath:@"data.capabilities"];
-    [objectManager.mappingProvider setMapping:ServerActivityMappings.RKObjectMapping forKeyPath:@"data.serverActivities"];
+    [objectManager.mappingProvider setMapping:ServerActivityMappings.RKObjectMapping forKeyPath:@"data.serverActivityLogMessages"];
+        [objectManager.mappingProvider setMapping:ServerActivityLogMessageMappings.RKObjectMapping forKeyPath:@"data.serverActivities"];
 
     [objectManager.mappingProvider setMapping:ActionCommandMappings.RKObjectMapping forKeyPath:@"data.executionCommand"];
     
@@ -364,6 +362,28 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                          usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
                              block(data, error);
                          }];
+}
+
+
+- (void)loadServerActivitiyLogMessagesForServer:(TsmServer *)server
+                              withRequestFilter:(RequestFilter *)requestFilter
+                          withRequestIdentifier:(id)requestIdentifier
+                                       andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyServerActivityMessages];
+            block(data, data.count, data.count,  nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"serverActivityLogMessages"]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
 }
 
 
@@ -1251,6 +1271,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         entry.title = @"Lorem ipsum title";
         entry.activityDescription = [self dummyDescription];
         entry.serverActivityType = ServerActivityTypeProcess;
+        entry.startDate = [[[NSDate alloc] init] description];
         
         if (i % 3 == 0) {
             entry.serverActivityType = ServerActivityTypeSession;
@@ -1258,6 +1279,35 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         if (i % 4 == 0) {
             entry.serverActivityType = ServerActivityTypeRequest;
+            entry.startDate = nil;
+        }
+        
+        [result addObject:entry];
+    }
+    return result;
+}
+
+- (NSMutableArray *)dummyServerActivityMessages {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    for (int i = 0; i < 50; i++) {
+        ServerActivityLogMessage *entry = [[ServerActivityLogMessage alloc] init];
+        
+        entry.messageId = [NSString stringWithFormat:@"37%d00", i];
+        entry.message = [self dummyDescription];
+        entry.severity = @"I";
+        entry.startDate = [[[NSDate alloc] init] description];
+        
+        //I, W, E, S or D
+        if (i % 3 == 0) {
+            entry.severity = @"W";
+        }
+        
+        if (i % 4 == 0) {
+            entry.severity = @"E";
+        }
+
+        if (i % 4 == 0) {
+            entry.severity = @"S";
         }
         
         [result addObject:entry];

@@ -39,7 +39,6 @@
     BOOL _userRefresh;
     BOOL _shouldClosePopoverOnInterfaceRotation;
     BOOL _isInit;
-    BOOL _isLoadMore;
     NSMutableArray *_unfilteredData;
 }
 @end
@@ -295,10 +294,10 @@
     [self fetchOperationItemsWithBlock:^(id data) {
         self.reloadCurrentRecordCount = NO;
         self.loading = NO;
-        if (_isLoadMore) {
+        if (self.isLoadMore) {
             // add"
            self.sourceItems = [[self.sourceItems arrayByAddingObjectsFromArray:data] mutableCopy];
-            _isLoadMore = NO;
+            self.loadMore = NO;
         } else {
             self.sourceItems = data;
         }
@@ -385,7 +384,7 @@
     if (self.hasMoreDataOnServer
         && self.sourceItems.count == indexPath.row) {
         self.currentPageIndex += 1;
-        _isLoadMore = YES;
+        self.loadMore = YES;
         [self refreshData];
         result = YES;
     }
