@@ -15,12 +15,13 @@ namespace uOperate.TSMServer.Api.Controllers {
         [HttpGet]
         public HttpResponseMessage FollowActivity(string serverId) {
             ApiResult result = null;
-            
             using (var repo = new Repository(serverId)) {
                 var repoResult = repo.FollowServerActivity(DataFilter);
                 result = new ApiResult {
-                    Data = new {
-                        ServerActivityLogMessages = repoResult
+                    Data = new { ServerActivityLogMessages = repoResult.Data },
+                    ResultStatus = {
+                        MaxRecordCount = repoResult.MaxRecordCount,
+                        MaxFilteredRecordCount = repoResult.MaxFilteredRecordCount
                     }
                 };
             }
