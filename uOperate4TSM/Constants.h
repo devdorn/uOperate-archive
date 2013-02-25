@@ -36,3 +36,5 @@
 #define NOTSET_STRING NSLocalizedString(@"Simple.not set", @"Default value if not required")
 
 #define ERROR_DOMAIN @"de.UrwTec.uOperate.ErrorDomain"
+
+#define kUIControlStateActive (1 << 3)

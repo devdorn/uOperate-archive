@@ -247,14 +247,13 @@
 }
 
 - (void)handleFilterButtonDisplay {
-    // TODO: set korrekt filter image for state "filtered"
     if (self.requestFilter.filter.count
         && !(self.requestFilter.filter.count == 1
             && [self.requestFilter.filter objectForKey:kLibraryFilterKey])
         ) {
-        self.filterButton.title = @"Filtered!";
+        self.filterButton.image = [[UTThemeManager sharedTheme]filterBarButtonImageForState:kUIControlStateActive];
     } else {
-        self.filterButton.title = @"Filter";
+        self.filterButton.image = [[UTThemeManager sharedTheme]filterBarButtonImageForState:UIControlStateNormal];
     }
 }
 

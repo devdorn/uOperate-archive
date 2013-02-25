@@ -749,6 +749,26 @@
 		01F8A03C15FA2509004D7FEC /* ServerMenuCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */; };
 		01FA71BE16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FA71BD16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m */; };
 		01FA71BF16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FA71BD16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m */; };
+		01FA71C516DB61A6002B6EF7 /* btn_icon_funnel_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71C016DB61A6002B6EF7 /* btn_icon_funnel_highlighted@2x.png */; };
+		01FA71C616DB61A6002B6EF7 /* btn_icon_funnel_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71C016DB61A6002B6EF7 /* btn_icon_funnel_highlighted@2x.png */; };
+		01FA71C716DB61A6002B6EF7 /* btn_icon_funnel_selected@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71C116DB61A6002B6EF7 /* btn_icon_funnel_selected@2x.png */; };
+		01FA71C816DB61A6002B6EF7 /* btn_icon_funnel_selected@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71C116DB61A6002B6EF7 /* btn_icon_funnel_selected@2x.png */; };
+		01FA71C916DB61A6002B6EF7 /* btn_icon_funnel_active@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71C216DB61A6002B6EF7 /* btn_icon_funnel_active@2x.png */; };
+		01FA71CA16DB61A6002B6EF7 /* btn_icon_funnel_active@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71C216DB61A6002B6EF7 /* btn_icon_funnel_active@2x.png */; };
+		01FA71CB16DB61A6002B6EF7 /* btn_icon_funnel@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71C316DB61A6002B6EF7 /* btn_icon_funnel@2x.png */; };
+		01FA71CC16DB61A6002B6EF7 /* btn_icon_funnel@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71C316DB61A6002B6EF7 /* btn_icon_funnel@2x.png */; };
+		01FA71CD16DB61A6002B6EF7 /* btn_icon_funnel_disabled@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71C416DB61A6002B6EF7 /* btn_icon_funnel_disabled@2x.png */; };
+		01FA71CE16DB61A6002B6EF7 /* btn_icon_funnel_disabled@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71C416DB61A6002B6EF7 /* btn_icon_funnel_disabled@2x.png */; };
+		01FA71D416DB6B1C002B6EF7 /* btn_icon_funnel_active.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71CF16DB6B1C002B6EF7 /* btn_icon_funnel_active.png */; };
+		01FA71D516DB6B1C002B6EF7 /* btn_icon_funnel_active.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71CF16DB6B1C002B6EF7 /* btn_icon_funnel_active.png */; };
+		01FA71D616DB6B1C002B6EF7 /* btn_icon_funnel_disabled.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D016DB6B1C002B6EF7 /* btn_icon_funnel_disabled.png */; };
+		01FA71D716DB6B1C002B6EF7 /* btn_icon_funnel_disabled.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D016DB6B1C002B6EF7 /* btn_icon_funnel_disabled.png */; };
+		01FA71D816DB6B1C002B6EF7 /* btn_icon_funnel_highlighted.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D116DB6B1C002B6EF7 /* btn_icon_funnel_highlighted.png */; };
+		01FA71D916DB6B1C002B6EF7 /* btn_icon_funnel_highlighted.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D116DB6B1C002B6EF7 /* btn_icon_funnel_highlighted.png */; };
+		01FA71DA16DB6B1C002B6EF7 /* btn_icon_funnel_selected.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D216DB6B1C002B6EF7 /* btn_icon_funnel_selected.png */; };
+		01FA71DB16DB6B1C002B6EF7 /* btn_icon_funnel_selected.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D216DB6B1C002B6EF7 /* btn_icon_funnel_selected.png */; };
+		01FA71DC16DB6B1C002B6EF7 /* btn_icon_funnel.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D316DB6B1C002B6EF7 /* btn_icon_funnel.png */; };
+		01FA71DD16DB6B1C002B6EF7 /* btn_icon_funnel.png in Resources */ = {isa = PBXBuildFile; fileRef = 01FA71D316DB6B1C002B6EF7 /* btn_icon_funnel.png */; };
 		01FCCA7E16946A630071E921 /* TestHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FCCA7D16946A630071E921 /* TestHelper.m */; };
 		01FF5A1915B2F32F00D6C318 /* TestActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01FF5A1815B2F32F00D6C318 /* TestActions.plist */; };
 		01FF5A1D15B401C000D6C318 /* BaseFormFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01FF5A1C15B401BF00D6C318 /* BaseFormFieldCell.m */; };
@@ -1361,6 +1381,16 @@
 		01F8A03B15FA2507004D7FEC /* ServerMenuCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ServerMenuCell.xib; sourceTree = "<group>"; };
 		01FA71BC16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerActivitiesRequestParameterViewController.h; sourceTree = "<group>"; };
 		01FA71BD16D79A6A002B6EF7 /* ServerActivitiesRequestParameterViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerActivitiesRequestParameterViewController.m; sourceTree = "<group>"; };
+		01FA71C016DB61A6002B6EF7 /* btn_icon_funnel_highlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "btn_icon_funnel_highlighted@2x.png"; sourceTree = "<group>"; };
+		01FA71C116DB61A6002B6EF7 /* btn_icon_funnel_selected@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "btn_icon_funnel_selected@2x.png"; sourceTree = "<group>"; };
+		01FA71C216DB61A6002B6EF7 /* btn_icon_funnel_active@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "btn_icon_funnel_active@2x.png"; sourceTree = "<group>"; };
+		01FA71C316DB61A6002B6EF7 /* btn_icon_funnel@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "btn_icon_funnel@2x.png"; sourceTree = "<group>"; };
+		01FA71C416DB61A6002B6EF7 /* btn_icon_funnel_disabled@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "btn_icon_funnel_disabled@2x.png"; sourceTree = "<group>"; };
+		01FA71CF16DB6B1C002B6EF7 /* btn_icon_funnel_active.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = btn_icon_funnel_active.png; path = "Downsampled images/btn_icon_funnel_active.png"; sourceTree = "<group>"; };
+		01FA71D016DB6B1C002B6EF7 /* btn_icon_funnel_disabled.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = btn_icon_funnel_disabled.png; path = "Downsampled images/btn_icon_funnel_disabled.png"; sourceTree = "<group>"; };
+		01FA71D116DB6B1C002B6EF7 /* btn_icon_funnel_highlighted.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = btn_icon_funnel_highlighted.png; path = "Downsampled images/btn_icon_funnel_highlighted.png"; sourceTree = "<group>"; };
+		01FA71D216DB6B1C002B6EF7 /* btn_icon_funnel_selected.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = btn_icon_funnel_selected.png; path = "Downsampled images/btn_icon_funnel_selected.png"; sourceTree = "<group>"; };
+		01FA71D316DB6B1C002B6EF7 /* btn_icon_funnel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = btn_icon_funnel.png; path = "Downsampled images/btn_icon_funnel.png"; sourceTree = "<group>"; };
 		01FCCA7C16946A630071E921 /* TestHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TestHelper.h; sourceTree = "<group>"; };
 		01FCCA7D16946A630071E921 /* TestHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TestHelper.m; sourceTree = "<group>"; };
 		01FF5A1815B2F32F00D6C318 /* TestActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TestActions.plist; sourceTree = "<group>"; };
@@ -1521,6 +1551,11 @@
 				01BD9C0E1624438F00E87B04 /* btn_icon_sort_ascending_selected@2x.png */,
 				01BD9C0F1624438F00E87B04 /* btn_icon_sort_ascending_highlighted@2x.png */,
 				01BD9C101624439200E87B04 /* btn_icon_sort_ascending_disabled@2x.png */,
+				01FA71C316DB61A6002B6EF7 /* btn_icon_funnel@2x.png */,
+				01FA71C116DB61A6002B6EF7 /* btn_icon_funnel_selected@2x.png */,
+				01FA71C016DB61A6002B6EF7 /* btn_icon_funnel_highlighted@2x.png */,
+				01FA71C416DB61A6002B6EF7 /* btn_icon_funnel_disabled@2x.png */,
+				01FA71C216DB61A6002B6EF7 /* btn_icon_funnel_active@2x.png */,
 				01BD9C111624439200E87B04 /* popover_btn_highlighted@2x.png */,
 				01BD9C2116255B9800E87B04 /* popover_btn_selected@2x.png */,
 				01BD9C131624439300E87B04 /* popover_btn@2x.png */,
@@ -1852,6 +1887,11 @@
 		01AE12E0162DB61500AA1D9B /* Downsampled images */ = {
 			isa = PBXGroup;
 			children = (
+				01FA71CF16DB6B1C002B6EF7 /* btn_icon_funnel_active.png */,
+				01FA71D016DB6B1C002B6EF7 /* btn_icon_funnel_disabled.png */,
+				01FA71D116DB6B1C002B6EF7 /* btn_icon_funnel_highlighted.png */,
+				01FA71D216DB6B1C002B6EF7 /* btn_icon_funnel_selected.png */,
+				01FA71D316DB6B1C002B6EF7 /* btn_icon_funnel.png */,
 				01932E00164965A20029A480 /* Default-Landscape~ipad.png */,
 				01932E01164965A20029A480 /* Default-Portrait~ipad.png */,
 				0189D44716314F0B00A84A2B /* next_btn_highlighted.png */,
@@ -2737,6 +2777,16 @@
 				01A58978169B04EA00356A5A /* PathActions.plist in Resources */,
 				012CB6DC16A44891000C4DEA /* StoragePoolActions.plist in Resources */,
 				012CB6DF16A6FD93000C4DEA /* TextViewCell.xib in Resources */,
+				01FA71C616DB61A6002B6EF7 /* btn_icon_funnel_highlighted@2x.png in Resources */,
+				01FA71C816DB61A6002B6EF7 /* btn_icon_funnel_selected@2x.png in Resources */,
+				01FA71CA16DB61A6002B6EF7 /* btn_icon_funnel_active@2x.png in Resources */,
+				01FA71CC16DB61A6002B6EF7 /* btn_icon_funnel@2x.png in Resources */,
+				01FA71CE16DB61A6002B6EF7 /* btn_icon_funnel_disabled@2x.png in Resources */,
+				01FA71D516DB6B1C002B6EF7 /* btn_icon_funnel_active.png in Resources */,
+				01FA71D716DB6B1C002B6EF7 /* btn_icon_funnel_disabled.png in Resources */,
+				01FA71D916DB6B1C002B6EF7 /* btn_icon_funnel_highlighted.png in Resources */,
+				01FA71DB16DB6B1C002B6EF7 /* btn_icon_funnel_selected.png in Resources */,
+				01FA71DD16DB6B1C002B6EF7 /* btn_icon_funnel.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2953,6 +3003,16 @@
 				01A58977169B04EA00356A5A /* PathActions.plist in Resources */,
 				012CB6DB16A44891000C4DEA /* StoragePoolActions.plist in Resources */,
 				012CB6DE16A6FD93000C4DEA /* TextViewCell.xib in Resources */,
+				01FA71C516DB61A6002B6EF7 /* btn_icon_funnel_highlighted@2x.png in Resources */,
+				01FA71C716DB61A6002B6EF7 /* btn_icon_funnel_selected@2x.png in Resources */,
+				01FA71C916DB61A6002B6EF7 /* btn_icon_funnel_active@2x.png in Resources */,
+				01FA71CB16DB61A6002B6EF7 /* btn_icon_funnel@2x.png in Resources */,
+				01FA71CD16DB61A6002B6EF7 /* btn_icon_funnel_disabled@2x.png in Resources */,
+				01FA71D416DB6B1C002B6EF7 /* btn_icon_funnel_active.png in Resources */,
+				01FA71D616DB6B1C002B6EF7 /* btn_icon_funnel_disabled.png in Resources */,
+				01FA71D816DB6B1C002B6EF7 /* btn_icon_funnel_highlighted.png in Resources */,
+				01FA71DA16DB6B1C002B6EF7 /* btn_icon_funnel_selected.png in Resources */,
+				01FA71DC16DB6B1C002B6EF7 /* btn_icon_funnel.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

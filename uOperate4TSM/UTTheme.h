@@ -89,6 +89,7 @@
 - (UIImage *)refreshBarButtonImageForState:(UIControlState)state;
 - (UIImage *)sortBarButtonImageForState:(UIControlState)state;
 - (UIImage *)sortDirectionButtonImageForState:(UIControlState)state sortDirection:(SortDirection)sortDirection;
+- (UIImage *)filterBarButtonImageForState:(UIControlState)state;
 - (UIImage *)actionBarButtonImageForState:(UIControlState)state;
 - (UIImage *)settingsBarButtonImageForState:(UIControlState)state;
 - (UIImage *)processLogButtonImageForState:(UIControlState)state;

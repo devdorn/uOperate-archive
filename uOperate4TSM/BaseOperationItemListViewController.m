@@ -93,10 +93,10 @@
     
     
     self.filterButton = [[UIBarButtonItem alloc]
-                       initWithTitle:@"Filter"
-                       style:UIBarButtonItemStylePlain
-                       target:self
-                       action:@selector(showFilterDialog:)];
+                         initWithImage:[[UTThemeManager sharedTheme]filterBarButtonImageForState:UIControlStateNormal]
+                         style:UIBarButtonItemStylePlain
+                         target:self
+                         action:@selector(showFilterDialog:)];
     self.filterButton.accessibilityLabel = @"Filter";
     
     NSMutableArray *navButtons = [[NSMutableArray alloc] init];
@@ -237,7 +237,9 @@
 
 - (void)enableFilterButton:(BOOL)enable {
     [[self filterButton] setEnabled:enable];
-    // TODO: Image etc!
+    self.filterButton.image = [[UTThemeManager sharedTheme]filterBarButtonImageForState:((enable)
+                                                                                     ? UIControlStateNormal
+                                                                                     : UIControlStateDisabled)];
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
@@ -874,6 +876,7 @@
 }
 
 - (void)showFilterDialog:(id)sender {
+    self.filterButton.image = [[UTThemeManager sharedTheme]filterBarButtonImageForState:UIControlStateSelected];
     ListFilterListViewController *filterController = [[ListFilterListViewController alloc] initWithListFilterProperties:self.filterItems andStyle:UITableViewStyleGrouped];
     filterController.delegate = self;
     filterController.modalInPopover = YES;
@@ -888,7 +891,7 @@
 
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController
                        doneFiltering:(BOOL)done {
-
+    
     if (self.infoPopover && self.infoPopover.isPopoverVisible) {
         [self hidePopover];
     }
@@ -920,12 +923,9 @@
 }
 
 - (void)handleFilterButtonDisplay {
-    // TODO: set korrekt filter image for state "filtered"
-    if (self.requestFilter.filter.count) {
-        self.filterButton.title = @"Filtered!";
-    } else {
-        self.filterButton.title = @"Filter";
-    }
+    self.filterButton.image = [[UTThemeManager sharedTheme]filterBarButtonImageForState:((self.requestFilter.filter.count)
+                                                                                             ? kUIControlStateActive
+                                                                                             : UIControlStateNormal)];
 }
 
 #pragma mark - Sort
