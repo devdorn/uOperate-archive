@@ -42,7 +42,7 @@
         TsmSession
     }
 
-    public enum ActivityType {
+    public enum ServerActivityType {
         Session,
         Process,
         Request

@@ -87,15 +87,15 @@ namespace uOperate.TSMServer.Api.Data {
                     Description = LongDummyText,
                     Title = string.Format("Process called at TsmServer = {0}", serverId),
                     Id = i.ToString(),
-                    ActivityType = ActivityType.Process
+                    ServerActivityType = ServerActivityType.Process
                 };
 
                 if (i % 3 == 0) {
-                    logEntry.ActivityType = ActivityType.Request;
+                    logEntry.ServerActivityType = ServerActivityType.Request;
                 }
 
                 if (i % 4 == 0) {
-                    logEntry.ActivityType = ActivityType.Session;
+                    logEntry.ServerActivityType = ServerActivityType.Session;
                 }
 
                 logEntries.Add(logEntry);

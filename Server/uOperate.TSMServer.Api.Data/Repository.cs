@@ -99,11 +99,11 @@ namespace uOperate.TSMServer.Api.Data {
                 var activity = new ServerActivity();
                 var typeString = row[0];
                 if (typeString.ToLowerInvariant().Equals("s")) {
-                    activity.ActivityType = ActivityType.Session;
+                    activity.ServerActivityType = ServerActivityType.Session;
                 } else if (typeString.ToLowerInvariant().Equals("p")) {
-                    activity.ActivityType = ActivityType.Process;
+                    activity.ServerActivityType = ServerActivityType.Process;
                 } else {
-                    activity.ActivityType = ActivityType.Request;
+                    activity.ServerActivityType = ServerActivityType.Request;
                 }
 
                 activity.Id = row[1];
@@ -117,20 +117,24 @@ namespace uOperate.TSMServer.Api.Data {
             return data;
         }
 
-        public IEnumerable<ServerActivityLogMessage> FollowServerActivity(int id, ActivityType type, string startDate) {
+        public RepositoryResult<ServerActivityLogMessage> FollowServerActivity(DataFilter filter) {
             /*    
                 Startdatum/Uhrzeit - Datum und Uhrzeit der Meldung
                 Severity - der Schweregrad I, W, E, S oder D
                 Message-Id - Bspl: ANR0034I
                 Message - der Text
             */
+            int id = Convert.ToInt32(filter.Filter["id"]);
+            ServerActivityType type = (ServerActivityType) Enum.Parse(typeof(ServerActivityType), filter.Filter["type"]);
+            var startDate = filter.Filter["startDate"];
+
             var queryResult = new List<string[]>();
-            if (type == ActivityType.Process) {
+            if (type == ServerActivityType.Process) {
                 queryResult = tsmController.FollowTheProcess(id, startDate);
-            } else if (type == ActivityType.Session) {
+            } else if (type == ServerActivityType.Session) {
                 queryResult = tsmController.FollowTheSession(id, startDate);
             }
-            
+
             var data = new List<ServerActivityLogMessage>();
             foreach (var row in queryResult) {
                 var log = new ServerActivityLogMessage();
@@ -142,7 +146,15 @@ namespace uOperate.TSMServer.Api.Data {
 
                 data.Add(log);
             }
-            return data;
+
+            // prepare the result
+            var result = new RepositoryResult<ServerActivityLogMessage> {
+                Data = DataFilter.PageData(data, filter),
+                MaxFilteredRecordCount = data.Count(),
+                MaxRecordCount = data.Count()
+            };
+
+            return result;
         }
 
         #endregion
