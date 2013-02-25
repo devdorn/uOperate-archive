@@ -23,19 +23,5 @@ namespace uOperate.TSMServer.Api.Controllers {
             }
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
-
-        [HttpGet]
-        public HttpResponseMessage FollowActivity(string serverId, int id, string startDate, ActivityType type) {
-            ApiResult result = null;
-            using (var repo = new Repository(serverId)) {
-                result = new ApiResult {
-                    Data = new {
-                        ServerActivityLogMessages = repo.FollowServerActivity(id, type, startDate)
-                    }
-                };
-            }
-            return Request.CreateResponse(HttpStatusCode.OK, result);
-        }
-
     }
 }
