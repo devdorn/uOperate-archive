@@ -417,6 +417,11 @@
         [self.infoPopover dismissPopoverAnimated: YES];
     }
     self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
+    if (self.requestFilter.filter.count) {
+        self.filterButton.image = [[UTThemeManager sharedTheme]filterBarButtonImageForState:kUIControlStateActive];
+    } else {
+        self.filterButton.image = [[UTThemeManager sharedTheme]filterBarButtonImageForState:UIControlStateNormal];
+    }
 }
 
 - (void)updateStatusBarItemStatistic {

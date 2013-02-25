@@ -14,9 +14,9 @@
     
     self = [super init];
     if (self) {
-        _name = name;
-        _title = name;
-        _filterValue = filterValue;
+        self.name = name;
+        self.title = name;
+        self.filterValue = filterValue;
     }
     return self;
 }
@@ -25,12 +25,26 @@
 
     self = [super init];
     if (self) {
-        _name = name;
-        _title = name;
-        _filterValue = filterValue;
-        _possibleFilterValues = possibleFilterValues;
+        self.name = name;
+        self.title = name;
+        self.filterValue = filterValue;
+        self.possibleFilterValues = possibleFilterValues;
     }
     return self;
+}
+
+- (NSString *)filterValue {
+    if (self.filterValues.count) {
+        return [self.filterValues objectAtIndex:0];
+    }
+    return nil;
+}
+
+- (void)setFilterValue:(NSString *)filterValue {
+    self.filterValues = [[NSMutableArray alloc] init];
+    if (filterValue) {
+        [self.filterValues addObject:filterValue];
+    }
 }
 
 + (NSDictionary *)dictionaryForListFilterPropertiesWithValues:(NSArray *)listFilterProperties {
@@ -52,8 +66,8 @@
     if (copy) {
         [copy setTitle:self.title];
         [copy setName:self.name];
-        [copy setFilterValue:self.filterValue];
         [copy setPossibleFilterValues:self.possibleFilterValues];
+        [copy setFilterValues:self.filterValues];
         [copy setValidationExpressions:[[NSMutableArray alloc] initWithArray:self.validationExpressions copyItems:YES]];
     }
     
@@ -66,7 +80,7 @@
     // we don't want to archive possible values here because it could be dynamic values
     // and we don't want to archiv anything other than Name and Value
     [encoder encodeObject:self.name forKey:@"name"];
-    [encoder encodeObject:self.filterValue forKey:@"filterValue"];
+    [encoder encodeObject:self.filterValues forKey:@"filterValues"];
 }
 
 - (id)initWithCoder:(NSCoder *)decoder {
@@ -74,7 +88,7 @@
         // we don't want to archive possible values here because it could be dynamic values
         // and we don't want to archiv anything other than Name and Value
         self.name = [decoder decodeObjectForKey:@"name"];
-        self.filterValue = [decoder decodeObjectForKey:@"filterValue"];    
+        self.filterValues = [decoder decodeObjectForKey:@"filterValues"];
     }
     return self;
 }
