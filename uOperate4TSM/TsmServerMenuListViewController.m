@@ -228,6 +228,8 @@
     if (!self.selectedItem || !self.sourceItems.count) {
         return;
     }
+
+    [Session sharedSession].currentServer = self.selectedItem;
     
     NSInteger idx = [self.sourceItems indexOfObject:self.selectedItem];
     
