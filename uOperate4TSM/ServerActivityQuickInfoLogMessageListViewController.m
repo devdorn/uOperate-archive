@@ -24,12 +24,13 @@
     self = [super initWithStyle:UITableViewStylePlain];
     if (self) {
         self.title = [NSString stringWithFormat:@"%@ %@", [Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoLogMessageListViewController.title"], activity.activityId];
+
         self.currentActivity = activity;
-        
         self.requestFilter.filter = [[NSDictionary alloc]
-                                     initWithObjectsAndKeys:activity.activityId,@"id",
-                                     activity.serverActivityType,@"type",
-                                     activity.startDate,@"startDate" ,nil];
+                                     initWithObjectsAndKeys:
+                                     activity.activityId, @"id",
+                                     [NSNumber numberWithInt:activity.serverActivityType], @"type",
+                                     activity.startDate, @"startDate",nil];
         
         self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
                                                                         target:self
