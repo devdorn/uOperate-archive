@@ -273,15 +273,22 @@
     }
     
     // limit data
+    NSArray *result = [self pageArray:filteredArray usingRequestFilter:requestFilter];
+    
+    return result;
+}
+
++ (NSArray *)pageArray:(NSArray *)sourceArray usingRequestFilter:(RequestFilter *)requestFilter {
+    // limit data
     NSMutableArray *result = [[NSMutableArray alloc] init];
     NSUInteger start = (requestFilter.pageIndex * requestFilter.pageSize);
-    NSUInteger end = MIN(filteredArray.count, (start + requestFilter.pageSize));
+    NSUInteger end = MIN(sourceArray.count, (start + requestFilter.pageSize));
     if (end == 0) {
-        end = filteredArray.count;
+        end = sourceArray.count;
     }
     
     for (int i = start; i < end; i++) {
-        [result addObject:[filteredArray objectAtIndex:i]];
+        [result addObject:[sourceArray objectAtIndex:i]];
     }
     
     return result;
