@@ -63,6 +63,7 @@
     ListFilterProperty *serverFilter = [[ListFilterProperty alloc] initWithName:kOwnerFilterName filterValue:nil];
     serverFilter.title = kOwnerFilterTitle;
     [filterProperties addObject:serverFilter];
+    serverFilter.multiselect = YES;
     
     return filterProperties;
 }

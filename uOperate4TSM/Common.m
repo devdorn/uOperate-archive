@@ -254,6 +254,7 @@
         for (NSString *key in filters.allKeys) {
             if ([[filters objectForKey:key] isKindOfClass:[NSArray class]]) {
                 result = [self filterArray:result withKey:key withOrValues:[filters objectForKey:key]];
+                continue;
             }
             if (exactMatch) {
                 [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K ==[cd] %@", key, [filters objectForKey:key]]];

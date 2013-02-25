@@ -831,8 +831,8 @@
     NSString *filterSummary;
     NSMutableArray *helperArray = [[NSMutableArray alloc] init];
     for (ListFilterProperty *listFilterProperty in self.filterItems) {
-        if (listFilterProperty.filterValue) {
-            [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, listFilterProperty.filterValue]];
+        if (listFilterProperty.filterValues.count) {
+            [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, [listFilterProperty.filterValues componentsJoinedByString:@"/"]]];
         }
     }
     if ([helperArray count]) {

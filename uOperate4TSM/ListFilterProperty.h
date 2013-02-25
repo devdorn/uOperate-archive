@@ -16,6 +16,7 @@
 @property (nonatomic, strong) NSMutableArray *filterValues;
 @property (nonatomic, strong) NSArray *validationExpressions;
 @property (nonatomic, strong) NSMutableArray *possibleFilterValues;
+@property (nonatomic, getter = isMultiselect) BOOL multiselect;
 
 + (NSDictionary *)dictionaryForListFilterPropertiesWithValues:(NSArray *)listFilterProperties;
 

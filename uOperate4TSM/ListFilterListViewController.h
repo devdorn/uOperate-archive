@@ -23,9 +23,7 @@ typedef enum {
 - (void)listFilterListViewController:(ListFilterListViewController *)listFilterListViewController doneFiltering:(BOOL)done;
 @end
 
-@interface ListFilterListViewController : BaseUITableViewController<FormFieldCellDelegate> {
-    NSMutableArray *_previousListFilterProperties;
-}
+@interface ListFilterListViewController : BaseUITableViewController<FormFieldCellDelegate>
 
 @property (nonatomic) ListFilterPresentationMode listFilterPresentationMode;
 @property (nonatomic, strong) NSArray *listFilterProperties;
@@ -37,8 +35,7 @@ typedef enum {
 
 - (id)initWithListFilterProperties:(NSArray *)listFilterProperties andStyle:(UITableViewStyle)style;
 - (id)initWithListFilterProperties:(NSArray *)listFilterProperties;
-- (id)initWithListFilterProperty:(ListFilterProperty *)listFilterProperty andStyle:(UITableViewStyle)style;
 - (id)initWithListFilterProperty:(ListFilterProperty *)listFilterProperty;
-
+- (id)initWithListFilterProperty:(ListFilterProperty *)listFilterProperty andStyle:(UITableViewStyle)style;
 
 @end

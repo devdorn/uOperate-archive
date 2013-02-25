@@ -1091,7 +1091,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         }
 
         if (i % 2 == 0) {
-            [libVol setStatus:@"private"];                
+            [libVol setStatus:@"private"];
+            [libVol setLibraryName:[self stringWithString:@"Library Name" andCounter:0]];
         } else {
             [libVol setStatus:@"scratch"];                
         }

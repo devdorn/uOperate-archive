@@ -51,8 +51,12 @@
     NSMutableDictionary *result = [[NSMutableDictionary alloc] init];
     
     for (ListFilterProperty *filterProperty in listFilterProperties) {
-        if (filterProperty.filterValue) {
-            [result setObject:filterProperty.filterValue forKey:filterProperty.name];    
+        if (filterProperty.filterValues) {
+            if(filterProperty.filterValues.count > 1) {
+                [result setObject:filterProperty.filterValues forKey:filterProperty.name];
+            } else if (filterProperty.filterValue){
+                [result setObject:filterProperty.filterValue forKey:filterProperty.name];
+            }
         }
     }
     return result;
@@ -69,6 +73,7 @@
         [copy setPossibleFilterValues:self.possibleFilterValues];
         [copy setFilterValues:self.filterValues];
         [copy setValidationExpressions:[[NSMutableArray alloc] initWithArray:self.validationExpressions copyItems:YES]];
+        [copy setMultiselect:self.multiselect];
     }
     
     return copy;
@@ -81,6 +86,7 @@
     // and we don't want to archiv anything other than Name and Value
     [encoder encodeObject:self.name forKey:@"name"];
     [encoder encodeObject:self.filterValues forKey:@"filterValues"];
+    [encoder encodeBool:self.multiselect forKey:@"multiselect"];
 }
 
 - (id)initWithCoder:(NSCoder *)decoder {
@@ -89,6 +95,7 @@
         // and we don't want to archiv anything other than Name and Value
         self.name = [decoder decodeObjectForKey:@"name"];
         self.filterValues = [decoder decodeObjectForKey:@"filterValues"];
+        self.multiselect = [decoder decodeBoolForKey:@"multiselect"];
     }
     return self;
 }
