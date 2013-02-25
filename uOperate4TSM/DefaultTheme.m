@@ -271,6 +271,10 @@
             result =  [baseName stringByAppendingString:@"_disabled"];
             break;
         }
+        case kUIControlStateActive: {
+            result =  [baseName stringByAppendingString:@"_active"];
+            break;
+        }
         default:
             break;
     }
@@ -291,6 +295,10 @@
 
 - (UIImage *)sortBarButtonImageForState:(UIControlState)state {
     return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_sort" forState:state]];
+}
+
+- (UIImage *)filterBarButtonImageForState:(UIControlState)state {
+    return [UIImage imageNamed:[self stateAwareImageName:@"btn_icon_funnel" forState:state]];
 }
 
 - (UIImage *)actionBarButtonImageForState:(UIControlState)state {
