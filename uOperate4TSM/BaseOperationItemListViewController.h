@@ -44,6 +44,7 @@
 @property (nonatomic, strong) NSArray *filterItems;
 @property (nonatomic, getter = hasNoResults) BOOL noResults;
 @property (nonatomic, getter = isLoading) BOOL loading;
+@property (nonatomic, getter = isLoadMore) BOOL loadMore;
 @property (nonatomic, strong) BaseOperationItem *parentOperationItem;
 @property (nonatomic, strong) RequestFilter *requestFilter;
 @property (nonatomic) NSUInteger maxRecordCount;

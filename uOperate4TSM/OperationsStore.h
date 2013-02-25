@@ -53,9 +53,9 @@
                              andBlock:(void (^)(id data, NSError *error))block;
 
 - (void)loadServerActivitiyLogMessagesForServer:(TsmServer *)server
-                                   withActivity:(ServerActivity *)activity
+                              withRequestFilter:(RequestFilter *)requestFilter
                           withRequestIdentifier:(id)requestIdentifier
-                                       andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSError *error))block;
+                                       andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block;
 
 // global OperationItems loading
 - (void)loadOperationItemsForServer:(TsmServer *)server

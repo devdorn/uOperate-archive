@@ -16,17 +16,23 @@
 @property (nonatomic) BOOL showAlternateCellColoring;
 @property (nonatomic, getter = hasNoResults) BOOL noResults;
 @property (nonatomic, getter = isLoading) BOOL loading;
+@property (nonatomic, strong) RequestFilter *requestFilter;
 @property (nonatomic) NSUInteger maxRecordCount;
 @property (nonatomic) NSUInteger maxFilteredRecordCount;
 @property (nonatomic) NSUInteger currentPageIndex;
 @property (nonatomic, readonly) NSUInteger nextPageIndex;
+@property (nonatomic, readonly, getter = shouldReloadFilteredDataFromServer) BOOL reloadFilteredDataFromServer;
+@property (nonatomic, readonly, getter = hasMoreDataOnServer) BOOL moreDataOnServer;
+@property (nonatomic, getter = isLoadMore) BOOL loadMore;
 
 + (BaseCell *)loadingCellforTableView:(UITableView *)tableView;
 + (BaseCell *)emptyCellforTableView:(UITableView *)tableView;
 + (BaseCell *)tableView:(UITableView *)tableView messageCellWithText:(NSString *)text;
 + (BaseCell *)loadMoreCellforTableView:(UITableView *)tableView;
 
+- (void)refreshData;
 - (UITableViewCell *)handleMessageCell;
+- (UITableViewCell *)handleLoadMoreCellWithIndexPath:(NSIndexPath *)indexPath;
 - (void)setSelectedItem:(id)selectedItem;
 - (id)selectedItem;
 

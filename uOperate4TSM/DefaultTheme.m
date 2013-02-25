@@ -271,13 +271,14 @@
             result =  [baseName stringByAppendingString:@"_disabled"];
             break;
         }
-        case kUIControlStateActive: {
-            result =  [baseName stringByAppendingString:@"_active"];
-            break;
-        }
         default:
             break;
     }
+    
+    if (state == kUIControlStateActive) {
+         result =  [baseName stringByAppendingString:@"_active"];
+    }
+
     return result;
 }
 

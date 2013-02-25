@@ -366,33 +366,24 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 
 
 - (void)loadServerActivitiyLogMessagesForServer:(TsmServer *)server
-                                 withActivity:(ServerActivity *)activity
-                withRequestIdentifier:(id)requestIdentifier
-                             andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSError *error))block {
+                              withRequestFilter:(RequestFilter *)requestFilter
+                          withRequestIdentifier:(id)requestIdentifier
+                                       andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyServerActivityMessages];
-            block(data, data.count, nil);
+            block(data, data.count, data.count,  nil);
         }];
         return;
     }
     
-    NSString *requestPath = [self ressourcePathForServer:server withPath:@"serverActivityLogMessages"];
-    NSDictionary *queryParams = [[NSDictionary alloc] initWithObjectsAndKeys:
-                                 activity.activityId,@"id",
-                                 activity.startDate, @"startDate",
-                                 activity.serverActivityType, @"type",
-                                 nil];
-    
-    [self loadObjectsAtResourcePath:[requestPath stringByAppendingQueryParameters:queryParams]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:@"serverActivityLogMessages"]
                          withServer:server
-                  withRequestFilter:nil
+                  withRequestFilter:requestFilter
               withRequestIdentifier:requestIdentifier
-                         usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
-                             block(data, maxRecordCount, error);
-                         }];
+                         usingBlock:block];
 }
 
 
