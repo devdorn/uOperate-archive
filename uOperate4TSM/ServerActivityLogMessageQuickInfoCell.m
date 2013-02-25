@@ -57,7 +57,7 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     
-    _deviderImageView.right = self.contentView.width - MARGIN - self.statusImageView.width - MARGIN;
+    _deviderImageView.right = self.contentView.width - MARGIN - self.severityLabel.width - MARGIN;
     _deviderImageView.height = self.height;
     
     [self.contentView addSubview:_deviderImageView];
@@ -74,9 +74,28 @@
     
 }
 
+- (void)showIndicatorForServerity:(NSString *)severity {
+    //I=weiss (bzw. die Default-Schriftfarbe), W=gelb, E=orange, S und D=rot
+    self.severityLabel.text = severity;
+    
+    if ([severity isEqualToString:@"I"]) {
+        self.severityLabel.textColor = [UIColor whiteColor];
+    }
+    if ([severity isEqualToString:@"W"]) {
+        self.severityLabel.textColor = [UIColor yellowColor];
+    }
+    if ([severity isEqualToString:@"E"]) {
+        self.severityLabel.textColor = [UIColor orangeColor];
+    }
+    if ([severity isEqualToString:@"S"] ||
+        [severity isEqualToString:@"D"] ) {
+        self.severityLabel.textColor = [UIColor redColor];
+    }
+}
+
 - (void)dealloc {
     self.headlineLabel = nil;
     self.contentTextView = nil;
-    self.statusImageView = nil;
+    self.severityLabel = nil;
 }
 @end

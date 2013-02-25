@@ -135,7 +135,8 @@
     
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@ - %@", message.startDate, message.messageId];
     cell.contentTextView.text = message.message;
-
+    [cell showIndicatorForServerity:message.severity];
+    
     return cell;
 }
 
