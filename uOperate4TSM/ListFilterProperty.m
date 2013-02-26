@@ -11,7 +11,6 @@
 @implementation ListFilterProperty
 
 - (id)initWithName:(NSString *)name filterValue:(NSString *)filterValue {
-    
     self = [super init];
     if (self) {
         self.name = name;
@@ -22,7 +21,6 @@
 }
 
 - (id)initWithName:(NSString *)name filterValue:(NSString *)filterValue andPossibleFilterValues:(NSMutableArray *)possibleFilterValues {
-
     self = [super init];
     if (self) {
         self.name = name;
@@ -51,12 +49,8 @@
     NSMutableDictionary *result = [[NSMutableDictionary alloc] init];
     
     for (ListFilterProperty *filterProperty in listFilterProperties) {
-        if (filterProperty.filterValues) {
-            if(filterProperty.filterValues.count > 1) {
-                [result setObject:filterProperty.filterValues forKey:filterProperty.name];
-            } else if (filterProperty.filterValue){
-                [result setObject:filterProperty.filterValue forKey:filterProperty.name];
-            }
+        if (filterProperty.filterValues.count) {
+            [result setObject:filterProperty.filterValues forKey:filterProperty.name];
         }
     }
     return result;
