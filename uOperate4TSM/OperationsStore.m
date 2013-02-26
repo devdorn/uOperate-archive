@@ -258,7 +258,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            block(nil, nil);
+            actionCommand.resultString = @"nice!";
+            block(actionCommand, nil);
         }];
         return;
     }
@@ -1851,11 +1852,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         Test_Vol_P_S_NATive.server = server;
         Test_Vol_P_S_NATive.name = Test_Vol_P_S_NATive.title;
-        Test_Vol_P_S_NATive.itemKeys = @{ @"Name" : Test_Vol_P_S_NATive.volumeName };
+        Test_Vol_P_S_NATive.itemKeys = @{ @"Name" : [self stringWithString:Test_Vol_P_S_NATive.volumeName andCounter:20 *i] };
         
         [result addObject:Test_Vol_P_S_NATive];
     }
-    
 
     return result;
 }
