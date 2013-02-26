@@ -125,8 +125,8 @@ namespace uOperate.TSMServer.Api.Data {
                 Message - der Text
             */
             int id = Convert.ToInt32(filter.Filter["activityId"]);
-            ServerActivityType type = (ServerActivityType)Enum.Parse(typeof(ServerActivityType), filter.Filter["serverActivityType"]);
-            var startDate = filter.Filter["startDate"];
+            ServerActivityType type = (ServerActivityType)Enum.Parse(typeof(ServerActivityType), filter.Filter["serverActivityType"].First());
+            var startDate = filter.Filter["startDate"].First();
 
             var queryResult = new List<string[]>();
             if (type == ServerActivityType.Process) {
@@ -183,7 +183,7 @@ namespace uOperate.TSMServer.Api.Data {
             if (typeof(T) == typeof(LibraryVolume)) {
                 string libraryName = "";
                 if (filter.Filter.ContainsKey("libraryName")) {
-                    libraryName = filter.Filter["libraryName"];
+                    libraryName = filter.Filter["libraryName"].First();
                 }
                 return DemoData.GetLibraryVolumesForLibrary(currentServer.Id, libraryName).Cast<T>().ToList();
             }
