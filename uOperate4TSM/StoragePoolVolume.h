@@ -37,5 +37,7 @@
 @property (nonatomic, copy) NSString *volumeName;
 @property (nonatomic, copy) NSString *volumeStatus;
 @property (nonatomic) NSInteger writePassNumber;
+@property (nonatomic) DeviceClassAccessStrategie deviceClassAccessStrategie;
+@property (nonatomic, copy) NSString *reclamationType;
 
 @end

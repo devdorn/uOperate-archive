@@ -447,7 +447,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[StoragePoolVolume class]];
-	[mapping mapAttributes:@"access", @"beginReclaimPeriod", @"dateBecamePending", @"dateLastRead", @"dateLastWritten", @"deviceClassName", @"driveEncryptionKeyManager", @"endReclaimPeriod", @"estimatedCapacity",@"errorState", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"mvsLanfreeCapable", @"numberOfReadErrors", @"numberOfTimesMounted", @"numberOfWritableSides", @"numberOfWriteErrors", @"operationItemType", @"pctReclaimableSpace", @"pctUtil", @"scaledCapacityApplied", @"scratchVolume", @"storagePoolName", @"volumeLocation", @"volumeName", @"volumeStatus", @"writePassNumber", @"name", nil];
+	[mapping mapAttributes:@"access", @"beginReclaimPeriod", @"dateBecamePending", @"dateLastRead", @"dateLastWritten", @"deviceClassName", @"driveEncryptionKeyManager", @"endReclaimPeriod", @"estimatedCapacity",@"errorState", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"mvsLanfreeCapable", @"numberOfReadErrors", @"numberOfTimesMounted", @"numberOfWritableSides", @"numberOfWriteErrors", @"operationItemType", @"pctReclaimableSpace", @"pctUtil", @"scaledCapacityApplied", @"scratchVolume", @"storagePoolName", @"volumeLocation", @"volumeName", @"volumeStatus", @"writePassNumber", @"name", @"deviceClassAccessStrategie", @"reclamationType", nil];
 	return mapping;
 }
 @end

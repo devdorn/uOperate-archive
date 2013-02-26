@@ -29,11 +29,78 @@
 }
 
 - (NSArray *)labelValueListFromObject {
-    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc]initWithLabel:@"Volumen Name" andValue:self.volumeName],
-                              nil];
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    
+    
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"StgPool Name" andValue:self.storagePoolName]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Volume Name" andValue:self.volumeName]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Device Class Name" andValue:self.deviceClassName]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Estimated Capacity" andValue:self.estimatedCapacity]];
+    
+    if ([Common string:self.deviceClassName isEqualToString:@"3592"]) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Scaled Capacity Applied" andValue:[NSNumber numberWithInt:self.scaledCapacityApplied]]];
+    }
+    
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Pct Util" andValue:self.pctUtil]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Volume Status" andValue:self.volumeStatus]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Access" andValue:self.access]];
+    
+    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Pct. Reclaimable Space" andValue:self.pctReclaimableSpace]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Scratch Volume?" andValue:self.scratchVolume]];
+    }
+    
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"In Error State?" andValue:self.errorState]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Number of Writable Sides" andValue:[NSNumber numberWithInt:self.numberOfWritableSides]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Number of Times Mounted" andValue:[NSNumber numberWithInt:self.numberOfTimesMounted]]];
+    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Write Pass Number" andValue:[NSNumber numberWithInt:self.writePassNumber]]];
+    }
+    
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Approx. Date Last Written" andValue:self.dateLastWritten]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Approx. Date Last Read" andValue:self.dateLastRead]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Date Became Pending" andValue:self.dateBecamePending]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Number of Write Errors" andValue:[NSNumber numberWithInt:self.numberOfWriteErrors]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Number of Read Errors" andValue:[NSNumber numberWithInt:self.numberOfReadErrors]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Volume Location" andValue:self.volumeLocation]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Volume is MVS Lanfree Capable" andValue:self.mvsLanfreeCapable]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy]];
+    
+    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential
+        && [Common string:self.reclamationType isEqualToString:@"SNAPlock"]) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Begin Reclaim Period" andValue:self.beginReclaimPeriod]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"End Reclaim Period" andValue:self.endReclaimPeriod]];
+    }
+
+    if ([Common string:self.deviceClassName isEqualToString:@"LTO"]
+        || [Common string:self.deviceClassName isEqualToString:@"3592"]) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Drive Encryption Key Manager" andValue:self.driveEncryptionKeyManager]];
+    }
     return result;
 }
+
+#pragma mark - Filter
+
++ (NSArray *)entityFilterProperties {
+    NSMutableArray *filterProperties = [[NSMutableArray alloc] init];
+    
+    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"volumeStatus" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"ONLINE",@"OFFLINE", @"EMPTY", @"PENDING", @"FILING", @"EMPTY", @"FULL", nil]];
+    statusFilter.title = @"Status";
+    statusFilter.multiselect = YES;
+    
+    [filterProperties addObject:statusFilter];
+    
+    ListFilterProperty *accessFilter = [[ListFilterProperty alloc] initWithName:@"access" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"READWRITE",@"READONLY", @"UNAVAILABLE", @"OFFSITE", @"DESTROYED", nil]];
+    accessFilter.title = @"Access";
+    accessFilter.multiselect = YES;
+    
+    [filterProperties addObject:accessFilter];
+    
+    return filterProperties;
+}
+
+#pragma mark - Sort
 
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:

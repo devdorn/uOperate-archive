@@ -60,14 +60,37 @@
     cell.accessibilityLabel = storagePoolVolume.title;
     cell.accessibilityValue = [Common accessibilityValueForObject:storagePoolVolume staticValue:nil];
     
-    NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:storagePoolVolume.storagePoolName, storagePoolVolume.volumeName, nil];
+    /*
+     	VOLUME_NAME: Name des Volumes.
+     	STATUS: Status des Volumes.
+        DEVCLASS_NAME: Name der verwendeten Device class.
+        
+        EST_CPACITY_MB: Geschätzte Kapazität des Volumes in MB.
+     	PCT_UTILIZED: Geschätzte Auslastung des Storagepools in Prozent.
+        ACCESS: Zugriffsart für dieses Volume.
+        
+        WRITE_ERRORS: Anzahl Schreibfehler.
+     	READ_ERRORS: Anzahl Lesefehler.
+     	TIMES_MOUNTED: Anzahl Mounts.
+     */
+    
+    NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:storagePoolVolume.volumeName,
+                                     storagePoolVolume.volumeStatus, storagePoolVolume.deviceClassName, nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
     
-//    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:storagePoolVolume.??, storagePoolVolume.?? ,nil];
-//    [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
-//    
-//    NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:storagePoolVolume.??, storagePoolVolume.??, nil];
-//    [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
+    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:
+                                     [NSString stringWithFormat:@"Est. Capacity(MB):%@", storagePoolVolume.estimatedCapacity],
+                                     [NSString stringWithFormat:@"Utilized(%%):%@", storagePoolVolume.pctUtil],
+                                     [NSString stringWithFormat:@"Access:%@", storagePoolVolume.access],
+                                     nil];
+   [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
+
+    NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:
+                                     [NSString stringWithFormat:@"Write Errors:%d", storagePoolVolume.numberOfWriteErrors],
+                                     [NSString stringWithFormat:@"Read Errors:%d", storagePoolVolume.numberOfReadErrors],
+                                     [NSString stringWithFormat:@"Times Mounted:%d", storagePoolVolume.numberOfTimesMounted],
+                                     nil];
+    [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
     
     if ([[self selectedItems] containsObject:storagePoolVolume]) {
         [self selectCell:cell];
