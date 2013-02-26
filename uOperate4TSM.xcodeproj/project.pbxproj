@@ -159,6 +159,8 @@
 		017BD3D51599D9B400846200 /* ServerActivityQuickInfoCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 017BD3D41599D9B400846200 /* ServerActivityQuickInfoCell.m */; };
 		017BD3D71599D9D700846200 /* ServerActivityQuickInfoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 017BD3D61599D9D700846200 /* ServerActivityQuickInfoCell.xib */; };
 		01839E3815DBA1B600753A95 /* AuthenticationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01839E3615DBA1B600753A95 /* AuthenticationViewController.m */; };
+		0185921216DCE9E900A3B9AC /* StoragePoolVolumeActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0185921116DCE9E900A3B9AC /* StoragePoolVolumeActions.plist */; };
+		0185921316DCE9E900A3B9AC /* StoragePoolVolumeActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0185921116DCE9E900A3B9AC /* StoragePoolVolumeActions.plist */; };
 		0189D44A16314F0B00A84A2B /* next_btn_highlighted.png in Resources */ = {isa = PBXBuildFile; fileRef = 0189D44716314F0B00A84A2B /* next_btn_highlighted.png */; };
 		0189D44B16314F0B00A84A2B /* next_btn_selected.png in Resources */ = {isa = PBXBuildFile; fileRef = 0189D44816314F0B00A84A2B /* next_btn_selected.png */; };
 		0189D44C16314F0B00A84A2B /* next_btn.png in Resources */ = {isa = PBXBuildFile; fileRef = 0189D44916314F0B00A84A2B /* next_btn.png */; };
@@ -1036,6 +1038,7 @@
 		017E724215A493440004210D /* BaseUOperateModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BaseUOperateModel.h; sourceTree = "<group>"; };
 		01839E3515DBA1B600753A95 /* AuthenticationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AuthenticationViewController.h; sourceTree = "<group>"; };
 		01839E3615DBA1B600753A95 /* AuthenticationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AuthenticationViewController.m; sourceTree = "<group>"; };
+		0185921116DCE9E900A3B9AC /* StoragePoolVolumeActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = StoragePoolVolumeActions.plist; sourceTree = "<group>"; };
 		0189D44716314F0B00A84A2B /* next_btn_highlighted.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = next_btn_highlighted.png; path = "Downsampled images/next_btn_highlighted.png"; sourceTree = "<group>"; };
 		0189D44816314F0B00A84A2B /* next_btn_selected.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = next_btn_selected.png; path = "Downsampled images/next_btn_selected.png"; sourceTree = "<group>"; };
 		0189D44916314F0B00A84A2B /* next_btn.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = next_btn.png; path = "Downsampled images/next_btn.png"; sourceTree = "<group>"; };
@@ -1630,6 +1633,7 @@
 		01192422159C4B7A0007F253 /* OperationItemActionLists */ = {
 			isa = PBXGroup;
 			children = (
+				0185921116DCE9E900A3B9AC /* StoragePoolVolumeActions.plist */,
 				01FF5A1815B2F32F00D6C318 /* TestActions.plist */,
 				0119242B159C55D20007F253 /* LibraryActions.plist */,
 				0119242D159DE9330007F253 /* DriveActions.plist */,
@@ -2810,6 +2814,7 @@
 				01FA71DB16DB6B1C002B6EF7 /* btn_icon_funnel_selected.png in Resources */,
 				01FA71DD16DB6B1C002B6EF7 /* btn_icon_funnel.png in Resources */,
 				015185CB16DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.xib in Resources */,
+				0185921316DCE9E900A3B9AC /* StoragePoolVolumeActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3037,6 +3042,7 @@
 				01FA71DA16DB6B1C002B6EF7 /* btn_icon_funnel_selected.png in Resources */,
 				01FA71DC16DB6B1C002B6EF7 /* btn_icon_funnel.png in Resources */,
 				015185CA16DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.xib in Resources */,
+				0185921216DCE9E900A3B9AC /* StoragePoolVolumeActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

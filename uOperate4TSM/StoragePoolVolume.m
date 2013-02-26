@@ -18,9 +18,21 @@
 }
 
 - (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
-    return [NSString stringWithFormat:@"%@ %@",
-            [Common stringWithSpacesQuoted:self.storagePoolName],
-            [Common stringWithSpacesQuoted:self.volumeName]];
+    // define (20201)
+    // Update (20202)
+    // Audit (20203)
+    // Delete (20204)
+    // Resore (20205)
+    // MOVe Data (20206)
+
+    // storagePool Name and volume name
+    if (operationItemAction.identifier == 20201) {
+        return [NSString stringWithFormat:@"%@ %@",
+                [Common stringWithSpacesQuoted:self.storagePoolName],
+                [Common stringWithSpacesQuoted:self.volumeName]];
+    }
+    // only volumeName
+    return [Common stringWithSpacesQuoted:self.volumeName];
 }
 
 
