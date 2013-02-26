@@ -12,8 +12,8 @@
 #import "BaseCell.h"
 
 @interface ListFilterListViewController (){
-    NSMutableArray *_previousListFilterProperties;
-    ListFilterProperty *_previousListFilterProperty;
+    NSArray *_previousListFilterProperties;
+    NSArray *_previousListFilterPropertyValues;
 }
 @end
 
@@ -23,23 +23,13 @@
     self = [self initWithStyle:style];
     if (self) {
         self.title = @"Filter";
+        self.listFilterPresentationMode = ListFilterPresentationModeFilterList;
         
         self.listFilterProperties = listFilterProperties;
         // backup for cancel 
          _previousListFilterProperties = [[NSMutableArray alloc] initWithArray:listFilterProperties copyItems:YES];
-        self.listFilterPresentationMode = ListFilterPresentationModeFilterList;
 
-        self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel 
-                                                                          target:self 
-                                                                          action:@selector(cancel:)];
-        [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
-        
-        self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone 
-                                                                        target:self 
-                                                                        action:@selector(done:)];
-        
-        [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil] 
-                                             animated:YES];
+       [self initNavigationBar];
     }
     return self;
 }
@@ -52,25 +42,13 @@
     self = [self initWithStyle:style];
     if (self) {
         self.title = listFilterProperty.title;
-        self.currentListFilterProperty = listFilterProperty;
-        // backup for cancel
-        _previousListFilterProperty = [listFilterProperty copy];
-
         self.listFilterPresentationMode = ListFilterPresentationModeFilterPossibleValues;
         
-        if (listFilterProperty.multiselect) {
-            self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
-                                                                              target:self
-                                                                              action:@selector(cancelFilterValues:)];
-            [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
-            
-            self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
-                                                                            target:self
-                                                                            action:@selector(done:)];
-            
-            [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
-                                                 animated:YES];
-        }
+        self.currentListFilterProperty = listFilterProperty;
+        // backup for cancel
+        _previousListFilterPropertyValues = [[NSMutableArray alloc] initWithArray:listFilterProperty.filterValues copyItems:YES];
+
+        [self initNavigationBar];
     }
     return self;
 }
@@ -79,6 +57,20 @@
     return [self initWithListFilterProperty:listFilterProperty andStyle:UITableViewStylePlain];
 }
 
+- (void)initNavigationBar{
+    self.cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel
+                                                                      target:self
+                                                                      action:@selector(cancel:)];
+    [[self navigationItem] setLeftBarButtonItem:self.cancelButton animated:YES];
+    
+    self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
+                                                                    target:self
+                                                                    action:@selector(done:)];
+    
+    [[self navigationItem] setRightBarButtonItems:[NSArray arrayWithObjects:self.doneButton, nil]
+                                         animated:YES];
+
+}
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
@@ -126,12 +118,14 @@
 }
 
 - (void)reset {
-    // set backup
-    for (ListFilterProperty *prop in self.listFilterProperties) {
-        for (ListFilterProperty *backupProp in _previousListFilterProperties) {
-            if ([prop isEqual:backupProp]) {
-                prop.filterValues = backupProp.filterValues;
-                break;
+    if (self.currentListFilterProperty) {
+        self.currentListFilterProperty.filterValues = [_previousListFilterPropertyValues mutableCopy];
+    } else if (self.listFilterProperties.count) {
+        for (ListFilterProperty *prop in self.listFilterProperties) {
+            int idx = [_previousListFilterProperties indexOfObject:prop];
+            if (idx != NSNotFound) {
+                ListFilterProperty *bckUp = [_previousListFilterProperties objectAtIndex:idx];
+                prop.filterValues = [[NSMutableArray alloc] initWithArray:bckUp.filterValues copyItems:YES];
             }
         }
     }
@@ -139,11 +133,6 @@
 
 - (void)cancel:(id)sender {
     [self reset];
-    [self doneWithBool:NO];
-}
-
-- (void)cancelFilterValues:(id)sender {
-    self.currentListFilterProperty.filterValues = _previousListFilterProperty.filterValues;
     [self doneWithBool:NO];
 }
 
@@ -288,7 +277,6 @@
         if (!self.currentListFilterProperty.isMultiselect) {
             [self selectTableViewCellForCurrentItem:selectedValue forMaxiumSelectionCount:1 atIndexPath:indexPath];
             self.currentListFilterProperty.filterValue = self.selectedItem;
-            [[self navigationController] popViewControllerAnimated:YES];
         } else {
             XLog(@"self.currentListFilterProperty.filterValues.count = %d", self.currentListFilterProperty.filterValues.count);
             [self selectTableViewCellForCurrentItem:selectedValue forMaxiumSelectionCount:self.sourceItems.count atIndexPath:indexPath];
