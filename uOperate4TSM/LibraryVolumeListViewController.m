@@ -240,7 +240,8 @@
     
     // add default filter
     if (![result.filter objectForKey:kLibraryFilterKey]) {
-        [result.filter setValue:self.currentLibrary.libraryName forKey:kLibraryFilterKey];
+        // Attention, we are expecting array as value...
+        [result.filter setValue:@[self.currentLibrary.libraryName] forKey:kLibraryFilterKey];
     }
     
     return result;

@@ -166,7 +166,7 @@
 + (NSArray *)entityFilterProperties {
     NSMutableArray *filterProperties = [[NSMutableArray alloc] init];
     
-    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"storagePoolType" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"PRimary",@"COpy", @"ACTIVEdata", nil]];
+    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"storagePoolType" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"PRIMARY",@"COPY", @"ACTIVEDATA", nil]];
     statusFilter.title = @"Pool type";
     
     [filterProperties addObject:statusFilter];
