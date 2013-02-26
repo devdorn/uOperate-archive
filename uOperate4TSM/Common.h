@@ -38,9 +38,11 @@
 + (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key hasValue:(id)value;
 + (NSArray *)filterArray:(NSArray *)sourceArray withKey:(NSString *)key containsValue:(NSString *)value;
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters;
++ (NSArray *)filterArray:(NSArray *)array withKey:(NSString *)key withOrValues:(NSArray *)orValues;
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR;
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR andExactMatch:(BOOL)exactMatch;
 + (NSArray *)filterArray:(NSArray *)sourceArray usingRequestFilter:(RequestFilter *)requestFilter;
++ (NSArray *)pageArray:(NSArray *)sourceArray usingRequestFilter:(RequestFilter *)requestFilter;
 
 + (NSString *)textForLibraryVolumesSelectionMode:(LibraryVolumesSelectionMode)libraryVolumesSelectionMode;
 + (LibraryVolumesSelectionMode)libraryVolumeSelectionModeForText:(NSString *)selectionModeText;

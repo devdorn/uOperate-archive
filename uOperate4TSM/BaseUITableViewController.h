@@ -33,6 +33,7 @@
 - (void)refreshData;
 - (UITableViewCell *)handleMessageCell;
 - (UITableViewCell *)handleLoadMoreCellWithIndexPath:(NSIndexPath *)indexPath;
+- (BOOL)handleLoadMoreActionWithIndexPath:(NSIndexPath *)indexPath;
 - (void)setSelectedItem:(id)selectedItem;
 - (id)selectedItem;
 

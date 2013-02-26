@@ -28,8 +28,8 @@
         self.currentActivity = activity;
         self.requestFilter.filter = [[NSDictionary alloc]
                                      initWithObjectsAndKeys:
-                                     activity.activityId, @"id",
-                                     [NSNumber numberWithInt:activity.serverActivityType], @"type",
+                                     activity.activityId, @"activityId",
+                                     [NSNumber numberWithInt:activity.serverActivityType], @"serverActivityType",
                                      activity.startDate, @"startDate",nil];
         
         self.doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone
@@ -93,7 +93,7 @@
     {
         if (!error) {
             self.maxRecordCount = maxRecordCount;
-            self.sourceItems = data;
+            self.maxFilteredRecordCount = maxRecordCount;
             self.loading = NO;
             if (self.isLoadMore) {
                 // add"
@@ -135,12 +135,16 @@
     
     cell.headlineLabel.text = [NSString stringWithFormat:@"%@ - %@", message.startDate, message.messageId];
     cell.contentTextView.text = message.message;
-
+    [cell showIndicatorForServerity:message.severity];
+    
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
+    if ([self handleLoadMoreActionWithIndexPath:indexPath]) {
+        return;
+    }
+
 }
 
 @end

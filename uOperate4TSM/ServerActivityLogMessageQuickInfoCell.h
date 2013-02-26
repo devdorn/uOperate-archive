@@ -12,10 +12,12 @@
 
 @property (weak, nonatomic) IBOutlet UILabel *headlineLabel;
 @property (weak, nonatomic) IBOutlet UITextView *contentTextView;
-@property (weak, nonatomic) IBOutlet UIImageView *statusImageView;
+@property (weak, nonatomic) IBOutlet UILabel *severityLabel;
 
 + (CGFloat)rowHeight;
 + (NSString *)cellIdentifier;
 + (NSString *)nibName;
 
+- (void)showIndicatorForServerity:(NSString *)severity;
+    
 @end

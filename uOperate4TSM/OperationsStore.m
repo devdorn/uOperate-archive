@@ -374,7 +374,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyServerActivityMessages];
-            block(data, data.count, data.count,  nil);
+            NSArray *filteredData = [Common pageArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
         }];
         return;
     }
@@ -1090,7 +1091,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         }
 
         if (i % 2 == 0) {
-            [libVol setStatus:@"private"];                
+            [libVol setStatus:@"private"];
+            [libVol setLibraryName:[self stringWithString:@"Library Name" andCounter:0]];
         } else {
             [libVol setStatus:@"scratch"];                
         }

@@ -417,6 +417,11 @@
         [self.infoPopover dismissPopoverAnimated: YES];
     }
     self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
+    if (self.requestFilter.filter.count) {
+        self.filterButton.image = [[UTThemeManager sharedTheme]filterBarButtonImageForState:kUIControlStateActive];
+    } else {
+        self.filterButton.image = [[UTThemeManager sharedTheme]filterBarButtonImageForState:UIControlStateNormal];
+    }
 }
 
 - (void)updateStatusBarItemStatistic {
@@ -826,8 +831,8 @@
     NSString *filterSummary;
     NSMutableArray *helperArray = [[NSMutableArray alloc] init];
     for (ListFilterProperty *listFilterProperty in self.filterItems) {
-        if (listFilterProperty.filterValue) {
-            [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, listFilterProperty.filterValue]];
+        if (listFilterProperty.filterValues.count) {
+            [helperArray addObject:[NSString stringWithFormat:@"%@=%@", listFilterProperty.title, [listFilterProperty.filterValues componentsJoinedByString:@"/"]]];
         }
     }
     if ([helperArray count]) {

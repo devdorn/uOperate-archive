@@ -226,11 +226,36 @@
     return [Common filterArray:array withDictionary:filters withOR:withOR andExactMatch:NO];
 }
 
++ (NSArray *)filterArray:(NSArray *)array withKey:(NSString *)key withOrValues:(NSArray *)orValues {
+   NSMutableArray *subpredicates = [[NSMutableArray alloc] init];
+    
+    NSArray *result;
+    
+    for (NSString *value in orValues) {
+        [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K ==[cd] %@", key, value]];
+    }
+    
+    if (subpredicates.count) {
+        NSPredicate *filter;
+            filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
+        result =  [array filteredArrayUsingPredicate:filter];
+    } else {
+        result =  array;
+    }
+    
+    return result;
+}
+
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR andExactMatch:(BOOL)exactMatch{
     NSMutableArray *subpredicates = [[NSMutableArray alloc] init];
+    NSArray *result = array;
     
     if (filters) {
         for (NSString *key in filters.allKeys) {
+            if ([[filters objectForKey:key] isKindOfClass:[NSArray class]]) {
+                result = [self filterArray:result withKey:key withOrValues:[filters objectForKey:key]];
+                continue;
+            }
             if (exactMatch) {
                 [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K ==[cd] %@", key, [filters objectForKey:key]]];
             } else {
@@ -238,8 +263,6 @@
             }
         }
     }
-    
-    NSArray *result;
     
     if (subpredicates.count) {
         NSPredicate *filter;
@@ -249,9 +272,9 @@
             filter = [NSCompoundPredicate andPredicateWithSubpredicates:subpredicates];    
         }
         
-        result =  [array filteredArrayUsingPredicate:filter];
+        result =  [result filteredArrayUsingPredicate:filter];
     } else {
-        result =  array;
+        result =  result;
     }
     
     return result;
@@ -269,19 +292,29 @@
     
     // filter data
     if (requestFilter.filter) {
-        filteredArray = [[Common filterArray:filteredArray withDictionary:requestFilter.filter withOR:NO andExactMatch:YES] mutableCopy];
+        filteredArray = [[Common filterArray:filteredArray
+                              withDictionary:requestFilter.filter
+                                      withOR:NO
+                               andExactMatch:YES] mutableCopy];
     }
     
     // limit data
+    NSArray *result = [self pageArray:filteredArray usingRequestFilter:requestFilter];
+    
+    return result;
+}
+
++ (NSArray *)pageArray:(NSArray *)sourceArray usingRequestFilter:(RequestFilter *)requestFilter {
+    // limit data
     NSMutableArray *result = [[NSMutableArray alloc] init];
     NSUInteger start = (requestFilter.pageIndex * requestFilter.pageSize);
-    NSUInteger end = MIN(filteredArray.count, (start + requestFilter.pageSize));
+    NSUInteger end = MIN(sourceArray.count, (start + requestFilter.pageSize));
     if (end == 0) {
-        end = filteredArray.count;
+        end = sourceArray.count;
     }
     
     for (int i = start; i < end; i++) {
-        [result addObject:[filteredArray objectAtIndex:i]];
+        [result addObject:[sourceArray objectAtIndex:i]];
     }
     
     return result;
