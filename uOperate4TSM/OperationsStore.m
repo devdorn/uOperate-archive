@@ -779,12 +779,23 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             NSString *filterParts = @"";
             int counter = 0;
             for (NSString *key in requestFilter.filter) {
-                filterParts = [filterParts stringByAppendingFormat:@"%@=%@", key, [requestFilter.filter objectForKey:key]];
+                counter++;
+                id values = [requestFilter.filter objectForKey:key];
+                NSString *val;
+                if ([values isKindOfClass:[NSArray class]]) {
+                    //e.g. owner="Server_2"|"Server_0"|"Server_1"
+                    val = [values componentsJoinedByString:@"|"];
+                } else {
+                    val = values;
+                }
+                
+                filterParts = [filterParts stringByAppendingFormat:@"%@=%@", key, val];
+                
                 if (counter < requestFilter.filter.count) {
                     filterParts = [filterParts stringByAppendingString:@","];
                 }
-                counter++;
             }
+            
            [queryParams setObject:filterParts forKey:@"filter"];
         }
         
@@ -794,7 +805,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                         [queryParams stringWithURLEncodedEntries]];
     }
 
-//    XLog(@"ressourcePath = %@", ressourcePath);
     
     [self.objectManager loadObjectsAtResourcePath:ressourcePath usingBlock:^(RKObjectLoader *loader) {
         [self handleServiceCallWithLoader:loader server:server requestIdentifier:requestIdentifier usingBlock:block];
