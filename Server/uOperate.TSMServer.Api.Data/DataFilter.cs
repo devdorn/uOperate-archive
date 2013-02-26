@@ -10,7 +10,7 @@ namespace uOperate.TSMServer.Api.Data {
         public int PageIndex { get; set; }
         public string OrderBy { get; set; }
         public bool IsOrderDescending { get; set; }
-        public Dictionary<string, string> Filter { get; set; }
+        public Dictionary<string, string[]> Filter { get; set; }
 
         public static string PageSizeQueryStringKey = "pagesize";
         public static string PageIndexQueryStringKey = "pageindex";
@@ -22,14 +22,17 @@ namespace uOperate.TSMServer.Api.Data {
                 foreach (var keyValue in queryParams) {
                     if (keyValue.Key.Equals(DataFilter.FilterQueryStringKey, StringComparison.InvariantCultureIgnoreCase)) {
                         // filter = a=test1,b=test2....
+                        // for OR > owner=Server_2|Server_5|Server_7,
                         var filter = keyValue.Value.Split(',');
 
                         if (filter.Count() > 0) {
-                            this.Filter = new Dictionary<string, string>();
-                            foreach (string val in filter) {
-                                var vals = val.Split('=');
-                                if (vals.Count() == 2) {
-                                    this.Filter.Add(vals[0], vals[1]);
+                            this.Filter = new Dictionary<string, string[]>();
+                            foreach (string p in filter) {
+                                var kv = p.Split('=');
+                                if (kv.Count() == 2) {
+                                    var key = kv[0];
+                                    var vals = kv[1].Split('|');
+                                    this.Filter.Add(key, vals);
                                 }
                             }
                         }
@@ -77,7 +80,15 @@ namespace uOperate.TSMServer.Api.Data {
                     //bool isString = keyValue.Value.Select(s => Char.IsLetter(s)).Count() > 0;
                     //http://weblogs.asp.net/scottgu/archive/2008/01/07/dynamic-linq-part-1-using-the-linq-dynamic-query-library.aspx
                     // seems, that we don't need to use "" on string values?
-                    result = result.Where(string.Format("{0} == @0", keyValue.Key), keyValue.Value);
+
+                    var predicate = new StringBuilder();
+                    for (int i = 0; i < keyValue.Value.Length; i++) {
+                        predicate.AppendFormat("{0} == @{1}", keyValue.Key, i);
+                        if (i +1 < keyValue.Value.Length) {
+                            predicate.Append(" or ");
+                        }
+                    }
+                    result = result.Where(predicate.ToString(), keyValue.Value);
                 }
             }
             

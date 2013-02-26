@@ -45,8 +45,6 @@ namespace uOperate.TSMServer.Api.Data {
             foreach (var item in items) {
                 counter++;
 
-                //var contextKeys = (item as BaseOperationItem).ItemKeys;
-
                 var contextKeys = (item as BaseOperationItem).GetContextKeysForOperationItem(true);
 
                 whereClause.Append("(");
