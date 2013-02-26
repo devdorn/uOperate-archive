@@ -273,15 +273,12 @@
         
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         NSString *selectedValue = [self.sourceItems objectAtIndex:indexPath.row];
-        // single select!
         if (!self.currentListFilterProperty.isMultiselect) {
             [self selectTableViewCellForCurrentItem:selectedValue forMaxiumSelectionCount:1 atIndexPath:indexPath];
             self.currentListFilterProperty.filterValue = self.selectedItem;
         } else {
-            XLog(@"self.currentListFilterProperty.filterValues.count = %d", self.currentListFilterProperty.filterValues.count);
             [self selectTableViewCellForCurrentItem:selectedValue forMaxiumSelectionCount:self.sourceItems.count atIndexPath:indexPath];
             self.currentListFilterProperty.filterValues = self.selectedItems;
-            XLog(@"self.currentListFilterProperty.filterValues.count = %d", self.currentListFilterProperty.filterValues.count);
         }
     }
 }
