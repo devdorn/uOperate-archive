@@ -439,15 +439,12 @@
 + (NSArray *)plistContentForOperationItemType:(OperationItemType)type {
     
     NSString *plistName;
-    
     switch (type) {
         case OperationItemTypeLibrary: {
             plistName = @"LibraryActions";
             break;
         }
         case OperationItemTypeDrive:{
-            // DEBUG!!!!
-            //            plistName = @"TestActions";
             plistName = @"DriveActions";
             break;
         }
@@ -463,10 +460,18 @@
             plistName = @"StoragePoolActions";
             break;
         }
+        case OperationItemTypeStoragePoolVolume: {
+            plistName = @"StoragePoolVolumeActions";
+            break;
+        }
+
         default:
             plistName = @"unknown";
             break;
     }
+    
+    // DEBUG!!!!
+    //            plistName = @"TestActions";
     
     NSString *plistPath = [[NSBundle mainBundle] pathForResource:plistName ofType:@"plist"];
     NSArray *content = [NSArray arrayWithContentsOfFile:plistPath];
