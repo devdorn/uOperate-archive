@@ -102,7 +102,7 @@
     // libray Actions can only be performed on one library at the time
     Library *currentItem = (Library *) [operationItems objectAtIndex:0];
     
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeLibrary
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Library.operationItemTypeForClass
                                           andOperationItems:operationItems];
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     

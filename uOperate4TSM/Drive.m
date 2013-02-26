@@ -128,7 +128,7 @@
 #pragma mark - Actions
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeDrive
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Drive.operationItemTypeForClass
                                                                                      andOperationItems:operationItems];
 
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];

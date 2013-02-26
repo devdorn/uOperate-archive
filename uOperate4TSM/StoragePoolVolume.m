@@ -24,9 +24,11 @@
     // Delete (20204)
     // Resore (20205)
     // MOVe Data (20206)
+    // online (20207)
+    // offline (20208)
 
-    // storagePool Name and volume name
-    if (operationItemAction.identifier == 20201) {
+    // storagePool Name and volume name ??
+    if (operationItemAction.identifier == 20203) {
         return [NSString stringWithFormat:@"%@ %@",
                 [Common stringWithSpacesQuoted:self.storagePoolName],
                 [Common stringWithSpacesQuoted:self.volumeName]];
@@ -97,7 +99,7 @@
 + (NSArray *)entityFilterProperties {
     NSMutableArray *filterProperties = [[NSMutableArray alloc] init];
     
-    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"volumeStatus" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"ONLINE",@"OFFLINE", @"EMPTY", @"PENDING", @"FILING", @"EMPTY", @"FULL", nil]];
+    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"volumeStatus" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"ONLINE",@"OFFLINE", @"EMPTY", @"PENDING", @"FILING", @"FULL", nil]];
     statusFilter.title = @"Status";
     statusFilter.multiselect = YES;
     
@@ -116,8 +118,9 @@
 
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc] initWithKey:@"storagePoolName" andLabel:@"Storagepool Name"],
                               [[KeyLabelValue alloc] initWithKey:@"volumeName" andLabel:@"Volume Name"],
+                              [[KeyLabelValue alloc] initWithKey:@"volumeStatus" andLabel:@"Status"],
+                              [[KeyLabelValue alloc] initWithKey:@"deviceClassName" andLabel:@"Device Class Name"],
                               nil];
     return result;
 }
@@ -125,33 +128,25 @@
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
     BOOL sortAscending = (sortDirection == SortDirectionAscending);
     
-    NSSortDescriptor *baseDescriptor1 = [[NSSortDescriptor alloc] initWithKey:@"storagePoolName"
+    NSSortDescriptor *baseDescriptor1 = [[NSSortDescriptor alloc] initWithKey:@"volumeName"
                                                                     ascending:sortAscending];
-    NSSortDescriptor *baseDescriptor2 = [[NSSortDescriptor alloc] initWithKey:@"volumeName"
-                                                                    ascending:sortAscending];
-    
     NSSortDescriptor *currentDescriptor = [[NSSortDescriptor alloc] initWithKey:key
                                                                       ascending: (sortDirection == SortDirectionAscending)];
     NSMutableArray *result = [NSMutableArray array];
     
-    // special handling for BaseSort Keys
-    if ([key isEqual: @"volumeName"]) {
-        [result addObject:baseDescriptor2];
-        [result addObject:baseDescriptor1];
-    } else {
-        if (![key isEqual: @"storagePoolName"]) {
-            [result addObject:currentDescriptor];
-        }
-        [result addObject:baseDescriptor1];
-        [result addObject:baseDescriptor2];
+    // ignore baseDiscriptor in current sort request
+    if (![key isEqual: @"volumeName"]) {
+        [result addObject:currentDescriptor];
     }
+    
+    [result addObject:baseDescriptor1];
     
     return result;
 
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypePath
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:StoragePoolVolume.operationItemTypeForClass
                                                                                      andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];

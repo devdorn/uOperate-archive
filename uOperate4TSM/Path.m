@@ -104,7 +104,7 @@
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     //    XLog();
     
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypePath
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Path.operationItemTypeForClass
                                                                                      andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];

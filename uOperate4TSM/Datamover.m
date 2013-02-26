@@ -93,7 +93,7 @@
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     //    XLog();
     
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeDatamover
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Datamover.operationItemTypeForClass
                                                                                      andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];

@@ -16,6 +16,7 @@
 #import "Datamover.h"
 #import "Path.h"
 #import "StoragePool.h"
+#import "StoragePoolVolume.h"
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
@@ -460,6 +461,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                       withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
+        case OperationItemTypeStoragePoolVolume: {
+            [self loadStoragePoolVolumesForServer:server
+                          withRequestFilter:requestFilter
+                      withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
             
         default:{
             NSError *error = [NSError
@@ -617,6 +624,34 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                   withRequestIdentifier:requestIdentifier
                          usingBlock:block];
 }
+
+
+#pragma mark - StoragePoolVolumes
+
+- (void)loadStoragePoolVolumesForServer:(TsmServer *)server
+                withRequestFilter:(RequestFilter *)requestFilter
+            withRequestIdentifier:(id)requestIdentifier
+                         andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolVolumesForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server
+                                                        withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeStoragePoolVolume]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+
 
 
 #pragma mark - Helper
@@ -1723,6 +1758,105 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         [result addObject:storagePool];
     }
+    return result;
+}
+
+- (void)fillStoragePoolVolume:(StoragePoolVolume *)volume withDummyDataCounter:(int)i{
+    volume.beginReclaimPeriod = [[NSDate alloc]init];
+    volume.dateBecamePending = [[NSDate alloc]init];
+    volume.dateLastRead = [[NSDate alloc]init];
+    volume.dateLastWritten = [[NSDate alloc]init];
+    volume.driveEncryptionKeyManager = [self stringWithString:@"DriveEncryptionKeyManager" andCounter:20 * i];
+    volume.endReclaimPeriod = [[NSDate alloc]init];
+    volume.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:5.5 * i +1];
+    volume.errorState = [self stringWithString:@"ErrorState" andCounter:20 * i];
+    volume.errorState = [self stringWithString:@"ErrorState" andCounter:20 * i];
+    volume.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:20 *i];
+    volume.lastUpdate = [NSDate date];
+    volume.mvsLanfreeCapable = [self stringWithString:@"MvsLanfreeCapable" andCounter:20 *i];
+    volume.numberOfReadErrors = i;
+    volume.numberOfTimesMounted = i;
+    volume.numberOfWritableSides = i;
+    volume.numberOfWriteErrors = i;
+    volume.pctReclaimableSpace = [[NSDecimalNumber alloc] initWithDouble:2.5 * i +1];
+    volume.pctUtil = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+    volume.scaledCapacityApplied = i;
+    volume.scratchVolume = [self stringWithString:@"ScratchVolume" andCounter:20 *i];
+    volume.volumeLocation = [self stringWithString:@"VolumeLocation" andCounter:20 *i];
+    volume.volumeStatus = [self stringWithString:@"VolumeStatus" andCounter:20 *i];
+    volume.writePassNumber = i;
+    
+    if (i % 2 == 0) {
+        volume.deviceClassName = @"THRESHold";
+    } else {
+        volume.reclamationType = @"SNAPlock";
+    }
+    
+    if(i % 2 == 0) {
+        volume.volumeStatus = @"OFFLINE";
+        volume.access = @"READONLY";
+    } else  if (i % 3 == 0) {
+        volume.volumeStatus = @"PENDING";
+        volume.access = @"UNAVAILABLE";
+    } else  if (i % 7 == 0) {
+        volume.volumeStatus = @"FULL";
+        volume.access = @"OFFSITE";
+    } else {
+        volume.volumeStatus = @"ONLINE";
+        volume.access = @"READWRITE";
+    }
+}
+
+- (StoragePoolVolume *)storagePoolVolumeWithName:(NSString *)name
+                                     storagePool:(StoragePool *)storagePool{
+    
+    StoragePoolVolume *volume = [[StoragePoolVolume alloc] init];
+    volume.volumeName = name;
+    volume.storagePoolName = storagePool.storagePoolName;
+    volume.deviceClassName = storagePool.deviceClassName;
+    volume.deviceClassAccessStrategie = storagePool.deviceClassAccessStrategie;
+    
+    return volume;
+}
+
+- (StoragePool *)findStoragePoolWithName:(NSString *)name inArray:(NSArray *)array{
+    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        StoragePool *storagePool = evaluatedObject;
+        if ([storagePool.storagePoolName isEqualToString:name]) {
+            return YES;
+        }
+        return NO;
+    }];
+
+    NSArray *filtered = [array filteredArrayUsingPredicate:predicate];
+    StoragePool *result;
+    if (filtered.count == 1) {
+        result = [filtered objectAtIndex:0];
+    }
+    return result;
+}
+
+- (NSMutableArray *)dummyStoragePoolVolumesForServer:(TsmServer *)server {
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    NSMutableArray *storagePools = [self dummyStoragePoolsForServer:server];
+    
+    StoragePool *Test_P_S_NATive = [self findStoragePoolWithName:@"Test_P_S_NATive" inArray:storagePools];
+    //
+    // Random dummy STGPoolVolumes for Test_P_S_NATive
+    //
+    for (int i = 0; i < 30; i++) {
+        StoragePoolVolume *Test_Vol_P_S_NATive = [self storagePoolVolumeWithName:@"Test_Vol:SNAP_STG:P_S_NATive" storagePool:Test_P_S_NATive];
+        [self fillStoragePoolVolume:Test_Vol_P_S_NATive withDummyDataCounter:i];
+        
+        Test_Vol_P_S_NATive.server = server;
+        Test_Vol_P_S_NATive.name = Test_Vol_P_S_NATive.title;
+        Test_Vol_P_S_NATive.itemKeys = @{ @"Name" : Test_Vol_P_S_NATive.volumeName };
+        
+        [result addObject:Test_Vol_P_S_NATive];
+    }
+    
+
     return result;
 }
 

@@ -183,7 +183,7 @@
         return nil;
     }
     
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:OperationItemTypeStoragePool
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:StoragePool.operationItemTypeForClass
                                                                                      andOperationItems:operationItems];
     
     StoragePool *currentItem = (StoragePool *) [operationItems objectAtIndex:0];

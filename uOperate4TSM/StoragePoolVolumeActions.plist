@@ -40,8 +40,6 @@
 		<string>UPDate Volume</string>
 		<key>Title</key>
 		<string>update volume</string>
-        <key>UpdateAction</key>
-        <true/>
 		<key>ParameterGroups</key>
 		<array>
 			<dict>
@@ -189,6 +187,22 @@
 				</array>
 			</dict>
 		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>20207</integer>
+		<key>Name</key>
+		<string>VARy ONline</string>
+		<key>Title</key>
+		<string>set %d volume(s) online</string>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>20208</integer>
+		<key>Name</key>
+		<string>VARy OFline</string>
+		<key>Title</key>
+		<string>set %d volume(s) offline</string>
 	</dict>
 </array>
 </plist>
