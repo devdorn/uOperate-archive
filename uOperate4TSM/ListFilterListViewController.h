@@ -26,7 +26,7 @@ typedef enum {
 @interface ListFilterListViewController : BaseUITableViewController<FormFieldCellDelegate>
 
 @property (nonatomic) ListFilterPresentationMode listFilterPresentationMode;
-@property (nonatomic, strong) NSArray *listFilterProperties;
+@property (nonatomic, strong) NSArray *currentListFilterProperties;
 @property (nonatomic, strong) ListFilterProperty *currentListFilterProperty;
 @property (nonatomic, strong)  UIBarButtonItem *cancelButton;
 @property (nonatomic, strong)  UIBarButtonItem *doneButton;

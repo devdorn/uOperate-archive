@@ -72,6 +72,22 @@
     return nil;
 }
 
++ (NSMutableArray *)valuesForPossibleFilterValues:(NSMutableArray *)possibleFilterValues {
+    NSMutableArray *values = [[NSMutableArray alloc] init];
+    for (PossibleFilterValue *val in possibleFilterValues) {
+        [values addObject:val.filterValue];
+    }
+    return values;
+}
+
+- (NSMutableArray *)valuesForCurrentPossibleFilterValues {
+    NSMutableArray *values = [[NSMutableArray alloc] init];
+    for (PossibleFilterValue *val in self.possibleFilterValues) {
+        [values addObject:val.filterValue];
+    }
+    return values;
+}
+
 - (PossibleFilterValue *)findPossibleFilterValueWithValue:(NSString *)value {
     return [ListFilterProperty findPossibleFilterValueWithValue:value inArray:self.possibleFilterValues];
 }
@@ -147,7 +163,6 @@
 
 #pragma mark - PossibleFilterValue
 
-
 @implementation PossibleFilterValue
 
 - (id)initWithTitle:(NSString *)title filterValue:(NSString *)filterValue {
@@ -162,6 +177,20 @@
 - (id)initWithFilterValue:(NSString *)filterValue {
     return [self initWithTitle:filterValue filterValue:filterValue];
 }
+
+
+#pragma mark NSCopying
+
+- (id)copyWithZone:(NSZone *)zone {
+    id copy = [[[self class] alloc] init];
+    
+    if (copy) {
+        [copy setTitle:self.title];
+        [copy setFilterValue:self.filterValue];
+    }
+    return copy;
+}
+
 
 #pragma mark -
 

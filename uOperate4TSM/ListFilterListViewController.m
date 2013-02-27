@@ -11,12 +11,6 @@
 #import "BaseFormFieldCell.h"
 #import "BaseCell.h"
 
-@interface ListFilterListViewController (){
-    NSArray *_previousListFilterProperties;
-    NSArray *_previousListFilterPropertyValues;
-}
-@end
-
 @implementation ListFilterListViewController
 
 - (id)initWithListFilterProperties:(NSArray *)listFilterProperties andStyle:(UITableViewStyle)style {
@@ -25,11 +19,10 @@
         self.title = @"Filter";
         self.listFilterPresentationMode = ListFilterPresentationModeFilterList;
         
-        self.listFilterProperties = listFilterProperties;
-        // backup for cancel 
-         _previousListFilterProperties = [[NSMutableArray alloc] initWithArray:listFilterProperties copyItems:YES];
-
-       [self initNavigationBar];
+        self.currentListFilterProperties = listFilterProperties;
+        self.sourceItems = [[NSMutableArray alloc] initWithArray:listFilterProperties copyItems:YES];
+        
+        [self initNavigationBar];
     }
     return self;
 }
@@ -45,8 +38,7 @@
         self.listFilterPresentationMode = ListFilterPresentationModeFilterPossibleValues;
         
         self.currentListFilterProperty = listFilterProperty;
-        // backup for cancel
-        _previousListFilterPropertyValues = [[NSMutableArray alloc] initWithArray:listFilterProperty.filterValues copyItems:YES];
+        self.sourceItems = [[NSMutableArray alloc] initWithArray:listFilterProperty.possibleFilterValues copyItems:YES];
 
         [self initNavigationBar];
     }
@@ -91,7 +83,6 @@
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
-
 - (void)tapOut:(NSNotification *)notification {
     UIGestureRecognizer *gestureRecognizer =  [[notification userInfo] objectForKey:kGlobalGestureRecognizer];
     CGPoint point = [gestureRecognizer locationInView:self.view];
@@ -110,6 +101,24 @@
 }
 
 - (void)doneWithBool:(BOOL)done {
+    if (done) {
+        if (self.listFilterPresentationMode == ListFilterPresentationModeFilterList) {
+            for (ListFilterProperty *prop in self.currentListFilterProperties) {
+                // find in selected
+                int idx = [self.sourceItems indexOfObject:prop];
+                if (idx != NSNotFound) {
+                    prop.filterValues =  ((ListFilterProperty *)[self.sourceItems objectAtIndex:idx]).filterValues;
+                } else {
+                    prop.filterValues = nil;
+                }
+            }
+        } else {
+            if (self.currentListFilterProperty) {
+                self.currentListFilterProperty.filterValues = [ListFilterProperty valuesForPossibleFilterValues:self.selectedItems];
+            }
+        }
+    }
+    
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(ListFilterListViewControllerDelegate)]) {
         [self.delegate listFilterListViewController:self doneFiltering:done];
     } else {
@@ -117,41 +126,14 @@
     }
 }
 
-- (void)reset {
-    if (self.currentListFilterProperty) {
-        self.currentListFilterProperty.filterValues = [_previousListFilterPropertyValues mutableCopy];
-    } else if (self.listFilterProperties.count) {
-        for (ListFilterProperty *prop in self.listFilterProperties) {
-            int idx = [_previousListFilterProperties indexOfObject:prop];
-            if (idx != NSNotFound) {
-                ListFilterProperty *bckUp = [_previousListFilterProperties objectAtIndex:idx];
-                prop.filterValues = [[NSMutableArray alloc] initWithArray:bckUp.filterValues copyItems:YES];
-            }
-        }
-    }
-}
 
 - (void)cancel:(id)sender {
-    [self reset];
     [self doneWithBool:NO];
 }
 
 - (void)done:(id)sender {
     [self doneWithBool:YES];
 }
-
-- (NSMutableArray *)sourceItems {
-    NSMutableArray *result;
-
-    if (self.listFilterPresentationMode == ListFilterPresentationModeFilterList) {
-        result = [self.listFilterProperties mutableCopy];
-    } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
-        result = self.currentListFilterProperty.possibleFilterValues;
-    }
-    
-    return  result;
-}
-
 
 #pragma mark - FormField Delegate
 - (void)saveTextInputFromTextField:(UITextField *)textField {
@@ -268,21 +250,13 @@
             filterController.view.frame = self.view.frame;
             [[self navigationController] pushViewController:filterController animated:YES];
         }
-        
         [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
-        
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
         PossibleFilterValue *possibleValue = [self.sourceItems objectAtIndex:indexPath.row];
         if (!self.currentListFilterProperty.isMultiselect) {
             [self selectTableViewCellForCurrentItem:possibleValue forMaxiumSelectionCount:1 atIndexPath:indexPath];
-            self.currentListFilterProperty.filterValue = ((PossibleFilterValue *) self.selectedItem).filterValue;
         } else {
             [self selectTableViewCellForCurrentItem:possibleValue forMaxiumSelectionCount:self.sourceItems.count atIndexPath:indexPath];
-            NSMutableArray *values = [[NSMutableArray alloc] init];
-            for (PossibleFilterValue *val in self.selectedItems) {
-                [values addObject:val.filterValue];
-            }
-            self.currentListFilterProperty.filterValues = values;
         }
     }
 }
