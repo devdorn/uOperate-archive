@@ -59,7 +59,7 @@
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Volume Status" andValue:self.volumeStatus]];
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Access" andValue:self.access]];
     
-    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+    if (self.storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Pct. Reclaimable Space" andValue:self.pctReclaimableSpace]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Scratch Volume?" andValue:self.scratchVolume]];
     }
@@ -67,7 +67,7 @@
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"In Error State?" andValue:self.errorState]];
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Number of Writable Sides" andValue:[NSNumber numberWithInt:self.numberOfWritableSides]]];
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Number of Times Mounted" andValue:[NSNumber numberWithInt:self.numberOfTimesMounted]]];
-    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+    if (self.storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Write Pass Number" andValue:[NSNumber numberWithInt:self.writePassNumber]]];
     }
     
@@ -81,8 +81,8 @@
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate]];
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy]];
     
-    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential
-        && [Common string:self.reclamationType isEqualToString:@"SNAPlock"]) {
+    if (self.storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential
+        && [Common string:self.storagePool.reclamationType isEqualToString:@"SNAPlock"]) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Begin Reclaim Period" andValue:self.beginReclaimPeriod]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"End Reclaim Period" andValue:self.endReclaimPeriod]];
     }

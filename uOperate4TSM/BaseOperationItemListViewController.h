@@ -47,6 +47,7 @@
 @property (nonatomic, getter = isLoadMore) BOOL loadMore;
 @property (nonatomic, strong) BaseOperationItem *parentOperationItem;
 @property (nonatomic, strong) RequestFilter *requestFilter;
+@property (nonatomic, strong) RequestFilter *requestFilterForReload;
 @property (nonatomic) NSUInteger maxRecordCount;
 @property (nonatomic) NSUInteger maxFilteredRecordCount;
 @property (nonatomic) NSUInteger currentPageIndex;

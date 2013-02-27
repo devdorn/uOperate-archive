@@ -259,27 +259,20 @@
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    RequestFilter *filter = [self.requestFilter copy];
-    
-    // make sure we load all data, if User hits refresh, sorts or filters  after paging
-    if (self.reloadCurrentRecordCount) {
-        filter.pageIndex = 0;
-        filter.pageSize = (self.requestFilter.pageIndex +1) * self.requestFilter.pageSize;
-    }
-    
     [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
                                           withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass]
-                                             withRequestFilter:filter
+                                             withRequestFilter:self.requestFilterForReload
                                          withRequestIdentifier:self
                                                       andBlock:^(id data, NSUInteger maxRecordCount,  NSUInteger maxFilteredRecordCount, NSError *error) {
       if (!error) {
+          // TODO: think about another possibility without copying the whole fetchOperationItemsWithBlock: function only because of this code line:
+          [self preselectItems:data withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
+          // TODO: think about another possibility without copying the whole fetchOperationItemsWithBlock: function only because of this code line:
+          
+          self.maxRecordCount = maxRecordCount;
+          self.maxFilteredRecordCount = maxFilteredRecordCount;
+
           if (block) {
-              // TODO: think about another possibility without copying the whole fetchOperationItemsWithBlock: function only because of this code line:
-              [self preselectItems:data withPreselectedLibraryVolumeNames:_preselectedLibraryVolumeNames];
-              // TODO: think about another possibility without copying the whole fetchOperationItemsWithBlock: function only because of this code line:
-              
-              self.maxRecordCount = maxRecordCount;
-              self.maxFilteredRecordCount = maxFilteredRecordCount;
               block(data);
           }
       } else {

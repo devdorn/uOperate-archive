@@ -242,23 +242,17 @@
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    RequestFilter *filter = [self.requestFilter copy];
-    
-    // make sure we load all data, if User hits refresh, sorts or filters  after paging
-    if (self.reloadCurrentRecordCount) {
-        filter.pageIndex = 0;
-        filter.pageSize = (self.requestFilter.pageIndex +1) * self.requestFilter.pageSize;
-    }
-    
     [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
                                           withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass]
-                                             withRequestFilter:filter
+                                             withRequestFilter:self.requestFilterForReload
                                          withRequestIdentifier:self
-                                                      andBlock:^(id data, NSUInteger maxRecordCount,  NSUInteger maxFilteredRecordCount, NSError *error) {
+                                                      andBlock:^(id data, NSUInteger maxRecordCount,
+                                                                 NSUInteger maxFilteredRecordCount, NSError *error)
+    {
       if (!error) {
+          self.maxRecordCount = maxRecordCount;
+          self.maxFilteredRecordCount = maxFilteredRecordCount;
           if (block) {
-              self.maxRecordCount = maxRecordCount;
-              self.maxFilteredRecordCount = maxFilteredRecordCount;
               block(data);
           }
       } else {
@@ -810,6 +804,18 @@
     _requestFilter.sortDirection = self.currentSortDirection;
     return _requestFilter;
 }
+
+- (RequestFilter *)requestFilterForReload {
+    RequestFilter *filter = [self.requestFilter copy];
+    
+    // make sure we load all data, if User hits refresh, sorts or filters  after paging
+    if (self.reloadCurrentRecordCount) {
+        filter.pageIndex = 0;
+        filter.pageSize = (self.requestFilter.pageIndex +1) * self.requestFilter.pageSize;
+    }
+    return filter;
+}
+
 
 #pragma mark - Filter
 - (NSArray *)filterItems {

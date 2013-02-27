@@ -8,6 +8,8 @@
 
 #import "StoragePoolVolumeListViewController.h"
 #import "StoragePoolVolume.h"
+#import "OperationsStore.h"
+#import "SVProgressHUD.h"
 
 @implementation StoragePoolVolumeListViewController
 
@@ -31,6 +33,35 @@
     
     BOOL result = YES;
     return result;
+}
+
+#pragma mark - Overrides
+- (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
+    [[OperationsStore sharedStore] loadStoragePoolVolumesForServer:self.currentServer
+                                                   withStoragePool:self.currentStoragePool
+                                             withRequestFilter:self.requestFilterForReload
+                                         withRequestIdentifier:self
+                                                      andBlock:^(id data, NSUInteger maxRecordCount,
+                                                                 NSUInteger maxFilteredRecordCount, NSError *error)
+     {
+      if (!error) {
+            self.maxRecordCount = maxRecordCount;
+            self.maxFilteredRecordCount = maxFilteredRecordCount;
+         if (block) {
+              block(data);
+          }
+      } else {
+          [SVProgressHUD dismiss];
+          self.maxRecordCount = 0;
+          self.maxFilteredRecordCount = 0;
+          UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+              if (block) {
+                  block(data);
+              }
+          }];
+          [alert show];
+      }
+  }];
 }
 
 #pragma mark - TableView
