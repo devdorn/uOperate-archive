@@ -38,7 +38,7 @@
                                                                 action:@selector(done:)];
     _doneButton.accessibilityLabel = @"Done editing parameter values";
     
-    _doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
+    //_doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
     
     [[self navigationItem] setRightBarButtonItem:_doneButton animated:YES];
  }

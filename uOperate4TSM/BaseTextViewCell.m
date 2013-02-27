@@ -45,8 +45,9 @@
 // http://stackoverflow.com/questions/9344159/validate-numeric-input-to-uitextfield-as-the-user-enters-input
 
 - (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text {
-    
+    // to improvise the "done button" we don't alow return key. Instead we hide the keyboard on return
     if ([text isEqualToString:@"\n"]) {
+        [textView resignFirstResponder];
         return NO;
     }
     
@@ -70,14 +71,6 @@
     }
 
     BOOL valid = numberOfMatches > 0;
-
-//    TODO: inputValidation vor TextView!
-//    if (newString.length) {
-//        [self.textView showInputValidationVisualisationWithResult:valid];
-//    } else {
-//        [self.textView hideInputValidationVisualisation];
-//    }
-    
     return valid;
 }
 
