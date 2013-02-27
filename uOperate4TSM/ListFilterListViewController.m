@@ -102,7 +102,7 @@
        && [hitView canBecomeFirstResponder]) {
         [hitView becomeFirstResponder];
     } else {
-        // last chance (mybe we hit test left / or right view of Textviews
+        // last chance (maybe we hit test left / or right view of Textviews
         if (![hitView.superview isKindOfClass:[UITextField class]]) {
             [self.view endEditing:YES];
         }
@@ -200,13 +200,13 @@
             if (!cell) {
                 cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterCellIdentifier];
             }
-            cell.detailTextLabel.text = (listFilterProperty.filterValue) ?: NOTSET_STRING;
+            PossibleFilterValue *possibleFilterVal = [listFilterProperty possibleFilterValueForCurrentValue];
+            cell.detailTextLabel.text = (possibleFilterVal.title) ?: NOTSET_STRING;
             if (listFilterProperty.filterValues && listFilterProperty.filterValues.count > 1) {
                 cell.detailTextLabel.text = @"...";
             }
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             cell.textLabel.text = listFilterProperty.title;
-            
         } else {
             UITextField *textField;
             NSInteger tag = 150471;
@@ -242,18 +242,18 @@
         if (!cell) {
             cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:filterPossibleValuesCellIdentifier];
         }
+
+        PossibleFilterValue *possibleValue = [self.sourceItems objectAtIndex:indexPath.row];
+        cell.textLabel.text = possibleValue.title;
         
-        NSString *possibleValue = [self.sourceItems objectAtIndex:indexPath.row];
-        cell.textLabel.text = possibleValue;
-        
-        if ([self.currentListFilterProperty.filterValues containsObject:possibleValue]) {
+        if ([self.currentListFilterProperty.filterValues containsObject:possibleValue.filterValue]) {
             [self selectCell:cell];
         } else {
             [cell setAccessoryType:UITableViewCellAccessoryNone];
             [self deselectCell:cell];
         }
 
-        self.selectedItems = self.currentListFilterProperty.filterValues;
+        self.selectedItems = [self.currentListFilterProperty possibleFilterValuesForCurrentValues];
     }
     
     return cell;
@@ -272,13 +272,17 @@
         [tableView deselectRowAtIndexPath:indexPath animated:NO]; 
         
     } else if (self.listFilterPresentationMode == ListFilterPresentationModeFilterPossibleValues) {
-        NSString *selectedValue = [self.sourceItems objectAtIndex:indexPath.row];
+        PossibleFilterValue *possibleValue = [self.sourceItems objectAtIndex:indexPath.row];
         if (!self.currentListFilterProperty.isMultiselect) {
-            [self selectTableViewCellForCurrentItem:selectedValue forMaxiumSelectionCount:1 atIndexPath:indexPath];
-            self.currentListFilterProperty.filterValue = self.selectedItem;
+            [self selectTableViewCellForCurrentItem:possibleValue forMaxiumSelectionCount:1 atIndexPath:indexPath];
+            self.currentListFilterProperty.filterValue = ((PossibleFilterValue *) self.selectedItem).filterValue;
         } else {
-            [self selectTableViewCellForCurrentItem:selectedValue forMaxiumSelectionCount:self.sourceItems.count atIndexPath:indexPath];
-            self.currentListFilterProperty.filterValues = self.selectedItems;
+            [self selectTableViewCellForCurrentItem:possibleValue forMaxiumSelectionCount:self.sourceItems.count atIndexPath:indexPath];
+            NSMutableArray *values = [[NSMutableArray alloc] init];
+            for (PossibleFilterValue *val in self.selectedItems) {
+                [values addObject:val.filterValue];
+            }
+            self.currentListFilterProperty.filterValues = values;
         }
     }
 }

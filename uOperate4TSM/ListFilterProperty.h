@@ -8,6 +8,8 @@
 
 #import <Foundation/Foundation.h>
 
+@class PossibleFilterValue;
+
 @interface ListFilterProperty : NSObject <NSCopying, NSCoding> 
 
 @property (nonatomic, copy) NSString *name;
@@ -19,8 +21,22 @@
 @property (nonatomic, getter = isMultiselect) BOOL multiselect;
 
 + (NSDictionary *)dictionaryForListFilterPropertiesWithValues:(NSArray *)listFilterProperties;
++ (PossibleFilterValue *)findPossibleFilterValueWithValue:(NSString *)value inArray:(NSMutableArray *)values;
 
 - (id)initWithName:(NSString *)name filterValue:(NSString *)filterValue;
 - (id)initWithName:(NSString *)name filterValue:(NSString *)filterValue andPossibleFilterValues:(NSMutableArray *)possibleFilterValues;
+- (PossibleFilterValue *)findPossibleFilterValueWithValue:(NSString *)value;
+- (NSMutableArray *)possibleFilterValuesForCurrentValues;
+- (PossibleFilterValue *)possibleFilterValueForCurrentValue;
+
+@end
+
+@interface PossibleFilterValue : NSObject
+
+@property (nonatomic, copy) NSString *title;
+@property (nonatomic, copy) NSString *filterValue;
+
+- (id)initWithTitle:(NSString *)title filterValue:(NSString *)filterValue;
+- (id)initWithFilterValue:(NSString *)filterValue;
 
 @end

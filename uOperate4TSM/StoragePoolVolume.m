@@ -99,13 +99,32 @@
 + (NSArray *)entityFilterProperties {
     NSMutableArray *filterProperties = [[NSMutableArray alloc] init];
     
-    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"volumeStatus" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"ONLINE",@"OFFLINE", @"EMPTY", @"PENDING", @"FILING", @"FULL", nil]];
+    ListFilterProperty *statusFilter = [[ListFilterProperty alloc]
+                                        initWithName:@"volumeStatus"
+                                        filterValue:nil
+                                        andPossibleFilterValues:[[NSMutableArray alloc]
+                                                                 initWithObjects:
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"ONline" filterValue:@"ONLINE"],
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"OFfline" filterValue:@"OFFLINE"],
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"EMPty" filterValue:@"EMPTY"],
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"PENding" filterValue:@"PENDING"],
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"FILling" filterValue:@"FILING"],
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"FULl" filterValue:@"FULL"], nil]];
     statusFilter.title = @"Status";
     statusFilter.multiselect = YES;
     
     [filterProperties addObject:statusFilter];
     
-    ListFilterProperty *accessFilter = [[ListFilterProperty alloc] initWithName:@"access" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"READWRITE",@"READONLY", @"UNAVAILABLE", @"OFFSITE", @"DESTROYED", nil]];
+    ListFilterProperty *accessFilter = [[ListFilterProperty alloc]
+                                        initWithName:@"access"
+                                        filterValue:nil
+                                        andPossibleFilterValues:[[NSMutableArray alloc]
+                                                                 initWithObjects:
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"READWrite" filterValue:@"READWRITE"],
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"READOnly" filterValue:@"READONLY"],
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"UNAvailable" filterValue:@"UNAVAILABLE"],
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"OFfsite" filterValue:@"OFFSITE"],
+                                                                 [[PossibleFilterValue alloc] initWithTitle:@"DEStroyed" filterValue:@"DESTROYED"], nil]];
     accessFilter.title = @"Access";
     accessFilter.multiselect = YES;
     
