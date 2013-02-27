@@ -82,7 +82,7 @@
     [[self tableView] reloadData];
     
     self.sectionInfoTitleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.sectionInfoTitleLabel.text"];
-    self.sectionInfoContent = self.operationItemAction.executionCommand;
+    self.sectionInfoContent = [self.operationItemAction.executionCommands componentsJoinedByString:@"\n"];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -183,16 +183,16 @@
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *sectionTitle = [[[[self operationItemAction] visibleParameterGroups] objectAtIndex:section] title];
     if (section == 0) {
-        NSMutableArray *multibleTitels = [[NSMutableArray alloc] init];
-        for (BaseOperationItem *opItem in self.operationItemAction.operationItems) {
-            [multibleTitels addObject:opItem.title];
-        }
+        NSString *operationItemTitle = (self.operationItemAction.operationItems.count > 1)
+        ? [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.MultipleSelectionTitle"]
+        : [[self.operationItemAction.operationItems objectAtIndex:0] title];
         
         sectionTitle =  [NSString stringWithFormat:@"%@%@",
-                [multibleTitels componentsJoinedByString:@", "], 
-                (sectionTitle.length > 0)
-                ? [NSString stringWithFormat:@"\n%@", sectionTitle]  
-                : @""];
+                         operationItemTitle,
+                         (sectionTitle.length > 0)
+                         ? [NSString stringWithFormat:@"\n%@", sectionTitle]
+                                                  : @""];
+        
     }
    return sectionTitle;
 }

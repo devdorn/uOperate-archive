@@ -1847,7 +1847,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     // Random dummy STGPoolVolumes for Test_P_S_NATive
     //
     for (int i = 0; i < 30; i++) {
-        StoragePoolVolume *Test_Vol_P_S_NATive = [self storagePoolVolumeWithName:@"Test_Vol:SNAP_STG:P_S_NATive" storagePool:Test_P_S_NATive];
+        StoragePoolVolume *Test_Vol_P_S_NATive = [self storagePoolVolumeWithName:[NSString stringWithFormat:@"Test_Vol%d:SNAP_STG:P_S_NATive", i] storagePool:Test_P_S_NATive];
         [self fillStoragePoolVolume:Test_Vol_P_S_NATive withDummyDataCounter:i];
         
         Test_Vol_P_S_NATive.server = server;
