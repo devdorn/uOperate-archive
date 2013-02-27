@@ -202,6 +202,14 @@
     return [operationItemActions filteredArrayUsingPredicate:predicate];
 }
 
++ (void)hideOperationItemActions:(NSArray *)operationItemActions exceptName:(NSString *)name {
+    for (OperationItemAction *action in operationItemActions) {
+        if (![action.name isEqualToString:name]) {
+            action.hidden = YES;
+        }
+    }
+}
+
 - (NSArray *)operationItemActionsForOperationItemType:(OperationItemType)type {
     NSMutableArray *actions = [[NSMutableArray alloc] init];
     
@@ -221,6 +229,10 @@
 
         if ([actionDict objectForKey:@"Hidden"]) {
             action.hidden = [[actionDict objectForKey:@"Hidden"] boolValue];                
+        }
+
+        if ([actionDict objectForKey:@"NeedOperationItem"]) {
+            action.needOperationItem = [[actionDict objectForKey:@"NeedOperationItem"] boolValue];
         }
 
         if ([actionDict objectForKey:@"UpdateAction"]) {

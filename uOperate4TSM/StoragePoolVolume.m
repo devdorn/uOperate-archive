@@ -170,6 +170,61 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
+    // check item dependent actions
+    OperationItemAction *defineVolumeLibraryAction = [OperationItemActionsReader operationItemActionForName:@"DEFine Volume"
+                                                                                                    inArray:result];
+    
+    OperationItemActionParameter *volumeNameParameter = [defineVolumeLibraryAction operationItemActionParameterForName:@"volume_name"];
+
+    if (operationItems.count == 0) {
+        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineVolumeLibraryAction.name];
+        
+        // dummy!!!
+        volumeNameParameter.validationExpressions = nil;
+        
+    } else {
+    
+        // all volumes have the same pool, we need it
+        StoragePool *storagePool =  ((StoragePoolVolume *)[operationItems objectAtIndex:0]).storagePool;
+        
+       
+        
+        
+        // Dynamic validationExpression!!
+        /*
+         <array>
+         <!-- DISK, FILE-->
+         <string><![CDATA[^(/)?([^/\0]+(/)?)+$]]></string>
+         <!-- CARTRIDGE -->
+         <string><![CDATA[[A-Z][A-Z0-9]{0,5}]]></string>
+         <!-- OPTICAL, WORM -->
+         <string><![CDATA[[A-Z][A-Z0-9]{0,31}]]></string>
+         <!-- REMOVABLEFILE -->
+         <string><![CDATA[[A-Z][A-Z0-9]{0,5}]]></string>
+         <!-- TAPE -->
+         <string><![CDATA[[A-Z][A-Z0-9]{0,31}]]></string>
+         </array>
+         */
+
+        // all volumes have the same deviceclass as the pool, so we check the pool deviceclass
+        if (volumeNameParameter.validationExpressions.count == 5) {
+            if ([Common string:storagePool.deviceClassName isEqualToString:@"DISK"]
+                || [Common string:storagePool.deviceClassName isEqualToString:@"FILE"]) {
+                volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:0]];
+            } else if ([Common string:storagePool.deviceClassName isEqualToString:@"CARTRIDGE"]) {
+                volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:1]];
+            } else if ([Common string:storagePool.deviceClassName isEqualToString:@"OPTICAL"]
+                       || [Common string:storagePool.deviceClassName isEqualToString:@"WORM"]) {
+                volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:2]];
+            } else if ([Common string:storagePool.deviceClassName isEqualToString:@"REMOVABLEFILE"]) {
+                volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:3]];
+            } else {
+                volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:4]];
+            }
+        }
+
+    }
+
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
     

@@ -24,6 +24,7 @@
 + (NSArray *)hideOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
 
 + (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
++ (void)hideOperationItemActions:(NSArray *)operationItemActions exceptName:(NSString *)name;
 + (void)hideOperationItemActionParametersFromOperationItemAction:(OperationItemAction *)action except:(NSArray *)visibleParameter;
 + (void)hideOperationItemActionsParameterValues:(NSArray *)values
                fromOperationItemActionParameter:(OperationItemActionParameter *)parameter;

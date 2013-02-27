@@ -7,7 +7,6 @@
 //
 
 #import "OperationItemActionParametersViewController.h"
-#import "BaseOperationItem.h"
 #import "OperationItemAction.h"
 #import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
@@ -158,6 +157,12 @@
     }
 }
 
+- (BOOL)evaluateOperationItemActionParameterWithChangedParameter:(OperationItemActionParameter *)parameter {
+    return [self.delegate operationItemActionParametersViewController:self
+           evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]
+                                                 withChangedParameter:parameter];
+}
+
 #pragma mark -
 
 + (UITableViewCell*)tableView:(UITableView *)tableView dequeueReusableCellWithIdentifier:(NSString*)identifier {
@@ -189,9 +194,14 @@
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *sectionTitle = [[[[self operationItemAction] visibleParameterGroups] objectAtIndex:section] title];
     if (section == 0) {
-        NSString *operationItemTitle = (self.operationItemAction.operationItems.count > 1)
-        ? [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.MultipleSelectionTitle"]
-        : [[self.operationItemAction.operationItems objectAtIndex:0] title];
+        NSString *operationItemTitle;
+        if (self.operationItemAction.operationItems.count) {
+            operationItemTitle = (self.operationItemAction.operationItems.count > 1)
+            ? [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.MultipleSelectionTitle"]
+            : [[self.operationItemAction.operationItems objectAtIndex:0] title];
+        } else {
+            operationItemTitle = @"";
+        }
         
         sectionTitle =  [NSString stringWithFormat:@"%@%@",
                          operationItemTitle,

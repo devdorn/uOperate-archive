@@ -101,31 +101,49 @@
         return result;
     }
 
-    for (BaseOperationItem *operationItem in self.operationItems) {
-        NSString *parameterValuesString;
-        if (parameterCommandsArray.count == 0) {
-            // ask operationItem for Command additions
-            parameterValuesString = [operationItem additionalParameterValuesForAction:self];
-            if (!parameterValuesString) {
-                parameterValuesString = @"";
-            }
-        } else {
-            parameterValuesString = [parameterCommandsArray componentsJoinedByString:@" "];
+    if (self.operationItems.count) {
+        for (BaseOperationItem *operationItem in self.operationItems) {
+            [result addObject:[self comandForOperationItem:operationItem andParameterCommandsArray:parameterCommandsArray]];
         }
-
-        // ask operationItem for Command context
-        NSString *contextString = [operationItem contextStringForAction:self];
-        if (!contextString) {
-            contextString = @"";
-        }
-        
-        NSString *command = [NSString stringWithFormat:@"%@ %@ %@", self.name, contextString, parameterValuesString];
-        [result addObject:[command stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]]];
+    } else {
+        [result addObject:[self comandForOperationItem:nil andParameterCommandsArray:parameterCommandsArray]];
     }
 
     return result;
 }
 
+
+- (NSString *)comandForOperationItem:(BaseOperationItem *)operationItem
+           andParameterCommandsArray:(NSMutableArray *)parameterCommandsArray {
+
+    NSString *parameterValuesString;
+    if (parameterCommandsArray.count == 0) {
+        // ask operationItem for Command additions
+        if (operationItem) {
+            parameterValuesString = [operationItem additionalParameterValuesForAction:self];
+        }
+    } else {
+        parameterValuesString = [parameterCommandsArray componentsJoinedByString:@" "];
+    }
+    
+    if (!parameterValuesString) {
+        parameterValuesString = @"";
+    }
+    
+    // ask operationItem for Command context
+    NSString *contextString;
+    if (operationItem) {
+        contextString = [operationItem contextStringForAction:self];
+    }
+    
+    if (!contextString) {
+        contextString = @"";
+    }
+    
+    NSString *command = [NSString stringWithFormat:@"%@ %@ %@", self.name, contextString, parameterValuesString];
+
+    return [command stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+}
 
 - (BOOL)isValidForExecution {
     BOOL isValid = YES;

@@ -307,9 +307,12 @@
                 [[self sortView] triggerSortWithCurrentValues];
             }
             
-            if (self.selectedItems.count == 0) {
-                [self enableActionButton:NO];
-            }
+            self.currentActions = [self operationItemActionsForSelectedOperationItems];
+            [self enableActionButton:([self.currentActions count] > 0)];
+            
+//            if (self.selectedItems.count == 0) {
+//                [self enableActionButton:NO];
+//            }
         }
         
         [self updateLastRefreshDateViewWithCurrentDate];
@@ -1061,14 +1064,16 @@
     // This means, that the current parameter value maybe only temporary, so always check
     // hasValidParameterValue if you want to work with parameter values!
 
-    // base required filed validation
-    if (parameter.isRequired) {
-        if (!parameter.parameterValue.operationItemActionParameterValue) {
-            parameter.validParameterValue = NO;
-        }
-    }
+    // base required field validation
+//    if (parameter.isRequired) {
+//        if (!parameter.parameterValue.operationItemActionParameterValue) {
+//            parameter.validParameterValue = NO;
+//        }
+//    } else {
+//        parameter.validParameterValue = YES;
+//    }
     
-    return parameter.validParameterValue;
+    return YES;
 }
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
