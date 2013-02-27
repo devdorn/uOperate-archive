@@ -16,6 +16,14 @@
 				<array>
                     <dict>
                         <key>Name</key>
+                        <string>volume_name</string>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>NamelesParameter</key>
+                        <true />
+                    </dict>
+                    <dict>
+                        <key>Name</key>
                         <string>Dummy</string>
                         <key>PossibleValues</key>
                         <array>

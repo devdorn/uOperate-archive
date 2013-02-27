@@ -8,8 +8,6 @@
 
 #import "StoragePoolVolumeListViewController.h"
 #import "StoragePoolVolume.h"
-#import "OperationsStore.h"
-#import "SVProgressHUD.h"
 
 @implementation StoragePoolVolumeListViewController
 
@@ -31,7 +29,7 @@
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
     
-    BOOL result = YES;
+    BOOL result = [super operationItemActionParametersViewController:actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction withChangedParameter:parameter];
     return result;
 }
 

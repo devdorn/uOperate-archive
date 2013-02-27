@@ -18,6 +18,15 @@
 #import "RequestFilter.h"
 #import "SettingsManager.h"
 #import "ListFilterProperty.h"
+#import "OperationsStore.h"
+#import "SVProgressHUD.h"
+#import "OperationItemAction.h"
+#import "OperationItemActionParameterGroup.h"
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameterComplexValue.h"
+#import "User.h"
+#import "Session.h"
 
 #define ActionsDialogTagNumber 1000
 

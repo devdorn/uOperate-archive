@@ -73,6 +73,7 @@
         [copy setUpdateActionParameterValue:self.updateActionParameterValue];
         [copy setUpdatePropertyName:self.updatePropertyName];
         [copy setMaxDynamicListValueSelection:self.maxDynamicListValueSelection];
+        [copy setNamelesParameter:self.namelesParameter];
         
         // we can't make a deep copy because we have an infinite loop
         // pointer must be set from the parent (OperationItemActionParameterGroup in this case)
@@ -109,7 +110,7 @@
     [encoder encodeBool:self.updateActionParameterValue forKey:@"updateActionParameterValue"];
     [encoder encodeObject:self.updatePropertyName forKey:@"updatePropertyName"];
     [encoder encodeInt:self.maxDynamicListValueSelection forKey:@"maxDynamicListValueSelection"];
-    
+    [encoder encodeBool:self.namelesParameter forKey:@"namelesParameter"];
 }
 
 - (id)initWithCoder:(NSCoder *)decoder {
@@ -133,6 +134,7 @@
         self.updateActionParameterValue = [decoder decodeBoolForKey:@"updateActionParameterValue"];
         self.updatePropertyName = [decoder decodeObjectForKey:@"updatePropertyName"];
         self.maxDynamicListValueSelection = [decoder decodeIntForKey:@"maxDynamicListValueSelection"];
+        self.namelesParameter = [decoder decodeBoolForKey:@"namelesParameter"];
     }
     return self;
 }
@@ -512,8 +514,12 @@
                 }
 
                 if (content) {
-                    result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
-                } 
+                    if (parameter.isNamelesParameter) {
+                        result = content;
+                    } else {
+                        result = [NSString stringWithFormat:@"%@=%@", parameter.name, content];
+                    }
+                }
             }
         }
 
@@ -582,7 +588,11 @@
         
         if ([parameterValues count] > 0) {
             NSString *values = [parameterValues componentsJoinedByString:@","];
-            result = [NSString stringWithFormat:@"%@=%@", self.name, [Common stringWithSpacesQuoted:values]];
+            if (parameter.isNamelesParameter) {
+                result = [Common stringWithSpacesQuoted:values];
+            } else {
+                result = [NSString stringWithFormat:@"%@=%@", self.name, [Common stringWithSpacesQuoted:values]];
+            }
         } else {
             // we have a "delete update"
             if (hasChangedValue) {

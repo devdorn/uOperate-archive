@@ -8,11 +8,6 @@
 
 #import "PathListViewController.h"
 #import "Path.h"
-#import "OperationItemAction.h"
-#import "OperationItemActionParameter.h"
-#import "OperationItemActionParameterValue.h"
-#import "OperationItemActionParameterComplexValue.h"
-#import "OperationsStore.h"
 
 @implementation PathListViewController
 

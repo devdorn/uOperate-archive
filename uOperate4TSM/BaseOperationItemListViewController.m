@@ -12,10 +12,6 @@
 #import "OperationItemDetailViewController.h"
 #import "ServerActivitiesQuickInfoViewController.h"
 #import "OperationItemAction.h"
-#import "OperationsStore.h"
-#import "SVProgressHUD.h"
-#import "User.h"
-#import "Session.h"
 #import "CustomActionPopUpController.h"
 #import "SettingsStoreUserDefaults.h"
 #import "BaseCell.h"
@@ -1064,8 +1060,15 @@
     // and therefore the parameter has NO Value. But this happens after evaluating in this method.
     // This means, that the current parameter value maybe only temporary, so always check
     // hasValidParameterValue if you want to work with parameter values!
+
+    // base required filed validation
+    if (parameter.isRequired) {
+        if (!parameter.parameterValue.operationItemActionParameterValue) {
+            parameter.validParameterValue = NO;
+        }
+    }
     
-    return YES;
+    return parameter.validParameterValue;
 }
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {

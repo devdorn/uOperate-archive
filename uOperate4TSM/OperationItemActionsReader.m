@@ -323,7 +323,7 @@
     if ([actionParamDict objectForKey:@"Required"]) {
         parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue]; 
     }
-    
+
     if ([actionParamDict objectForKey:@"Hidden"]) {
         parameter.hidden = [[actionParamDict objectForKey:@"Hidden"] boolValue];    
     }
@@ -358,6 +358,13 @@
         parameter.maxDynamicListValueSelection = -1;
     }
     
+    if ([actionParamDict objectForKey:@"NamelesParameter"]) {
+        parameter.namelesParameter = [[actionParamDict objectForKey:@"NamelesParameter"] boolValue];
+    }
+    
+    if (parameter.isNamelesParameter) {
+        parameter.required = YES;
+    }
     
     return parameter;
 }

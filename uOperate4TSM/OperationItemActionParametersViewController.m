@@ -9,6 +9,7 @@
 #import "OperationItemActionParametersViewController.h"
 #import "BaseOperationItem.h"
 #import "OperationItemAction.h"
+#import "OperationItemActionParameterGroup.h"
 #import "OperationItemActionParameter.h"
 #import "OperationItemActionParameterValue.h"
 #import "BaseOperationItemActionParameterValuesViewController.h"
@@ -73,7 +74,12 @@
 
     // let the responsable Controller (hopefully the guy we got the OperationItemAction in the first place) handle
     // connected parameter checks and let him disable parameters if necessary
-    [self validateParametersWithChangedParameter:nil];
+    for (OperationItemActionParameterGroup *g in self.operationItemAction.parameterGroups) {
+        for (OperationItemActionParameter *p in g.visibleParameters) {
+            [self validateParametersWithChangedParameter:p];
+        }
+    }
+    
     [_executeButton setEnabled:self.operationItemAction.isValidForExecution];
     
     // deletes nil values and set invalid values to nil
