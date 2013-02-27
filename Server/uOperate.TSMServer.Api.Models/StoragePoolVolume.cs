@@ -89,11 +89,13 @@ VOLUMES	VOL_ENCR_KEYMGR		VARCHAR	30	0	TRUE	Drive Encryption Key Manager
         public DateTime LastUpdate { get; set; }
 
         // information comes from the deviceclass table. We have to query for DeviceClassName.... 
-        [TsmFieldContext("(select ACCESS_STRATEGY from devclasses where DEVCLASS_NAME=volumes.DEVCLASS) as ACCESS_STRATEGY")]
+        //[TsmFieldContext("(select ACCESS_STRATEGY from devclasses where DEVCLASS_NAME=volumes.DEVCLASS) as ACCESS_STRATEGY")]
+        // Value should be filled by current selected StoragePool to save database requests!
         public DeviceClassAccessStrategie DeviceClassAccessStrategie { get; set; }
 
         // information comes from the stgpools table. We have to query for DeviceClassName.... 
-        [TsmFieldContext("(select RECLAMATIONTYPE from stgpools where STGPOOL_NAME=volumes.STGPOOL_NAME) as RECLAMATIONTYPE")]
+        //[TsmFieldContext("(select RECLAMATIONTYPE from stgpools where STGPOOL_NAME=volumes.STGPOOL_NAME) as RECLAMATIONTYPE")]
+        // Value should be filled by current selected StoragePool to save database requests!
         public string ReclamationType { get; set; }
 
         public StoragePoolVolume() {
