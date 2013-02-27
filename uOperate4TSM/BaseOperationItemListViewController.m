@@ -872,8 +872,8 @@
         
         if (foundIdx != NSNotFound) {
             ListFilterProperty *filterProperty = [self.filterItems objectAtIndex:foundIdx];
-            if (!filterProperty.filterValue) {
-                filterProperty.filterValue = savedFilterProperty.filterValue;
+            if (!filterProperty.filterValues.count) {
+                filterProperty.filterValues = savedFilterProperty.filterValues;
             }
         }
     }
