@@ -21,4 +21,7 @@
 @property (nonatomic, copy) NSString *online;
 @property (nonatomic, copy) NSString *userName;
 
+// TBD: Herbert!
+@property (nonatomic, copy) NSString *password;
+
 @end

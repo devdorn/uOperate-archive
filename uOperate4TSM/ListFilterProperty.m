@@ -56,7 +56,58 @@
     return result;
 }
 
-#pragma mark NSCopying 
++ (PossibleFilterValue *)findPossibleFilterValueWithValue:(NSString *)value inArray:(NSMutableArray *)values {
+    // find possibleFilterValue with current val
+    NSUInteger foundIdx = [values indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+        if ([((PossibleFilterValue *)obj).filterValue isEqualToString:value]) {
+            *stop = YES;
+            return YES;
+        }
+        return NO;
+    }];
+    
+    if (foundIdx != NSNotFound) {
+        return [values objectAtIndex:foundIdx];
+    }
+    return nil;
+}
+
++ (NSMutableArray *)valuesForPossibleFilterValues:(NSMutableArray *)possibleFilterValues {
+    NSMutableArray *values = [[NSMutableArray alloc] init];
+    for (PossibleFilterValue *val in possibleFilterValues) {
+        [values addObject:val.filterValue];
+    }
+    return values;
+}
+
+- (NSMutableArray *)valuesForCurrentPossibleFilterValues {
+    NSMutableArray *values = [[NSMutableArray alloc] init];
+    for (PossibleFilterValue *val in self.possibleFilterValues) {
+        [values addObject:val.filterValue];
+    }
+    return values;
+}
+
+- (PossibleFilterValue *)findPossibleFilterValueWithValue:(NSString *)value {
+    return [ListFilterProperty findPossibleFilterValueWithValue:value inArray:self.possibleFilterValues];
+}
+
+- (PossibleFilterValue *)possibleFilterValueForCurrentValue {
+    return [self findPossibleFilterValueWithValue:self.filterValue];
+}
+
+- (NSMutableArray *)possibleFilterValuesForCurrentValues {
+    NSMutableArray *values = [[NSMutableArray alloc] init];
+    for (NSString *val in self.filterValues) {
+        PossibleFilterValue *possibleFilterValue = [self findPossibleFilterValueWithValue:val];
+        if (possibleFilterValue) {
+            [values addObject:possibleFilterValue];
+        }
+    }
+    return values;
+}
+
+#pragma mark NSCopying
 
 - (id)copyWithZone:(NSZone *)zone {
     id copy = [[[self class] alloc] init];
@@ -103,6 +154,53 @@
     
     ListFilterProperty *prop = object;
     BOOL result = [self.name isEqualToString:prop.name];
+    
+    return result;
+}
+
+@end
+
+
+#pragma mark - PossibleFilterValue
+
+@implementation PossibleFilterValue
+
+- (id)initWithTitle:(NSString *)title filterValue:(NSString *)filterValue {
+    self = [super init];
+    if (self) {
+        self.title = title;
+        self.filterValue = filterValue;
+    }
+    return self;
+}
+
+- (id)initWithFilterValue:(NSString *)filterValue {
+    return [self initWithTitle:filterValue filterValue:filterValue];
+}
+
+
+#pragma mark NSCopying
+
+- (id)copyWithZone:(NSZone *)zone {
+    id copy = [[[self class] alloc] init];
+    
+    if (copy) {
+        [copy setTitle:self.title];
+        [copy setFilterValue:self.filterValue];
+    }
+    return copy;
+}
+
+
+#pragma mark -
+
+- (BOOL)isEqual:(id)object {
+    if (![object isKindOfClass:[PossibleFilterValue class]]) {
+        return NO;
+    }
+    
+    PossibleFilterValue *obj = object;
+    BOOL result = [self.title isEqualToString:obj.title];
     
     return result;
 }

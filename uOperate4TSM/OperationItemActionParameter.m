@@ -312,12 +312,21 @@
     NSString *currentValue;
     
     if (self.updatePropertyName) {
-        id propVal = [currentOperationItem valueForKey:self.updatePropertyName];
-        if ([propVal isEqual:[NSNumber numberWithInt:NSNotFound]]
-            || [propVal isEqual:NSDecimalNumber.maximumDecimalNumber]) {
-            currentValue = nil;
-        } else {
-            currentValue = [Common convertToString:[currentOperationItem valueForKey:self.updatePropertyName]];
+        @try {
+            id propVal = [currentOperationItem valueForKey:self.updatePropertyName];
+            if ([propVal isEqual:[NSNumber numberWithInt:NSNotFound]]
+                || [propVal isEqual:NSDecimalNumber.maximumDecimalNumber]) {
+                currentValue = nil;
+            } else {
+                currentValue = [Common convertToString:[currentOperationItem valueForKey:self.updatePropertyName]];
+            }
+        } @catch (NSException *ex) {
+            // - @"NSUnknownUserInfoKey": the key that was used in the failed KVC message.
+            if ([[ex name] isEqualToString:NSUndefinedKeyException]) {
+                XLog(@"We misspelled property '%@'. Reason:%@", [ex.userInfo objectForKey:@"NSUnknownUserInfoKey"], ex.reason);
+            } else {
+                @throw;
+            }
         }
     }
 
@@ -412,13 +421,22 @@
 - (NSString *)currentUpdateValue {
     if (!_currentUpdateValue) {
         if (self.updatePropertyName) {
-            _currentUpdateValue = [Common convertToString:[[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName]];
-            if ([self isBooleanListParameter]) {
-                _currentUpdateValue = [self convertStringValueToListEntry:[Common convertToString:_currentUpdateValue]];
-            }
-            if ([_currentUpdateValue isEqualToString:[[NSNumber numberWithInt:NSNotFound] stringValue]]
-                || [_currentUpdateValue isEqualToString:[NSDecimalNumber.maximumDecimalNumber stringValue]]) {
-                _currentUpdateValue = nil;
+            @try {
+                _currentUpdateValue = [Common convertToString:[[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName]];
+                if ([self isBooleanListParameter]) {
+                    _currentUpdateValue = [self convertStringValueToListEntry:[Common convertToString:_currentUpdateValue]];
+                }
+                if ([_currentUpdateValue isEqualToString:[[NSNumber numberWithInt:NSNotFound] stringValue]]
+                    || [_currentUpdateValue isEqualToString:[NSDecimalNumber.maximumDecimalNumber stringValue]]) {
+                    _currentUpdateValue = nil;
+                }
+            } @catch (NSException *ex) {
+                // - @"NSUnknownUserInfoKey": the key that was used in the failed KVC message.
+                if ([[ex name] isEqualToString:NSUndefinedKeyException]) {
+                    XLog(@"We misspelled property '%@'. Reason:%@", [ex.userInfo objectForKey:@"NSUnknownUserInfoKey"], ex.reason);
+                } else {
+                    @throw;
+                }
             }
         }
     }

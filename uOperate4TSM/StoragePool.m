@@ -166,8 +166,13 @@
 + (NSArray *)entityFilterProperties {
     NSMutableArray *filterProperties = [[NSMutableArray alloc] init];
     
-    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"storagePoolType" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"PRIMARY",@"COPY", @"ACTIVEDATA", nil]];
+    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"storagePoolType"
+                                                                    filterValue:nil
+                                                        andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:                                                                                                             [[PossibleFilterValue alloc] initWithTitle:@"PRimary" filterValue:@"PRIMARY"],
+                                                            [[PossibleFilterValue alloc] initWithTitle:@"COpy" filterValue:@"COPY"],
+                                                            [[PossibleFilterValue alloc] initWithTitle:@"ACTIVEdata" filterValue:@"ACTIVEDATA"], nil]];
     statusFilter.title = @"Pool type";
+    statusFilter.multiselect = YES;
     
     [filterProperties addObject:statusFilter];
     

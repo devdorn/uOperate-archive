@@ -258,7 +258,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            block(nil, nil);
+            actionCommand.resultString = @"nice!";
+            block(actionCommand, nil);
         }];
         return;
     }
@@ -1846,16 +1847,15 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     // Random dummy STGPoolVolumes for Test_P_S_NATive
     //
     for (int i = 0; i < 30; i++) {
-        StoragePoolVolume *Test_Vol_P_S_NATive = [self storagePoolVolumeWithName:@"Test_Vol:SNAP_STG:P_S_NATive" storagePool:Test_P_S_NATive];
+        StoragePoolVolume *Test_Vol_P_S_NATive = [self storagePoolVolumeWithName:[NSString stringWithFormat:@"Test_Vol%d:SNAP_STG:P_S_NATive", i] storagePool:Test_P_S_NATive];
         [self fillStoragePoolVolume:Test_Vol_P_S_NATive withDummyDataCounter:i];
         
         Test_Vol_P_S_NATive.server = server;
         Test_Vol_P_S_NATive.name = Test_Vol_P_S_NATive.title;
-        Test_Vol_P_S_NATive.itemKeys = @{ @"Name" : Test_Vol_P_S_NATive.volumeName };
+        Test_Vol_P_S_NATive.itemKeys = @{ @"Name" : [self stringWithString:Test_Vol_P_S_NATive.volumeName andCounter:20 *i] };
         
         [result addObject:Test_Vol_P_S_NATive];
     }
-    
 
     return result;
 }

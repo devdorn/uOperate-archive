@@ -26,4 +26,7 @@
 @property (nonatomic, copy) NSString *sourceName;
 @property (nonatomic, copy) NSString *sourceType;
 
+// TBD: Herbert!
+@property (nonatomic, copy) NSString *autoDetect;
+
 @end

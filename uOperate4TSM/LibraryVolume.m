@@ -53,7 +53,8 @@
     [filterProperties addObject:volumeFilter];
     
     // Status
-    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:@"private",@"scratch", nil]];
+    ListFilterProperty *statusFilter = [[ListFilterProperty alloc] initWithName:@"status" filterValue:nil andPossibleFilterValues:[[NSMutableArray alloc] initWithObjects:[[PossibleFilterValue alloc] initWithFilterValue:@"private"],[[PossibleFilterValue alloc] initWithFilterValue:@"scratch"], nil]];
+    
     statusFilter.title = @"Status";
     
     [filterProperties addObject:statusFilter];

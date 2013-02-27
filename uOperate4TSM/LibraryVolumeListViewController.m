@@ -168,7 +168,7 @@
             
             NSMutableArray *serverNames = [[NSMutableArray alloc] init];
             for (TsmServer *server in data) {
-                [serverNames addObject:server.serverName];
+                [serverNames addObject:[[PossibleFilterValue alloc] initWithFilterValue:server.serverName]];
             }
             
             // Server
