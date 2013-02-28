@@ -374,10 +374,6 @@
         parameter.namelesParameter = [[actionParamDict objectForKey:@"NamelesParameter"] boolValue];
     }
     
-    if (parameter.isNamelesParameter) {
-        parameter.required = YES;
-    }
-    
     return parameter;
 }
 

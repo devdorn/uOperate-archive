@@ -23,6 +23,8 @@
                         <string>StringParameter</string>
                         <key>NamelesParameter</key>
                         <true />
+                        <key>Required</key>
+                        <true />
                         <key>ValidationExpressions</key>
                         <array>
                             <!-- DISK, FILE-->
@@ -113,23 +115,50 @@
 		<string>update volume</string>
 		<key>ParameterGroups</key>
 		<array>
-			<dict>
+            <dict>
 				<key>Parameters</key>
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>Dummy</string>
+                        <string>ACCess</string>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
                                 <key>Value</key>
-                                <string>Yes</string>
+                                <string>READWrite</string>
                             </dict>
                             <dict>
                                 <key>Value</key>
-                                <string>No</string>
+                                <string>READOnly</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>UNAVailable</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>DEStroyed</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>OFfsite</string>
                             </dict>
                         </array>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>Location</string>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Information</key>
+                        <string>max. 255</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[AZa-z0-9_-]{1,255}$]]></string>
                     </dict>
 				</array>
 			</dict>
@@ -149,7 +178,22 @@
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>Dummy</string>
+                        <string>Fix</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>SKIPPartial</string>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
@@ -163,6 +207,26 @@
                         </array>
                     </dict>
 				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>Quiet</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                        </array>
+                    </dict>
+                </array>
 			</dict>
 		</array>
 	</dict>
@@ -180,7 +244,7 @@
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>Dummy</string>
+                        <string>DISCARDdata</string>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
@@ -210,8 +274,83 @@
 				<key>Parameters</key>
 				<array>
                     <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
                         <key>Name</key>
-                        <string>Dummy</string>
+                        <string>COPYstgpool</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>ACTIVEDATAOnly</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>Name</key>
+                        <string>ACTIVEDATAPool</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>Name</key>
+                        <string>NEWstgpool</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Name</key>
+                        <string>MAXPRocess</string>
+                        <key>Information</key>
+                        <string>1-999</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[1-9][0-9]{0,2}$]]></string>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>Preview</string>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
@@ -237,12 +376,47 @@
 		<string>move data</string>
 		<key>ParameterGroups</key>
 		<array>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>Name</key>
+                        <string>STGpool</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
 			<dict>
 				<key>Parameters</key>
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>Dummy</string>
+                        <string>SHREDONshred</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                        </array>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>RECONStruct</string>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
