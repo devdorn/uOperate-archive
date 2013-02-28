@@ -106,7 +106,7 @@
     NSString *comparableValue;
     
     // get current Value
-    NSString *content = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
+    NSString *content = self.operationItemActionParameter.content;
 
     if (content) {
         if ([Common string:content isEqualToString:kNo]) {

@@ -12,10 +12,6 @@
 #import "OperationItemDetailViewController.h"
 #import "ServerActivitiesQuickInfoViewController.h"
 #import "OperationItemAction.h"
-#import "OperationsStore.h"
-#import "SVProgressHUD.h"
-#import "User.h"
-#import "Session.h"
 #import "CustomActionPopUpController.h"
 #import "SettingsStoreUserDefaults.h"
 #import "BaseCell.h"
@@ -242,23 +238,17 @@
 }
 
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    RequestFilter *filter = [self.requestFilter copy];
-    
-    // make sure we load all data, if User hits refresh, sorts or filters  after paging
-    if (self.reloadCurrentRecordCount) {
-        filter.pageIndex = 0;
-        filter.pageSize = (self.requestFilter.pageIndex +1) * self.requestFilter.pageSize;
-    }
-    
     [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
                                           withOperationItemTyp:[self.sourceItemClass operationItemTypeForClass]
-                                             withRequestFilter:filter
+                                             withRequestFilter:self.requestFilterForReload
                                          withRequestIdentifier:self
-                                                      andBlock:^(id data, NSUInteger maxRecordCount,  NSUInteger maxFilteredRecordCount, NSError *error) {
+                                                      andBlock:^(id data, NSUInteger maxRecordCount,
+                                                                 NSUInteger maxFilteredRecordCount, NSError *error)
+    {
       if (!error) {
+          self.maxRecordCount = maxRecordCount;
+          self.maxFilteredRecordCount = maxFilteredRecordCount;
           if (block) {
-              self.maxRecordCount = maxRecordCount;
-              self.maxFilteredRecordCount = maxFilteredRecordCount;
               block(data);
           }
       } else {
@@ -317,9 +307,12 @@
                 [[self sortView] triggerSortWithCurrentValues];
             }
             
-            if (self.selectedItems.count == 0) {
-                [self enableActionButton:NO];
-            }
+            self.currentActions = [self operationItemActionsForSelectedOperationItems];
+            [self enableActionButton:([self.currentActions count] > 0)];
+            
+//            if (self.selectedItems.count == 0) {
+//                [self enableActionButton:NO];
+//            }
         }
         
         [self updateLastRefreshDateViewWithCurrentDate];
@@ -811,6 +804,18 @@
     return _requestFilter;
 }
 
+- (RequestFilter *)requestFilterForReload {
+    RequestFilter *filter = [self.requestFilter copy];
+    
+    // make sure we load all data, if User hits refresh, sorts or filters  after paging
+    if (self.reloadCurrentRecordCount) {
+        filter.pageIndex = 0;
+        filter.pageSize = (self.requestFilter.pageIndex +1) * self.requestFilter.pageSize;
+    }
+    return filter;
+}
+
+
 #pragma mark - Filter
 - (NSArray *)filterItems {
     if (!_filterItems) {
@@ -1058,8 +1063,17 @@
     // and therefore the parameter has NO Value. But this happens after evaluating in this method.
     // This means, that the current parameter value maybe only temporary, so always check
     // hasValidParameterValue if you want to work with parameter values!
+
+    // base required field validation
+    if (parameter.isRequired) {
+        if (!parameter.parameterValue.operationItemActionParameterValue) {
+            parameter.validParameterValue = NO;
+        }
+    } else {
+        parameter.validParameterValue = YES;
+    }
     
-    return YES;
+    return parameter.validParameterValue;
 }
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {

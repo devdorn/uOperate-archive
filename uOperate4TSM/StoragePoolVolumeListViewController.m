@@ -29,8 +29,96 @@
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
     
-    BOOL result = YES;
+    BOOL result = [super operationItemActionParametersViewController:actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction withChangedParameter:parameter];
+    
+    // ### Formatsize mandatory validation check ###
+    if ([Common string:operationItemAction.name isEqualToString:@"DEFine Volume"]) {
+        OperationItemActionParameter *formatsize =  [operationItemAction operationItemActionParameterForName:@"Formatsize"];
+        OperationItemActionParameter *numberofvolumes =  [operationItemAction operationItemActionParameterForName:@"Numberofvolumes"];
+        if (numberofvolumes.hasContent ||
+            ([Common string:self.currentStoragePool.deviceClassName isEqualToString:@"DISK"]
+             || [Common string:self.currentStoragePool.deviceClassName isEqualToString:@"FILE"])) {
+            formatsize.required = YES;
+        } else {
+            formatsize.required = NO;
+        }
+        formatsize.validParameterValue = (formatsize.required && !formatsize.hasContent);
+        result &= formatsize.validParameterValue;
+    }
+    
+    // ### show activedatapools if active data == yes
+    if ([Common string:operationItemAction.name isEqualToString:@"RESTORE Volume"]) {
+        OperationItemActionParameter *activeDataOnly = [operationItemAction operationItemActionParameterForName:@"ACTIVEDATAOnly"];
+        OperationItemActionParameter *activeDataPool = [operationItemAction operationItemActionParameterForName:@"ACTIVEDATAPool"];
+        if ([Common string:activeDataOnly.content isEqualToString:@"Yes"]) {
+            activeDataPool.hidden = NO;
+        } else {
+            activeDataPool.parameterValue = nil;
+            activeDataPool.hidden = YES;
+        }
+    }
     return result;
+}
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                                          withBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                              withOperationItemTyp:OperationItemTypeStoragePool
+                                                 withRequestFilter:nil
+                                             withRequestIdentifier:self
+                                                          andBlock:^(id data, NSUInteger recordCount, NSUInteger maxFilteredRecordCount, NSError *error)
+         {
+             NSMutableArray *filteredData;
+             if (!error) {
+                 // Filter data depending on current action and parameter (case insensitive ;))
+                 NSString *actionName = actionParametersViewController.operationItemAction.name;
+                 if ([Common string:actionName isEqualToString:@"RESTORE Volume"]
+                     || [Common string:actionName isEqualToString:@"MOVe Data"]) {
+                     // same dataformat
+                     filteredData = [[Common filterArray:data withKey:@"storagePoolDataFormat" hasValue:self.currentStoragePool.storagePoolDataFormat] mutableCopy];
+                 }
+             }
+             block(filteredData, error);
+         }];
+    } else {
+        block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
+    }
+}
+
+#pragma mark - Overrides
+- (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
+    [[OperationsStore sharedStore] loadStoragePoolVolumesForServer:self.currentServer
+                                                   withStoragePool:self.currentStoragePool
+                                             withRequestFilter:self.requestFilterForReload
+                                         withRequestIdentifier:self
+                                                      andBlock:^(id data, NSUInteger maxRecordCount,
+                                                                 NSUInteger maxFilteredRecordCount, NSError *error)
+     {
+      if (!error) {
+            self.maxRecordCount = maxRecordCount;
+            self.maxFilteredRecordCount = maxFilteredRecordCount;
+         if (block) {
+              block(data);
+          }
+      } else {
+          [SVProgressHUD dismiss];
+          self.maxRecordCount = 0;
+          self.maxFilteredRecordCount = 0;
+          UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
+              if (block) {
+                  block(data);
+              }
+          }];
+          [alert show];
+      }
+  }];
+}
+
+- (NSArray *)operationItemActionsForSelectedOperationItems {
+    self.currentActions = [StoragePoolVolume operationItemActionsForOperationItems:self.selectedItems withStoragePool:self.currentStoragePool andVersion:self.currentServer.version];
+    return self.currentActions;
 }
 
 #pragma mark - TableView

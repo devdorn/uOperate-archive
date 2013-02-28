@@ -18,6 +18,15 @@
 #import "RequestFilter.h"
 #import "SettingsManager.h"
 #import "ListFilterProperty.h"
+#import "OperationsStore.h"
+#import "SVProgressHUD.h"
+#import "OperationItemAction.h"
+#import "OperationItemActionParameterGroup.h"
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameterComplexValue.h"
+#import "User.h"
+#import "Session.h"
 
 #define ActionsDialogTagNumber 1000
 
@@ -47,6 +56,7 @@
 @property (nonatomic, getter = isLoadMore) BOOL loadMore;
 @property (nonatomic, strong) BaseOperationItem *parentOperationItem;
 @property (nonatomic, strong) RequestFilter *requestFilter;
+@property (nonatomic, strong) RequestFilter *requestFilterForReload;
 @property (nonatomic) NSUInteger maxRecordCount;
 @property (nonatomic) NSUInteger maxFilteredRecordCount;
 @property (nonatomic) NSUInteger currentPageIndex;

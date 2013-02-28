@@ -54,6 +54,9 @@
 @property (nonatomic, getter = isUpdateActionParameterValue) BOOL updateActionParameterValue;
 @property (nonatomic, copy) NSString *updatePropertyName;
 @property (nonatomic) NSInteger maxDynamicListValueSelection;
+@property (nonatomic, getter = isNamelesParameter) BOOL namelesParameter;
+@property (nonatomic, readonly) BOOL hasContent;
+@property (nonatomic, readonly) id content;
 
 - (NSString *)executionCommand;
 

@@ -130,6 +130,7 @@
     if (changed) {
         [self valueChanged];
     }
+    [self.view endEditing:YES];
 }
 
 #pragma mark - FormFieldCellDelegate

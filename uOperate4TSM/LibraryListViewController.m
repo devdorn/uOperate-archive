@@ -7,17 +7,7 @@
 //
 
 #import "LibraryListViewController.h"
-#import "OperationsStore.h"
 #import "Library.h"
-#import "OperationItemCell.h"
-#import "TsmServer.h"
-#import "SVProgressHUD.h"
-
-#import "OperationItemAction.h"
-#import "OperationItemActionParameterGroup.h"
-#import "OperationItemActionParameter.h"
-#import "OperationItemActionParameterValue.h"
-#import "OperationItemActionParameterComplexValue.h"
 
 @implementation LibraryListViewController
 
@@ -42,7 +32,7 @@
     if (parameterToValidate) {
         // Library type handling at this point only for better testability ("should" never be possible to get bulk for none SCSI Libraries)
         // and in this case we don't have pre-defined values, so the type check isn't done on creation of the actions (operationItemActionsForOperationItems...)
-        if ([Common string:parameterToValidate.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]
+        if ([Common string:parameterToValidate.content isEqualToString:@"Bulk"]
             && ![Common string:library.libraryType isEqualToString:@"SCSI"]) {
             parameterToValidate.parameterValue = nil;
         }
@@ -52,7 +42,7 @@
     parameterToValidate = [operationItemAction operationItemActionParameterForName:@"volume_name"];
     if (parameterToValidate) {
         OperationItemActionParameter *searchParam = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
-        NSString *searchValue = searchParam.parameterValue.operationItemActionParameterValue.content;
+        NSString *searchValue = searchParam.content;
         if (searchParam.hasValidParameterValue
             && searchValue
             && ![Common string:searchValue isEqualToString:@"No"]) {
@@ -74,9 +64,9 @@
         OperationItemActionParameter *statusParam = [operationItemAction operationItemActionParameterForName:@"STATus"];
         if (searchParam.hasValidParameterValue
             && statusParam.hasValidParameterValue
-            && ([Common string:searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
-                || [Common string:searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]
-                || [Common string:searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"SCRatch"])) {
+            && ([Common string:searchParam.content isEqualToString:@"Yes"]
+                || [Common string:searchParam.content isEqualToString:@"Bulk"]
+                || [Common string:searchParam.content isEqualToString:@"SCRatch"])) {
             parameterToValidate.parameterValue = nil;
             parameterToValidate.hidden = YES;
         } else {
@@ -92,16 +82,16 @@
             OperationItemActionParameter *searchParam = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
             [parameterToValidate operationItemActionValueWithContent:@"No" isVisible:
              !(searchParam.hasValidParameterValue &&
-               ([Common string:searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
+               ([Common string:searchParam.content isEqualToString:@"Yes"]
                 ||
-                [Common string:searchParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Bulk"]))];
+                [Common string:searchParam.content isEqualToString:@"Bulk"]))];
         }
         
         // Yes and STATus=CLEaner not possible
         OperationItemActionParameter *statusParam = [operationItemAction operationItemActionParameterForName:@"STATus"];
         [parameterToValidate operationItemActionValueWithContent:@"Yes" isVisible:
          ! (statusParam.hasValidParameterValue
-            && [Common string:statusParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"CLEaner"])];
+            && [Common string:statusParam.content isEqualToString:@"CLEaner"])];
     }
     
     // SWAP: only with volume_name
@@ -109,7 +99,7 @@
     if (parameterToValidate) {
         OperationItemActionParameter *volumeName = [operationItemAction operationItemActionParameterForName:@"volume_name"];
         parameterToValidate.hidden = !(volumeName.hasValidParameterValue
-                                       && volumeName.parameterValue.operationItemActionParameterValue.content);
+                                       && volumeName.content);
     }
     
     return result;
@@ -122,8 +112,8 @@
     // SEARCH: VOLRange or VOLList is mandatory
     parameterToValidate = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
     if (parameterToValidate) {
-        if (parameterToValidate.parameterValue.operationItemActionParameterValue.content) {
-            NSArray *parameterParts = [parameterToValidate.parameterValue.operationItemActionParameterValue.content componentsSeparatedByString:(@" ")];
+        if (parameterToValidate.content) {
+            NSArray *parameterParts = [parameterToValidate.content componentsSeparatedByString:(@" ")];
             parameterToValidate.validParameterValue = (parameterParts.count == 2);
             result &= parameterToValidate.validParameterValue;
         } else {
@@ -137,14 +127,14 @@
     parameterToValidate = [operationItemAction operationItemActionParameterForName:@"volume_name"];
     if (parameterToValidate) {
         OperationItemActionParameter *searchParam = [operationItemAction operationItemActionParameterForName:@"SEARCH"];
-        if (searchParam.hasValidParameterValue && searchParam.parameterValue.operationItemActionParameterValue.content) {
+        if (searchParam.hasValidParameterValue && searchParam.content) {
             parameterToValidate.parameterValue = nil;
             parameterToValidate.hidden = YES;
             parameterToValidate.validParameterValue = YES;
         } else {
             parameterToValidate.hidden = NO;
             // we need a value ??
-            parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue.content != nil);
+            parameterToValidate.validParameterValue = (parameterToValidate.content != nil);
             result &= parameterToValidate.validParameterValue;
         }
     }

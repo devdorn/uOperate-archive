@@ -20,12 +20,13 @@
 + (NSArray *)operationItemActionsForOperationItemActionParameters:(NSArray *)operationItemActions withParameterType:(NSString *)type;
 + (NSArray *)operationItemActionsForOperationItemActionParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key ;
 
-+ (NSArray *)disableOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
-+ (NSArray *)hideOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
++ (NSArray *)disableOperationItemActions:(NSArray *)operationItemActions forParametersWithValues:(NSArray *)values forKey:(NSString *)key;
++ (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions forParametersWithValues:(NSArray *)values forKey:(NSString *)key;
 
 + (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key;
++ (void)hideOperationItemActions:(NSArray *)operationItemActions exceptName:(NSString *)name;
 + (void)hideOperationItemActionParametersFromOperationItemAction:(OperationItemAction *)action except:(NSArray *)visibleParameter;
-+ (void)hideOperationItemActionsParameterValues:(NSArray *)values
++ (void)hideOperationItemActionParameterValues:(NSArray *)values
                fromOperationItemActionParameter:(OperationItemActionParameter *)parameter;
 + (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray;
 + (NSArray *)plistContentForOperationItemType:(OperationItemType)type;

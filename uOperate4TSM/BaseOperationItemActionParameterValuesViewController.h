@@ -17,11 +17,11 @@
 - (void)valueChangedForOperationItemActionParameterValueSubOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter;
 @end
 
-
 @protocol OperationItemActionParameterValuesViewControllerDelegate <NSObject>
 @optional
 - (void)needsDataForOperationItemActionParameter:(OperationItemActionParameter *)operationItemActionParameter
                                        withBlock:(void (^)(id data, NSError * error))block;
+- (BOOL)evaluateOperationItemActionParameterWithChangedParameter:(OperationItemActionParameter *)parameter;
 @end
 
 @interface BaseOperationItemActionParameterValuesViewController : ViewWithInfoSectionViewController<OperationItemActionParameterValuesViewControllerParentDelegate> 

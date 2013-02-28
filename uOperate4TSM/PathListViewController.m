@@ -8,11 +8,6 @@
 
 #import "PathListViewController.h"
 #import "Path.h"
-#import "OperationItemAction.h"
-#import "OperationItemActionParameter.h"
-#import "OperationItemActionParameterValue.h"
-#import "OperationItemActionParameterComplexValue.h"
-#import "OperationsStore.h"
 
 @implementation PathListViewController
 
@@ -38,7 +33,7 @@
         OperationItemActionParameter *parameterToValidate = [operationItemAction operationItemActionParameterForName:@"LIBRary"];
         if (parameterToValidate
             && [Common string:currentItem.destionationType isEqualToString:@"DRive"]) {
-                parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue.content != nil);
+                parameterToValidate.validParameterValue = (parameterToValidate.hasContent);
                 result &= parameterToValidate.validParameterValue;
          }
     }

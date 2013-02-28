@@ -124,7 +124,7 @@
     return nil;
 }
 
-+ (NSArray *)hideOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
++ (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions forParametersWithValues:(NSArray *)values forKey:(NSString *)key {
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
         OperationItemAction *action = evaluatedObject;
         
@@ -151,7 +151,7 @@
     }
 }
 
-+ (void)hideOperationItemActionsParameterValues:(NSArray *)values
++ (void)hideOperationItemActionParameterValues:(NSArray *)values
                     fromOperationItemActionParameter:(OperationItemActionParameter *)parameter {
     for (NSString *parameterValue in values) {
         [parameter operationItemActionValueWithContent:@"VOLumesonly" isVisible:NO];    
@@ -172,7 +172,7 @@
 }
 
 
-+ (NSArray *)disableOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
++ (NSArray *)disableOperationItemActions:(NSArray *)operationItemActions forParametersWithValues:(NSArray *)values forKey:(NSString *)key {
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
         OperationItemAction *action = evaluatedObject;
         
@@ -202,6 +202,14 @@
     return [operationItemActions filteredArrayUsingPredicate:predicate];
 }
 
++ (void)hideOperationItemActions:(NSArray *)operationItemActions exceptName:(NSString *)name {
+    for (OperationItemAction *action in operationItemActions) {
+        if (![action.name isEqualToString:name]) {
+            action.hidden = YES;
+        }
+    }
+}
+
 - (NSArray *)operationItemActionsForOperationItemType:(OperationItemType)type {
     NSMutableArray *actions = [[NSMutableArray alloc] init];
     
@@ -221,6 +229,10 @@
 
         if ([actionDict objectForKey:@"Hidden"]) {
             action.hidden = [[actionDict objectForKey:@"Hidden"] boolValue];                
+        }
+
+        if ([actionDict objectForKey:@"NeedOperationItem"]) {
+            action.needOperationItem = [[actionDict objectForKey:@"NeedOperationItem"] boolValue];
         }
 
         if ([actionDict objectForKey:@"UpdateAction"]) {
@@ -323,7 +335,7 @@
     if ([actionParamDict objectForKey:@"Required"]) {
         parameter.required = [[actionParamDict objectForKey:@"Required"] boolValue]; 
     }
-    
+
     if ([actionParamDict objectForKey:@"Hidden"]) {
         parameter.hidden = [[actionParamDict objectForKey:@"Hidden"] boolValue];    
     }
@@ -358,6 +370,9 @@
         parameter.maxDynamicListValueSelection = -1;
     }
     
+    if ([actionParamDict objectForKey:@"NamelesParameter"]) {
+        parameter.namelesParameter = [[actionParamDict objectForKey:@"NamelesParameter"] boolValue];
+    }
     
     return parameter;
 }

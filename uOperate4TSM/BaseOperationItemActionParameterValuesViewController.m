@@ -38,7 +38,7 @@
                                                                 action:@selector(done:)];
     _doneButton.accessibilityLabel = @"Done editing parameter values";
     
-    _doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
+    _doneButton.enabled = YES;// self.operationItemActionParameter.hasValidParameterValue;
     
     [[self navigationItem] setRightBarButtonItem:_doneButton animated:YES];
  }
@@ -113,7 +113,16 @@
                                                         object:self
                                                       userInfo:[NSDictionary dictionaryWithObject:[self operationItemActionParameter] forKey:kOperationItemActionParameter]];
 
-    _doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
+    
+    // TODO: Validation ok at this point?!
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParameterValuesViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(evaluateOperationItemActionParameterWithChangedParameter:)]) {
+        [self.delegate evaluateOperationItemActionParameterWithChangedParameter:self.operationItemActionParameter];
+    }
+    
+    // TODO: handle done-Button!
+    //    _doneButton.enabled = self.operationItemActionParameter.hasValidParameterValue;
 
     [self setInfoContent];
 }
@@ -151,9 +160,10 @@
 }
 
 - (void)done:(id)sender {
-    if (self.operationItemActionParameter.hasValidParameterValue) {
-        [self endDialog];    
-    }
+    // TODO: handle validtaion / Done button!
+//    if (self.operationItemActionParameter.hasValidParameterValue) {
+        [self endDialog];
+//    }
 }
 
 #pragma mark - OperationItemActionParameterValuesViewControllerDelegate 

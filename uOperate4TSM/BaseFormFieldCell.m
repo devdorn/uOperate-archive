@@ -79,10 +79,11 @@
 
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    BOOL result = YES;
     if (self.delegate && [self.delegate conformsToProtocol:@protocol(FormFieldCellDelegate)]) {
-        return [self.delegate textFieldShouldReturn:self];
+        result =  [self.delegate textFieldShouldReturn:self];
     }
-    return YES;
+    return result;
 }
 
 - (void)textFieldDidBeginEditing:(UITextField *)textField {

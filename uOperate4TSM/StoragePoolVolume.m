@@ -59,7 +59,7 @@
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Volume Status" andValue:self.volumeStatus]];
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Access" andValue:self.access]];
     
-    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+    if (self.storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Pct. Reclaimable Space" andValue:self.pctReclaimableSpace]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Scratch Volume?" andValue:self.scratchVolume]];
     }
@@ -67,7 +67,7 @@
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"In Error State?" andValue:self.errorState]];
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Number of Writable Sides" andValue:[NSNumber numberWithInt:self.numberOfWritableSides]]];
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Number of Times Mounted" andValue:[NSNumber numberWithInt:self.numberOfTimesMounted]]];
-    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
+    if (self.storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Write Pass Number" andValue:[NSNumber numberWithInt:self.writePassNumber]]];
     }
     
@@ -81,8 +81,8 @@
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate]];
     [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy]];
     
-    if (self.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential
-        && [Common string:self.reclamationType isEqualToString:@"SNAPlock"]) {
+    if (self.storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential
+        && [Common string:self.storagePool.reclamationType isEqualToString:@"SNAPlock"]) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Begin Reclaim Period" andValue:self.beginReclaimPeriod]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"End Reclaim Period" andValue:self.endReclaimPeriod]];
     }
@@ -164,12 +164,149 @@
 
 }
 
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems withStoragePool:(StoragePool *)storagePool andVersion:(NSString *)version {
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:StoragePoolVolume.operationItemTypeForClass
                                                                                      andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
+    // check item dependent actions
+    OperationItemAction *defineVolumeLibraryAction = [OperationItemActionsReader operationItemActionForName:@"DEFine Volume"
+                                                                                                    inArray:result];
+    OperationItemActionParameter *volumeNameParameter = [defineVolumeLibraryAction operationItemActionParameterForName:@"volume_name"];
+    
+    NSString *actionNameKey = @"name";
+    
+    NSString *NATiveDataFormatName = @"NATive";
+    NSString *NONblockDataFormatName = @"NONblock";
+
+    NSString *poolTypePrimary = @"PRimary";
+    NSString *poolTypeCopy = @"COpy";
+    
+    if (operationItems.count == 0) {
+        //
+        // only define Action!
+        //
+        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineVolumeLibraryAction.name];
+        
+        // dummy!!!
+        //volumeNameParameter.validationExpressions = nil;
+        
+        // Dynamic validationExpression!!
+        /*
+         <array>
+         <!-- DISK, FILE-->
+         <string><![CDATA[^(/)?([^/\0]+(/)?)+$]]></string>
+         <!-- CARTRIDGE -->
+         <string><![CDATA[[A-Z][A-Z0-9]{0,5}]]></string>
+         <!-- OPTICAL, WORM -->
+         <string><![CDATA[[A-Z][A-Z0-9]{0,31}]]></string>
+         <!-- REMOVABLEFILE -->
+         <string><![CDATA[[A-Z][A-Z0-9]{0,5}]]></string>
+         <!-- TAPE -->
+         <string><![CDATA[[A-Z][A-Z0-9]{0,31}]]></string>
+         </array>
+         */
+        
+        // all volumes have the same deviceclass as the pool, so we check the pool deviceclass
+        if (volumeNameParameter.validationExpressions.count == 5) {
+            if ([Common string:storagePool.deviceClassName isEqualToString:@"DISK"]
+                || [Common string:storagePool.deviceClassName isEqualToString:@"FILE"]) {
+                volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:0]];
+            } else if ([Common string:storagePool.deviceClassName isEqualToString:@"CARTRIDGE"]) {
+                volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:1]];
+            } else if ([Common string:storagePool.deviceClassName isEqualToString:@"OPTICAL"]
+                       || [Common string:storagePool.deviceClassName isEqualToString:@"WORM"]) {
+                volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:2]];
+            } else if ([Common string:storagePool.deviceClassName isEqualToString:@"REMOVABLEFILE"]) {
+                volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:3]];
+            } else {
+                volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:4]];
+            }
+        }
+        
+        if (![Common string:storagePool.storagePoolType isEqualToString:poolTypeCopy]) {
+            // UNAVailable  only for copy stgpool
+            OperationItemActionParameter *access = [defineVolumeLibraryAction operationItemActionParameterForName:@"ACCess"];
+            [OperationItemActionsReader hideOperationItemActionParameterValues:@[@"UNAVailable"]
+                                               fromOperationItemActionParameter:access];
+        }
+        
+        if ([Common string:storagePool.deviceClassName isEqualToString:@"DISK"]
+            || [Common string:storagePool.deviceClassName isEqualToString:@"FILE"]) {
+
+            OperationItemActionParameter *formatsize = [defineVolumeLibraryAction operationItemActionParameterForName:@"Formatsize"];
+            formatsize.required = YES;
+            
+        } else {
+            OperationItemActionParameter *numberofvolumes = [defineVolumeLibraryAction operationItemActionParameterForName:@"Numberofvolumes"];
+            numberofvolumes.hidden = YES;
+        }
+        
+        if (!(storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential)) {
+            OperationItemActionParameter *location = [defineVolumeLibraryAction operationItemActionParameterForName:@"Location"];
+            location.hidden = YES;
+        }
+        
+    } else {
+        defineVolumeLibraryAction.hidden = YES;
+        //
+        // all other actions
+        //
+        
+        // not for recl.Type SNAPlock
+        if (([Common string:storagePool.reclamationType isEqualToString:@"SNAPlock"])) {
+            [OperationItemActionsReader hideOperationItemActions:result withValues:
+             [NSArray arrayWithObjects:
+              @"DEFine Volume",
+              nil] forKey:actionNameKey];
+        }
+        
+        // not for data format native and nonblock
+        if (([Common string:storagePool.storagePoolDataFormat isEqualToString:NATiveDataFormatName]
+             || [Common string:storagePool.storagePoolDataFormat isEqualToString:NONblockDataFormatName])) {
+            [OperationItemActionsReader hideOperationItemActions:result exceptName:@"AUDit Volume"];
+        }
+        
+        // only for Primary Storagepools
+        if (![Common string:storagePool.storagePoolType isEqualToString:poolTypePrimary]) {
+            [OperationItemActionsReader operationItemActionForName:@"MOVe Data" inArray:result].hidden = YES;
+        }
+        
+        // only for Primary random access Storagepools
+        if (!
+            ([Common string:storagePool.storagePoolType isEqualToString:poolTypePrimary]
+             && storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom)
+            ) {
+            [OperationItemActionsReader operationItemActionForName:@"VARy ONline" inArray:result].hidden = YES;
+            [OperationItemActionsReader operationItemActionForName:@"VARy OFline" inArray:result].hidden = YES;
+        }
+        
+        // Update Volume checks
+        OperationItemAction *updateVolumeLibraryAction = [OperationItemActionsReader operationItemActionForName:@"UPDate Volume"
+                                                          inArray:result];
+        
+        OperationItemActionParameter *updateAccessParam  = [updateVolumeLibraryAction operationItemActionParameterForName:@"ACCess"];                                                                                               
+        
+        if (![Common string:storagePool.storagePoolType isEqualToString:poolTypePrimary]) {
+            [OperationItemActionsReader hideOperationItemActionParameterValues:@[@"UNAVailable"] fromOperationItemActionParameter:updateAccessParam];
+        }
+        
+        if (![Common string:storagePool.storagePoolDataFormat isEqualToString:poolTypeCopy]) {
+            [OperationItemActionsReader hideOperationItemActionParameterValues:@[@"DEStroyed"] fromOperationItemActionParameter:updateAccessParam];
+        }
+        
+        // not for Centera
+        if (([Common string:storagePool.deviceClassName isEqualToString:@"CENTERA"])) {
+            [OperationItemActionsReader hideOperationItemActions:result withValues:
+             [NSArray arrayWithObjects:
+              @"DEFine Volume",
+              @"RESTORE Volume",
+              @"MOVe Data",
+              nil] forKey:actionNameKey];
+        }
+    }
+
     // only enabled actions
     result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
     

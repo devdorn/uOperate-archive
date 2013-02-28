@@ -14,6 +14,7 @@
 #import "TsmServers.h"
 #import "ActionCommand.h"
 #import "ServerActivity.h"
+#import "StoragePool.h"
 
 @interface OperationsStore : NSObject <ChallengeHandlerDelegate>
 
@@ -69,5 +70,14 @@
           andOperationItemsToUpdate:(NSArray *)operationItems
               withRequestIdentifier:(id)requestIdentifier
                            andBlock:(void (^)(id data, NSError * error))block;
+
+// special operationItem handling
+
+- (void)loadStoragePoolVolumesForServer:(TsmServer *)server
+                        withStoragePool:(StoragePool *)storagePool
+                      withRequestFilter:(RequestFilter *)requestFilter
+                  withRequestIdentifier:(id)requestIdentifier
+                               andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block;
+
 
 @end

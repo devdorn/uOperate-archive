@@ -15,7 +15,6 @@
 #import "LibraryVolume.h"
 #import "Datamover.h"
 #import "Path.h"
-#import "StoragePool.h"
 #import "StoragePoolVolume.h"
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
@@ -463,9 +462,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             break;
         }
         case OperationItemTypeStoragePoolVolume: {
-            [self loadStoragePoolVolumesForServer:server
-                          withRequestFilter:requestFilter
-                      withRequestIdentifier:requestIdentifier andBlock:block];
+            [NSException raise:@"Invalid generic function call."
+                        format:@"StoragePoolVolume(%d) uses special function for data.", operationItemType];
             break;
         }
             
@@ -630,6 +628,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 #pragma mark - StoragePoolVolumes
 
 - (void)loadStoragePoolVolumesForServer:(TsmServer *)server
+                        withStoragePool:(StoragePool *)storagePool
                 withRequestFilter:(RequestFilter *)requestFilter
             withRequestIdentifier:(id)requestIdentifier
                          andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
@@ -637,7 +636,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolVolumesForServer:server];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolVolumesForServer:server andStoragePool:storagePool];
             NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
             block(filteredData, data.count, filteredData.count, nil);
         }];
@@ -649,11 +648,17 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                          withServer:server
                   withRequestFilter:requestFilter
               withRequestIdentifier:requestIdentifier
-                         usingBlock:block];
+                         usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error)
+        {
+         // to save database queries, we just fill the missing informations from current storagePool
+         if (data) {
+             for (StoragePoolVolume *volume in data) {
+                 volume.storagePool = storagePool;
+             }
+         }
+         block(data, maxRecordCount, maxFilteredRecordCount, error);
+     }];
 }
-
-
-
 
 #pragma mark - Helper
 
@@ -1787,12 +1792,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     volume.volumeStatus = [self stringWithString:@"VolumeStatus" andCounter:20 *i];
     volume.writePassNumber = i;
     
-    if (i % 2 == 0) {
-        volume.deviceClassName = @"THRESHold";
-    } else {
-        volume.reclamationType = @"SNAPlock";
-    }
-    
+       
     if(i % 2 == 0) {
         volume.volumeStatus = @"OFFLINE";
         volume.access = @"READONLY";
@@ -1815,7 +1815,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     volume.volumeName = name;
     volume.storagePoolName = storagePool.storagePoolName;
     volume.deviceClassName = storagePool.deviceClassName;
-    volume.deviceClassAccessStrategie = storagePool.deviceClassAccessStrategie;
+    volume.storagePool = storagePool;
     
     return volume;
 }
@@ -1837,17 +1837,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     return result;
 }
 
-- (NSMutableArray *)dummyStoragePoolVolumesForServer:(TsmServer *)server {
+- (NSMutableArray *)dummyStoragePoolVolumesForServer:(TsmServer *)server andStoragePool:(StoragePool *)storagePool{
     NSMutableArray *result = [[NSMutableArray alloc]init];
-    
-    NSMutableArray *storagePools = [self dummyStoragePoolsForServer:server];
-    
-    StoragePool *Test_P_S_NATive = [self findStoragePoolWithName:@"Test_P_S_NATive" inArray:storagePools];
     //
     // Random dummy STGPoolVolumes for Test_P_S_NATive
     //
     for (int i = 0; i < 30; i++) {
-        StoragePoolVolume *Test_Vol_P_S_NATive = [self storagePoolVolumeWithName:[NSString stringWithFormat:@"Test_Vol%d:SNAP_STG:P_S_NATive", i] storagePool:Test_P_S_NATive];
+        StoragePoolVolume *Test_Vol_P_S_NATive = [self storagePoolVolumeWithName:[NSString stringWithFormat:@"Test_Vol%d:STG:%@", i, storagePool.storagePoolName] storagePool:storagePool];
         [self fillStoragePoolVolume:Test_Vol_P_S_NATive withDummyDataCounter:i];
         
         Test_Vol_P_S_NATive.server = server;

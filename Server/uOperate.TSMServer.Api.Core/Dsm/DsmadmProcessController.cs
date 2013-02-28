@@ -62,7 +62,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// </returns>
       public List<string[]> Query( string str ) {
          // Prüfung, ob Session ok ist
-         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
+         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) || ( this.cli.DsmadmcProcess.HasExited == true ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
          }
          int n = 1;
@@ -106,37 +106,22 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// Response des Servers als Liste von String-Objekten.
       /// </returns>
       /// <exception cref="DsmadmException">
-      /// Wird ausgelöst, wenn der angegebene Prozess nicht existiert bzw. wenn das angegebene
-      /// Kommando fehlerhaft ausgeführt wurde.
+      /// Wird ausgelöst, wenn der angegebene Prozess nicht existiert.
       /// </exception>
       public List<string> Execute( string str ) {
          // Prüfung, ob Session ok ist
-         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
+         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) || ( this.cli.DsmadmcProcess.HasExited == true ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
          }
          List<string> r = new List<string>();
-         int n = 1;
-         DsmadmException e = null;
          // Kommando ausführen
          List<StringBuilder> l = this.cli.WriteTo( str );
          foreach ( StringBuilder s in l ) {
-            // Ausführung auf Fehler prüfen
-            if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[DES]",
-            RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
-               if ( e == null ) {
-                  e = new DsmadmException( string.Format( Properties.Resources.MsgDsmadmcCommandFailed, str ) );
-               }
-               e.AdditionalInformation.Add( string.Format( "Native-{0:00}", n++ ), s.ToString() );
-            }
             // alle Ausgaben übernehmen
             if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
                RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
                r.Add( s.ToString() );
             }
-         }
-         // wenn das Kommando fehlerhaft ausgeführt wurde, Exception auslösen
-         if ( e != null ) {
-            throw e;
          }
          // Response des Servers zurückliefern
          return ( r );
@@ -160,7 +145,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// </exception>
       public List<string[]> GetServerActivities() {
          // Prüfung, ob Session ok ist
-         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
+         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) || ( this.cli.DsmadmcProcess.HasExited == true ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
          }
          List<string[]> r = new List<string[]>(); // Rückgabe
@@ -243,7 +228,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// </exception>
       public List<string[]> FollowTheProcess( int processId, string startDateTime ) {
          // Prüfung, ob Session ok ist
-         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
+         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) || ( this.cli.DsmadmcProcess.HasExited == true ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
          }
          List<string[]> r = new List<string[]>(); // Rückgabe
@@ -280,7 +265,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// </exception>
       public List<string[]> FollowTheSession( int sessionId, string startDateTime ) {
          // Prüfung, ob Session ok ist
-         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) ) {
+         if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) || ( this.cli.DsmadmcProcess.HasExited == true ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
          }
          List<string[]> r = new List<string[]>(); // Rückgabe

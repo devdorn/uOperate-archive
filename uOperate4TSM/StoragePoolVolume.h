@@ -8,8 +8,11 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseOperationItem.h"
+#import "StoragePool.h"
 
 @interface StoragePoolVolume : BaseOperationItem
+
+@property (nonatomic, weak) StoragePool *storagePool;
 
 @property (nonatomic, copy) NSString *access;
 @property (nonatomic, strong) NSDate *beginReclaimPeriod;
@@ -37,7 +40,12 @@
 @property (nonatomic, copy) NSString *volumeName;
 @property (nonatomic, copy) NSString *volumeStatus;
 @property (nonatomic) NSInteger writePassNumber;
-@property (nonatomic) DeviceClassAccessStrategie deviceClassAccessStrategie;
-@property (nonatomic, copy) NSString *reclamationType;
+
+// we use the onfirmation from storagepool
+//@property (nonatomic) DeviceClassAccessStrategie deviceClassAccessStrategie;
+//@property (nonatomic, copy) NSString *reclamationType;
+
+
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems withStoragePool:(StoragePool *)storagePool andVersion:(NSString *)version;
 
 @end
