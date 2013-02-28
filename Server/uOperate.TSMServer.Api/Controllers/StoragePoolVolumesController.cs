@@ -24,5 +24,16 @@ namespace uOperate.TSMServer.Api.Controllers {
             };
             return Request.CreateResponse(HttpStatusCode.OK, result);
         }
+
+        [HttpPost]
+        public HttpResponseMessage GetUpdateForItems(string serverId, [FromBody]BaseOperationItems operationItems) {
+            var reproResult = GetList<StoragePoolVolume>(serverId, operationItems.List, OperationItemType.StoragePoolVolume);
+            var result = new ApiResult {
+                Data = new {
+                    StoragePoolVolumes = reproResult.Data
+                }
+            };
+            return Request.CreateResponse(HttpStatusCode.OK, result);
+        }
     }
 }
