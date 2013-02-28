@@ -13,7 +13,7 @@
 @property (nonatomic) NSUInteger pageSize;
 @property (nonatomic) NSUInteger pageIndex;
 @property (nonatomic) SortDirection sortDirection;
-@property (nonatomic, strong) NSDictionary *filter;
+@property (nonatomic, strong) NSMutableDictionary *filter;
 @property (nonatomic, copy) NSString *orderBy;
 
 @end

@@ -797,7 +797,7 @@
     
     _requestFilter.pageIndex = self.currentPageIndex;
     _requestFilter.pageSize = [[SettingsManager sharedManager] maxRecordsPerPage];
-    _requestFilter.filter = [ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterItems];
+    _requestFilter.filter = [[ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterItems] mutableCopy];
     KeyLabelValue *sortItem = [self.sortItems objectAtIndex:self.currenSortItemIndex];
     _requestFilter.orderBy = sortItem.key;
     _requestFilter.sortDirection = self.currentSortDirection;

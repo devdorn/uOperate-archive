@@ -18,7 +18,7 @@
         [copy setPageIndex:self.pageIndex];
         [copy setSortDirection:self.sortDirection];
         [copy setOrderBy:self.orderBy];
-        [copy setFilter:[[NSDictionary alloc] initWithDictionary:self.filter copyItems:YES]];
+        [copy setFilter:[[NSMutableDictionary alloc] initWithDictionary:self.filter copyItems:YES]];
     }
     return copy;
 }
