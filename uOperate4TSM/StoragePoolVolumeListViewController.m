@@ -33,6 +33,33 @@
     return result;
 }
 
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                                          withBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                              withOperationItemTyp:OperationItemTypeStoragePool
+                                                 withRequestFilter:nil
+                                             withRequestIdentifier:self
+                                                          andBlock:^(id data, NSUInteger recordCount, NSUInteger maxFilteredRecordCount, NSError *error)
+         {
+             NSMutableArray *filteredData;
+             if (!error) {
+                 // Filter data depending on current action and parameter (case insensitive ;))
+                 NSString *actionName = actionParametersViewController.operationItemAction.name;
+                 if ([Common string:actionName isEqualToString:@"RESTORE Volume"]
+                     || [Common string:actionName isEqualToString:@"MOVe Data"]) {
+                     // same dataformat
+                     filteredData = [[Common filterArray:data withKey:@"storagePoolDataFormat" hasValue:self.currentStoragePool.storagePoolDataFormat] mutableCopy];
+                 }
+             }
+             block(filteredData, error);
+         }];
+    } else {
+        block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
+    }
+}
+
 #pragma mark - Overrides
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
     [[OperationsStore sharedStore] loadStoragePoolVolumesForServer:self.currentServer

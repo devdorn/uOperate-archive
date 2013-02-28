@@ -126,7 +126,7 @@
     if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
         [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
                                               withOperationItemTyp:OperationItemTypeStoragePool
-                                                withRequestFilter:self.requestFilter
+                                                withRequestFilter:nil
                                              withRequestIdentifier:self
                                                           andBlock:^(id data, NSUInteger recordCount, NSUInteger maxFilteredRecordCount, NSError *error)
         {
