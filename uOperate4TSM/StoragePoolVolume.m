@@ -173,9 +173,15 @@
     // check item dependent actions
     OperationItemAction *defineVolumeLibraryAction = [OperationItemActionsReader operationItemActionForName:@"DEFine Volume"
                                                                                                     inArray:result];
-    
     OperationItemActionParameter *volumeNameParameter = [defineVolumeLibraryAction operationItemActionParameterForName:@"volume_name"];
+    
+    NSString *actionNameKey = @"name";
+    
+    NSString *NATiveDataFormatName = @"NATive";
+    NSString *NONblockDataFormatName = @"NONblock";
 
+    NSString *poolTypePrimary = @"PRimary";
+    
     if (operationItems.count == 0) {
         //
         // only define Action!
@@ -223,7 +229,43 @@
         // all other actions
         //
         
+        // not for Centera
+        if (([Common string:storagePool.deviceClassName isEqualToString:@"CENTERA"])) {
+            [OperationItemActionsReader hideOperationItemActions:result withValues:
+             [NSArray arrayWithObjects:
+              @"DEFine Volume",
+              @"RESTORE Volume",
+              @"MOVe Data",
+              nil] forKey:actionNameKey];
+        }
+
+        // not for recl.Type SNAPlock
+        if (([Common string:storagePool.reclamationType isEqualToString:@"SNAPlock"])) {
+            [OperationItemActionsReader hideOperationItemActions:result withValues:
+             [NSArray arrayWithObjects:
+              @"DEFine Volume",
+              nil] forKey:actionNameKey];
+        }
         
+        // not for data format native and nonblock
+        if (([Common string:storagePool.storagePoolDataFormat isEqualToString:NATiveDataFormatName]
+             || [Common string:storagePool.storagePoolDataFormat isEqualToString:NONblockDataFormatName])) {
+            [OperationItemActionsReader hideOperationItemActions:result exceptName:@"AUDit Volume"];
+        }
+        
+        // only for Primary Storagepools
+        if (![Common string:storagePool.storagePoolType isEqualToString:poolTypePrimary]) {
+            [OperationItemActionsReader operationItemActionForName:@"MOVe Data" inArray:result].hidden = YES;
+        }
+        
+        // only for Primary random access Storagepools
+        if (!
+            ([Common string:storagePool.storagePoolType isEqualToString:poolTypePrimary]
+             && storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom)
+            ) {
+            [OperationItemActionsReader operationItemActionForName:@"VARy ONline" inArray:result].hidden = YES;
+            [OperationItemActionsReader operationItemActionForName:@"VARy OFline" inArray:result].hidden = YES;
+        }
     }
 
     // only enabled actions
