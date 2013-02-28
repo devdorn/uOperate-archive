@@ -1065,15 +1065,15 @@
     // hasValidParameterValue if you want to work with parameter values!
 
     // base required field validation
-//    if (parameter.isRequired) {
-//        if (!parameter.parameterValue.operationItemActionParameterValue) {
-//            parameter.validParameterValue = NO;
-//        }
-//    } else {
-//        parameter.validParameterValue = YES;
-//    }
+    if (parameter.isRequired) {
+        if (!parameter.parameterValue.operationItemActionParameterValue) {
+            parameter.validParameterValue = NO;
+        }
+    } else {
+        parameter.validParameterValue = YES;
+    }
     
-    return YES;
+    return parameter.validParameterValue;
 }
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction {
