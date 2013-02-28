@@ -15,6 +15,7 @@
     self = [super init];
     if (self) {
         self.currentStoragePool = storagePool;
+        self.currentServer = storagePool.server;
         self.sourceItemClass = [StoragePoolVolume class];
         self.title =
         [NSString stringWithFormat:@"%@ (%@)",[Common localizedString:@"StoragePoolVolumes"
