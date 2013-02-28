@@ -312,6 +312,8 @@
                         <string>ACTIVEDATAPool</string>
                         <key>MaximumSelectionCount</key>
                         <integer>1</integer>
+                        <key>Required</key>
+                        <true />
                     </dict>
 				</array>
 			</dict>
