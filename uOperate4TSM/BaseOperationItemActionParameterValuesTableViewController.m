@@ -97,12 +97,12 @@
         cell.textLabel.text = [possibleValue content];
 
         NSMutableArray *currentValues = self.operationItemActionParameter.parameterValue.operationItemActionParameterValues;
-        
-        NSUInteger foundIndex = [currentValues indexOfObject:possibleValue];
-        if (foundIndex != NSNotFound) {
-            [[self selectedItems] addObject:possibleValue];
+        if (currentValues.count) {
+            NSUInteger foundIndex = [currentValues indexOfObject:possibleValue];
+            if (foundIndex != NSNotFound) {
+                [[self selectedItems] addObject:possibleValue];
+            }
         }
-        
     } else if (self.operationItemActionParameter.visiblePossibleValues.count) {
         // single select static list (default)
         cell.textLabel.text = [possibleValue content];
