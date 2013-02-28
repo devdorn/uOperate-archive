@@ -33,7 +33,7 @@
         OperationItemActionParameter *parameterToValidate = [operationItemAction operationItemActionParameterForName:@"LIBRary"];
         if (parameterToValidate
             && [Common string:currentItem.destionationType isEqualToString:@"DRive"]) {
-                parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue.content != nil);
+                parameterToValidate.validParameterValue = (parameterToValidate.hasContent);
                 result &= parameterToValidate.validParameterValue;
          }
     }

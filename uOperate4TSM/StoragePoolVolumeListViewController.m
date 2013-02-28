@@ -30,6 +30,33 @@
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
     
     BOOL result = [super operationItemActionParametersViewController:actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction withChangedParameter:parameter];
+    
+    // ### Formatsize mandatory validation check ###
+    if ([Common string:operationItemAction.name isEqualToString:@"DEFine Volume"]) {
+        OperationItemActionParameter *formatsize =  [operationItemAction operationItemActionParameterForName:@"Formatsize"];
+        OperationItemActionParameter *numberofvolumes =  [operationItemAction operationItemActionParameterForName:@"Numberofvolumes"];
+        if (numberofvolumes.hasContent ||
+            ([Common string:self.currentStoragePool.deviceClassName isEqualToString:@"DISK"]
+             || [Common string:self.currentStoragePool.deviceClassName isEqualToString:@"FILE"])) {
+            formatsize.required = YES;
+        } else {
+            formatsize.required = NO;
+        }
+        formatsize.validParameterValue = (formatsize.required && !formatsize.hasContent);
+        result &= formatsize.validParameterValue;
+    }
+    
+    // ### show activedatapools if active data == yes
+    if ([Common string:operationItemAction.name isEqualToString:@"RESTORE Volume"]) {
+        OperationItemActionParameter *activeDataOnly = [operationItemAction operationItemActionParameterForName:@"ACTIVEDATAOnly"];
+        OperationItemActionParameter *activeDataPool = [operationItemAction operationItemActionParameterForName:@"ACTIVEDATAPool"];
+        if ([Common string:activeDataOnly.content isEqualToString:@"Yes"]) {
+            activeDataPool.hidden = NO;
+        } else {
+            activeDataPool.parameterValue = nil;
+            activeDataPool.hidden = YES;
+        }
+    }
     return result;
 }
 

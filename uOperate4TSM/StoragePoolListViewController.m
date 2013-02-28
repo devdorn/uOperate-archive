@@ -31,7 +31,7 @@
     if ([Common string:operationItemAction.name isEqualToString:@"BAckup STGpool"]) {
         OperationItemActionParameter *parameterToValidate =  [operationItemAction operationItemActionParameterForName:@"copy_pool_name"];
         if (parameterToValidate) {
-            parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue.content != nil);
+            parameterToValidate.validParameterValue = (parameterToValidate.hasContent);
             result &= parameterToValidate.validParameterValue;
         }
     }
@@ -44,7 +44,7 @@
         OperationItemActionParameter *activeData = [operationItemAction operationItemActionParameterForName:@"ACTIVEDATAOnly"];
         
         if (activeData.parameterValue
-            && [Common string:activeData.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]) {
+            && [Common string:activeData.content isEqualToString:@"Yes"]) {
             activeDataPoolParam.hidden = NO;
             
             copyPoolParam.hidden = YES;
@@ -107,7 +107,7 @@
                                         (
                                          !deduplicateParam.hidden
                                          &&
-                                         ![Common string:deduplicateParam.parameterValue.operationItemActionParameterValue.content isEqualToString:@"Yes"]
+                                         ![Common string:deduplicateParam.content isEqualToString:@"Yes"]
                                         )
                                        );
         

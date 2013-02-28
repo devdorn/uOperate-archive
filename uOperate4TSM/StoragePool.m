@@ -407,13 +407,13 @@
         // Backup
         OperationItemAction *backupStgPoolAction = [OperationItemActionsReader operationItemActionForName:backupName
                                                                                                   inArray:result];
-        [OperationItemActionsReader hideOperationItemActionsParameterValues:[NSArray arrayWithObject:@"VOLumesonly"] fromOperationItemActionParameter:[backupStgPoolAction operationItemActionParameterForName:@"Preview"]];
+        [OperationItemActionsReader hideOperationItemActionParameterValues:[NSArray arrayWithObject:@"VOLumesonly"] fromOperationItemActionParameter:[backupStgPoolAction operationItemActionParameterForName:@"Preview"]];
         
         // copy
         OperationItemAction *copyActiveDataStgPoolAction = [OperationItemActionsReader operationItemActionForName:copyActiveDataName inArray:result];
         
         // Parameter "Preview" no VOLumesonly
-        [OperationItemActionsReader hideOperationItemActionsParameterValues:[NSArray arrayWithObject:@"VOLumesonly"] fromOperationItemActionParameter:[copyActiveDataStgPoolAction operationItemActionParameterForName:@"Preview"]];
+        [OperationItemActionsReader hideOperationItemActionParameterValues:[NSArray arrayWithObject:@"VOLumesonly"] fromOperationItemActionParameter:[copyActiveDataStgPoolAction operationItemActionParameterForName:@"Preview"]];
     }
     
     

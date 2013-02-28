@@ -169,7 +169,7 @@
         NSString *comparableValue;
         
         // get current Value
-        NSString *content = self.operationItemActionParameter.parameterValue.operationItemActionParameterValue.content;
+        NSString *content = self.operationItemActionParameter.content;
         
         if (content) {
             // check and seperate value with special formatted string

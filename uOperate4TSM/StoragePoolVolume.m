@@ -181,6 +181,7 @@
     NSString *NONblockDataFormatName = @"NONblock";
 
     NSString *poolTypePrimary = @"PRimary";
+    NSString *poolTypeCopy = @"COpy";
     
     if (operationItems.count == 0) {
         //
@@ -223,22 +224,36 @@
                 volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:4]];
             }
         }
+        
+        if (![Common string:storagePool.storagePoolType isEqualToString:poolTypeCopy]) {
+            // UNAVailable  only for copy stgpool
+            OperationItemActionParameter *access = [defineVolumeLibraryAction operationItemActionParameterForName:@"ACCess"];
+            [OperationItemActionsReader hideOperationItemActionParameterValues:@[@"UNAVailable"]
+                                               fromOperationItemActionParameter:access];
+        }
+        
+        if ([Common string:storagePool.deviceClassName isEqualToString:@"DISK"]
+            || [Common string:storagePool.deviceClassName isEqualToString:@"FILE"]) {
+
+            OperationItemActionParameter *formatsize = [defineVolumeLibraryAction operationItemActionParameterForName:@"Formatsize"];
+            formatsize.required = YES;
+            
+        } else {
+            OperationItemActionParameter *numberofvolumes = [defineVolumeLibraryAction operationItemActionParameterForName:@"Numberofvolumes"];
+            numberofvolumes.hidden = YES;
+        }
+        
+        if (!(storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieSequential)) {
+            OperationItemActionParameter *location = [defineVolumeLibraryAction operationItemActionParameterForName:@"Location"];
+            location.hidden = YES;
+        }
+        
     } else {
         defineVolumeLibraryAction.hidden = YES;
         //
         // all other actions
         //
         
-        // not for Centera
-        if (([Common string:storagePool.deviceClassName isEqualToString:@"CENTERA"])) {
-            [OperationItemActionsReader hideOperationItemActions:result withValues:
-             [NSArray arrayWithObjects:
-              @"DEFine Volume",
-              @"RESTORE Volume",
-              @"MOVe Data",
-              nil] forKey:actionNameKey];
-        }
-
         // not for recl.Type SNAPlock
         if (([Common string:storagePool.reclamationType isEqualToString:@"SNAPlock"])) {
             [OperationItemActionsReader hideOperationItemActions:result withValues:
@@ -265,6 +280,30 @@
             ) {
             [OperationItemActionsReader operationItemActionForName:@"VARy ONline" inArray:result].hidden = YES;
             [OperationItemActionsReader operationItemActionForName:@"VARy OFline" inArray:result].hidden = YES;
+        }
+        
+        // Update Volume checks
+        OperationItemAction *updateVolumeLibraryAction = [OperationItemActionsReader operationItemActionForName:@"UPDate Volume"
+                                                          inArray:result];
+        
+        OperationItemActionParameter *updateAccessParam  = [updateVolumeLibraryAction operationItemActionParameterForName:@"ACCess"];                                                                                               
+        
+        if (![Common string:storagePool.storagePoolType isEqualToString:poolTypePrimary]) {
+            [OperationItemActionsReader hideOperationItemActionParameterValues:@[@"UNAVailable"] fromOperationItemActionParameter:updateAccessParam];
+        }
+        
+        if (![Common string:storagePool.storagePoolDataFormat isEqualToString:poolTypeCopy]) {
+            [OperationItemActionsReader hideOperationItemActionParameterValues:@[@"DEStroyed"] fromOperationItemActionParameter:updateAccessParam];
+        }
+        
+        // not for Centera
+        if (([Common string:storagePool.deviceClassName isEqualToString:@"CENTERA"])) {
+            [OperationItemActionsReader hideOperationItemActions:result withValues:
+             [NSArray arrayWithObjects:
+              @"DEFine Volume",
+              @"RESTORE Volume",
+              @"MOVe Data",
+              nil] forKey:actionNameKey];
         }
     }
 

@@ -420,6 +420,14 @@
     return self.isUpdateActionParameterValue && self.operationItems.count == 1;
 }
 
+- (BOOL)hasContent {
+    return self.content != nil;
+}
+
+- (id)content {
+    return self.parameterValue.operationItemActionParameterValue.content;
+}
+
 - (NSString *)currentUpdateValue {
     if (!_currentUpdateValue) {
         if (self.updatePropertyName) {
@@ -504,7 +512,7 @@
                         content = [Common stringWithSpacesQuoted:valueWithContent.content];
                     }    
                 } else { // custom cells are responsable for there content. they are not pre-defined
-                    content = parameter.parameterValue.operationItemActionParameterValue.content;
+                    content = parameter.content;
                 }
                 
                 if (parameter.isUpdateMode) {

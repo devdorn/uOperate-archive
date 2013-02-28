@@ -124,7 +124,7 @@
     return nil;
 }
 
-+ (NSArray *)hideOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
++ (NSArray *)hideOperationItemActions:(NSArray *)operationItemActions forParametersWithValues:(NSArray *)values forKey:(NSString *)key {
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
         OperationItemAction *action = evaluatedObject;
         
@@ -151,7 +151,7 @@
     }
 }
 
-+ (void)hideOperationItemActionsParameterValues:(NSArray *)values
++ (void)hideOperationItemActionParameterValues:(NSArray *)values
                     fromOperationItemActionParameter:(OperationItemActionParameter *)parameter {
     for (NSString *parameterValue in values) {
         [parameter operationItemActionValueWithContent:@"VOLumesonly" isVisible:NO];    
@@ -172,7 +172,7 @@
 }
 
 
-+ (NSArray *)disableOperationItemActionsParameters:(NSArray *)operationItemActions withValues:(NSArray *)values forKey:(NSString *)key {
++ (NSArray *)disableOperationItemActions:(NSArray *)operationItemActions forParametersWithValues:(NSArray *)values forKey:(NSString *)key {
     NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
         OperationItemAction *action = evaluatedObject;
         
