@@ -62,6 +62,11 @@
   }];
 }
 
+- (NSArray *)operationItemActionsForSelectedOperationItems {
+    self.currentActions = [StoragePoolVolume operationItemActionsForOperationItems:self.selectedItems withStoragePool:self.currentStoragePool andVersion:self.currentServer.version];
+    return self.currentActions;
+}
+
 #pragma mark - TableView
 
 - (NSInteger)maximumSelectionCount {

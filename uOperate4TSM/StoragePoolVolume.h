@@ -45,4 +45,7 @@
 //@property (nonatomic) DeviceClassAccessStrategie deviceClassAccessStrategie;
 //@property (nonatomic, copy) NSString *reclamationType;
 
+
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems withStoragePool:(StoragePool *)storagePool andVersion:(NSString *)version;
+
 @end

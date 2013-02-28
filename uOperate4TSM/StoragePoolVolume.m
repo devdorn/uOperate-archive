@@ -164,7 +164,7 @@
 
 }
 
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems withStoragePool:(StoragePool *)storagePool andVersion:(NSString *)version {
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:StoragePoolVolume.operationItemTypeForClass
                                                                                      andOperationItems:operationItems];
     
@@ -177,18 +177,13 @@
     OperationItemActionParameter *volumeNameParameter = [defineVolumeLibraryAction operationItemActionParameterForName:@"volume_name"];
 
     if (operationItems.count == 0) {
+        //
+        // only define Action!
+        //
         [OperationItemActionsReader hideOperationItemActions:result exceptName:defineVolumeLibraryAction.name];
         
         // dummy!!!
-        volumeNameParameter.validationExpressions = nil;
-        
-    } else {
-    
-        // all volumes have the same pool, we need it
-        StoragePool *storagePool =  ((StoragePoolVolume *)[operationItems objectAtIndex:0]).storagePool;
-        
-       
-        
+        //volumeNameParameter.validationExpressions = nil;
         
         // Dynamic validationExpression!!
         /*
@@ -205,7 +200,7 @@
          <string><![CDATA[[A-Z][A-Z0-9]{0,31}]]></string>
          </array>
          */
-
+        
         // all volumes have the same deviceclass as the pool, so we check the pool deviceclass
         if (volumeNameParameter.validationExpressions.count == 5) {
             if ([Common string:storagePool.deviceClassName isEqualToString:@"DISK"]
@@ -222,7 +217,13 @@
                 volumeNameParameter.validationExpressions = @[[volumeNameParameter.validationExpressions objectAtIndex:4]];
             }
         }
-
+    } else {
+        defineVolumeLibraryAction.hidden = YES;
+        //
+        // all other actions
+        //
+        
+        
     }
 
     // only enabled actions
