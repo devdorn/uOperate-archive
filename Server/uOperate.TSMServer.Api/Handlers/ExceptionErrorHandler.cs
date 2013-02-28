@@ -21,7 +21,13 @@ namespace uOperate.TSMServer.Api.Handlers {
                 var exception = new ApplicationException(string.Format("{0} Message= '{1}'", info, content));
                 LogError(exception);
 
-                ApiResult result = new ApiResult(ResultStatusCodes.Error, Resource.Error_Unexpected);
+                ApiResult result = new ApiResult {
+                    Data = new string[] { },
+                    ResultStatus = new ResultStatus{
+                        Code = ResultStatusCodes.Error,
+                        Message = Resource.Error_Unexpected
+                    }
+                };
                 response = request.CreateResponse(response.StatusCode, result);
             }
             return response;

@@ -26,7 +26,14 @@ namespace uOperate.TSMServer.Api.Filters {
             }
 
             Logging.Log.Error(errorLogString, context.Exception);
-            ApiResult result = new ApiResult(ResultStatusCodes.Error, errorMessageString);
+
+            ApiResult result = new ApiResult {
+                Data = new string[]{},
+                ResultStatus = new ResultStatus {
+                    Code = ResultStatusCodes.Error,
+                    Message =errorMessageString
+                }
+            };
             
             context.Response =  context.Request.CreateResponse(HttpStatusCode.OK, result);
             base.OnException(context);

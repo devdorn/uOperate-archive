@@ -235,6 +235,7 @@ namespace uOperate.TSMServer.Api.Data {
             data.Add(new Capability(10300));
             data.Add(new Capability(10400));
             data.Add(new Capability(20100));
+            data.Add(new Capability(20200));
             return data;
         }
 
@@ -269,6 +270,11 @@ namespace uOperate.TSMServer.Api.Data {
                 if (item.OperationItemType == OperationItemType.StoragePool) {
                     for (int i = 20100; i < 20108; i++) {
                         data.Add(new Capability(20100 + ++count));
+                    }
+                }
+                if (item.OperationItemType == OperationItemType.StoragePoolVolume) {
+                    for (int i = 20200; i < 20208; i++) {
+                        data.Add(new Capability(20200 + ++count));
                     }
                 }
             }
