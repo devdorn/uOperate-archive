@@ -26,7 +26,7 @@
         self.title = [NSString stringWithFormat:@"%@ %@", [Common localizedStringWithLocalisationPrefix:@"ServerActivityQuickInfoLogMessageListViewController.title"], activity.activityId];
 
         self.currentActivity = activity;
-        self.requestFilter.filter = [[NSDictionary alloc]
+        self.requestFilter.filter = [[NSMutableDictionary alloc]
                                      initWithObjectsAndKeys:
                                      activity.activityId, @"activityId",
                                      [NSNumber numberWithInt:activity.serverActivityType], @"serverActivityType",

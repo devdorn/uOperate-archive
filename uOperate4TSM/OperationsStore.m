@@ -633,6 +633,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             withRequestIdentifier:(id)requestIdentifier
                          andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
     
+    NSString *storagePoolNameKey = @"storagePoolName";
+    RequestFilter *newfilter = [requestFilter copy];
+    if (![newfilter.filter objectForKey:storagePoolNameKey]) {
+        // Attention, we are expecting array as value...
+        [newfilter.filter setObject:@[storagePool.storagePoolName] forKey:storagePoolNameKey];
+    }
+    
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
