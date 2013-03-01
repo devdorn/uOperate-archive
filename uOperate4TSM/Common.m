@@ -9,6 +9,7 @@
 #import "Common.h"
 #import <QuartzCore/QuartzCore.h>
 #import "Capability.h"
+#import "UTMessageView.h"
 
 @implementation Common
 
@@ -660,9 +661,14 @@
         [result addObject:[Common localizedStringWithLocalisationPrefix:@"CommandExecutionResultDialog.noResult"]];
     }
     
-    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:[Common localizedStringWithLocalisationPrefix:@"CommandExecutionResultDialog.title"]
-                          message:[result componentsJoinedByString:@"\n"] onOk:^{}];
-    [alert show];
+//    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:[Common localizedStringWithLocalisationPrefix:@"CommandExecutionResultDialog.title"]
+//                          message:[result componentsJoinedByString:@"\n"] onOk:^{}];
+//    [alert show];
+    
+    UTMessageView *messageView = [[UTMessageView alloc] initWithFrame:CGRectMake(0, 0, 300, 500)
+                                                                title:[Common localizedStringWithLocalisationPrefix:@"CommandExecutionResultDialog.title"]
+                                                              message:[result componentsJoinedByString:@"\n"]];
+    [messageView show];
 }
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
