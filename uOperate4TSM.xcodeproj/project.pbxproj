@@ -143,8 +143,8 @@
 		015B5802166516C000150723 /* ActionCommand.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B5801166516C000150723 /* ActionCommand.m */; };
 		015B58051666705500150723 /* ActionsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B58041666705400150723 /* ActionsTableViewController.m */; };
 		015B580A1667BB7200150723 /* BaseUOperateModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B58091667BB7200150723 /* BaseUOperateModel.m */; };
-		015CB9BA16E0D2CC00A92169 /* UTMessageView.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9B916E0D2C800A92169 /* UTMessageView.m */; };
-		015CB9BB16E0D2CC00A92169 /* UTMessageView.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9B916E0D2C800A92169 /* UTMessageView.m */; };
+		015CB9C216E0EAC000A92169 /* ExecutionResultViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9C116E0EABE00A92169 /* ExecutionResultViewController.m */; };
+		015CB9C316E0EAC000A92169 /* ExecutionResultViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9C116E0EABE00A92169 /* ExecutionResultViewController.m */; };
 		01636335163053FB002CFA54 /* server_menu_bg~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 01636333163053FB002CFA54 /* server_menu_bg~ipad.png */; };
 		01636336163053FB002CFA54 /* server_menu_bg~iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 01636334163053FB002CFA54 /* server_menu_bg~iphone.png */; };
 		0163633A16313F80002CFA54 /* next_btn_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0163633716313F80002CFA54 /* next_btn_highlighted@2x.png */; };
@@ -1015,8 +1015,8 @@
 		015B58031666705200150723 /* ActionsTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionsTableViewController.h; sourceTree = "<group>"; };
 		015B58041666705400150723 /* ActionsTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ActionsTableViewController.m; sourceTree = "<group>"; };
 		015B58091667BB7200150723 /* BaseUOperateModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseUOperateModel.m; sourceTree = "<group>"; };
-		015CB9B816E0D2C700A92169 /* UTMessageView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UTMessageView.h; sourceTree = "<group>"; };
-		015CB9B916E0D2C800A92169 /* UTMessageView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UTMessageView.m; sourceTree = "<group>"; };
+		015CB9C016E0EABC00A92169 /* ExecutionResultViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ExecutionResultViewController.h; sourceTree = "<group>"; };
+		015CB9C116E0EABE00A92169 /* ExecutionResultViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ExecutionResultViewController.m; sourceTree = "<group>"; };
 		01636333163053FB002CFA54 /* server_menu_bg~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "server_menu_bg~ipad.png"; path = "Downsampled images/server_menu_bg~ipad.png"; sourceTree = "<group>"; };
 		01636334163053FB002CFA54 /* server_menu_bg~iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "server_menu_bg~iphone.png"; path = "Downsampled images/server_menu_bg~iphone.png"; sourceTree = "<group>"; };
 		0163633716313F80002CFA54 /* next_btn_highlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "next_btn_highlighted@2x.png"; sourceTree = "<group>"; };
@@ -2366,8 +2366,8 @@
 				0189D4681631717100A84A2B /* UTPopup.m */,
 				0189D46A1631722D00A84A2B /* UTAlertView.h */,
 				0189D46B1631722D00A84A2B /* UTAlertView.m */,
-				015CB9B816E0D2C700A92169 /* UTMessageView.h */,
-				015CB9B916E0D2C800A92169 /* UTMessageView.m */,
+				015CB9C016E0EABC00A92169 /* ExecutionResultViewController.h */,
+				015CB9C116E0EABE00A92169 /* ExecutionResultViewController.m */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -3267,7 +3267,7 @@
 				01FA71E116DB772B002B6EF7 /* ServerActivityLogMessage.m in Sources */,
 				01FA71E516DB81B9002B6EF7 /* ServerActivityQuickInfoLogMessageListViewController.m in Sources */,
 				015185C916DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.m in Sources */,
-				015CB9BB16E0D2CC00A92169 /* UTMessageView.m in Sources */,
+				015CB9C316E0EAC000A92169 /* ExecutionResultViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3411,7 +3411,7 @@
 				01FA71E016DB772B002B6EF7 /* ServerActivityLogMessage.m in Sources */,
 				01FA71E416DB81B9002B6EF7 /* ServerActivityQuickInfoLogMessageListViewController.m in Sources */,
 				015185C816DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.m in Sources */,
-				015CB9BA16E0D2CC00A92169 /* UTMessageView.m in Sources */,
+				015CB9C216E0EAC000A92169 /* ExecutionResultViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -64,7 +64,7 @@
                  inIdentifiersList:(NSArray *)capabilityIdentifiers;
 + (NSString *)accessibilityValueForObject:(id)object staticValue:(NSString *)staticValue;
 
-+ (void)showCommandExecutionResultDialog:(id)resultData;
++ (void)showCommandExecutionResultDialog:(id)resultData forUIViewController:(UIViewController *)currentViewController;
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
                         CGColorRef  endColor);

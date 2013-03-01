@@ -10,20 +10,6 @@
 
 @implementation BaseViewController
 
-#pragma mark - Cell Helper
-
-- (void)selectCell:(UITableViewCell *)cell {
-    if ([cell respondsToSelector:@selector(setSelectedStyle:)]) {
-        [cell performSelector:@selector(setSelectedStyle:) withObject:@"YES"];
-    }
-}
-
-- (void)deselectCell:(UITableViewCell *)cell {
-    if ([cell respondsToSelector:@selector(setSelectedStyle:)]) {
-        [cell performSelector:@selector(setSelectedStyle:) withObject:@"NO"];
-    }
-}
-
 - (void)removeBackgroundView {
     if (_backgroundView) {
         [_backgroundView removeFromSuperview];

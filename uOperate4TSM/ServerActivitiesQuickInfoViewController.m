@@ -186,7 +186,7 @@
                                          andBlock:^(id data, NSError *error)
      {
          if (data) {
-             [Common showCommandExecutionResultDialog:@[data]];
+             [Common showCommandExecutionResultDialog:@[data] forUIViewController:self];
          } else {
              if (error) {
                  UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];

@@ -9,7 +9,7 @@
 #import "Common.h"
 #import <QuartzCore/QuartzCore.h>
 #import "Capability.h"
-#import "UTMessageView.h"
+#import "ExecutionResultViewController.h"
 
 @implementation Common
 
@@ -648,27 +648,15 @@
     
 }
 
-+ (void)showCommandExecutionResultDialog:(id)resultData{
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-    for (ActionCommand *command in resultData) {
-        if (command.resultString.length > 0) {
-            //            [result addObject:[NSString stringWithFormat:@"%@\n%@\n", command.commandString, command.resultString]];
-            //            XLog(@"command=\"%@\" result=\"%@\"", command.commandString,  command.resultString);
-            [result addObject:[NSString stringWithFormat:@"%@\n", command.resultString]];
-        }
-    }
-    if (result.count == 0) {
-        [result addObject:[Common localizedStringWithLocalisationPrefix:@"CommandExecutionResultDialog.noResult"]];
-    }
++ (void)showCommandExecutionResultDialog:(NSArray *)resultData
+                     forUIViewController:(UIViewController *)currentViewController {
+    ExecutionResultViewController *resultController = [[ExecutionResultViewController alloc] initWithTitle:[Common localizedStringWithLocalisationPrefix:@"CommandExecutionResultDialog.title"] andResults:resultData];
     
-//    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:[Common localizedStringWithLocalisationPrefix:@"CommandExecutionResultDialog.title"]
-//                          message:[result componentsJoinedByString:@"\n"] onOk:^{}];
-//    [alert show];
-    
-    UTMessageView *messageView = [[UTMessageView alloc] initWithFrame:CGRectMake(0, 0, 300, 500)
-                                                                title:[Common localizedStringWithLocalisationPrefix:@"CommandExecutionResultDialog.title"]
-                                                              message:[result componentsJoinedByString:@"\n"]];
-    [messageView show];
+    UINavigationController *navigationController = [[UINavigationController alloc]
+                            initWithRootViewController:resultController];
+    [navigationController setModalPresentationStyle:UIModalPresentationFormSheet];
+    [navigationController setModalTransitionStyle:UIModalTransitionStyleCoverVertical];
+    [currentViewController presentViewController:navigationController animated:YES completion: nil];
 }
 
 void drawLinearGradient(CGContextRef context, CGRect rect, CGColorRef startColor,
