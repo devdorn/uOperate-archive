@@ -240,7 +240,6 @@
         }
         
         action.customPopUpController = [actionDict objectForKey:@"CustomPopUpController"];
-        action.subOperationItemsController = [actionDict objectForKey:@"SubOperationItemsController"];
         
         action.parameterGroups = [self operationItemActionParameterGroupsFromPlistArray:[actionDict objectForKey:@"ParameterGroups"] andOperationItemAction:action];
         

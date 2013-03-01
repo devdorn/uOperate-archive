@@ -24,7 +24,6 @@
 @property (nonatomic, copy, readonly) NSString *executionCommand;
 @property (nonatomic, copy, readonly) NSArray *executionCommands;
 @property (nonatomic, copy) NSString *customPopUpController;
-@property (nonatomic, copy) NSString *subOperationItemsController;
 @property (nonatomic, getter = isUpdateAction) BOOL updateAction;
 @property (nonatomic, getter = isValidForExecution, readonly) BOOL validForExecution;
 

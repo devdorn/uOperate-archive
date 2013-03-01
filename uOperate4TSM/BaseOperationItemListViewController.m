@@ -593,8 +593,7 @@
     
     NSString *message = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
     if (self.currentOperationItemAction.isParameterless
-        && !self.currentOperationItemAction.customPopUpController
-        && !self.currentOperationItemAction.subOperationItemsController) {
+        && !self.currentOperationItemAction.customPopUpController) {
         [self postCommandWithMessage:message andBlock:^(id data, NSError *error) {
             if (error) {
                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
@@ -605,29 +604,6 @@
         }];
         return;
     }
-    
-    // attention: we open one level deeper. no popup! THIS IS ALMOST DEPRICATED! Bad Design, so we don't use it for now....
-//    if (self.currentOperationItemAction.subOperationItemsController) {
-//        if (Common.isIPad) {
-//            [self hidePopover];
-//        }
-//        
-//        BaseOperationItemListViewController *operationsController = nil;
-//        Class viewControllerClass = NSClassFromString(self.currentOperationItemAction.subOperationItemsController);
-//        
-//        operationsController = [[viewControllerClass alloc] init];
-//        
-//        if ([operationsController respondsToSelector:@selector(setCurrentServer:)]) {
-//            [operationsController performSelector:@selector(setCurrentServer:) withObject:self.currentServer];
-//        }
-//        if ([operationsController respondsToSelector:@selector(setParentOperationItem:)]) {
-//            [operationsController performSelector:@selector(setParentOperationItem:) withObject:[self.currentOperationItemAction.operationItems  objectAtIndex:0]];
-//        }
-//
-//        [[self navigationController] pushViewController:operationsController animated:YES];
-//        
-//        return;
-//    }
     
     // popup/parameter handling
     UINavigationController *navigationController;
@@ -726,7 +702,6 @@
 }
 
 - (void)postCommandForPropertyDialogWithBlock:(void (^)(id data, NSError * error))block {
-    //self.currentOperationItemAction.executionCommand < to much!
     [self postCommandWithMessage:self.currentOperationItemAction.title andBlock:block];
 }
 
