@@ -51,10 +51,10 @@
     BaseCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
     if (!cell) {
         cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:cellIdentifier];
+        cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:16.0f];
+        cell.textLabel.numberOfLines = 0;
     }
-    cell.textLabel.font = [[UTThemeManager sharedTheme]fontOfSize:16.0f];
     cell.textLabel.text = command.resultString;
-    cell.textLabel.numberOfLines = 0;
     
     return cell;
 }
