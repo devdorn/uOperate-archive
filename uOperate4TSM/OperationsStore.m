@@ -100,14 +100,6 @@
     // mapping
     [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"status"];
 
-  
-// TODO: we get "Could not find an object mapping for keyPath: ''" if data is nil!
-    
-//    RKObjectMapping *nullDataMapping = [RKObjectMapping mappingForClass:[NSArray class]];
-//    [nullDataMapping mapKeyPath:@"" toAttribute:@"description"];
-//    nullDataMapping.ignoreUnknownKeyPaths = YES;
-//    [objectManager.mappingProvider setMapping:nullDataMapping forKeyPath:@"data"];
-    
     [objectManager.mappingProvider setMapping:TsmServerMappings.RKObjectMapping forKeyPath:@"data.tsmServers"];
     [objectManager.mappingProvider setSerializationMapping:[TsmServersMappings.RKObjectMapping inverseMapping]
                                                   forClass:[TsmServers class]];
