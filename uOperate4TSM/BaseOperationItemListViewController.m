@@ -20,6 +20,7 @@
 #import "PopoverBackgroundView.h"
 #import "ActionCommand.h"
 #import "Capability.h"
+#import "ExecutionResultViewController.h"
 
 #define ERROR_STRING @"'%@' must be implemented in subclasses of OperationsViewController."
 
@@ -599,7 +600,7 @@
                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
                 [alert show];
             } else {
-                [Common showCommandExecutionResultDialog:data];
+                [Common showCommandExecutionResultDialog:data forUIViewController:self];
             }
         }];
         return;
@@ -1087,7 +1088,7 @@
                 [alert show];
             } else {
                 [self dismissModalViewControllerAnimated:NO];
-                [Common showCommandExecutionResultDialog:data];
+                [Common showCommandExecutionResultDialog:data forUIViewController:self];
             }
         }];
     } else {
@@ -1096,6 +1097,18 @@
 }
 
 #pragma mark - Table Helper
+
+- (void)selectCell:(UITableViewCell *)cell {
+    if ([cell respondsToSelector:@selector(setSelectedStyle:)]) {
+        [cell performSelector:@selector(setSelectedStyle:) withObject:@"YES"];
+    }
+}
+
+- (void)deselectCell:(UITableViewCell *)cell {
+    if ([cell respondsToSelector:@selector(setSelectedStyle:)]) {
+        [cell performSelector:@selector(setSelectedStyle:) withObject:@"NO"];
+    }
+}
 
 - (void)selectTableViewCellForCurrentItem:(id)currentItem
                   forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath{

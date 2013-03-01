@@ -12,7 +12,4 @@
 
 @property (nonatomic, strong) UIView *backgroundView;
 
-- (void)selectCell:(UITableViewCell *)cell;
-- (void)deselectCell:(UITableViewCell *)cell;
-
 @end

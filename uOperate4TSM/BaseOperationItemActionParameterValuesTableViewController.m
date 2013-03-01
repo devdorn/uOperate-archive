@@ -90,6 +90,19 @@
 }
 
 #pragma mark - TableViewHelper
+
+- (void)selectCell:(UITableViewCell *)cell {
+    if ([cell respondsToSelector:@selector(setSelectedStyle:)]) {
+        [cell performSelector:@selector(setSelectedStyle:) withObject:@"YES"];
+    }
+}
+
+- (void)deselectCell:(UITableViewCell *)cell {
+    if ([cell respondsToSelector:@selector(setSelectedStyle:)]) {
+        [cell performSelector:@selector(setSelectedStyle:) withObject:@"NO"];
+    }
+}
+
 - (void)setCellValueForTableViewCell:(UITableViewCell *)cell withOpertionItemActionParameterValue:(OperationItemActionParameterValue *)possibleValue forParameterType:(NSString *)parameterType{
     
     // we have values to select

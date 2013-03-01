@@ -61,8 +61,6 @@
 //    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
 
     if (![RKObjectManager sharedManager]) {
-
-        // TODO: BaseUrl: get from Settings / License Information"
         _objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
     } else {
         _objectManager = [RKObjectManager sharedManager];

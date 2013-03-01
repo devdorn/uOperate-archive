@@ -199,18 +199,19 @@
 
 - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (self.showAlternateCellColoring) {
+        UIColor *backGroundColor;
+        
         // no background changes for "selected" cells
         // unfortunately the "selected" property has a different meaning in iOS, so we had to workarround this :(
         if (cell.tag == 815) {
-            [cell setBackgroundColor:[[UTThemeManager sharedTheme] selectedCellBackgroundColor]];
-            return;
+            backGroundColor = [[UTThemeManager sharedTheme] selectedCellBackgroundColor];
+        } else if (indexPath.row % 2 == 0) {
+            backGroundColor = [[UTThemeManager sharedTheme] alternateBackgroundColorForOperationItemCell];
+        } else {
+            backGroundColor = [[UTThemeManager sharedTheme] backgroundColorForOperationItemCell];
         }
         
-        if (indexPath.row % 2 == 0) {
-            [cell setBackgroundColor:[[UTThemeManager sharedTheme] alternateBackgroundColorForOperationItemCell]];
-        } else {
-            [cell setBackgroundColor:[[UTThemeManager sharedTheme] backgroundColorForOperationItemCell]];
-        }
+        cell.backgroundColor = backGroundColor;
     }
 }
 

@@ -114,5 +114,7 @@
 - (void)selectTableViewCellForCurrentItem:(id)currentItem forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath;
 - (void)deselectAll:(id)sender;
 - (void)selectAll:(id)sender;
+- (void)selectCell:(UITableViewCell *)cell;
+- (void)deselectCell:(UITableViewCell *)cell;
 
 @end
