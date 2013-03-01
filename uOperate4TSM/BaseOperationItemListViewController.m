@@ -1062,12 +1062,13 @@
                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
                 [alert show];
             } else {
-                [self dismissModalViewControllerAnimated:NO];
-                [Common showCommandExecutionResultDialog:data forUIViewController:self];
+                [self dismissViewControllerAnimated:YES completion:^{
+                    [Common showCommandExecutionResultDialog:data forUIViewController:self];
+                }];
             }
         }];
     } else {
-        [self dismissModalViewControllerAnimated:NO];
+        [self dismissViewControllerAnimated:YES completion:NULL];
     }
 }
 

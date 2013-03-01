@@ -346,8 +346,7 @@
 // successfully, or not, or cancelled.  In the failure case we display an
 // alert telling the user.
 {
-    [self dismissModalViewControllerAnimated:YES];
-    
+    [self dismissViewControllerAnimated:YES completion:NULL];
     switch (status) {
         case CredentialImportStatusCancelled: {
             [self updateStatus:@"Import cancelled"];

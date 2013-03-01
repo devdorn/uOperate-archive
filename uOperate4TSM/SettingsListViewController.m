@@ -60,8 +60,7 @@
     if (self.isSubController) {
         [[self navigationController] popViewControllerAnimated:YES];
     } else {
-        // TODO: call (delegate?) controller which presented us!
-        [self.parentViewController dismissModalViewControllerAnimated:YES];
+        [self.parentViewController dismissViewControllerAnimated:YES completion:NULL];
     }
 }
 

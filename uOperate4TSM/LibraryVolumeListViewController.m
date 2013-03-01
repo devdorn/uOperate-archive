@@ -134,7 +134,7 @@
     
     if (self.selectionMode == LibraryVolumesSelectionModeNone){
         // we are presented as modal View (Formsheet)
-        [self.parentViewController dismissModalViewControllerAnimated:YES];
+        [self.parentViewController dismissViewControllerAnimated:YES completion:NULL];
     } else {
         // we are presented as part of a property dialog (we had to select LibVols)
         [[self navigationController] popViewControllerAnimated:YES];

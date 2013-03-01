@@ -117,7 +117,7 @@
     self.viewController.delegate = nil;
 
     if (self.viewController.parentViewController != nil) {
-        [self.parentViewController dismissModalViewControllerAnimated:NO];
+        [self.parentViewController dismissViewControllerAnimated:YES completion:NULL];
     }
     self.viewController = nil;
 }
@@ -157,7 +157,7 @@ static BOOL kWorkAround_6291461 = YES;
     // When it's done, we'll get the -authenticationViewDidDisappear: callback 
     // to continue processing.
     
-    [self.parentViewController dismissModalViewControllerAnimated:YES];
+     [self.parentViewController dismissViewControllerAnimated:YES completion:NULL];
 
     if (kWorkAround_6291461) {
         // We do this work in -authenticationViewDidDisappear:, but it has know 

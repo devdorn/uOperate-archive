@@ -241,7 +241,7 @@
         [_alertView show];
     }
     
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:NULL];
 }
 
 #pragma mark - TableViewDelegate
