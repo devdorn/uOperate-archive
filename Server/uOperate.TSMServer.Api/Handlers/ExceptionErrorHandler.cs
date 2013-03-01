@@ -22,7 +22,7 @@ namespace uOperate.TSMServer.Api.Handlers {
                 LogError(exception);
 
                 ApiResult result = new ApiResult(ResultStatusCodes.Error, Resource.Error_Unexpected);
-                response = request.CreateResponse(response.StatusCode, result);
+                response = request.CreateResponse(HttpStatusCode.OK, result);
             }
             return response;
         }
