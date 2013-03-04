@@ -46,7 +46,7 @@
             NSString *checkinActionName = @"checkin libvolume";
             NSString *checkoutActionName = @"checkout libvolume";
             NSString *labelActionName = @"label libvolume";
-            NSString *libVolActionName = @"library volumes";
+            NSString *libVolActionName = @"list library volumes";
             
             
             if ([Common string:type isEqualToString:@"MANUAL"]) {

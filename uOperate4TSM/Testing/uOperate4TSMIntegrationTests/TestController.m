@@ -20,10 +20,10 @@
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
 
-//    [self initializeSettingsTests];
-//    [self initializeLibraryTests];
-//    [self initializePathTests];
-//    [self initializeStoragePoolTests];
+    [self initializeSettingsTests];
+    [self initializeLibraryTests];
+    [self initializePathTests];
+    [self initializeStoragePoolTests];
     [self initializeStoragePoolVolumeTests];
 }
 
