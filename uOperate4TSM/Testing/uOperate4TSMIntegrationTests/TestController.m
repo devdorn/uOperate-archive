@@ -11,6 +11,7 @@
 #import "KIFTestScenario+Library.h"
 #import "KIFTestScenario+Path.h"
 #import "KIFTestScenario+StoragePool.h"
+#import "KIFTestScenario+StoragePoolVolume.h"
 
 #define currentServer  @"Server_2"
 
@@ -19,10 +20,11 @@
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
 
-    [self initializeSettingsTests];
-    [self initializeLibraryTests];
-    [self initializePathTests];
-    [self initializeStoragePoolTest];
+//    [self initializeSettingsTests];
+//    [self initializeLibraryTests];
+//    [self initializePathTests];
+//    [self initializeStoragePoolTests];
+    [self initializeStoragePoolVolumeTests];
 }
 
 #pragma mark - library tests
@@ -37,7 +39,7 @@
     NSString *menu = @"Libraries";
     
     // select library menu
-    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withServer:currentServer]];
 
     // check for actions on current library
     [self addScenario:[KIFTestScenario libraryScenarioToTestLibraryTypeDependentActionsWithOperationItem:selectedLibrary]];
@@ -52,7 +54,7 @@
     NSString *menu = @"Libraries";
 
     // select library menu
-    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withServer:currentServer]];
     // sort
     [self addScenario:[KIFTestScenario scenarionToSortListWithName:menu byColumn:@"Primary Mgr." withDirection:SortDirectionDescending]];
     [self addScenario:[KIFTestScenario scenarionToSortListWithName:menu byColumn:@"Library Name" withDirection:SortDirectionAscending]];
@@ -63,7 +65,7 @@
     NSString *menu = @"Libraries";
     
     // select menu
-    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withServer:currentServer]];
 
     NSString *selectedItem;
     
@@ -104,7 +106,7 @@
     NSString *menu = @"Paths";
     
     // select menu
-    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withServer:currentServer]];
     
     NSString *selectedItem;
     
@@ -120,11 +122,11 @@
 }
 
 #pragma mark - storagepool tests
-- (void)initializeStoragePoolTest {
+- (void)initializeStoragePoolTests {
     NSString *menu = @"Storagepools";
     
 // select menu
-    [self addScenario:[KIFTestScenario scenarioToShowOperationItemList:menu withServer:currentServer]];
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withServer:currentServer]];
     
 //  check labels
     [self initializeStoragePoolScenariosToTestDetailLabelsForStoragePools];
@@ -277,6 +279,53 @@
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
     selectedItem = @"Test_AD_S_NATive_FILE";
     [self addScenario:[KIFTestScenario storagePoolScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+}
+
+#pragma mark - storagepool volume tests
+
+- (void)initializeStoragePoolVolumeTests {
+    NSString *menu = @"Storagepool Volumes";
+    NSString *storagePool = @"Test_P_S_NATive";
+    
+    // select menu with storagePool
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withSubMenue:storagePool withServer:currentServer]];
+    
+    //  check labels
+    [self initializeStoragePoolVolumeScenariosToTestDetailLabelsForStoragePoolVolumes];
+    
+    //  check actions
+    [self initializeStoragePoolVolumeScenariosToTestActionsForStoragePoolVolumes];
+    
+    //  check action properties
+    [self initializeStoragePoolScenariosToTestActionPropertiesForStoragePools];
+}
+
+- (void)initializeStoragePoolVolumeScenariosToTestDetailLabelsForStoragePoolVolumes {
+    NSString *selectedItem;
+    
+    // ensure detail labels
+    selectedItem = @"??";
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDetailLabelsForItem:selectedItem]];
+}
+
+
+- (void)initializeStoragePoolVolumeScenariosToTestActionsForStoragePoolVolumes {
+    NSString *selectedItem;
+    
+    selectedItem = @"??";
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+}
+
+
+- (void)initializeStoragePoolVolumeScenariosToTestActionPropertiesForStoragePoolVolumes {
+    NSString *selectedItem;
+    NSString *action;
+    
+    action = @"??";
+    
+    selectedItem = @"??";
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+
 }
 
 #pragma mark - settings test
