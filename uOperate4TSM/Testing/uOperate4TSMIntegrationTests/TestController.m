@@ -22,9 +22,9 @@
 
 //    [self initializeSettingsTests];
 //    [self initializeLibraryTests];
-    [self initializePathTests];
+//    [self initializePathTests];
 //    [self initializeStoragePoolTests];
-//    [self initializeStoragePoolVolumeTests];
+    [self initializeStoragePoolVolumeTests];
 }
 
 #pragma mark - library tests
