@@ -10,9 +10,11 @@
 #import "BaseUITableViewController.h"
 #import "TsmServer.h"
 
-@interface BasePanelViewController : BaseUITableViewController<UISplitViewControllerDelegate>
+@interface BasePanelViewController : BaseUITableViewController<UISplitViewControllerDelegate, UIPopoverControllerDelegate>
 
 @property (nonatomic, strong) TsmServer *currentServer;
+@property (nonatomic, strong) UIBarButtonItem *actionLogButton;
+@property (nonatomic, strong) UIPopoverController *infoPopover;
 
 - (id)initWithServer:(TsmServer *)server andStyle:(UITableViewStyle)style;
 

@@ -52,8 +52,18 @@
     return steps;
 }
 
-+ (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanel:(NSString *)currentServer {
++ (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanelWithServer:(NSString *)currentServer {
+   return [KIFTestStep stepsForIPhoneToGetBackToServerMenueFromOperationalPanelWithServer:currentServer withSubMenue:nil];
+}
+
++ (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanelWithServer:(NSString *)currentServer withSubMenue:(NSString *)subMenueName {
+    
     NSMutableArray *steps = [NSMutableArray array];
+    
+    if (subMenueName) {
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:subMenueName traits:UIAccessibilityTraitButton]];        
+    }
+    
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:[NSString stringWithFormat:@"%@ (OP)", currentServer] traits:UIAccessibilityTraitButton]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:[NSString stringWithFormat:@"Panels for %@", currentServer] traits:UIAccessibilityTraitButton]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"TSM Instances" traits:UIAccessibilityTraitButton]];
@@ -115,20 +125,33 @@
 }
 
 + (NSArray *)stepsToEnsureListForOperationItemMenue:(NSString *)menueName withServer:(NSString *)serverId {
+    return [KIFTestStep stepsToEnsureListForOperationItemWithMenue:menueName withSubMenueName:nil withServer:serverId];
+}
+
++ (NSArray *)stepsToEnsureListForOperationItemWithMenue:(NSString *)menueName withSubMenueName:(NSString *)subMenueName
+                                             withServer:(NSString *)serverId {
+    
     NSMutableArray *steps = [NSMutableArray array];
     
-    // choose server 
+    // choose server
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:serverId]];
     
     // choose Operational Panel
     [steps addObjectsFromArray:[KIFTestStep stepsToEnsureOperationalPanel]];
     
-    // choose Menu Libraries
+    // choose Menue
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:menueName]];
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:menueName]];
+    // choose SubMenue
+    if (subMenueName) {
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:subMenueName]];
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:subMenueName]];
+    }
+    
     [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Action" traits:UIAccessibilityTraitButton]];
     return steps;
 }
+
 
 + (id)stepToCancelParameterEditing {
     return [KIFTestStep stepToTapViewWithAccessibilityLabel:@"Cancel parameter editing" traits:UIAccessibilityTraitButton];

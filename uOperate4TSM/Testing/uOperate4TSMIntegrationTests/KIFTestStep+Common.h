@@ -20,6 +20,8 @@
 + (NSArray *)stepsToClosePopOver;
 + (NSArray *)stepsToOpenActionPropertiesForAction:(NSString *)actionName;
 + (NSArray *)stepsToEnsureListForOperationItemMenue:(NSString *)menueName withServer:(NSString *)serverId;
++ (NSArray *)stepsToEnsureListForOperationItemWithMenue:(NSString *)menueName withSubMenueName:(NSString *)subMenueName
+                                             withServer:(NSString *)serverId;
 
 + (id)stepToCancelParameterEditing;
 + (NSArray *)stepsToExecuteActionWithParameter;
@@ -27,7 +29,8 @@
 + (NSArray *)stepsToCancelActionParameterValue;
 + (NSArray *)stepsToChangeListValueForParameter:(NSString *)parameterName withValue:(NSString *)value;
 + (NSArray *)stepsToChangeListValueForParameter:(NSString *)parameterName withValue:(NSString *)value andDone:(BOOL)done;
-+ (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanel:(NSString *)currentServer;
++ (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanelWithServer:(NSString *)currentServer;
++ (NSArray *)stepsForIPhoneToGetBackToServerMenueFromOperationalPanelWithServer:(NSString *)currentServer withSubMenue:(NSString *)subMenueName;
 + (NSArray *)stepsToSortOperationItemListByColumn:(NSString *)column withDirection:(SortDirection)sortDirection;
 
 + (id)stepToTestNotNilAndNotEmpty:(id)value;

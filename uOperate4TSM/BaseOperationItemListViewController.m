@@ -73,12 +73,12 @@
                           action:@selector(refreshData:)];
     self.refreshButton.accessibilityLabel = @"Refresh";
     
-    self.actionLogButton = [[UIBarButtonItem alloc]
-                          initWithImage:[[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal]
-                          style:UIBarButtonItemStylePlain
-                          target:self
-                          action:@selector(showServerActivitiesInfo:event:)];
-    self.actionLogButton.accessibilityLabel = @"Action log";
+//    self.actionLogButton = [[UIBarButtonItem alloc]
+//                          initWithImage:[[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal]
+//                          style:UIBarButtonItemStylePlain
+//                          target:self
+//                          action:@selector(showServerActivitiesInfo:event:)];
+//    self.actionLogButton.accessibilityLabel = @"Action log";
 
     self.sortButton = [[UIBarButtonItem alloc]
                             initWithImage:[[UTThemeManager sharedTheme]sortBarButtonImageForState:UIControlStateNormal]
@@ -104,7 +104,7 @@
         [self handleFilterButtonDisplay];
     }
     
-    [navButtons addObject:self.actionLogButton];
+//    [navButtons addObject:self.actionLogButton];
     
     [[self navigationItem] setRightBarButtonItems:navButtons animated:YES];
 }
@@ -201,7 +201,7 @@
 
 - (void)enableAllButtons:(BOOL)enable {
     [self enableActionButton:enable];
-    [self enableActionLogButton:enable];
+//    [self enableActionLogButton:enable];
     [self enableRefreshButton:enable];
     [self enableSortButton:enable];
 }
@@ -217,12 +217,12 @@
                                                                                            : UIControlStateDisabled)];
 }
 
-- (void)enableActionLogButton:(BOOL)enable {
-    [[self actionLogButton] setEnabled:enable];
-    self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:((enable)
-                                                                                           ? UIControlStateNormal
-                                                                                           : UIControlStateDisabled)];
-}
+//- (void)enableActionLogButton:(BOOL)enable {
+//    [[self actionLogButton] setEnabled:enable];
+//    self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:((enable)
+//                                                                                           ? UIControlStateNormal
+//                                                                                           : UIControlStateDisabled)];
+//}
 
 - (void)enableSortButton:(BOOL)enable {
     [[self sortButton] setEnabled:enable];
@@ -385,32 +385,32 @@
     return result;
 }
 
-- (void)showServerActivitiesInfo:(id)sender event:(UIEvent*)event {
-    UIImage *selected = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateSelected];
-    UIImage *normal = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
-
-    if ([self.actionLogButton.image isEqual:normal]) {
-        if (Common.isIPad) {
-            // iPhone don't need a "selected state", because the screens are fullscreen size...
-            self.actionLogButton.image = selected;
-        }
-     
-        // workarround, because we need a sender with "bounds", which BarButton doesn't have
-        // [[event.allTouches anyObject] view]
-        [self showServerActivities:sender];
-    } else {
-        if (Common.isIPad) {
-            self.actionLogButton.image = normal;
-            [self hidePopover];
-        }
-    }
-}
+//- (void)showServerActivitiesInfo:(id)sender event:(UIEvent*)event {
+//    UIImage *selected = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateSelected];
+//    UIImage *normal = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
+//
+//    if ([self.actionLogButton.image isEqual:normal]) {
+//        if (Common.isIPad) {
+//            // iPhone don't need a "selected state", because the screens are fullscreen size...
+//            self.actionLogButton.image = selected;
+//        }
+//     
+//        // workarround, because we need a sender with "bounds", which BarButton doesn't have
+//        // [[event.allTouches anyObject] view]
+//        [self showServerActivities:sender];
+//    } else {
+//        if (Common.isIPad) {
+//            self.actionLogButton.image = normal;
+//            [self hidePopover];
+//        }
+//    }
+//}
 
 - (void)hidePopover {
     if (self.infoPopover && self.infoPopover.isPopoverVisible) {
         [self.infoPopover dismissPopoverAnimated: YES];
     }
-    self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
+//    self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
     if (self.requestFilter.filter.count) {
         self.filterButton.image = [[UTThemeManager sharedTheme]filterBarButtonImageForState:kUIControlStateActive];
     } else {
@@ -465,6 +465,7 @@
 - (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
     [self cancelRefreshData];
+    [self hidePopover];
 }
 
 - (void)viewDidLoad {
@@ -534,7 +535,7 @@
 
 #pragma mark - PopOverDelegate 
 - (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
-    self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
+//    self.actionLogButton.image = [[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal];
 }
 
 #pragma mark - OperationItemCellDelegate

@@ -49,26 +49,39 @@
     return scenario;
 }
 
-+ (id)scenarioToShowOperationItemList:(NSString *)menuName withServer:(NSString *)serverId {
-    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Show List for Menue %@", menuName]];
++ (id)scenarioToShowOperationItemListForMenueName:(NSString *)menueName withSubMenue:(NSString *)subMenueName withServer:(NSString *)serverId {
+    
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Show List for Menue %@ and SubMenue %@", menueName, (subMenueName) ? subMenueName: @" no submenue"]];
     
     KIFTestStep *testResult = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
-    
+        
         if (!Common.isIPad) {
             // test for existing of Main Menu
             if (![TestHelper hasAccessabilityElementWithLabel:@"TSM Instances"]) {
                 // go back (right now, we assume that we are at a operations list)
-                [scenario addStepsFromArray:[KIFTestStep stepsForIPhoneToGetBackToServerMenueFromOperationalPanel:serverId]];
+                if (!subMenueName) {
+                    NSString *backButtonText = nil;
+                    if ([Common string:menueName isEqualToString:@"StoragePool Volumes"]) {
+                        backButtonText = @"StoragePoolVolumes";
+                    }
+                    [scenario addStepsFromArray:[KIFTestStep stepsForIPhoneToGetBackToServerMenueFromOperationalPanelWithServer:serverId withSubMenue:backButtonText]];
+                }
             }
         }
         
-        [scenario addStepsFromArray:[KIFTestStep stepsToEnsureListForOperationItemMenue:menuName withServer:serverId]];
+        [scenario addStepsFromArray:[KIFTestStep stepsToEnsureListForOperationItemWithMenue:menueName withSubMenueName:subMenueName withServer:serverId]];
+        
         return KIFTestStepResultSuccess;
     }];
     
     [scenario addStep:testResult];
     
     return scenario;
+
+}
+
++ (id)scenarioToShowOperationItemListForMenueName:(NSString *)menueName withServer:(NSString *)serverId {
+    return [KIFTestScenario scenarioToShowOperationItemListForMenueName:menueName withSubMenue:nil withServer:serverId];
 }
 
 + (id)scenarionToSortListWithName:(NSString *)name byColumn:(NSString *)column withDirection:(SortDirection)sortDirection {

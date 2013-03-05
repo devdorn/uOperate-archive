@@ -643,7 +643,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolVolumesForServer:server andStoragePool:storagePool];
-            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:newfilter];
             block(filteredData, data.count, filteredData.count, nil);
         }];
         return;
@@ -652,7 +652,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server
                                                         withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeStoragePoolVolume]]
                          withServer:server
-                  withRequestFilter:requestFilter
+                  withRequestFilter:newfilter
               withRequestIdentifier:requestIdentifier
                          usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error)
         {
