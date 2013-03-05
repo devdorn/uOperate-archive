@@ -48,7 +48,7 @@
 
 
 - (NSMutableArray *)visibleParameters {
-    return [[self.parameters filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]] mutableCopy];
+    return [[self.parameters filteredArrayUsingPredicate:HIDDEN_PREDICATE] mutableCopy];
 }
 
 @end

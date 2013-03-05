@@ -165,8 +165,8 @@
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems withStoragePool:(StoragePool *)storagePool andVersion:(NSString *)version {
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:StoragePoolVolume.operationItemTypeForClass
-                                                                                     andOperationItems:operationItems];
+    
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:StoragePoolVolume.operationItemTypeForClass andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
@@ -185,7 +185,7 @@
     
     if (operationItems.count == 0) {
         //
-        // only define Action!
+        // only "Define" - Action!
         //
         [OperationItemActionsReader hideOperationItemActions:result exceptName:defineVolumeLibraryAction.name];
         
@@ -308,7 +308,7 @@
     }
 
     // only enabled actions
-    result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
+    result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
     return result;
 }

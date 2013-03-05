@@ -20,11 +20,11 @@
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
 
-    [self initializeSettingsTests];
-    [self initializeLibraryTests];
+//    [self initializeSettingsTests];
+//    [self initializeLibraryTests];
     [self initializePathTests];
-    [self initializeStoragePoolTests];
-    [self initializeStoragePoolVolumeTests];
+//    [self initializeStoragePoolTests];
+//    [self initializeStoragePoolVolumeTests];
 }
 
 #pragma mark - library tests

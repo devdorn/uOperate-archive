@@ -91,21 +91,23 @@
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
-    //    XLog();
     
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Datamover.operationItemTypeForClass
-                                                                                     andOperationItems:operationItems];
+    if (!operationItems.count) {
+        return nil;
+    }
+    
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Datamover.operationItemTypeForClass andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
     // "UPDate DATAMover" only, if only one item is selected
-    OperationItemAction *updateDatamover = [OperationItemActionsReader operationItemActionForName:@"UPDate DATAMover"
+    OperationItemAction *updateDatamover = [OperationItemActionsReader operationItemActionForIdentifier:10303
                                                                                              inArray:result];
     updateDatamover.hidden = (operationItems.count > 1);
     
     
     // only enabled actions
-    result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
+    result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
     return result;
 }

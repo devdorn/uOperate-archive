@@ -184,7 +184,7 @@
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     
-    if (!([operationItems count] > 0)) {
+    if (operationItems.count != 1) {
         return nil;
     }
     
@@ -418,7 +418,7 @@
     
     
     // only enabled actions
-    result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
+    result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
     return result;
 }

@@ -102,7 +102,10 @@
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
-    //    XLog();
+    
+    if (!operationItems.count) {
+        return nil;
+    }
     
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Path.operationItemTypeForClass
                                                                                      andOperationItems:operationItems];
@@ -110,8 +113,7 @@
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
     // "UPDate PATH" only, if only one item is selected
-    OperationItemAction *updatePathAction = [OperationItemActionsReader operationItemActionForName:@"UPDate PATH"
-                                                                                          inArray:result];
+    OperationItemAction *updatePathAction = [OperationItemActionsReader operationItemActionForIdentifier:10403 inArray:result];
     updatePathAction.hidden = (operationItems.count > 1);
     
     
@@ -133,7 +135,7 @@
     }
     
     // only enabled actions
-    result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
+    result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
     return result;
 }

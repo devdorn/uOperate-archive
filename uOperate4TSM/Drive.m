@@ -128,8 +128,12 @@
 #pragma mark - Actions
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Drive.operationItemTypeForClass
-                                                                                     andOperationItems:operationItems];
+   
+    if (!operationItems.count) {
+        return nil;
+    }
+    
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Drive.operationItemTypeForClass andOperationItems:operationItems];
 
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
@@ -147,7 +151,7 @@
     }
     
     // only enabled actions
-    result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
+    result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     return result;
 }
 
