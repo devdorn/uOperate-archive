@@ -285,11 +285,11 @@
 
 - (void)initializeStoragePoolVolumeTests {
     NSString *menu = @"Storagepool Volumes";
-    NSString *storagePool = @"Test_P_S_NATive";
     
-    // select menu with storagePool
-    [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withSubMenue:storagePool withServer:currentServer]];
     
+    // select menu of storagePools
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withServer:currentServer]];
+
     //  check labels
     [self initializeStoragePoolVolumeScenariosToTestDetailLabelsForStoragePoolVolumes];
     
@@ -297,15 +297,34 @@
     [self initializeStoragePoolVolumeScenariosToTestActionsForStoragePoolVolumes];
     
     //  check action properties
-    [self initializeStoragePoolScenariosToTestActionPropertiesForStoragePools];
+    [self initializeStoragePoolVolumeScenariosToTestActionPropertiesForStoragePoolVolumes];
 }
 
 - (void)initializeStoragePoolVolumeScenariosToTestDetailLabelsForStoragePoolVolumes {
     NSString *selectedItem;
-    
+
+    // DevClass = 3592
+    NSString *storagePool = @"Test_P_S_NATive";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    // do test
     // ensure detail labels
     selectedItem = @"??";
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDetailLabelsForItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+
+    // DevClass = LTO
+    storagePool = @"Test_P_R_NATive";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    // do test
+    // ensure detail labels
+    selectedItem = @"??";
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDetailLabelsForItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
 }
 
 

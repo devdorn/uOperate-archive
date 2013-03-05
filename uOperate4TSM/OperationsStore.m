@@ -1507,13 +1507,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     // primary
     // dataformat native and nonblock
-    StoragePool *primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    StoragePool *primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"3592" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
 
     [primaryStoragePools addObject:primaryStgPool];
     [result addObject:primaryStgPool];
     
-    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"LTO" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
 
     [primaryStoragePools addObject:primaryStgPool];

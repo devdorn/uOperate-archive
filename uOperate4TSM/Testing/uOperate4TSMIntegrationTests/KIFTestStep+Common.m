@@ -61,7 +61,7 @@
     NSMutableArray *steps = [NSMutableArray array];
     
     if (subMenueName) {
-    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:subMenueName traits:UIAccessibilityTraitButton]];        
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:subMenueName traits:UIAccessibilityTraitButton]];        
     }
     
     [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:[NSString stringWithFormat:@"%@ (OP)", currentServer] traits:UIAccessibilityTraitButton]];
@@ -148,7 +148,12 @@
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:subMenueName]];
     }
     
-    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Action" traits:UIAccessibilityTraitButton]];
+    // no action for stgPool volumes for now (development). Not sure, if we use the whole submenue stuff...
+    if (![Common string:menueName isEqualToString:@"StoragePool Volumes"]) {
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Action" traits:UIAccessibilityTraitButton]];
+    }
+
+    
     return steps;
 }
 

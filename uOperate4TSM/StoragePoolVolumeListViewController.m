@@ -147,21 +147,15 @@
     
     StoragePoolVolume *storagePoolVolume = [[self sourceItems] objectAtIndex:[indexPath row]];
     cell.accessibilityLabel = storagePoolVolume.title;
-    cell.accessibilityValue = [Common accessibilityValueForObject:storagePoolVolume staticValue:nil];
     
-    /*
-     	VOLUME_NAME: Name des Volumes.
-     	STATUS: Status des Volumes.
-        DEVCLASS_NAME: Name der verwendeten Device class.
-        
-        EST_CPACITY_MB: Geschätzte Kapazität des Volumes in MB.
-     	PCT_UTILIZED: Geschätzte Auslastung des Storagepools in Prozent.
-        ACCESS: Zugriffsart für dieses Volume.
-        
-        WRITE_ERRORS: Anzahl Schreibfehler.
-     	READ_ERRORS: Anzahl Lesefehler.
-     	TIMES_MOUNTED: Anzahl Mounts.
-     */
+    NSMutableString *aVal = [[Common accessibilityValueForObject:storagePoolVolume staticValue:nil] mutableCopy];
+    // we need aditional Information from StoragePool to test volume
+    [aVal appendFormat: @";storagePoolType=%@", self.currentStoragePool.storagePoolType];
+//    [aVal appendFormat: @";deviceClassName=%@", self.currentStoragePool.deviceClassName];
+    [aVal appendFormat: @";deviceClassAccessStrategie=%u", self.currentStoragePool.deviceClassAccessStrategie];
+    [aVal appendFormat: @";reclamationType=%@", self.currentStoragePool.reclamationType];
+    
+    cell.accessibilityValue = aVal;
     
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:storagePoolVolume.volumeName,
                                      storagePoolVolume.volumeStatus, storagePoolVolume.deviceClassName, nil];

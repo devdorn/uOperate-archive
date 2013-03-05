@@ -13,5 +13,7 @@
 + (id)storagePoolVolumeScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId;
 + (id)storagePoolVolumeScenarioToTestDetailLabelsForItem:(NSString *)itemId;
 + (id)storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:(NSString *)itemId;
++ (id)storagePoolVolumeScenarioToSelectStoragePool:(NSString *)itemId;
++ (id)storagePoolVolumeScenarioToGoBackToStoragePools;
 
 @end

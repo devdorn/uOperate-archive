@@ -51,7 +51,7 @@
 
 + (id)scenarioToShowOperationItemListForMenueName:(NSString *)menueName withSubMenue:(NSString *)subMenueName withServer:(NSString *)serverId {
     
-    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Show List for Menue %@ and SubMenue %@", menueName, (subMenueName) ? subMenueName: @" no submenue"]];
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Show List for Menue %@ and SubMenue %@", menueName, (subMenueName) ? subMenueName: @"no submenue"]];
     
     KIFTestStep *testResult = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
         
@@ -59,13 +59,14 @@
             // test for existing of Main Menu
             if (![TestHelper hasAccessabilityElementWithLabel:@"TSM Instances"]) {
                 // go back (right now, we assume that we are at a operations list)
-                if (!subMenueName) {
-                    NSString *backButtonText = nil;
+                NSString *backButtonText = nil;
+                if (subMenueName) {
                     if ([Common string:menueName isEqualToString:@"StoragePool Volumes"]) {
-                        backButtonText = @"StoragePoolVolumes";
+                        backButtonText = @"StoragePools";
                     }
-                    [scenario addStepsFromArray:[KIFTestStep stepsForIPhoneToGetBackToServerMenueFromOperationalPanelWithServer:serverId withSubMenue:backButtonText]];
                 }
+                [scenario addStepsFromArray:[KIFTestStep stepsForIPhoneToGetBackToServerMenueFromOperationalPanelWithServer:serverId withSubMenue:backButtonText]];
+                
             }
         }
         
