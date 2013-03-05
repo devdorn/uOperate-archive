@@ -70,9 +70,6 @@ namespace uOperate.TSMServer.Api.Data {
         private ExecutionCommand ExecuteCommandOnTsmServer(string serverId, ExecutionCommand executeCmd) {
             var result = "";
             var executeResults = tsmController.Execute(executeCmd.Command);
-            // if Error, than the error message is the result
-            //result = "well done at " + DateTime.Now.TimeOfDay;
-
             foreach (var item in executeResults) {
                 result += item + "\n";
             }
@@ -171,30 +168,13 @@ namespace uOperate.TSMServer.Api.Data {
 
         #region Generic Data Lists
 
-        public List<T> HandleDummyData<T>(DataFilter filter) {
-            if (typeof(T) == typeof(Library)) {
-                return DemoData.GetLibrariesForTsmServer(currentServer.Id).Cast<T>().ToList();
-            }
-
-            if (typeof(T) == typeof(Drive)) {
-                return DemoData.GetDrivesForTsmServer(currentServer.Id).Cast<T>().ToList();
-            }
-
-            if (typeof(T) == typeof(LibraryVolume)) {
-                string libraryName = "";
-                if (filter.Filter.ContainsKey("libraryName")) {
-                    libraryName = filter.Filter["libraryName"].First();
-                }
-                return DemoData.GetLibraryVolumesForLibrary(currentServer.Id, libraryName).Cast<T>().ToList();
-            }
-
-            return new List<T>();
-        }
-
-
         public RepositoryResult<T> GetListForType<T>(DataFilter filter) {
-            // get the rough data from tsmserver without filter
-            var roughData = QueryHelper.QueryAllItems<T>(tsmController, currentServer.Version);
+            // for some queries it's better to do the filtering on the server. So this function decides when to use 
+            // sql where clause
+            string whereClause = WhereClauseForSQL<T>(filter);
+
+            // get the rough data from tsmserver (without filter, if whereClause is null);
+            var roughData = QueryHelper.QueryAllItems<T>(tsmController, currentServer.Version, whereClause);
 
             // DUMMY!!
             if (roughData.Count == 0) {
@@ -244,6 +224,52 @@ namespace uOperate.TSMServer.Api.Data {
 
         public IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, BaseOperationItems operationItems, OperationItemType operationItemType) {
             return DemoData.GetUpdatesForOperationItems(serverId, operationItems, operationItemType);
+        }
+
+        private string WhereClauseForSQL<T>(DataFilter filter) {
+            string result = null;
+            if (filter == null || filter.Filter == null) return null;
+
+            if (typeof(T) == typeof(LibraryVolume)) {
+                string value = "";
+                string key = "libraryName";
+                if (filter.Filter.ContainsKey(key)) {
+                    value = filter.Filter[key].First();
+                    filter.Filter.Remove(key);
+                    result = string.Format("LIBRARY_NAME = '{0}'", value);
+                }
+            }
+
+            if (typeof(T) == typeof(StoragePoolVolume)) {
+                string value = "";
+                string key = "storagePoolName";
+                if (filter.Filter.ContainsKey(key)) {
+                    value = filter.Filter[key].First();
+                    filter.Filter.Remove(key);
+                    result = string.Format("STGPOOL_NAME = '{0}'", value);
+                }
+            }
+            return result;
+        }
+
+        private List<T> HandleDummyData<T>(DataFilter filter) {
+            if (typeof(T) == typeof(Library)) {
+                return DemoData.GetLibrariesForTsmServer(currentServer.Id).Cast<T>().ToList();
+            }
+
+            if (typeof(T) == typeof(Drive)) {
+                return DemoData.GetDrivesForTsmServer(currentServer.Id).Cast<T>().ToList();
+            }
+
+            if (typeof(T) == typeof(LibraryVolume)) {
+                string libraryName = "";
+                if (filter.Filter != null && filter.Filter.ContainsKey("libraryName")) {
+                    libraryName = filter.Filter["libraryName"].First();
+                }
+                return DemoData.GetLibraryVolumesForLibrary(currentServer.Id, libraryName).Cast<T>().ToList();
+            }
+
+            return new List<T>();
         }
 
         public void Dispose() {

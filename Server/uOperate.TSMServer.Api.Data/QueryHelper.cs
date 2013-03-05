@@ -65,16 +65,16 @@ namespace uOperate.TSMServer.Api.Data {
             return result;
         }
 
-        public static List<T> QueryAllItems<T>(DsmadmProcessController tsmController, string serverVersion) {
+        public static List<T> QueryAllItems<T>(DsmadmProcessController tsmController, string serverVersion, string whereClause = null) {
             if (typeof(T).BaseType != typeof(BaseOperationItem)) {
                 throw new ArgumentException("<T> must be an BaseOperationItem");
             }
 
             List<PropertyInfo> queriedProperties = GetAllQueryableProperties<T>(serverVersion);
             var queryFields = GetQueryFieldsString(queriedProperties);
-            var formatString = "select {0} from {1}";
-            var query = string.Format(formatString, queryFields, GetTsmTableName<T>());
-
+            var formatString = "select {0} from {1}{2}";
+            var query = string.Format(formatString, queryFields, GetTsmTableName<T>(),
+                                        ((!string.IsNullOrWhiteSpace(whereClause)) ? " where " + whereClause : ""));
             var queryResult = tsmController.Query(query);
             List<T> result = GetObjectsForQueryResult<T>(queryResult, queriedProperties);
 
@@ -106,7 +106,7 @@ namespace uOperate.TSMServer.Api.Data {
             return whereClause.ToString();
         }
 
-        private static Dictionary<string, string>ToKeysDictionary(this List<ContextKey> contextKeys){
+        private static Dictionary<string, string> ToKeysDictionary(this List<ContextKey> contextKeys) {
             Dictionary<string, string> result = new Dictionary<string, string>();
             foreach (var ck in contextKeys) {
                 result.Add(ck.Key, ck.Value);
@@ -225,7 +225,7 @@ namespace uOperate.TSMServer.Api.Data {
                     if (string.IsNullOrWhiteSpace(contextKey.Value)) {
                         // fallback, if we are comming from "GetUpdatedItems", where w only have BaseOperationItem
                         if (obj.ItemKeys.ContainsKey(contextKey.Key)) {
-                            contextKey.Value = obj.ItemKeys[contextKey.Key];    
+                            contextKey.Value = obj.ItemKeys[contextKey.Key];
                         }
                     }
                     contextKey.PropertyType = pi.PropertyType;
