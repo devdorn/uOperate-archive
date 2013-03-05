@@ -37,7 +37,7 @@
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) TsmServer *currentServer;
 @property (nonatomic, strong) UIBarButtonItem *refreshButton;
-@property (nonatomic, strong) UIBarButtonItem *actionLogButton;
+//@property (nonatomic, strong) UIBarButtonItem *actionLogButton;
 @property (nonatomic, strong) UIBarButtonItem *sortButton;
 @property (nonatomic, strong) UIBarButtonItem *filterButton;
 @property (nonatomic, strong) UIBarButtonItem *actionButton;
@@ -83,7 +83,7 @@
 
 - (void)enableActionButton:(BOOL)enable;
 - (void)enableRefreshButton:(BOOL)enable;
-- (void)enableActionLogButton:(BOOL)enable;
+//- (void)enableActionLogButton:(BOOL)enable;
 - (void)enableSortButton:(BOOL)enable;
 - (void)enableAllButtons:(BOOL)enable;
 
