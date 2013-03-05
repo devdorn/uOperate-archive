@@ -465,6 +465,7 @@
 - (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
     [self cancelRefreshData];
+    [self hidePopover];
 }
 
 - (void)viewDidLoad {
