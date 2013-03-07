@@ -17,14 +17,81 @@
 + (id)storagePoolVolumeScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId {
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test Properties for Action %@ and Item %@", actionName, itemId]];
 
-    // dummy
-    [scenario addStep:[KIFTestStep stepThatSucceeds]];
+    KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
+        
+        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
+        NSMutableArray *steps = [[NSMutableArray alloc] init];
+        
+        NSString *pooltype = [values objectForKey:@"storagePoolType"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item pooltype '%@'", pooltype]]];
+        
+        DeviceClassAccessStrategie accessStrategy = [[values objectForKey:@"deviceClassAccessStrategie"] integerValue];
+        
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item AccessStrategy %@ %u",
+                                                               ((accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"), accessStrategy]]];
+        
+        NSString *poolFormat = [values objectForKey:@"storagePoolDataFormat"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item poolformat '%@'", poolFormat]]];
+        
+        NSString *deviceClass = [values objectForKey:@"deviceClassName"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item deviceClass '%@'", deviceClass]]];
+        
+        
+        // select item
+        [steps addObject:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        // open action sheet
+        [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionSheet]];
+        
+        // open properties window
+        [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionPropertiesForAction:actionName]];
+        
+        // run the differend tests
+        if ([Common string:actionName isEqualToString:@"define volume"]) {
+            // TODO: we can't run Test without selecting volume (because the values are in the accesability label!
+        }
+        
+        if ([Common string:actionName isEqualToString:@"update volume"]) {
+            [steps addObjectsFromArray:[KIFTestStep storagePoolVolumeStepsToEnsureUpdateParameterAndValuesForAccessStrategie:accessStrategy
+                                                                                                                 andPooltype:pooltype]];
+        }
+        
+        // audit volume
+        // nothing to test
+
+        // delete volume
+        // nothing to test
+
+        // restore volume
+        if ([Common string:actionName isEqualToString:@"restore volume"]) {
+            [steps addObjectsFromArray:[KIFTestStep storagePoolVolumeStepsToEnsureRestoreParameterAndValues]];
+        }
+
+        // move data
+        // nothing to test
+        
+        // vary online / offline
+        // nothing to test
+        
+        // since we don't have all parameters jet to execute and we don't want to save the values > cancel the dialog when finished
+        [steps addObject:[KIFTestStep stepToCancelParameterEditing]];
+        
+        // de-select item
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        [scenario addStepsFromArray:steps];
+        
+        return KIFTestStepResultSuccess;
+    }];
+    
+    [scenario addStep:wrapper];
     
     return scenario;
 }
 
 + (id)storagePoolVolumeScenarioToTestDetailLabelsForItem:(NSString *)itemId {
-     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test detail labels for itemId %@", itemId]];
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test detail labels for itemId %@", itemId]];
     
     KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
         
