@@ -1538,13 +1538,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     [primaryStoragePools addObject:primaryStgPool];
     [result addObject:primaryStgPool];
 
-    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NONblock" pooltype:@"PRimary" dataFormat:@"NONblock" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NONblock" pooltype:@"PRimary" dataFormat:@"NONblock" deviceClassName:@"FILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
     
     [primaryStoragePools addObject:primaryStgPool];
     [result addObject:primaryStgPool];
     
-    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NONblock" pooltype:@"PRimary" dataFormat:@"NONblock" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NONblock" pooltype:@"PRimary" dataFormat:@"NONblock" deviceClassName:@"DISK" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
     
     [primaryStoragePools addObject:primaryStgPool];
@@ -1552,25 +1552,25 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 
     
     // dataformat !native and !nonblock
-    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NDMPDump" pooltype:@"PRimary" dataFormat:@"NDMPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NDMPDump" pooltype:@"PRimary" dataFormat:@"NDMPDump" deviceClassName:@"CARTRIDGE" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
     
     [primaryStoragePools addObject:primaryStgPool];
     [result addObject:primaryStgPool];
     
-    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NDMPDump" pooltype:@"PRimary" dataFormat:@"NDMPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NDMPDump" pooltype:@"PRimary" dataFormat:@"NDMPDump" deviceClassName:@"OPTICAL" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
     
     [primaryStoragePools addObject:primaryStgPool];
     [result addObject:primaryStgPool];
     
-    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NETAPPDump" pooltype:@"PRimary" dataFormat:@"NETAPPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    primaryStgPool = [self storagePoolWithName:@"Test_P_S_NETAPPDump" pooltype:@"PRimary" dataFormat:@"NETAPPDump" deviceClassName:@"WORM" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
     
     [primaryStoragePools addObject:primaryStgPool];
     [result addObject:primaryStgPool];
     
-    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NETAPPDump" pooltype:@"PRimary" dataFormat:@"NETAPPDump" deviceClassName:@"deviceClassName" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    primaryStgPool = [self storagePoolWithName:@"Test_P_R_NETAPPDump" pooltype:@"PRimary" dataFormat:@"NETAPPDump" deviceClassName:@"REMOVABLEFILE" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
     
     [primaryStoragePools addObject:primaryStgPool];

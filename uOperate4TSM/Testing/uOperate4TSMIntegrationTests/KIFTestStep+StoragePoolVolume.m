@@ -31,36 +31,38 @@
         // we need to set the mandatory value "volume_name" to check, if Numberofvolumes/Formatsize stuff works
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"volume_name"]];
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"volume_name"]];
-        [steps addObject:[KIFTestStep stepToEnterText:@"opt/tivoli/tsm/server/bin/sbkup01.dsm" intoViewWithAccessibilityLabel:@"volume_name"]];
+        [steps addObject:[KIFTestStep stepToEnterText:@"opt/tivoli/tsm/server/bin/sbkup01.dsm" intoViewWithAccessibilityLabel:@"volume_name_field"]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
         [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
 
         
         // Enter text > Numberofvolumes
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Numberofvolumes"]];
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Numberofvolumes"]];
-        [steps addObject:[KIFTestStep stepToEnterText:@"123" intoViewWithAccessibilityLabel:@"Numberofvolumes"];
+        [steps addObject:[KIFTestStep stepToEnterText:@"123" intoViewWithAccessibilityLabel:@"Numberofvolumes_field"]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
         [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
         
         // delete text > Formatsize
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Formatsize"]];
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Formatsize"]];
-        [steps addObject:[KIFTestStep stepToEnterText:@"" intoViewWithAccessibilityLabel:@"Formatsize"]];
+        [steps addObject:[KIFTestStep stepToEnterText:@"" intoViewWithAccessibilityLabel:@"Formatsize_field"]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
         [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
 
         // check execute > must be disabled
-        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Execute action" traits:UIAccessibilityTraitButton || UIAccessibilityTraitNotEnabled]];
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Execute action disabled" traits:UIAccessibilityTraitButton || UIAccessibilityTraitNotEnabled]];
 
         // add text > Formatsize
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Formatsize"]];
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Formatsize"]];
-        [steps addObject:[KIFTestStep stepToEnterText:@"123" intoViewWithAccessibilityLabel:@"Formatsize"]];
+        [steps addObject:[KIFTestStep stepToEnterText:@"123" intoViewWithAccessibilityLabel:@"Formatsize_field"]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToTapDoneOnKeyboard]];
         [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
 
          // check execute? Must be enabled now
-         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Execute action" traits:UIAccessibilityTraitButton || UIAccessibilityTraitNotEnabled]];
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Execute action" traits:UIAccessibilityTraitButton]];
          
-        [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
-        
     } else {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Numberofvolumes"]];
     }

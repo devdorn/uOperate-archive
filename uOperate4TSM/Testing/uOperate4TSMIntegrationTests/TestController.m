@@ -411,15 +411,28 @@
     // define volume is curently not available, because we connot test without selecting an item (yet)!
 
     action = @"define volume";
+    
     // primary
+    // to test volume name we have to check different deviceclasses
+    // NO File/Disk > no Numberofvolumes
     storagePool = @"Test_P_S_NATive";
     // select storage pool
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
     selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
-    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestPropertiesForAction:action withOperationItem:selectedItem nonSelect:YES]];
     // go back
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
     
+    // DeviceType File
+    storagePool = @"Test_C_R_NATive_FILE";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestPropertiesForAction:action withOperationItem:selectedItem nonSelect:YES]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+
     action = @"update volume";
     
     // primary

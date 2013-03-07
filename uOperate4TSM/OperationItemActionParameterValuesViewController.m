@@ -149,10 +149,11 @@
     
     [self handleTextInputForText:text forCustomCell:baseFormFieldCell];
     
-    // only for number cell go back after input(?)
-    if ([Common string:self.operationItemActionParameter.type isEqualToString:kNumericParameter]) {
-        [[self navigationController] popViewControllerAnimated:YES];
-    }
+//    // only for number cell go back after input(?)
+//    NO: makes no sense (or?) I don't know. Or am I....
+//    if ([Common string:self.operationItemActionParameter.type isEqualToString:kNumericParameter]) {
+//        [[self navigationController] popViewControllerAnimated:YES];
+//    }
     
     return YES;
 }
@@ -244,7 +245,8 @@
         if ([Common string:identifier isEqualToString:kNumericParameter]) {
             ffCell.textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
         }
-        ffCell.textField.accessibilityLabel = self.operationItemActionParameter.name;
+        ffCell.textField.autocorrectionType = UITextAutocorrectionTypeNo;
+        ffCell.textField.accessibilityLabel = [NSString stringWithFormat:@"%@_field", self.operationItemActionParameter.name];
     } else if ([Common string:identifier isEqualToString:kTextParameter]) {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:TextViewCell.cellIdentifier];
         if (!cell) {
@@ -255,7 +257,8 @@
         TextViewCell *tvCell = (TextViewCell *)cell;
         tvCell.delegate = self;
         tvCell.validationExpressions = self.operationItemActionParameter.validationExpressions;
-        tvCell.textView.accessibilityLabel = self.operationItemActionParameter.name;
+        tvCell.textView.autocorrectionType = UITextAutocorrectionTypeNo;
+        tvCell.textView.accessibilityLabel = [NSString stringWithFormat:@"%@_field", self.operationItemActionParameter.name];
     } else if (customCellName.length) {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
     } else {
