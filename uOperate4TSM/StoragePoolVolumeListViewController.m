@@ -36,14 +36,17 @@
     if ([Common string:operationItemAction.name isEqualToString:@"DEFine Volume"]) {
         OperationItemActionParameter *formatsize =  [operationItemAction operationItemActionParameterForName:@"Formatsize"];
         OperationItemActionParameter *numberofvolumes =  [operationItemAction operationItemActionParameterForName:@"Numberofvolumes"];
-        if (numberofvolumes.hasContent ||
-            ([Common string:self.currentStoragePool.deviceClassName isEqualToString:@"DISK"]
-             || [Common string:self.currentStoragePool.deviceClassName isEqualToString:@"FILE"])) {
+        
+        if (numberofvolumes.hasContent) {
             formatsize.required = YES;
         } else {
             formatsize.required = NO;
         }
-        formatsize.validParameterValue = (formatsize.required && !formatsize.hasContent);
+        
+        if ((formatsize.isRequired && !formatsize.hasContent)) {
+            formatsize.validParameterValue = NO;
+        }
+        
         result &= formatsize.validParameterValue;
     }
     

@@ -15,15 +15,63 @@
 
     NSMutableArray *steps = [NSMutableArray array];
     
-//    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Preview"]];
-//    
-//    if (accessStrategie == DeviceClassAccessStrategieSequential) {
-//        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"VOLumesonly"]];
-//    } else {
-//        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"VOLumesonly"]];
-//    }
-//    
-//    [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
+    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"ACCess"]];
+    
+    if ([Common string:pooltype isEqualToString:@"COPY"]) {
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"UNAVailable"]];
+    } else {
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"UNAVailable"]];
+    }
+    
+    [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
+    
+    if ([Common string:deviceClassName isEqualToString:@"DISK"]
+        || [Common string:deviceClassName isEqualToString:@"FILE"]) {
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Numberofvolumes"]];
+        
+        // Enter text
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Numberofvolumes"]];
+        [steps addObject:[KIFTestStep stepToEnterText:@"123" intoViewWithAccessibilityLabel:@"Numberofvolumes"];
+
+        [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+        
+        // delete text
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Formatsize"]];
+        [steps addObject:[KIFTestStep stepToEnterText:@"" intoViewWithAccessibilityLabel:@"Formatsize"]];
+
+        [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+
+        // check execute?
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Execute action" traits:UIAccessibilityTraitButton || UIAccessibilityTraitNotEnabled]];
+
+        // add text
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Formatsize"]];
+        [steps addObject:[KIFTestStep stepToEnterText:@"123" intoViewWithAccessibilityLabel:@"Formatsize"]];
+         
+        [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+
+
+         // todo: fill param volume_name
+         // check wich values are acceptable for DiSK/FILE!
+         
+         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"volume_name"]];
+         [steps addObject:[KIFTestStep stepToEnterText:@"???" intoViewWithAccessibilityLabel:@"volume_name"]];
+         
+         [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+         
+         // check execute? Must be enabled now
+         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Execute action" traits:UIAccessibilityTraitButton || UIAccessibilityTraitNotEnabled]];
+
+         
+        [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
+
+        
+    } else {
+        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Numberofvolumes"]];
+    }
+    
+    
+        
     
     return steps;
 }

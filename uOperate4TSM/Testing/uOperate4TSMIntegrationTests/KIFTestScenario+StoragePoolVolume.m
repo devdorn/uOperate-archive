@@ -15,7 +15,11 @@
 @implementation KIFTestScenario (StoragePoolVolume)
 
 + (id)storagePoolVolumeScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId {
-    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test Properties for Action %@ and Item %@", actionName, itemId]];
+    return [self storagePoolVolumeScenarioToTestPropertiesForAction:actionName withOperationItem:itemId nonSelect:NO];
+}
+
++ (id)storagePoolVolumeScenarioToTestPropertiesForAction:(NSString *)actionName withOperationItem:(NSString *)itemId nonSelect:(BOOL)nonSelect {
+    KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test Properties for Action %@ and Item %@ nonSelect=%d", actionName, itemId, nonSelect]];
 
     KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
         
@@ -38,8 +42,10 @@
         
         
         // select item
-        [steps addObject:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
-        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        if (!nonSelect) {
+            [steps addObject:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
+            [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        }
         
         // open action sheet
         [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionSheet]];
@@ -49,7 +55,7 @@
         
         // run the differend tests
         if ([Common string:actionName isEqualToString:@"define volume"]) {
-            // TODO: we can't run Test without selecting volume (because the values are in the accesability label!
+            [steps addObjectsFromArray:[KIFTestStep storagePoolVolumeStepsToEnsureDefineParameterAndValuesForAccessStrategie:accessStrategy pooltype:pooltype andDeviceClassName:deviceClass]];
         }
         
         if ([Common string:actionName isEqualToString:@"update volume"]) {
@@ -78,7 +84,9 @@
         [steps addObject:[KIFTestStep stepToCancelParameterEditing]];
         
         // de-select item
-        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        if (!nonSelect) {
+            [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        }
         
         [scenario addStepsFromArray:steps];
         
