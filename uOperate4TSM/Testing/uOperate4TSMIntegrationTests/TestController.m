@@ -290,10 +290,10 @@
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withServer:currentServer]];
 
     //  check labels
-    [self initializeStoragePoolVolumeScenariosToTestDetailLabelsForStoragePoolVolumes];
-    
-    //  check actions
-    [self initializeStoragePoolVolumeScenariosToTestActionsForStoragePoolVolumes];
+//    [self initializeStoragePoolVolumeScenariosToTestDetailLabelsForStoragePoolVolumes];
+//    
+//    //  check actions
+//    [self initializeStoragePoolVolumeScenariosToTestActionsForStoragePoolVolumes];
     
     //  check action properties
     [self initializeStoragePoolVolumeScenariosToTestActionPropertiesForStoragePoolVolumes];

@@ -154,7 +154,7 @@
 + (void)hideOperationItemActionParameterValues:(NSArray *)values
                     fromOperationItemActionParameter:(OperationItemActionParameter *)parameter {
     for (NSString *parameterValue in values) {
-        [parameter operationItemActionValueWithContent:@"VOLumesonly" isVisible:NO];    
+        [parameter operationItemActionValueWithContent:parameterValue isVisible:NO];    
     }
 }
 
