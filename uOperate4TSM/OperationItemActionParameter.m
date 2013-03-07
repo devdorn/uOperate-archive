@@ -154,7 +154,10 @@
         }
         
         // key with (operationItem) action and parameter specific data, to identify in userDefaults
-        _keyForUserDefaults = [self generateKeyForCurrentParameterWithAction:paramGroup.operationItemAction andOperationItem:operationItem];
+        // only if er have operationItems, get a key back!
+        if (action.operationItems.count) {
+            _keyForUserDefaults = [self generateKeyForCurrentParameterWithAction:paramGroup.operationItemAction andOperationItem:operationItem];
+        }
     }
 
     return _keyForUserDefaults;    
@@ -370,13 +373,16 @@
     }
     
     OperationItemActionParameter *result;
-    NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore] 
-                               objectForKey:[self keyForUserDefaults]];
-    if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
-        id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
-        if ([unarchived isKindOfClass:[OperationItemActionParameter class]]) {
-            result = (OperationItemActionParameter *) unarchived;
-            result.operationItemActionParameterGroup = self.operationItemActionParameterGroup;
+    NSString *key = [self keyForUserDefaults];
+    if (key) {
+        NSData *myEncodedObject = [[SettingsStoreUserDefaults sharedStore]
+                                   objectForKey:key];
+        if (myEncodedObject && [myEncodedObject isKindOfClass:[NSData class]]) {
+            id unarchived = [NSKeyedUnarchiver unarchiveObjectWithData: myEncodedObject];
+            if ([unarchived isKindOfClass:[OperationItemActionParameter class]]) {
+                result = (OperationItemActionParameter *) unarchived;
+                result.operationItemActionParameterGroup = self.operationItemActionParameterGroup;
+            }
         }
     }
     return result;
@@ -402,10 +408,13 @@
 
 - (void)saveAsUserDefault {
     [self cleanValues];
-    NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
-    [[SettingsStoreUserDefaults sharedStore] 
-     setObject:myEncodedObject forKey:[self keyForUserDefaults]];
-    [[SettingsStoreUserDefaults sharedStore] synchronize];
+    NSString *key = [self keyForUserDefaults];
+    if (key) {
+        NSData *myEncodedObject = [NSKeyedArchiver archivedDataWithRootObject:self];
+        [[SettingsStoreUserDefaults sharedStore]
+         setObject:myEncodedObject forKey:key];
+        [[SettingsStoreUserDefaults sharedStore] synchronize];
+    }
 }
 
 - (BOOL)isManualParameterType {

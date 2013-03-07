@@ -239,6 +239,7 @@
         if ([Common string:identifier isEqualToString:kNumericParameter]) {
             ffCell.textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
         }
+        ffCell.textField.accessibilityLabel = self.operationItemActionParameter.name;
     } else if ([Common string:identifier isEqualToString:kTextParameter]) {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:TextViewCell.cellIdentifier];
         if (!cell) {
@@ -249,6 +250,7 @@
         TextViewCell *tvCell = (TextViewCell *)cell;
         tvCell.delegate = self;
         tvCell.validationExpressions = self.operationItemActionParameter.validationExpressions;
+        tvCell.textView.accessibilityLabel = self.operationItemActionParameter.name;
     } else if (customCellName.length) {
         cell = [[self tableView] dequeueReusableCellWithIdentifier:customCellName];
     } else {
