@@ -58,6 +58,18 @@
             activeDataPool.hidden = YES;
         }
     }
+    
+    // ### Update Volume check at least on value is set
+    if ([Common string:operationItemAction.name isEqualToString:@"UPDate Volume"]) {
+        OperationItemActionParameter *access = [operationItemAction operationItemActionParameterForName:@"ACCess"];
+        OperationItemActionParameter *location = [operationItemAction operationItemActionParameterForName:@"Location"];
+        
+        access.validParameterValue = (access.hasContent || location.hasContent);
+        location.validParameterValue = (access.hasContent || location.hasContent);
+        
+        result &= (access.validParameterValue || location.validParameterValue);
+    }
+    
     return result;
 }
 

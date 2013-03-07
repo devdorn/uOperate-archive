@@ -265,7 +265,9 @@
         // not for data format native and nonblock
         if (([Common string:storagePool.storagePoolDataFormat isEqualToString:NATiveDataFormatName]
              || [Common string:storagePool.storagePoolDataFormat isEqualToString:NONblockDataFormatName])) {
-            [OperationItemActionsReader hideOperationItemActions:result exceptName:@"AUDit Volume"];
+            [OperationItemActionsReader operationItemActionForName:@"AUDit Volume" inArray:result].hidden = NO;
+        } else {
+            [OperationItemActionsReader operationItemActionForName:@"AUDit Volume" inArray:result].hidden = YES;
         }
         
         // only for Primary Storagepools
@@ -279,7 +281,7 @@
              && storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom)
             ) {
             [OperationItemActionsReader operationItemActionForName:@"VARy ONline" inArray:result].hidden = YES;
-            [OperationItemActionsReader operationItemActionForName:@"VARy OFline" inArray:result].hidden = YES;
+            [OperationItemActionsReader operationItemActionForName:@"VARy OFFline" inArray:result].hidden = YES;
         }
         
         // Update Volume checks

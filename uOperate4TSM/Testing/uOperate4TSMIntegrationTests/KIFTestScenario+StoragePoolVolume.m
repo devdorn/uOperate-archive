@@ -102,8 +102,74 @@
 + (id)storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:(NSString *)itemId {
     KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test dependent actions for storagePoolvolume item %@", itemId]];
 
-    // dummy
-    [scenario addStep:[KIFTestStep stepThatSucceeds]];
+    KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error)
+    {
+        NSMutableArray *steps = [[NSMutableArray alloc] init];
+        
+        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
+        
+        NSString *pooltype = [values objectForKey:@"storagePoolType"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item pooltype '%@'", pooltype]]];
+        
+        DeviceClassAccessStrategie accessStrategy = [[values objectForKey:@"deviceClassAccessStrategie"] integerValue];
+        
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item AccessStrategy %@ %u",
+                                                               ((accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"), accessStrategy]]];
+        
+        NSString *poolFormat = [values objectForKey:@"storagePoolDataFormat"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item poolformat '%@'", poolFormat]]];
+        
+        NSString *deviceClass = [values objectForKey:@"deviceClassName"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item deviceClass '%@'", deviceClass]]];
+        
+        NSString *reclamationType = [values objectForKey:@"reclamationType"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item reclamationType '%@'", reclamationType]]];
+        
+        // select item
+        [steps addObject:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        // open action sheet
+        [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionSheet]];
+        
+        // possible Actions
+        // define volume
+        // update volume
+        // audit volume
+        // delete volume
+        // restore volume
+        // move data
+        // set 1 volume(s) online
+        // set 1 volume(s) offline
+        
+        // define volume only w/o selection!
+        if (itemId) {
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"define volume"]];
+            
+        // update volume
+            
+            
+            
+        } else {
+            // define volume only w/o selection! and not for snaplock centra
+            if ([Common string:reclamationType isEqualToString:@"SNAPlock"] && [Common string:deviceClass isEqualToString:@"CENTERA"]) {
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"define volume"]];
+            } else {
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"define volume"]];
+            }
+        }
+        
+        // close actionsheet
+        [steps addObjectsFromArray:[KIFTestStep stepsToCloseActionSheet]];
+        // de-select item
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        [scenario addStepsFromArray:steps];
+        
+        return KIFTestStepResultSuccess;
+    }];
+    
+    [scenario addStep:wrapper];
 
     return scenario;
 }
