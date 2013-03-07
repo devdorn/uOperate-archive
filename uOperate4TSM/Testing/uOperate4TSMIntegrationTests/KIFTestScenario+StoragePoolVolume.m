@@ -106,32 +106,6 @@
     {
         NSMutableArray *steps = [[NSMutableArray alloc] init];
         
-        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
-        
-        NSString *pooltype = [values objectForKey:@"storagePoolType"];
-        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item pooltype '%@'", pooltype]]];
-        
-        DeviceClassAccessStrategie accessStrategy = [[values objectForKey:@"deviceClassAccessStrategie"] integerValue];
-        
-        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item AccessStrategy %@ %u",
-                                                               ((accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"), accessStrategy]]];
-        
-        NSString *dataFormat = [values objectForKey:@"storagePoolDataFormat"];
-        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item poolformat '%@'", dataFormat]]];
-        
-        NSString *deviceClass = [values objectForKey:@"deviceClassName"];
-        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item deviceClass '%@'", deviceClass]]];
-        
-        NSString *reclamationType = [values objectForKey:@"reclamationType"];
-        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item reclamationType '%@'", reclamationType]]];
-        
-        // select item
-        [steps addObject:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
-        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
-        
-        // open action sheet
-        [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionSheet]];
-        
         // possible Actions
         // define volume
         // update volume
@@ -144,6 +118,35 @@
         
         // define volume only w/o selection!
         if (itemId) {
+            ///
+            NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
+            
+            NSString *pooltype = [values objectForKey:@"storagePoolType"];
+            [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item pooltype '%@'", pooltype]]];
+            
+            DeviceClassAccessStrategie accessStrategy = [[values objectForKey:@"deviceClassAccessStrategie"] integerValue];
+            
+            [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item AccessStrategy %@ %u",
+                                                                   ((accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"), accessStrategy]]];
+            
+            NSString *dataFormat = [values objectForKey:@"storagePoolDataFormat"];
+            [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item poolformat '%@'", dataFormat]]];
+            
+            NSString *deviceClass = [values objectForKey:@"deviceClassName"];
+            [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item deviceClass '%@'", deviceClass]]];
+            
+            NSString *reclamationType = [values objectForKey:@"reclamationType"];
+            [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item reclamationType '%@'", reclamationType]]];
+            
+            // select item
+            [steps addObject:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
+            [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+            
+            // open action sheet
+            [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionSheet]];
+            ///
+            
+            
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"define volume"]];
             
             // update volume
@@ -189,12 +192,18 @@
                 [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"set 1 volume(s) offline"]];
             }
         } else {
-            // define volume only w/o selection! and not for snaplock centra
-            if ([Common string:reclamationType isEqualToString:@"SNAPlock"] && [Common string:deviceClass isEqualToString:@"CENTERA"]) {
-                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"define volume"]];
-            } else {
-                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"define volume"]];
-            }
+            // define volume only w/o selection! and not for snaplock centra storagepools
+//
+//          cant't test this right now, becaus = no selection, no values!!!
+//
+//            if ([Common string:reclamationType isEqualToString:@"SNAPlock"] && [Common string:deviceClass isEqualToString:@"CENTERA"]) {
+//                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"define volume"]];
+//            } else {
+//                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"define volume"]];
+//            }
+            
+            // open action sheet
+            [steps addObjectsFromArray:[KIFTestStep stepsToOpenActionSheet]];
             
             // no other action should be there!
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"update volume"]];
@@ -209,7 +218,9 @@
         // close actionsheet
         [steps addObjectsFromArray:[KIFTestStep stepsToCloseActionSheet]];
         // de-select item
-        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        if (itemId) {
+            [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        }
         
         [scenario addStepsFromArray:steps];
         
