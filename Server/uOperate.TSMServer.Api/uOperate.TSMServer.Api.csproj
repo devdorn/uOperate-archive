@@ -92,6 +92,7 @@
     <Compile Include="Configuration\TsmServerConfigurationElementCollection.cs" />
     <Compile Include="Configuration\UOperateConfigurationSection.cs" />
     <Compile Include="Configuration\WindowsServiceConfigurationElement.cs" />
+    <Compile Include="Controllers\StoragePoolSpaceTriggersController.cs" />
     <Compile Include="Controllers\StoragePoolVolumesController.cs" />
     <Compile Include="Controllers\ServerActivityLogMessagesController.cs" />
     <Compile Include="Controllers\PathsController.cs" />
