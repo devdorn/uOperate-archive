@@ -27,51 +27,43 @@
     
     if ([Common string:deviceClassName isEqualToString:@"DISK"]
         || [Common string:deviceClassName isEqualToString:@"FILE"]) {
-        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Numberofvolumes"]];
         
-        // Enter text
+        // we need to set the mandatory value "volume_name" to check, if Numberofvolumes/Formatsize stuff works
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"volume_name"]];
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"volume_name"]];
+        [steps addObject:[KIFTestStep stepToEnterText:@"opt/tivoli/tsm/server/bin/sbkup01.dsm" intoViewWithAccessibilityLabel:@"volume_name"]];
+        [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
+
+        
+        // Enter text > Numberofvolumes
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Numberofvolumes"]];
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Numberofvolumes"]];
         [steps addObject:[KIFTestStep stepToEnterText:@"123" intoViewWithAccessibilityLabel:@"Numberofvolumes"];
-
         [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
         
-        // delete text
+        // delete text > Formatsize
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Formatsize"]];
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Formatsize"]];
         [steps addObject:[KIFTestStep stepToEnterText:@"" intoViewWithAccessibilityLabel:@"Formatsize"]];
-
         [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
 
-        // check execute?
+        // check execute > must be disabled
         [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Execute action" traits:UIAccessibilityTraitButton || UIAccessibilityTraitNotEnabled]];
 
-        // add text
+        // add text > Formatsize
+        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"Formatsize"]];
         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Formatsize"]];
         [steps addObject:[KIFTestStep stepToEnterText:@"123" intoViewWithAccessibilityLabel:@"Formatsize"]];
-         
         [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
 
-
-         // todo: fill param volume_name
-         // check wich values are acceptable for DiSK/FILE!
-         
-         [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"volume_name"]];
-         [steps addObject:[KIFTestStep stepToEnterText:@"???" intoViewWithAccessibilityLabel:@"volume_name"]];
-         
-         [steps addObjectsFromArray:[KIFTestStep stepsToDoneActionParameterValue]];
-         
          // check execute? Must be enabled now
          [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Execute action" traits:UIAccessibilityTraitButton || UIAccessibilityTraitNotEnabled]];
-
          
         [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
-
         
     } else {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Numberofvolumes"]];
     }
-    
-    
-        
     
     return steps;
 }

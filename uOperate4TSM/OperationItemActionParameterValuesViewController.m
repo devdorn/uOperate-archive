@@ -69,14 +69,19 @@
 
 - (BOOL)validTextInput:(NSString *)text {
     BOOL result;
-    
+    NSError *error;
     if (text.length) {
         if (![self.operationItemActionParameter.validationExpressions count]) {
             result =  YES;
         } else {
             NSUInteger numberOfMatches = 0;
             for (NSString *expr in self.operationItemActionParameter.validationExpressions) {
-                NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive error:nil];
+                NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr                                                                               options:NSRegularExpressionCaseInsensitive error:&error];
+                
+                if (error) {
+                    XLog(@"Error in Regex: %@", error.localizedDescription);
+                    return NO;
+                }
                 
                 numberOfMatches = [regex numberOfMatchesInString:text
                                                          options:0
