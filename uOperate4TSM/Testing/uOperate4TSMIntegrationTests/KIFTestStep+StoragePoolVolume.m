@@ -53,7 +53,6 @@
     } else {
         [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"Location"]];
     }
-
     
     return steps;
 }
@@ -62,15 +61,14 @@
     
     NSMutableArray *steps = [NSMutableArray array];
     
-    //    [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:@"Preview"]];
-    //
-    //    if (accessStrategie == DeviceClassAccessStrategieSequential) {
-    //        [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"VOLumesonly"]];
-    //    } else {
-    //        [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"VOLumesonly"]];
-    //    }
-    //
-    //    [steps addObjectsFromArray:[KIFTestStep stepsToCancelActionParameterValue]];
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"ACTIVEDATAOnly" withValue:@"Yes"]];
+    [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"ACTIVEDATAPool"]];
+    
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"ACTIVEDATAOnly" withValue:@"No"]];
+    [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"ACTIVEDATAPool"]];
+    
+    // reset
+    [steps addObjectsFromArray:[KIFTestStep stepsToChangeListValueForParameter:@"ACTIVEDATAOnly" withValue:@"No"]];
     
     return steps;
 }
