@@ -116,8 +116,8 @@
         [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item AccessStrategy %@ %u",
                                                                ((accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"), accessStrategy]]];
         
-        NSString *poolFormat = [values objectForKey:@"storagePoolDataFormat"];
-        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item poolformat '%@'", poolFormat]]];
+        NSString *dataFormat = [values objectForKey:@"storagePoolDataFormat"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item poolformat '%@'", dataFormat]]];
         
         NSString *deviceClass = [values objectForKey:@"deviceClassName"];
         [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item deviceClass '%@'", deviceClass]]];
@@ -146,10 +146,48 @@
         if (itemId) {
             [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"define volume"]];
             
-        // update volume
+            // update volume
+            // nothing to test, always there
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"update volume"]];
+                
+            // audit volume
+            if ([Common string:dataFormat isEqualToString:@"NATIVE"]
+                || [Common string:dataFormat isEqualToString:@"NONBLOCK"]) {
+                
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"audit volume"]];
+            } else {
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"audit volume"]];
+            }
             
+            // delete volume
+            // nothing to test, always there
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"delete volume"]];
             
+            // restore volume
+            if ([Common string:deviceClass isEqualToString:@"CENTERA"]) {
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"restore volume"]];
+            } else {
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"restore volume"]];
+            }
             
+            // move data
+            if ([Common string:pooltype isEqualToString:@"PRIMARY"]
+                && ![Common string:deviceClass isEqualToString:@"CENTERA"]) {
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"move data"]];
+            } else {
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"move data"]];
+            }
+            
+            // set 1 volume(s) online
+            // set 1 volume(s) offline
+            if ([Common string:pooltype isEqualToString:@"PRIMARY"]
+                && accessStrategy == DeviceClassAccessStrategieRandom) {
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"set 1 volume(s) online"]];
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"set 1 volume(s) offline"]];
+            } else {
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"set 1 volume(s) online"]];
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"set 1 volume(s) offline"]];
+            }
         } else {
             // define volume only w/o selection! and not for snaplock centra
             if ([Common string:reclamationType isEqualToString:@"SNAPlock"] && [Common string:deviceClass isEqualToString:@"CENTERA"]) {
@@ -157,6 +195,15 @@
             } else {
                 [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:@"define volume"]];
             }
+            
+            // no other action should be there!
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"update volume"]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"audit volume"]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"delete volume"]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"restore volume"]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"move data"]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"set 1 volume(s) online"]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:@"set 1 volume(s) offline"]];
         }
         
         // close actionsheet
