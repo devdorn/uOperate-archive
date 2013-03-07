@@ -165,8 +165,8 @@
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems withStoragePool:(StoragePool *)storagePool andVersion:(NSString *)version {
-    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:StoragePoolVolume.operationItemTypeForClass
-                                                                                     andOperationItems:operationItems];
+    
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:StoragePoolVolume.operationItemTypeForClass andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
@@ -185,7 +185,7 @@
     
     if (operationItems.count == 0) {
         //
-        // only define Action!
+        // only "Define" - Action!
         //
         [OperationItemActionsReader hideOperationItemActions:result exceptName:defineVolumeLibraryAction.name];
         
@@ -265,7 +265,9 @@
         // not for data format native and nonblock
         if (([Common string:storagePool.storagePoolDataFormat isEqualToString:NATiveDataFormatName]
              || [Common string:storagePool.storagePoolDataFormat isEqualToString:NONblockDataFormatName])) {
-            [OperationItemActionsReader hideOperationItemActions:result exceptName:@"AUDit Volume"];
+            [OperationItemActionsReader operationItemActionForName:@"AUDit Volume" inArray:result].hidden = NO;
+        } else {
+            [OperationItemActionsReader operationItemActionForName:@"AUDit Volume" inArray:result].hidden = YES;
         }
         
         // only for Primary Storagepools
@@ -279,7 +281,7 @@
              && storagePool.deviceClassAccessStrategie == DeviceClassAccessStrategieRandom)
             ) {
             [OperationItemActionsReader operationItemActionForName:@"VARy ONline" inArray:result].hidden = YES;
-            [OperationItemActionsReader operationItemActionForName:@"VARy OFline" inArray:result].hidden = YES;
+            [OperationItemActionsReader operationItemActionForName:@"VARy OFFline" inArray:result].hidden = YES;
         }
         
         // Update Volume checks
@@ -292,7 +294,7 @@
             [OperationItemActionsReader hideOperationItemActionParameterValues:@[@"UNAVailable"] fromOperationItemActionParameter:updateAccessParam];
         }
         
-        if (![Common string:storagePool.storagePoolDataFormat isEqualToString:poolTypeCopy]) {
+        if (![Common string:storagePool.storagePoolType isEqualToString:poolTypeCopy]) {
             [OperationItemActionsReader hideOperationItemActionParameterValues:@[@"DEStroyed"] fromOperationItemActionParameter:updateAccessParam];
         }
         
@@ -308,7 +310,7 @@
     }
 
     // only enabled actions
-    result = [result filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isHidden == NO"]];
+    result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
     return result;
 }

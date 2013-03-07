@@ -1043,9 +1043,7 @@
 
     // base required field validation
     if (parameter.isRequired) {
-        if (!parameter.parameterValue.operationItemActionParameterValue) {
-            parameter.validParameterValue = NO;
-        }
+        parameter.validParameterValue = (parameter.hasContent);
     } else {
         parameter.validParameterValue = YES;
     }

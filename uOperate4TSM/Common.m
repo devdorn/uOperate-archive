@@ -230,10 +230,18 @@
 + (NSArray *)filterArray:(NSArray *)array withKey:(NSString *)key withOrValues:(NSArray *)orValues {
    NSMutableArray *subpredicates = [[NSMutableArray alloc] init];
     
+    if (!array.count) {
+        return array;
+    }
+    
     NSArray *result;
     
-    for (NSString *value in orValues) {
-        [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K ==[cd] %@", key, value]];
+    for (id value in orValues) {
+        if ([value isKindOfClass:[NSString class]]) {
+            [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K ==[cd] %@", key, value]];
+        } else  if ([value isKindOfClass:[NSNumber class]]) {
+            [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K == %@", key, value]];
+        }
     }
     
     if (subpredicates.count) {
@@ -248,6 +256,11 @@
 }
 
 + (NSArray *)filterArray:(NSArray *)array withDictionary:(NSDictionary *)filters withOR:(BOOL)withOR andExactMatch:(BOOL)exactMatch{
+    
+    if (!array.count) {
+        return array;
+    }
+    
     NSMutableArray *subpredicates = [[NSMutableArray alloc] init];
     NSArray *result = array;
     
@@ -258,7 +271,12 @@
                 continue;
             }
             if (exactMatch) {
-                [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K ==[cd] %@", key, [filters objectForKey:key]]];
+                id val = [filters objectForKey:key];
+                if ([val isKindOfClass:[NSString class]]) {
+                    [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K ==[cd] %@", key, val]];
+                } else  if ([val isKindOfClass:[NSNumber class]]) {
+                    [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K == %@", key, val]];
+                }
             } else {
                 [subpredicates addObject: [NSPredicate predicateWithFormat:@"%K CONTAINS[cd] %@", key, [filters objectForKey:key]]];
             }

@@ -29,6 +29,7 @@
 + (void)hideOperationItemActionParameterValues:(NSArray *)values
                fromOperationItemActionParameter:(OperationItemActionParameter *)parameter;
 + (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray;
++ (OperationItemAction *)operationItemActionForIdentifier:(NSInteger)operationItemActionIdentifier inArray:(NSArray *)sourceArray;
 + (NSArray *)plistContentForOperationItemType:(OperationItemType)type;
 + (NSDictionary *)operationItemActionIdentifierForOperationItemType:(OperationItemType)type;
 

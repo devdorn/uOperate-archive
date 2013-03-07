@@ -38,3 +38,5 @@
 #define ERROR_DOMAIN @"de.UrwTec.uOperate.ErrorDomain"
 
 #define kUIControlStateActive (1 << 3)
+
+#define HIDDEN_PREDICATE [NSPredicate predicateWithFormat:@"isHidden == NO"]

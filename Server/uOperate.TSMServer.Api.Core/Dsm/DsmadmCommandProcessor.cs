@@ -307,12 +307,38 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             // der Start einer neuen Ausgabe mit Hilfe des Commandline-Promptes
             // (tsm: servername>) bestimmt werden.
             string s = string.Empty;
+            bool checkForReconnect = true;
             while ( ( s = this.p.StandardOutput.ReadLine() ) != null ) {
+               // Nach einem Timeout (15 Minuten Inaktivität) werden die Zeilen
+               //    Session established with server ...
+               //     Server Versíon ...
+               //     Server date/time: ...
+               // vor der eigentlichen Ausgabe auf stdout geschrieben.
+               if ( checkForReconnect == true ) {
+                  if ( Regex.IsMatch( s, @"^(Session established with server).+",
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled |
+                  RegexOptions.IgnorePatternWhitespace ) == true ) {
+                     continue;
+                  }
+                  if ( Regex.IsMatch( s, @"^(\s+)(Server Version).+",
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled |
+                  RegexOptions.IgnorePatternWhitespace ) == true ) {
+                     continue;
+                  }
+                  if ( Regex.IsMatch( s, @"^(\s+)(Server date/time:).+",
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled |
+                  RegexOptions.IgnorePatternWhitespace ) == true ) {
+                     continue;
+                  }
+                  checkForReconnect = false;
+               }
+               // Verarbeitung bis Prompt-Zeile
                if ( Regex.IsMatch( s, @"^tsm:(\s+)([A-Z0-9\-_]{1,64})\>",
                   RegexOptions.CultureInvariant | RegexOptions.Compiled |
                   RegexOptions.IgnorePatternWhitespace ) == true ) {
                   break;
                }
+               // Ausgaben übernehmen (Leerzeilen ignorieren)
                if ( s.Trim() != string.Empty) {
                   l.Add( new StringBuilder( s ) );
                }

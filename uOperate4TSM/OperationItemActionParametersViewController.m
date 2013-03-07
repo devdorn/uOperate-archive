@@ -48,9 +48,9 @@
     
     _executeButton = [[UIBarButtonItem alloc] initWithTitle:
                    [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.executeButton.text"] style:UIBarButtonItemStylePlain target:self action:@selector(done:)];
-    _executeButton.accessibilityLabel = @"Execute action";
-    
     [_executeButton setEnabled:NO];
+    _executeButton.accessibilityLabel = @"Execute action disabled";
+    
     [[self navigationItem] setRightBarButtonItem:_executeButton animated:YES];
 }
 
@@ -78,8 +78,14 @@
             [self validateParametersWithChangedParameter:p];
         }
     }
-    
+
     [_executeButton setEnabled:self.operationItemAction.isValidForExecution];
+    
+    if (_executeButton.isEnabled) {
+        _executeButton.accessibilityLabel = @"Execute action";
+    } else {
+        _executeButton.accessibilityLabel = @"Execute action disabled";
+    }
     
     // deletes nil values and set invalid values to nil
     [self.operationItemAction cleanValuesForParameters];
@@ -130,13 +136,20 @@
     
      if (self.delegate
         && [self.delegate conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]
-         && [self.delegate respondsToSelector:@selector(operationItemActionParametersViewController:evaluateOperationItemActionParametersOfOperationItemAction:withChangedParameter:)]) {
+         && [self.delegate respondsToSelector:@selector(operationItemActionParametersViewController:evaluateOperationItemActionParametersOfOperationItemAction:withChangedParameter:)])
+     {
             
        isValid = [self.delegate operationItemActionParametersViewController:self evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]
          withChangedParameter:parameter];
 
        _executeButton.enabled = self.operationItemAction.isValidForExecution && isValid;
-    }
+         
+       if (_executeButton.isEnabled) {
+           _executeButton.accessibilityLabel = @"Execute action";
+       } else {
+           _executeButton.accessibilityLabel = @"Execute action disabled";
+       }
+     }
 }
 
 - (void)parameterValueChanged:(NSNotification *)notification {

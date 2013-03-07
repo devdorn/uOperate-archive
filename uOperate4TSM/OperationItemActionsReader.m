@@ -154,7 +154,7 @@
 + (void)hideOperationItemActionParameterValues:(NSArray *)values
                     fromOperationItemActionParameter:(OperationItemActionParameter *)parameter {
     for (NSString *parameterValue in values) {
-        [parameter operationItemActionValueWithContent:@"VOLumesonly" isVisible:NO];    
+        [parameter operationItemActionValueWithContent:parameterValue isVisible:NO];    
     }
 }
 
@@ -441,8 +441,21 @@
 
 + (OperationItemAction *)operationItemActionForName:(NSString *)operationItemActionName inArray:(NSArray *)sourceArray{
     OperationItemAction *result;
-    NSArray *foundArray = [sourceArray filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"name==[cd] %@", operationItemActionName]];
 
+    NSArray *foundArray = [Common filterArray:sourceArray withKey:@"name" hasValue:operationItemActionName];
+
+    if (foundArray.count == 1) {
+        result = [foundArray objectAtIndex:0];
+    }
+    
+    return result;
+}
+
++ (OperationItemAction *)operationItemActionForIdentifier:(NSInteger)operationItemActionIdentifier inArray:(NSArray *)sourceArray{
+    OperationItemAction *result;
+    
+    NSArray *foundArray = [Common filterArray:sourceArray withKey:@"identifier" hasValue:[NSNumber numberWithInteger:operationItemActionIdentifier]];
+    
     if (foundArray.count == 1) {
         result = [foundArray objectAtIndex:0];
     }

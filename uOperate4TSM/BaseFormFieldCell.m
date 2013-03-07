@@ -55,9 +55,17 @@
     NSUInteger numberOfMatches = 0;
     
     for (NSString *expr in self.validationExpressions) {
+        NSError *error;
         NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr
                                                                                options:NSRegularExpressionCaseInsensitive
-                                                                                 error:nil];
+                                                                                 error:&error];
+
+        
+        if (error) {
+            XLog(@"Error in Regex: %@", error.localizedDescription);
+            textField.text = @"Error in Regex.";
+        }
+        
         numberOfMatches = [regex numberOfMatchesInString:newString
                                                             options:0
                                                               range:NSMakeRange(0, [newString length])];
@@ -76,7 +84,6 @@
     
     return YES;
 }
-
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     BOOL result = YES;

@@ -20,10 +20,10 @@
 - (void)initializeScenarios {
     [self addScenario:[KIFTestScenario scenarioToReset]];
 
-    [self initializeSettingsTests];
-    [self initializeLibraryTests];
-    [self initializePathTests];
-    [self initializeStoragePoolTests];
+//    [self initializeSettingsTests];
+//    [self initializeLibraryTests];
+//    [self initializePathTests];
+//    [self initializeStoragePoolTests];
     [self initializeStoragePoolVolumeTests];
 }
 
@@ -285,11 +285,10 @@
 
 - (void)initializeStoragePoolVolumeTests {
     NSString *menu = @"Storagepool Volumes";
-    NSString *storagePool = @"Test_P_S_NATive";
     
-    // select menu with storagePool
-    [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withSubMenue:storagePool withServer:currentServer]];
-    
+    // select menu of storagePools
+    [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withServer:currentServer]];
+
     //  check labels
     [self initializeStoragePoolVolumeScenariosToTestDetailLabelsForStoragePoolVolumes];
     
@@ -297,35 +296,172 @@
     [self initializeStoragePoolVolumeScenariosToTestActionsForStoragePoolVolumes];
     
     //  check action properties
-    [self initializeStoragePoolScenariosToTestActionPropertiesForStoragePools];
+    [self initializeStoragePoolVolumeScenariosToTestActionPropertiesForStoragePoolVolumes];
 }
 
 - (void)initializeStoragePoolVolumeScenariosToTestDetailLabelsForStoragePoolVolumes {
     NSString *selectedItem;
+    NSString *firstItem = @"Test_Vol1:STG:";
     
+    // DevClass = 3592
+    NSString *storagePool = @"Test_P_S_NATive";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
     // ensure detail labels
-    selectedItem = @"??";
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDetailLabelsForItem:selectedItem]];
-}
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
 
+    // DevClass = LTO
+    storagePool = @"Test_P_R_NATive";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    // ensure detail labels
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDetailLabelsForItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+    // No Devclass LTO or 3592
+    storagePool = @"Test_P_S_NONblock";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    // ensure detail labels
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDetailLabelsForItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+}
 
 - (void)initializeStoragePoolVolumeScenariosToTestActionsForStoragePoolVolumes {
     NSString *selectedItem;
+    NSString *firstItem = @"Test_Vol1:STG:";
+    NSString *storagePool;
     
-    selectedItem = @"??";
+    // reclamationType = @"SNAPlock"
+    storagePool = @"Test_P_S_NATive";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:selectedItem]];
-}
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
 
+    // !reclamationType = @"SNAPlock" and DataFormat NonBlock
+    storagePool = @"Test_P_S_NONblock";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];;
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+    // No DataFormat Nativ or NonBlock
+    storagePool = @"Test_P_S_NDMPDump";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+    // non Primary!
+    storagePool = @"Test_C_S_NATive";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+    // primary random
+    storagePool = @"Test_P_R_NONblock";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+    //  Devclass centera
+    storagePool = @"Test_C_S_NATive_CENTERA";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+    // NO Selection
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = nil;
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+}
 
 - (void)initializeStoragePoolVolumeScenariosToTestActionPropertiesForStoragePoolVolumes {
     NSString *selectedItem;
     NSString *action;
-    
-    action = @"??";
-    
-    selectedItem = @"??";
-    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    NSString *firstItem = @"Test_Vol1:STG:";
+    NSString *storagePool;
 
+    // define volume is curently not available, because we connot test without selecting an item (yet)!
+
+    action = @"define volume";
+    
+    // primary
+    // to test volume name we have to check different deviceclasses
+    // NO File/Disk > no Numberofvolumes
+    storagePool = @"Test_P_S_NATive";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestPropertiesForAction:action withOperationItem:selectedItem nonSelect:YES]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+    // DeviceType File
+    storagePool = @"Test_C_R_NATive_FILE";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestPropertiesForAction:action withOperationItem:selectedItem nonSelect:YES]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+
+    action = @"update volume";
+    
+    // primary
+    storagePool = @"Test_P_S_NATive";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+    // copy
+    storagePool = @"Test_C_S_NATive";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
+    
+    
+    action = @"restore volume";
+    storagePool = @"Test_P_S_NATive";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestPropertiesForAction:action withOperationItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
 }
 
 #pragma mark - settings test
