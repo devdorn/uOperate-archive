@@ -1451,6 +1451,23 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     return result;
 }
 
+- (StoragePool *)findStoragePoolWithName:(NSString *)name inArray:(NSArray *)array{
+    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+        StoragePool *storagePool = evaluatedObject;
+        if ([storagePool.storagePoolName isEqualToString:name]) {
+            return YES;
+        }
+        return NO;
+    }];
+    
+    NSArray *filtered = [array filteredArrayUsingPredicate:predicate];
+    StoragePool *result;
+    if (filtered.count == 1) {
+        result = [filtered objectAtIndex:0];
+    }
+    return result;
+}
+
 - (void)fillStoragePool:(StoragePool *)storagePool withDummyDataCounter:(int)i{
     storagePool.estimatedCapacity = [[NSDecimalNumber alloc] initWithDouble:20 * i];
     storagePool.spaceTriggerUtil = [[NSDecimalNumber alloc] initWithDouble:20 * i];
@@ -1479,8 +1496,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     storagePool.cRCData = (i % 2) ? @"Yes" : @"No";
     storagePool.reclamationProcesses = 90 * i+1;
     storagePool.offsiteReclamationLimit = [self stringWithString:@"Offsite Recl. Limit" andCounter:20 * i];
-    storagePool.reclamationType = [self stringWithString:@"Recl. Type" andCounter:20 * i];
     storagePool.shredCount = 100 * i+1;
+    storagePool.reclamationType = (i % 2) ? @"SNAPlock" : @"THRESHold";
 }
 
 - (StoragePool *)storagePoolWithName:(NSString *)name pooltype:(NSString *)pooltype dataFormat:(NSString *)dataFormat
@@ -1508,12 +1525,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     // primary
     // dataformat native and nonblock
     StoragePool *primaryStgPool = [self storagePoolWithName:@"Test_P_S_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"3592" andDeviclassAccessStrategy:DeviceClassAccessStrategieSequential];
+    primaryStgPool.reclamationType = @"SNAPlock";
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
 
     [primaryStoragePools addObject:primaryStgPool];
     [result addObject:primaryStgPool];
     
     primaryStgPool = [self storagePoolWithName:@"Test_P_R_NATive" pooltype:@"PRimary" dataFormat:@"NATive" deviceClassName:@"LTO" andDeviclassAccessStrategy:DeviceClassAccessStrategieRandom];
+    primaryStgPool.reclamationType = @"THRESHold";
     [self fillStoragePool:primaryStgPool withDummyDataCounter:150471];
 
     [primaryStoragePools addObject:primaryStgPool];
@@ -1797,7 +1816,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     volume.volumeLocation = [self stringWithString:@"VolumeLocation" andCounter:20 *i];
     volume.volumeStatus = [self stringWithString:@"VolumeStatus" andCounter:20 *i];
     volume.writePassNumber = i;
-    
        
     if(i % 2 == 0) {
         volume.volumeStatus = @"OFFLINE";
@@ -1824,23 +1842,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     volume.storagePool = storagePool;
     
     return volume;
-}
-
-- (StoragePool *)findStoragePoolWithName:(NSString *)name inArray:(NSArray *)array{
-    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
-        StoragePool *storagePool = evaluatedObject;
-        if ([storagePool.storagePoolName isEqualToString:name]) {
-            return YES;
-        }
-        return NO;
-    }];
-
-    NSArray *filtered = [array filteredArrayUsingPredicate:predicate];
-    StoragePool *result;
-    if (filtered.count == 1) {
-        result = [filtered objectAtIndex:0];
-    }
-    return result;
 }
 
 - (NSMutableArray *)dummyStoragePoolVolumesForServer:(TsmServer *)server andStoragePool:(StoragePool *)storagePool{

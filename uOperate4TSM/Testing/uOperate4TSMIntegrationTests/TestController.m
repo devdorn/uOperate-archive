@@ -286,7 +286,6 @@
 - (void)initializeStoragePoolVolumeTests {
     NSString *menu = @"Storagepool Volumes";
     
-    
     // select menu of storagePools
     [self addScenario:[KIFTestScenario scenarioToShowOperationItemListForMenueName:menu withServer:currentServer]];
 
@@ -302,14 +301,14 @@
 
 - (void)initializeStoragePoolVolumeScenariosToTestDetailLabelsForStoragePoolVolumes {
     NSString *selectedItem;
-
+    NSString *firstItem = @"Test_Vol1:STG:";
+    
     // DevClass = 3592
     NSString *storagePool = @"Test_P_S_NATive";
     // select storage pool
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
-    // do test
     // ensure detail labels
-    selectedItem = @"??";
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDetailLabelsForItem:selectedItem]];
     // go back
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
@@ -318,15 +317,22 @@
     storagePool = @"Test_P_R_NATive";
     // select storage pool
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
-    // do test
     // ensure detail labels
-    selectedItem = @"??";
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDetailLabelsForItem:selectedItem]];
     // go back
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
     
+    // No Devclass LTO or 3592
+    storagePool = @"Test_P_S_NONblock";
+    // select storage pool
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToSelectStoragePool:storagePool]];
+    // ensure detail labels
+    selectedItem = [NSString stringWithFormat:@"%@%@", firstItem, storagePool];
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDetailLabelsForItem:selectedItem]];
+    // go back
+    [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToGoBackToStoragePools]];
 }
-
 
 - (void)initializeStoragePoolVolumeScenariosToTestActionsForStoragePoolVolumes {
     NSString *selectedItem;
@@ -334,7 +340,6 @@
     selectedItem = @"??";
     [self addScenario:[KIFTestScenario storagePoolVolumeScenarioToTestDependentActionsWithOperationItem:selectedItem]];
 }
-
 
 - (void)initializeStoragePoolVolumeScenariosToTestActionPropertiesForStoragePoolVolumes {
     NSString *selectedItem;

@@ -9,6 +9,8 @@
 #import "KIFTestScenario+StoragePoolVolume.h"
 #import "KIFTestStep+StoragePoolVolume.h"
 #import "KIFTestScenario+Common.h"
+#import "KIFTestStep+Common.h"
+#import "TestHelper.h"
 
 @implementation KIFTestScenario (StoragePoolVolume)
 
@@ -24,9 +26,76 @@
 + (id)storagePoolVolumeScenarioToTestDetailLabelsForItem:(NSString *)itemId {
      KIFTestScenario *scenario = [KIFTestScenario scenarioWithDescription:[NSString stringWithFormat:@"Test detail labels for itemId %@", itemId]];
     
-    // dummy
-    [scenario addStep:[KIFTestStep stepThatSucceeds]];
+    KIFTestStep *wrapper = [KIFTestStep stepWithDescription:@"wrapper" executionBlock:^(KIFTestStep *step, NSError **error) {
+        
+        NSMutableArray *steps = [[NSMutableArray alloc] init];
+        
+        NSDictionary *values = [TestHelper accessabilityElementValuesForLabel:itemId];
+        
+        DeviceClassAccessStrategie accessStrategy = [[values objectForKey:@"deviceClassAccessStrategie"] integerValue];
+        
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item AccessStrategy %@ %u",
+                                                               ((accessStrategy == DeviceClassAccessStrategieSequential) ? @"S" : @"R"), accessStrategy]]];
+
+        NSString *deviceClassName = [values objectForKey:@"deviceClassName"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item deviceClassName '%@'", deviceClassName]]];
+        
+        
+        NSString *reclamationType = [values objectForKey:@"reclamationType"];
+        [steps addObject:[KIFTestStep descriptionStepWithText:[NSString stringWithFormat:@"Found item reclamationType '%@'", reclamationType]]];
+        
+        // select item
+        [steps addObject:[KIFTestStep stepToWaitForTappableViewWithAccessibilityLabel:itemId]];
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        // select detail
+        NSString *infoLabel = [NSString stringWithFormat:@"Info for %@", itemId];
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:infoLabel]];
+        
+        
+        if ([Common string:deviceClassName isEqualToString:@"3592"]) {
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Scaled Capacity Applied"]]];
+        } else {
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Scaled Capacity Applied"]]];
+        }
+        
+        if (accessStrategy == DeviceClassAccessStrategieSequential) {
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Pct. Reclaimable Space"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Scratch Volume?"]]];
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Write Pass Number"]]];
+            if ([Common string:reclamationType isEqualToString:@"SNAPlock"]) {
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Begin Reclaim Period"]]];
+                [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"End Reclaim Period"]]];
+            } else {
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Begin Reclaim Period"]]];
+                [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"End Reclaim Period"]]];
+            }
+        } else {
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Pct. Reclaimable Space"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Scratch Volume?"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Write Pass Number"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Begin Reclaim Period"]]];
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"End Reclaim Period"]]];
+        }
+        
+        if ([Common string:deviceClassName isEqualToString:@"LTO"] ||
+            [Common string:deviceClassName isEqualToString:@"3592"]) {
+            [steps addObject:[KIFTestStep stepToWaitForViewWithAccessibilityLabel:[TestHelper labelForText:@"Drive Encryption Key Manager"]]];
+        } else {
+            [steps addObject:[KIFTestStep stepToWaitForAbsenceOfViewWithAccessibilityLabel:[TestHelper labelForText:@"Drive Encryption Key Manager"]]];
+        }
+        
+        // de-select Info
+        [steps addObjectsFromArray:[KIFTestStep stepsToClosePopOver]];
+        // de-select item
+        [steps addObject:[KIFTestStep stepToTapViewWithAccessibilityLabel:itemId]];
+        
+        [scenario addStepsFromArray:steps];
+        
+        return KIFTestStepResultSuccess;
+    }];
     
+    [scenario addStep:wrapper];
     return scenario;
 }
 
