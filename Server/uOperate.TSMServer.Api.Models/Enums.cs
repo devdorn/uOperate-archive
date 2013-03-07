@@ -39,7 +39,8 @@
         StoragePool,
         StoragePoolVolume,
         TsmAdministrator,
-        TsmSession
+        TsmSession,
+        StoragePoolSpaceTrigger
     }
 
     public enum ServerActivityType {
