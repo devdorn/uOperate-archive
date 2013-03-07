@@ -294,7 +294,7 @@
             [OperationItemActionsReader hideOperationItemActionParameterValues:@[@"UNAVailable"] fromOperationItemActionParameter:updateAccessParam];
         }
         
-        if (![Common string:storagePool.storagePoolDataFormat isEqualToString:poolTypeCopy]) {
+        if (![Common string:storagePool.storagePoolType isEqualToString:poolTypeCopy]) {
             [OperationItemActionsReader hideOperationItemActionParameterValues:@[@"DEStroyed"] fromOperationItemActionParameter:updateAccessParam];
         }
         
