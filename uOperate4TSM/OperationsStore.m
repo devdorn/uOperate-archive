@@ -16,6 +16,7 @@
 #import "Datamover.h"
 #import "Path.h"
 #import "StoragePoolVolume.h"
+#import "StoragePoolSpaceTrigger.h"
 #import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
@@ -137,6 +138,7 @@
     [objectManager.mappingProvider setMapping:ServerScriptMappings.RKObjectMapping forKeyPath:@"data.serverScripts"];
     [objectManager.mappingProvider setMapping:StoragePoolMappings.RKObjectMapping forKeyPath:@"data.storagePools"];
     [objectManager.mappingProvider setMapping:StoragePoolVolumeMappings.RKObjectMapping forKeyPath:@"data.storagePoolVolumes"];
+    [objectManager.mappingProvider setMapping:StoragePoolSpaceTriggerMappings.RKObjectMapping forKeyPath:@"data.storagePoolSpaceTrigges"];
     [objectManager.mappingProvider setMapping:TsmAdministratorMappings.RKObjectMapping forKeyPath:@"data.tsmAdministrators"];
     [objectManager.mappingProvider setMapping:TsmSessionMappings.RKObjectMapping forKeyPath:@"data.tsmSessions"];
     
@@ -666,6 +668,48 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
      }];
 }
 
+#pragma mark - StoragePoolSpaceTriggers
+
+- (void)loadStoragePoolSpaceTriggersForServer:(TsmServer *)server
+                        withStoragePool:(StoragePool *)storagePool
+                      withRequestFilter:(RequestFilter *)requestFilter
+                  withRequestIdentifier:(id)requestIdentifier
+                               andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    NSString *storagePoolNameKey = @"storagePoolName";
+    RequestFilter *newfilter = [requestFilter copy];
+    if (![newfilter.filter objectForKey:storagePoolNameKey]) {
+        // Attention, we are expecting array as value...
+        [newfilter.filter setObject:@[storagePool.storagePoolName] forKey:storagePoolNameKey];
+    }
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolSpaceTriggersForServer:server andStoragePool:storagePool];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:newfilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server
+                                                        withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeStoragePoolSpaceTrigger]]
+                         withServer:server
+                  withRequestFilter:newfilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error)
+     {
+         // to save database queries, we just fill the missing informations from current storagePool
+         if (data) {
+             for (StoragePoolSpaceTrigger *trigger in data) {
+                 trigger.storagePool = storagePool;
+             }
+         }
+         block(data, maxRecordCount, maxFilteredRecordCount, error);
+     }];
+}
+
 #pragma mark - Helper
 
 - (NSString *)ressourcePathForOperationItemTyp:(OperationItemType )operationItemType {
@@ -768,6 +812,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             result = @"tsmSessions";
             break;
         }
+        case OperationItemTypeStoragePoolSpaceTrigger: {
+            result = @"storagePoolSpaceTriggers";
+            break;
+        }
+            
         case OperationItemTypeUnknown: {
             break;
         }
@@ -1862,5 +1911,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 
     return result;
 }
+
+- (NSMutableArray *)dummyStoragePoolSpaceTriggersForServer:(TsmServer *)server andStoragePool:(StoragePool *)storagePoo{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    return result;
+}
+
+
 
 @end

@@ -79,5 +79,10 @@
                   withRequestIdentifier:(id)requestIdentifier
                                andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block;
 
+- (void)loadStoragePoolSpaceTriggersForServer:(TsmServer *)server
+                              withStoragePool:(StoragePool *)storagePool
+                            withRequestFilter:(RequestFilter *)requestFilter
+                        withRequestIdentifier:(id)requestIdentifier
+                                     andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block;
 
 @end

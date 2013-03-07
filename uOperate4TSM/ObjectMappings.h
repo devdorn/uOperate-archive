@@ -82,6 +82,8 @@
 
 @interface StoragePoolVolumeMappings : ObjectMappings @end
 
+@interface StoragePoolSpaceTriggerMappings : ObjectMappings @end
+
 @interface TsmAdministratorMappings : ObjectMappings @end
 
 @interface TsmSessionMappings : ObjectMappings @end

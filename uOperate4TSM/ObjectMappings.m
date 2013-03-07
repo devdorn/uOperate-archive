@@ -39,7 +39,7 @@
 #import "StoragePoolVolume.h"
 #import "TsmAdministrator.h"
 #import "TsmSession.h"
-
+#import "StoragePoolSpaceTrigger.h"
 
 @implementation ObjectMappings
 + (RKObjectMapping *)RKObjectMapping{ return nil; }
@@ -448,6 +448,17 @@
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[StoragePoolVolume class]];
 	[mapping mapAttributes:@"access", @"beginReclaimPeriod", @"dateBecamePending", @"dateLastRead", @"dateLastWritten", @"deviceClassName", @"driveEncryptionKeyManager", @"endReclaimPeriod", @"estimatedCapacity",@"errorState", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"mvsLanfreeCapable", @"numberOfReadErrors", @"numberOfTimesMounted", @"numberOfWritableSides", @"numberOfWriteErrors", @"operationItemType", @"pctReclaimableSpace", @"pctUtil", @"scaledCapacityApplied", @"scratchVolume", @"storagePoolName", @"volumeLocation", @"volumeName", @"volumeStatus", @"writePassNumber", @"name", nil];
+	return mapping;
+}
+@end
+
+#pragma mark - StoragePoolSpaceTriggerMappings
+
+@implementation StoragePoolSpaceTriggerMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[StoragePoolSpaceTrigger class]];
+	[mapping mapAttributes:@"fullPercentage", @"expansionPercentage", @"expansionPrefix", @"storagePoolName",  @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"name", nil];
 	return mapping;
 }
 @end
