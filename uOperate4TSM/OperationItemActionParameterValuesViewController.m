@@ -94,7 +94,7 @@
             result =  (numberOfMatches > 0);
         }
     } else {
-        // empty optinal always valid
+        // empty optional always valid
         result = !self.operationItemActionParameter.isRequired;
     }
 
