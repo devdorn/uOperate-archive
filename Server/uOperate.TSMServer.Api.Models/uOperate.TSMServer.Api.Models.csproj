@@ -67,6 +67,7 @@
     <Compile Include="BaseFieldContextAttribute.cs" />
     <Compile Include="DatabaseLog.cs" />
     <Compile Include="ServerActivityLogMessage.cs" />
+    <Compile Include="StoragePoolSpaceTrigger.cs" />
     <Compile Include="TsmDatabaseTableNameAttribute.cs" />
     <Compile Include="Datamover.cs" />
     <Compile Include="Drive.cs" />

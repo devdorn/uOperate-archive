@@ -24,7 +24,7 @@ STGSPACETRIGGER	CHG_ADMIN			    VARCHAR	64	0	FALSE	Last Update by (administrator
         [TsmFieldContext("EXPANSION_PREFIX")]
         public string ExpansionPrefix { get; set; }
         [TsmFieldContext("STGPOOL")]
-        public string StoragePool { get; set; }
+        public string StoragePoolName { get; set; }
         [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
         [TsmFieldContext("CHG_TIME")]
