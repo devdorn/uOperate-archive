@@ -10,7 +10,6 @@
 #import "SVProgressHUD.h"
 #import "OperationsStore.h"
 #import "OperationsMenuCell.h"
-#import "StoragePoolVolumeListViewController.h"
 
 @implementation StoragePoolsMenuViewController
 
@@ -95,12 +94,6 @@
     [[cell textLabel] setText: [[self.sourceItems objectAtIndex:indexPath.row] title]];
     
     return cell;
-}
-
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    StoragePoolVolumeListViewController *controller = [[StoragePoolVolumeListViewController alloc] initWithStoragePool:[self.sourceItems objectAtIndex:indexPath.row]];
-   [[self navigationController] pushViewController:controller animated:YES];
-    [tableView deselectRowAtIndexPath:indexPath animated:NO];
 }
 
 @end
