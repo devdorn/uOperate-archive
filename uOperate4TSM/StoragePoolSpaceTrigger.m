@@ -21,6 +21,10 @@
     return @"STG";
 }
 
+- (OperationItemType)operationItemType {
+    return [StoragePoolSpaceTrigger operationItemTypeForClass];
+}
+
 - (NSString *)additionalParameterValuesForAction:(OperationItemAction *)operationItemAction {
     NSString *result = nil;
     
@@ -86,7 +90,7 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SPACETrigger"                                                                                                    inArray:result];
+    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SPACETrigger STG"                                                                                                    inArray:result];
     
     if (operationItems.count == 0) {
         //
@@ -95,6 +99,9 @@
         [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
     } else {
         defineAction.hidden = YES;
+        if (operationItems.count > 1) {
+            [OperationItemActionsReader operationItemActionForName:@"UPDate SPACETrigger"                                                                                                    inArray:result].hidden = YES;
+        }
     }
     
     // not for recl.Type SNAPlock

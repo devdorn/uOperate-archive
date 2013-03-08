@@ -398,7 +398,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                      withRequestIdentifier:(id)requestIdentifier
                                   andBlock:(void (^)(id data, NSError * error))block {
     
-        
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            block(operationItems, nil);
+        }];
+        return;
+    }
+    
     OperationItemRefreshPostRequestWrapper *wrapper = [[OperationItemRefreshPostRequestWrapper alloc] init];
     for (BaseOperationItem *item in operationItems) {
         OperationItemRefreshPostRequest *req = [[OperationItemRefreshPostRequest alloc]
