@@ -17,6 +17,24 @@
     return self.storagePoolName;
 }
 
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    return @"STG";
+}
+
+- (NSString *)additionalParameterValuesForAction:(OperationItemAction *)operationItemAction {
+    NSString *result = nil;
+    
+    switch (operationItemAction.identifier) {
+        // delete
+        case 20303:{
+            result = [NSString stringWithFormat:@"STGPOOL=%@", [Common stringWithSpacesQuoted:self.storagePoolName]];;
+            break;
+        }
+    }
+    
+    return result;
+}
+
 - (NSArray *)labelValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] init];
     
@@ -68,13 +86,37 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
+    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SPACETrigger"                                                                                                    inArray:result];
+    
+    if (operationItems.count == 0) {
+        //
+        // only "Define" - Action!
+        //
+        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
+    } else {
+        defineAction.hidden = YES;
+    }
+    
+    // not for recl.Type SNAPlock
+    // not for other deviceclasses then "DISK" or "FILE"
+    if ([Common string:storagePool.reclamationType isEqualToString:@"SNAPlock"]
+        ||
+        (![Common string:storagePool.deviceClassName isEqualToString:@"DISK"]
+        && ![Common string:storagePool.deviceClassName isEqualToString:@"FILE"])){
+        
+        [OperationItemActionsReader hideOperationItemActions:result withValues:
+         [NSArray arrayWithObjects:
+          @"DEFine SPACETrigger",
+          @"UPDate SPACETrigger",
+          @"DELete SPACETrigger",
+          nil] forKey:@"name"];
+    }
     
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
     return result;
 }
-
 
 + (OperationItemType)operationItemTypeForClass {
     return OperationItemTypeStoragePoolSpaceTrigger;

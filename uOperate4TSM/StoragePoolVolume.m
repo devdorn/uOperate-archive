@@ -171,8 +171,7 @@
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
     // check item dependent actions
-    OperationItemAction *defineVolumeLibraryAction = [OperationItemActionsReader operationItemActionForName:@"DEFine Volume"
-                                                                                                    inArray:result];
+    OperationItemAction *defineVolumeLibraryAction = [OperationItemActionsReader operationItemActionForName:@"DEFine Volume"                                                                                                    inArray:result];
     OperationItemActionParameter *volumeNameParameter = [defineVolumeLibraryAction operationItemActionParameterForName:@"volume_name"];
     
     NSString *actionNameKey = @"name";

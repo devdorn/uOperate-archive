@@ -13,95 +13,61 @@
         <false />
 		<key>ParameterGroups</key>
 		<array>
-			<dict>
+            <dict>
 				<key>Parameters</key>
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>volume_name</string>
+                        <string>STGPOOL</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>Fullpct</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Information</key>
+                        <string>0-99</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[0-9]{1,2}$]]></string>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>SPACEexpansion</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Information</key>
+                        <string>0-100</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^([0-9]{1,2}|100)$]]></string>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>EXPansionprefix</string>
                         <key>Type</key>
                         <string>StringParameter</string>
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>Required</key>
-                        <true />
-                        <key>ValidationExpressions</key>
-                        <array>
-                            <!-- DISK, FILE-->
-                            <!-- TBD: not valid: ^(/)?([^/\0]+(/)?)+$ -->
-                            <string><![CDATA[[A-Z][A-Z0-9]{0,100}]]></string>
-                            <!-- CARTRIDGE -->
-                            <string><![CDATA[[A-Z][A-Z0-9]{0,5}]]></string>
-                            <!-- OPTICAL, WORM -->
-                            <string><![CDATA[[A-Z][A-Z0-9]{0,31}]]></string>
-                            <!-- REMOVABLEFILE -->
-                            <string><![CDATA[[A-Z][A-Z0-9]{0,5}]]></string>
-                            <!-- TAPE -->
-                            <string><![CDATA[[A-Z][A-Z0-9]{0,31}]]></string>
-                        </array>
-                    </dict>
-				</array>
-			</dict>
-            <dict>
-				<key>Parameters</key>
-				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>ACCess</string>
-                        <key>PossibleValues</key>
-                        <array>
-                            <dict>
-                                <key>Value</key>
-                                <string>READWrite</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>READOnly</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>UNAVailable</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>OFfsite</string>
-                            </dict>
-                        </array>
-                    </dict>
-                    <dict>
-                        <key>Name</key>
-                        <string>Formatsize</string>
-                        <key>Type</key>
-                        <string>NumericParameter</string>
-                        <key>Information</key>
-                        <string>1-8000000</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^([1-9][0-9]{0,5}|[1-7][0-9]{6}|8000000)$]]></string>
-                    </dict>
-                    <dict>
-                        <key>Name</key>
-                        <string>Numberofvolumes</string>
-                        <key>Type</key>
-                        <string>NumericParameter</string>
-                        <key>Information</key>
-                        <string>1-256</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^([1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-6])$]]></string>
-                    </dict>
-				</array>
-			</dict>
-            <dict>
-				<key>Parameters</key>
-				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>Location</string>
-                        <key>Type</key>
-                        <string>NumericParameter</string>
-                        <key>Information</key>
-                        <string>1-255</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^([1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])$]]></string>
+                        <string><![CDATA[^(/)?([^/\0]+(/)?)+$]]></string>
                     </dict>
 				</array>
 			</dict>
@@ -111,7 +77,7 @@
 		<key>Identifier</key>
 		<integer>20302</integer>
 		<key>Name</key>
-		<string>UPDate SPACETrigger </string>
+		<string>UPDate SPACETrigger</string>
 		<key>Title</key>
 		<string>update spacetrigger</string>
 		<key>ParameterGroups</key>
@@ -121,30 +87,15 @@
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>ACCess</string>
-                        <key>PossibleValues</key>
-                        <array>
-                            <dict>
-                                <key>Value</key>
-                                <string>READWrite</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>READOnly</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>UNAVailable</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>DEStroyed</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>OFfsite</string>
-                            </dict>
-                        </array>
+                        <string>STGPOOL</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>UpdatePropertyName</key>
+                        <string>storagePoolName</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
                     </dict>
 				</array>
 			</dict>
@@ -153,13 +104,47 @@
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>Location</string>
+                        <string>Fullpct</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>UpdatePropertyName</key>
+                        <string>fullPercentage</string>
+                        <key>Information</key>
+                        <string>0-99</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[0-9]{1,2}$]]></string>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>SPACEexpansion</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>UpdatePropertyName</key>
+                        <string>expansionPercentage</string>
+                        <key>Information</key>
+                        <string>0-100</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^([0-9]{1,2}|100)$]]></string>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>EXPansionprefix</string>
                         <key>Type</key>
                         <string>StringParameter</string>
-                        <key>Information</key>
-                        <string>max. 255</string>
+                        <key>UpdatePropertyName</key>
+                        <string>expansionPrefix</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^[AZa-z0-9_-]{1,255}$]]></string>
+                        <string><![CDATA[^(/)?([^/\0]+(/)?)+$]]></string>
                     </dict>
 				</array>
 			</dict>
@@ -169,32 +154,9 @@
 		<key>Identifier</key>
 		<integer>20303</integer>
 		<key>Name</key>
-		<string>DELete SPACETrigger </string>
+		<string>DELete SPACETrigger</string>
 		<key>Title</key>
-		<string>delete spacetrigger</string>
-		<key>ParameterGroups</key>
-		<array>
-			<dict>
-				<key>Parameters</key>
-				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>DISCARDdata</string>
-                        <key>PossibleValues</key>
-                        <array>
-                            <dict>
-                                <key>Value</key>
-                                <string>No</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>Yes</string>
-                            </dict>
-                        </array>
-                    </dict>
-				</array>
-			</dict>
-		</array>
+		<string>delete %d spacetrigger(s)</string>
 	</dict>
 </array>
 </plist>
