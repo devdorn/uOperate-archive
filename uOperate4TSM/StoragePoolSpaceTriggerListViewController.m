@@ -10,20 +10,17 @@
 #import "StoragePoolSpaceTrigger.h"
 
 @implementation StoragePoolSpaceTriggerListViewController
-- (id)initWithStoragePool:(StoragePool *)storagePool {
+
+- (id)init {
     self = [super init];
     if (self) {
-        self.currentStoragePool = storagePool;
-        self.currentServer = storagePool.server;
         self.sourceItemClass = [StoragePoolSpaceTrigger class];
-        self.title =
-        [NSString stringWithFormat:@"%@ (%@)",[Common localizedString:@"StoragePoolSpaceTriggers"
-                                               withLocalisationPrefix:@"StoragePoolSpaceTriggerListViewController"], storagePool.storagePoolName];
-        
+        self.title = [Common localizedString:@"StoragePoolSpaceTriggers" withLocalisationPrefix:@"StoragePoolSpaceTriggerListViewController"];
         [self initSortView];
     }
     return self;
 }
+
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 
@@ -62,41 +59,6 @@
     }
 }
 
-
-#pragma mark - Overrides
-- (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    [[OperationsStore sharedStore] loadStoragePoolSpaceTriggersForServer:self.currentServer
-                                                   withStoragePool:self.currentStoragePool
-                                                 withRequestFilter:self.requestFilterForReload
-                                             withRequestIdentifier:self
-                                                          andBlock:^(id data, NSUInteger maxRecordCount,
-                                                                     NSUInteger maxFilteredRecordCount, NSError *error)
-     {
-         if (!error) {
-             self.maxRecordCount = maxRecordCount;
-             self.maxFilteredRecordCount = maxFilteredRecordCount;
-             if (block) {
-                 block(data);
-             }
-         } else {
-             [SVProgressHUD dismiss];
-             self.maxRecordCount = 0;
-             self.maxFilteredRecordCount = 0;
-             UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                 if (block) {
-                     block(data);
-                 }
-             }];
-             [alert show];
-         }
-     }];
-}
-
-- (NSArray *)operationItemActionsForSelectedOperationItems {
-    self.currentActions = [StoragePoolSpaceTrigger operationItemActionsForOperationItems:self.selectedItems withStoragePool:self.currentStoragePool andVersion:self.currentServer.version];
-    return self.currentActions;
-}
-
 #pragma mark - TableView
 
 - (NSInteger)maximumSelectionCount {
@@ -122,15 +84,7 @@
     
     StoragePoolSpaceTrigger *storagePoolSpaceTrigger = [[self sourceItems] objectAtIndex:[indexPath row]];
     cell.accessibilityLabel = storagePoolSpaceTrigger.title;
-    
-    NSMutableString *aVal = [[Common accessibilityValueForObject:storagePoolSpaceTrigger staticValue:nil] mutableCopy];
-    // we need aditional Information from StoragePool to test volume
-    [aVal appendFormat: @";storagePoolType=%@", self.currentStoragePool.storagePoolType];
-    //    [aVal appendFormat: @";deviceClassName=%@", self.currentStoragePool.deviceClassName];
-    [aVal appendFormat: @";deviceClassAccessStrategie=%u", self.currentStoragePool.deviceClassAccessStrategie];
-    [aVal appendFormat: @";reclamationType=%@", self.currentStoragePool.reclamationType];
-    
-    cell.accessibilityValue = aVal;
+    cell.accessibilityValue = [Common accessibilityValueForObject:storagePoolSpaceTrigger staticValue:nil];
 
     [[cell headlineLabel]setText:storagePoolSpaceTrigger.storagePoolName];
     

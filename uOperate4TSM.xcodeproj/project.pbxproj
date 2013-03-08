@@ -149,8 +149,6 @@
 		015CB9C916E4EFB200A92169 /* KIFTestStep+StoragePoolVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9C816E4EFB100A92169 /* KIFTestStep+StoragePoolVolume.m */; };
 		015CB9D016E9DE5600A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9CF16E9DE4E00A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.m */; };
 		015CB9D116E9DE5600A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9CF16E9DE4E00A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.m */; };
-		015CB9D416E9DF0000A92169 /* StoragePoolsMenuForStoragePoolSpaceTriggerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9D316E9DEFB00A92169 /* StoragePoolsMenuForStoragePoolSpaceTriggerViewController.m */; };
-		015CB9D516E9DF0000A92169 /* StoragePoolsMenuForStoragePoolSpaceTriggerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9D316E9DEFB00A92169 /* StoragePoolsMenuForStoragePoolSpaceTriggerViewController.m */; };
 		015CB9D816E9DF6000A92169 /* StoragePoolSpaceTrigger.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9D716E9DF5900A92169 /* StoragePoolSpaceTrigger.m */; };
 		015CB9D916E9DF6000A92169 /* StoragePoolSpaceTrigger.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9D716E9DF5900A92169 /* StoragePoolSpaceTrigger.m */; };
 		015CB9DC16E9DFBC00A92169 /* StoragePoolSpaceTriggerListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9DB16E9DFB400A92169 /* StoragePoolSpaceTriggerListViewController.m */; };
@@ -1035,8 +1033,6 @@
 		015CB9C816E4EFB100A92169 /* KIFTestStep+StoragePoolVolume.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "KIFTestStep+StoragePoolVolume.m"; sourceTree = "<group>"; };
 		015CB9CE16E9DE4800A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolsMenuForStoragePoolVolumesViewController.h; sourceTree = "<group>"; };
 		015CB9CF16E9DE4E00A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolsMenuForStoragePoolVolumesViewController.m; sourceTree = "<group>"; };
-		015CB9D216E9DEF300A92169 /* StoragePoolsMenuForStoragePoolSpaceTriggerViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolsMenuForStoragePoolSpaceTriggerViewController.h; sourceTree = "<group>"; };
-		015CB9D316E9DEFB00A92169 /* StoragePoolsMenuForStoragePoolSpaceTriggerViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolsMenuForStoragePoolSpaceTriggerViewController.m; sourceTree = "<group>"; };
 		015CB9D616E9DF5100A92169 /* StoragePoolSpaceTrigger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolSpaceTrigger.h; sourceTree = "<group>"; };
 		015CB9D716E9DF5900A92169 /* StoragePoolSpaceTrigger.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolSpaceTrigger.m; sourceTree = "<group>"; };
 		015CB9DA16E9DFAE00A92169 /* StoragePoolSpaceTriggerListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolSpaceTriggerListViewController.h; sourceTree = "<group>"; };
@@ -1919,8 +1915,6 @@
 				015CB9CF16E9DE4E00A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.m */,
 				014387D216D680DE00AFFBC5 /* StoragePoolVolumeListViewController.h */,
 				014387D316D680DF00AFFBC5 /* StoragePoolVolumeListViewController.m */,
-				015CB9D216E9DEF300A92169 /* StoragePoolsMenuForStoragePoolSpaceTriggerViewController.h */,
-				015CB9D316E9DEFB00A92169 /* StoragePoolsMenuForStoragePoolSpaceTriggerViewController.m */,
 				015CB9DA16E9DFAE00A92169 /* StoragePoolSpaceTriggerListViewController.h */,
 				015CB9DB16E9DFB400A92169 /* StoragePoolSpaceTriggerListViewController.m */,
 			);
@@ -3311,7 +3305,6 @@
 				015CB9C616E4EF8D00A92169 /* KIFTestScenario+StoragePoolVolume.m in Sources */,
 				015CB9C916E4EFB200A92169 /* KIFTestStep+StoragePoolVolume.m in Sources */,
 				015CB9D116E9DE5600A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.m in Sources */,
-				015CB9D516E9DF0000A92169 /* StoragePoolsMenuForStoragePoolSpaceTriggerViewController.m in Sources */,
 				015CB9D916E9DF6000A92169 /* StoragePoolSpaceTrigger.m in Sources */,
 				015CB9DD16E9DFBC00A92169 /* StoragePoolSpaceTriggerListViewController.m in Sources */,
 			);
@@ -3459,7 +3452,6 @@
 				015185C816DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.m in Sources */,
 				015CB9C216E0EAC000A92169 /* ExecutionResultViewController.m in Sources */,
 				015CB9D016E9DE5600A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.m in Sources */,
-				015CB9D416E9DF0000A92169 /* StoragePoolsMenuForStoragePoolSpaceTriggerViewController.m in Sources */,
 				015CB9D816E9DF6000A92169 /* StoragePoolSpaceTrigger.m in Sources */,
 				015CB9DC16E9DFBC00A92169 /* StoragePoolSpaceTriggerListViewController.m in Sources */,
 			);

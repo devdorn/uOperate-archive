@@ -85,12 +85,13 @@
     
 }
 
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems withStoragePool:(StoragePool *)storagePool andVersion:(NSString *)version {
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:StoragePoolSpaceTrigger.operationItemTypeForClass andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
     OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SPACETrigger STG"                                                                                                    inArray:result];
+    
     
     if (operationItems.count == 0) {
         //
@@ -102,22 +103,27 @@
         if (operationItems.count > 1) {
             [OperationItemActionsReader operationItemActionForName:@"UPDate SPACETrigger"                                                                                                    inArray:result].hidden = YES;
         }
-    }
-    
-    // not for recl.Type SNAPlock
-    // not for other deviceclasses then "DISK" or "FILE"
-    if ([Common string:storagePool.reclamationType isEqualToString:@"SNAPlock"]
-        ||
-        (![Common string:storagePool.deviceClassName isEqualToString:@"DISK"]
-        && ![Common string:storagePool.deviceClassName isEqualToString:@"FILE"])){
         
-        [OperationItemActionsReader hideOperationItemActions:result withValues:
-         [NSArray arrayWithObjects:
-          @"DEFine SPACETrigger",
-          @"UPDate SPACETrigger",
-          @"DELete SPACETrigger",
-          nil] forKey:@"name"];
+        StoragePoolSpaceTrigger *firstTrigger = [operationItems objectAtIndex:0];
+        // not for recl.Type SNAPlock
+        // not for other deviceclasses then "DISK" or "FILE"
+        if ([Common string:firstTrigger.reclamationType isEqualToString:@"SNAPlock"]
+            ||
+            (![Common string:firstTrigger.deviceClassName isEqualToString:@"DISK"]
+             && ![Common string:firstTrigger.deviceClassName isEqualToString:@"FILE"])){
+                
+                [OperationItemActionsReader hideOperationItemActions:result withValues:
+                 [NSArray arrayWithObjects:
+                  @"DEFine SPACETrigger",
+                  @"UPDate SPACETrigger",
+                  @"DELete SPACETrigger",
+                  nil] forKey:@"name"];
+            }
     }
+
+    
+    
+    
     
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];

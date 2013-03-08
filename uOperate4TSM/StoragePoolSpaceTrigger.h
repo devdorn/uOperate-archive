@@ -12,15 +12,16 @@
 
 @interface StoragePoolSpaceTrigger : BaseOperationItem
 
-@property (nonatomic, weak) StoragePool *storagePool;
-
 @property (nonatomic) NSInteger fullPercentage;
 @property (nonatomic) NSInteger expansionPercentage;
 @property (nonatomic, copy) NSString *expansionPrefix;
 @property (nonatomic, copy) NSString *storagePoolName;
+
+/* from storage pool*/
+@property (nonatomic, copy) NSString *reclamationType;
+@property (nonatomic, copy) NSString *deviceClassName;
+
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;
-
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems withStoragePool:(StoragePool *)storagePool andVersion:(NSString *)version;
 
 @end

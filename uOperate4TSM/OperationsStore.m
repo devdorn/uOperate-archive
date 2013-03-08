@@ -474,7 +474,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                         format:@"StoragePoolVolume(%d) uses special function for data.", operationItemType];
             break;
         }
-            
+        case OperationItemTypeStoragePoolSpaceTrigger: {
+            [self loadStoragePoolSpaceTriggersForServer:server
+                          withRequestFilter:requestFilter
+                      withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
         default:{
             NSError *error = [NSError
                               errorWithDomain:ERROR_DOMAIN
@@ -678,44 +683,28 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 #pragma mark - StoragePoolSpaceTriggers
 
 - (void)loadStoragePoolSpaceTriggersForServer:(TsmServer *)server
-                        withStoragePool:(StoragePool *)storagePool
-                      withRequestFilter:(RequestFilter *)requestFilter
-                  withRequestIdentifier:(id)requestIdentifier
-                               andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
-    
-    NSString *storagePoolNameKey = @"storagePoolName";
-    RequestFilter *newfilter = [requestFilter copy];
-    if (![newfilter.filter objectForKey:storagePoolNameKey]) {
-        // Attention, we are expecting array as value...
-        [newfilter.filter setObject:@[storagePool.storagePoolName] forKey:storagePoolNameKey];
-    }
+         withRequestFilter:(RequestFilter *)requestFilter
+     withRequestIdentifier:(id)requestIdentifier
+                  andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
     
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolSpaceTriggersForServer:server andStoragePool:storagePool];
-            NSArray *filteredData = [Common filterArray:data usingRequestFilter:newfilter];
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyStoragePoolSpaceTriggersForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
             block(filteredData, data.count, filteredData.count, nil);
         }];
         return;
     }
     
-    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server
-                                                        withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeStoragePoolSpaceTrigger]]
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeStoragePoolSpaceTrigger]]
                          withServer:server
-                  withRequestFilter:newfilter
+                  withRequestFilter:requestFilter
               withRequestIdentifier:requestIdentifier
-                         usingBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error)
-     {
-         // to save database queries, we just fill the missing informations from current storagePool
-         if (data) {
-             for (StoragePoolSpaceTrigger *trigger in data) {
-                 trigger.storagePool = storagePool;
-             }
-         }
-         block(data, maxRecordCount, maxFilteredRecordCount, error);
-     }];
+                         usingBlock:block];
 }
+
+
 
 #pragma mark - Helper
 
@@ -1919,20 +1908,29 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     return result;
 }
 
-- (NSMutableArray *)dummyStoragePoolSpaceTriggersForServer:(TsmServer *)server andStoragePool:(StoragePool *)storagePool{
+- (NSMutableArray *)dummyStoragePoolSpaceTriggersForServer:(TsmServer *)server{
     NSMutableArray *result = [[NSMutableArray alloc]init];
     
     for (int i = 0; i < 30; i++) {
         StoragePoolSpaceTrigger *testSpaceTrigger = [[StoragePoolSpaceTrigger alloc] init];
-        testSpaceTrigger.name = [NSString stringWithFormat:@"Test_ST%d:STG:%@", i, storagePool.storagePoolName];
-        testSpaceTrigger.storagePoolName = storagePool.storagePoolName;
+        testSpaceTrigger.storagePoolName = @"Test_P_S_NONblock";
+        
+        testSpaceTrigger.name = [NSString stringWithFormat:@"Test_ST%d:STG:%@", i, testSpaceTrigger.storagePoolName];
+
         testSpaceTrigger.fullPercentage = i;
         testSpaceTrigger.expansionPercentage = i;
         testSpaceTrigger.expansionPrefix = [self stringWithString:@"ExpansionPrefix" andCounter:20 *i];
         testSpaceTrigger.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:20 *i];
         testSpaceTrigger.lastUpdate = [NSDate date];
         
-        testSpaceTrigger.storagePool = storagePool;
+        if (i % 2 == 0) {
+            testSpaceTrigger.deviceClassName = @"DISK";
+        } else {
+            testSpaceTrigger.deviceClassName = @"FILE";
+        }
+        
+        testSpaceTrigger.reclamationType = @"THRESHold";
+        
         testSpaceTrigger.server = server;
         testSpaceTrigger.name = testSpaceTrigger.title;
         testSpaceTrigger.itemKeys = @{ @"Name" : [self stringWithString:testSpaceTrigger.storagePoolName andCounter:20 *i] };

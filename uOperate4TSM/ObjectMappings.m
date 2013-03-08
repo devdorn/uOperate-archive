@@ -458,9 +458,10 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[StoragePoolSpaceTrigger class]];
-	[mapping mapAttributes:@"fullPercentage", @"expansionPercentage", @"expansionPrefix", @"storagePoolName",  @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"name", nil];
+	[mapping mapAttributes:@"fullPercentage", @"expansionPercentage", @"expansionPrefix", @"storagePoolName",  @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"name", @"reclamationType", @"deviceClassName", nil];
 	return mapping;
 }
+
 @end
 
 #pragma mark - TsmAdministratorMappings

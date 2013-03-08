@@ -90,7 +90,7 @@
 				<key>Title</key>
 				<string>Storagepool Space Trigger</string>
 				<key>ViewController</key>
-				<string>StoragePoolsMenuForStoragePoolSpaceTriggerViewController</string>
+				<string>StoragePoolSpaceTriggerListViewController</string>
 			</dict>
 		</array>
 	</dict>
