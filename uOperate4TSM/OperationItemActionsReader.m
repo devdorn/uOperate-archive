@@ -491,7 +491,10 @@
             plistName = @"StoragePoolVolumeActions";
             break;
         }
-
+        case OperationItemTypeStoragePoolSpaceTrigger: {
+            plistName = @"StoragePoolSpaceTriggerActions";
+            break;
+        }
         default:
             plistName = @"unknown";
             break;

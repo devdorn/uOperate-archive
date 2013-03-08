@@ -114,6 +114,8 @@
 		<string>UPDate Volume</string>
 		<key>Title</key>
 		<string>update volume</string>
+        <key>UpdateAction</key>
+        <true/>
 		<key>ParameterGroups</key>
 		<array>
             <dict>
@@ -122,6 +124,8 @@
                     <dict>
                         <key>Name</key>
                         <string>ACCess</string>
+                        <key>UpdatePropertyName</key>
+                        <string>access</string>
                         <key>PossibleValues</key>
                         <array>
                             <dict>
@@ -154,6 +158,8 @@
                     <dict>
                         <key>Name</key>
                         <string>Location</string>
+                        <key>UpdatePropertyName</key>
+                        <string>volumeLocation</string>
                         <key>Type</key>
                         <string>StringParameter</string>
                         <key>Information</key>
