@@ -250,15 +250,6 @@ namespace uOperate.TSMServer.Api.Data {
                 }
             }
 
-            if (typeof(T) == typeof(StoragePoolSpaceTrigger)) {
-                string value = "";
-                string key = "storagePoolName";
-                if (filter.Filter.ContainsKey(key)) {
-                    value = filter.Filter[key].First();
-                    filter.Filter.Remove(key);
-                    result = string.Format("STGPOOL = '{0}'", value);
-                }
-            }
             return result;
         }
 
