@@ -38,7 +38,7 @@
                               [[KeyLabelValue alloc] initWithKey:@"fullPercentage" andLabel:@"Full Percentage"],
                               [[KeyLabelValue alloc] initWithKey:@"expansionPercentage" andLabel:@"Expansion Percentage"],
                               [[KeyLabelValue alloc] initWithKey:@"expansionPrefix" andLabel:@"Expansion Prefix"],
-                               [[KeyLabelValue alloc] initWithKey:@"storagePoolName" andLabel:@"Device Class Name"],
+                               [[KeyLabelValue alloc] initWithKey:@"storagePoolName" andLabel:@"StgPool Name"],
                               nil];
     return result;
 }
