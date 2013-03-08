@@ -30,9 +30,6 @@ STGSPACETRIGGER	CHG_ADMIN			    VARCHAR	64	0	FALSE	Last Update by (administrator
         [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
 
-        [TsmFieldContext("(select RECLAMATIONTYPE from STGPOOLS where STGPOOL_NAME=STGSPACETRIGGER.STGPOOL) as RECLAMATIONTYPE")]
-        public string ReclamationType { get; set; }
-       
         [TsmFieldContext("(select DEVCLASS from STGPOOLS where STGPOOL_NAME=STGSPACETRIGGER.STGPOOL) as DEVCLASS")]
         public string DeviceClassName { get; set; }
 
