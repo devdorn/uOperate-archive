@@ -98,6 +98,10 @@
         // only "Define" - Action!
         //
         [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
+
+        // TODO: nur DEVCLASS=DISK!
+        OperationItemActionParameter *volumeNameParameter = [defineAction operationItemActionParameterForName:@"EXPansionprefix"];
+        
     } else {
         defineAction.hidden = YES;
         if (operationItems.count > 1) {
@@ -121,10 +125,6 @@
             }
     }
 
-    
-    
-    
-    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     

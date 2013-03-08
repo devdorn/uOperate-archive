@@ -9,6 +9,12 @@
 #import "StoragePoolSpaceTriggerListViewController.h"
 #import "StoragePoolSpaceTrigger.h"
 
+@interface  StoragePoolSpaceTriggerListViewController()
+{
+    NSArray *_cachedStoragePools;
+}
+@end
+
 @implementation StoragePoolSpaceTriggerListViewController
 
 - (id)init {
@@ -27,6 +33,36 @@
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
     
     BOOL result = [super operationItemActionParametersViewController:actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction withChangedParameter:parameter];
+    
+    // check for selected StoragePool
+    // check for Format DISK
+    // handle EXPansionprefix
+    if([Common string:operationItemAction.name isEqualToString:@"DEFine SPACETrigger STG"]
+       || [Common string:operationItemAction.name isEqualToString:@"UPDate SPACETrigger"]) {
+        if (parameter && [Common string:parameter.name isEqualToString:@"STGPOOL"]) {
+            if (parameter.hasContent && _cachedStoragePools.count) {
+                NSUInteger idx =  [_cachedStoragePools indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                    if ([Common string:((StoragePool *)obj).storagePoolName isEqualToString:parameter.content]) {
+                        *stop = YES;
+                        return YES;
+                    }
+                    return NO;
+                }];
+                
+                if (idx != NSNotFound) {
+                    StoragePool *pool = [_cachedStoragePools objectAtIndex:idx];
+                    OperationItemActionParameter *parameterToValidate = [operationItemAction operationItemActionParameterForName:@"EXPansionprefix"];
+                    if ([Common string:pool.deviceClassName isEqualToString:@"DISK"]) {
+                        parameterToValidate.parameterValue = nil;
+                        parameterToValidate.hidden = NO;
+                    } else {
+                        parameterToValidate.hidden = YES;
+                    }
+                }
+            }
+        }
+    }
+    
     return result;
 }
 
@@ -51,6 +87,8 @@
                      
                      filteredData =  [[Common filterArray:firstFilter withKey:@"reclamationType" hasValue:@"THRESHold"] mutableCopy];
                  }
+                 
+                 _cachedStoragePools = filteredData;
              }
              block(filteredData, error);
          }];
