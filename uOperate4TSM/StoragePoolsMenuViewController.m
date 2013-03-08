@@ -50,7 +50,7 @@
     self.loading = YES;
     [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
                                           withOperationItemTyp:OperationItemTypeStoragePool
-                                             withRequestFilter:nil
+                                             withRequestFilter:self.requestFilter
                                          withRequestIdentifier:self
                                                       andBlock:^(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error) {
       if (!error) {

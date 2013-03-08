@@ -17,6 +17,52 @@
     return self.storagePoolName;
 }
 
+- (NSArray *)labelValueListFromObject {
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Full Percentage" andValue:[NSNumber numberWithInt:self.fullPercentage]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Expansion Percentage" andValue:[NSNumber numberWithInt:self.expansionPercentage]]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Expansion Prefix" andValue:self.expansionPrefix]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"StgPool Name" andValue:self.storagePoolName]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate]];
+    [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy]];
+    
+    return result;
+}
+
+
+#pragma mark - Sort
+
++ (NSArray *)entitySortColumnTitles {
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              [[KeyLabelValue alloc] initWithKey:@"fullPercentage" andLabel:@"Full Percentage"],
+                              [[KeyLabelValue alloc] initWithKey:@"expansionPercentage" andLabel:@"Expansion Percentage"],
+                              [[KeyLabelValue alloc] initWithKey:@"expansionPrefix" andLabel:@"Expansion Prefix"],
+                               [[KeyLabelValue alloc] initWithKey:@"storagePoolName" andLabel:@"Device Class Name"],
+                              nil];
+    return result;
+}
+
++ (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
+    BOOL sortAscending = (sortDirection == SortDirectionAscending);
+    
+    NSSortDescriptor *baseDescriptor1 = [[NSSortDescriptor alloc] initWithKey:@"storagePoolName"
+                                                                    ascending:sortAscending];
+    NSSortDescriptor *currentDescriptor = [[NSSortDescriptor alloc] initWithKey:key
+                                                                      ascending: (sortDirection == SortDirectionAscending)];
+    NSMutableArray *result = [NSMutableArray array];
+    
+    // ignore baseDiscriptor in current sort request
+    if (![key isEqual: @"storagePoolName"]) {
+        [result addObject:currentDescriptor];
+    }
+    
+    [result addObject:baseDescriptor1];
+    
+    return result;
+    
+}
+
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems withStoragePool:(StoragePool *)storagePool andVersion:(NSString *)version {
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:StoragePoolSpaceTrigger.operationItemTypeForClass andOperationItems:operationItems];
     

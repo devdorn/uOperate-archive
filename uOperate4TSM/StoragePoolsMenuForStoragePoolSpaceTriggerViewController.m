@@ -11,6 +11,22 @@
 
 @implementation StoragePoolsMenuForStoragePoolSpaceTriggerViewController
 
+- (RequestFilter *)requestFilter {
+    RequestFilter *result = [super requestFilter];
+    
+    // get all data
+    result.pageSize = 0;
+    result.pageIndex = 0;
+    
+    // only special storage pools are defined for space trigger actions
+    NSDictionary *filterItems = [[NSDictionary alloc] initWithObjectsAndKeys:
+                                 @[@"FILE", @"DISK"],@"deviceClassName",
+                                 @[@"THRESHold"], @"reclamationType", nil];
+    result.filter = [filterItems mutableCopy];
+    
+    return result;
+}
+
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     StoragePoolSpaceTriggerListViewController *controller = [[StoragePoolSpaceTriggerListViewController alloc] initWithStoragePool:[self.sourceItems objectAtIndex:indexPath.row]];
     [[self navigationController] pushViewController:controller animated:YES];

@@ -324,6 +324,11 @@
 }
 
 + (NSArray *)pageArray:(NSArray *)sourceArray usingRequestFilter:(RequestFilter *)requestFilter {
+
+    if (requestFilter.pageIndex == 0 && requestFilter.pageSize == 0) {
+        return sourceArray;
+    }
+    
     // limit data
     NSMutableArray *result = [[NSMutableArray alloc] init];
     NSUInteger start = (requestFilter.pageIndex * requestFilter.pageSize);
