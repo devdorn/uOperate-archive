@@ -28,7 +28,7 @@
                         <key>ValidationExpressions</key>
                         <array>
                             <!-- DISK, FILE-->
-                            <string><![CDATA[(/)?([^/\0]+(/)?)+]]></string>
+                            <string><![CDATA[^(/)?([^/\0]+(/)?)+$]]></string>
                             <!-- CARTRIDGE -->
                             <string><![CDATA[[A-Z][A-Z0-9]{0,5}]]></string>
                             <!-- OPTICAL, WORM -->
