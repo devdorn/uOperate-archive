@@ -1899,24 +1899,41 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     // Random dummy STGPoolVolumes for Test_P_S_NATive
     //
     for (int i = 0; i < 30; i++) {
-        StoragePoolVolume *Test_Vol_P_S_NATive = [self storagePoolVolumeWithName:[NSString stringWithFormat:@"Test_Vol%d:STG:%@", i, storagePool.storagePoolName] storagePool:storagePool];
-        [self fillStoragePoolVolume:Test_Vol_P_S_NATive withDummyDataCounter:i];
+        StoragePoolVolume *testStoragePoolVolume = [self storagePoolVolumeWithName:[NSString stringWithFormat:@"Test_Vol%d:STG:%@", i, storagePool.storagePoolName] storagePool:storagePool];
+        [self fillStoragePoolVolume:testStoragePoolVolume withDummyDataCounter:i];
         
-        Test_Vol_P_S_NATive.server = server;
-        Test_Vol_P_S_NATive.name = Test_Vol_P_S_NATive.title;
-        Test_Vol_P_S_NATive.itemKeys = @{ @"Name" : [self stringWithString:Test_Vol_P_S_NATive.volumeName andCounter:20 *i] };
+        testStoragePoolVolume.server = server;
+        testStoragePoolVolume.name = testStoragePoolVolume.title;
+        testStoragePoolVolume.itemKeys = @{ @"Name" : [self stringWithString:testStoragePoolVolume.volumeName andCounter:20 *i] };
         
-        [result addObject:Test_Vol_P_S_NATive];
+        [result addObject:testStoragePoolVolume];
     }
 
     return result;
 }
 
-- (NSMutableArray *)dummyStoragePoolSpaceTriggersForServer:(TsmServer *)server andStoragePool:(StoragePool *)storagePoo{
+- (NSMutableArray *)dummyStoragePoolSpaceTriggersForServer:(TsmServer *)server andStoragePool:(StoragePool *)storagePool{
     NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        StoragePoolSpaceTrigger *testSpaceTrigger = [[StoragePoolSpaceTrigger alloc] init];
+        testSpaceTrigger.name = [NSString stringWithFormat:@"Test_ST%d:STG:%@", i, storagePool.storagePoolName];
+        testSpaceTrigger.storagePoolName = storagePool.storagePoolName;
+        testSpaceTrigger.fullPercentage = i;
+        testSpaceTrigger.expansionPercentage = i;
+        testSpaceTrigger.expansionPrefix = [self stringWithString:@"ExpansionPrefix" andCounter:20 *i];
+        testSpaceTrigger.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:20 *i];
+        testSpaceTrigger.lastUpdate = [NSDate date];
+        
+        testSpaceTrigger.storagePool = storagePool;
+        testSpaceTrigger.server = server;
+        testSpaceTrigger.name = testSpaceTrigger.title;
+        testSpaceTrigger.itemKeys = @{ @"Name" : [self stringWithString:testSpaceTrigger.storagePoolName andCounter:20 *i] };
+        
+        [result addObject:testSpaceTrigger];
+    }
+
     return result;
 }
-
-
 
 @end
