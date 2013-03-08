@@ -8,12 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseOperationItemListViewController.h"
-#import "StoragePool.h"
 
 @interface StoragePoolSpaceTriggerListViewController : BaseOperationItemListViewController
-
-@property (nonatomic, strong) StoragePool *currentStoragePool;
-
-- (id)initWithStoragePool:(StoragePool *)storagePool;
 
 @end

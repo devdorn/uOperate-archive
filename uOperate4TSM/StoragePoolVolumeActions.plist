@@ -28,8 +28,7 @@
                         <key>ValidationExpressions</key>
                         <array>
                             <!-- DISK, FILE-->
-                            <!-- TBD: not valid: ^(/)?([^/\0]+(/)?)+$ -->
-                            <string><![CDATA[[A-Z][A-Z0-9]{0,100}]]></string>
+                            <string><![CDATA[^(/)?([^/\0000]+(/)?)+$]]></string>
                             <!-- CARTRIDGE -->
                             <string><![CDATA[[A-Z][A-Z0-9]{0,5}]]></string>
                             <!-- OPTICAL, WORM -->

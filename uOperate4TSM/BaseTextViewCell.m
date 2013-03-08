@@ -59,7 +59,7 @@
     NSUInteger numberOfMatches = 0;
     
     for (NSString *expr in self.validationExpressions) {
-        NSError *error;
+        NSError *error = nil;
         NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:expr
                                                                                options:NSRegularExpressionCaseInsensitive
                                                                                  error:&error];

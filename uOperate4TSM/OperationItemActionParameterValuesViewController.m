@@ -69,7 +69,7 @@
 
 - (BOOL)validTextInput:(NSString *)text {
     BOOL result;
-    NSError *error;
+    NSError *error = nil;
     if (text.length) {
         if (![self.operationItemActionParameter.validationExpressions count]) {
             result =  YES;

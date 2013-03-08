@@ -9,27 +9,60 @@
 #import "StoragePoolSpaceTriggerListViewController.h"
 #import "StoragePoolSpaceTrigger.h"
 
+@interface  StoragePoolSpaceTriggerListViewController()
+{
+    NSArray *_cachedStoragePools;
+}
+@end
+
 @implementation StoragePoolSpaceTriggerListViewController
-- (id)initWithStoragePool:(StoragePool *)storagePool {
+
+- (id)init {
     self = [super init];
     if (self) {
-        self.currentStoragePool = storagePool;
-        self.currentServer = storagePool.server;
         self.sourceItemClass = [StoragePoolSpaceTrigger class];
-        self.title =
-        [NSString stringWithFormat:@"%@ (%@)",[Common localizedString:@"StoragePoolSpaceTriggers"
-                                               withLocalisationPrefix:@"StoragePoolSpaceTriggerListViewController"], storagePool.storagePoolName];
-        
+        self.title = [Common localizedString:@"StoragePoolSpaceTriggers" withLocalisationPrefix:@"StoragePoolSpaceTriggerListViewController"];
         [self initSortView];
     }
     return self;
 }
+
 
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 
 - (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
     
     BOOL result = [super operationItemActionParametersViewController:actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction withChangedParameter:parameter];
+    
+    // check for selected StoragePool
+    // check for Format DISK
+    // handle EXPansionprefix
+    if([Common string:operationItemAction.name isEqualToString:@"DEFine SPACETrigger STG"]
+       || [Common string:operationItemAction.name isEqualToString:@"UPDate SPACETrigger"]) {
+        if (parameter && [Common string:parameter.name isEqualToString:@"STGPOOL"]) {
+            if (parameter.hasContent && _cachedStoragePools.count) {
+                NSUInteger idx =  [_cachedStoragePools indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                    if ([Common string:((StoragePool *)obj).storagePoolName isEqualToString:parameter.content]) {
+                        *stop = YES;
+                        return YES;
+                    }
+                    return NO;
+                }];
+                
+                if (idx != NSNotFound) {
+                    StoragePool *pool = [_cachedStoragePools objectAtIndex:idx];
+                    OperationItemActionParameter *parameterToValidate = [operationItemAction operationItemActionParameterForName:@"EXPansionprefix"];
+                    if ([Common string:pool.deviceClassName isEqualToString:@"DISK"]) {
+                        parameterToValidate.parameterValue = nil;
+                        parameterToValidate.hidden = NO;
+                    } else {
+                        parameterToValidate.hidden = YES;
+                    }
+                }
+            }
+        }
+    }
+    
     return result;
 }
 
@@ -54,47 +87,14 @@
                      
                      filteredData =  [[Common filterArray:firstFilter withKey:@"reclamationType" hasValue:@"THRESHold"] mutableCopy];
                  }
+                 
+                 _cachedStoragePools = filteredData;
              }
              block(filteredData, error);
          }];
     } else {
         block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
     }
-}
-
-
-#pragma mark - Overrides
-- (void)fetchOperationItemsWithBlock:(void (^)(id data))block {
-    [[OperationsStore sharedStore] loadStoragePoolSpaceTriggersForServer:self.currentServer
-                                                   withStoragePool:self.currentStoragePool
-                                                 withRequestFilter:self.requestFilterForReload
-                                             withRequestIdentifier:self
-                                                          andBlock:^(id data, NSUInteger maxRecordCount,
-                                                                     NSUInteger maxFilteredRecordCount, NSError *error)
-     {
-         if (!error) {
-             self.maxRecordCount = maxRecordCount;
-             self.maxFilteredRecordCount = maxFilteredRecordCount;
-             if (block) {
-                 block(data);
-             }
-         } else {
-             [SVProgressHUD dismiss];
-             self.maxRecordCount = 0;
-             self.maxFilteredRecordCount = 0;
-             UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{
-                 if (block) {
-                     block(data);
-                 }
-             }];
-             [alert show];
-         }
-     }];
-}
-
-- (NSArray *)operationItemActionsForSelectedOperationItems {
-    self.currentActions = [StoragePoolSpaceTrigger operationItemActionsForOperationItems:self.selectedItems withStoragePool:self.currentStoragePool andVersion:self.currentServer.version];
-    return self.currentActions;
 }
 
 #pragma mark - TableView
@@ -122,15 +122,7 @@
     
     StoragePoolSpaceTrigger *storagePoolSpaceTrigger = [[self sourceItems] objectAtIndex:[indexPath row]];
     cell.accessibilityLabel = storagePoolSpaceTrigger.title;
-    
-    NSMutableString *aVal = [[Common accessibilityValueForObject:storagePoolSpaceTrigger staticValue:nil] mutableCopy];
-    // we need aditional Information from StoragePool to test volume
-    [aVal appendFormat: @";storagePoolType=%@", self.currentStoragePool.storagePoolType];
-    //    [aVal appendFormat: @";deviceClassName=%@", self.currentStoragePool.deviceClassName];
-    [aVal appendFormat: @";deviceClassAccessStrategie=%u", self.currentStoragePool.deviceClassAccessStrategie];
-    [aVal appendFormat: @";reclamationType=%@", self.currentStoragePool.reclamationType];
-    
-    cell.accessibilityValue = aVal;
+    cell.accessibilityValue = [Common accessibilityValueForObject:storagePoolSpaceTrigger staticValue:nil];
 
     [[cell headlineLabel]setText:storagePoolSpaceTrigger.storagePoolName];
     
