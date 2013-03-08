@@ -1917,7 +1917,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 30; i++) {
         StoragePoolSpaceTrigger *testSpaceTrigger = [[StoragePoolSpaceTrigger alloc] init];
-        testSpaceTrigger.storagePoolName = @"Test_P_S_NONblock";
+        // first is "DEFAULT" trigger
+        if (i > 0) {
+            testSpaceTrigger.storagePoolName = @"Test_P_S_NONblock";
+        }
         
         testSpaceTrigger.name = [NSString stringWithFormat:@"Test_ST%d:STG:%@", i, testSpaceTrigger.storagePoolName];
 
@@ -1937,10 +1940,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         testSpaceTrigger.server = server;
         testSpaceTrigger.name = testSpaceTrigger.title;
-        testSpaceTrigger.itemKeys = @{ @"Name" : [self stringWithString:testSpaceTrigger.storagePoolName andCounter:20 *i] };
-        
-        // Do Defaulttrigger (no 
-        
+        NSString *testString = (testSpaceTrigger.storagePoolName) ? testSpaceTrigger.storagePoolName : @"DEFAULT";
+        testSpaceTrigger.itemKeys = @{ @"Name" : [self stringWithString:testString andCounter:20 *i] };
         
         [result addObject:testSpaceTrigger];
     }

@@ -14,7 +14,7 @@
 @implementation StoragePoolSpaceTrigger
 
 - (NSString *)title {
-    return self.storagePoolName;
+    return (self.storagePoolName) ? self.storagePoolName : @"DEFAULT";
 }
 
 - (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
