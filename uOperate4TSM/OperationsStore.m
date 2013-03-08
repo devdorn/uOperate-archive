@@ -1147,7 +1147,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 
 - (NSMutableArray *)dummyIdentifiersForServer:(TsmServer *)server {
     NSMutableArray *data = [[NSMutableArray alloc]init];
-    for (int i = 10100; i < 60300; i = i + 100) {
+    for (int i = 10100; i < 70300; i = i + 100) {
         [data addObject:[[Capability alloc] initWithIdentifier:i]];
     }
     return data;
@@ -1157,7 +1157,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                             andOperationItems:(NSArray *)operationItems {
     
     NSMutableArray *data = [[NSMutableArray alloc]init];
-    for (int i = 10100; i < 60300; i = i + 100) {
+    for (int i = 10100; i < 70300; i = i + 100) {
         for (int j = 1; j < 10; j++) {
             int num = i + j;
 //            XLog(@"capabilies = %d", num);
@@ -1936,8 +1936,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             testSpaceTrigger.deviceClassName = @"FILE";
         }
         
-        testSpaceTrigger.reclamationType = @"THRESHold";
-        
+        // first is "DEFAULT" trigger
+        if (i > 0) {
+            testSpaceTrigger.deviceClassName = @"";
+        }
+
         testSpaceTrigger.server = server;
         testSpaceTrigger.name = testSpaceTrigger.title;
         NSString *testString = (testSpaceTrigger.storagePoolName) ? testSpaceTrigger.storagePoolName : @"DEFAULT";

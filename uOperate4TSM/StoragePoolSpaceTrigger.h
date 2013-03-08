@@ -18,7 +18,6 @@
 @property (nonatomic, copy) NSString *storagePoolName;
 
 /* from storage pool*/
-@property (nonatomic, copy) NSString *reclamationType;
 @property (nonatomic, copy) NSString *deviceClassName;
 
 @property (nonatomic, strong) NSDate *lastUpdate;
