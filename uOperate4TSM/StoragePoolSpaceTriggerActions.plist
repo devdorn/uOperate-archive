@@ -146,7 +146,7 @@
                         <key>UpdatePropertyName</key>
                         <string>expansionPrefix</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0]+(/)?)+$]]></string>
+                        <string><![CDATA[(/)?([^/\0]+(/)?)+]]></string>
                     </dict>
 				</array>
 			</dict>
