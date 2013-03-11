@@ -141,7 +141,11 @@
     [objectManager.mappingProvider setMapping:StoragePoolSpaceTriggerMappings.RKObjectMapping forKeyPath:@"data.storagePoolSpaceTrigges"];
     [objectManager.mappingProvider setMapping:TsmAdministratorMappings.RKObjectMapping forKeyPath:@"data.tsmAdministrators"];
     [objectManager.mappingProvider setMapping:TsmSessionMappings.RKObjectMapping forKeyPath:@"data.tsmSessions"];
-    
+    [objectManager.mappingProvider setMapping:DeviceclassMappings.RKObjectMapping forKeyPath:@"data.deviceclasses"];
+    [objectManager.mappingProvider setMapping:TsmDatabaseMappings.RKObjectMapping forKeyPath:@"data.tsmDatabases"];
+    [objectManager.mappingProvider setMapping:TsmDatabaseLogVolumeMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseLogVolumes"];
+    [objectManager.mappingProvider setMapping:TsmDatabaseLogMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseLogs"];
+    [objectManager.mappingProvider setMapping:TsmDatabaseVolumeMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseVolumes"];
     
     // routing
     RKObjectRouter *router = objectManager.router;

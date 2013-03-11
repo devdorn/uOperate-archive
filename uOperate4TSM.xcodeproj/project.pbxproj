@@ -139,6 +139,12 @@
 		015185CA16DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 015185C616DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.xib */; };
 		015185CB16DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 015185C616DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.xib */; };
 		0152DA8216087461005C6E7B /* bar_back_btn_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0152DA8116087460005C6E7B /* bar_back_btn_highlighted@2x.png */; };
+		015A22B716EDF1D800356B21 /* TsmDatabase.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22B616EDF1D800356B21 /* TsmDatabase.m */; };
+		015A22B816EDF1D800356B21 /* TsmDatabase.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22B616EDF1D800356B21 /* TsmDatabase.m */; };
+		015A22BF16EDF2AC00356B21 /* Deviceclass.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22BE16EDF2AC00356B21 /* Deviceclass.m */; };
+		015A22C016EDF2AC00356B21 /* Deviceclass.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22BE16EDF2AC00356B21 /* Deviceclass.m */; };
+		015A22C316EDF2F900356B21 /* TsmDatabaseLogVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22C216EDF2F800356B21 /* TsmDatabaseLogVolume.m */; };
+		015A22C416EDF2F900356B21 /* TsmDatabaseLogVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22C216EDF2F800356B21 /* TsmDatabaseLogVolume.m */; };
 		015B57FF1664FC7700150723 /* Capability.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B57FE1664FC7700150723 /* Capability.m */; };
 		015B5802166516C000150723 /* ActionCommand.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B5801166516C000150723 /* ActionCommand.m */; };
 		015B58051666705500150723 /* ActionsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B58041666705400150723 /* ActionsTableViewController.m */; };
@@ -155,6 +161,8 @@
 		015CB9DD16E9DFBC00A92169 /* StoragePoolSpaceTriggerListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9DB16E9DFB400A92169 /* StoragePoolSpaceTriggerListViewController.m */; };
 		015CB9DF16E9E48A00A92169 /* StoragePoolSpaceTriggerActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015CB9DE16E9E48900A92169 /* StoragePoolSpaceTriggerActions.plist */; };
 		015CB9E016E9E48A00A92169 /* StoragePoolSpaceTriggerActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015CB9DE16E9E48900A92169 /* StoragePoolSpaceTriggerActions.plist */; };
+		015CB9E316EDF0F600A92169 /* TsmDatabaseVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9E216EDF0E600A92169 /* TsmDatabaseVolume.m */; };
+		015CB9E416EDF0F600A92169 /* TsmDatabaseVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 015CB9E216EDF0E600A92169 /* TsmDatabaseVolume.m */; };
 		01636335163053FB002CFA54 /* server_menu_bg~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 01636333163053FB002CFA54 /* server_menu_bg~ipad.png */; };
 		01636336163053FB002CFA54 /* server_menu_bg~iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 01636334163053FB002CFA54 /* server_menu_bg~iphone.png */; };
 		0163633A16313F80002CFA54 /* next_btn_highlighted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0163633716313F80002CFA54 /* next_btn_highlighted@2x.png */; };
@@ -1018,6 +1026,12 @@
 		015185C616DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ServerActivityLogMessageQuickInfoCell.xib; sourceTree = "<group>"; };
 		015185C716DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerActivityLogMessageQuickInfoCell.h; sourceTree = "<group>"; };
 		0152DA8116087460005C6E7B /* bar_back_btn_highlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar_back_btn_highlighted@2x.png"; sourceTree = "<group>"; };
+		015A22B516EDF1D800356B21 /* TsmDatabase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmDatabase.h; sourceTree = "<group>"; };
+		015A22B616EDF1D800356B21 /* TsmDatabase.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TsmDatabase.m; sourceTree = "<group>"; };
+		015A22BD16EDF2AC00356B21 /* Deviceclass.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Deviceclass.h; sourceTree = "<group>"; };
+		015A22BE16EDF2AC00356B21 /* Deviceclass.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Deviceclass.m; sourceTree = "<group>"; };
+		015A22C116EDF2F800356B21 /* TsmDatabaseLogVolume.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmDatabaseLogVolume.h; sourceTree = "<group>"; };
+		015A22C216EDF2F800356B21 /* TsmDatabaseLogVolume.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TsmDatabaseLogVolume.m; sourceTree = "<group>"; };
 		015B57FB1664F6E500150723 /* Capability.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Capability.h; sourceTree = "<group>"; };
 		015B57FE1664FC7700150723 /* Capability.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Capability.m; sourceTree = "<group>"; };
 		015B5800166516C000150723 /* ActionCommand.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionCommand.h; sourceTree = "<group>"; };
@@ -1038,6 +1052,8 @@
 		015CB9DA16E9DFAE00A92169 /* StoragePoolSpaceTriggerListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolSpaceTriggerListViewController.h; sourceTree = "<group>"; };
 		015CB9DB16E9DFB400A92169 /* StoragePoolSpaceTriggerListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolSpaceTriggerListViewController.m; sourceTree = "<group>"; };
 		015CB9DE16E9E48900A92169 /* StoragePoolSpaceTriggerActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = StoragePoolSpaceTriggerActions.plist; sourceTree = "<group>"; };
+		015CB9E116EDF0DA00A92169 /* TsmDatabaseVolume.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmDatabaseVolume.h; sourceTree = "<group>"; };
+		015CB9E216EDF0E600A92169 /* TsmDatabaseVolume.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TsmDatabaseVolume.m; sourceTree = "<group>"; };
 		01636333163053FB002CFA54 /* server_menu_bg~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "server_menu_bg~ipad.png"; path = "Downsampled images/server_menu_bg~ipad.png"; sourceTree = "<group>"; };
 		01636334163053FB002CFA54 /* server_menu_bg~iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "server_menu_bg~iphone.png"; path = "Downsampled images/server_menu_bg~iphone.png"; sourceTree = "<group>"; };
 		0163633716313F80002CFA54 /* next_btn_highlighted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "next_btn_highlighted@2x.png"; sourceTree = "<group>"; };
@@ -1824,10 +1840,10 @@
 				01B46A3D16760EDE00BA09C9 /* CollocationGroup.m */,
 				01B46A3F16760F4E00BA09C9 /* ConnectedServer.h */,
 				01B46A4016760F4F00BA09C9 /* ConnectedServer.m */,
-				01B46A4216760F7800BA09C9 /* TsmDatabaseLog.h */,
-				01B46A4316760F7900BA09C9 /* TsmDatabaseLog.m */,
 				01B46A4516760FB800BA09C9 /* Datamover.h */,
 				01B46A4616760FB900BA09C9 /* Datamover.m */,
+				015A22BD16EDF2AC00356B21 /* Deviceclass.h */,
+				015A22BE16EDF2AC00356B21 /* Deviceclass.m */,
 				0136C861156B92B20085118A /* Drive.h */,
 				0136C862156B92B20085118A /* Drive.m */,
 				01B056FA158E188C00837375 /* Library.h */,
@@ -1858,6 +1874,14 @@
 				01B46A5E1676157900BA09C9 /* TsmAdministrator.m */,
 				01B46A60167615A700BA09C9 /* TsmSession.h */,
 				01B46A61167615AB00BA09C9 /* TsmSession.m */,
+				015A22B516EDF1D800356B21 /* TsmDatabase.h */,
+				015A22B616EDF1D800356B21 /* TsmDatabase.m */,
+				01B46A4216760F7800BA09C9 /* TsmDatabaseLog.h */,
+				01B46A4316760F7900BA09C9 /* TsmDatabaseLog.m */,
+				015CB9E116EDF0DA00A92169 /* TsmDatabaseVolume.h */,
+				015CB9E216EDF0E600A92169 /* TsmDatabaseVolume.m */,
+				015A22C116EDF2F800356B21 /* TsmDatabaseLogVolume.h */,
+				015A22C216EDF2F800356B21 /* TsmDatabaseLogVolume.m */,
 			);
 			name = OperationItems;
 			sourceTree = "<group>";
@@ -3307,6 +3331,10 @@
 				015CB9D116E9DE5600A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.m in Sources */,
 				015CB9D916E9DF6000A92169 /* StoragePoolSpaceTrigger.m in Sources */,
 				015CB9DD16E9DFBC00A92169 /* StoragePoolSpaceTriggerListViewController.m in Sources */,
+				015CB9E416EDF0F600A92169 /* TsmDatabaseVolume.m in Sources */,
+				015A22B816EDF1D800356B21 /* TsmDatabase.m in Sources */,
+				015A22C016EDF2AC00356B21 /* Deviceclass.m in Sources */,
+				015A22C416EDF2F900356B21 /* TsmDatabaseLogVolume.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3454,6 +3482,10 @@
 				015CB9D016E9DE5600A92169 /* StoragePoolsMenuForStoragePoolVolumesViewController.m in Sources */,
 				015CB9D816E9DF6000A92169 /* StoragePoolSpaceTrigger.m in Sources */,
 				015CB9DC16E9DFBC00A92169 /* StoragePoolSpaceTriggerListViewController.m in Sources */,
+				015CB9E316EDF0F600A92169 /* TsmDatabaseVolume.m in Sources */,
+				015A22B716EDF1D800356B21 /* TsmDatabase.m in Sources */,
+				015A22BF16EDF2AC00356B21 /* Deviceclass.m in Sources */,
+				015A22C316EDF2F900356B21 /* TsmDatabaseLogVolume.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
