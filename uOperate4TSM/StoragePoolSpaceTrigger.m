@@ -98,31 +98,13 @@
         // only "Define" - Action!
         //
         [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
-
-        // TODO: nur DEVCLASS=DISK!
-        OperationItemActionParameter *volumeNameParameter = [defineAction operationItemActionParameterForName:@"EXPansionprefix"];
-        
     } else {
         defineAction.hidden = YES;
         if (operationItems.count > 1) {
             [OperationItemActionsReader operationItemActionForName:@"UPDate SPACETrigger"                                                                                                    inArray:result].hidden = YES;
         }
         
-        StoragePoolSpaceTrigger *firstTrigger = [operationItems objectAtIndex:0];
-        // not for recl.Type SNAPlock
-        // not for other deviceclasses then "DISK" or "FILE"
-        if ([Common string:firstTrigger.reclamationType isEqualToString:@"SNAPlock"]
-            ||
-            (![Common string:firstTrigger.deviceClassName isEqualToString:@"DISK"]
-             && ![Common string:firstTrigger.deviceClassName isEqualToString:@"FILE"])){
-                
-                [OperationItemActionsReader hideOperationItemActions:result withValues:
-                 [NSArray arrayWithObjects:
-                  @"DEFine SPACETrigger",
-                  @"UPDate SPACETrigger",
-                  @"DELete SPACETrigger",
-                  nil] forKey:@"name"];
-            }
+        
     }
 
     // only enabled actions

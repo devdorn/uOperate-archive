@@ -126,7 +126,7 @@
     [objectManager.mappingProvider setMapping:ClientScheduleMappings.RKObjectMapping forKeyPath:@"data.clientSchedules"];
     [objectManager.mappingProvider setMapping:CollocationGroupMappings.RKObjectMapping forKeyPath:@"data.collocationGroups"];
     [objectManager.mappingProvider setMapping:ConnectedServerMappings.RKObjectMapping forKeyPath:@"data.connectedServers"];
-    [objectManager.mappingProvider setMapping:DatabaseLogMappings.RKObjectMapping forKeyPath:@"data.databaseLogs"];
+    [objectManager.mappingProvider setMapping:TsmDatabaseLogMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseLogs"];
     [objectManager.mappingProvider setMapping:DatamoverMappings.RKObjectMapping forKeyPath:@"data.datamovers"];
     [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
@@ -752,12 +752,28 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             result = @"connectedServers";
             break;
         }
-        case OperationItemTypeDatabaseLog: {
-            result = @"databaseLogs";
+        case OperationItemTypeTsmDatabase: {
+            result = @"tsmDatabase";
+            break;
+        }
+        case OperationItemTypeTsmDatabaseVolume: {
+            result = @"tsmDatabaseVolumes";
+            break;
+        }
+        case OperationItemTypeTsmDatabaseLog: {
+            result = @"tsmDatabaseLogs";
+            break;
+        }
+        case OperationItemTypeTsmDatabaseLogVolume: {
+            result = @"tsmDatabaseLogVolumes";
             break;
         }
         case OperationItemTypeDatamover: {
             result = @"datamovers";
+            break;
+        }
+        case OperationItemTypeDeviceclass: {
+            result = @"deviceclasses";
             break;
         }
         case OperationItemTypeDrive: {
@@ -1147,7 +1163,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 
 - (NSMutableArray *)dummyIdentifiersForServer:(TsmServer *)server {
     NSMutableArray *data = [[NSMutableArray alloc]init];
-    for (int i = 10100; i < 60300; i = i + 100) {
+    for (int i = 10100; i < 70300; i = i + 100) {
         [data addObject:[[Capability alloc] initWithIdentifier:i]];
     }
     return data;
@@ -1157,7 +1173,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                             andOperationItems:(NSArray *)operationItems {
     
     NSMutableArray *data = [[NSMutableArray alloc]init];
-    for (int i = 10100; i < 60300; i = i + 100) {
+    for (int i = 10100; i < 70300; i = i + 100) {
         for (int j = 1; j < 10; j++) {
             int num = i + j;
 //            XLog(@"capabilies = %d", num);
@@ -1936,8 +1952,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             testSpaceTrigger.deviceClassName = @"FILE";
         }
         
-        testSpaceTrigger.reclamationType = @"THRESHold";
-        
+        // first is "DEFAULT" trigger
+        if (i > 0) {
+            testSpaceTrigger.deviceClassName = @"";
+        }
+
         testSpaceTrigger.server = server;
         testSpaceTrigger.name = testSpaceTrigger.title;
         NSString *testString = (testSpaceTrigger.storagePoolName) ? testSpaceTrigger.storagePoolName : @"DEFAULT";

@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "BaseOperationItem.h"
 
-@interface DatabaseLog : BaseOperationItem
+@interface TsmDatabaseLog : BaseOperationItem
 
 @property (nonatomic) NSInteger assignedCapacity;
 @property (nonatomic) NSInteger availableSpace;
@@ -26,5 +26,7 @@
 @property (nonatomic) NSInteger physicalVolumes;
 @property (nonatomic) NSInteger totalUsablePages;
 @property (nonatomic) NSInteger usedPages;
+@property (nonatomic) NSInteger spaceTriggerCount;
+
 
 @end

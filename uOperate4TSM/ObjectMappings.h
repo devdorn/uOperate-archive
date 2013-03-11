@@ -58,7 +58,7 @@
 
 @interface ConnectedServerMappings : ObjectMappings @end
 
-@interface DatabaseLogMappings : ObjectMappings @end
+@interface TsmDatabaseLogMappings : ObjectMappings @end
 
 @interface DatamoverMappings : ObjectMappings @end
 
