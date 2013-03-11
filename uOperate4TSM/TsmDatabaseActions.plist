@@ -19,6 +19,8 @@
                         <string>DEVclass</string>
                         <key>Type</key>
                         <string>DynamicListParameter</string>
+                        <key>Required</key>
+                        <true />
                         <key>DataSourceKey</key>
                         <string>DeviceClassList</string>
                         <key>MaximumSelectionCount</key>
@@ -73,12 +75,11 @@
 			</dict>
 		</array>
 	</dict>
-
     <dict>
 		<key>Identifier</key>
 		<integer>30102</integer>
 		<key>Name</key>
-		<string>??</string>
+		<string>EXTend DB</string>
 		<key>Title</key>
 		<string>extend db</string>
         <key>VersionRange</key>
@@ -86,10 +87,25 @@
             <string>5.5</string>
             <string>5.5</string>
         </array>
-<!--		<key>ParameterGroups</key>
+        <key>ParameterGroups</key>
 		<array>
-		</array> -->
-	</dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>megabytes</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Required</key>
+                        <true />
+                        <key>NamelesParameter</key>
+                        <true />
+                    </dict>
+				</array>
+            </dict>
+        </array>
+    </dict>
 
     <dict>
 		<key>Identifier</key>
