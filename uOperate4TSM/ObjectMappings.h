@@ -58,7 +58,7 @@
 
 @interface ConnectedServerMappings : ObjectMappings @end
 
-@interface TsmDatabaseLogMappings : ObjectMappings @end
+@interface DeviceclassMappings : ObjectMappings @end
 
 @interface DatamoverMappings : ObjectMappings @end
 
@@ -73,6 +73,14 @@
 @interface PathMappings : ObjectMappings @end
 
 @interface PolicySetMappings : ObjectMappings @end
+
+@interface TsmDatabaseLogMappings : ObjectMappings @end
+
+@interface TsmDatabaseMappings : ObjectMappings @end
+
+@interface TsmDatabaseVolumeMappings : ObjectMappings @end
+
+@interface TsmDatabaseLogVolumeMappings : ObjectMappings @end
 
 @interface TsmProcessMappings : ObjectMappings @end
 

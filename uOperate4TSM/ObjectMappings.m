@@ -40,6 +40,10 @@
 #import "TsmAdministrator.h"
 #import "TsmSession.h"
 #import "StoragePoolSpaceTrigger.h"
+#import "TsmDatabaseVolume.h"
+#import "TsmDatabase.h"
+#import "TsmDatabaseLogVolume.h"
+#import "Deviceclass.h"
 
 @implementation ObjectMappings
 + (RKObjectMapping *)RKObjectMapping{ return nil; }
@@ -83,7 +87,6 @@
 
 @end
 
-
 #pragma mark - OperationItemRefreshPostRequestMappings
 
 @implementation OperationItemRefreshPostRequestMappings
@@ -107,8 +110,6 @@
 }
 @end
 
-
-
 #pragma mark - ActionCommandMappings
 
 @implementation ActionCommandMappings
@@ -122,7 +123,6 @@
 }
 
 @end
-
 
 #pragma mark - CapabilityMappings
 
@@ -159,7 +159,6 @@
 }
 @end
 
-
 #pragma mark - ServerActivityMappings
 
 @implementation ServerActivityMappings
@@ -183,7 +182,6 @@
 }
 
 @end
-
 
 #pragma mark - AdminScheduleMappings
 
@@ -307,13 +305,13 @@
 }
 @end
 
-#pragma mark - TsmDatabaseLogMappings
+#pragma mark - DeviceclassMappings
 
-@implementation TsmDatabaseLogMappings
+@implementation DeviceclassMappings
 
 + (RKObjectMapping *)RKObjectMapping {
-	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmDatabaseLog class]];
-	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"consumptionResetDate", @"cumulativeConsumtion",@"itemKeys", @"logPoolPages", @"logPoolPctUtil", @"logPoolPctWait", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"operationItemType", @"pageSize", @"pctUtil", @"physicalVolumes", @"totalUsablePages", @"usedPages", @"name", @"spaceTriggerCount", nil];
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Deviceclass class]];
+	[mapping mapAttributes:@"capcity", @"deviceClassAccessStrategie", @"deviceClassName", @"deviceType", @"directory", @"driveEncryption", @"format", @"hLAddress", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"minimumCapacity", @"mountLimit", @"mountRetention", @"mountWait", @"name", @"operationItemType", @"prefix", @"retryInterval", @"retryPeriod", @"scaledCapacity", @"serverName", @"shared", @"storagePoolCount", @"worm", nil];
 	return mapping;
 }
 @end
@@ -397,6 +395,50 @@
     
     [mapping mapKeyPath:@"description" toAttribute:@"policySetDescription"];
     
+	return mapping;
+}
+@end
+
+#pragma mark - TsmDatabaseMappings
+
+@implementation TsmDatabaseMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmDatabase class]];
+	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"backupChangedMB", @"backupChangedPct", @"backupRunning", @"backupType", @"bufferPoolPages", @"cacheHitPct", @"cacheWaitPct", @"dbReorgEst", @"dbReorgEstTime", @"itemKeys", @"lastBackupDate", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"name", @"numberBackupIncrementals", @"operationItemType", @"pageSize", @"pctUtil", @"permPageLimit", @"physicalVolumes", @"spaceTriggerCount", @"totalBufferRequests", @"totalUsablePages", @"usedPages", @"usedPermPages", nil];
+	return mapping;
+}
+@end
+
+#pragma mark - TsmDatabaseLogMappings
+
+@implementation TsmDatabaseLogMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmDatabaseLog class]];
+	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"consumptionResetDate", @"cumulativeConsumtion",@"itemKeys", @"logPoolPages", @"logPoolPctUtil", @"logPoolPctWait", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"operationItemType", @"pageSize", @"pctUtil", @"physicalVolumes", @"totalUsablePages", @"usedPages", @"name", @"spaceTriggerCount", nil];
+	return mapping;
+}
+@end
+
+#pragma mark - TsmDatabaseLogVolumeMappings
+
+@implementation TsmDatabaseLogVolumeMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmDatabaseLogVolume class]];
+	[mapping mapAttributes:@"allocatedSpace", @"availableSpace", @"cpy1Name", @"cpy1Status", @"cpy2Name", @"cpy2Status", @"cpy3Name", @"cpy3Status", @"freeSpace", @"itemKeys", @"name", @"operationItemType", nil];
+	return mapping;
+}
+@end
+
+#pragma mark - TsmDatabaseVolumeMappings
+
+@implementation TsmDatabaseVolumeMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmDatabaseVolume class]];
+	[mapping mapAttributes:@"allocatedSpace", @"availableSpace", @"cpy1Name", @"cpy1Status", @"cpy2Name", @"cpy2Status", @"cpy3Name", @"cpy3Status", @"freeSpace", @"itemKeys", @"name", @"operationItemType", nil];
 	return mapping;
 }
 @end
