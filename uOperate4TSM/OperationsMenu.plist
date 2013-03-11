@@ -94,122 +94,9 @@
 			</dict>
 		</array>
 	</dict>
-	<dict>
-		<key>Identifier</key>
-		<integer>30000</integer>
-		<key>Title</key>
-		<string>Server Operations</string>
-		<key>SortOrder</key>
-		<integer>2</integer>
-		<key>MenuOperations</key>
-		<array>
-			<dict>
-				<key>Identifier</key>
-				<integer>30100</integer>
-				<key>SortOrder</key>
-				<integer>0</integer>
-				<key>Title</key>
-				<string>Database and Database Logs</string>
-				<key>ViewController</key>
-				<string>DatabaseListViewController</string>
-			</dict>
-			<dict>
-				<key>Identifier</key>
-				<integer>30200</integer>
-				<key>SortOrder</key>
-				<integer>1</integer>
-				<key>Title</key>
-				<string>Administrative Schedules</string>
-				<key>ViewController</key>
-				<string>AdminScheduleListViewController</string>
-			</dict>
-			<dict>
-				<key>Identifier</key>
-				<integer>30300</integer>
-				<key>SortOrder</key>
-				<integer>2</integer>
-				<key>Title</key>
-				<string>Server Scripts</string>
-				<key>ViewController</key>
-				<string>ServerScriptListViewController</string>
-			</dict>
-			<dict>
-				<key>Identifier</key>
-				<integer>30400</integer>
-				<key>SortOrder</key>
-				<integer>3</integer>
-				<key>Title</key>
-				<string>Server</string>
-				<key>ViewController</key>
-				<string>ServerAdministrationListViewController</string>
-			</dict>
-			<dict>
-				<key>Identifier</key>
-				<integer>30500</integer>
-				<key>SortOrder</key>
-				<integer>4</integer>
-				<key>Title</key>
-				<string>Administrators</string>
-				<key>ViewController</key>
-				<string>AdministratorListViewController</string>
-			</dict>
-		</array>
-	</dict>
-    
     <dict>
 		<key>Identifier</key>
 		<integer>30000</integer>
-		<key>Title</key>
-		<string>Server Operations</string>
-		<key>SortOrder</key>
-		<integer>2</integer>
-		<key>MenuOperations</key>
-		<array>
-			<dict>
-				<key>Identifier</key>
-				<integer>30100</integer>
-				<key>SortOrder</key>
-				<integer>0</integer>
-				<key>Title</key>
-				<string>Administrative Schedules</string>
-				<key>ViewController</key>
-				<string>AdminScheduleListViewController</string>
-			</dict>
-			<dict>
-				<key>Identifier</key>
-				<integer>30200</integer>
-				<key>SortOrder</key>
-				<integer>1</integer>
-				<key>Title</key>
-				<string>Server Scripts</string>
-				<key>ViewController</key>
-				<string>ServerScriptListViewController</string>
-			</dict>
-			<dict>
-				<key>Identifier</key>
-				<integer>30300</integer>
-				<key>SortOrder</key>
-				<integer>2</integer>
-				<key>Title</key>
-				<string>Server</string>
-				<key>ViewController</key>
-				<string>ServerAdministrationListViewController</string>
-			</dict>
-			<dict>
-				<key>Identifier</key>
-				<integer>30400</integer>
-				<key>SortOrder</key>
-				<integer>3</integer>
-				<key>Title</key>
-				<string>Administrators</string>
-				<key>ViewController</key>
-				<string>AdministratorListViewController</string>
-			</dict>
-		</array>
-	</dict>
-    <dict>
-		<key>Identifier</key>
-		<integer>40000</integer>
 		<key>Title</key>
 		<string>Database Operations</string>
 		<key>SortOrder</key>
@@ -218,13 +105,94 @@
 		<array>
 			<dict>
 				<key>Identifier</key>
+				<integer>30100</integer>
+				<key>SortOrder</key>
+				<integer>0</integer>
+				<key>Title</key>
+				<string>Database</string>
+				<key>ViewController</key>
+				<string>TsmDatabaseListViewController</string>
+			</dict>
+            <dict>
+				<key>Identifier</key>
+				<integer>30200</integer>
+				<key>SortOrder</key>
+				<integer>1</integer>
+				<key>Title</key>
+				<string>Recovery Log</string>
+				<key>ViewController</key>
+				<string>TsmDatabaseLogListViewController</string>
+			</dict>
+            <dict>
+				<key>Identifier</key>
+				<integer>30300</integer>
+				<key>SortOrder</key>
+				<integer>2</integer>
+				<key>Title</key>
+				<string>Database Volumes</string>
+				<key>ViewController</key>
+				<string>TsmDatabaseVolumeListViewController</string>
+			</dict>
+            <dict>
+				<key>Identifier</key>
+				<integer>30400</integer>
+				<key>SortOrder</key>
+				<integer>2</integer>
+				<key>Title</key>
+				<string>Recovery Log Volumes</string>
+				<key>ViewController</key>
+				<string>TsmDatabaseLogVolumeListViewController</string>
+			</dict>
+		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>40000</integer>
+		<key>Title</key>
+		<string>Server Operations</string>
+		<key>SortOrder</key>
+		<integer>2</integer>
+		<key>MenuOperations</key>
+		<array>
+			<dict>
+				<key>Identifier</key>
 				<integer>40100</integer>
 				<key>SortOrder</key>
 				<integer>0</integer>
 				<key>Title</key>
-				<string>??</string>
+				<string>Administrative Schedules</string>
 				<key>ViewController</key>
-				<string></string>
+				<string>AdminScheduleListViewController</string>
+			</dict>
+			<dict>
+				<key>Identifier</key>
+				<integer>40200</integer>
+				<key>SortOrder</key>
+				<integer>1</integer>
+				<key>Title</key>
+				<string>Server Scripts</string>
+				<key>ViewController</key>
+				<string>ServerScriptListViewController</string>
+			</dict>
+			<dict>
+				<key>Identifier</key>
+				<integer>40300</integer>
+				<key>SortOrder</key>
+				<integer>2</integer>
+				<key>Title</key>
+				<string>Server</string>
+				<key>ViewController</key>
+				<string>ServerAdministrationListViewController</string>
+			</dict>
+			<dict>
+				<key>Identifier</key>
+				<integer>40400</integer>
+				<key>SortOrder</key>
+				<integer>3</integer>
+				<key>Title</key>
+				<string>Administrators</string>
+				<key>ViewController</key>
+				<string>AdministratorListViewController</string>
 			</dict>
 		</array>
 	</dict>
