@@ -91,7 +91,7 @@
                                                                       ascending: (sortDirection == SortDirectionAscending)];
     NSMutableArray *result = [NSMutableArray array];
     
-    // ignore baseDisciptor in current sort request
+    // ignore baseDiscriptor in current sort request
     if (![key isEqual: @"sourceName"]) {
         [result addObject:currentDescriptor];
     }

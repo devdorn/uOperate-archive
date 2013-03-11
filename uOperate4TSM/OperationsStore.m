@@ -7,6 +7,8 @@
 //
 
 #import "OperationsStore.h"
+#import <RestKit/RestKit.h>
+
 #import "RequestResultStatus.h"
 #import "OperationItemRefreshPostRequest.h"
 #import "Capability.h"
@@ -23,7 +25,11 @@
 #import "ListFilterProperty.h"
 #import "ServerActivityLogMessage.h"
 #import "Session.h"
-#import <RestKit/RestKit.h>
+#import "TsmDatabase.h"
+#import "TsmDatabaseLog.h"
+#import "TsmDatabaseLogVolume.h"
+#import "TsmDatabaseVolume.h"
+#import "Deviceclass.h"
 
 #define klocalServerList @"LocalServerList"
 
@@ -461,6 +467,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                     withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
+        case OperationItemTypeDeviceclass: {
+            [self loadDeviceclassesForServer:server
+                          withRequestFilter:requestFilter
+                      withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
         case OperationItemTypePath: {
             [self loadPathsForServer:server
                    withRequestFilter:requestFilter
@@ -484,6 +496,31 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                       withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
+        case OperationItemTypeTsmDatabase: {
+            [self loadTsmDatabasesForServer:server
+                          withRequestFilter:requestFilter
+                    withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+        case OperationItemTypeTsmDatabaseLog: {
+            [self loadTsmDatabaseLogsForServer:server
+                          withRequestFilter:requestFilter
+                      withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+        case OperationItemTypeTsmDatabaseVolume: {
+            [self loadTsmDatabaseVolumesForServer:server
+                          withRequestFilter:requestFilter
+                      withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+        case OperationItemTypeTsmDatabaseLogVolume: {
+            [self loadTsmDatabaseLogVolumesForServer:server
+                          withRequestFilter:requestFilter
+                      withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+            
         default:{
             NSError *error = [NSError
                               errorWithDomain:ERROR_DOMAIN
@@ -709,6 +746,120 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 }
 
 
+#pragma mark - Database
+
+- (void)loadTsmDatabasesForServer:(TsmServer *)server
+                            withRequestFilter:(RequestFilter *)requestFilter
+                        withRequestIdentifier:(id)requestIdentifier
+                                     andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyTsmDatabasesForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeTsmDatabase]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+
+- (void)loadTsmDatabaseVolumesForServer:(TsmServer *)server
+                withRequestFilter:(RequestFilter *)requestFilter
+            withRequestIdentifier:(id)requestIdentifier
+                         andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyTsmDatabaseVolumesForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeTsmDatabaseVolume]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+
+- (void)loadTsmDatabaseLogsForServer:(TsmServer *)server
+                   withRequestFilter:(RequestFilter *)requestFilter
+               withRequestIdentifier:(id)requestIdentifier
+                            andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyTsmDatabaseLogsForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeTsmDatabaseLog]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+- (void)loadTsmDatabaseLogVolumesForServer:(TsmServer *)server
+                         withRequestFilter:(RequestFilter *)requestFilter
+                     withRequestIdentifier:(id)requestIdentifier
+                                  andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyTsmDatabaseLogVolumesForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeTsmDatabaseLogVolume]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+#pragma mark - Deviceclass
+- (void)loadDeviceclassesForServer:(TsmServer *)server
+                            withRequestFilter:(RequestFilter *)requestFilter
+                        withRequestIdentifier:(id)requestIdentifier
+                                     andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyDeviceclassesForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeDeviceclass]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
 
 #pragma mark - Helper
 
@@ -757,7 +908,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             break;
         }
         case OperationItemTypeTsmDatabase: {
-            result = @"tsmDatabase";
+            result = @"tsmDatabases";
             break;
         }
         case OperationItemTypeTsmDatabaseVolume: {
@@ -1969,6 +2120,87 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         [result addObject:testSpaceTrigger];
     }
 
+    return result;
+}
+
+- (NSMutableArray *)dummyTsmDatabasesForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 1; i++) {
+        TsmDatabase *testDatabase = [[TsmDatabase alloc] init];
+        // first is "DEFAULT" trigger
+                
+        testDatabase.server = server;
+        testDatabase.name = testDatabase.title;
+        testDatabase.itemKeys = @{ @"Name" : testDatabase.name };
+        
+        [result addObject:testDatabase];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyTsmDatabaseLogsForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 1; i++) {
+        TsmDatabaseLog *testDatabaseLog = [[TsmDatabaseLog alloc] init];
+        
+        testDatabaseLog.server = server;
+        testDatabaseLog.name = testDatabaseLog.title;
+        testDatabaseLog.itemKeys = @{ @"Name" : [self stringWithString:testDatabaseLog.name andCounter:20 *i]  };
+        
+        [result addObject:testDatabaseLog];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyTsmDatabaseVolumesForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        TsmDatabaseVolume *testDatabaseVolume = [[TsmDatabaseVolume alloc] init];
+        
+        testDatabaseVolume.server = server;
+        testDatabaseVolume.name = testDatabaseVolume.title;
+        testDatabaseVolume.itemKeys = @{ @"Name" : [self stringWithString:testDatabaseVolume.name andCounter:20 *i]  };
+        
+        [result addObject:testDatabaseVolume];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyTsmDatabaseLogVolumesForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        TsmDatabaseLogVolume *testDatabaseLogVolume = [[TsmDatabaseLogVolume alloc] init];
+        
+        testDatabaseLogVolume.server = server;
+        testDatabaseLogVolume.name = testDatabaseLogVolume.title;
+        testDatabaseLogVolume.itemKeys = @{ @"Name" : [self stringWithString:testDatabaseLogVolume.name andCounter:20 *i]  };
+        
+        [result addObject:testDatabaseLogVolume];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyDeviceclassesForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        Deviceclass *testDeviceclass = [[Deviceclass alloc] init];
+        
+        testDeviceclass.server = server;
+        testDeviceclass.name = testDeviceclass.title;
+        testDeviceclass.itemKeys = @{ @"Name" : [self stringWithString:testDeviceclass.name andCounter:20 *i]  };
+        
+        [result addObject:testDeviceclass];
+    }
+    
     return result;
 }
 

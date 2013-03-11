@@ -44,6 +44,10 @@
     self.symbolLabel.text = @"";
     self.symbolLabel.hidden = YES;
 
+    self.headlineLabel.text = @"";
+    self.subline1Label.text = @"";
+    self.subline2Label.text = @"";
+    
     [[UTThemeManager sharedTheme]setImagesForInfoButton:self.infoButton];
 }
 

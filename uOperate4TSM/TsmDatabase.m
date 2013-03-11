@@ -7,6 +7,10 @@
 //
 
 #import "TsmDatabase.h"
+#import "KeyLabelValue.h"
+#import "OperationItemActionsReader.h"
+#import "OperationItemAction.h"
+
 
 @implementation TsmDatabase
 
@@ -14,10 +18,84 @@
     return OperationItemTypeTsmDatabase;
 }
 
++ (NSArray *)entitySortColumnTitles {
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              [[KeyLabelValue alloc] initWithKey:@"availableSpace" andLabel:@"Avail.Space"],
+                              [[KeyLabelValue alloc] initWithKey:@"assignedCapacity" andLabel:@"Capacity"],
+                              [[KeyLabelValue alloc] initWithKey:@"maximumExtension" andLabel:@"Max. Extension"],
+                              [[KeyLabelValue alloc] initWithKey:@"maximumReduction" andLabel:@"Max. Reduction"],
+                              [[KeyLabelValue alloc] initWithKey:@"pageSize" andLabel:@"Page Size"],
+                              [[KeyLabelValue alloc] initWithKey:@"totalUsablePages" andLabel:@"Usable Pages"],
+                              [[KeyLabelValue alloc] initWithKey:@"usedPages" andLabel:@"Used Pages"],
+                              [[KeyLabelValue alloc] initWithKey:@"pctUtil" andLabel:@"Pct.Util."],
+                              [[KeyLabelValue alloc] initWithKey:@"maxPctUtil" andLabel:@"Max Pct. Util."],
+                              nil];
+    return result;
+}
+
++ (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
+    NSSortDescriptor *currentDescriptor = [[NSSortDescriptor alloc] initWithKey:key
+                                                                      ascending: (sortDirection == SortDirectionAscending)];
+    NSMutableArray *result = [NSMutableArray array];
+    
+    [result addObject:currentDescriptor];
+    
+    return result;
+}
+
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
+    
+    if (!operationItems.count) {
+        return nil;
+    }
+    
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:TsmDatabase.operationItemTypeForClass andOperationItems:operationItems];
+    
+    NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
+    
+       // only enabled actions
+    result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
+    
+    return result;
+}
+
+- (NSString *)title {
+    return @"Database";
+}
+
 - (OperationItemType)operationItemType {
     return [TsmDatabase operationItemTypeForClass];
 }
 
 
+- (NSArray *)labelValueListFromObject {
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              [[KeyLabelValue alloc]initWithLabel:@"Available Space (MB)" andValue:[NSNumber numberWithInt:self.availableSpace]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Assigned Capacity (MB)" andValue:[NSNumber numberWithInt:self.assignedCapacity]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Maximum Extension (MB)" andValue:[NSNumber numberWithInt:self.maximumExtension]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Maximum Reduction (MB)" andValue:[NSNumber numberWithInt:self.maximumReduction]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Page Size (bytes)" andValue:[NSNumber numberWithInt:self.pageSize]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Total Usable Pages" andValue:[NSNumber numberWithInt:self.totalUsablePages]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Used Pages" andValue:[NSNumber numberWithInt:self.usedPages]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Pct Util" andValue:self.pctUtil],
+                              [[KeyLabelValue alloc]initWithLabel:@"Max. Pct Util" andValue:self.maxPctUtil],
+                              [[KeyLabelValue alloc]initWithLabel:@"Physical Volumes" andValue:[NSNumber numberWithInt:self.physicalVolumes]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Buffer Pool Pages" andValue:self.bufferPoolPages],
+                              [[KeyLabelValue alloc]initWithLabel:@"Total Buffer Requests" andValue:self.totalBufferRequests],
+                              [[KeyLabelValue alloc]initWithLabel:@"Cache Hit Pct." andValue:self.cacheHitPct],
+                              [[KeyLabelValue alloc]initWithLabel:@"Cache Wait Pct." andValue:self.cacheWaitPct],
+                              [[KeyLabelValue alloc]initWithLabel:@"Backup in Progress?" andValue:self.backupRunning],
+                              [[KeyLabelValue alloc]initWithLabel:@"Type of Backup" andValue:self.backupType],
+                              [[KeyLabelValue alloc]initWithLabel:@"Incrementals Since Last Full" andValue:[NSNumber numberWithInt:self.numberBackupIncrementals]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Changed Since Last Backup (MB)" andValue:self.backupChangedMB],
+                              [[KeyLabelValue alloc]initWithLabel:@"Percentage Changed" andValue:self.backupChangedPct],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Complete Backup Date/Time" andValue:self.lastBackupDate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Estimate of Recoverable Space (MB)" andValue:[NSNumber numberWithInt:self.dbReorgEst]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Estimate of Recoverable Space" andValue:self.dbReorgEstTime],
+                              [[KeyLabelValue alloc]initWithLabel:@"Used Permanent Pages" andValue:[NSNumber numberWithInt:self.usedPermPages]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Permanent Page Limit" andValue:[NSNumber numberWithInt:self.permPageLimit]],
+                              nil];
+    return result;
+}
 
 @end
