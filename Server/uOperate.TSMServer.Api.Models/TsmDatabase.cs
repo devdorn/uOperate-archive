@@ -84,8 +84,10 @@ TABNAME	COLNAME	       IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
         [TsmFieldContext("PERM_PAGE_LIMIT")]
         public int PermPageLimit { get; set; }
 
-        [TsmFieldContext("(select count(*) from dbspacetrigger) as SPACE_TRIGGER")]
-        public int SpaceTriggerCount { get; set; }
+        [TsmFieldContext("(select count(*) from dbspacetrigger) as DBSPACE_TRIGGER")]
+        public int DbSpaceTriggerCount { get; set; }
+        [TsmFieldContext("(select count(*) from dbbackuptrigger) as BCKSPACE_TRIGGER")]
+        public int BackUpSpaceTriggerCount { get; set; }
 
         public TsmDatabase() {
             this.OperationItemType = OperationItemType.TsmDatabase;
