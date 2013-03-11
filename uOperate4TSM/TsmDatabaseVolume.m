@@ -14,6 +14,10 @@
     return OperationItemTypeTsmDatabaseVolume;
 }
 
+- (NSString *)title {
+    return self.cpy1Name;
+}
+
 - (OperationItemType)operationItemType {
     return [TsmDatabaseVolume operationItemTypeForClass];
 }

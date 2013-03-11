@@ -14,6 +14,10 @@
     return OperationItemTypeTsmDatabase;
 }
 
+- (NSString *)title {
+    return @"Database";
+}
+
 - (OperationItemType)operationItemType {
     return [TsmDatabase operationItemTypeForClass];
 }

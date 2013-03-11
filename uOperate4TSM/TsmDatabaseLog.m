@@ -10,4 +10,16 @@
 
 @implementation TsmDatabaseLog
 
++ (OperationItemType)operationItemTypeForClass {
+    return OperationItemTypeTsmDatabaseLog;
+}
+
+- (NSString *)title {
+    return @"Database Log";
+}
+
+- (OperationItemType)operationItemType {
+    return [TsmDatabaseLog operationItemTypeForClass];
+}
+
 @end

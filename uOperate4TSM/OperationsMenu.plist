@@ -137,7 +137,7 @@
 				<key>Identifier</key>
 				<integer>30400</integer>
 				<key>SortOrder</key>
-				<integer>2</integer>
+				<integer>3</integer>
 				<key>Title</key>
 				<string>Recovery Log Volumes</string>
 				<key>ViewController</key>
