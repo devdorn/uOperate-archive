@@ -55,7 +55,7 @@ LOG	CONSUMPTION_DATE			TIMESTAMP	0	0	TRUE	Consumption Reset Date/Time
         [TsmFieldContext("CONSUMPTION_DATE")]
         public DateTime ConsumptionResetDate { get; set; }
 
-        [TsmFieldContext("select count(*) from logspacetrigger")]
+        [TsmFieldContext("(select count(*) from logspacetrigger) as SPACE_TRIGGER")]
         public int SpaceTriggerCount { get; set; }
 
         public TsmDatabaseLog() {

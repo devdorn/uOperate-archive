@@ -135,6 +135,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resource.resx</DependentUpon>
     </Compile>
+    <Compile Include="Controllers\TsmDatabaseLogsController.cs" />
     <Compile Include="UOperateHttpSelfHostingConfiguration.cs" />
     <Compile Include="Configuration\ApiConfig.cs" />
   </ItemGroup>
