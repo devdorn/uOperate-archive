@@ -6,8 +6,8 @@
 //  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
 //
 
-#import "DatabaseLog.h"
+#import "TsmDatabaseLog.h"
 
-@implementation DatabaseLog
+@implementation TsmDatabaseLog
 
 @end

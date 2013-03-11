@@ -25,7 +25,7 @@
 #import "ClientSchedule.h"
 #import "CollocationGroup.h"
 #import "ConnectedServer.h"
-#import "DatabaseLog.h"
+#import "TsmDatabaseLog.h"
 #import "Datamover.h"
 #import "Drive.h"
 #import "Library.h"
@@ -307,13 +307,13 @@
 }
 @end
 
-#pragma mark - DatabaseLogMappings
+#pragma mark - TsmDatabaseLogMappings
 
-@implementation DatabaseLogMappings
+@implementation TsmDatabaseLogMappings
 
 + (RKObjectMapping *)RKObjectMapping {
-	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[DatabaseLog class]];
-	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"consumptionResetDate", @"cumulativeConsumtion",@"itemKeys", @"logPoolPages", @"logPoolPctUtil", @"logPoolPctWait", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"operationItemType", @"pageSize", @"pctUtil", @"physicalVolumes", @"totalUsablePages", @"usedPages", @"name", nil];
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmDatabaseLog class]];
+	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"consumptionResetDate", @"cumulativeConsumtion",@"itemKeys", @"logPoolPages", @"logPoolPctUtil", @"logPoolPctWait", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"operationItemType", @"pageSize", @"pctUtil", @"physicalVolumes", @"totalUsablePages", @"usedPages", @"name", @"spaceTriggerCount", nil];
 	return mapping;
 }
 @end

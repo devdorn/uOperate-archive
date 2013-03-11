@@ -126,7 +126,7 @@
     [objectManager.mappingProvider setMapping:ClientScheduleMappings.RKObjectMapping forKeyPath:@"data.clientSchedules"];
     [objectManager.mappingProvider setMapping:CollocationGroupMappings.RKObjectMapping forKeyPath:@"data.collocationGroups"];
     [objectManager.mappingProvider setMapping:ConnectedServerMappings.RKObjectMapping forKeyPath:@"data.connectedServers"];
-    [objectManager.mappingProvider setMapping:DatabaseLogMappings.RKObjectMapping forKeyPath:@"data.databaseLogs"];
+    [objectManager.mappingProvider setMapping:TsmDatabaseLogMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseLogs"];
     [objectManager.mappingProvider setMapping:DatamoverMappings.RKObjectMapping forKeyPath:@"data.datamovers"];
     [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
@@ -752,12 +752,20 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             result = @"connectedServers";
             break;
         }
-        case OperationItemTypeDatabaseLog: {
-            result = @"databaseLogs";
+        case OperationItemTypeTsmDatabase: {
+            result = @"tsmDatabase";
+            break;
+        }
+        case OperationItemTypeTsmDatabaseLog: {
+            result = @"tsmDatabaseLogs";
             break;
         }
         case OperationItemTypeDatamover: {
             result = @"datamovers";
+            break;
+        }
+        case OperationItemTypeDeviceclass: {
+            result = @"deviceclasses";
             break;
         }
         case OperationItemTypeDrive: {

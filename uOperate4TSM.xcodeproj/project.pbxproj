@@ -312,7 +312,7 @@
 		01B46A3B16760EAD00BA09C9 /* ClientSchedule.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A3A16760EAC00BA09C9 /* ClientSchedule.m */; };
 		01B46A3E16760EDE00BA09C9 /* CollocationGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A3D16760EDE00BA09C9 /* CollocationGroup.m */; };
 		01B46A4116760F4F00BA09C9 /* ConnectedServer.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4016760F4F00BA09C9 /* ConnectedServer.m */; };
-		01B46A4416760F7A00BA09C9 /* DatabaseLog.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4316760F7900BA09C9 /* DatabaseLog.m */; };
+		01B46A4416760F7A00BA09C9 /* TsmDatabaseLog.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4316760F7900BA09C9 /* TsmDatabaseLog.m */; };
 		01B46A4716760FBA00BA09C9 /* Datamover.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4616760FB900BA09C9 /* Datamover.m */; };
 		01B46A4A167613D900BA09C9 /* ManagementClass.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A49167613D800BA09C9 /* ManagementClass.m */; };
 		01B46A4D1676140100BA09C9 /* Path.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4C167613FF00BA09C9 /* Path.m */; };
@@ -435,7 +435,7 @@
 		01B46ADD167A43DD00BA09C9 /* ClientSchedule.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A3A16760EAC00BA09C9 /* ClientSchedule.m */; };
 		01B46ADE167A43DD00BA09C9 /* CollocationGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A3D16760EDE00BA09C9 /* CollocationGroup.m */; };
 		01B46ADF167A43DD00BA09C9 /* ConnectedServer.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4016760F4F00BA09C9 /* ConnectedServer.m */; };
-		01B46AE0167A43DD00BA09C9 /* DatabaseLog.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4316760F7900BA09C9 /* DatabaseLog.m */; };
+		01B46AE0167A43DD00BA09C9 /* TsmDatabaseLog.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4316760F7900BA09C9 /* TsmDatabaseLog.m */; };
 		01B46AE1167A43DD00BA09C9 /* Datamover.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4616760FB900BA09C9 /* Datamover.m */; };
 		01B46AE2167A43DD00BA09C9 /* ManagementClass.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A49167613D800BA09C9 /* ManagementClass.m */; };
 		01B46AE3167A43DD00BA09C9 /* Path.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46A4C167613FF00BA09C9 /* Path.m */; };
@@ -1236,8 +1236,8 @@
 		01B46A3D16760EDE00BA09C9 /* CollocationGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CollocationGroup.m; sourceTree = "<group>"; };
 		01B46A3F16760F4E00BA09C9 /* ConnectedServer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConnectedServer.h; sourceTree = "<group>"; };
 		01B46A4016760F4F00BA09C9 /* ConnectedServer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConnectedServer.m; sourceTree = "<group>"; };
-		01B46A4216760F7800BA09C9 /* DatabaseLog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DatabaseLog.h; sourceTree = "<group>"; };
-		01B46A4316760F7900BA09C9 /* DatabaseLog.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DatabaseLog.m; sourceTree = "<group>"; };
+		01B46A4216760F7800BA09C9 /* TsmDatabaseLog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmDatabaseLog.h; sourceTree = "<group>"; };
+		01B46A4316760F7900BA09C9 /* TsmDatabaseLog.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TsmDatabaseLog.m; sourceTree = "<group>"; };
 		01B46A4516760FB800BA09C9 /* Datamover.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Datamover.h; sourceTree = "<group>"; };
 		01B46A4616760FB900BA09C9 /* Datamover.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Datamover.m; sourceTree = "<group>"; };
 		01B46A48167613D600BA09C9 /* ManagementClass.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ManagementClass.h; sourceTree = "<group>"; };
@@ -1824,8 +1824,8 @@
 				01B46A3D16760EDE00BA09C9 /* CollocationGroup.m */,
 				01B46A3F16760F4E00BA09C9 /* ConnectedServer.h */,
 				01B46A4016760F4F00BA09C9 /* ConnectedServer.m */,
-				01B46A4216760F7800BA09C9 /* DatabaseLog.h */,
-				01B46A4316760F7900BA09C9 /* DatabaseLog.m */,
+				01B46A4216760F7800BA09C9 /* TsmDatabaseLog.h */,
+				01B46A4316760F7900BA09C9 /* TsmDatabaseLog.m */,
 				01B46A4516760FB800BA09C9 /* Datamover.h */,
 				01B46A4616760FB900BA09C9 /* Datamover.m */,
 				0136C861156B92B20085118A /* Drive.h */,
@@ -1843,6 +1843,7 @@
 				01B46A511676146000BA09C9 /* TsmProcess.h */,
 				01B46A521676146200BA09C9 /* TsmProcess.m */,
 				01B46A551676149500BA09C9 /* ServerScript.m */,
+				01B46A541676149400BA09C9 /* ServerScript.h */,
 				013B9284158F68B000F43568 /* ServerActivity.h */,
 				013B9285158F68B000F43568 /* ServerActivity.m */,
 				01FA71DE16DB772A002B6EF7 /* ServerActivityLogMessage.h */,
@@ -1854,7 +1855,6 @@
 				015CB9D616E9DF5100A92169 /* StoragePoolSpaceTrigger.h */,
 				015CB9D716E9DF5900A92169 /* StoragePoolSpaceTrigger.m */,
 				01B46A5D1676157500BA09C9 /* TsmAdministrator.h */,
-				01B46A541676149400BA09C9 /* ServerScript.h */,
 				01B46A5E1676157900BA09C9 /* TsmAdministrator.m */,
 				01B46A60167615A700BA09C9 /* TsmSession.h */,
 				01B46A61167615AB00BA09C9 /* TsmSession.m */,
@@ -3265,7 +3265,7 @@
 				01B46ADD167A43DD00BA09C9 /* ClientSchedule.m in Sources */,
 				01B46ADE167A43DD00BA09C9 /* CollocationGroup.m in Sources */,
 				01B46ADF167A43DD00BA09C9 /* ConnectedServer.m in Sources */,
-				01B46AE0167A43DD00BA09C9 /* DatabaseLog.m in Sources */,
+				01B46AE0167A43DD00BA09C9 /* TsmDatabaseLog.m in Sources */,
 				01B46AE1167A43DD00BA09C9 /* Datamover.m in Sources */,
 				01B46AE2167A43DD00BA09C9 /* ManagementClass.m in Sources */,
 				01B46AE3167A43DD00BA09C9 /* Path.m in Sources */,
@@ -3426,7 +3426,7 @@
 				01B46A3B16760EAD00BA09C9 /* ClientSchedule.m in Sources */,
 				01B46A3E16760EDE00BA09C9 /* CollocationGroup.m in Sources */,
 				01B46A4116760F4F00BA09C9 /* ConnectedServer.m in Sources */,
-				01B46A4416760F7A00BA09C9 /* DatabaseLog.m in Sources */,
+				01B46A4416760F7A00BA09C9 /* TsmDatabaseLog.m in Sources */,
 				01B46A4716760FBA00BA09C9 /* Datamover.m in Sources */,
 				01B46A4A167613D900BA09C9 /* ManagementClass.m in Sources */,
 				01B46A4D1676140100BA09C9 /* Path.m in Sources */,
