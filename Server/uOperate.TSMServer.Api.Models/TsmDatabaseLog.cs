@@ -23,7 +23,7 @@ LOG	CONSUMPTION_MB			    DECIMAL	18	2	FALSE	Cumulative Consumption (MB)
 LOG	CONSUMPTION_DATE			TIMESTAMP	0	0	TRUE	Consumption Reset Date/Time                                                     
      */
     [TsmDatabaseTable("LOG")]
-    public class DatabaseLog : BaseOperationItem {
+    public class TsmDatabaseLog : BaseOperationItem {
         [TsmFieldContext("AVAIL_SPACE_MB")]
         public int AvailableSpace { get; set; }
         [TsmFieldContext("CAPACITY_MB")]
@@ -55,8 +55,11 @@ LOG	CONSUMPTION_DATE			TIMESTAMP	0	0	TRUE	Consumption Reset Date/Time
         [TsmFieldContext("CONSUMPTION_DATE")]
         public DateTime ConsumptionResetDate { get; set; }
 
-        public DatabaseLog() {
-            this.OperationItemType = OperationItemType.DatabaseLog;
+        [TsmFieldContext("select count(*) from logspacetrigger")]
+        public int SpaceTriggerCount { get; set; }
+
+        public TsmDatabaseLog() {
+            this.OperationItemType = OperationItemType.TsmDatabaseLog;
         }
     }
 }

@@ -50,6 +50,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="TsmDatabaseLogVolume.cs" />
+    <Compile Include="Deviceclass.cs" />
     <Compile Include="ServerActivity.cs" />
     <Compile Include="AdminSchedule.cs" />
     <Compile Include="ArCopyGroup.cs" />
@@ -65,9 +67,10 @@
     <Compile Include="ConnectedComputer.cs" />
     <Compile Include="ConnectedServer.cs" />
     <Compile Include="BaseFieldContextAttribute.cs" />
-    <Compile Include="DatabaseLog.cs" />
+    <Compile Include="TsmDatabaseLog.cs" />
     <Compile Include="ServerActivityLogMessage.cs" />
     <Compile Include="StoragePoolSpaceTrigger.cs" />
+    <Compile Include="TsmDatabase.cs" />
     <Compile Include="TsmDatabaseTableNameAttribute.cs" />
     <Compile Include="Datamover.cs" />
     <Compile Include="Drive.cs" />
@@ -78,6 +81,7 @@
     <Compile Include="ManagementClass.cs" />
     <Compile Include="Path.cs" />
     <Compile Include="PolicySet.cs" />
+    <Compile Include="TsmDatabaseVolume.cs" />
     <Compile Include="TsmFieldContextAttribute.cs" />
     <Compile Include="TsmProcess.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

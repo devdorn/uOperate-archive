@@ -92,12 +92,16 @@
     <Compile Include="Configuration\TsmServerConfigurationElementCollection.cs" />
     <Compile Include="Configuration\UOperateConfigurationSection.cs" />
     <Compile Include="Configuration\WindowsServiceConfigurationElement.cs" />
+    <Compile Include="Controllers\DeviceclassesController.cs" />
     <Compile Include="Controllers\StoragePoolSpaceTriggersController.cs" />
     <Compile Include="Controllers\StoragePoolVolumesController.cs" />
     <Compile Include="Controllers\ServerActivityLogMessagesController.cs" />
     <Compile Include="Controllers\PathsController.cs" />
     <Compile Include="Controllers\DatamoversController.cs" />
     <Compile Include="Controllers\StoragePoolsController.cs" />
+    <Compile Include="Controllers\TsmDatabaseLogVolumesController.cs" />
+    <Compile Include="Controllers\TsmDatabasesController.cs" />
+    <Compile Include="Controllers\TsmDatabaseVolumesController.cs" />
     <Compile Include="DictionaryKeysAreNotPropertyNamesJsonConverter.cs" />
     <Compile Include="HttpApiService.cs" />
     <Compile Include="Configuration\AttributeRouting.cs">

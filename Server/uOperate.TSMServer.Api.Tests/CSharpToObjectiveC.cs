@@ -27,8 +27,8 @@ namespace uOperate.TSMServer.Api.Tests {
                 if (!type.IsSubclassOf(typeof(BaseOperationItem))) {
                     continue;
                 }
-                result.AppendFormat("\n{0}\n\n", "#import \"OperationItem.h\"");
-                result.AppendFormat("@interface {0} : OperationItem\n\n", type.Name);
+                result.AppendFormat("\n{0}\n\n", "#import \"BaseOperationItem.h\"");
+                result.AppendFormat("@interface {0} : BaseOperationItem\n\n", type.Name);
                 result.AppendFormat("{0}\n", GetObjCPropertiesFormType(type));
                 result.Append("@end\n");
             }

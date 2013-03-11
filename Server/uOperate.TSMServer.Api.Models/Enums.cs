@@ -26,7 +26,7 @@
         ClientSchedule,
         CollocationGroup,
         ConnectedServer,
-        DatabaseLog,
+        TsmDatabaseLog,
         Datamover,
         Drive,
         Library,
@@ -40,7 +40,11 @@
         StoragePoolVolume,
         TsmAdministrator,
         TsmSession,
-        StoragePoolSpaceTrigger
+        StoragePoolSpaceTrigger,
+        Deviceclass,
+        TsmDatabase,
+        TsmDatabaseVolume,
+        TsmDatabaseLogVolume
     }
 
     public enum ServerActivityType {
