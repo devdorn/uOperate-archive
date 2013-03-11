@@ -2131,9 +2131,35 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 - (NSMutableArray *)dummyTsmDatabasesForServer:(TsmServer *)server{
     NSMutableArray *result = [[NSMutableArray alloc]init];
     
-    for (int i = 0; i < 1; i++) {
+    for (int i = 1; i < 2; i++) {
         TsmDatabase *testDatabase = [[TsmDatabase alloc] init];
-        // first is "DEFAULT" trigger
+        
+        testDatabase.availableSpace = i * 20;
+        testDatabase.assignedCapacity = i * 20;
+        testDatabase.backupChangedMB = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabase.backupChangedPct = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabase.backupRunning = @"NO";
+        testDatabase.backUpSpaceTriggerCount = i;
+        testDatabase.backupType = @"?";
+        testDatabase.bufferPoolPages = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabase.cacheHitPct = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabase.cacheWaitPct = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabase.dbReorgEst = i;
+        testDatabase.dbReorgEstTime = [[NSDate alloc]init];
+        testDatabase.dbSpaceTriggerCount = (i % 2 == 0) ? i : 0;
+        testDatabase.lastBackupDate = [[NSDate alloc]init];
+        testDatabase.maximumExtension = i;
+        testDatabase.maximumReduction = i;
+        testDatabase.maxPctUtil = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabase.numberBackupIncrementals = i;
+        testDatabase.pageSize = i;
+        testDatabase.pctUtil = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabase.permPageLimit = i;
+        testDatabase.physicalVolumes = i;
+        testDatabase.totalBufferRequests = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabase.totalUsablePages = i;
+        testDatabase.usedPages = i;
+        testDatabase.usedPermPages = i;
                 
         testDatabase.server = server;
         testDatabase.name = testDatabase.title;
@@ -2150,6 +2176,22 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 1; i++) {
         TsmDatabaseLog *testDatabaseLog = [[TsmDatabaseLog alloc] init];
+        testDatabaseLog.assignedCapacity = i;
+        testDatabaseLog.availableSpace = i;
+        testDatabaseLog.consumptionResetDate = [[NSDate alloc]init];
+        testDatabaseLog.cumulativeConsumtion = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabaseLog.logPoolPages = i;
+        testDatabaseLog.logPoolPctUtil = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabaseLog.logPoolPctWait = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabaseLog.maximumExtension = i;
+        testDatabaseLog.maximumReduction = i;
+        testDatabaseLog.maxPctUtil = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabaseLog.pageSize = i;
+        testDatabaseLog.pctUtil = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
+        testDatabaseLog.physicalVolumes = i;
+        testDatabaseLog.spaceTriggerCount = (i % 2 == 0) ? i : 0;
+        testDatabaseLog.totalUsablePages = i;
+        testDatabaseLog.usedPages = i;
         
         testDatabaseLog.server = server;
         testDatabaseLog.name = testDatabaseLog.title;
@@ -2166,6 +2208,15 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 30; i++) {
         TsmDatabaseVolume *testDatabaseVolume = [[TsmDatabaseVolume alloc] init];
+        testDatabaseVolume.allocatedSpace = i;
+        testDatabaseVolume.availableSpace = i;
+        testDatabaseVolume.cpy1Name = [self stringWithString:@"CopyName1_" andCounter:20 *i];
+        testDatabaseVolume.cpy1Status = [self stringWithString:@"Status1_" andCounter:20 *i];
+        testDatabaseVolume.cpy2Name = [self stringWithString:@"CopyName2_" andCounter:20 *i];
+        testDatabaseVolume.cpy2Status = [self stringWithString:@"Status2_" andCounter:20 *i];
+        testDatabaseVolume.cpy3Name = [self stringWithString:@"CopyName3_" andCounter:20 *i];
+        testDatabaseVolume.cpy3Status = [self stringWithString:@"Status3_" andCounter:20 *i];
+        testDatabaseVolume.freeSpace = i;
         
         testDatabaseVolume.server = server;
         testDatabaseVolume.name = testDatabaseVolume.title;
@@ -2182,6 +2233,15 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 30; i++) {
         TsmDatabaseLogVolume *testDatabaseLogVolume = [[TsmDatabaseLogVolume alloc] init];
+        testDatabaseLogVolume.allocatedSpace = i;
+        testDatabaseLogVolume.availableSpace = i;
+        testDatabaseLogVolume.cpy1Name = [self stringWithString:@"CopyName1_" andCounter:20 *i];
+        testDatabaseLogVolume.cpy1Status = [self stringWithString:@"Status1_" andCounter:20 *i];
+        testDatabaseLogVolume.cpy2Name = [self stringWithString:@"CopyName2_" andCounter:20 *i];
+        testDatabaseLogVolume.cpy2Status = [self stringWithString:@"Status2_" andCounter:20 *i];
+        testDatabaseLogVolume.cpy3Name = [self stringWithString:@"CopyName3_" andCounter:20 *i];
+        testDatabaseLogVolume.cpy3Status = [self stringWithString:@"Status3_" andCounter:20 *i];
+        testDatabaseLogVolume.freeSpace = i;
         
         testDatabaseLogVolume.server = server;
         testDatabaseLogVolume.name = testDatabaseLogVolume.title;

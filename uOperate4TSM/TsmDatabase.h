@@ -36,7 +36,7 @@
 @property (nonatomic) NSInteger usedPages;
 @property (nonatomic) NSInteger usedPermPages;
 
-@property (nonatomic) NSInteger dBspaceTriggerCount;
+@property (nonatomic) NSInteger dbSpaceTriggerCount;
 @property (nonatomic) NSInteger backUpSpaceTriggerCount;
 
 @end

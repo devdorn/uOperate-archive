@@ -405,7 +405,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmDatabase class]];
-	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"backupChangedMB", @"backupChangedPct", @"backupRunning", @"backupType", @"bufferPoolPages", @"cacheHitPct", @"cacheWaitPct", @"dbReorgEst", @"dbReorgEstTime", @"itemKeys", @"lastBackupDate", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"name", @"numberBackupIncrementals", @"operationItemType", @"pageSize", @"pctUtil", @"permPageLimit", @"physicalVolumes", @"dBspaceTriggerCount",
+	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"backupChangedMB", @"backupChangedPct", @"backupRunning", @"backupType", @"bufferPoolPages", @"cacheHitPct", @"cacheWaitPct", @"dbReorgEst", @"dbReorgEstTime", @"itemKeys", @"lastBackupDate", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"name", @"numberBackupIncrementals", @"operationItemType", @"pageSize", @"pctUtil", @"permPageLimit", @"physicalVolumes", @"dbSpaceTriggerCount",
         @"backUpSpaceTriggerCount", @"totalBufferRequests", @"totalUsablePages", @"usedPages", @"usedPermPages", nil];
 	return mapping;
 }
