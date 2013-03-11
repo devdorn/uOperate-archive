@@ -2258,6 +2258,27 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 30; i++) {
         Deviceclass *testDeviceclass = [[Deviceclass alloc] init];
+        testDeviceclass.deviceClassAccessStrategie = (i % 2 == 0) ? DeviceClassAccessStrategieSequential : DeviceClassAccessStrategieSequential;
+        testDeviceclass.deviceClassName = (i % 2 == 0) ? @"DISK" : @"FILE";
+        testDeviceclass.deviceType = [self stringWithString:@"DeviceType" andCounter:20 *i];
+        testDeviceclass.directory = [self stringWithString:@"Directory" andCounter:20 *i];
+        testDeviceclass.driveEncryption = [self stringWithString:@"DriveEncryption" andCounter:20 *i];
+        testDeviceclass.format = [self stringWithString:@"Format" andCounter:20 *i];
+        testDeviceclass.hLAddress = [self stringWithString:@"HLAddress" andCounter:20 *i];
+        testDeviceclass.lastUpdate = [[NSDate alloc]init];
+        testDeviceclass.lastUpdateBy = [self stringWithString:@"LastUpdateBy" andCounter:20 *i];
+        testDeviceclass.libraryName = [self stringWithString:@"LibraryName" andCounter:20 *i];
+        testDeviceclass.minimumCapacity = [self stringWithString:@"MinimumCapacity" andCounter:20 *i];
+        testDeviceclass.mountLimit = [self stringWithString:@"MountLimit" andCounter:20 *i];
+        testDeviceclass.mountRetention = [self stringWithString:@"MountRetention" andCounter:20 *i];
+        testDeviceclass.mountWait = i;
+        testDeviceclass.prefix = [self stringWithString:@"Prefix" andCounter:20 *i];
+        testDeviceclass.retryInterval = i;
+        testDeviceclass.retryPeriod = i;
+        testDeviceclass.scaledCapacity = i;
+        testDeviceclass.serverName = server.serverName;
+        testDeviceclass.storagePoolCount = i;
+        testDeviceclass.worm = [self stringWithString:@"Worm" andCounter:20 *i];
         
         testDeviceclass.server = server;
         testDeviceclass.name = testDeviceclass.title;
