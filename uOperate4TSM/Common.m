@@ -245,8 +245,7 @@
     }
     
     if (subpredicates.count) {
-        NSPredicate *filter;
-            filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
+        NSPredicate *filter = [NSCompoundPredicate orPredicateWithSubpredicates:subpredicates];
         result =  [array filteredArrayUsingPredicate:filter];
     } else {
         result =  array;

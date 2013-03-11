@@ -1329,13 +1329,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     NSMutableArray *data = [[NSMutableArray alloc]init];
     for (int i = 10100; i < 70300; i = i + 100) {
-        for (int j = 1; j < 10; j++) {
+        for (int j = 1; j < 20; j++) {
             int num = i + j;
 //            XLog(@"capabilies = %d", num);
             [data addObject:[[Capability alloc] initWithIdentifier:num]];
         }
     }
-
+    
+    
 //    [data addObject:[[Capability alloc] initWithIdentifier:10101]];
 //    [data addObject:[[Capability alloc] initWithIdentifier:10102]];
 //    [data addObject:[[Capability alloc] initWithIdentifier:10103]];
@@ -1527,10 +1528,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
        [newServer setVersion:@"7"];
         
-        if (i % 1 == 0) {
+        if (i % 2 == 0) {
             [newServer setVersion:@"5.5"];
         }
 
+        newServer.hostName = [NSString stringWithFormat:@"%@(%@)", newServer.hostName, newServer.version];
+        
         newServer.serverId = newServer.title;
         [serverList addObject:newServer];
     }
@@ -2258,7 +2261,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 30; i++) {
         Deviceclass *testDeviceclass = [[Deviceclass alloc] init];
-        testDeviceclass.deviceClassAccessStrategie = (i % 2 == 0) ? DeviceClassAccessStrategieSequential : DeviceClassAccessStrategieSequential;
+        testDeviceclass.deviceClassAccessStrategie = (i % 2 == 0) ? DeviceClassAccessStrategieSequential : DeviceClassAccessStrategieRandom;
         testDeviceclass.deviceClassName = (i % 2 == 0) ? @"DISK" : @"FILE";
         testDeviceclass.deviceType = [self stringWithString:@"DeviceType" andCounter:20 *i];
         testDeviceclass.directory = [self stringWithString:@"Directory" andCounter:20 *i];
@@ -2279,6 +2282,15 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testDeviceclass.serverName = server.serverName;
         testDeviceclass.storagePoolCount = i;
         testDeviceclass.worm = [self stringWithString:@"Worm" andCounter:20 *i];
+        
+        
+        if (i % 3 == 0) {
+            testDeviceclass.deviceClassName = @"CENTERA";
+        }
+        
+        if (i % 9 == 0) {
+            testDeviceclass.deviceClassName = @"NAS";
+        }
         
         testDeviceclass.server = server;
         testDeviceclass.name = testDeviceclass.title;

@@ -495,6 +495,23 @@
             plistName = @"StoragePoolSpaceTriggerActions";
             break;
         }
+        case OperationItemTypeTsmDatabase: {
+            plistName = @"TsmDatabaseActions";
+            break;
+        }
+        case OperationItemTypeTsmDatabaseLog: {
+            plistName = @"TsmDatabaseLogActions";
+            break;
+        }
+        case OperationItemTypeTsmDatabaseVolume: {
+            plistName = @"TsmDatabaseVolumeActions";
+            break;
+        }
+        case OperationItemTypeTsmDatabaseLogVolume: {
+            plistName = @"TsmDatabaseALogVolumections";
+            break;
+        }
+
         default:
             plistName = @"unknown";
             break;

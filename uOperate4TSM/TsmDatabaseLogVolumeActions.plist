@@ -4,16 +4,77 @@
 <array>
 	<dict>
 		<key>Identifier</key>
-		<integer>30400</integer>
+		<integer>30401</integer>
 		<key>Name</key>
-		<string>??</string>
+		<string>DEFine LOGVolume</string>
 		<key>Title</key>
-		<string>define spacetrigger</string>
-        <key>NeedOperationItem</key>
-        <false />
+		<string>define logvolume</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
 		<key>ParameterGroups</key>
 		<array>
 		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30402</integer>
+		<key>Name</key>
+		<string>DELete LOGVolume</string>
+		<key>Title</key>
+		<string>delete logvolume</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30403</integer>
+		<key>Name</key>
+		<string>DEFine LOGCopy</string>
+		<key>Title</key>
+		<string>define logcopy</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30404</integer>
+		<key>Name</key>
+		<string>VARy ONline</string>
+		<key>Title</key>
+		<string>set %d database volume(s) online</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30405</integer>
+		<key>Name</key>
+		<string>VARy OFfline</string>
+		<key>Title</key>
+		<string>set %d database volume(s) offline</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
 	</dict>
 </array>
 </plist>

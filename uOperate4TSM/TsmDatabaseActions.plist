@@ -4,16 +4,244 @@
 <array>
 	<dict>
 		<key>Identifier</key>
-		<integer>30100</integer>
+		<integer>30101</integer>
+		<key>Name</key>
+		<string>BAckup DB</string>
+		<key>Title</key>
+		<string>backup db</string>
+        <key>ParameterGroups</key>
+		<array>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>DEVclass</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>DeviceClassList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>VOLumenames</string>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Information</key>
+                        <string>Name[, Name...]</string>
+                        <!-- TBD!
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[]]></string>-->
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>NUMStreams</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Information</key>
+                        <string>1-4</string>
+                        <key>VersionRange</key>
+                        <array>
+                            <string>6.3</string>
+                        </array>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[1-4]$]]></string>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>Scratch</string>
+                        <key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>Yes</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>No</string>
+							</dict>
+						</array>
+                    </dict>
+				</array>
+			</dict>
+		</array>
+	</dict>
+
+    <dict>
+		<key>Identifier</key>
+		<integer>30102</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>extend db</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+<!--		<key>ParameterGroups</key>
+		<array>
+		</array> -->
+	</dict>
+
+    <dict>
+		<key>Identifier</key>
+		<integer>30103</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>extend dbspace</string>
+        <key>VersionRange</key>
+        <array>
+            <string>6</string>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30104</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>reduce db</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30105</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>estimate dbreorgstats</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30106</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>reset bufpool</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30107</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>reset dbmaxutilization</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30108</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>define dbbackuptrigger</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30109</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>update dbbackuptrigger</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30110</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>delete dbbackuptrigger</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30111</integer>
 		<key>Name</key>
 		<string>??</string>
 		<key>Title</key>
 		<string>define spacetrigger</string>
-        <key>NeedOperationItem</key>
-        <false />
-		<key>ParameterGroups</key>
-		<array>
-		</array>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30112</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>update spacetrigger</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30113</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>delete spacetrigger</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
 	</dict>
 </array>
 </plist>

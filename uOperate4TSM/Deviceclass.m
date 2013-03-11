@@ -15,6 +15,10 @@
     return OperationItemTypeDeviceclass;
 }
 
+- (NSString *)title {
+    return self.deviceClassName;
+}
+
 - (OperationItemType)operationItemType {
     return [Deviceclass operationItemTypeForClass];
 }

@@ -4,16 +4,78 @@
 <array>
     <dict>
 		<key>Identifier</key>
-		<integer>30300</integer>
+		<integer>30301</integer>
 		<key>Name</key>
 		<string>??</string>
 		<key>Title</key>
-		<string>define spacetrigger</string>
-        <key>NeedOperationItem</key>
-        <false />
+		<string>define dbvolume</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
 		<key>ParameterGroups</key>
 		<array>
 		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30302</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>delete dbvolume</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30303</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>define dbcopy</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30304</integer>
+		<key>Name</key>
+		<string>VARy ONline</string>
+		<key>Title</key>
+		<string>set %d database volume(s) online</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30305</integer>
+		<key>Name</key>
+		<string>VARy OFfline</string>
+		<key>Title</key>
+		<string>set %d database volume(s) offline</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
 	</dict>
 </array>
 </plist>

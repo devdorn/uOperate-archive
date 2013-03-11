@@ -21,6 +21,41 @@
     return self;
 }
 
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                                          withBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyDeviceClassList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                              withOperationItemTyp:OperationItemTypeDeviceclass
+                                                 withRequestFilter:nil
+                                             withRequestIdentifier:self
+                                                          andBlock:^(id data, NSUInteger recordCount, NSUInteger maxFilteredRecordCount, NSError *error)
+         {
+             NSMutableArray *filteredData;
+             if (!error) {
+                 // Filter data depending on current action and parameter (case insensitive ;))
+                 NSString *actionName = actionParametersViewController.operationItemAction.name;
+                 if ([Common string:actionName isEqualToString:@"BAckup DB"]) {
+                     // same dataformat
+                     filteredData = [[Common filterArray:data withKey:@"deviceClassAccessStrategie" hasValue:[NSNumber numberWithInt:DeviceClassAccessStrategieSequential]] mutableCopy];
+                     
+                     NSMutableArray *notPredicates = [[NSMutableArray alloc]init];
+                     NSString *key = @"deviceClassName";
+                     [notPredicates addObject:[NSPredicate predicateWithFormat:@"%K != %@", key, @"NAS"]];
+                     [notPredicates addObject:[NSPredicate predicateWithFormat:@"%K != %@", key, @"CENTERA"]];
+                     
+                     NSPredicate *filter = [NSCompoundPredicate andPredicateWithSubpredicates:notPredicates];
+                     filteredData =  [[filteredData filteredArrayUsingPredicate:filter] mutableCopy];
+                 }
+             }
+             block(filteredData, error);
+         }];
+    } else {
+        block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
+    }
+}
+
 #pragma mark - TableView
 
 - (NSInteger)maximumSelectionCount {

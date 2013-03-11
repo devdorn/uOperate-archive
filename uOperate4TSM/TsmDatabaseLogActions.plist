@@ -4,13 +4,112 @@
 <array>
 	<dict>
 		<key>Identifier</key>
-		<integer>30200</integer>
+		<integer>30201</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>extend log</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30202</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>reduce log</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30203</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>reset logmaxutilization</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30204</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>reset logconsumption</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30205</integer>
 		<key>Name</key>
 		<string>??</string>
 		<key>Title</key>
 		<string>define spacetrigger</string>
-        <key>NeedOperationItem</key>
-        <false />
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30206</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>update spacetrigger</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30207</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>delete spacetrigger</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
 		<key>ParameterGroups</key>
 		<array>
 		</array>
