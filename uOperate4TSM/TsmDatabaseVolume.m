@@ -78,4 +78,19 @@
     return [TsmDatabaseVolume operationItemTypeForClass];
 }
 
+- (NSArray *)labelValueListFromObject {
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              [[KeyLabelValue alloc]initWithLabel:@"Volume Name (Copy 1) " andValue:self.cpy1Name],
+                              [[KeyLabelValue alloc]initWithLabel:@"Copy Status" andValue:self.cpy1Status],
+                              [[KeyLabelValue alloc]initWithLabel:@"Volume Name (Copy 2) " andValue:self.cpy2Name],
+                              [[KeyLabelValue alloc]initWithLabel:@"Copy Status" andValue:self.cpy2Status],
+                              [[KeyLabelValue alloc]initWithLabel:@"Volume Name (Copy 3) " andValue:self.cpy3Name],
+                              [[KeyLabelValue alloc]initWithLabel:@"Copy Status" andValue:self.cpy3Status],
+                              [[KeyLabelValue alloc]initWithLabel:@"Available Space (MB)" andValue:[NSNumber numberWithInt:self.availableSpace]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Allocated Space (MB)" andValue:[NSNumber numberWithInt:self.allocatedSpace]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Free Space (MB)" andValue:[NSNumber numberWithInt:self.freeSpace]],
+                              nil];
+    return result;
+}
+
 @end
