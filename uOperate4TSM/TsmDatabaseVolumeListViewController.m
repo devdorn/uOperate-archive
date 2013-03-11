@@ -48,15 +48,23 @@
     cell.accessibilityLabel = tsmDatabaseVolume.title;
     cell.accessibilityValue = [Common accessibilityValueForObject:tsmDatabaseVolume staticValue:nil];
     
-    NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:tsmDatabaseVolume.cpy1Name, tsmDatabaseVolume.cpy1Status, nil];
+    NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:
+                                     [NSString stringWithFormat:@"1. Copy: %@", tsmDatabaseVolume.cpy1Name],
+                                     tsmDatabaseVolume.cpy1Status, nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
     
-    NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:tsmDatabaseVolume.cpy2Name, tsmDatabaseVolume.cpy2Status ,nil];
-    [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
+    if (tsmDatabaseVolume.cpy2Name.length > 0) {
+        NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:
+                                         [NSString stringWithFormat:@"2. Copy: %@", tsmDatabaseVolume.cpy2Name] ,nil];
+        [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
+    }
     
-    NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:tsmDatabaseVolume.cpy3Name, tsmDatabaseVolume.cpy3Status, nil];
-    [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
-    
+    if (tsmDatabaseVolume.cpy3Name.length > 0) {
+        NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:
+                                         [NSString stringWithFormat:@"3. Copy: %@", tsmDatabaseVolume.cpy3Name] ,nil];
+        [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
+    }
+
     if ([[self selectedItems] containsObject:tsmDatabaseVolume]) {
         [self selectCell:cell];
     } else {
