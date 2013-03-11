@@ -756,8 +756,16 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             result = @"tsmDatabase";
             break;
         }
+        case OperationItemTypeTsmDatabaseVolume: {
+            result = @"tsmDatabaseVolumes";
+            break;
+        }
         case OperationItemTypeTsmDatabaseLog: {
             result = @"tsmDatabaseLogs";
+            break;
+        }
+        case OperationItemTypeTsmDatabaseLogVolume: {
+            result = @"tsmDatabaseLogVolumes";
             break;
         }
         case OperationItemTypeDatamover: {

@@ -34,7 +34,9 @@ typedef enum OperationItemType {
 	OperationItemTypeTsmSession,
     OperationItemTypeStoragePoolSpaceTrigger,
     OperationItemTypeDeviceclass,
-    OperationItemTypeTsmDatabase
+    OperationItemTypeTsmDatabase,
+    OperationItemTypeTsmDatabaseVolume,
+    OperationItemTypeTsmDatabaseLogVolume
 } OperationItemType;
 
 typedef enum LibraryVolumesSelectionMode{
