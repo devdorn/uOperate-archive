@@ -153,6 +153,14 @@
 		015A22D016EE050600356B21 /* TsmDatabaseVolumeListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22CE16EE050500356B21 /* TsmDatabaseVolumeListViewController.m */; };
 		015A22D316EE052E00356B21 /* TsmDatabaseLogVolumeListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22D216EE052D00356B21 /* TsmDatabaseLogVolumeListViewController.m */; };
 		015A22D416EE052E00356B21 /* TsmDatabaseLogVolumeListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22D216EE052D00356B21 /* TsmDatabaseLogVolumeListViewController.m */; };
+		015A22D916EE260000356B21 /* TsmDatabaseActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22D516EE260000356B21 /* TsmDatabaseActions.plist */; };
+		015A22DA16EE260000356B21 /* TsmDatabaseActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22D516EE260000356B21 /* TsmDatabaseActions.plist */; };
+		015A22DB16EE260000356B21 /* TsmDatabaseLogActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22D616EE260000356B21 /* TsmDatabaseLogActions.plist */; };
+		015A22DC16EE260000356B21 /* TsmDatabaseLogActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22D616EE260000356B21 /* TsmDatabaseLogActions.plist */; };
+		015A22DD16EE260000356B21 /* TsmDatabaseLogVolumeActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22D716EE260000356B21 /* TsmDatabaseLogVolumeActions.plist */; };
+		015A22DE16EE260000356B21 /* TsmDatabaseLogVolumeActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22D716EE260000356B21 /* TsmDatabaseLogVolumeActions.plist */; };
+		015A22DF16EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22D816EE260000356B21 /* TsmDatabaseVolumeActions.plist */; };
+		015A22E016EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22D816EE260000356B21 /* TsmDatabaseVolumeActions.plist */; };
 		015B57FF1664FC7700150723 /* Capability.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B57FE1664FC7700150723 /* Capability.m */; };
 		015B5802166516C000150723 /* ActionCommand.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B5801166516C000150723 /* ActionCommand.m */; };
 		015B58051666705500150723 /* ActionsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B58041666705400150723 /* ActionsTableViewController.m */; };
@@ -1048,6 +1056,10 @@
 		015A22CE16EE050500356B21 /* TsmDatabaseVolumeListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TsmDatabaseVolumeListViewController.m; sourceTree = "<group>"; };
 		015A22D116EE052D00356B21 /* TsmDatabaseLogVolumeListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TsmDatabaseLogVolumeListViewController.h; sourceTree = "<group>"; };
 		015A22D216EE052D00356B21 /* TsmDatabaseLogVolumeListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TsmDatabaseLogVolumeListViewController.m; sourceTree = "<group>"; };
+		015A22D516EE260000356B21 /* TsmDatabaseActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TsmDatabaseActions.plist; sourceTree = "<group>"; };
+		015A22D616EE260000356B21 /* TsmDatabaseLogActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TsmDatabaseLogActions.plist; sourceTree = "<group>"; };
+		015A22D716EE260000356B21 /* TsmDatabaseLogVolumeActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TsmDatabaseLogVolumeActions.plist; sourceTree = "<group>"; };
+		015A22D816EE260000356B21 /* TsmDatabaseVolumeActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TsmDatabaseVolumeActions.plist; sourceTree = "<group>"; };
 		015B57FB1664F6E500150723 /* Capability.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Capability.h; sourceTree = "<group>"; };
 		015B57FE1664FC7700150723 /* Capability.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Capability.m; sourceTree = "<group>"; };
 		015B5800166516C000150723 /* ActionCommand.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionCommand.h; sourceTree = "<group>"; };
@@ -1698,6 +1710,10 @@
 				01A58973169AE96500356A5A /* DatamoverActions.plist */,
 				012CB6DA16A44891000C4DEA /* StoragePoolActions.plist */,
 				01A58976169B04EA00356A5A /* PathActions.plist */,
+				015A22D516EE260000356B21 /* TsmDatabaseActions.plist */,
+				015A22D616EE260000356B21 /* TsmDatabaseLogActions.plist */,
+				015A22D816EE260000356B21 /* TsmDatabaseVolumeActions.plist */,
+				015A22D716EE260000356B21 /* TsmDatabaseLogVolumeActions.plist */,
 			);
 			name = OperationItemActionLists;
 			sourceTree = "<group>";
@@ -2902,6 +2918,10 @@
 				015185CB16DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.xib in Resources */,
 				0185921316DCE9E900A3B9AC /* StoragePoolVolumeActions.plist in Resources */,
 				015CB9E016E9E48A00A92169 /* StoragePoolSpaceTriggerActions.plist in Resources */,
+				015A22DA16EE260000356B21 /* TsmDatabaseActions.plist in Resources */,
+				015A22DC16EE260000356B21 /* TsmDatabaseLogActions.plist in Resources */,
+				015A22DE16EE260000356B21 /* TsmDatabaseLogVolumeActions.plist in Resources */,
+				015A22E016EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3131,6 +3151,10 @@
 				015185CA16DBA33000263D90 /* ServerActivityLogMessageQuickInfoCell.xib in Resources */,
 				0185921216DCE9E900A3B9AC /* StoragePoolVolumeActions.plist in Resources */,
 				015CB9DF16E9E48A00A92169 /* StoragePoolSpaceTriggerActions.plist in Resources */,
+				015A22D916EE260000356B21 /* TsmDatabaseActions.plist in Resources */,
+				015A22DB16EE260000356B21 /* TsmDatabaseLogActions.plist in Resources */,
+				015A22DD16EE260000356B21 /* TsmDatabaseLogVolumeActions.plist in Resources */,
+				015A22DF16EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

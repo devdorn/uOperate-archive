@@ -1525,7 +1525,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                [newServer setStatus:TsmServerStatusError];        
         }
         
-        [newServer setVersion:@"10"];
+       [newServer setVersion:@"7"];
+        
+        if (i % 1 == 0) {
+            [newServer setVersion:@"5.5"];
+        }
+
         newServer.serverId = newServer.title;
         [serverList addObject:newServer];
     }

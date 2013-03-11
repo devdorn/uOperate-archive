@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>Identifier</key>
+		<integer>30400</integer>
+		<key>Name</key>
+		<string>??</string>
+		<key>Title</key>
+		<string>define spacetrigger</string>
+        <key>NeedOperationItem</key>
+        <false />
+		<key>ParameterGroups</key>
+		<array>
+		</array>
+	</dict>
+</array>
+</plist>

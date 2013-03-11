@@ -31,10 +31,12 @@
 @property (nonatomic, strong) NSDecimalNumber *pctUtil;
 @property (nonatomic) NSInteger permPageLimit;
 @property (nonatomic) NSInteger physicalVolumes;
-@property (nonatomic) NSInteger spaceTriggerCount;
 @property (nonatomic, strong) NSDecimalNumber *totalBufferRequests;
 @property (nonatomic) NSInteger totalUsablePages;
 @property (nonatomic) NSInteger usedPages;
 @property (nonatomic) NSInteger usedPermPages;
+
+@property (nonatomic) NSInteger dBspaceTriggerCount;
+@property (nonatomic) NSInteger backUpSpaceTriggerCount;
 
 @end
