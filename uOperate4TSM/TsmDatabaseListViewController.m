@@ -36,7 +36,8 @@
              if (!error) {
                  // Filter data depending on current action and parameter (case insensitive ;))
                  NSString *actionName = actionParametersViewController.operationItemAction.name;
-                 if ([Common string:actionName isEqualToString:@"BAckup DB"]) {
+                 if ([Common string:actionName isEqualToString:@"BAckup DB"]
+                     || [Common string:actionName isEqualToString:@"DEFine DBBackuptrigger"]) {
                      // same dataformat
                      filteredData = [[Common filterArray:data withKey:@"deviceClassAccessStrategie" hasValue:[NSNumber numberWithInt:DeviceClassAccessStrategieSequential]] mutableCopy];
                      
