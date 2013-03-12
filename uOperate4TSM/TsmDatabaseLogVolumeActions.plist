@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>Identifier</key>
+		<integer>30401</integer>
+		<key>Name</key>
+		<string>DEFine LOGVolume</string>
+		<key>Title</key>
+		<string>define logvolume</string>
+        <key>NeedOperationItem</key>
+        <false />
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>volume_name</string>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Required</key>
+                        <true />
+                        <key>NamelesParameter</key>
+                        <true />
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+$]]></string>
+                    </dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>Formatsize</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                    </dict>
+				</array>
+            </dict>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30402</integer>
+		<key>Name</key>
+		<string>DELete LOGVolume</string>
+		<key>Title</key>
+		<string>delete logvolume</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30403</integer>
+		<key>Name</key>
+		<string>DEFine LOGCopy</string>
+		<key>Title</key>
+		<string>define logcopy</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>volume_name_copy</string>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Required</key>
+                        <true />
+                        <key>NamelesParameter</key>
+                        <true />
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+$]]></string>
+                    </dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>Formatsize</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                    </dict>
+				</array>
+            </dict>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30404</integer>
+		<key>Name</key>
+		<string>VARy ONline</string>
+		<key>Title</key>
+		<string>set %d log volume(s) online</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30405</integer>
+		<key>Name</key>
+		<string>VARy OFfline</string>
+		<key>Title</key>
+		<string>set %d log volume(s) offline</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+</array>
+</plist>

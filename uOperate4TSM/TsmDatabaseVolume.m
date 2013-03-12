@@ -20,17 +20,15 @@
 
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc] initWithKey:@"sourceName" andLabel:@"Source Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"sourceType" andLabel:@"Source Type"],
-                              [[KeyLabelValue alloc] initWithKey:@"destinationName" andLabel:@"Destination Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"destionationType" andLabel:@"Destination Type"],
-                              [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Library Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"device" andLabel:@"Device"],
-                              [[KeyLabelValue alloc] initWithKey:@"online" andLabel:@"Online"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy1Name" andLabel:@"Volume Name (Copy 1)"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy1Status" andLabel:@"Copy Status (Copy 1)"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy2Name" andLabel:@"Volume Name (Copy 2)"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy2Status" andLabel:@"Copy Status (Copy 2)"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy3Name" andLabel:@"Volume Name (Copy 3)"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy3Status" andLabel:@"Copy Status (Copy 3)"],
                               nil];
     return result;
 }
-
 
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
     BOOL sortAscending = (sortDirection == SortDirectionAscending);
@@ -56,13 +54,27 @@
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     
-    //    if (!operationItems.count) {
-    //        return nil;
-    //    }
-    
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:TsmDatabaseVolume.operationItemTypeForClass andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
+
+    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine DBVolume"                                                                                                    inArray:result];
+
+    OperationItemAction *defineDBCopyAction = [OperationItemActionsReader operationItemActionForName:@"DEFine DBCopy"                                                                                                    inArray:result];
+    
+    
+    if (operationItems.count == 0) {
+        //
+        // only "Define" - Action!
+        //
+        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
+    } else {
+        defineAction.hidden = YES;
+    }
+    
+    // only one selection!
+    defineDBCopyAction.hidden = !(operationItems.count == 1);
+
     
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
@@ -76,6 +88,17 @@
 
 - (OperationItemType)operationItemType {
     return [TsmDatabaseVolume operationItemTypeForClass];
+}
+
+
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    NSString *result = nil;
+    // define
+    if (operationItemAction.identifier != 30301) {
+        result = self.cpy1Name;
+    }
+    
+    return result;
 }
 
 - (NSArray *)labelValueListFromObject {

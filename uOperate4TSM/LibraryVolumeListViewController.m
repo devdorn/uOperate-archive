@@ -415,7 +415,7 @@
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:[libraryVolume status], [libraryVolume owner], nil];
     [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
     
-    NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:[NSString stringWithFormat:@"Home Element:%d", [libraryVolume homeElement]], [libraryVolume lastUse], nil];
+    NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:[NSString stringWithFormat:@"Home Element: %d", [libraryVolume homeElement]], [libraryVolume lastUse], nil];
     [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
     
     if ([[self selectedItems] containsObject:libraryVolume]) {

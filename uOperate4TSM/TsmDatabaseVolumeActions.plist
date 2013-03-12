@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+    <dict>
+		<key>Identifier</key>
+		<integer>30301</integer>
+		<key>Name</key>
+		<string>DEFine DBVolume</string>
+		<key>Title</key>
+		<string>define dbvolume</string>
+        <key>NeedOperationItem</key>
+        <false />
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>volume_name</string>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Required</key>
+                        <true />
+                        <key>NamelesParameter</key>
+                        <true />
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+$]]></string>
+                    </dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>Formatsize</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                    </dict>
+				</array>
+            </dict>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30302</integer>
+		<key>Name</key>
+		<string>DELete DBVolume</string>
+		<key>Title</key>
+		<string>delete dbvolume</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30303</integer>
+		<key>Name</key>
+		<string>DEFine DBCopy</string>
+		<key>Title</key>
+		<string>define dbcopy</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>volume_name_copy</string>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Required</key>
+                        <true />
+                        <key>NamelesParameter</key>
+                        <true />
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+$]]></string>
+                    </dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>Formatsize</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                    </dict>
+				</array>
+            </dict>
+        </array>
+	</dict>
+    
+    <dict>
+		<key>Identifier</key>
+		<integer>30304</integer>
+		<key>Name</key>
+		<string>VARy ONline</string>
+		<key>Title</key>
+		<string>set %d db volume(s) online</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>30305</integer>
+		<key>Name</key>
+		<string>VARy OFfline</string>
+		<key>Title</key>
+		<string>set %d db volume(s) offline</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+	</dict>
+</array>
+</plist>
