@@ -362,6 +362,8 @@
                         <string>StringParameter</string>
                         <key>Name</key>
                         <string>volume_name</string>
+                        <key>NamelesParameter</key>
+                        <true />
                     </dict>
                 </array>
             </dict>

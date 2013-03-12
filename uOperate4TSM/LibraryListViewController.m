@@ -130,9 +130,6 @@
             parameterToValidate.validParameterValue = YES;
         } else {
             parameterToValidate.hidden = NO;
-            // we need a value ??
-            parameterToValidate.validParameterValue = (parameterToValidate.content != nil);
-            result &= parameterToValidate.validParameterValue;
         }
     }
     
@@ -156,7 +153,7 @@
     // ### checkout libvolume ###
     // no validation
     
-    // ### checkin libvolume ###
+    // ### LABEL libvolume ###
     if ([Common string:operationItemAction.name isEqualToString:@"LABEL LIBVolume"]) {
         result &= [self evaluateLabelLibVolAction:operationItemAction];
     }
