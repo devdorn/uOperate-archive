@@ -20,6 +20,18 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
+    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SCHedule"                                                                                                    inArray:result];
+    
+    if (operationItems.count == 0) {
+        //
+        // only "Define" - Action!
+        //
+        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
+    } else {
+        defineAction.hidden = YES;
+    }
+
+    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     

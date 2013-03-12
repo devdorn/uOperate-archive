@@ -87,7 +87,11 @@
     OperationItemActionParameterValue *val = object;
     
     BOOL result = [self.type isEqualToString:val.type];
-    result &= [self.content isEqual:val.content];
+    if ([val.content isKindOfClass:[NSString class]]) {
+        result &= [Common string:self.content isEqualToString:val.content];
+    } else {
+        result &= [self.content isEqual:val.content];
+    }
     
     return result;
 }
