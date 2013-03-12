@@ -72,6 +72,16 @@
     return self.cpy1Name;
 }
 
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    NSString *result = nil;
+    // define
+    if (operationItemAction.identifier != 30401) {
+        result = self.cpy1Name;
+    }
+    
+    return result;
+}
+
 - (OperationItemType)operationItemType {
     return [TsmDatabaseLogVolume operationItemTypeForClass];
 }
