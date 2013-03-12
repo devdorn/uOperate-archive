@@ -123,21 +123,15 @@
         parameterValuesString = [parameterCommandsArray componentsJoinedByString:@" "];
     }
     
-    if (!parameterValuesString) {
-        parameterValuesString = @"";
-    }
-    
     // ask operationItem for Command context
     NSString *contextString;
     if (operationItem) {
         contextString = [operationItem contextStringForAction:self];
     }
     
-    if (!contextString) {
-        contextString = @"";
-    }
-    
-    NSString *command = [NSString stringWithFormat:@"%@ %@ %@", self.name, contextString, parameterValuesString];
+    NSString *command = [NSString stringWithFormat:@"%@%@%@", self.name,
+                        ((contextString.length) ? [@" " stringByAppendingString:contextString] : @""),
+                        ((parameterValuesString.length) ? [@" " stringByAppendingString:parameterValuesString] : @"")];
 
     return [command stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
 }
