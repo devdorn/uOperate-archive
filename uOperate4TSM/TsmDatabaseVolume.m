@@ -59,6 +59,8 @@
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
 
     OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine DBVolume"                                                                                                    inArray:result];
+
+    OperationItemAction *defineDBCopyAction = [OperationItemActionsReader operationItemActionForName:@"DEFine DBCopy"                                                                                                    inArray:result];
     
     
     if (operationItems.count == 0) {
@@ -70,6 +72,9 @@
         defineAction.hidden = YES;
     }
     
+    // only one selection!
+    defineDBCopyAction.hidden = !(operationItems.count == 1);
+
     
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];

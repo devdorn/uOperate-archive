@@ -268,7 +268,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     if ([[SettingsManager sharedManager] useDemoData]){
         // just want the block to run during the next iteration of the main loop
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            actionCommand.resultString = @"nice!";
+            actionCommand.resultString = [NSString stringWithFormat:@"Nice!\n%@", actionCommand.commandString];
             block(actionCommand, nil);
         }];
         return;

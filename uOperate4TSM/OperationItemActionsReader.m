@@ -508,7 +508,7 @@
             break;
         }
         case OperationItemTypeTsmDatabaseLogVolume: {
-            plistName = @"TsmDatabaseALogVolumections";
+            plistName = @"TsmDatabaseLogVolumeActions";
             break;
         }
 

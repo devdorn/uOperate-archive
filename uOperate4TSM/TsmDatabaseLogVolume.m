@@ -59,6 +59,8 @@
     
     OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine LOGVolume"                                                                                                    inArray:result];
     
+    OperationItemAction *defineLOGCopyAction = [OperationItemActionsReader operationItemActionForName:@"DEFine LOGCopy"                                                                                                    inArray:result];
+    
     if (operationItems.count == 0) {
         //
         // only "Define" - Action!
@@ -67,6 +69,9 @@
     } else {
         defineAction.hidden = YES;
     }
+    
+    // only one selection!
+    defineLOGCopyAction.hidden = !(operationItems.count == 1);
 
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
