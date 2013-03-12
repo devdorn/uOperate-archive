@@ -177,16 +177,16 @@
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
     
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:
-                                     [NSString stringWithFormat:@"Est. Capacity(MB):%@", storagePoolVolume.estimatedCapacity],
-                                     [NSString stringWithFormat:@"Utilized(%%):%@", storagePoolVolume.pctUtil],
-                                     [NSString stringWithFormat:@"Access:%@", storagePoolVolume.access],
+                                     [NSString stringWithFormat:@"Est. Capacity (MB): %@", storagePoolVolume.estimatedCapacity],
+                                     [NSString stringWithFormat:@"Utilized (%%): %@", storagePoolVolume.pctUtil],
+                                     [NSString stringWithFormat:@"Access: %@", storagePoolVolume.access],
                                      nil];
    [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
 
     NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:
-                                     [NSString stringWithFormat:@"Write Errors:%d", storagePoolVolume.numberOfWriteErrors],
-                                     [NSString stringWithFormat:@"Read Errors:%d", storagePoolVolume.numberOfReadErrors],
-                                     [NSString stringWithFormat:@"Times Mounted:%d", storagePoolVolume.numberOfTimesMounted],
+                                     [NSString stringWithFormat:@"Write Errors: %d", storagePoolVolume.numberOfWriteErrors],
+                                     [NSString stringWithFormat:@"Read Errors: %d", storagePoolVolume.numberOfReadErrors],
+                                     [NSString stringWithFormat:@"Times Mounted: %d", storagePoolVolume.numberOfTimesMounted],
                                      nil];
     [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];
     

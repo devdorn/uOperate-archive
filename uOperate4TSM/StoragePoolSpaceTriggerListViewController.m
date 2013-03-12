@@ -127,12 +127,12 @@
     [[cell headlineLabel]setText:storagePoolSpaceTrigger.storagePoolName];
     
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:
-                                     [NSString stringWithFormat:@"Full(%%):%d", storagePoolSpaceTrigger.fullPercentage],
-                                     [NSString stringWithFormat:@"Expansion(%%):%d", storagePoolSpaceTrigger.expansionPercentage], nil];
+                                     [NSString stringWithFormat:@"Full (%%): %d", storagePoolSpaceTrigger.fullPercentage],
+                                     [NSString stringWithFormat:@"Expansion (%%): %d", storagePoolSpaceTrigger.expansionPercentage], nil];
     [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
     
     NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:
-                                     [NSString stringWithFormat:@"Prefix:%@", storagePoolSpaceTrigger.expansionPrefix],
+                                     [NSString stringWithFormat:@"Prefix: %@", storagePoolSpaceTrigger.expansionPrefix],
                                      nil];
     
     [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];

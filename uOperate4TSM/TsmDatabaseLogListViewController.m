@@ -49,23 +49,23 @@
     cell.accessibilityValue = [Common accessibilityValueForObject:tsmDatabaseLog staticValue:nil];
     
     NSMutableArray *headlineTexts = [[NSMutableArray alloc]initWithObjects:
-                                     [NSString stringWithFormat:@"Avail.Space(MB):%d", tsmDatabaseLog.availableSpace],
-                                     [NSString stringWithFormat:@"Capacity(MB):%d", tsmDatabaseLog.assignedCapacity],
+                                     [NSString stringWithFormat:@"Avail.Space (MB): %d", tsmDatabaseLog.availableSpace],
+                                     [NSString stringWithFormat:@"Capacity(MB): %d", tsmDatabaseLog.assignedCapacity],
                                      nil];
     [[cell headlineLabel]setText:[headlineTexts componentsJoinedByString:@", "]];
     
     NSMutableArray *subline1Texts = [[NSMutableArray alloc]initWithObjects:
-                                     [NSString stringWithFormat:@"Max. Extension(MB):%d", tsmDatabaseLog.maximumExtension],
-                                     [NSString stringWithFormat:@"Max. Reduction(MB):%d", tsmDatabaseLog.maximumReduction],
-                                     [NSString stringWithFormat:@"Page Size:%d", tsmDatabaseLog.pageSize],
+                                     [NSString stringWithFormat:@"Max. Extension (MB): %d", tsmDatabaseLog.maximumExtension],
+                                     [NSString stringWithFormat:@"Max. Reduction (MB): %d", tsmDatabaseLog.maximumReduction],
+                                     [NSString stringWithFormat:@"Page Size: %d", tsmDatabaseLog.pageSize],
                                      nil];
     [[cell subline1Label]setText:[subline1Texts componentsJoinedByString:@", "]];
     
     NSMutableArray *subline2Texts = [[NSMutableArray alloc]initWithObjects:
-                                     [NSString stringWithFormat:@"Usable Pages:%d", tsmDatabaseLog.totalUsablePages],
-                                     [NSString stringWithFormat:@"Used Pages:%d", tsmDatabaseLog.usedPages],
-                                     [NSString stringWithFormat:@"Pct.Util.(%%):%@", tsmDatabaseLog.pctUtil],
-                                     [NSString stringWithFormat:@"Max Pct. Util.(%%):%@", tsmDatabaseLog.maxPctUtil],
+                                     [NSString stringWithFormat:@"Usable Pages: %d", tsmDatabaseLog.totalUsablePages],
+                                     [NSString stringWithFormat:@"Used Pages: %d", tsmDatabaseLog.usedPages],
+                                     [NSString stringWithFormat:@"Pct.Util. (%%): %@", tsmDatabaseLog.pctUtil],
+                                     [NSString stringWithFormat:@"Max Pct. Util. (%%): %@", tsmDatabaseLog.maxPctUtil],
                                      nil];
     
     [[cell subline2Label]setText:[subline2Texts componentsJoinedByString:@", "]];

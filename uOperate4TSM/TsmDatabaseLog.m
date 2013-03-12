@@ -20,13 +20,15 @@
 
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc] initWithKey:@"sourceName" andLabel:@"Source Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"sourceType" andLabel:@"Source Type"],
-                              [[KeyLabelValue alloc] initWithKey:@"destinationName" andLabel:@"Destination Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"destionationType" andLabel:@"Destination Type"],
-                              [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Library Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"device" andLabel:@"Device"],
-                              [[KeyLabelValue alloc] initWithKey:@"online" andLabel:@"Online"],
+                              [[KeyLabelValue alloc] initWithKey:@"availableSpace" andLabel:@"Available Space"],
+                              [[KeyLabelValue alloc] initWithKey:@"assignedCapacity" andLabel:@"Assigned Capacity"],
+                              [[KeyLabelValue alloc] initWithKey:@"maximumExtension" andLabel:@"Maximum Extension"],
+                              [[KeyLabelValue alloc] initWithKey:@"maximumReduction" andLabel:@"Maximum Reduction"],
+                              [[KeyLabelValue alloc] initWithKey:@"pageSize" andLabel:@"Page Size"],
+                              [[KeyLabelValue alloc] initWithKey:@"totalUsablePages" andLabel:@"Total Usable Pages"],
+                              [[KeyLabelValue alloc] initWithKey:@"usedPages" andLabel:@"Used Pages"],
+                              [[KeyLabelValue alloc] initWithKey:@"pctUtil" andLabel:@"Pct Util"],
+                              [[KeyLabelValue alloc] initWithKey:@"maxPctUtil" andLabel:@"Max. Pct Util"],
                               nil];
     return result;
 }
