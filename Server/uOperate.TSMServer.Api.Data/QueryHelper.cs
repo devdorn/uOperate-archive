@@ -11,7 +11,7 @@ namespace uOperate.TSMServer.Api.Data {
     public static class QueryHelper {
 
         public static T QueryItem<T>(DsmadmProcessController tsmController, BaseOperationItem item, string serverVersion) {
-            if (typeof(T).BaseType != typeof(BaseOperationItem)) {
+            if (!typeof(BaseOperationItem).IsAssignableFrom(typeof(T))) {
                 throw new ArgumentException("<T> must be an BaseOperationItem");
             }
 
@@ -32,7 +32,7 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         public static List<T> QueryItems<T>(DsmadmProcessController tsmController, IEnumerable<T> items, string serverVersion) {
-            if (typeof(T).BaseType != typeof(BaseOperationItem)) {
+            if (!typeof(BaseOperationItem).IsAssignableFrom(typeof(T))) {
                 throw new ArgumentException("<T> must be an BaseOperationItem");
             }
 
@@ -66,7 +66,7 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         public static List<T> QueryAllItems<T>(DsmadmProcessController tsmController, string serverVersion, string whereClause = null) {
-            if (typeof(T).BaseType != typeof(BaseOperationItem)) {
+            if (!typeof(BaseOperationItem).IsAssignableFrom(typeof(T))) {
                 throw new ArgumentException("<T> must be an BaseOperationItem");
             }
 
