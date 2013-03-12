@@ -51,9 +51,6 @@
             parameterToValidate.validParameterValue = YES;
         } else {
             parameterToValidate.hidden = NO;
-            // we need a value
-            parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue != nil);
-            result &= parameterToValidate.validParameterValue;
         }
     }
     
