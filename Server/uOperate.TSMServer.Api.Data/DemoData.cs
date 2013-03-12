@@ -133,7 +133,7 @@ namespace uOperate.TSMServer.Api.Data {
                 };
 
                 d.ItemKeys = d.GetContextKeysForDataBaseQuery();
-                
+
                 if (i % 4 == 0) {
                     d.VolumeName = "VolumeName " + i;
                 }
@@ -247,48 +247,56 @@ namespace uOperate.TSMServer.Api.Data {
 
         public static IEnumerable<Capability> GetCapabilitiesForOperationItems(string serverId, BaseOperationItems operationItems) {
             var data = new List<Capability>();
-            foreach (BaseOperationItem item in operationItems.List) {
-                int count = 0;
-                if (item.OperationItemType == OperationItemType.Library) {
-                    for (int i = 10100; i < 10106; i++) {
-                        data.Add(new Capability(10100 + ++count));
-                    }
-                }
+            //foreach (BaseOperationItem item in operationItems.List) {
+            //    int count = 0;
+            //    if (item.OperationItemType == OperationItemType.Library) {
+            //        for (int i = 10100; i < 10106; i++) {
+            //            data.Add(new Capability(10100 + ++count));
+            //        }
+            //    }
 
-                if (item.OperationItemType == OperationItemType.Drive) {
-                    for (int i = 10200; i < 10204; i++) {
-                        data.Add(new Capability(10200 + ++count));
-                    }
-                }
+            //    if (item.OperationItemType == OperationItemType.Drive) {
+            //        for (int i = 10200; i < 10204; i++) {
+            //            data.Add(new Capability(10200 + ++count));
+            //        }
+            //    }
 
-                if (item.OperationItemType == OperationItemType.Datamover) {
-                    for (int i = 10300; i < 10304; i++) {
-                        data.Add(new Capability(10200 + ++count));
-                    }
-                }
+            //    if (item.OperationItemType == OperationItemType.Datamover) {
+            //        for (int i = 10300; i < 10304; i++) {
+            //            data.Add(new Capability(10200 + ++count));
+            //        }
+            //    }
 
-                if (item.OperationItemType == OperationItemType.Path) {
-                    for (int i = 10400; i < 10304; i++) {
-                        data.Add(new Capability(10200 + ++count));
-                    }
-                }
+            //    if (item.OperationItemType == OperationItemType.Path) {
+            //        for (int i = 10400; i < 10304; i++) {
+            //            data.Add(new Capability(10200 + ++count));
+            //        }
+            //    }
 
-                if (item.OperationItemType == OperationItemType.StoragePool) {
-                    for (int i = 20100; i < 20108; i++) {
-                        data.Add(new Capability(20100 + ++count));
-                    }
-                }
-                if (item.OperationItemType == OperationItemType.StoragePoolVolume) {
-                    for (int i = 20200; i < 20208; i++) {
-                        data.Add(new Capability(20200 + ++count));
-                    }
+            //    if (item.OperationItemType == OperationItemType.StoragePool) {
+            //        for (int i = 20100; i < 20108; i++) {
+            //            data.Add(new Capability(20100 + ++count));
+            //        }
+            //    }
+
+            //    if (item.OperationItemType == OperationItemType.StoragePoolVolume) {
+            //        for (int i = 20200; i < 20208; i++) {
+            //            data.Add(new Capability(20200 + ++count));
+            //        }
+            //    }
+            //}
+
+            for (int i = 10100; i < 70300; i = i + 100) {
+                for (int j = 1; j < 20; j++) {
+                    int num = i + j;
+                    data.Add(new Capability(num));
                 }
             }
             return data;
         }
 
 
-        public static IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, 
+        public static IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId,
             BaseOperationItems operationItems, OperationItemType operationItemType) {
 
             IEnumerable<BaseOperationItem> data = null;

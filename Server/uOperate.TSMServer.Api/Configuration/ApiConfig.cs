@@ -30,8 +30,9 @@ namespace uOperate.TSMServer.Api.Configuration {
             // version of JSON converts keys in dictionaries camelCase also. We don't want that
             json.SerializerSettings.Converters.Add(new DictionaryKeysAreNotPropertyNamesJsonConverter());
             
-            // defaultl handling of ptoperties > camelCase
+            // default handling of properties > camelCase
             json.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
+            
             // to make sure, that browser request returns json to
             json.SupportedMediaTypes.Add(new MediaTypeHeaderValue("text/html"));
 
