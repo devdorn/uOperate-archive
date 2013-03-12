@@ -10,4 +10,34 @@
 
 @implementation AdminSchedule
 
++ (OperationItemType)operationItemTypeForClass {
+    return OperationItemTypeAdminSchedule;
+}
+
++ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
+    
+    OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:AdminSchedule.operationItemTypeForClass andOperationItems:operationItems];
+    
+    NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
+    
+    // only enabled actions
+    result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
+    
+    return result;
+}
+
+- (OperationItemType)operationItemType {
+    return [AdminSchedule operationItemTypeForClass];
+}
+
+
+- (NSArray *)labelValueListFromObject {
+    NSMutableArray *result = [[super labelValueListFromObject] mutableCopy];
+    
+    [result insertObject:[[KeyLabelValue alloc]initWithLabel:@"Command" andValue:self.command] atIndex:2];
+    [result insertObject:[[KeyLabelValue alloc]initWithLabel:@"Active?" andValue:self.active] atIndex:12];
+
+    return result;
+}
+
 @end

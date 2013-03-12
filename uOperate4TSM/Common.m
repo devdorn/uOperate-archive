@@ -112,6 +112,37 @@
     return result;
 }
 
++ (NSString *)getDatePortionFromDate:(NSDate *)date {
+    NSString *dateString;
+
+    static NSDateFormatter *dateFormatter = nil;
+    if (!dateFormatter) {
+        dateFormatter = [[NSDateFormatter alloc] init];
+        [dateFormatter setDateStyle:NSDateFormatterShortStyle];
+        [dateFormatter setTimeStyle:NSDateFormatterNoStyle];
+    }
+
+    dateString = [dateFormatter stringFromDate:date];
+    
+    return dateString;
+}
+
++ (NSString *)getTimePortionFromDate:(NSDate *)date {
+    NSString *dateString;
+    
+    static NSDateFormatter *dateFormatter = nil;
+    if (!dateFormatter) {
+        dateFormatter = [[NSDateFormatter alloc] init];
+        [dateFormatter setDateStyle:NSDateFormatterNoStyle];
+        [dateFormatter setTimeStyle:NSDateFormatterShortStyle];
+    }
+    
+    dateString = [dateFormatter stringFromDate:date];
+    
+    return dateString;
+}
+
+
 + (NSString *)localizedBoolean:(BOOL)value {
     if (value) {
         return [Common localizedString:@"Yes" withLocalisationPrefix:@"Simple"];

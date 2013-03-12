@@ -25,6 +25,8 @@
 + (NSString *)booleanToString:(BOOL)value;
 + (NSNumber *)numberWithString:(NSString *)string;
 //+ (NSString *)stringFromYesNoType:(YesNoType)yesNoType;
++ (NSString *)getDatePortionFromDate:(NSDate *)date;
++ (NSString *)getTimePortionFromDate:(NSDate *)date;
 
 + (NSString *)localizedStringWithLocalisationPrefix:(NSString *)prefix;
 + (NSString *)localizedString:(NSString *)string withLocalisationPrefix:(NSString *)prefix;

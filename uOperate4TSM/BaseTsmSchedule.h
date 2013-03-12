@@ -7,8 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
-
 #import "BaseOperationItem.h"
+
+#import "KeyLabelValue.h"
+#import "OperationItemActionsReader.h"
+#import "OperationItemAction.h"
 
 @interface BaseTsmSchedule : BaseOperationItem
 
@@ -30,5 +33,9 @@
 @property (nonatomic, strong) NSDate *startDate;
 @property (nonatomic, strong) NSDate *startTime;
 @property (nonatomic, copy) NSString *weekOfMonth;
+
+@property (nonatomic, readonly) NSString *startTimeAsString;
+@property (nonatomic, readonly) NSString *startDateAsString;
+
 
 @end
