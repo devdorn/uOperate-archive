@@ -23,6 +23,7 @@
 #import "OperationItemActionParametersViewController.h"
 
 #define kEmptyResult @"EmptyResult"
+#define kNumericRegex @"^[1-9]\\d*(\\.\\d+)?$"
 
 @interface OperationItemActionParameterValuesViewController()
 {
@@ -244,6 +245,9 @@
         ffCell.validationExpressions = self.operationItemActionParameter.validationExpressions;
         if ([Common string:identifier isEqualToString:kNumericParameter]) {
             ffCell.textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
+            NSMutableArray *numVals = [[NSMutableArray alloc] initWithArray:self.operationItemActionParameter.validationExpressions];
+            [numVals addObject:kNumericRegex];
+            ffCell.validationExpressions = numVals;
         }
         ffCell.textField.autocorrectionType = UITextAutocorrectionTypeNo;
         ffCell.textField.accessibilityLabel = [NSString stringWithFormat:@"%@_field", self.operationItemActionParameter.name];
