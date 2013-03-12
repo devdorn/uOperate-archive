@@ -77,7 +77,7 @@
         return;
     }
 
-    // split text
+     // split text
     // e.g. VOLRange=100,200
     NSArray *parts = [value componentsSeparatedByString:@"="];
     if (parts.count == 2) {
@@ -98,13 +98,21 @@
         }
         
         self.segmentedControl.selectedSegmentIndex = selectedIndex;
+    } else if (parts.count == 1){
+        self.volumesTextField.text = [Common stringWithOutSpaces:[parts objectAtIndex:0]];
+        [self setValue:self.volumesTextField.text forLibrayVolumesSelectionMode:LibraryVolumesSelectionModeVolumeName];
+        self.segmentedControl.selectedSegmentIndex = 0;
     }
 }
 
 - (NSString *)value {
     NSString *result;
     if (self.volumesTextField.text.length) {
-        result = [NSString stringWithFormat:@"%@=%@", [self textForSelectedSegment], self.volumesTextField.text];
+        if ([self libraryVolumesSelectionModeForSelectedSegment] == LibraryVolumesSelectionModeVolumeName) {
+            result = self.volumesTextField.text;
+        } else {
+            result = [NSString stringWithFormat:@"%@=%@", [self textForSelectedSegment], self.volumesTextField.text];
+        }
     }
     return [Common stringWithOutSpaces:result];
 }

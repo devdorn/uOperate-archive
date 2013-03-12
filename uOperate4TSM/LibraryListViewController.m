@@ -149,7 +149,7 @@
     // This means, that the current parameter value maybe only temporary, so always check
     // hasValidParameterValue if you want to work with parameter values!
     
-    BOOL result = YES;
+    BOOL result = [super operationItemActionParametersViewController:actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction withChangedParameter:parameter];
     
     // ### checkin libvolume ###
     if ([Common string:operationItemAction.name isEqualToString:@"CHECKIn LIBVolume"]) {

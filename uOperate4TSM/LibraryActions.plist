@@ -79,6 +79,8 @@
                         <string>StringParameter</string>
                         <key>Name</key>
                         <string>volume_name</string>
+                        <key>NamelesParameter</key>
+                        <true />
                     </dict>
                 </array>
             </dict>
@@ -217,6 +219,10 @@
                     <dict>
                         <key>Name</key>
                         <string>volume_name</string>
+                        <key>Required</key>
+                        <true />
+                        <key>NamelesParameter</key>
+                        <true />
                         <key>Type</key>
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
