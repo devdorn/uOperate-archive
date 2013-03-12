@@ -20,17 +20,15 @@
 
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc] initWithKey:@"sourceName" andLabel:@"Source Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"sourceType" andLabel:@"Source Type"],
-                              [[KeyLabelValue alloc] initWithKey:@"destinationName" andLabel:@"Destination Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"destionationType" andLabel:@"Destination Type"],
-                              [[KeyLabelValue alloc] initWithKey:@"libraryName" andLabel:@"Library Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"device" andLabel:@"Device"],
-                              [[KeyLabelValue alloc] initWithKey:@"online" andLabel:@"Online"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy1Name" andLabel:@"Volume Name (Copy 1)"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy1Status" andLabel:@"Copy Status (Copy 1)"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy2Name" andLabel:@"Volume Name (Copy 2)"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy2Status" andLabel:@"Copy Status (Copy 2)"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy3Name" andLabel:@"Volume Name (Copy 3)"],
+                              [[KeyLabelValue alloc] initWithKey:@"cpy3Status" andLabel:@"Copy Status (Copy 3)"],
                               nil];
     return result;
 }
-
 
 + (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
     BOOL sortAscending = (sortDirection == SortDirectionAscending);

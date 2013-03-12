@@ -112,7 +112,7 @@
 		<key>Name</key>
 		<string>VARy ONline</string>
 		<key>Title</key>
-		<string>set %d database volume(s) online</string>
+		<string>set %d db volume(s) online</string>
         <key>VersionRange</key>
         <array>
             <string>5.5</string>
@@ -125,7 +125,7 @@
 		<key>Name</key>
 		<string>VARy OFfline</string>
 		<key>Title</key>
-		<string>set %d database volume(s) offline</string>
+		<string>set %d db volume(s) offline</string>
         <key>VersionRange</key>
         <array>
             <string>5.5</string>

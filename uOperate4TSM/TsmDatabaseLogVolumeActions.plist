@@ -111,7 +111,7 @@
 		<key>Name</key>
 		<string>VARy ONline</string>
 		<key>Title</key>
-		<string>set %d recovery log volume(s) online</string>
+		<string>set %d log volume(s) online</string>
         <key>VersionRange</key>
         <array>
             <string>5.5</string>
@@ -124,7 +124,7 @@
 		<key>Name</key>
 		<string>VARy OFfline</string>
 		<key>Title</key>
-		<string>set %d recovery log volume(s) offline</string>
+		<string>set %d log volume(s) offline</string>
         <key>VersionRange</key>
         <array>
             <string>5.5</string>
