@@ -163,6 +163,8 @@
 		015A22E016EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22D816EE260000356B21 /* TsmDatabaseVolumeActions.plist */; };
 		015A22E316EF44A800356B21 /* AdminScheduleListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22E216EF44A000356B21 /* AdminScheduleListViewController.m */; };
 		015A22E416EF44A800356B21 /* AdminScheduleListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015A22E216EF44A000356B21 /* AdminScheduleListViewController.m */; };
+		015A22E616EF4BAF00356B21 /* AdminScheduleActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22E516EF4BAF00356B21 /* AdminScheduleActions.plist */; };
+		015A22E716EF4BAF00356B21 /* AdminScheduleActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 015A22E516EF4BAF00356B21 /* AdminScheduleActions.plist */; };
 		015B57FF1664FC7700150723 /* Capability.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B57FE1664FC7700150723 /* Capability.m */; };
 		015B5802166516C000150723 /* ActionCommand.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B5801166516C000150723 /* ActionCommand.m */; };
 		015B58051666705500150723 /* ActionsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 015B58041666705400150723 /* ActionsTableViewController.m */; };
@@ -1064,6 +1066,7 @@
 		015A22D816EE260000356B21 /* TsmDatabaseVolumeActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = TsmDatabaseVolumeActions.plist; sourceTree = "<group>"; };
 		015A22E116EF449A00356B21 /* AdminScheduleListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AdminScheduleListViewController.h; sourceTree = "<group>"; };
 		015A22E216EF44A000356B21 /* AdminScheduleListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AdminScheduleListViewController.m; sourceTree = "<group>"; };
+		015A22E516EF4BAF00356B21 /* AdminScheduleActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = AdminScheduleActions.plist; sourceTree = "<group>"; };
 		015B57FB1664F6E500150723 /* Capability.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Capability.h; sourceTree = "<group>"; };
 		015B57FE1664FC7700150723 /* Capability.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Capability.m; sourceTree = "<group>"; };
 		015B5800166516C000150723 /* ActionCommand.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionCommand.h; sourceTree = "<group>"; };
@@ -1706,6 +1709,7 @@
 		01192422159C4B7A0007F253 /* OperationItemActionLists */ = {
 			isa = PBXGroup;
 			children = (
+				015A22E516EF4BAF00356B21 /* AdminScheduleActions.plist */,
 				015CB9DE16E9E48900A92169 /* StoragePoolSpaceTriggerActions.plist */,
 				0185921116DCE9E900A3B9AC /* StoragePoolVolumeActions.plist */,
 				01FF5A1815B2F32F00D6C318 /* TestActions.plist */,
@@ -2928,6 +2932,7 @@
 				015A22DC16EE260000356B21 /* TsmDatabaseLogActions.plist in Resources */,
 				015A22DE16EE260000356B21 /* TsmDatabaseLogVolumeActions.plist in Resources */,
 				015A22E016EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */,
+				015A22E716EF4BAF00356B21 /* AdminScheduleActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3161,6 +3166,7 @@
 				015A22DB16EE260000356B21 /* TsmDatabaseLogActions.plist in Resources */,
 				015A22DD16EE260000356B21 /* TsmDatabaseLogVolumeActions.plist in Resources */,
 				015A22DF16EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */,
+				015A22E616EF4BAF00356B21 /* AdminScheduleActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

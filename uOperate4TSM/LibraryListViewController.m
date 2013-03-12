@@ -185,15 +185,9 @@
 #pragma mark - TableView
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-   
-    UITableViewCell *messageCell = [self handleMessageCell];
-    if (messageCell) {
-        return messageCell;
-    }
-    
-    UITableViewCell *loadMoreCell = [self handleLoadMoreCellWithIndexPath:indexPath];
-    if (loadMoreCell) {
-        return loadMoreCell;
+    UITableViewCell *superCell = [super tableView:tableView cellForRowAtIndexPath:indexPath];
+    if (superCell) {
+        return superCell;
     }
 
     

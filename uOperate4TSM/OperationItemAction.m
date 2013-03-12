@@ -114,14 +114,16 @@
            andParameterCommandsArray:(NSMutableArray *)parameterCommandsArray {
 
     NSString *parameterValuesString;
-    if (parameterCommandsArray.count == 0) {
-        // ask operationItem for Command additions
-        if (operationItem) {
-            parameterValuesString = [operationItem additionalParameterValuesForAction:self];
+
+    // ask operationItem for Command additions
+    if (operationItem) {
+        NSString *addParam = [operationItem additionalParameterValuesForAction:self];
+        if (addParam) {
+            [parameterCommandsArray addObject:addParam];
         }
-    } else {
-        parameterValuesString = [parameterCommandsArray componentsJoinedByString:@" "];
     }
+    
+    parameterValuesString = [parameterCommandsArray componentsJoinedByString:@" "];
     
     // ask operationItem for Command context
     NSString *contextString;

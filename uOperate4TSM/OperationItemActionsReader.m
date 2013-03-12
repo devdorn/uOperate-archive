@@ -511,6 +511,9 @@
             plistName = @"TsmDatabaseLogVolumeActions";
             break;
         }
+        case OperationItemTypeAdminSchedule:
+            plistName = @"AdminScheduleActions";
+            break;
 
         default:
             plistName = @"unknown";
