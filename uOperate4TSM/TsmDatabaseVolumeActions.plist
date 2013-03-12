@@ -55,6 +55,8 @@
 		<string>DELete DBVolume</string>
 		<key>Title</key>
 		<string>delete dbvolume</string>
+        <key>DeleteAction</key>
+        <true/>
         <key>VersionRange</key>
         <array>
             <string>5.5</string>
@@ -68,6 +70,8 @@
 		<string>DEFine DBCopy</string>
 		<key>Title</key>
 		<string>define dbcopy</string>
+        <key>CreateAction</key>
+        <true/>
         <key>VersionRange</key>
         <array>
             <string>5.5</string>

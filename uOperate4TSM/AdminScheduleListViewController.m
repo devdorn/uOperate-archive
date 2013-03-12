@@ -42,8 +42,16 @@
                 [results addObject:data];
                 if (commandExecutionsCounter == commandExecutions) {
                     block(results, error);
-                    // reload only selected items!
-                    [self refreshSelectedData];
+                    
+                    if (self.currentOperationItemAction.isCreateAction
+                        || self.currentOperationItemAction.isDeleteAction) {
+                        // Reload all data! We have a new Item or some are gone...
+                        [self refreshData];
+                    } else {
+                        // reload only selected items!
+                        [self refreshSelectedData];
+                    }
+
                     [SVProgressHUD dismiss];
                 }
             } else {

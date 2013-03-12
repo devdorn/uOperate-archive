@@ -239,6 +239,14 @@
             action.updateAction = [[actionDict objectForKey:@"UpdateAction"] boolValue];
         }
         
+        if ([actionDict objectForKey:@"CreateAction"]) {
+            action.createAction = [[actionDict objectForKey:@"CreateAction"] boolValue];
+        }
+        
+        if ([actionDict objectForKey:@"DeleteAction"]) {
+            action.deleteAction = [[actionDict objectForKey:@"DeleteAction"] boolValue];
+        }
+        
         action.customPopUpController = [actionDict objectForKey:@"CustomPopUpController"];
         
         action.parameterGroups = [self operationItemActionParameterGroupsFromPlistArray:[actionDict objectForKey:@"ParameterGroups"] andOperationItemAction:action];

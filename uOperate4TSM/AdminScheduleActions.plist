@@ -754,5 +754,60 @@
 			</dict>
 		</array>
 	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>40103</integer>
+		<key>Name</key>
+		<string>DELete SCHedule</string>
+		<key>Title</key>
+		<string>delete schedule</string>
+        <key>DeleteAction</key>
+        <true/>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>40104</integer>
+		<key>Name</key>
+		<string>COPy SCHedule</string>
+		<key>Title</key>
+		<string>copy schedule</string>
+        <key>CreateAction</key>
+        <true/>
+		<key>ParameterGroups</key>
+		<array>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>new_schedule_name</string>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Required</key>
+                        <true />
+                        <key>NamelesParameter</key>
+                        <true />
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>REPlace</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>Yes</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>No</string>
+                            </dict>
+                        </array>
+                    </dict>
+				</array>
+            </dict>
+        </array>
+	</dict>
 </array>
 </plist>

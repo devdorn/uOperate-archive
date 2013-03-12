@@ -55,6 +55,8 @@
 		<string>DELete LOGVolume</string>
 		<key>Title</key>
 		<string>delete logvolume</string>
+        <key>DeleteAction</key>
+        <true/>
         <key>VersionRange</key>
         <array>
             <string>5.5</string>
@@ -68,6 +70,8 @@
 		<string>DEFine LOGCopy</string>
 		<key>Title</key>
 		<string>define logcopy</string>
+        <key>CreateAction</key>
+        <true/>
         <key>VersionRange</key>
         <array>
             <string>5.5</string>

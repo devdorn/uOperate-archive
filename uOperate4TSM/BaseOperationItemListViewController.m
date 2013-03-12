@@ -730,13 +730,16 @@
                 commandExecutionsCounter++;
                 [results addObject:data];
                 if (commandExecutionsCounter == commandExecutions) {
-                    // we'r done
-                    // Reload all data! -> don't know if this make sence at some time....
-                    //[self refreshData];
 
                     block(results, error);
-                    // reload only selected items!
-                    [self refreshSelectedData];
+                    if (self.currentOperationItemAction.isCreateAction
+                        || self.currentOperationItemAction.isDeleteAction) {
+                        // Reload all data! We have a new Item or some are gone...
+                        [self refreshData];
+                    } else {
+                        // reload only selected items!
+                        [self refreshSelectedData];
+                    }
 
                     [SVProgressHUD dismiss];
                 }
