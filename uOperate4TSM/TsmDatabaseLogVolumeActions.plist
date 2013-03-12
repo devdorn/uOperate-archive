@@ -54,7 +54,7 @@
 		<key>Name</key>
 		<string>DELete LOGVolume</string>
 		<key>Title</key>
-		<string>delete logvolume</string>
+		<string>delete %d logvolume(s)</string>
         <key>DeleteAction</key>
         <true/>
         <key>VersionRange</key>

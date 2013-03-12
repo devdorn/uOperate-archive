@@ -54,7 +54,7 @@
 		<key>Name</key>
 		<string>DELete DBVolume</string>
 		<key>Title</key>
-		<string>delete dbvolume</string>
+		<string>delete %d dbvolume(s)</string>
         <key>DeleteAction</key>
         <true/>
         <key>VersionRange</key>

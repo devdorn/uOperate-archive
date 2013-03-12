@@ -760,7 +760,7 @@
 		<key>Name</key>
 		<string>DELete SCHedule</string>
 		<key>Title</key>
-		<string>delete schedule</string>
+		<string>delete %d schedule(s)</string>
         <key>DeleteAction</key>
         <true/>
 	</dict>
