@@ -30,6 +30,7 @@
 #import "TsmDatabaseLogVolume.h"
 #import "TsmDatabaseVolume.h"
 #import "Deviceclass.h"
+#import "AdminSchedule.h"
 
 #define klocalServerList @"LocalServerList"
 
@@ -520,6 +521,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                       withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
+
+        case OperationItemTypeAdminSchedule: {
+            [self loadAdminSchedulesForServer:server
+                                   withRequestFilter:requestFilter
+                               withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
             
         default:{
             NSError *error = [NSError
@@ -855,6 +863,29 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     }
     
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeDeviceclass]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+#pragma mark - Adminschedule
+- (void)loadAdminSchedulesForServer:(TsmServer *)server
+                 withRequestFilter:(RequestFilter *)requestFilter
+             withRequestIdentifier:(id)requestIdentifier
+                          andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyAdminSchedulesForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeAdminSchedule]]
                          withServer:server
                   withRequestFilter:requestFilter
               withRequestIdentifier:requestIdentifier
@@ -2297,6 +2328,42 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testDeviceclass.itemKeys = @{ @"Name" : [self stringWithString:testDeviceclass.name andCounter:20 *i]  };
         
         [result addObject:testDeviceclass];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyAdminSchedulesForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        AdminSchedule *testAdminSchedule = [[AdminSchedule alloc] init];
+        testAdminSchedule.active = (i % 2 == 0) ? @"Yes": @"No";
+        testAdminSchedule.command = [self stringWithString:@"Command" andCounter:20 *i];
+        testAdminSchedule.dayOfMonth = @"Friday";
+        testAdminSchedule.dayOfWeek = @"Firday";
+        testAdminSchedule.duration = i;
+        testAdminSchedule.durationUnits = [self stringWithString:@"DurationUnits" andCounter:20 *i];
+        testAdminSchedule.expiration = [[NSDate alloc] init];
+        testAdminSchedule.lastUpdate = [[NSDate alloc] init];
+        testAdminSchedule.lastUpdateBy = [self stringWithString:@"LastUpdateBy" andCounter:20 *i];
+        testAdminSchedule.month = @"April";
+        testAdminSchedule.period = i;
+        testAdminSchedule.periodUnits = [self stringWithString:@"PeriodUnits" andCounter:20 *i];
+        testAdminSchedule.priority = i;
+        testAdminSchedule.profile = [self stringWithString:@"Profil" andCounter:20 *i];
+        testAdminSchedule.scheduleDescription =  [self dummyStringWithLength:100];
+        testAdminSchedule.scheduleName = [self stringWithString:@"ScheduleName" andCounter:20 *i];
+        testAdminSchedule.scheduleStyle = [self stringWithString:@"ScheduleStyle" andCounter:20 *i];
+        testAdminSchedule.startDate = [[NSDate alloc] init];
+        testAdminSchedule.startTime = [[NSDate alloc] init];
+        testAdminSchedule.weekOfMonth = @"First";
+        
+        testAdminSchedule.server = server;
+        testAdminSchedule.name = testAdminSchedule.title;
+        testAdminSchedule.itemKeys = @{ @"Name" : [self stringWithString:testAdminSchedule.name andCounter:20 *i]  };
+        
+        [result addObject:testAdminSchedule];
     }
     
     return result;
