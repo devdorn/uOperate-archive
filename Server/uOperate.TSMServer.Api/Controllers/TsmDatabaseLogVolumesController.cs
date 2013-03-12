@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Http;
 using uOperate.TSMServer.Api.Models;
 
 namespace uOperate.TSMServer.Api.Controllers {
@@ -16,6 +17,17 @@ namespace uOperate.TSMServer.Api.Controllers {
                 ResultStatus = {
                     MaxRecordCount = repoResult.MaxRecordCount,
                     MaxFilteredRecordCount = repoResult.MaxFilteredRecordCount
+                }
+            };
+            return Request.CreateResponse(HttpStatusCode.OK, result);
+        }
+
+        [HttpPost]
+        public HttpResponseMessage GetUpdateForItems(string serverId, [FromBody]BaseOperationItems operationItems) {
+            var reproResult = GetList<TsmDatabaseLogVolume>(serverId, operationItems.List, OperationItemType.TsmDatabaseLogVolume);
+            var result = new ApiResult {
+                Data = new {
+                    TsmDatabaseLogVolumes = reproResult.Data
                 }
             };
             return Request.CreateResponse(HttpStatusCode.OK, result);
