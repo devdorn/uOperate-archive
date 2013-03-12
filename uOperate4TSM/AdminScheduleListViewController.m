@@ -10,6 +10,7 @@
 #import "AdminSchedule.h"
 
 @implementation AdminScheduleListViewController
+
 - (id)init {
     self = [super init];
     if (self) {
@@ -20,6 +21,50 @@
     return self;
 }
 
+#pragma mark - Overrides
+
+// this is only to add a default paramter for every action (normaly we do this in the operationItem
+// additionalParameterValuesForAction: Method. But this works only, if we had selected OperationItems
+// in this case we have the define action, without selected Operation Items.
+// TODO: find a better way for Default Parameter!
+- (void)postCommandWithBlock:(void (^)(id data, NSError * error))block {
+    if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {
+        [SVProgressHUD show];
+        
+        __block NSMutableArray *results = [[NSMutableArray alloc] init];
+        __block NSError *executionError;
+        __block NSInteger commandExecutions = self.currentOperationItemAction.executionCommands.count;
+        __block NSInteger commandExecutionsCounter = 0;
+        
+        void (^executeCommand) (id data, NSError *error) = ^(id data, NSError *error) {
+            if (data) {
+                commandExecutionsCounter++;
+                [results addObject:data];
+                if (commandExecutionsCounter == commandExecutions) {
+                    block(results, error);
+                    // reload only selected items!
+                    [self refreshSelectedData];
+                    [SVProgressHUD dismiss];
+                }
+            } else {
+                if (error && !executionError) {
+                    executionError = error;
+                    block(nil, executionError);
+                    [SVProgressHUD dismiss];
+                }
+            }
+        };
+        
+        for (NSString *commandString in self.currentOperationItemAction.executionCommands) {
+            ActionCommand *command = [[ActionCommand alloc] init];
+            command.serverId = self.currentServer.serverId;
+            command.commandString = [commandString stringByAppendingString:@" Type=Administrative"];
+            
+            [[OperationsStore sharedStore] executeCommand:command forServer:self.currentServer withRequestIdentifier:self andBlock:executeCommand];
+        }
+    }
+}
+
 #pragma mark - TableView
 
 - (NSInteger)maximumSelectionCount {
@@ -27,15 +72,9 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    
-    UITableViewCell *messageCell = [self handleMessageCell];
-    if (messageCell) {
-        return messageCell;
-    }
-    
-    UITableViewCell *loadMoreCell = [self handleLoadMoreCellWithIndexPath:indexPath];
-    if (loadMoreCell) {
-        return loadMoreCell;
+    UITableViewCell *superCell = [super tableView:tableView cellForRowAtIndexPath:indexPath];
+    if (superCell) {
+        return superCell;
     }
     
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];

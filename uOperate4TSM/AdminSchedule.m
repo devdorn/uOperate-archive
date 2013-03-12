@@ -30,7 +30,6 @@
     return [AdminSchedule operationItemTypeForClass];
 }
 
-
 - (NSArray *)labelValueListFromObject {
     NSMutableArray *result = [[super labelValueListFromObject] mutableCopy];
     
@@ -38,6 +37,14 @@
     [result insertObject:[[KeyLabelValue alloc]initWithLabel:@"Active?" andValue:self.active] atIndex:12];
 
     return result;
+}
+
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    if (operationItemAction.identifier != 40101) { // define
+        return self.scheduleName;
+    }
+    
+    return nil;
 }
 
 @end

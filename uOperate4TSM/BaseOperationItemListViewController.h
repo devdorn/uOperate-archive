@@ -88,11 +88,13 @@
 - (void)enableAllButtons:(BOOL)enable;
 
 - (void)postCommandForPropertyDialogWithBlock:(void (^)(id data, NSError * error))block;
+- (void)postCommandWithBlock:(void (^)(id data, NSError * error))block;
 
 - (void)setToolbarMessage:(NSString *)message;
 - (NSArray *)operationItemActionsForSelectedOperationItems;
 - (void)refreshData:(id)sender;
 - (void)refreshData;
+- (void)refreshSelectedData;
 - (void)fetchOperationItemsWithBlock:(void (^)(id data))block;
 
 - (UITableViewCell *)handleMessageCell;

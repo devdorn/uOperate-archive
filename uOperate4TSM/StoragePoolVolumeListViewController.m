@@ -144,16 +144,11 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    
-    UITableViewCell *messageCell = [self handleMessageCell];
-    if (messageCell) {
-        return messageCell;
+    UITableViewCell *superCell = [super tableView:tableView cellForRowAtIndexPath:indexPath];
+    if (superCell) {
+        return superCell;
     }
-    
-    UITableViewCell *loadMoreCell = [self handleLoadMoreCellWithIndexPath:indexPath];
-    if (loadMoreCell) {
-        return loadMoreCell;
-    }
+
     
     OperationItemCell *cell = [tableView dequeueReusableCellWithIdentifier:OperationItemCell.cellIdentifier];
     
