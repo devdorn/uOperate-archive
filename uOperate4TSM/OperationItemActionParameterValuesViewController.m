@@ -245,9 +245,11 @@
         ffCell.validationExpressions = self.operationItemActionParameter.validationExpressions;
         if ([Common string:identifier isEqualToString:kNumericParameter]) {
             ffCell.textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
-            NSMutableArray *numVals = [[NSMutableArray alloc] initWithArray:self.operationItemActionParameter.validationExpressions];
-            [numVals addObject:kNumericRegex];
-            ffCell.validationExpressions = numVals;
+            if (ffCell.validationExpressions.count == 0) {
+                NSMutableArray *numVals = [[NSMutableArray alloc] initWithArray:self.operationItemActionParameter.validationExpressions];
+                [numVals addObject:kNumericRegex];
+                ffCell.validationExpressions = numVals;
+            }
         }
         ffCell.textField.autocorrectionType = UITextAutocorrectionTypeNo;
         ffCell.textField.accessibilityLabel = [NSString stringWithFormat:@"%@_field", self.operationItemActionParameter.name];
