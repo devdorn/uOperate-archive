@@ -28,7 +28,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             var reproResult = GetList<AdminSchedule>(serverId, operationItems.List, OperationItemType.AdminSchedule);
             var result = new ApiResult {
                 Data = new {
-                    TsmDatabaseVolumes = reproResult.Data
+                    AdminSchedules = reproResult.Data
                 }
             };
             return Request.CreateResponse(HttpStatusCode.OK, result);
