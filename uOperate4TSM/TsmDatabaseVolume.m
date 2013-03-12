@@ -78,6 +78,17 @@
     return [TsmDatabaseVolume operationItemTypeForClass];
 }
 
+
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    NSString *result = nil;
+    // define
+    if (operationItemAction.identifier != 30301) {
+        result = self.cpy1Name;
+    }
+    
+    return result;
+}
+
 - (NSArray *)labelValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc]initWithLabel:@"Volume Name (Copy 1) " andValue:self.cpy1Name],
