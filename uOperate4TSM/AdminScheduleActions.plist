@@ -271,7 +271,7 @@
                         <key>Information</key>
                         <string>-31--1 1-31 or ANY</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(-?[1-2][0-9]?|[3][0-1]?)|([aA][nN][yY])$]]></string>
+                        <string><![CDATA[^(-?([1-9]|[12][0-9]|3[01]))|([aA][nN][yY])$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -384,21 +384,7 @@
             <dict>
 				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>schedule_name</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>UpdatePropertyName</key>
-                        <string>scheduleName</string>
-                        <key>Required</key>
-                        <true />
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
-                    </dict>
-                    <dict>
+                     <dict>
                         <key>Name</key>
                         <string>DESCription</string>
                         <key>Type</key>
@@ -665,7 +651,7 @@
                         <key>Information</key>
                         <string>-31 - -1, 1-31 or ANY</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(-?[1-2][0-9]?|[3][0-1]?)|([aA][nN][yY])$]]></string>
+                        <string><![CDATA[^(-?([1-9]|[12][0-9]|3[01]))|([aA][nN][yY])$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>

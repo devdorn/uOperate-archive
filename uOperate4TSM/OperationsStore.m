@@ -992,7 +992,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             result = @"policySets";
             break;
         }
-        case OperationItemTypeScript: {
+        case OperationItemTypeServerScript: {
             result = @"serverScripts";
             break;
         }
