@@ -94,6 +94,7 @@
     <Compile Include="Configuration\WindowsServiceConfigurationElement.cs" />
     <Compile Include="Controllers\AdminSchedulesController.cs" />
     <Compile Include="Controllers\DeviceclassesController.cs" />
+    <Compile Include="Controllers\ServerScriptsController.cs" />
     <Compile Include="Controllers\StoragePoolSpaceTriggersController.cs" />
     <Compile Include="Controllers\StoragePoolVolumesController.cs" />
     <Compile Include="Controllers\ServerActivityLogMessagesController.cs" />

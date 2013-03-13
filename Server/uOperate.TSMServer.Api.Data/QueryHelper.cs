@@ -47,17 +47,21 @@ namespace uOperate.TSMServer.Api.Data {
 
                 var contextKeys = (item as BaseOperationItem).GetContextKeysForOperationItem(true);
 
-                whereClause.Append("(");
-                whereClause.Append(GetWhereClauseForContextKeys(contextKeys));
-                whereClause.Append(")");
+                if (contextKeys.Count > 0) {
+                    whereClause.Append("(");
+                    whereClause.Append(GetWhereClauseForContextKeys(contextKeys));
+                    whereClause.Append(")");
+                }
 
                 if (counter < count) {
-                    whereClause.Append(" or ");
+                    if (whereClause.Length > 0) {
+                        whereClause.Append(" or ");
+                    }
                 }
             }
 
-            var formatString = "select {0} from {1} where {2}";
-            var query = string.Format(formatString, queryFields, GetTsmTableName<T>(), whereClause);
+            var formatString = "select {0} from {1}{2}";
+            var query = string.Format(formatString, queryFields, GetTsmTableName<T>(), (whereClause.Length > 0) ? " where " + whereClause : "");
 
             var queryResult = tsmController.Query(query);
             List<T> result = GetObjectsForQueryResult<T>(queryResult, queriedProperties);

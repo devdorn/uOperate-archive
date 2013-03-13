@@ -36,6 +36,7 @@
         PolicySet,
         TsmProcess,
         ServerScript,
+        ServerScriptCommand,
         StoragePool,
         StoragePoolVolume,
         TsmAdministrator,
