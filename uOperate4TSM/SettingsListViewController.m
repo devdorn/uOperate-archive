@@ -174,12 +174,13 @@
     return nil;
 }
 
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
     UITableViewCell *cell;
 
     if (indexPath.section == 0) {
-        FormFieldCell *formFieldCell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
+        FormFieldCell *formFieldCell = [tableView dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
         formFieldCell.label.text = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.maxRecordsPerPage"];
         formFieldCell.delegate = self;
         
@@ -198,7 +199,7 @@
     if (indexPath.section == 1) {
         switch (indexPath.row) {
             case 0:{
-                FormFieldCell *formFieldCell = [[self tableView] dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
+                FormFieldCell *formFieldCell = [tableView dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
                 formFieldCell.label.text = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.baseUrl"];
                 formFieldCell.delegate = self;
                 
@@ -215,7 +216,7 @@
             }
             case 1:{
                 NSString *demoDataIdentifier = @"demoDataIdentifier";
-                cell = [self.tableView dequeueReusableCellWithIdentifier:demoDataIdentifier];
+                cell = [tableView dequeueReusableCellWithIdentifier:demoDataIdentifier];
                 
                 if (!cell) {
                     cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:demoDataIdentifier];
@@ -236,7 +237,7 @@
 
     if (indexPath.section == 2) {
         NSString *regExIdentifier = @"regExIdentifier";
-        cell = [self.tableView dequeueReusableCellWithIdentifier:regExIdentifier];
+        cell = [tableView dequeueReusableCellWithIdentifier:regExIdentifier];
         if (!cell) {
             cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:regExIdentifier];
             cell.textLabel.text = @"Regex Tester";
@@ -248,13 +249,13 @@
 }
 
 - (void)tableView:(UITableView *)tableView didDeselectRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.section == 2) {
+//    if (indexPath.section == 2) {
         RegexTestViewController *controller = [[RegexTestViewController alloc] init];
         [self.navigationController pushViewController:controller animated:YES];
         [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
-    } else {
-        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
-    }
+//    } else {
+//        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
+//    }
 }
 
 @end
