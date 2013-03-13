@@ -50,6 +50,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BaseTsmDbSpaceTrigger.cs" />
+    <Compile Include="TsmDatabaseBackupTrigger.cs" />
+    <Compile Include="TsmDatabaseLogSpaceTrigger.cs" />
+    <Compile Include="TsmDatabaseSpaceTrigger.cs" />
     <Compile Include="TsmDatabaseLogVolume.cs" />
     <Compile Include="Deviceclass.cs" />
     <Compile Include="ServerActivity.cs" />
