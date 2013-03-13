@@ -31,7 +31,26 @@ TABNAME	COLNAME	       IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
     DB	DB_REORG_EST_TIME		TIMESTAMP	0	0	TRUE	Last Estimate of Recoverable Space (MB)                                         
     DB	USED_PERM_PAGES			INTEGER	0	0	TRUE	Used Permanent Pages                                                            
     DB	PERM_PAGE_LIMIT			INTEGER	0	0	TRUE	Permanent Page Limit                                                            
- 
+
+DBBACKUPTRIGGER	DEVCLASS			VARCHAR	    31	0	FALSE	Full Device Class                                                               
+DBBACKUPTRIGGER	INCRDEVCLASS		VARCHAR	    31	0	FALSE	Incremental Device Class                                                        
+DBBACKUPTRIGGER	LOGFULLPCT			SMALLINT	0	0	FALSE	Log Full Percentage                                                             
+DBBACKUPTRIGGER	NUMICREMENTAL		SMALLINT	0	0	FALSE	Incrementals Between Fulls                                                      
+DBBACKUPTRIGGER	CHG_TIME			TIMESTAMP	0	0	FALSE	Last Update Date/Time                                                           
+DBBACKUPTRIGGER	CHG_ADMIN			VARCHAR	    64	0	FALSE	Last Update by (administrator)                                                  
+DBBACKUPTRIGGER	MININTERVAL			SMALLINT	0	0	FALSE	Minimum Backup Interval (minutes)                                               
+DBBACKUPTRIGGER	MINLOGFREE			SMALLINT	0	0	FALSE	Minimum Log Percentage Freed      
+
+DBSPACETRIGGER	FULLPCT			    SMALLINT	0	0	FALSE	DB Full Percentage                                                              
+DBSPACETRIGGER	EXPANSIONPCT		SMALLINT	0	0	FALSE	DB Space Expansion Percentage                                                   
+DBSPACETRIGGER	EXPANSION_PREFIX	VARCHAR	    250	0	FALSE	DB Expansion prefix                                                             
+DBSPACETRIGGER	MAXIMUM_DB_SIZE		INTEGER	    0	0	FALSE	DB Maximum Size (Megabytes)                                                     
+DBSPACETRIGGER	MIRROR PREFIX 1		VARCHAR	    250	0	FALSE	Mirror Prefix 1                                                                 
+DBSPACETRIGGER	MIRROR PREFIX 2		VARCHAR	    250	0	FALSE	Mirror Prefix 2                                                                 
+DBSPACETRIGGER	CHG_TIME			TIMESTAMP	0	0	FALSE	Last Update Date/Time                                                           
+DBSPACETRIGGER	CHG_ADMIN			VARCHAR 	64	0	FALSE	Last Update by (administrator) 
+     
+     * 
      */
     [TsmDatabaseTable("DB")]
     public class TsmDatabase : BaseOperationItem {
@@ -84,10 +103,25 @@ TABNAME	COLNAME	       IDX_KEYSEQ	IDX_ORDER	TYPENAME	L	S	NULLS	REMARKS
         [TsmFieldContext("PERM_PAGE_LIMIT")]
         public int PermPageLimit { get; set; }
 
-        [TsmFieldContext("(select count(*) from dbspacetrigger) as DBSPACE_TRIGGER")]
-        public int DbSpaceTriggerCount { get; set; }
-        [TsmFieldContext("(select count(*) from dbbackuptrigger) as BCKSPACE_TRIGGER")]
-        public int BackUpSpaceTriggerCount { get; set; }
+        // Backuptrigger
+        public string Deviceclass { get; set; }
+        public string IncrementalDeviceclass { get; set; }
+        public int LogFullPct { get; set; }
+        public int NumIncremental { get; set; }
+        public int MinInterval { get; set; }
+        public int MinLogFree { get; set; }
+        
+        public bool BackupTriggerExists { get; set; }
+
+        // Spacetrigger
+        public int MaximumSize { get; set; }
+        public int FullPercentage { get; set; }
+        public int ExpansionPercentage { get; set; }
+        public string ExpansionPrefix { get; set; }
+        public string MirrorPrefix1 { get; set; }
+        public string MirrorPrefix2 { get; set; }
+
+        public bool SpaceTriggerExists { get; set; }
 
         public TsmDatabase() {
             this.OperationItemType = OperationItemType.TsmDatabase;

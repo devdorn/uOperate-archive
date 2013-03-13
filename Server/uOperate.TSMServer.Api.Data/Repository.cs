@@ -166,6 +166,77 @@ namespace uOperate.TSMServer.Api.Data {
         }
         #endregion
 
+        #region Database
+
+        public RepositoryResult<TsmDatabase> GetDatabase() {
+            var roughData = QueryHelper.QueryAllItems<TsmDatabase>(tsmController, currentServer.Version);
+
+            // there is only on database
+            var database = roughData.FirstOrDefault();
+
+            var dbSpaceTriggers = QueryHelper.QueryAllItems<TsmDatabaseSpaceTrigger>(tsmController, currentServer.Version);
+            var dbBackupTriggers = QueryHelper.QueryAllItems<TsmDatabaseBackupTrigger>(tsmController, currentServer.Version);
+
+            if (dbSpaceTriggers.Count == 1) {
+                var dbSpaceTrigger = dbSpaceTriggers.First();
+                database.MaximumSize = dbSpaceTrigger.MaximumSize;
+                database.FullPercentage = dbSpaceTrigger.FullPercentage;
+                database.ExpansionPrefix = dbSpaceTrigger.ExpansionPrefix;
+                database.MirrorPrefix1 = dbSpaceTrigger.MirrorPrefix1;
+                database.MirrorPrefix2 = dbSpaceTrigger.MirrorPrefix2;
+                database.SpaceTriggerExists = true;
+            }
+
+            if (dbBackupTriggers.Count == 1) {
+                var dbBackupTrigger = dbBackupTriggers.First();
+                database.Deviceclass = dbBackupTrigger.Deviceclass;
+                database.IncrementalDeviceclass = dbBackupTrigger.IncrementalDeviceclass;
+                database.LogFullPct = dbBackupTrigger.LogFullPct;
+                database.NumIncremental = dbBackupTrigger.NumIncremental;
+                database.MinInterval = dbBackupTrigger.MinInterval;
+                database.MinLogFree = dbBackupTrigger.MinLogFree;
+                database.BackupTriggerExists = true;
+            }
+
+            // prepare the result
+            var result = new RepositoryResult<TsmDatabase> {
+                Data = new List<TsmDatabase>() { database },
+                MaxFilteredRecordCount = 1,
+                MaxRecordCount = 1
+            };
+
+            return result;
+        }
+
+        public RepositoryResult<TsmDatabaseLog> GetDatabaseLog() {
+            var roughData = QueryHelper.QueryAllItems<TsmDatabaseLog>(tsmController, currentServer.Version);
+
+            // there is only on Log
+            var databaseLog = roughData.FirstOrDefault();
+            var spaceTriggers = QueryHelper.QueryAllItems<TsmDatabaseLogSpaceTrigger>(tsmController, currentServer.Version);
+
+            if (spaceTriggers.Count == 1) {
+                var spaceTrigger = spaceTriggers.First();
+                databaseLog.MaximumSize = spaceTrigger.MaximumSize;
+                databaseLog.FullPercentage = spaceTrigger.FullPercentage;
+                databaseLog.ExpansionPrefix = spaceTrigger.ExpansionPrefix;
+                databaseLog.MirrorPrefix1 = spaceTrigger.MirrorPrefix1;
+                databaseLog.MirrorPrefix2 = spaceTrigger.MirrorPrefix2;
+                databaseLog.SpaceTriggerExists = true;
+            }
+
+            // prepare the result
+            var result = new RepositoryResult<TsmDatabaseLog> {
+                Data = new List<TsmDatabaseLog>() { databaseLog },
+                MaxFilteredRecordCount = 1,
+                MaxRecordCount = 1
+            };
+
+            return result;
+        }
+
+        #endregion
+
         #region Generic Data Lists
 
         public RepositoryResult<T> GetListForType<T>(DataFilter filter) {

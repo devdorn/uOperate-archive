@@ -44,7 +44,10 @@
         Deviceclass,
         TsmDatabase,
         TsmDatabaseVolume,
-        TsmDatabaseLogVolume
+        TsmDatabaseLogVolume,
+        TsmDatabaseSpaceTrigger,
+        TsmDatabaseBackupTrigger,
+        TsmDatabaseLogSpaceTrigger
     }
 
     public enum ServerActivityType {
