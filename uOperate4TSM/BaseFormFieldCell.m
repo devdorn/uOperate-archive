@@ -75,11 +75,18 @@
     }
     
     BOOL valid = numberOfMatches > 0;
+
+// mabybe to much!
+//    if (newString.length) {
+//        [self.textField showInputValidationVisualisationWithResult:valid];    
+//    } else {
+//        [self.textField hideInputValidationVisualisation];
+//    }
     
-    if (newString.length) {
-        [self.textField showInputValidationVisualisationWithResult:valid];    
+    if (valid) {
+        textField.textColor = [[UTThemeManager sharedTheme] textFieldTextColor];
     } else {
-        [self.textField hideInputValidationVisualisation];
+        textField.textColor = [[UTThemeManager sharedTheme] errorColor];
     }
     
     return YES;

@@ -30,6 +30,7 @@
     BOOL _isSearching;
     NSMutableArray *_filteredItems;
     NSMutableArray *_dynamicListDataSourceItems;
+    BOOL _willDisappear;
 }
 @end
 
@@ -44,6 +45,11 @@
         searchBar.delegate = self;
         self.tableView.tableHeaderView = searchBar;
     }
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    _willDisappear = YES;
 }
 
 - (void)loadDynamicData {
@@ -169,6 +175,14 @@
 
 #pragma mark - TextViewDelegate
 - (BOOL)textViewShouldEndEditing:(BaseTextViewCell *)textViewCell {
+    // o.k., this is e bit strange but we don't have something like textFieldShouldReturn
+    // on textview. So we have to use EndEditing, which is slightly different...
+    // If the user hits cancel an the value is not valid, it would never end editing (crash!)
+    // That's our workarround.
+    if (_willDisappear) {
+        return YES;
+    }
+    
     NSString *text = textViewCell.value;
     BOOL valid = [self validTextInput:text];
     

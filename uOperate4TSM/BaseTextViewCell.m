@@ -40,7 +40,7 @@
 }
 
 
-#pragma mark - UITextFieldDelegate Functions
+#pragma mark - UITextViewDelegate Functions
 // Sample for Number Validation :
 // http://stackoverflow.com/questions/9344159/validate-numeric-input-to-uitextfield-as-the-user-enters-input
 
@@ -78,7 +78,14 @@
     }
 
     BOOL valid = numberOfMatches > 0;
-    return valid;
+    
+    if (valid) {
+        textView.textColor = [[UTThemeManager sharedTheme] textFieldTextColor];
+    } else {
+        textView.textColor = [[UTThemeManager sharedTheme] errorColor];
+    }
+    
+    return YES;
 }
 
 

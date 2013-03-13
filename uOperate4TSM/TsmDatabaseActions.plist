@@ -35,12 +35,11 @@
                         <key>Name</key>
                         <string>VOLumenames</string>
                         <key>Type</key>
-                        <string>StringParameter</string>
+                        <string>TextParameter</string>
                         <key>Information</key>
                         <string>Name[, Name...]</string>
-                        <!-- TBD!
                         <key>ValidationExpression</key>
-                        <string><![CDATA[]]></string>-->
+                        <string><![CDATA[^([A-Z][A-Z0-9]{0,31})(,[A-Z][A-Z0-9]{0,31})*$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
