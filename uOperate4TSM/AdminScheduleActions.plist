@@ -36,7 +36,7 @@
                         <key>Information</key>
                         <string>max. 255 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^.{0,255}$]]></string>
+                        <string><![CDATA[^.{1,255}$]]></string>
                     </dict>
 				</array>
 			</dict>
@@ -53,7 +53,7 @@
                         <key>Information</key>
                         <string>max. 512 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^.{0,512}$]]></string>
+                        <string><![CDATA[^.{1,512}$]]></string>
                     </dict>
 				</array>
 			</dict>
@@ -97,6 +97,8 @@
                         <string>StringParameter</string>
                         <key>Information</key>
                         <string>MM/DD/YYYY or TODAY or TODAY+n or +n</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^((0?[1-9]|[12][0-9]|3[01])/(0?[1-9]|1[012])/((19|20)\d\d))?([tT][oO][dD][aA][yY])?(\+([1-9]|[1-9][0-9]|[1-9][0-9][0-9]))?$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -105,6 +107,8 @@
                         <string>StringParameter</string>
                         <key>Information</key>
                         <string>HH:MM:SS or NOW or NOW+HH:MM or NOW-HH:MM</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^(([01]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])?([nN][oO][wW])?((\+|-))?(([01]?[0-9]|2[0-3]):[0-5][0-9])?$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -357,6 +361,8 @@
                         <string>StringParameter</string>
                         <key>Information</key>
                         <string>MM/DD/YYYY or NEVER</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^(0?[1-9]|[12][0-9]|3[01])/(0?[1-9]|1[012])/((19|20)\d\d)|([nN][eE][vV][eE][rR])$]]></string>
                     </dict>
 				</array>
 			</dict>
@@ -400,7 +406,7 @@
                         <key>Information</key>
                         <string>max. 255 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^.{0,255}$]]></string>
+                        <string><![CDATA[^.{1,255}$]]></string>
                     </dict>
 				</array>
 			</dict>
@@ -417,7 +423,7 @@
                         <key>Information</key>
                         <string>max. 512 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^.{0,512}$]]></string>
+                        <string><![CDATA[^.{1,512}$]]></string>
                     </dict>
 				</array>
 			</dict>
@@ -467,6 +473,8 @@
                         <string>startDateAsString</string>
                         <key>Information</key>
                         <string>MM/DD/YYYY or TODAY or TODAY+n or +n</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^((0?[1-9]|[12][0-9]|3[01])/(0?[1-9]|1[012])/((19|20)\d\d))?([tT][oO][dD][aA][yY])?(\+([1-9]|[1-9][0-9]|[1-9][0-9][0-9]))?$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -477,6 +485,8 @@
                         <string>startTimeAsString</string>
                         <key>Information</key>
                         <string>HH:MM:SS or NOW or NOW+HH:MM or NOW-HH:MM</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^(([01]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])?([nN][oO][wW])?((\+|-))?(([01]?[0-9]|2[0-3]):[0-5][0-9])?$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -749,6 +759,8 @@
                         <string>expiration</string>
                         <key>Information</key>
                         <string>MM/DD/YYYY or NEVER</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^(0?[1-9]|[12][0-9]|3[01])/(0?[1-9]|1[012])/((19|20)\d\d)|([nN][eE][vV][eE][rR])$]]></string>
                     </dict>
 				</array>
 			</dict>

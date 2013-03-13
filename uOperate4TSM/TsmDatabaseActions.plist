@@ -132,7 +132,7 @@
                         <key>NamelesParameter</key>
                         <true />
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+(,(/)?([^/\0000]+(/)?)+)*$]]></string>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+(,(/)?([^/\0000]+(/)?)+)*{1,175}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -492,9 +492,11 @@
                         <key>Name</key>
                         <string>EXPansionprefix</string>
                         <key>Type</key>
-                        <string>StringParameter</string>
+                        <string>TextParameter</string>
+                        <key>Information</key>
+                        <string>max. 250 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+$]]></string>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+{1,250}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -505,9 +507,11 @@
                         <key>Name</key>
                         <string>MIRRORprefixes</string>
                         <key>Type</key>
-                        <string>StringParameter</string>
+                        <string>TextParameter</string>
+                        <key>Information</key>
+                        <string>max. 250 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+(, (/)?([^/\0000]+(/)?))*$]]></string>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+(,(/)?([^/\0000]+(/)?))* {1,250}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -575,9 +579,11 @@
                         <key>Name</key>
                         <string>EXPansionprefix</string>
                         <key>Type</key>
-                        <string>StringParameter</string>
+                        <string>TextParameter</string>
+                        <key>Information</key>
+                        <string>max. 250 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+$]]></string>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+{1,250}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -588,9 +594,11 @@
                         <key>Name</key>
                         <string>MIRRORprefixes</string>
                         <key>Type</key>
-                        <string>StringParameter</string>
+                        <string>TextParameter</string>
+                        <key>Information</key>
+                        <string>max. 250 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+(, (/)?([^/\0000]+(/)?))*$]]></string>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+(,(/)?([^/\0000]+(/)?))* {1,250}$]]></string>
                     </dict>
 				</array>
             </dict>

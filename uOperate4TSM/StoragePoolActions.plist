@@ -416,7 +416,7 @@
                     <key>Information</key>
                     <string>max. 255 characters</string>
                     <key>ValidationExpression</key>
-                    <string><![CDATA[^.{0,255}$]]></string>
+                    <string><![CDATA[^.{1,255}$]]></string>
                 </dict>
                 <dict>
                     <key>Name</key>
@@ -607,7 +607,7 @@
                     <key>Information</key>
                     <string>max. 255 characters</string>
                     <key>ValidationExpression</key>
-                    <string><![CDATA[^.{0,255}$]]></string>
+                    <string><![CDATA[^.{1,255}$]]></string>
                 </dict>
                 <dict>
                     <key>Type</key>
