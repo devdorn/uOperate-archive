@@ -270,6 +270,8 @@
                         <string>StringParameter</string>
                         <key>Information</key>
                         <string>-31--1 1-31 or ANY</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^(-?[1-2][0-9]?|[3][0-1]?)|([aA][nN][yY])$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -661,7 +663,9 @@
                         <key>UpdatePropertyName</key>
                         <string>dayOfMonth</string>
                         <key>Information</key>
-                        <string>-31--1 1-31 or ANY</string>
+                        <string>-31 - -1, 1-31 or ANY</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^(-?[1-2][0-9]?|[3][0-1]?)|([aA][nN][yY])$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
