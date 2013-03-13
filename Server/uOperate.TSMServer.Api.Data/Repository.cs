@@ -237,6 +237,37 @@ namespace uOperate.TSMServer.Api.Data {
 
         #endregion
 
+        #region ServerScripts
+
+        public RepositoryResult<ServerScript> GetServerScripts(DataFilter filter) {
+            
+            // get the rough data from tsmserver (without filter, if whereClause is null);
+            var roughData = QueryHelper.QueryAllItems<ServerScript>(tsmController, currentServer.Version);
+
+            // do the filtering
+            List<ServerScript> filtered = null;
+
+            if (filter != null) {
+                filtered = DataFilter.FilterData(roughData, filter).ToList();
+            } else {
+                filtered = roughData;
+            }
+
+            // TODO get Commands!!!
+            //List<ServerScriptCommand>
+
+            // prepare the result
+            var result = new RepositoryResult<ServerScript> {
+                Data = DataFilter.PageData(filtered, filter),
+                MaxFilteredRecordCount = filtered.Count(),
+                MaxRecordCount = roughData.Count()
+            };
+
+            return result;
+        }
+
+        #endregion
+
         #region Generic Data Lists
 
         public RepositoryResult<T> GetListForType<T>(DataFilter filter) {
