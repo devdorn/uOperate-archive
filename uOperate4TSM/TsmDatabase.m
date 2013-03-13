@@ -45,15 +45,34 @@
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     
-    if (!operationItems.count) {
+    if (operationItems.count != 1) {
         return nil;
     }
+    
+    TsmDatabase *database = [operationItems objectAtIndex:0];
     
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:TsmDatabase.operationItemTypeForClass andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-       // only enabled actions
+    
+    OperationItemAction *defineBackupTrigger = [OperationItemActionsReader operationItemActionForName:@"DEFine DBBackuptrigger"                                                                                                    inArray:result];
+    OperationItemAction *updateBackupTrigger = [OperationItemActionsReader operationItemActionForName:@"UPDate DBBackuptrigger"                                                                                                    inArray:result];
+    OperationItemAction *deleteBackupTrigger = [OperationItemActionsReader operationItemActionForName:@"DELete DBBackuptrigger"                                                                                                    inArray:result];
+    
+    OperationItemAction *defineSpaceTrigger = [OperationItemActionsReader operationItemActionForName:@"DEFine SPACETrigger DB"                                                                                                    inArray:result];
+    OperationItemAction *updateSpaceTrigger = [OperationItemActionsReader operationItemActionForName:@"UPDate SPACETrigger DB"                                                                                                    inArray:result];
+    OperationItemAction *deleteSpaceTrigger = [OperationItemActionsReader operationItemActionForName:@"DELete SPACETrigger DB"                                                                                                    inArray:result];
+    
+    defineBackupTrigger.hidden = database.backupTriggerExists;
+    updateBackupTrigger.hidden = !database.backupTriggerExists;
+    deleteBackupTrigger.hidden = !database.backupTriggerExists;
+    
+    defineSpaceTrigger.hidden = database.spaceTriggerExists;
+    updateSpaceTrigger.hidden = !database.spaceTriggerExists;
+    deleteSpaceTrigger.hidden = !database.spaceTriggerExists;
+        
+    // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
     return result;
@@ -61,6 +80,24 @@
 
 - (NSString *)title {
     return @"Database";
+}
+
+- (NSString *)mirrorPrefixes {
+    NSMutableArray *prefixes = [[NSMutableArray alloc] init];
+    
+    if (self.mirrorPrefix1) {
+        [prefixes addObject:self.mirrorPrefix1];
+    }
+    
+    if (self.mirrorPrefix2) {
+        [prefixes addObject:self.mirrorPrefix2];
+    }
+    
+    if (prefixes.count > 0) {
+        return [prefixes componentsJoinedByString:@","];
+    }
+    
+    return nil;
 }
 
 - (OperationItemType)operationItemType {

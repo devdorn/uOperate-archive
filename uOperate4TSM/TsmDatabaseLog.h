@@ -27,6 +27,7 @@
 @property (nonatomic, strong) NSDecimalNumber *maxPctUtil;
 @property (nonatomic, copy) NSString *mirrorPrefix1;
 @property (nonatomic, copy) NSString *mirrorPrefix2;
+@property (nonatomic, readonly) NSString *mirrorPrefixes;
 @property (nonatomic) NSInteger pageSize;
 @property (nonatomic, strong) NSDecimalNumber *pctUtil;
 @property (nonatomic) NSInteger physicalVolumes;

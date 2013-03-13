@@ -2203,6 +2203,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             testDatabase.expansionPercentage = 100;
             testDatabase.expansionPrefix = @"/idont/know";
             testDatabase.maximumSize = 13000;
+            testDatabase.mirrorPrefix1 = @"somePrefix";
+            testDatabase.mirrorPrefix2 = @"someOtherPrefix";
+
+            testDatabase.spaceTriggerExists = YES;
         }
         
         testDatabase.server = server;
@@ -2243,6 +2247,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             testDatabaseLog.expansionPercentage = 100;
             testDatabaseLog.expansionPrefix = @"/idont/know";
             testDatabaseLog.maximumSize = 13000;
+            testDatabaseLog.mirrorPrefix1 = @"somePrefix";
+            testDatabaseLog.mirrorPrefix2 = @"someOtherPrefix";
+            testDatabaseLog.spaceTriggerExists = YES;
         }
         
         testDatabaseLog.server = server;

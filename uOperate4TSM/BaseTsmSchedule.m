@@ -44,6 +44,10 @@
     return [Common getTimePortionFromDate:self.startTime];
 }
 
+- (NSString *)expirationDateAsString {
+    return [Common getDatePortionFromDate:self.expiration];
+}
+
 - (NSArray *)labelValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc]initWithLabel:@"Schedule Name" andValue:self.scheduleName],
@@ -56,7 +60,7 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Period" andValue:[NSNumber numberWithInt:self.period]],
                               [[KeyLabelValue alloc]initWithLabel:@"Period units" andValue:self.periodUnits],
                               [[KeyLabelValue alloc]initWithLabel:@"Day of Week" andValue:self.dayOfWeek],
-                              [[KeyLabelValue alloc]initWithLabel:@"Expiration" andValue:self.expiration],
+                              [[KeyLabelValue alloc]initWithLabel:@"Expiration" andValue:self.expirationDateAsString],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
                               [[KeyLabelValue alloc]initWithLabel:@"Managing profil" andValue:self.profile],

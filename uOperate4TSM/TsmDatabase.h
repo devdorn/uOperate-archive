@@ -38,6 +38,7 @@
 @property (nonatomic) NSInteger minLogFree;
 @property (nonatomic, copy) NSString *mirrorPrefix1;
 @property (nonatomic, copy) NSString *mirrorPrefix2;
+@property (nonatomic, readonly) NSString *mirrorPrefixes;
 @property (nonatomic) NSInteger numberBackupIncrementals;
 @property (nonatomic) NSInteger numIncremental;
 @property (nonatomic) NSInteger pageSize;
