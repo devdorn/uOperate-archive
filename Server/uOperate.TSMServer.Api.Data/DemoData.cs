@@ -27,6 +27,11 @@ namespace uOperate.TSMServer.Api.Data {
                     Version = "7.0"
                 };
 
+        
+                if (i % 2 == 0) {
+                    server.Version = "5.5";
+                }
+
                 if (i % 1 == 0) {
                     server.Status = TsmServerStatus.Ok;
                 }
@@ -39,6 +44,7 @@ namespace uOperate.TSMServer.Api.Data {
                     server.Status = TsmServerStatus.Error;
                 }
 
+                server.HostName = server.HostName + " " + server.Version;
                 server.Id = server.ServerName;
 
                 servers.Add(server);
