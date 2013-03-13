@@ -509,7 +509,7 @@
                         <key>Information</key>
                         <string>max. 250 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+{1,250}$]]></string>
+                        <string><![CDATA[^((/)?(.+)/([^/]+)/){1,250}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -524,7 +524,7 @@
                         <key>Information</key>
                         <string>max. 250 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+(,(/)?([^/\0000]+(/)?))* {1,250}$]]></string>
+                        <string><![CDATA[^(((/)?(.+)/([^/]+)/)(,((/)?(.+)/([^/]+)/))?){1,250}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -604,7 +604,7 @@
                         <key>Information</key>
                         <string>max. 250 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+{1,250}$]]></string>
+                        <string><![CDATA[^((/)?(.+)/([^/]+)/){1,250}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -621,7 +621,7 @@
                         <key>Information</key>
                         <string>max. 250 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+(,(/)?([^/\0000]+(/)?))* {1,250}$]]></string>
+                        <string><![CDATA[^(((/)?(.+)/([^/]+)/)(,((/)?(.+)/([^/]+)/))?){1,250}$]]></string>
                     </dict>
 				</array>
             </dict>
