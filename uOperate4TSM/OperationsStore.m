@@ -2168,14 +2168,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testDatabase.backupChangedMB = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
         testDatabase.backupChangedPct = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
         testDatabase.backupRunning = @"NO";
-        testDatabase.backUpSpaceTriggerCount = i;
         testDatabase.backupType = @"?";
         testDatabase.bufferPoolPages = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
         testDatabase.cacheHitPct = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
         testDatabase.cacheWaitPct = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
         testDatabase.dbReorgEst = i;
         testDatabase.dbReorgEstTime = [[NSDate alloc]init];
-        testDatabase.dbSpaceTriggerCount = (i % 2 == 0) ? i : 0;
         testDatabase.lastBackupDate = [[NSDate alloc]init];
         testDatabase.maximumExtension = i;
         testDatabase.maximumReduction = i;
@@ -2189,7 +2187,24 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testDatabase.totalUsablePages = i;
         testDatabase.usedPages = i;
         testDatabase.usedPermPages = i;
-                
+    
+        if ([Common string:server.serverName isEqualToString:@"Server_2"]) {
+            // dbbackuptrigger
+            testDatabase.deviceclass = @"DRIVE";
+            testDatabase.logFullPct = 32;
+            testDatabase.incrementalDeviceclass = @"FILE";
+            testDatabase.numberBackupIncrementals = 7;
+            testDatabase.minInterval = 9999;
+            testDatabase.minLogFree = 99;
+            testDatabase.backupTriggerExists = YES;
+            
+            //spacetrigger
+            testDatabase.fullPercentage = 99;
+            testDatabase.expansionPercentage = 100;
+            testDatabase.expansionPrefix = @"/idont/know";
+            testDatabase.maximumSize = 13000;
+        }
+        
         testDatabase.server = server;
         testDatabase.name = testDatabase.title;
         testDatabase.itemKeys = @{ @"Name" : testDatabase.name };
@@ -2218,9 +2233,17 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testDatabaseLog.pageSize = i;
         testDatabaseLog.pctUtil = [[NSDecimalNumber alloc] initWithDouble:2.1 * i +1];
         testDatabaseLog.physicalVolumes = i;
-        testDatabaseLog.spaceTriggerCount = (i % 2 == 0) ? i : 0;
+        testDatabaseLog.spaceTriggerExists = (i % 2 == 0) ? i : 0;
         testDatabaseLog.totalUsablePages = i;
         testDatabaseLog.usedPages = i;
+        
+        if ([Common string:server.serverName isEqualToString:@"Server_2"]) {
+            //spacetrigger
+            testDatabaseLog.fullPercentage = 99;
+            testDatabaseLog.expansionPercentage = 100;
+            testDatabaseLog.expansionPrefix = @"/idont/know";
+            testDatabaseLog.maximumSize = 13000;
+        }
         
         testDatabaseLog.server = server;
         testDatabaseLog.name = testDatabaseLog.title;

@@ -15,18 +15,24 @@
 @property (nonatomic) NSInteger availableSpace;
 @property (nonatomic, strong) NSDate *consumptionResetDate;
 @property (nonatomic, strong) NSDecimalNumber *cumulativeConsumtion;
+@property (nonatomic) NSInteger expansionPercentage;
+@property (nonatomic, copy) NSString *expansionPrefix;
+@property (nonatomic) NSInteger fullPercentage;
 @property (nonatomic) NSInteger logPoolPages;
 @property (nonatomic, strong) NSDecimalNumber *logPoolPctUtil;
 @property (nonatomic, strong) NSDecimalNumber *logPoolPctWait;
 @property (nonatomic) NSInteger maximumExtension;
 @property (nonatomic) NSInteger maximumReduction;
+@property (nonatomic) NSInteger maximumSize;
 @property (nonatomic, strong) NSDecimalNumber *maxPctUtil;
-@property (nonatomic) NSUInteger pageSize;
+@property (nonatomic, copy) NSString *mirrorPrefix1;
+@property (nonatomic, copy) NSString *mirrorPrefix2;
+@property (nonatomic) NSInteger pageSize;
 @property (nonatomic, strong) NSDecimalNumber *pctUtil;
 @property (nonatomic) NSInteger physicalVolumes;
+@property (nonatomic) BOOL spaceTriggerExists;
 @property (nonatomic) NSInteger totalUsablePages;
 @property (nonatomic) NSInteger usedPages;
-@property (nonatomic) NSInteger spaceTriggerCount;
 
 
 @end

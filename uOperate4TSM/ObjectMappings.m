@@ -405,8 +405,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmDatabase class]];
-	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"backupChangedMB", @"backupChangedPct", @"backupRunning", @"backupType", @"bufferPoolPages", @"cacheHitPct", @"cacheWaitPct", @"dbReorgEst", @"dbReorgEstTime", @"itemKeys", @"lastBackupDate", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"name", @"numberBackupIncrementals", @"operationItemType", @"pageSize", @"pctUtil", @"permPageLimit", @"physicalVolumes", @"dbSpaceTriggerCount",
-        @"backUpSpaceTriggerCount", @"totalBufferRequests", @"totalUsablePages", @"usedPages", @"usedPermPages", nil];
+	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"backupChangedMB", @"backupChangedPct", @"backupRunning", @"backupTriggerExists", @"backupType", @"bufferPoolPages", @"cacheHitPct", @"cacheWaitPct", @"dbReorgEst", @"dbReorgEstTime", @"deviceclass", @"expansionPercentage", @"expansionPrefix", @"fullPercentage", @"incrementalDeviceclass", @"itemKeys", @"lastBackupDate", @"logFullPct", @"maximumExtension", @"maximumReduction", @"maximumSize", @"maxPctUtil", @"minInterval", @"minLogFree", @"mirrorPrefix1", @"mirrorPrefix2", @"name", @"numberBackupIncrementals", @"numIncremental", @"operationItemType", @"pageSize", @"pctUtil", @"permPageLimit", @"physicalVolumes", @"spaceTriggerExists", @"totalBufferRequests", @"totalUsablePages", @"usedPages", @"usedPermPages", nil];
 	return mapping;
 }
 @end
@@ -417,7 +416,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmDatabaseLog class]];
-	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"consumptionResetDate", @"cumulativeConsumtion",@"itemKeys", @"logPoolPages", @"logPoolPctUtil", @"logPoolPctWait", @"maximumExtension", @"maximumReduction", @"maxPctUtil", @"operationItemType", @"pageSize", @"pctUtil", @"physicalVolumes", @"totalUsablePages", @"usedPages", @"name", @"spaceTriggerCount", nil];
+	[mapping mapAttributes:@"assignedCapacity", @"availableSpace", @"consumptionResetDate", @"cumulativeConsumtion", @"expansionPercentage", @"expansionPrefix", @"fullPercentage", @"itemKeys", @"logPoolPages", @"logPoolPctUtil", @"logPoolPctWait", @"maximumExtension", @"maximumReduction", @"maximumSize", @"maxPctUtil", @"mirrorPrefix1", @"mirrorPrefix2", @"name", @"operationItemType", @"pageSize", @"pctUtil", @"physicalVolumes", @"spaceTriggerExists", @"totalUsablePages", @"usedPages", nil];
 	return mapping;
 }
 @end
