@@ -45,6 +45,7 @@
         _needOperationItem = YES; //default!
         _updateAction = NO;
         _createAction = NO;
+        _deleteAction = NO;
     }
     
     return self;
@@ -69,6 +70,7 @@
         [copy setCustomPopUpController:self.customPopUpController];
         [copy setUpdateAction:self.updateAction];
         [copy setCreateAction:self.createAction];
+        [copy setDeleteAction:self.deleteAction];
         
         // re-set the Pointer for children
         for (OperationItemActionParameterGroup *group in ((OperationItemAction*)copy).parameterGroups) {
@@ -194,9 +196,9 @@
 }
 
 - (void)saveChoosenParameterValuesAsUserDefault {
-    // update actions always use the values from the operation item
+    // update actions always use the "live" values from the operation item
     // create actions don't have defaults to save
-    if (self.isUpdateAction || self.createAction) {
+    if (self.isUpdateAction || self.isCreateAction) {
         return;
     }
     

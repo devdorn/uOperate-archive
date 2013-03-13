@@ -28,6 +28,7 @@ typedef enum OperationItemType {
 	OperationItemTypePolicySet,
 	OperationItemTypeTsmProcess,
 	OperationItemTypeServerScript,
+    OperationItemTypeServerScriptCommand,
 	OperationItemTypeStoragePool,
 	OperationItemTypeStoragePoolVolume,
 	OperationItemTypeTsmAdministrator,
