@@ -698,6 +698,10 @@
 		01B46C02167B366D00BA09C9 /* SecurityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46BFC167B366D00BA09C9 /* SecurityTests.m */; };
 		01B46C0C167B367D00BA09C9 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 01B46C05167B367D00BA09C9 /* InfoPlist.strings */; };
 		01B46C0E167B367D00BA09C9 /* uOperate4TSMLogicTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B46C0B167B367D00BA09C9 /* uOperate4TSMLogicTests.m */; };
+		01B6981F16F0E1B800E06260 /* RegexTestViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B6981D16F0E1B700E06260 /* RegexTestViewController.m */; };
+		01B6982016F0E1B800E06260 /* RegexTestViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B6981D16F0E1B700E06260 /* RegexTestViewController.m */; };
+		01B6982116F0E1B800E06260 /* RegexTestViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01B6981E16F0E1B800E06260 /* RegexTestViewController.xib */; };
+		01B6982216F0E1B800E06260 /* RegexTestViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01B6981E16F0E1B800E06260 /* RegexTestViewController.xib */; };
 		01B8611615ADB2810016A101 /* OperationItemActionParameterComplexValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B8611515ADB2810016A101 /* OperationItemActionParameterComplexValue.m */; };
 		01BBAAA4156646BD007C0154 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
 		01BBAAA6156646BD007C0154 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA5156646BD007C0154 /* Foundation.framework */; };
@@ -1330,6 +1334,9 @@
 		01B46C0A167B367D00BA09C9 /* uOperate4TSMLogicTests.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = uOperate4TSMLogicTests.h; sourceTree = "<group>"; };
 		01B46C0B167B367D00BA09C9 /* uOperate4TSMLogicTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = uOperate4TSMLogicTests.m; sourceTree = "<group>"; };
 		01B46C0F167B3B3D00BA09C9 /* uOperate4TSMIntegrationTests-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "uOperate4TSMIntegrationTests-Info.plist"; sourceTree = "<group>"; };
+		01B6981C16F0E1B700E06260 /* RegexTestViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegexTestViewController.h; sourceTree = "<group>"; };
+		01B6981D16F0E1B700E06260 /* RegexTestViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegexTestViewController.m; sourceTree = "<group>"; };
+		01B6981E16F0E1B800E06260 /* RegexTestViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RegexTestViewController.xib; sourceTree = "<group>"; };
 		01B8611415ADB2810016A101 /* OperationItemActionParameterComplexValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemActionParameterComplexValue.h; sourceTree = "<group>"; };
 		01B8611515ADB2810016A101 /* OperationItemActionParameterComplexValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemActionParameterComplexValue.m; sourceTree = "<group>"; };
 		01BBAA9F156646BD007C0154 /* uOperate4TSM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = uOperate4TSM.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -2443,6 +2450,9 @@
 		01ED0B1E156E36650066214D /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				01B6981C16F0E1B700E06260 /* RegexTestViewController.h */,
+				01B6981D16F0E1B700E06260 /* RegexTestViewController.m */,
+				01B6981E16F0E1B800E06260 /* RegexTestViewController.xib */,
 				013328071581E14D000B9C36 /* TsmServerMenuListViewController.h */,
 				01732539166CE9EA0084A598 /* TsmServerMenuListViewController.m */,
 				01AB951215C846C8001F7285 /* TsmServerListViewController.h */,
@@ -2933,6 +2943,7 @@
 				015A22DE16EE260000356B21 /* TsmDatabaseLogVolumeActions.plist in Resources */,
 				015A22E016EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */,
 				015A22E716EF4BAF00356B21 /* AdminScheduleActions.plist in Resources */,
+				01B6982216F0E1B800E06260 /* RegexTestViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3167,6 +3178,7 @@
 				015A22DD16EE260000356B21 /* TsmDatabaseLogVolumeActions.plist in Resources */,
 				015A22DF16EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */,
 				015A22E616EF4BAF00356B21 /* AdminScheduleActions.plist in Resources */,
+				01B6982116F0E1B800E06260 /* RegexTestViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3400,6 +3412,7 @@
 				015A22D016EE050600356B21 /* TsmDatabaseVolumeListViewController.m in Sources */,
 				015A22D416EE052E00356B21 /* TsmDatabaseLogVolumeListViewController.m in Sources */,
 				015A22E416EF44A800356B21 /* AdminScheduleListViewController.m in Sources */,
+				01B6982016F0E1B800E06260 /* RegexTestViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3556,6 +3569,7 @@
 				015A22CF16EE050600356B21 /* TsmDatabaseVolumeListViewController.m in Sources */,
 				015A22D316EE052E00356B21 /* TsmDatabaseLogVolumeListViewController.m in Sources */,
 				015A22E316EF44A800356B21 /* AdminScheduleListViewController.m in Sources */,
+				01B6981F16F0E1B800E06260 /* RegexTestViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

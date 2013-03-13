@@ -10,8 +10,9 @@
 #import "SettingsManager.h"
 #import "BaseCell.h"
 #import "Session.h"
-
 #import "UIView+Size.h"
+
+#import "RegexTestViewController.h"
 
 #define kBaseUrl @"BaseUrl"
 #define kMaxRecords @"MaxRecords"
@@ -22,7 +23,6 @@
     self = [super initWithStyle:style];
     if (self) {
         self.title = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.title"];
-        self.tableView.allowsSelection = NO;
         self.valid = YES;
     }
     return self;
@@ -136,11 +136,15 @@
     if (section == 0) {
         return 1;
     }
+    if (section == 2) {
+        return 1;
+    }
+
     return 2;
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 2;
+    return 3;
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
@@ -210,12 +214,18 @@
                 break;
             }
             case 1:{
-                cell = [[BaseCell alloc] init];
-                cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.useDemoData"];
-
-                self.demoDataSwitch.center = cell.center;
-                self.demoDataSwitch.right = cell.right;
-                self.demoDataSwitch.accessibilityLabel = cell.textLabel.text;
+                NSString *demoDataIdentifier = @"demoDataIdentifier";
+                cell = [self.tableView dequeueReusableCellWithIdentifier:demoDataIdentifier];
+                
+                if (!cell) {
+                    cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:demoDataIdentifier];
+                    cell.textLabel.text = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.useDemoData"];
+                    
+                    self.demoDataSwitch.center = cell.center;
+                    self.demoDataSwitch.right = cell.right;
+                    self.demoDataSwitch.accessibilityLabel = cell.textLabel.text;
+                }
+                
                 [cell.contentView addSubview:self.demoDataSwitch];
                 break;
             }
@@ -224,7 +234,27 @@
         }
     }
 
+    if (indexPath.section == 2) {
+        NSString *regExIdentifier = @"regExIdentifier";
+        cell = [self.tableView dequeueReusableCellWithIdentifier:regExIdentifier];
+        if (!cell) {
+            cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:regExIdentifier];
+            cell.textLabel.text = @"Regex Tester";
+           [cell setAccessoryType:UITableViewCellAccessoryDisclosureIndicator];
+        }
+    }
+
     return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didDeselectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 2) {
+        RegexTestViewController *controller = [[RegexTestViewController alloc] init];
+        [self.navigationController pushViewController:controller animated:YES];
+        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
+    } else {
+        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
+    }
 }
 
 @end
