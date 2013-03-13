@@ -45,13 +45,25 @@
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     
-//    if (!operationItems.count) {
-//        return nil;
-//    }
+    if (operationItems.count != 1) {
+        return nil;
+    }
+    
+    TsmDatabaseLog *databaseLog = [operationItems objectAtIndex:0];
     
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:TsmDatabaseLog.operationItemTypeForClass andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
+    
+    
+    
+    OperationItemAction *defineSpaceTrigger = [OperationItemActionsReader operationItemActionForName:@"DEFine SPACETrigger LOG"                                                                                                    inArray:result];
+    OperationItemAction *updateSpaceTrigger = [OperationItemActionsReader operationItemActionForName:@"UPDate SPACETrigger LOG"                                                                                                    inArray:result];
+    OperationItemAction *deleteSpaceTrigger = [OperationItemActionsReader operationItemActionForName:@"DELete SPACETrigger LOG"                                                                                                    inArray:result];
+    
+    defineSpaceTrigger.hidden = databaseLog.spaceTriggerExists;
+    updateSpaceTrigger.hidden = !databaseLog.spaceTriggerExists;
+    deleteSpaceTrigger.hidden = !databaseLog.spaceTriggerExists;
     
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
@@ -61,6 +73,24 @@
 
 - (NSString *)title {
     return @"Database Log";
+}
+
+- (NSString *)mirrorPrefixes {
+    NSMutableArray *prefixes = [[NSMutableArray alloc] init];
+    
+    if (self.mirrorPrefix1) {
+        [prefixes addObject:self.mirrorPrefix1];
+    }
+    
+    if (self.mirrorPrefix2) {
+        [prefixes addObject:self.mirrorPrefix2];
+    }
+    
+    if (prefixes.count > 0) {
+        return [prefixes componentsJoinedByString:@","];
+    }
+    
+    return nil;
 }
 
 - (OperationItemType)operationItemType {

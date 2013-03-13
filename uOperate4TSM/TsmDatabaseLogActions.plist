@@ -188,7 +188,9 @@
             <string>5.5</string>
             <string>5.5</string>
         </array>
-		<key>ParameterGroups</key>
+		<key>UpdateAction</key>
+        <true/>
+        <key>ParameterGroups</key>
 		<array>
             <dict>
                 <key>Parameters</key>
@@ -196,6 +198,8 @@
                     <dict>
                         <key>Name</key>
                         <string>Fullpct</string>
+                        <key>UpdatePropertyName</key>
+                        <string>fullPercentage</string>
                         <key>Type</key>
                         <string>NumericParameter</string>
                         <key>Information</key>
@@ -206,6 +210,8 @@
                     <dict>
                         <key>Name</key>
                         <string>SPACEexpansion</string>
+                        <key>UpdatePropertyName</key>
+                        <string>expansionPercentage</string>
                         <key>Type</key>
                         <string>NumericParameter</string>
                         <key>Information</key>
@@ -221,12 +227,14 @@
                     <dict>
                         <key>Name</key>
                         <string>EXPansionprefix</string>
+                        <key>UpdatePropertyName</key>
+                        <string>expansionPrefix</string>
                         <key>Type</key>
                         <string>TextParameter</string>
                         <key>Information</key>
                         <string>max. 250 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+ {1,250}$]]></string>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+{1,250}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -236,12 +244,14 @@
                     <dict>
                         <key>Name</key>
                         <string>MIRRORprefixes</string>
+                        <key>UpdatePropertyName</key>
+                        <string>mirrorPrefixes</string>
                         <key>Type</key>
                         <string>TextParameter</string>
                         <key>Information</key>
                         <string>max. 250 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+(, (/)?([^/\0000]+(/)?))* {1,250}$]]></string>
+                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+(,(/)?([^/\0000]+(/)?))* {1,250}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -251,6 +261,8 @@
                     <dict>
                         <key>Name</key>
                         <string>MAXimumsize</string>
+                        <key>UpdatePropertyName</key>
+                        <string>maximumSize</string>
                         <key>Type</key>
                         <string>NumericParameter</string>
                         <key>Information</key>

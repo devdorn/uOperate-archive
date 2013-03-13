@@ -334,7 +334,8 @@
             <string>5.5</string>
             <string>5.5</string>
         </array>
-        
+        <key>UpdateAction</key>
+        <true/>
         <key>ParameterGroups</key>
 		<array>
             <dict>
@@ -343,6 +344,8 @@
                     <dict>
                         <key>Name</key>
                         <string>DEVclass</string>
+                        <key>UpdatePropertyName</key>
+                        <string>deviceclass</string>
                         <key>Type</key>
                         <string>DynamicListParameter</string>
                         <key>Required</key>
@@ -360,6 +363,8 @@
                     <dict>
                         <key>Name</key>
                         <string>LOGFullpct</string>
+                        <key>UpdatePropertyName</key>
+                        <string>logFullPct</string>
                         <key>Type</key>
                         <string>NumericParameter</string>
                         <key>Information</key>
@@ -375,6 +380,8 @@
                     <dict>
                         <key>Name</key>
                         <string>INCRDEVclass</string>
+                        <key>UpdatePropertyName</key>
+                        <string>incrementalDeviceclass</string>
                         <key>Type</key>
                         <string>DynamicListParameter</string>
                         <key>DataSourceKey</key>
@@ -390,6 +397,8 @@
                     <dict>
                         <key>Name</key>
                         <string>NUMINCremental</string>
+                        <key>UpdatePropertyName</key>
+                        <string>numberBackupIncrementals</string>
                         <key>Type</key>
                         <string>NumericParameter</string>
                         <key>Information</key>
@@ -405,6 +414,8 @@
                     <dict>
                         <key>Name</key>
                         <string>MININTerval</string>
+                        <key>UpdatePropertyName</key>
+                        <string>minInterval</string>
                         <key>Type</key>
                         <string>NumericParameter</string>
                         <key>Information</key>
@@ -420,6 +431,8 @@
                     <dict>
                         <key>Name</key>
                         <string>MINLOGFREEpct</string>
+                        <key>UpdatePropertyName</key>
+                        <string>minLogFree</string>
                         <key>Type</key>
                         <string>NumericParameter</string>
                         <key>Information</key>
@@ -545,6 +558,8 @@
             <string>5.5</string>
             <string>5.5</string>
         </array>
+        <key>UpdateAction</key>
+        <true/>
         <key>ParameterGroups</key>
 		<array>
             <dict>
@@ -553,6 +568,8 @@
                     <dict>
                         <key>Name</key>
                         <string>Fullpct</string>
+                        <key>UpdatePropertyName</key>
+                        <string>fullPercentage</string>
                         <key>Type</key>
                         <string>NumericParameter</string>
                         <key>Information</key>
@@ -563,6 +580,8 @@
                     <dict>
                         <key>Name</key>
                         <string>SPACEexpansion</string>
+                        <key>UpdatePropertyName</key>
+                        <string>expansionPercentage</string>
                         <key>Type</key>
                         <string>NumericParameter</string>
                         <key>Information</key>
@@ -578,6 +597,8 @@
                     <dict>
                         <key>Name</key>
                         <string>EXPansionprefix</string>
+                        <key>UpdatePropertyName</key>
+                        <string>expansionPrefix</string>
                         <key>Type</key>
                         <string>TextParameter</string>
                         <key>Information</key>
@@ -593,6 +614,8 @@
                     <dict>
                         <key>Name</key>
                         <string>MIRRORprefixes</string>
+                        <key>UpdatePropertyName</key>
+                        <string>mirrorPrefixes</string>
                         <key>Type</key>
                         <string>TextParameter</string>
                         <key>Information</key>
@@ -608,6 +631,8 @@
                     <dict>
                         <key>Name</key>
                         <string>MAXimumsize</string>
+                        <key>UpdatePropertyName</key>
+                        <string>maximumSize</string>
                         <key>Type</key>
                         <string>NumericParameter</string>
                         <key>Information</key>
@@ -619,7 +644,6 @@
             </dict>
         </array>
 	</dict>
-    
     <dict>
 		<key>Identifier</key>
 		<integer>30113</integer>
