@@ -7,12 +7,13 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "DefaultButton.h"
 
 @interface RegexTestViewController : UIViewController<UITextFieldDelegate>
 
 @property (weak, nonatomic) IBOutlet UITextView *regexView;
 @property (weak, nonatomic) IBOutlet UITextField *testValueTextField;
-@property (weak, nonatomic) IBOutlet UIButton *testActionButton;
+@property (weak, nonatomic) IBOutlet DefaultButton *testActionButton;
 - (IBAction)TestAction:(id)sender;
 
 @end
