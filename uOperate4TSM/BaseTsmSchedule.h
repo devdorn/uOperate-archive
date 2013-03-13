@@ -36,6 +36,6 @@
 
 @property (nonatomic, readonly) NSString *startTimeAsString;
 @property (nonatomic, readonly) NSString *startDateAsString;
-
+@property (nonatomic, readonly) NSString *expirationDateAsString;
 
 @end

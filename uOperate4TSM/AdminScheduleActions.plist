@@ -756,7 +756,7 @@
                         <key>Type</key>
                         <string>StringParameter</string>
                         <key>UpdatePropertyName</key>
-                        <string>expiration</string>
+                        <string>expirationDateAsString</string>
                         <key>Information</key>
                         <string>MM/DD/YYYY or NEVER</string>
                         <key>ValidationExpression</key>
