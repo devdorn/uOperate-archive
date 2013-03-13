@@ -51,9 +51,6 @@
             parameterToValidate.validParameterValue = YES;
         } else {
             parameterToValidate.hidden = NO;
-            // we need a value
-            parameterToValidate.validParameterValue = (parameterToValidate.parameterValue.operationItemActionParameterValue != nil);
-            result &= parameterToValidate.validParameterValue;
         }
     }
     
@@ -133,9 +130,6 @@
             parameterToValidate.validParameterValue = YES;
         } else {
             parameterToValidate.hidden = NO;
-            // we need a value ??
-            parameterToValidate.validParameterValue = (parameterToValidate.content != nil);
-            result &= parameterToValidate.validParameterValue;
         }
     }
     
@@ -149,7 +143,7 @@
     // This means, that the current parameter value maybe only temporary, so always check
     // hasValidParameterValue if you want to work with parameter values!
     
-    BOOL result = YES;
+    BOOL result = [super operationItemActionParametersViewController:actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction withChangedParameter:parameter];
     
     // ### checkin libvolume ###
     if ([Common string:operationItemAction.name isEqualToString:@"CHECKIn LIBVolume"]) {
@@ -159,7 +153,7 @@
     // ### checkout libvolume ###
     // no validation
     
-    // ### checkin libvolume ###
+    // ### LABEL libvolume ###
     if ([Common string:operationItemAction.name isEqualToString:@"LABEL LIBVolume"]) {
         result &= [self evaluateLabelLibVolAction:operationItemAction];
     }

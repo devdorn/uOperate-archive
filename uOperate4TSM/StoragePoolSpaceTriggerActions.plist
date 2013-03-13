@@ -159,6 +159,8 @@
 		<string>DELete SPACETrigger</string>
 		<key>Title</key>
 		<string>delete %d spacetrigger(s)</string>
+        <key>DeleteAction</key>
+        <true/>
 	</dict>
 </array>
 </plist>

@@ -21,6 +21,37 @@
     return self;
 }
 
+
+#pragma mark - OperationItemActionParametersViewControllerDelegate
+
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
+    
+    BOOL result = [super operationItemActionParametersViewController:actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction withChangedParameter:parameter];
+    
+    if([Common string:operationItemAction.name isEqualToString:@"DEFine SCHedule"]
+       || [Common string:operationItemAction.name isEqualToString:@"UPDate SCHedule"]) {
+        OperationItemActionParameter *schedStyle = [operationItemAction operationItemActionParameterForName:@"SCHEDStyle"];
+        BOOL enhanced = [Common string:schedStyle.content isEqualToString:@"Enhanced"];
+        
+        OperationItemActionParameter *monthParam = [operationItemAction operationItemActionParameterForName:@"MONth"];
+        OperationItemActionParameter *dayOfMonthParam = [operationItemAction operationItemActionParameterForName:@"DAYOFMonth"];
+
+        OperationItemActionParameter *weekOfMonthParam = [operationItemAction operationItemActionParameterForName:@"WEEKofmonth"];
+
+        if (!enhanced) {
+            monthParam.parameterValue = nil;
+            dayOfMonthParam.parameterValue = nil;
+            weekOfMonthParam.parameterValue = nil;
+        }
+        
+        monthParam.hidden = !enhanced;
+        dayOfMonthParam.hidden = !enhanced;
+        weekOfMonthParam.hidden = !enhanced;
+    }
+    
+    return result;
+}
+
 #pragma mark - Overrides
 
 // this is only to add a default paramter for every action (normaly we do this in the operationItem
@@ -42,8 +73,16 @@
                 [results addObject:data];
                 if (commandExecutionsCounter == commandExecutions) {
                     block(results, error);
-                    // reload only selected items!
-                    [self refreshSelectedData];
+                    
+                    if (self.currentOperationItemAction.isCreateAction
+                        || self.currentOperationItemAction.isDeleteAction) {
+                        // Reload all data! We have a new Item or some are gone...
+                        [self refreshData];
+                    } else {
+                        // reload only selected items!
+                        [self refreshSelectedData];
+                    }
+
                     [SVProgressHUD dismiss];
                 }
             } else {

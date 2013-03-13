@@ -243,6 +243,8 @@
 		<string>DELete Volume</string>
 		<key>Title</key>
 		<string>delete volume</string>
+        <key>DeleteAction</key>
+        <true/>
 		<key>ParameterGroups</key>
 		<array>
 			<dict>

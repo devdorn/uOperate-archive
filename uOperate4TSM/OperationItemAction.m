@@ -44,6 +44,7 @@
         _hidden = NO;
         _needOperationItem = YES; //default!
         _updateAction = NO;
+        _createAction = NO;
     }
     
     return self;
@@ -67,6 +68,7 @@
         [copy setNeedOperationItem:self.needOperationItem];
         [copy setCustomPopUpController:self.customPopUpController];
         [copy setUpdateAction:self.updateAction];
+        [copy setCreateAction:self.createAction];
         
         // re-set the Pointer for children
         for (OperationItemActionParameterGroup *group in ((OperationItemAction*)copy).parameterGroups) {
@@ -160,6 +162,14 @@
     return [[[self.visibleParameterGroups objectAtIndex:indexPath.section] visibleParameters] objectAtIndex:indexPath.row];
 }
 
+- (BOOL)isCreateAction {
+    if (!_createAction) {
+        // usually, if we don't need an operationItem, we want to create one
+        _createAction = !_needOperationItem;
+    }
+    return _createAction;
+}
+
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index {
     return [[[self.visibleParameterGroups objectAtIndex:index] visibleParameters] count];
 }
@@ -185,7 +195,8 @@
 
 - (void)saveChoosenParameterValuesAsUserDefault {
     // update actions always use the values from the operation item
-    if (self.isUpdateAction) {
+    // create actions don't have defaults to save
+    if (self.isUpdateAction || self.createAction) {
         return;
     }
     

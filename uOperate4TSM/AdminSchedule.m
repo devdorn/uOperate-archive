@@ -20,6 +20,25 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
+    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SCHedule"                                                                                                    inArray:result];
+    
+    OperationItemAction *updateAction = [OperationItemActionsReader operationItemActionForName:@"UPDate SCHedule"                                                                                                    inArray:result];
+
+    OperationItemAction *copyAction = [OperationItemActionsReader operationItemActionForName:@"COPy SCHedule"                                                                                                    inArray:result];
+    
+    if (operationItems.count == 0) {
+        //
+        // only "Define" - Action!
+        //
+        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
+    } else {
+        defineAction.hidden = YES;
+    }
+
+    updateAction.hidden = (operationItems.count != 1);
+    copyAction.hidden = (operationItems.count != 1);
+    
+    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     

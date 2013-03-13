@@ -103,6 +103,12 @@
 }
 
 - (void)initObjectMappingsForObjectManager:(RKObjectManager *)objectManager {
+// TODO: check Date/Time mapping > Restkit is 1 hour after...
+//    NSDateFormatter* restKitDates = [NSDateFormatter new];
+//    [restKitDates setDateFormat:@"yyyy-MM-dd'T'HH:mm:ss.SSS"];
+//    [restKitDates setTimeZone:[NSTimeZone timeZoneWithAbbreviation:@"UTC"]];
+//    [RKObjectMapping addDefaultDateFormatter:restKitDates];
+    
     // mapping
     [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"status"];
 
@@ -1188,7 +1194,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     loader.onDidLoadResponse = ^(RKResponse *response) {
         [self.currentRequests removeObjectForKey:newIdentifier];
         
-        //XLog(@"response.bodyAsString = %@", response.bodyAsString);
+//        XLog(@"response.bodyAsString = %@", response.bodyAsString);
         
         //            NSString *authToken = [response.allHeaderFields objectForKey:kAccessTokenHeader];
         //            XLog(@"getting accesstoken : %@", authToken);
@@ -1362,20 +1368,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     for (int i = 10100; i < 70300; i = i + 100) {
         for (int j = 1; j < 20; j++) {
             int num = i + j;
-//            XLog(@"capabilies = %d", num);
             [data addObject:[[Capability alloc] initWithIdentifier:num]];
         }
     }
-    
-    
-//    [data addObject:[[Capability alloc] initWithIdentifier:10101]];
-//    [data addObject:[[Capability alloc] initWithIdentifier:10102]];
-//    [data addObject:[[Capability alloc] initWithIdentifier:10103]];
-//    [data addObject:[[Capability alloc] initWithIdentifier:10104]];
-//    [data addObject:[[Capability alloc] initWithIdentifier:10105]];
-//    [data addObject:[[Capability alloc] initWithIdentifier:10201]];
-//    [data addObject:[[Capability alloc] initWithIdentifier:10202]];
-//    [data addObject:[[Capability alloc] initWithIdentifier:10203]];
     return data;
 }
 
