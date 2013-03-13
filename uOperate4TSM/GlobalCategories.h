@@ -53,3 +53,6 @@ typedef void (^CancelBlock)();
 - (NSString *)toString;
 @end
 
+@interface NSDate (DateCategory)
++ (NSDate *)dateWithYear:(NSInteger)year month:(NSInteger)month day:(NSInteger)day;
+@end

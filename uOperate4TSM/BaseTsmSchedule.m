@@ -45,7 +45,11 @@
 }
 
 - (NSString *)expirationDateAsString {
-    return [Common getDatePortionFromDate:self.expiration];
+    NSString *result = [Common getDatePortionFromDate:self.expiration];
+    if ([Common string:result isEqualToString:@"01/01/0001"]) {
+        return @"NEVER";
+    }
+    return result;
 }
 
 - (NSArray *)labelValueListFromObject {
