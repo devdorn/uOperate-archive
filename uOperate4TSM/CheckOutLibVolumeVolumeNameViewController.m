@@ -17,6 +17,7 @@
 @implementation CheckOutLibVolumeVolumeNameViewController
 
 - (void)viewDidLoad {
+    [super viewDidLoad];
     self.volumesView.showVolumeSelection = YES;
     self.volumesView.showVolumesListButton = YES;
     // we must set the volumeSelection befor we set the value!

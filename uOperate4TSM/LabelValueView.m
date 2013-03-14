@@ -18,7 +18,11 @@
     
     if (self) {
         [self setBackgroundColor:[[UTThemeManager sharedTheme]backgroundColorForInformationView]];
-
+        
+        if (!labelAndValues) {
+            return self;
+        }
+        
         CGFloat horizontalSpace = 10.0;
         CGFloat verticalSpace = 5.0;
 
