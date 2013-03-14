@@ -51,6 +51,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BaseTsmDbSpaceTrigger.cs" />
+    <Compile Include="ServerOption.cs" />
     <Compile Include="TsmDatabaseBackupTrigger.cs" />
     <Compile Include="TsmDatabaseLogSpaceTrigger.cs" />
     <Compile Include="TsmDatabaseSpaceTrigger.cs" />

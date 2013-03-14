@@ -48,7 +48,8 @@
         TsmDatabaseLogVolume,
         TsmDatabaseSpaceTrigger,
         TsmDatabaseBackupTrigger,
-        TsmDatabaseLogSpaceTrigger
+        TsmDatabaseLogSpaceTrigger,
+        ServerOption
     }
 
     public enum ServerActivityType {
