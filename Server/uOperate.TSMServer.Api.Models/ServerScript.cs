@@ -24,7 +24,7 @@ SCRIPT_NAMES	PROFILE			        VARCHAR	500	0	TRUE	Managing profile
         [TsmFieldContext("NAME", IsPrimaryKey = true)]
         public string ScriptName { get; set; }
         [TsmFieldContext("DESCRIPTION")]
-        public int ScriptDescription { get; set; }
+        public string ScriptDescription { get; set; }
         [TsmFieldContext("PROFILE")]
         public string Profile { get; set; }
         [TsmFieldContext("CHG_ADMIN")]
@@ -32,7 +32,7 @@ SCRIPT_NAMES	PROFILE			        VARCHAR	500	0	TRUE	Managing profile
         [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
 
-        public List<ServerScriptCommand> ScriptCommands { get; set; }
+        public List<ServerScriptCommand> ServerScriptCommands { get; set; }
 
         public ServerScript() {
             this.OperationItemType = OperationItemType.ServerScript;

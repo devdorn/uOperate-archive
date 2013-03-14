@@ -225,7 +225,7 @@ namespace uOperate.TSMServer.Api.Data {
                         contextKey.Key = pi.TsmFieldCommandContextName<TsmFieldContextAttribute>();
                     }
 
-                    contextKey.Value = pi.GetValue(obj) as string;
+                    contextKey.Value = Convert.ToString(pi.GetValue(obj));
                     if (string.IsNullOrWhiteSpace(contextKey.Value)) {
                         // fallback, if we are comming from "GetUpdatedItems", where w only have BaseOperationItem
                         if (obj.ItemKeys.ContainsKey(contextKey.Key)) {
