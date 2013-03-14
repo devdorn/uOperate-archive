@@ -250,8 +250,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          string s = string.Empty;
          while ( ( s = this.p.StandardOutput.ReadLine() ) != null ) {
             if ( Regex.IsMatch( s, @"^tsm:(\s+)([A-Z0-9\-_]{1,64})\>",
-               RegexOptions.CultureInvariant | RegexOptions.Compiled |
-               RegexOptions.IgnorePatternWhitespace ) == true ) {
+               RegexOptions.CultureInvariant | RegexOptions.Compiled ) == true ) {
                break;
             }
             if ( s.Trim() != string.Empty ) {
