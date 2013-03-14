@@ -123,6 +123,10 @@
 		01421B7D16F1E313007ED810 /* ServerScriptListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B7B16F1E312007ED810 /* ServerScriptListViewController.m */; };
 		01421B8016F1E336007ED810 /* ServerOptionListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B7F16F1E335007ED810 /* ServerOptionListViewController.m */; };
 		01421B8116F1E336007ED810 /* ServerOptionListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B7F16F1E335007ED810 /* ServerOptionListViewController.m */; };
+		01421B8416F1EB0E007ED810 /* ServerOptionActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01421B8216F1EB0D007ED810 /* ServerOptionActions.plist */; };
+		01421B8516F1EB0E007ED810 /* ServerOptionActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01421B8216F1EB0D007ED810 /* ServerOptionActions.plist */; };
+		01421B8616F1EB0E007ED810 /* ServerScriptActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01421B8316F1EB0D007ED810 /* ServerScriptActions.plist */; };
+		01421B8716F1EB0E007ED810 /* ServerScriptActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01421B8316F1EB0D007ED810 /* ServerScriptActions.plist */; };
 		014387D016D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */; };
 		014387D116D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */; };
 		014387D416D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387D316D680DF00AFFBC5 /* StoragePoolVolumeListViewController.m */; };
@@ -1041,6 +1045,8 @@
 		01421B7B16F1E312007ED810 /* ServerScriptListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerScriptListViewController.m; sourceTree = "<group>"; };
 		01421B7E16F1E335007ED810 /* ServerOptionListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerOptionListViewController.h; sourceTree = "<group>"; };
 		01421B7F16F1E335007ED810 /* ServerOptionListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerOptionListViewController.m; sourceTree = "<group>"; };
+		01421B8216F1EB0D007ED810 /* ServerOptionActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = ServerOptionActions.plist; sourceTree = "<group>"; };
+		01421B8316F1EB0D007ED810 /* ServerScriptActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = ServerScriptActions.plist; sourceTree = "<group>"; };
 		014387CE16D679A400AFFBC5 /* StoragePoolsMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolsMenuViewController.h; sourceTree = "<group>"; };
 		014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolsMenuViewController.m; sourceTree = "<group>"; };
 		014387D216D680DE00AFFBC5 /* StoragePoolVolumeListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolVolumeListViewController.h; sourceTree = "<group>"; };
@@ -1741,6 +1747,8 @@
 				015A22D616EE260000356B21 /* TsmDatabaseLogActions.plist */,
 				015A22D816EE260000356B21 /* TsmDatabaseVolumeActions.plist */,
 				015A22D716EE260000356B21 /* TsmDatabaseLogVolumeActions.plist */,
+				01421B8216F1EB0D007ED810 /* ServerOptionActions.plist */,
+				01421B8316F1EB0D007ED810 /* ServerScriptActions.plist */,
 			);
 			name = OperationItemActionLists;
 			sourceTree = "<group>";
@@ -2962,6 +2970,8 @@
 				015A22E016EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */,
 				015A22E716EF4BAF00356B21 /* AdminScheduleActions.plist in Resources */,
 				01B6982216F0E1B800E06260 /* RegexTestViewController.xib in Resources */,
+				01421B8516F1EB0E007ED810 /* ServerOptionActions.plist in Resources */,
+				01421B8716F1EB0E007ED810 /* ServerScriptActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3197,6 +3207,8 @@
 				015A22DF16EE260000356B21 /* TsmDatabaseVolumeActions.plist in Resources */,
 				015A22E616EF4BAF00356B21 /* AdminScheduleActions.plist in Resources */,
 				01B6982116F0E1B800E06260 /* RegexTestViewController.xib in Resources */,
+				01421B8416F1EB0E007ED810 /* ServerOptionActions.plist in Resources */,
+				01421B8616F1EB0E007ED810 /* ServerScriptActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -522,6 +522,14 @@
         case OperationItemTypeAdminSchedule:
             plistName = @"AdminScheduleActions";
             break;
+            
+        case OperationItemTypeServerScript:
+            plistName = @"ServerScriptActions";
+            break;
+
+        case OperationItemTypeServerOption:
+            plistName = @"ServerOptionActions";
+            break;
 
         default:
             plistName = @"unknown";

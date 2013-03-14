@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+    <dict>
+		<key>Identifier</key>
+		<integer>40301</integer>
+		<key>Name</key>
+		<string>SETOPT</string>
+		<key>Title</key>
+		<string>update option</string>
+        <key>VersionRange</key>
+        <array>
+            <string>5.5</string>
+            <string>5.5</string>
+        </array>
+		<key>ParameterGroups</key>
+		<array>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>option_value</string>
+                        <key>Type</key>
+                        <string>StringParameter</string>
+                        <key>Required</key>
+                        <true />
+                        <key>NamelesParameter</key>
+                        <true />
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
+                    </dict>
+				</array>
+            </dict>
+        </array>
+	</dict>
+</array>
+</plist>

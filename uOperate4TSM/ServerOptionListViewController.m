@@ -42,6 +42,8 @@
     cell.accessibilityLabel = serverOption.title;
     cell.accessibilityValue = [Common accessibilityValueForObject:serverOption staticValue:nil];
     
+    cell.infoButton.hidden = YES;
+    
     [[cell headlineLabel]setText:serverOption.optionName];
     [[cell subline1Label]setText:serverOption.optionValue];
     
