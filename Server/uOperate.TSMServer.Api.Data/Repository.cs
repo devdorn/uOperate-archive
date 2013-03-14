@@ -252,16 +252,24 @@ namespace uOperate.TSMServer.Api.Data {
             } else {
                 filtered = roughData;
             }
-
-            // TODO get Commands!!!
-            //List<ServerScriptCommand>
-
+                        
             // prepare the result
             var result = new RepositoryResult<ServerScript> {
                 Data = DataFilter.PageData(filtered, filter),
                 MaxFilteredRecordCount = filtered.Count(),
                 MaxRecordCount = roughData.Count()
             };
+
+            // better after(!) filtering an paging
+            var roughCommands = QueryHelper.QueryAllItems<ServerScriptCommand>(tsmController, currentServer.Version);
+
+            foreach (var item in result.Data) {
+                var commands = roughCommands.Where(c => c.ScriptName.Equals(item.ScriptName, StringComparison.InvariantCultureIgnoreCase));
+
+                if (commands != null) {
+                    item.ServerScriptCommands = commands.OrderBy(o => o.LineNumber).ToList();
+                }
+            }
 
             return result;
         }
