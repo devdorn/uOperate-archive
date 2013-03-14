@@ -133,14 +133,11 @@
 
 #pragma mark - TableView Delegate
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section == 0) {
+    if (section == 1) {
+        return 2;
+    } else {
         return 1;
     }
-    if (section == 2) {
-        return 1;
-    }
-
-    return 2;
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -174,13 +171,12 @@
     return nil;
 }
 
-
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
-    UITableViewCell *cell;
+    BaseCell *cell;
 
     if (indexPath.section == 0) {
-        FormFieldCell *formFieldCell = [tableView dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
+        FormFieldCell *formFieldCell = [self.tableView dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
         formFieldCell.label.text = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.maxRecordsPerPage"];
         formFieldCell.delegate = self;
         
@@ -193,13 +189,12 @@
         textField.accessibilityLabel = formFieldCell.label.text;
         
         cell = formFieldCell;
-        return cell;
     }
     
     if (indexPath.section == 1) {
         switch (indexPath.row) {
             case 0:{
-                FormFieldCell *formFieldCell = [tableView dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
+                FormFieldCell *formFieldCell = [self.tableView dequeueReusableCellWithIdentifier:FormFieldCell.cellIdentifier];
                 formFieldCell.label.text = [Common localizedStringWithLocalisationPrefix:@"SettingsListViewController.baseUrl"];
                 formFieldCell.delegate = self;
                 
@@ -216,7 +211,7 @@
             }
             case 1:{
                 NSString *demoDataIdentifier = @"demoDataIdentifier";
-                cell = [tableView dequeueReusableCellWithIdentifier:demoDataIdentifier];
+                cell = [self.tableView dequeueReusableCellWithIdentifier:demoDataIdentifier];
                 
                 if (!cell) {
                     cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:demoDataIdentifier];
@@ -237,25 +232,25 @@
 
     if (indexPath.section == 2) {
         NSString *regExIdentifier = @"regExIdentifier";
-        cell = [tableView dequeueReusableCellWithIdentifier:regExIdentifier];
+        cell = [self.tableView dequeueReusableCellWithIdentifier:regExIdentifier];
         if (!cell) {
             cell = [[BaseCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:regExIdentifier];
             cell.textLabel.text = @"Regex Tester";
-           [cell setAccessoryType:UITableViewCellAccessoryDisclosureIndicator];
+            [cell setAccessoryType:UITableViewCellAccessoryDisclosureIndicator];
         }
     }
 
     return cell;
 }
 
-- (void)tableView:(UITableView *)tableView didDeselectRowAtIndexPath:(NSIndexPath *)indexPath {
-//    if (indexPath.section == 2) {
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 2) {
         RegexTestViewController *controller = [[RegexTestViewController alloc] init];
         [self.navigationController pushViewController:controller animated:YES];
         [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
-//    } else {
-//        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
-//    }
+    } else {
+        [self.tableView deselectRowAtIndexPath:indexPath animated:NO];
+    }
 }
 
 @end

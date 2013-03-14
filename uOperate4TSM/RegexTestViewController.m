@@ -45,11 +45,9 @@
                                                                            options:NSRegularExpressionCaseInsensitive
                                                                              error:&error];
     if (error) {
-
-        UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Error" message:[error localizedDescription] cancelButtonTitle:nil otherButtonTitles:@[@"Ok"] onDismiss:^(int buttonIndex) {
-        } onCancel:^{
-        }];
+        UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
         [alert show];
+        
         return YES;
     }
     
@@ -75,9 +73,9 @@
                                                                              error:&error];
     
     if (error) {
-        [UIAlertView alertViewWithTitle:@"Error" message:[error localizedDescription] cancelButtonTitle:nil otherButtonTitles:@[@"Ok"] onDismiss:^(int buttonIndex) {
-        } onCancel:^{
-        }];
+        UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+        [alert show];
+        return;
     }
     
     NSUInteger numberOfMatches = [regex numberOfMatchesInString:self.testValueTextField.text
@@ -87,14 +85,11 @@
     BOOL valid = numberOfMatches > 0;
     
     NSString *message = (valid) ? @"Valid!" : @"NOT valid!";
-    UIAlertView *alert = [UIAlertView alertViewWithTitle:@"Result" message:message cancelButtonTitle:nil otherButtonTitles:@[@"Ok"] onDismiss:^(int buttonIndex) {
-    } onCancel:^{
-    }];
-    
+    UTAlertView *alert = [[UTAlertView alloc]initWithDefaultSingleOkButtonAndTitle:@"Result" message:message onOk:^{}];
     [alert show];
 }
 
-- (void)viewDidUnload {
+- (void) viewDidUnload {
     [self setRegexView:nil];
     [self setTestValueTextField:nil];
     [self setTestActionButton:nil];
