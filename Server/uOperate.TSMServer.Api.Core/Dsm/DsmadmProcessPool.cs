@@ -103,8 +103,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             }
             foreach ( StringBuilder s in l ) {
                if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[DES]",
-               RegexOptions.CultureInvariant | RegexOptions.Compiled |
-               RegexOptions.IgnorePatternWhitespace ) == true ) {
+               RegexOptions.CultureInvariant | RegexOptions.Compiled ) == true ) {
                   throw new DsmadmException( string.Format( Properties.Resources.MsgProcessNotStarted,
                      s.ToString() ) );
                }

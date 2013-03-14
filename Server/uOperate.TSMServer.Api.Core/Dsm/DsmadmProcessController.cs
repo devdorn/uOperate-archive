@@ -72,7 +72,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          List<StringBuilder> l = this.cli.WriteTo( str );
          foreach ( StringBuilder s in l ) {
             if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
-               RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
+               RegexOptions.CultureInvariant | RegexOptions.Compiled) == true ) {
                // Die Meldungen 
                // ANR2034E, no record (select, query)
                // ANR0944E, no active processes (query process)
@@ -119,7 +119,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          foreach ( StringBuilder s in l ) {
             // alle Ausgaben übernehmen
             if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
-               RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
+               RegexOptions.CultureInvariant | RegexOptions.Compiled  ) == true ) {
                r.Add( s.ToString() );
             }
          }
@@ -199,7 +199,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          qr = Execute( Properties.Resources.TsmCmdQueryRequest );
          foreach ( string s in qr ) {
             if ( Regex.IsMatch( s, @"^ANR([0-9]{4})I ([0-9]{3}):",
-               RegexOptions.CultureInvariant | RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace ) == true ) {
+               RegexOptions.CultureInvariant | RegexOptions.Compiled ) == true ) {
                r.Add( new string[] { "R", s.Substring( 9, 3 ), string.Empty, Properties.Resources.TxtRequestTxt, s } );
             }
          }
