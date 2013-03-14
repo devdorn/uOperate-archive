@@ -316,26 +316,22 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
                // vor der eigentlichen Ausgabe auf stdout geschrieben.
                if ( checkForReconnect == true ) {
                   if ( Regex.IsMatch( s, @"^(Session established with server).+",
-                  RegexOptions.CultureInvariant | RegexOptions.Compiled |
-                  RegexOptions.IgnorePatternWhitespace ) == true ) {
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled) == true ) {
                      continue;
                   }
                   if ( Regex.IsMatch( s, @"^(\s+)(Server Version).+",
-                  RegexOptions.CultureInvariant | RegexOptions.Compiled |
-                  RegexOptions.IgnorePatternWhitespace ) == true ) {
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled) == true ) {
                      continue;
                   }
                   if ( Regex.IsMatch( s, @"^(\s+)(Server date/time:).+",
-                  RegexOptions.CultureInvariant | RegexOptions.Compiled |
-                  RegexOptions.IgnorePatternWhitespace ) == true ) {
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled) == true ) {
                      continue;
                   }
                   checkForReconnect = false;
                }
                // Verarbeitung bis Prompt-Zeile
                if ( Regex.IsMatch( s, @"^tsm:(\s+)([A-Z0-9\-_]{1,64})\>",
-                  RegexOptions.CultureInvariant | RegexOptions.Compiled |
-                  RegexOptions.IgnorePatternWhitespace ) == true ) {
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled) == true ) {
                   break;
                }
                // Ausgaben übernehmen (Leerzeilen ignorieren)
