@@ -63,7 +63,7 @@
 		<key>Name</key>
 		<string>UPDate SCRipt</string>
 		<key>Title</key>
-		<string>delete %d Script</string>
+		<string>update script</string>
         <key>UpdateAction</key>
         <true/>
         <key>ParameterGroups</key>
@@ -146,7 +146,7 @@
 		<key>Name</key>
 		<string>REName SCRipt</string>
 		<key>Title</key>
-		<string>copy script</string>
+		<string>rename script</string>
         <key>CreateAction</key>
         <true/>
         <key>ParameterGroups</key>
@@ -174,9 +174,9 @@
 		<key>Identifier</key>
 		<integer>40206</integer>
 		<key>Name</key>
-		<string>RUn SCRipt</string>
+		<string>RUn</string>
 		<key>Title</key>
-		<string>copy script</string>
+		<string>run script</string>
         <key>CreateAction</key>
         <true/>
         <key>ParameterGroups</key>

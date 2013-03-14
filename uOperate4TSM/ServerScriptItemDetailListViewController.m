@@ -44,7 +44,7 @@
     CGRect textViewFrame = CGRectMake(self.labelView.left + DEFAULT_MARGIN_LEFT,
                                       startPos,
                                       self.labelView.width - (DEFAULT_MARGIN_LEFT + DEFAULT_MARGIN_RIGHT),
-                                      lines.count * nonPropFont.pointSize * 1.4);
+                                      lines.count * nonPropFont.pointSize * 1.5);
 
     UITextView *textView = [[UITextView alloc] initWithFrame:textViewFrame];
     textView.font = nonPropFont;
