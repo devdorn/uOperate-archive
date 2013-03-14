@@ -31,6 +31,8 @@
 #import "TsmDatabaseVolume.h"
 #import "Deviceclass.h"
 #import "AdminSchedule.h"
+#import "ServerScript.h"
+#import "ServerOption.h"
 
 #define klocalServerList @"LocalServerList"
 
@@ -149,6 +151,7 @@
     [objectManager.mappingProvider setMapping:PolicySetMappings.RKObjectMapping forKeyPath:@"data.policySets"];
     [objectManager.mappingProvider setMapping:TsmProcessMappings.RKObjectMapping forKeyPath:@"data.tsmProcesss"];
     [objectManager.mappingProvider setMapping:ServerScriptMappings.RKObjectMapping forKeyPath:@"data.serverScripts"];
+    [objectManager.mappingProvider setMapping:ServerOptionMappings.RKObjectMapping forKeyPath:@"data.serverOptions"];
     [objectManager.mappingProvider setMapping:StoragePoolMappings.RKObjectMapping forKeyPath:@"data.storagePools"];
     [objectManager.mappingProvider setMapping:StoragePoolVolumeMappings.RKObjectMapping forKeyPath:@"data.storagePoolVolumes"];
     [objectManager.mappingProvider setMapping:StoragePoolSpaceTriggerMappings.RKObjectMapping forKeyPath:@"data.storagePoolSpaceTrigges"];
@@ -534,6 +537,20 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                                withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
+        
+        case OperationItemTypeServerScript: {
+            [self loadServerScriptsForServer:server
+                            withRequestFilter:requestFilter
+                        withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+        
+        case OperationItemTypeServerOption: {
+            [self loadServerOptionsForServer:server
+                           withRequestFilter:requestFilter
+                       withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
             
         default:{
             NSError *error = [NSError
@@ -898,6 +915,52 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                          usingBlock:block];
 }
 
+#pragma mark - ServerScripts
+- (void)loadServerScriptsForServer:(TsmServer *)server
+                  withRequestFilter:(RequestFilter *)requestFilter
+              withRequestIdentifier:(id)requestIdentifier
+                           andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyServerScriptsForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeServerScript]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+#pragma mark - ServerOptions
+- (void)loadServerOptionsForServer:(TsmServer *)server
+                 withRequestFilter:(RequestFilter *)requestFilter
+             withRequestIdentifier:(id)requestIdentifier
+                          andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyServerOptionsForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeServerOption]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
 #pragma mark - Helper
 
 - (NSString *)ressourcePathForOperationItemTyp:(OperationItemType )operationItemType {
@@ -948,12 +1011,24 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             result = @"tsmDatabases";
             break;
         }
+        case OperationItemTypeTsmDatabaseSpaceTrigger: {
+           // nothing
+            break;
+        }
+        case OperationItemTypeTsmDatabaseBackupTrigger: {
+            // nothing
+            break;
+        }
         case OperationItemTypeTsmDatabaseVolume: {
             result = @"tsmDatabaseVolumes";
             break;
         }
         case OperationItemTypeTsmDatabaseLog: {
             result = @"tsmDatabaseLogs";
+            break;
+        }
+        case OperationItemTypeTsmDatabaseLogSpaceTrigger: {
+            // nothing
             break;
         }
         case OperationItemTypeTsmDatabaseLogVolume: {
@@ -996,6 +1071,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             result = @"serverScripts";
             break;
         }
+        case OperationItemTypeServerScriptCommand: {
+            // nothing!
+            break;
+        }
         case OperationItemTypeStoragePool: {
             result = @"storagePools";
             break;
@@ -1020,7 +1099,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             result = @"storagePoolSpaceTriggers";
             break;
         }
-            
+        case OperationItemTypeServerOption: {
+            result = @"storagePoolSpaceTriggers";
+            break;
+        }
+        
         case OperationItemTypeUnknown: {
             break;
         }
@@ -2389,6 +2472,78 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testAdminSchedule.itemKeys = @{ @"Name" : [self stringWithString:testAdminSchedule.name andCounter:20 *i]  };
         
         [result addObject:testAdminSchedule];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyServerScriptsForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        ServerScript *testItem = [[ServerScript alloc] init];
+       
+        
+        testItem.server = server;
+        testItem.name = testItem.title;
+        testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+        
+        [result addObject:testItem];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyServerOptionsForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    NSMutableArray *options = [[NSMutableArray alloc]
+    initWithObjects:
+            @"ADMINCOMMTIMEOUT",
+            @"ADMINIDLETIMEOUT",
+            @"BUFPOOLSIZE",
+            @"CHECKTAPEPOS",
+            @"CLIENTDEDUPTXNLIMIT",
+            @"COMMTIMEOUT",
+            @"DEDUPTIER2FILESIZE",
+            @"DEDUPTIER3FILESIZE",
+            @"DEDUPREQUIRESBACKUP",
+            @"DNSLOOKUP",
+            @"EXPINTERVAL",
+            @"EXPQUIET",
+            @"IDLETIMEOUT",
+            @"LOGWARNFULLPERCENT",
+            @"MAXSESSIONS",
+            @"MOVEBATCHSIZE",
+            @"MOVESIZETHRESH",
+            @"NDMPPREFDATAINTERFACE",
+            @"NUMBERFORMAT",
+            @"RECLAIMDELAY",
+            @"RECLAIMPERIOD",
+            @"RESOURCETIMEOUT",
+            @"RESTOREINTERVAL",
+            @"RETENTIONEXTENSION",
+            @"SANDISCOVERY",
+            @"SANREFRESHTIME",
+            @"SERVERDEDUPTXNLIMIT",
+            @"SHREDDING",
+            @"THROUGHPUTDATATHRESHOLD",
+            @"THROUGHPUTTIMETHRESHOLD",
+            @"TXNGROUPMAX",
+            @"ATESTOPTION1",
+            @"ATESTOPTION2",
+         nil];
+    
+    
+    for (int i = 0; i < options.count; i++) {
+        ServerOption *testItem = [[ServerOption alloc] init];
+        testItem.optionName = [options objectAtIndex:i];
+        testItem.optionValue = @"some value";
+        testItem.server = server;
+        testItem.name = testItem.title;
+        testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+        
+        [result addObject:testItem];
     }
     
     return result;

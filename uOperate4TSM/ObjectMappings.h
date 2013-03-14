@@ -86,6 +86,8 @@
 
 @interface ServerScriptMappings : ObjectMappings @end
 
+@interface ServerOptionMappings : ObjectMappings @end
+
 @interface StoragePoolMappings : ObjectMappings @end
 
 @interface StoragePoolVolumeMappings : ObjectMappings @end

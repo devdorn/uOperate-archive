@@ -33,16 +33,6 @@
     return result;
 }
 
-+ (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
-    NSSortDescriptor *currentDescriptor = [[NSSortDescriptor alloc] initWithKey:key
-                                                                      ascending: (sortDirection == SortDirectionAscending)];
-    NSMutableArray *result = [NSMutableArray array];
-    
-    [result addObject:currentDescriptor];
-    
-    return result;
-}
-
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     
     if (operationItems.count != 1) {

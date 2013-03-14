@@ -44,6 +44,7 @@
 #import "TsmDatabase.h"
 #import "TsmDatabaseLogVolume.h"
 #import "Deviceclass.h"
+#import "ServerOption.h"
 
 @implementation ObjectMappings
 + (RKObjectMapping *)RKObjectMapping{ return nil; }
@@ -464,6 +465,17 @@
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ServerScript class]];
 	[mapping mapAttributes:@"command",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"lineNumber", @"operationItemType", @"scriptName", @"name", nil];
+	return mapping;
+}
+@end
+
+#pragma mark - ServerScriptMappings
+
+@implementation ServerOptionMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ServerOption class]];
+	[mapping mapAttributes:@"itemKeys", @"optionName", @"optionValue", @"name", nil];
 	return mapping;
 }
 @end

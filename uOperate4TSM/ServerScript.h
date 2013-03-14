@@ -16,5 +16,6 @@
 @property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic) NSInteger lineNumber;
 @property (nonatomic, copy) NSString *scriptName;
+@property (nonatomic, copy) NSString *scriptDescription;
 
 @end
