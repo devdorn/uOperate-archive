@@ -10,6 +10,7 @@
 #import "KeyLabelValue.h"
 #import "OperationItemActionsReader.h"
 #import "OperationItemAction.h"
+#import "ServerScriptCommand.h"
 
 @implementation ServerScript
 
@@ -50,8 +51,17 @@
 
 - (NSArray *)labelValueListFromObject {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc]initWithLabel:@"ScriptName" andValue:[NSNumber numberWithInt:self.scriptName]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Name" andValue:self.scriptName],
+                              [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.scriptDescription],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Profil" andValue:self.profile],
                               nil];
+    
+    for (ServerScriptCommand *cmd in self.serverScriptCommands) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:[NSString stringWithFormat:@"%d", cmd.lineNumber] andValue:cmd.command]];
+    }
+    
     return result;
 }
 

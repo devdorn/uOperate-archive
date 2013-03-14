@@ -35,6 +35,7 @@
 #import "PolicySet.h"
 #import "TsmProcess.h"
 #import "ServerScript.h"
+#import "ServerScriptCommand.h"
 #import "StoragePool.h"
 #import "StoragePoolVolume.h"
 #import "TsmAdministrator.h"
@@ -464,12 +465,25 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ServerScript class]];
-	[mapping mapAttributes:@"command",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"lineNumber", @"operationItemType", @"scriptName", @"name", nil];
+	[mapping mapAttributes:@"scriptName", @"scriptDescription", @"profile", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"name", nil];
+    [mapping mapKeyPath:@"serverScriptCommands" toRelationship:@"serverScriptCommands" withMapping:ServerScriptCommandMappings.RKObjectMapping];
 	return mapping;
 }
 @end
 
-#pragma mark - ServerScriptMappings
+#pragma mark - ServerScriptCommandMappings
+
+@implementation ServerScriptCommandMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ServerScriptCommand class]];
+	[mapping mapAttributes:@"scriptName", @"lineNumber", @"command", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"name", nil];
+    
+	return mapping;
+}
+@end
+
+#pragma mark - ServerOptionMappings
 
 @implementation ServerOptionMappings
 
