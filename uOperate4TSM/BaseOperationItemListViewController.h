@@ -71,6 +71,7 @@
 @property (nonatomic, copy) NSString *keyPrefixForSavedFilterParameters;
 @property (nonatomic, copy) NSString *filterSummary;
 @property (nonatomic) BOOL reloadCurrentRecordCount;
+@property (nonatomic) BOOL shouldClosePopoverOnInterfaceRotation;
 
 - (id)initWithStyle:(UITableViewStyle)style;
 
@@ -80,6 +81,8 @@
 - (void)handleFilterButtonDisplay;
 - (void)saveListFilterPropertiesAsUserDefault;
 - (void)refreshListFilterPropertyValuesFromUserDefault;
+
+- (BaseOperationItem *)operationItemForRowAtIndexPath:(NSIndexPath *)indexPath;
 
 - (void)enableActionButton:(BOOL)enable;
 - (void)enableRefreshButton:(BOOL)enable;

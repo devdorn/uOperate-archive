@@ -58,10 +58,6 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Profil" andValue:self.profile],
                               nil];
     
-    for (ServerScriptCommand *cmd in self.serverScriptCommands) {
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:[NSString stringWithFormat:@"%d", cmd.lineNumber] andValue:cmd.command]];
-    }
-    
     return result;
 }
 

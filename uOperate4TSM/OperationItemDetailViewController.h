@@ -8,12 +8,17 @@
 
 #import "BaseViewController.h"
 #import "BaseOperationItem.h"
+#import "LabelValueView.h"
+
+#define AdditionalPopUpHeight 45.0f
 
 @interface OperationItemDetailViewController : BaseViewController<UIScrollViewDelegate> {
-    UIScrollView *_scrollView;
-    BaseOperationItem *_detailObject;
     CGRect _frame;
 }
+
+@property (nonatomic, weak) BaseOperationItem *detailObject;
+@property (nonatomic, strong) UIScrollView *scrollView;
+@property (nonatomic, strong) LabelValueView *labelView;
 
 - (id)initWithDetailObject:(BaseOperationItem *)detailObject andFrame:(CGRect)frame;
 
