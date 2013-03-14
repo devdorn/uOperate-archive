@@ -10,6 +10,8 @@
 #import "KeyLabelValue.h"
 #import "OperationItemActionsReader.h"
 #import "OperationItemAction.h"
+#import "OperationItemActionParameterComplexValue.h"
+#import "OperationItemActionParameterValue.h"
 
 @implementation ServerOption
 
@@ -77,7 +79,12 @@
 
     // we only have on action here!
     if ([[ServerOption validServerOptions] indexOfObject:key] != NSNotFound) {
-        // only enabled actions
+        OperationItemAction *action = [OperationItemActionsReader operationItemActionForName:@"SETOPT"
+                                                                                                  inArray:result];
+        OperationItemActionParameter *parm = [action operationItemActionParameterForName:@"option_value"];
+        
+        parm.parameterValue.operationItemActionParameterValue = [[OperationItemActionParameterValue alloc] initWithType:parm.type content:currentOption.optionValue andOperationItemActionParameter:parm];
+        
         result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     } else {
         result = nil;

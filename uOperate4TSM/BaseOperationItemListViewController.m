@@ -1070,6 +1070,7 @@
             }
         }];
     } else {
+        [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
         [self dismissViewControllerAnimated:YES completion:NULL];
     }
 }

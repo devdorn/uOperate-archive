@@ -8,7 +8,7 @@
 		<key>Name</key>
 		<string>SETOPT</string>
 		<key>Title</key>
-		<string>update option</string>
+		<string>set option</string>
 		<key>ParameterGroups</key>
 		<array>
             <dict>
