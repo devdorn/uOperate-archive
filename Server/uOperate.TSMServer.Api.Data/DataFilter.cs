@@ -44,6 +44,8 @@ namespace uOperate.TSMServer.Api.Data {
                         this.IsOrderDescending = idxDesc > 0;
                         if (this.IsOrderDescending) {
                             this.OrderBy = val.Substring(0, idxDesc);
+                        } else {
+                            this.OrderBy = val;
                         }
                     }
 
