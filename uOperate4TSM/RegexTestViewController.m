@@ -14,18 +14,20 @@
 
 @implementation RegexTestViewController
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil{
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
     if (self) {
-        
     }
     return self;
 }
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    // Do any additional setup after loading the view from its nib.
+
+    UIView *backgroundView = [[UTThemeManager sharedTheme] contentBackgroundView];
+    [self.view addSubview:backgroundView];
+    [self.view sendSubviewToBack:backgroundView];
+
     [[UTThemeManager sharedTheme]setColorsForButtonStates:self.testActionButton];
 }
 

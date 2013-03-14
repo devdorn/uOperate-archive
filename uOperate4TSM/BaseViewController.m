@@ -10,6 +10,11 @@
 
 @implementation BaseViewController
 
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.backgroundView = [[UTThemeManager sharedTheme] contentBackgroundView];
+}
+
 - (void)removeBackgroundView {
     if (_backgroundView) {
         [_backgroundView removeFromSuperview];
@@ -39,7 +44,6 @@
     // wrong original size iPhone {{0, 20}, {320, 460}}
     // wrong original size iPad {{20, 0}, {748, 1024}}
     self.view.frame = CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height);
-    self.backgroundView = [[UTThemeManager sharedTheme] contentBackgroundView];
 }
 
 #pragma -
