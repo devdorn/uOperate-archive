@@ -1100,7 +1100,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             break;
         }
         case OperationItemTypeServerOption: {
-            result = @"storagePoolSpaceTriggers";
+            result = @"serverOptions";
             break;
         }
         

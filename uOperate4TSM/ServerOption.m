@@ -10,7 +10,8 @@
 #import "KeyLabelValue.h"
 #import "OperationItemActionsReader.h"
 #import "OperationItemAction.h"
-#import "SoftwareVersionRange.h"
+#import "OperationItemActionParameterComplexValue.h"
+#import "OperationItemActionParameterValue.h"
 
 @implementation ServerOption
 
@@ -26,39 +27,39 @@
 }
 
 
-+ (NSDictionary *)validServerOptions {
-    NSDictionary *result = [[NSDictionary alloc] initWithObjectsAndKeys:
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.3"],@"ADMINCOMMTIMEOUT",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.3"],@"ADMINIDLETIMEOUT",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"5.5" andMaxVersion:@"5.5"],@"BUFPOOLSIZE",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.3"],@"CHECKTAPEPOS",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.2"],@"CLIENTDEDUPTXNLIMIT",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.1"],@"COMMTIMEOUT",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.3"],@"DEDUPTIER2FILESIZE",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.3"],@"DEDUPTIER3FILESIZE",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.1"],@"DEDUPREQUIRESBACKUP",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.1"],@"DNSLOOKUP",
-                            [[SoftwareVersionRange alloc] init],@"EXPINTERVAL",
-                            [[SoftwareVersionRange alloc] init],@"EXPQUIET",
-                            [[SoftwareVersionRange alloc] init],@"IDLETIMEOUT",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"5.5" andMaxVersion:@"5.5"],@"LOGWARNFULLPERCENT ",
-                            [[SoftwareVersionRange alloc] init],@"MAXSESSIONS",
-                            [[SoftwareVersionRange alloc] init],@"MOVEBATCHSIZE",
-                            [[SoftwareVersionRange alloc] init],@"MOVESIZETHRESH",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.1"],@"NDMPPREFDATAINTERFACE",
-                            [[SoftwareVersionRange alloc] init],@"NUMBERFORMAT",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.1"],@"RECLAIMDELAY",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.1"],@"RECLAIMPERIOD",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.3"],@"RESOURCETIMEOUT",
-                            [[SoftwareVersionRange alloc] init],@"RESTOREINTERVAL",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.1"],@"RETENTIONEXTENSION",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.1"],@"SANDISCOVERY",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.1"],@"SANREFRESHTIME",
-                            [[SoftwareVersionRange alloc] initWithMinVersion:@"6.2"],@"SERVERDEDUPTXNLIMIT",
-                            [[SoftwareVersionRange alloc] init],@"SHREDDING",
-                            [[SoftwareVersionRange alloc] init],@"THROUGHPUTDATATHRESHOLD",
-                            [[SoftwareVersionRange alloc] init],@"THROUGHPUTTIMETHRESHOLD",
-                            [[SoftwareVersionRange alloc] init],@"TXNGROUPMAX",
++ (NSArray *)validServerOptions {
+    NSArray *result = [[NSArray alloc] initWithObjects:
+                            @"ADMINCOMMTIMEOUT",
+                            @"ADMINIDLETIMEOUT",
+                            @"BUFPOOLSIZE",
+                            @"CHECKTAPEPOS",
+                            @"CLIENTDEDUPTXNLIMIT",
+                            @"COMMTIMEOUT",
+                            @"DEDUPTIER2FILESIZE",
+                            @"DEDUPTIER3FILESIZE",
+                            @"DEDUPREQUIRESBACKUP",
+                            @"DNSLOOKUP",
+                            @"EXPINTERVAL",
+                            @"EXPQUIET",
+                            @"IDLETIMEOUT",
+                            @"LOGWARNFULLPERCENT ",
+                            @"MAXSESSIONS",
+                            @"MOVEBATCHSIZE",
+                            @"MOVESIZETHRESH",
+                            @"NDMPPREFDATAINTERFACE",
+                            @"NUMBERFORMAT",
+                            @"RECLAIMDELAY",
+                            @"RECLAIMPERIOD",
+                            @"RESOURCETIMEOUT",
+                            @"RESTOREINTERVAL",
+                            @"RETENTIONEXTENSION",
+                            @"SANDISCOVERY",
+                            @"SANREFRESHTIME",
+                            @"SERVERDEDUPTXNLIMIT",
+                            @"SHREDDING",
+                            @"THROUGHPUTDATATHRESHOLD",
+                            @"THROUGHPUTTIMETHRESHOLD",
+                            @"TXNGROUPMAX",
                             nil];
     return result;
 }
@@ -77,9 +78,13 @@
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
 
     // we only have on action here!
-    SoftwareVersionRange *optionVersion = [[ServerOption validServerOptions] objectForKey:key];
-    if (optionVersion && [SoftwareVersionRange isVersion:version inSoftwareVersionRange:optionVersion]) {
-        // only enabled actions
+    if ([[ServerOption validServerOptions] indexOfObject:key] != NSNotFound) {
+        OperationItemAction *action = [OperationItemActionsReader operationItemActionForName:@"SETOPT"
+                                                                                                  inArray:result];
+        OperationItemActionParameter *parm = [action operationItemActionParameterForName:@"option_value"];
+        
+        parm.parameterValue.operationItemActionParameterValue = [[OperationItemActionParameterValue alloc] initWithType:parm.type content:currentOption.optionValue andOperationItemActionParameter:parm];
+        
         result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     } else {
         result = nil;
