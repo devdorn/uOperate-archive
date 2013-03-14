@@ -773,14 +773,15 @@
 - (RequestFilter *)requestFilter {
     if (!_requestFilter) {
         _requestFilter = [[RequestFilter alloc]init];
+        _requestFilter.pageSize = [[SettingsManager sharedManager] maxRecordsPerPage];
     }
     
     _requestFilter.pageIndex = self.currentPageIndex;
-    _requestFilter.pageSize = [[SettingsManager sharedManager] maxRecordsPerPage];
     _requestFilter.filter = [[ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterItems] mutableCopy];
     KeyLabelValue *sortItem = [self.sortItems objectAtIndex:self.currenSortItemIndex];
     _requestFilter.orderBy = sortItem.key;
     _requestFilter.sortDirection = self.currentSortDirection;
+    
     return _requestFilter;
 }
 
@@ -792,6 +793,7 @@
         filter.pageIndex = 0;
         filter.pageSize = (self.requestFilter.pageIndex +1) * self.requestFilter.pageSize;
     }
+    
     return filter;
 }
 
@@ -1070,7 +1072,7 @@
             }
         }];
     } else {
-        [[OperationsStore sharedStore]cancelRequestWithRequestIdentifier:self];
+        [self cancelRefreshData];
         [self dismissViewControllerAnimated:YES completion:NULL];
     }
 }
