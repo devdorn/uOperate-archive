@@ -85,6 +85,29 @@
 }
 
 - (NSArray *)executionCommands {
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    
+    // check, if we have som complete different set of commands
+    // from operationItem
+    if (self.operationItems.count) {
+        BOOL returnResult = NO;
+        for (BaseOperationItem *operationItem in self.operationItems) {
+            NSArray *customExecutionCommands = [operationItem customExecutionCommandsForAction:self];
+            if (customExecutionCommands != nil) {
+                returnResult = YES;
+                [result addObjectsFromArray:customExecutionCommands];
+            }
+        }
+        
+        // we're done here, because the operationItem build all commands self
+        if (returnResult) {
+            if (!result.count) {
+                [result addObject:@""];
+            }
+            return result;
+        }
+    }
+    
     NSMutableArray *parameterCommandsArray = [[NSMutableArray alloc] init];
     for (OperationItemActionParameterGroup *group in self.visibleParameterGroups) {
         for (OperationItemActionParameter *parameter in group.visibleParameters) {
@@ -95,8 +118,6 @@
         }
     }
     
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-
     if (self.isUpdateAction && parameterCommandsArray.count == 0) {
         [result addObject:@""];
         return result;

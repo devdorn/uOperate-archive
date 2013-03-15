@@ -30,5 +30,5 @@
 - (NSArray *)labelValueListFromObject;
 - (NSString *)additionalParameterValuesForAction:(OperationItemAction *)operationItemAction;
 - (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction;
-
+- (NSArray *)customExecutionCommandsForAction:(OperationItemAction *)operationItemAction;
 @end

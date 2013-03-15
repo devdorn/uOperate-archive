@@ -65,15 +65,102 @@
     return self.scriptName;
 }
 
+- (NSString *)scriptCommandsAsText {
+    NSMutableString *result = [[NSMutableString alloc]init];
+    if (self.serverScriptCommands.count) {
+        int counter = 0;
+        
+        for (ServerScriptCommand *cmd in self.serverScriptCommands) {
+            counter++;
+            if (counter == self.serverScriptCommands.count) {
+                // last row
+                [result appendFormat:@"%@", cmd.command];
+            } else {
+                [result appendFormat:@"%@\n", cmd.command];
+            }
+        }
+        return result;
+    }
+    return nil;
+}
+
 - (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
     NSString *result = nil;
-    // define
+    // not define
     if (operationItemAction.identifier != 40201) {
         result = self.scriptName;
     }
     
     return result;
 }
+
+- (NSArray *)customExecutionCommandsForAction:(OperationItemAction *)operationItemAction {
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    // define / update
+    if (operationItemAction.identifier == 40202) {
+        NSString *description = [operationItemAction operationItemActionParameterForName:@"DESCription"].content;
+        NSString *command = [operationItemAction operationItemActionParameterForName:@"command_line"].content;
+        
+        NSArray *commandLines;
+        
+        if (command) {
+            commandLines = [command componentsSeparatedByString:@"\n"];
+        }
+        
+        NSString *updateString = [NSString stringWithFormat:@"UPDate SCRIpt %@", self.scriptName];
+        
+        // do we somthing to delete?
+        int linesToDelete = self.serverScriptCommands.count - commandLines.count;
+        for (int i = 0; i < linesToDelete; i++) {
+            ServerScriptCommand *cmd = [self.serverScriptCommands
+                                        objectAtIndex:self.serverScriptCommands.count - (i +1)];
+            
+            [result addObject:[NSString stringWithFormat:@"DELete SCRIpt %@ Line=%03d",
+                               self.scriptName, cmd.lineNumber]];
+        }
+        
+        NSString *descriptionUpdate = @"";
+        
+        for (int i = 0; i < commandLines.count; i++) {
+            // only the fist command for description update
+            if (description && i == 0) {
+                if (![description isEqualToString:self.scriptDescription]) {
+                    descriptionUpdate = [NSString stringWithFormat:@" DESCription=%@", [Common stringWithSpacesQuoted:description]];
+                }
+            }
+            
+            if (i <= self.serverScriptCommands.count -1) {
+                ServerScriptCommand *cmd = [self.serverScriptCommands objectAtIndex:i];
+                if (![[commandLines objectAtIndex:i] isEqualToString:cmd.command]) {
+                    // no equal == update
+                    [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d%@",
+                                       updateString,
+                                       [Common stringWithSpacesQuoted:[commandLines objectAtIndex:i]],
+                                       cmd.lineNumber, descriptionUpdate]];
+                }
+            } else {
+                // append (let the system add the line numbers
+                NSString *line  = [commandLines objectAtIndex:i];
+                if (line.length > 0 || [line isEqualToString:@"\n"]) {
+                    [result addObject:[NSString stringWithFormat:@"%@ %@%@",
+                                       updateString,
+                                       [Common stringWithSpacesQuoted:line],
+                                       descriptionUpdate]];
+                }
+            }
+        }
+        
+        // no lines only description update
+        if (!result.count && descriptionUpdate.length) {
+            [result addObject:[updateString stringByAppendingFormat:@" DESCription=%@",
+                               [Common stringWithSpacesQuoted:description]]];
+        }
+    }
+    
+    return result;
+}
+
+
 
 - (OperationItemType)operationItemType {
     return [ServerScript operationItemTypeForClass];

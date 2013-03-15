@@ -52,9 +52,8 @@
                         <true />
                         <key>NamelesParameter</key>
                         <true />
-                        <!-- TODO -->
-                        <!--<key>ValidationExpression</key>
-                        <string><![CDATA[^.{1,1200}$]]></string>-->
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[((.*\n){0,1200})+]]></string>
                     </dict>
 				</array>
             </dict>
@@ -77,6 +76,8 @@
                     <dict>
                         <key>Name</key>
                         <string>DESCription</string>
+                        <key>UpdatePropertyName</key>
+                        <string>scriptDescription</string>
                         <key>Type</key>
                         <string>TextParameter</string>
                         <key>ValidationExpression</key>
@@ -90,6 +91,8 @@
                     <dict>
                         <key>Name</key>
                         <string>command_line</string>
+                        <key>UpdatePropertyName</key>
+                        <string>scriptCommandsAsText</string>
                         <key>Type</key>
                         <string>CustomControlParameter</string>
                         <key>CustomValuesControllerName</key>
@@ -98,9 +101,8 @@
                         <true />
                         <key>NamelesParameter</key>
                         <true />
-                        <!-- TODO -->
-                        <!--<key>ValidationExpression</key>
-                         <string><![CDATA[^.{1,1200}$]]></string>-->
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[((.*\n){0,1200})+]]></string>
                     </dict>
 				</array>
             </dict>
