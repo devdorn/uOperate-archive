@@ -441,6 +441,19 @@
     return self.parameterValue.operationItemActionParameterValue.content;
 }
 
+- (void)setContent:(id)content {
+    if (!self.parameterValue.operationItemActionParameterValue) {
+        OperationItemActionParameterValue *val = [[OperationItemActionParameterValue alloc] initWithType:self.type content:content andOperationItemActionParameter:self];
+        self.parameterValue.operationItemActionParameterValue = val;
+    }
+
+    if (!content) {
+        self.parameterValue.operationItemActionParameterValue = nil;
+    } else {
+        self.parameterValue.operationItemActionParameterValue.content = content;
+    }
+}
+
 - (NSString *)currentUpdateValue {
     if (!_currentUpdateValue) {
         if (self.updatePropertyName) {

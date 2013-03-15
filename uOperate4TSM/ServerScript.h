@@ -18,4 +18,6 @@
 @property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic, copy) NSArray *serverScriptCommands;
 
+@property (nonatomic, readonly) NSString *scriptCommandsAsText;
+
 @end

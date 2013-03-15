@@ -38,6 +38,7 @@
 - (void)valueChanged;
 
 - (void)setInfoContent;
+- (void)endDialog;
 - (void)cancel:(id)sender;
 - (void)done:(id)sender;
 

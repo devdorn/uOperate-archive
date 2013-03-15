@@ -60,7 +60,7 @@
 @property (nonatomic) BOOL withSpacesQuoted;
 
 @property (nonatomic, readonly) BOOL hasContent;
-@property (nonatomic, readonly) id content;
+@property (nonatomic) id content;
 
 - (NSString *)executionCommand;
 

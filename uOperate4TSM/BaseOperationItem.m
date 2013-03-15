@@ -57,6 +57,10 @@
     return nil;
 }
 
+- (NSArray *)customExecutionCommandsForAction:(OperationItemAction *)operationItemAction {
+    return nil;
+}
+
 - (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
     return nil;
 }

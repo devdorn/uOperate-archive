@@ -7,12 +7,10 @@
 //
 
 #import "ServerScriptCommandViewController.h"
+#import "operationItemActionParameterValue.h"
 #import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterComplexValue.h"
 #import "UIView+Size.h"
-
-@interface ServerScriptCommandViewController ()
-
-@end
 
 @implementation ServerScriptCommandViewController
 
@@ -24,13 +22,16 @@
     return self;
 }
 
+#pragma mark - Overrides
+- (void)done:(id)sender {
+    self.operationItemActionParameter.content = self.textView.text;
+    [self valueChanged];
+    [self endDialog];
+}
+
 #pragma mark - UITextViewDelegate Functions
 - (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text {
 
-//    if ([text isEqualToString:@"\n"]) {
-//        return YES;
-//    }
-    
     if (!self.operationItemActionParameter.validationExpressions.count) {
         return YES;
     }
@@ -69,8 +70,6 @@
 }
 
 
-#pragma - 
-
 #pragma mark -
 - (void)loadView {
     [super loadView];
@@ -98,9 +97,6 @@
     self.textView.text = self.operationItemActionParameter.content;
 
     [self.contentView addSubview:self.textView];
-//    self.contentView.contentSize = CGSizeMake(self.contentView.frame.size.width,
-//                                              self.textView.frame.origin.y +
-//                                              self.textView.frame.size.height);
 }
 
 - (void)dealloc {
