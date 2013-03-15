@@ -11,11 +11,11 @@
 
 @interface ServerScript : BaseOperationItem
 
-@property (nonatomic, copy) NSString *command;
-@property (nonatomic, strong) NSDate *lastUpdate;
-@property (nonatomic, copy) NSString *lastUpdateBy;
-@property (nonatomic) NSInteger lineNumber;
 @property (nonatomic, copy) NSString *scriptName;
 @property (nonatomic, copy) NSString *scriptDescription;
+@property (nonatomic, copy) NSString *profile;
+@property (nonatomic, strong) NSDate *lastUpdate;
+@property (nonatomic, copy) NSString *lastUpdateBy;
+@property (nonatomic, copy) NSArray *serverScriptCommands;
 
 @end

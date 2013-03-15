@@ -7,9 +7,6 @@
 //
 
 #import "OperationItemDetailViewController.h"
-#import "LabelValueView.h"
-
-#define AdditionalPopUpHeight 45.0f
 
 @implementation OperationItemDetailViewController
 
@@ -21,7 +18,7 @@
             UIBarButtonItem *doneItem = [[UIBarButtonItem alloc]initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done:)];
             [[self navigationItem] setLeftBarButtonItem:doneItem animated:YES];
         }
-        _detailObject = detailObject;
+        self.detailObject = detailObject;
         _frame = frame;
     }
     return self;
@@ -29,23 +26,23 @@
 
 -(void)loadView {
     [super loadView];
-    LabelValueView *labelView = [[LabelValueView alloc]
-                                 initWithLabelAndValueCollection:[_detailObject labelValueListFromObject] 
+    self.labelView = [[LabelValueView alloc]
+                                 initWithLabelAndValueCollection:[self.detailObject labelValueListFromObject] 
                                  andFrame:CGRectMake(_frame.origin.x, _frame.origin.y, _frame.size.width, _frame.size.height)];
 
-    _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, _frame.size.width, _frame.size.height)];
-    _scrollView.contentSize =  labelView.contentSize;
-    _scrollView.backgroundColor = labelView.backgroundColor;
-    _scrollView.contentInset = UIEdgeInsetsMake(0, 0, DEFAULT_MARGIN_BOTTOM, 0);
-    [_scrollView addSubview:labelView];
+    self.scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, _frame.size.width, _frame.size.height)];
+    self.scrollView.contentSize =  self.labelView.contentSize;
+    self.scrollView.backgroundColor = self.labelView.backgroundColor;
+    self.scrollView.contentInset = UIEdgeInsetsMake(0, 0, DEFAULT_MARGIN_BOTTOM, 0);
+    [self.scrollView addSubview:self.labelView];
     
-    [self setView:_scrollView]; 
+    [self setView:self.scrollView];
     
     // adjust the size, if content is smaller
     CGRect frame = _frame;
     if (Common.isIPad) {
-        if ((_scrollView.contentSize.height + AdditionalPopUpHeight) < _frame.size.height) {
-            frame = CGRectMake(_frame.origin.x, _frame.origin.y, _frame.size.width, _scrollView.contentSize.height + AdditionalPopUpHeight);
+        if ((self.scrollView.contentSize.height + AdditionalPopUpHeight) < _frame.size.height) {
+            frame = CGRectMake(_frame.origin.x, _frame.origin.y, _frame.size.width, self.scrollView.contentSize.height + AdditionalPopUpHeight);
         }
     }
     

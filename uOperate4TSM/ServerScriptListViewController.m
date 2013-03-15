@@ -8,6 +8,7 @@
 
 #import "ServerScriptListViewController.h"
 #import "ServerScript.h"
+#import "ServerScriptItemDetailListViewController.h"
 
 @implementation ServerScriptListViewController
 
@@ -19,6 +20,25 @@
         [self initSortView];
     }
     return self;
+}
+
+
+#pragma mark - OperationItemCellDelegate
+
+
+- (void)showItemInfo:(id)sender forCellAtIndexPath:(NSIndexPath *)indexPath {
+    // get the item for the index path
+    BaseOperationItem *detail = [self operationItemForRowAtIndexPath:indexPath];
+    
+    CGSize frameSize = ((Common.isIPad) ? CGSizeMake(500, 500)
+                        : CGSizeMake([self view].frame.size.width, [self view].frame.size.height));
+    
+    // Create a new DetailViewController and set its item
+    ServerScriptItemDetailListViewController *detailController = [[ServerScriptItemDetailListViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
+
+    [detailController setTitle:[detail title]];
+    self.shouldClosePopoverOnInterfaceRotation = YES;
+    [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
 #pragma mark - TableView

@@ -34,7 +34,6 @@
     UILabel *_lastRefreshLabel;
     UIActionSheet *_actionSheet;
     BOOL _userRefresh;
-    BOOL _shouldClosePopoverOnInterfaceRotation;
     BOOL _isInit;
     NSMutableArray *_unfilteredData;
 }
@@ -555,7 +554,7 @@
     OperationItemDetailViewController *detailController = [[OperationItemDetailViewController alloc] initWithDetailObject:detail andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
     [detailController setTitle:[detail title]];
-     _shouldClosePopoverOnInterfaceRotation = YES;
+     self.shouldClosePopoverOnInterfaceRotation = YES;
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
@@ -566,7 +565,7 @@
     // Create a new DetailViewController and set its item
     ServerActivitiesQuickInfoViewController *detailController = [[ServerActivitiesQuickInfoViewController alloc] initWithServer:self.currentServer andFrame:CGRectMake(0, 0, frameSize.width, frameSize.height)];
     
-    _shouldClosePopoverOnInterfaceRotation = NO;
+    self.shouldClosePopoverOnInterfaceRotation = NO;
     [self presentPopoverControllerWithViewController:detailController sender:sender];
 }
 
@@ -662,8 +661,8 @@
             [alert show];
         };
         
-        _shouldClosePopoverOnInterfaceRotation = YES;
-         [self presentPopoverControllerWithViewController:actionsController sender:sender];
+        self.shouldClosePopoverOnInterfaceRotation = YES;
+        [self presentPopoverControllerWithViewController:actionsController sender:sender];
     } else {
         // load capabilities from server
         [SVProgressHUD show];
@@ -1257,7 +1256,7 @@
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     // we don't want to show (and of course have to manually reposition!) the popover
-    if (_shouldClosePopoverOnInterfaceRotation) {
+    if (self.shouldClosePopoverOnInterfaceRotation) {
         [self hidePopover];
     }
     if (self.sortView) {
