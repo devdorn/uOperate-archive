@@ -26,6 +26,14 @@ namespace uOperate.TSMServer.Api.Controllers {
             where T : BaseOperationItem {
 
             RepositoryResult<T> reproResult;
+            var inputData = GetTypedBaseoperationItems<T>(operationItems);
+            using (var repo = new Repository(serverId)) {
+                reproResult = repo.GetUpdatedItems<T>(inputData);
+            }
+            return reproResult;
+        }
+
+        protected List<T> GetTypedBaseoperationItems<T>(IEnumerable<BaseOperationItem> operationItems) {
             var inputData = new List<T>();
             foreach (var item in operationItems) {
                 var newItem = Activator.CreateInstance(typeof(T));
@@ -35,10 +43,7 @@ namespace uOperate.TSMServer.Api.Controllers {
                 inputData.Add((T)newItem);
             }
 
-            using (var repo = new Repository(serverId)) {
-                reproResult = repo.GetUpdatedItems<T>(inputData);
-            }
-            return reproResult;
+            return inputData;
         }
     }
 }

@@ -26,10 +26,10 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         [HttpPost]
         public HttpResponseMessage GetUpdateForItems(string serverId, [FromBody]BaseOperationItems operationItems) {
-            var reproResult = GetList<Drive>(serverId, operationItems.List, OperationItemType.Drive);
+            var repoResult = GetList<Drive>(serverId, operationItems.List, OperationItemType.Drive);
             var result = new ApiResult {
                 Data = new {
-                    Drives = reproResult.Data
+                    Drives = repoResult.Data
                 }
             };
             return Request.CreateResponse(HttpStatusCode.OK, result);

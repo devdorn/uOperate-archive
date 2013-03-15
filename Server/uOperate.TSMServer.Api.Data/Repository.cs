@@ -239,26 +239,38 @@ namespace uOperate.TSMServer.Api.Data {
 
         #region ServerScripts
 
-        public RepositoryResult<ServerScript> GetServerScripts(DataFilter filter) {
-            
+        public RepositoryResult<ServerScript> GetServerScripts(DataFilter filter = null, List<ServerScript> items = null) {
             // get the rough data from tsmserver (without filter, if whereClause is null);
-            var roughData = QueryHelper.QueryAllItems<ServerScript>(tsmController, currentServer.Version);
+            List<ServerScript> roughData = null;
+            RepositoryResult<ServerScript> result = null;
 
-            // do the filtering
-            List<ServerScript> filtered = null;
-
-            if (filter != null) {
-                filtered = DataFilter.FilterData(roughData, filter).ToList();
+            // get updates for items
+            if (items != null) {
+                roughData = QueryHelper.QueryItems<ServerScript>(tsmController, items, currentServer.Version);
+                // prepare the result
+                result = new RepositoryResult<ServerScript> {
+                    Data = roughData
+                };
             } else {
-                filtered = roughData;
+                // normal select
+                roughData = QueryHelper.QueryAllItems<ServerScript>(tsmController, currentServer.Version);
+
+                // do the filtering
+                List<ServerScript> filtered = null;
+
+                if (filter != null) {
+                    filtered = DataFilter.FilterData(roughData, filter).ToList();
+                } else {
+                    filtered = roughData;
+                }
+
+                // prepare the result
+                result = new RepositoryResult<ServerScript> {
+                    Data = DataFilter.PageData(filtered, filter),
+                    MaxFilteredRecordCount = filtered.Count(),
+                    MaxRecordCount = roughData.Count()
+                };
             }
-                        
-            // prepare the result
-            var result = new RepositoryResult<ServerScript> {
-                Data = DataFilter.PageData(filtered, filter),
-                MaxFilteredRecordCount = filtered.Count(),
-                MaxRecordCount = roughData.Count()
-            };
 
             // better after(!) filtering an paging
             var roughCommands = QueryHelper.QueryAllItems<ServerScriptCommand>(tsmController, currentServer.Version);
@@ -331,10 +343,6 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         #endregion
-
-        public IEnumerable<BaseOperationItem> GetUpdatesForOperationItems(string serverId, BaseOperationItems operationItems, OperationItemType operationItemType) {
-            return DemoData.GetUpdatesForOperationItems(serverId, operationItems, operationItemType);
-        }
 
         private string WhereClauseForSQL<T>(DataFilter filter) {
             string result = null;
