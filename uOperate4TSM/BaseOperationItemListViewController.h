@@ -91,7 +91,8 @@
 - (void)enableAllButtons:(BOOL)enable;
 
 - (void)postCommandForPropertyDialogWithBlock:(void (^)(id data, NSError * error))block;
-- (void)postCommandWithBlock:(void (^)(id data, NSError * error))block;
+- (void)postCommandWithMessage:(NSString *)message andBlock:(void (^)(id data, NSError * error))block;
+- (void)postCommands:(NSArray *)commands withBlock:(void (^)(id data, NSError * error))block;
 
 - (void)setToolbarMessage:(NSString *)message;
 - (NSArray *)operationItemActionsForSelectedOperationItems;

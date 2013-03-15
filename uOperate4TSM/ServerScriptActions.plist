@@ -189,6 +189,8 @@
                         <string>StringParameter</string>
                         <key>NamelesParameter</key>
                         <true />
+                        <key>WithSpacesQuoted</key>
+                        <false />
                         <key>ValidationExpression</key>
                         <string><![CDATA[^.+(,.+)?$]]></string>
                     </dict>

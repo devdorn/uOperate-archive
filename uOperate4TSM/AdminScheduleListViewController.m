@@ -53,55 +53,13 @@
 }
 
 #pragma mark - Overrides
-
-// this is only to add a default paramter for every action (normaly we do this in the operationItem
-// additionalParameterValuesForAction: Method. But this works only, if we had selected OperationItems
-// in this case we have the define action, without selected Operation Items.
-// TODO: find a better way for Default Parameter!
-- (void)postCommandWithBlock:(void (^)(id data, NSError * error))block {
-    if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {
-        [SVProgressHUD show];
-        
-        __block NSMutableArray *results = [[NSMutableArray alloc] init];
-        __block NSError *executionError;
-        __block NSInteger commandExecutions = self.currentOperationItemAction.executionCommands.count;
-        __block NSInteger commandExecutionsCounter = 0;
-        
-        void (^executeCommand) (id data, NSError *error) = ^(id data, NSError *error) {
-            if (data) {
-                commandExecutionsCounter++;
-                [results addObject:data];
-                if (commandExecutionsCounter == commandExecutions) {
-                    block(results, error);
-                    
-                    if (self.currentOperationItemAction.isCreateAction
-                        || self.currentOperationItemAction.isDeleteAction) {
-                        // Reload all data! We have a new Item or some are gone...
-                        [self refreshData];
-                    } else {
-                        // reload only selected items!
-                        [self refreshSelectedData];
-                    }
-
-                    [SVProgressHUD dismiss];
-                }
-            } else {
-                if (error && !executionError) {
-                    executionError = error;
-                    block(nil, executionError);
-                    [SVProgressHUD dismiss];
-                }
-            }
-        };
-        
-        for (NSString *commandString in self.currentOperationItemAction.executionCommands) {
-            ActionCommand *command = [[ActionCommand alloc] init];
-            command.serverId = self.currentServer.serverId;
-            command.commandString = [commandString stringByAppendingString:@" Type=Administrative"];
-            
-            [[OperationsStore sharedStore] executeCommand:command forServer:self.currentServer withRequestIdentifier:self andBlock:executeCommand];
-        }
+- (void)postCommands:(NSArray *)commands withBlock:(void (^)(id, NSError *))block {
+    NSMutableArray *newCommands = [[NSMutableArray alloc] init];
+    for (NSString *commandString in commands) {
+        [newCommands addObject:[commandString stringByAppendingString:@" Type=Administrative"]];
     }
+    
+    [super postCommands:newCommands withBlock:block];
 }
 
 #pragma mark - TableView

@@ -380,6 +380,10 @@
     if ([actionParamDict objectForKey:@"NamelesParameter"]) {
         parameter.namelesParameter = [[actionParamDict objectForKey:@"NamelesParameter"] boolValue];
     }
+
+    if ([actionParamDict objectForKey:@"WithSpacesQuoted"]) {
+        parameter.withSpacesQuoted = [[actionParamDict objectForKey:@"WithSpacesQuoted"] boolValue];
+    }
     
     return parameter;
 }

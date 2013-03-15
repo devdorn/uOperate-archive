@@ -709,19 +709,19 @@
     UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.ActionExecute.title"]
                                                                         message:message
     onOk:^{
-        [self postCommandWithBlock:block];
+        [self postCommands:self.currentOperationItemAction.executionCommands withBlock:block];
     } onCancel:^{}];
     
     [alert show];
 }
 
-- (void)postCommandWithBlock:(void (^)(id data, NSError * error))block {
-    if (self.currentOperationItemAction && self.currentOperationItemAction.executionCommand.length) {
+- (void)postCommands:(NSArray *)commands withBlock:(void (^)(id data, NSError * error))block {
+    if (commands.count) {
         [SVProgressHUD show];
 
         __block NSMutableArray *results = [[NSMutableArray alloc] init];
         __block NSError *executionError;
-        __block NSInteger commandExecutions = self.currentOperationItemAction.executionCommands.count;
+        __block NSInteger commandExecutions = commands.count;
         __block NSInteger commandExecutionsCounter = 0;
         
         void (^executeCommand) (id data, NSError *error) = ^(id data, NSError *error) {
@@ -751,7 +751,7 @@
             }
         };
         
-        for (NSString *commandString in self.currentOperationItemAction.executionCommands) {
+        for (NSString *commandString in commands) {
             ActionCommand *command = [[ActionCommand alloc] init];
             command.serverId = self.currentServer.serverId;
             command.commandString = commandString;

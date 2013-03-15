@@ -40,6 +40,7 @@
         
         // only used for validation purpose (and maybe "display" invalid parameterValues)
         _validParameterValue = YES;
+        _withSpacesQuoted = YES;
     }
     return self;
 }
@@ -74,6 +75,7 @@
         [copy setUpdatePropertyName:self.updatePropertyName];
         [copy setMaxDynamicListValueSelection:self.maxDynamicListValueSelection];
         [copy setNamelesParameter:self.namelesParameter];
+        [copy setWithSpacesQuoted:self.withSpacesQuoted];
         
         // we can't make a deep copy because we have an infinite loop
         // pointer must be set from the parent (OperationItemActionParameterGroup in this case)
@@ -111,6 +113,7 @@
     [encoder encodeObject:self.updatePropertyName forKey:@"updatePropertyName"];
     [encoder encodeInt:self.maxDynamicListValueSelection forKey:@"maxDynamicListValueSelection"];
     [encoder encodeBool:self.namelesParameter forKey:@"namelesParameter"];
+    [encoder encodeBool:self.withSpacesQuoted forKey:@"withSpacesQuoted"];
 }
 
 - (id)initWithCoder:(NSCoder *)decoder {
@@ -135,6 +138,7 @@
         self.updatePropertyName = [decoder decodeObjectForKey:@"updatePropertyName"];
         self.maxDynamicListValueSelection = [decoder decodeIntForKey:@"maxDynamicListValueSelection"];
         self.namelesParameter = [decoder decodeBoolForKey:@"namelesParameter"];
+        self.withSpacesQuoted = [decoder decodeBoolForKey:@"withSpacesQuoted"];
     }
     return self;
 }
@@ -518,7 +522,8 @@
                     if (foundIdx != NSNotFound) {
                         OperationItemActionParameterValue *valueWithContent = [parameter.parameterValue.operationItemActionParameterValues objectAtIndex:foundIdx];
                         // we should have a string!
-                        content = [Common stringWithSpacesQuoted:valueWithContent.content];
+                        content = (parameter.withSpacesQuoted)
+                            ? [Common stringWithSpacesQuoted:valueWithContent.content] : valueWithContent.content;
                     }    
                 } else { // custom cells are responsable for there content. they are not pre-defined
                     content = parameter.content;
@@ -605,10 +610,12 @@
         
         if ([parameterValues count] > 0) {
             NSString *values = [parameterValues componentsJoinedByString:@","];
+            NSString *value = (parameter.withSpacesQuoted)
+                                ? [Common stringWithSpacesQuoted:values] : values;
             if (parameter.isNamelesParameter) {
-                result = [Common stringWithSpacesQuoted:values];
+                result = value;
             } else {
-                result = [NSString stringWithFormat:@"%@=%@", self.name, [Common stringWithSpacesQuoted:values]];
+                result = [NSString stringWithFormat:@"%@=%@", self.name, value];
             }
         } else {
             // we have a "delete update"
