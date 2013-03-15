@@ -16,6 +16,12 @@ namespace DsmTest {
          using ( DsmadmProcessController pc = new DsmadmProcessController( "admin", "admin2012",
             "bck-01.intern.urwtec.de" ) ) {
 
+            //List<string> r = pc.Execute( "query system", true );
+            //foreach ( string s in r ) {
+            //   Console.WriteLine( s.ToString() );
+            //}
+            //Console.ReadKey();
+
             while ( true ) {
                #region Command
                Console.WriteLine( "\nQuery Status" );
@@ -35,9 +41,9 @@ namespace DsmTest {
                   Console.WriteLine( "{0} minute(s) remaining ...", i );
                   Thread.Sleep( 60000 );
                }
-               Console.WriteLine( "Press any key to continue ... ESC to quit ..." );
+               Console.WriteLine( "Press any key to continue ... ENTER to quit ..." );
                ConsoleKeyInfo cki = Console.ReadKey();
-               if ( cki.Key == ConsoleKey.Escape ) {
+               if ( cki.Key == ConsoleKey.Enter ) {
                   break;
                }
             }
