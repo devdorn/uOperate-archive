@@ -562,7 +562,9 @@
             // handle update mode for single not pre-defined values
             // Check if equal
             if (parameter.isUpdateMode && ![Common string:parameter.type isEqualToString:kDynamicListParameter]) {
-                if ([Common string:content isEqualToString:parameter.currentUpdateValue]) {
+                // > no: [Common string:content isEqualToString:parameter.currentUpdateValue]
+                // we have to use casesensitive string compare!
+                if ([content isEqualToString:parameter.currentUpdateValue]) {
                     content = nil;
                 }
             }
