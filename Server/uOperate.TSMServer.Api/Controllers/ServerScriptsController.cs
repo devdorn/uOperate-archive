@@ -30,10 +30,15 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         [HttpPost]
         public HttpResponseMessage GetUpdateForItems(string serverId, [FromBody]BaseOperationItems operationItems) {
-            var reproResult = GetList<TsmDatabase>(serverId, operationItems.List, OperationItemType.ServerScript);
+            RepositoryResult<ServerScript> repoResult = null;
+            var inputData = GetTypedBaseoperationItems<ServerScript>(operationItems.List);
+
+            using (var repo = new Repository(serverId)) {
+                repoResult = repo.GetServerScripts(null, inputData);
+            }
             var result = new ApiResult {
                 Data = new {
-                    ServerScripts = reproResult.Data
+                    ServerScripts = repoResult.Data
                 }
             };
             return Request.CreateResponse(HttpStatusCode.OK, result);

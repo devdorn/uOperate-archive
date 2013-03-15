@@ -24,10 +24,10 @@ namespace uOperate.TSMServer.Api.Controllers {
 
         [HttpPost]
         public HttpResponseMessage GetUpdateForItems(string serverId, [FromBody]BaseOperationItems operationItems) {
-            var reproResult = GetList<Library>(serverId, operationItems.List, OperationItemType.Library);
+            var repoResult = GetList<Library>(serverId, operationItems.List, OperationItemType.Library);
             var result = new ApiResult {
                 Data = new {
-                    Libraries = reproResult.Data
+                    Libraries = repoResult.Data
                 }
             };
             return Request.CreateResponse(HttpStatusCode.OK, result);
