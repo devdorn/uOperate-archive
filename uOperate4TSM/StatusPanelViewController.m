@@ -8,29 +8,77 @@
 
 #import "StatusPanelViewController.h"
 #import "TsmServer.h"
+#import "SVProgressHUD.h"
+#import "OperationsStore.h"
+#import "UIView+Size.h"
+
 
 @implementation StatusPanelViewController
 
 - (id)initWithServer:(TsmServer *)server {
-    self = [super initWithServer:server andStyle:UITableViewStylePlain];
+    self = [super initWithServer:server];
     if (self) {
-        [[self view] setBackgroundColor:[UIColor greenColor]];
+        [self refreshData];
     }
     return self;
 }
 
-//- (void)viewWillAppear:(BOOL)animated {
-//    [super viewWillAppear:animated];
-//    // shorter Headline for iPhone
-//    NSString *mainTitle = (Common.isIPad) ? @"Status Panel" : @"SP";
-//    NSString *headline = [NSString stringWithFormat:@"%@ (%@)", [[self currentServer] serverName], mainTitle];
-//
-//    // in case we live in a tabbar Controller ;)
-//    if (self.tabBarController) {
-//        self.tabBarController.title = headline;
-//    } else {
-//        [self setTitle:headline];
-//    }
-//}
+- (void)viewDidLoad {
+    [super viewDidLoad];
+}
+
+- (void)refreshData {
+    if (self.isLoading) return;
+    if (self.currentServer.status == TsmServerStatusError) return;
+    
+    [SVProgressHUD show];
+    self.loading = YES;
+    
+    ActionCommand *command = [[ActionCommand alloc] init];
+    command.serverId = self.currentServer.serverId;
+    command.commandString = @"query system";
+    
+    [[OperationsStore sharedStore] executeCommand:command
+                                         forServer:self.currentServer
+                             withRequestIdentifier:self
+                                          andBlock:^(id data, NSError *error) {
+         if (!error) {
+             self.loading = NO;
+             [SVProgressHUD dismiss];
+             ActionCommand *resultCommand = data;
+             self.systemMessageTextView.text = resultCommand.resultString;
+         } else {
+             self.loading = NO;
+             [SVProgressHUD dismiss];
+             self.systemMessageTextView.text = [error localizedDescription];
+             UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+             [alert show];
+         }
+     }];
+}
+
+- (void)loadView {
+    [super loadView];
+    
+    UIFont *nonPropFont = [UIFont fontWithName:@"Courier" size:14];
+    CGRect textViewFrame = self.view.frame;
+                                    /*CGRectMake(DEFAULT_MARGIN_LEFT,
+                                      DEFAULT_MARGIN_TOP,
+                                      self.view.width - (DEFAULT_MARGIN_LEFT + DEFAULT_MARGIN_RIGHT),
+                                      self.view.height - (DEFAULT_MARGIN_TOP + DEFAULT_MARGIN_BOTTOM));*/
+
+    self.systemMessageTextView = [[UITextView alloc] initWithFrame:textViewFrame];
+    self.systemMessageTextView.font = nonPropFont;
+    self.systemMessageTextView.editable = NO;
+    
+//    self.systemMessageTextView.width -= (DEFAULT_MARGIN_LEFT + DEFAULT_MARGIN_RIGHT);
+//    self.systemMessageTextView.height -= (DEFAULT_MARGIN_TOP + DEFAULT_MARGIN_BOTTOM);
+//    self.systemMessageTextView.left -= DEFAULT_MARGIN_LEFT;
+//    self.systemMessageTextView.right -=DEFAULT_MARGIN_RIGHT;
+    
+    
+    [self.view addSubview:self.systemMessageTextView];
+}
+
 
 @end

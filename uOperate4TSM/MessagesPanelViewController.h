@@ -7,11 +7,11 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "BasePanelViewController.h"
+#import "BasePanelTableViewController.h"
 
 @class TsmServer;
 
-@interface MessagesPanelViewController : BasePanelViewController
+@interface MessagesPanelViewController : BasePanelTableViewController
 
 - (id)initWithServer:(TsmServer *)server;
 

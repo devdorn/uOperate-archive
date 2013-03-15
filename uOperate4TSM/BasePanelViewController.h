@@ -2,21 +2,20 @@
 //  BasePanelViewController.h
 //  uOperate4TSM
 //
-//  Created by Bernhard Dorn on 14.06.12.
-//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//  Created by Bernhard Dorn on 15.03.13.
+//  Copyright (c) 2013 UrwTec GmbH. All rights reserved.
 //
 
-#import <UIKit/UIKit.h>
-#import "BaseUITableViewController.h"
+#import "BaseViewController.h"
 #import "TsmServer.h"
 
-@interface BasePanelViewController : BaseUITableViewController<UISplitViewControllerDelegate, UIPopoverControllerDelegate>
+@interface BasePanelViewController : BaseViewController<UISplitViewControllerDelegate, UIPopoverControllerDelegate>
 
 @property (nonatomic, strong) TsmServer *currentServer;
 @property (nonatomic, strong) UIBarButtonItem *actionLogButton;
 @property (nonatomic, strong) UIPopoverController *infoPopover;
+@property (nonatomic, getter = isLoading) BOOL loading;
 
-- (id)initWithServer:(TsmServer *)server andStyle:(UITableViewStyle)style;
+- (id)initWithServer:(TsmServer *)server;
 
 @end
-

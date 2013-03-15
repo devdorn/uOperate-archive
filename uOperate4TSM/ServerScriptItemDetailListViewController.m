@@ -9,7 +9,6 @@
 #import "ServerScriptItemDetailListViewController.h"
 #import "ServerScript.h"
 #import "ServerScriptCommand.h"
-#import "UIView+Positioning.h"
 #import "UIView+Size.h"
 
 @interface ServerScriptItemDetailListViewController() {
@@ -29,7 +28,7 @@
 }
 
 
--(void)loadView {
+- (void)loadView {
     [super loadView];
     
     NSMutableArray *lines = [[NSMutableArray alloc]init];

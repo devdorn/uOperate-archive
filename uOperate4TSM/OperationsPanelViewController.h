@@ -7,11 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "BasePanelViewController.h"
+#import "BasePanelTableViewController.h"
 
 @class OperationsMenu;
 
-@interface OperationsPanelViewController : BasePanelViewController
+@interface OperationsPanelViewController : BasePanelTableViewController
 
 @property (nonatomic, strong) OperationsMenu *operationsMenu;
 

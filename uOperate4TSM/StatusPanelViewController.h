@@ -13,6 +13,8 @@
 
 @interface StatusPanelViewController : BasePanelViewController
 
+@property (nonatomic, strong) UITextView *systemMessageTextView;
+
 - (id)initWithServer:(TsmServer *)server;
 
 @end

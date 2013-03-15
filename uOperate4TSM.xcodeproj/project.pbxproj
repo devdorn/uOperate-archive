@@ -131,6 +131,8 @@
 		01421B8B16F22CDB007ED810 /* ServerScriptCommand.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B8916F22CD7007ED810 /* ServerScriptCommand.m */; };
 		01421B8E16F2375A007ED810 /* ServerScriptItemDetailListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B8D16F23757007ED810 /* ServerScriptItemDetailListViewController.m */; };
 		01421B8F16F2375A007ED810 /* ServerScriptItemDetailListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B8D16F23757007ED810 /* ServerScriptItemDetailListViewController.m */; };
+		01421B9216F32698007ED810 /* BasePanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B9116F32696007ED810 /* BasePanelViewController.m */; };
+		01421B9316F32698007ED810 /* BasePanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B9116F32696007ED810 /* BasePanelViewController.m */; };
 		014387D016D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */; };
 		014387D116D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */; };
 		014387D416D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387D316D680DF00AFFBC5 /* StoragePoolVolumeListViewController.m */; };
@@ -248,7 +250,7 @@
 		01A6E5AA15889678002FB79B /* OperationItemActionParametersViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */; };
 		01A6E5B41588F0D5002FB79B /* OperationItemCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5B21588F0D5002FB79B /* OperationItemCell.m */; };
 		01A6E5B51588F0D5002FB79B /* OperationItemCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 01A6E5B31588F0D5002FB79B /* OperationItemCell.xib */; };
-		01A6E5C7158A0D7C002FB79B /* BasePanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5C6158A0D7C002FB79B /* BasePanelViewController.m */; };
+		01A6E5C7158A0D7C002FB79B /* BasePanelTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5C6158A0D7C002FB79B /* BasePanelTableViewController.m */; };
 		01AB94D115C2C475001F7285 /* BaseVolRangeAndVolListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01AB94D015C2C473001F7285 /* BaseVolRangeAndVolListViewController.m */; };
 		01AB94DC15C3FC71001F7285 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01AB94DB15C3FC71001F7285 /* SenTestingKit.framework */; };
 		01AB94DD15C3FC71001F7285 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 01BBAAA3156646BD007C0154 /* UIKit.framework */; };
@@ -396,7 +398,7 @@
 		01B46A8C167A43DD00BA09C9 /* PanelsMenuListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 010C1DFF1587A5DC00531DE2 /* PanelsMenuListViewController.m */; };
 		01B46A8D167A43DD00BA09C9 /* OperationItemActionParametersViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5A915889678002FB79B /* OperationItemActionParametersViewController.m */; };
 		01B46A8E167A43DD00BA09C9 /* OperationItemCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5B21588F0D5002FB79B /* OperationItemCell.m */; };
-		01B46A8F167A43DD00BA09C9 /* BasePanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5C6158A0D7C002FB79B /* BasePanelViewController.m */; };
+		01B46A8F167A43DD00BA09C9 /* BasePanelTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A6E5C6158A0D7C002FB79B /* BasePanelTableViewController.m */; };
 		01B46A90167A43DD00BA09C9 /* Library.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FB158E188C00837375 /* Library.m */; };
 		01B46A91167A43DD00BA09C9 /* LibraryListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B056FF158E1FD400837375 /* LibraryListViewController.m */; };
 		01B46A92167A43DD00BA09C9 /* BaseOperationItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 01B05706158E2C1600837375 /* BaseOperationItem.m */; };
@@ -1055,6 +1057,8 @@
 		01421B8916F22CD7007ED810 /* ServerScriptCommand.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerScriptCommand.m; sourceTree = "<group>"; };
 		01421B8C16F23755007ED810 /* ServerScriptItemDetailListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerScriptItemDetailListViewController.h; sourceTree = "<group>"; };
 		01421B8D16F23757007ED810 /* ServerScriptItemDetailListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerScriptItemDetailListViewController.m; sourceTree = "<group>"; };
+		01421B9016F32696007ED810 /* BasePanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasePanelViewController.h; sourceTree = "<group>"; };
+		01421B9116F32696007ED810 /* BasePanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BasePanelViewController.m; sourceTree = "<group>"; };
 		014387CE16D679A400AFFBC5 /* StoragePoolsMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolsMenuViewController.h; sourceTree = "<group>"; };
 		014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolsMenuViewController.m; sourceTree = "<group>"; };
 		014387D216D680DE00AFFBC5 /* StoragePoolVolumeListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolVolumeListViewController.h; sourceTree = "<group>"; };
@@ -1191,8 +1195,8 @@
 		01A6E5B11588F0D5002FB79B /* OperationItemCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemCell.h; sourceTree = "<group>"; };
 		01A6E5B21588F0D5002FB79B /* OperationItemCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemCell.m; sourceTree = "<group>"; };
 		01A6E5B31588F0D5002FB79B /* OperationItemCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = OperationItemCell.xib; sourceTree = "<group>"; };
-		01A6E5C5158A0D7B002FB79B /* BasePanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasePanelViewController.h; sourceTree = "<group>"; };
-		01A6E5C6158A0D7C002FB79B /* BasePanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BasePanelViewController.m; sourceTree = "<group>"; };
+		01A6E5C5158A0D7B002FB79B /* BasePanelTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasePanelTableViewController.h; sourceTree = "<group>"; };
+		01A6E5C6158A0D7C002FB79B /* BasePanelTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BasePanelTableViewController.m; sourceTree = "<group>"; };
 		01A86A5F165A2EDB003F8412 /* RequestResultStatus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RequestResultStatus.h; sourceTree = "<group>"; };
 		01AB94CD15C17EF9001F7285 /* Enumerations.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Enumerations.h; sourceTree = "<group>"; };
 		01AB94CF15C2C472001F7285 /* BaseVolRangeAndVolListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseVolRangeAndVolListViewController.h; sourceTree = "<group>"; };
@@ -1622,8 +1626,10 @@
 		01157E611575062300253664 /* Base Controller */ = {
 			isa = PBXGroup;
 			children = (
-				01A6E5C5158A0D7B002FB79B /* BasePanelViewController.h */,
-				01A6E5C6158A0D7C002FB79B /* BasePanelViewController.m */,
+				01A6E5C5158A0D7B002FB79B /* BasePanelTableViewController.h */,
+				01A6E5C6158A0D7C002FB79B /* BasePanelTableViewController.m */,
+				01421B9016F32696007ED810 /* BasePanelViewController.h */,
+				01421B9116F32696007ED810 /* BasePanelViewController.m */,
 				0136C88C156CE65F0085118A /* BaseUITableViewController.h */,
 				0136C88D156CE65F0085118A /* BaseUITableViewController.m */,
 				01ED0B1A156E35D40066214D /* BaseViewController.h */,
@@ -3322,7 +3328,7 @@
 				01B46A8C167A43DD00BA09C9 /* PanelsMenuListViewController.m in Sources */,
 				01B46A8D167A43DD00BA09C9 /* OperationItemActionParametersViewController.m in Sources */,
 				01B46A8E167A43DD00BA09C9 /* OperationItemCell.m in Sources */,
-				01B46A8F167A43DD00BA09C9 /* BasePanelViewController.m in Sources */,
+				01B46A8F167A43DD00BA09C9 /* BasePanelTableViewController.m in Sources */,
 				01B46A90167A43DD00BA09C9 /* Library.m in Sources */,
 				01B46A91167A43DD00BA09C9 /* LibraryListViewController.m in Sources */,
 				01B46A92167A43DD00BA09C9 /* BaseOperationItem.m in Sources */,
@@ -3460,6 +3466,7 @@
 				01421B8116F1E336007ED810 /* ServerOptionListViewController.m in Sources */,
 				01421B8B16F22CDB007ED810 /* ServerScriptCommand.m in Sources */,
 				01421B8F16F2375A007ED810 /* ServerScriptItemDetailListViewController.m in Sources */,
+				01421B9316F32698007ED810 /* BasePanelViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3498,7 +3505,7 @@
 				010C1E001587A5DC00531DE2 /* PanelsMenuListViewController.m in Sources */,
 				01A6E5AA15889678002FB79B /* OperationItemActionParametersViewController.m in Sources */,
 				01A6E5B41588F0D5002FB79B /* OperationItemCell.m in Sources */,
-				01A6E5C7158A0D7C002FB79B /* BasePanelViewController.m in Sources */,
+				01A6E5C7158A0D7C002FB79B /* BasePanelTableViewController.m in Sources */,
 				01B056FC158E188C00837375 /* Library.m in Sources */,
 				01B05700158E1FD400837375 /* LibraryListViewController.m in Sources */,
 				01B05707158E2C1600837375 /* BaseOperationItem.m in Sources */,
@@ -3622,6 +3629,7 @@
 				01421B8016F1E336007ED810 /* ServerOptionListViewController.m in Sources */,
 				01421B8A16F22CDB007ED810 /* ServerScriptCommand.m in Sources */,
 				01421B8E16F2375A007ED810 /* ServerScriptItemDetailListViewController.m in Sources */,
+				01421B9216F32698007ED810 /* BasePanelViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

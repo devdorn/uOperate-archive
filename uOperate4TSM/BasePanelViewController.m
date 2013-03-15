@@ -2,22 +2,24 @@
 //  BasePanelViewController.m
 //  uOperate4TSM
 //
-//  Created by Bernhard Dorn on 14.06.12.
-//  Copyright (c) 2012 UrwTec GmbH. All rights reserved.
+//  Created by Bernhard Dorn on 15.03.13.
+//  Copyright (c) 2013 UrwTec GmbH. All rights reserved.
 //
 
 #import "BasePanelViewController.h"
 #import "ServerActivitiesQuickInfoViewController.h"
 #import "PopoverBackgroundView.h"
 
-@implementation BasePanelViewController
-@synthesize currentServer = _currentServer;
+@interface BasePanelViewController ()
 
-- (id)initWithServer:(TsmServer *)server andStyle:(UITableViewStyle)style {
-    self = [super initWithStyle:style];
+@end
+
+@implementation BasePanelViewController
+
+- (id)initWithServer:(TsmServer *)server {
+    self = [super init];
     if (self) {
         [self setCurrentServer:server];
-        
         self.actionLogButton = [[UIBarButtonItem alloc]
                                 initWithImage:[[UTThemeManager sharedTheme]processLogBarButtonImageForState:UIControlStateNormal]
                                 style:UIBarButtonItemStylePlain
@@ -25,16 +27,13 @@
                                 action:@selector(showServerActivitiesInfo:event:)];
         self.actionLogButton.accessibilityLabel = @"Action log";
         [[self navigationItem] setRightBarButtonItem:self.actionLogButton];
-   }
+    }
     return self;
 }
 
-- (id)init {
-    return [self initWithServer:nil andStyle:UITableViewStylePlain];
-}
 
-- (id)initWithStyle:(UITableViewStyle)style {
-    return [self init];
+- (void)viewDidLoad{
+    [super viewDidLoad];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -155,4 +154,5 @@
     // Called when the view is shown again in the split view, invalidating the button and popover controller.
     [self.navigationItem setLeftBarButtonItem:nil animated:YES];
 }
+
 @end
