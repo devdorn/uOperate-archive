@@ -34,9 +34,12 @@
     NSMutableArray *lines = [[NSMutableArray alloc]init];
     if ([self.detailObject isKindOfClass:[ServerScript class]]) {
         for (ServerScriptCommand *cmd in ((ServerScript *)self.detailObject).serverScriptCommands) {
-            [lines addObject:[NSString stringWithFormat:@"%04d %@", cmd.lineNumber, cmd.command]];
+            // with 0000 number format for line
+//            [lines addObject:[NSString stringWithFormat:@"%04d %@", cmd.lineNumber, cmd.command]];
+             [lines addObject:cmd.command];
         }
     }
+    
     UIFont *nonPropFont = [UIFont fontWithName:@"Courier" size:14];
     
     CGFloat startPos = self.labelView.contentSize.height + DEFAULT_MARGIN_BOTTOM;

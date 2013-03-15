@@ -45,13 +45,16 @@
                         <key>Name</key>
                         <string>command_line</string>
                         <key>Type</key>
-                        <string>TextParameter</string>
+                        <string>CustomControlParameter</string>
+                        <key>CustomValuesControllerName</key>
+                        <string>ServerScriptCommandViewController</string>
                         <key>Required</key>
                         <true />
                         <key>NamelesParameter</key>
                         <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^.{1,1200}$]]></string>
+                        <!-- TODO -->
+                        <!--<key>ValidationExpression</key>
+                        <string><![CDATA[^.{1,1200}$]]></string>-->
                     </dict>
 				</array>
             </dict>
@@ -88,13 +91,16 @@
                         <key>Name</key>
                         <string>command_line</string>
                         <key>Type</key>
-                        <string>TextParameter</string>
+                        <string>CustomControlParameter</string>
+                        <key>CustomValuesControllerName</key>
+                        <string>ServerScriptCommandViewController</string>
                         <key>Required</key>
                         <true />
                         <key>NamelesParameter</key>
                         <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^.{1,1200}$]]></string>
+                        <!-- TODO -->
+                        <!--<key>ValidationExpression</key>
+                         <string><![CDATA[^.{1,1200}$]]></string>-->
                     </dict>
 				</array>
             </dict>

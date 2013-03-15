@@ -133,6 +133,8 @@
 		01421B8F16F2375A007ED810 /* ServerScriptItemDetailListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B8D16F23757007ED810 /* ServerScriptItemDetailListViewController.m */; };
 		01421B9216F32698007ED810 /* BasePanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B9116F32696007ED810 /* BasePanelViewController.m */; };
 		01421B9316F32698007ED810 /* BasePanelViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B9116F32696007ED810 /* BasePanelViewController.m */; };
+		01421B9616F34A25007ED810 /* ServerScriptCommandViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B9516F34A20007ED810 /* ServerScriptCommandViewController.m */; };
+		01421B9716F34A25007ED810 /* ServerScriptCommandViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01421B9516F34A20007ED810 /* ServerScriptCommandViewController.m */; };
 		014387D016D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */; };
 		014387D116D679A500AFFBC5 /* StoragePoolsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */; };
 		014387D416D680E000AFFBC5 /* StoragePoolVolumeListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 014387D316D680DF00AFFBC5 /* StoragePoolVolumeListViewController.m */; };
@@ -1059,6 +1061,8 @@
 		01421B8D16F23757007ED810 /* ServerScriptItemDetailListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerScriptItemDetailListViewController.m; sourceTree = "<group>"; };
 		01421B9016F32696007ED810 /* BasePanelViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasePanelViewController.h; sourceTree = "<group>"; };
 		01421B9116F32696007ED810 /* BasePanelViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BasePanelViewController.m; sourceTree = "<group>"; };
+		01421B9416F34A1D007ED810 /* ServerScriptCommandViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerScriptCommandViewController.h; sourceTree = "<group>"; };
+		01421B9516F34A20007ED810 /* ServerScriptCommandViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerScriptCommandViewController.m; sourceTree = "<group>"; };
 		014387CE16D679A400AFFBC5 /* StoragePoolsMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolsMenuViewController.h; sourceTree = "<group>"; };
 		014387CF16D679A500AFFBC5 /* StoragePoolsMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoragePoolsMenuViewController.m; sourceTree = "<group>"; };
 		014387D216D680DE00AFFBC5 /* StoragePoolVolumeListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoragePoolVolumeListViewController.h; sourceTree = "<group>"; };
@@ -2009,9 +2013,9 @@
 				0136C83D156A682D0085118A /* DriveListViewController.h */,
 				0136C83E156A682D0085118A /* DriveListViewController.m */,
 				01B056FE158E1FD400837375 /* LibraryListViewController.h */,
+				01E7127815BAC0B500CFF9F0 /* LibraryVolumeListViewController.m */,
 				01B056FF158E1FD400837375 /* LibraryListViewController.m */,
 				01E7127715BAC0B400CFF9F0 /* LibraryVolumeListViewController.h */,
-				01E7127815BAC0B500CFF9F0 /* LibraryVolumeListViewController.m */,
 				0136C892156CF0E80085118A /* BaseOperationItemListViewController.h */,
 				0136C893156CF0E80085118A /* BaseOperationItemListViewController.m */,
 				01A5896F169AE56E00356A5A /* DatamoverListViewController.h */,
@@ -2470,6 +2474,8 @@
 				01E40C0315A6E1B500ADD71B /* BaseOperationItemActionParameterValuesViewController.m */,
 				01AB94CF15C2C472001F7285 /* BaseVolRangeAndVolListViewController.h */,
 				01AB94D015C2C473001F7285 /* BaseVolRangeAndVolListViewController.m */,
+				01421B9416F34A1D007ED810 /* ServerScriptCommandViewController.h */,
+				01421B9516F34A20007ED810 /* ServerScriptCommandViewController.m */,
 			);
 			name = OperationItemActionParameterValueViewController;
 			sourceTree = "<group>";
@@ -3467,6 +3473,7 @@
 				01421B8B16F22CDB007ED810 /* ServerScriptCommand.m in Sources */,
 				01421B8F16F2375A007ED810 /* ServerScriptItemDetailListViewController.m in Sources */,
 				01421B9316F32698007ED810 /* BasePanelViewController.m in Sources */,
+				01421B9716F34A25007ED810 /* ServerScriptCommandViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3630,6 +3637,7 @@
 				01421B8A16F22CDB007ED810 /* ServerScriptCommand.m in Sources */,
 				01421B8E16F2375A007ED810 /* ServerScriptItemDetailListViewController.m in Sources */,
 				01421B9216F32698007ED810 /* BasePanelViewController.m in Sources */,
+				01421B9616F34A25007ED810 /* ServerScriptCommandViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
