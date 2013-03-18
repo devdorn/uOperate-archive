@@ -93,7 +93,26 @@
     [[self tableView] reloadData];
     
     self.sectionInfoTitleLabel.text = [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.sectionInfoTitleLabel.text"];
-    self.sectionInfoContent = [self.operationItemAction.executionCommands componentsJoinedByString:@"\n"];
+
+    NSString *commandString;
+    
+    // ask for custom comand
+    if (self.delegate
+        && [self.delegate conformsToProtocol:@protocol(OperationItemActionParametersViewControllerDelegate)]
+        && [self.delegate respondsToSelector:@selector(customCommandsForOperationItemActionParametersViewController:andOperationItemAction:)]) {
+       NSArray *commands =   [self.delegate customCommandsForOperationItemActionParametersViewController:self andOperationItemAction:self.operationItemAction];
+        
+        if (commands.count) {
+            commandString = [commands componentsJoinedByString:@"\n"];
+        }
+    }
+    
+    if (!commandString) {
+        // get the real command
+        commandString = [self.operationItemAction.executionCommands componentsJoinedByString:@"\n"];
+    }
+    
+    self.sectionInfoContent = commandString;
 }
 
 - (void)viewDidAppear:(BOOL)animated {

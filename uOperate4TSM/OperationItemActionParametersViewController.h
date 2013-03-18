@@ -25,6 +25,8 @@ didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
                                           withBlock:(void (^)(id data, NSError * error))block;
 
+- (NSArray *)customCommandsForOperationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController andOperationItemAction:(OperationItemAction *)action;
+
 @end
 
 @interface OperationItemActionParametersViewController : ViewWithInfoSectionViewController<UITableViewDataSource, UITableViewDelegate, OperationItemActionParameterValuesViewControllerDelegate> {

@@ -22,6 +22,12 @@
     return self;
 }
 
+#pragma mark - OperationItemActionParametersViewControllerDelegate
+
+- (NSArray *)customCommandsForOperationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController andOperationItemAction:(OperationItemAction *)action {
+    
+    return [ServerScript customExecutionCommandsForDefineAction:action];
+}
 
 #pragma mark - OperationItemCellDelegate
 

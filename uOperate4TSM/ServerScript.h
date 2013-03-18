@@ -20,4 +20,6 @@
 
 @property (nonatomic, readonly) NSString *scriptCommandsAsText;
 
++ (NSArray *)customExecutionCommandsForDefineAction:(OperationItemAction *)operationItemAction;
+
 @end
