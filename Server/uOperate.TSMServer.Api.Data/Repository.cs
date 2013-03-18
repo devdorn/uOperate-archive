@@ -279,7 +279,9 @@ namespace uOperate.TSMServer.Api.Data {
                 var commands = roughCommands.Where(c => c.ScriptName.Equals(item.ScriptName, StringComparison.InvariantCultureIgnoreCase));
 
                 if (commands != null) {
-                    item.ServerScriptCommands = commands.OrderBy(o => o.LineNumber).ToList();
+                    // we get linenumber 0, but this ist the same as the description and gets the client confused,
+                    // so we get rid of lineNumber 0!
+                    item.ServerScriptCommands = commands.Where(o => o.LineNumber > 0).OrderBy(o => o.LineNumber).ToList();
                 }
             }
 

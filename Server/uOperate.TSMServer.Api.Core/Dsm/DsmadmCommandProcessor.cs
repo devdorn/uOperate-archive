@@ -286,13 +286,16 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// <param name="command">
       /// Auszuführende Kommandozeile.
       /// </param>
+      /// <param name="suppressBlankLines">
+      /// Unterdrückt die Rückgabe von Leerzeilen (Standardwert: false).
+      /// </param>
       /// <exception cref="DsmadmException">
       /// Wird ausgelöst, wenn der Prozess nicht existiert.
       /// </exception>
       /// <returns>
       /// Zeilenweise Ausgabe des Prozesses.
       /// </returns>
-      public List<StringBuilder> WriteTo( string command ) {
+      public List<StringBuilder> WriteTo( string command, bool suppressBlankLines = false ) {
          if ( ( this.p != null ) && ( this.p.HasExited == true ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotRunning );
          }
@@ -345,6 +348,10 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
                   break;
                }
                // Ausgaben übernehmen
+               if ( ( suppressBlankLines == true ) && ( s.Trim() == string.Empty ) ) {
+                  // Leerzeilen nicht übernehmen
+                  continue; 
+               }
                l.Add( new StringBuilder( s.Trim() ) );
             }
          }
