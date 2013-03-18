@@ -16,33 +16,30 @@ namespace DsmTest {
          using ( DsmadmProcessController pc = new DsmadmProcessController( "admin", "admin2012",
             "bck-01.intern.urwtec.de" ) ) {
 
-            // Query STGPOOL
-            Console.WriteLine( "\nSELECT STGPOOL" );
-            Console.WriteLine( "==============" );
-            List<string[]> l = pc.Query( "select * from stgpools" );
-            int n = 0;
+            // SCRIPT
+            List<string[]> l = pc.Query( "select command, chg_time,chg_admin, line, name from scripts" );
+            int j = 0;
             foreach ( string[] a in l ) {
-               ++n;
-               Console.WriteLine( "----------- Column {0} - Start", n );
+               Console.WriteLine( "*************************** Zeile {0}", ++j );
+               int i = 0;
                foreach ( string s in a ) {
-                  Console.WriteLine( s );
+                  Console.WriteLine( "{0}: >{1}<",++i, s );
                }
-               Console.WriteLine( "----------- Column {0} - End", n );
+               Console.WriteLine();
             }
-            Console.WriteLine( "\n==================" );
-            Console.WriteLine( "End SELECT STGPOOL" );
+            Console.WriteLine( "EOT" );
             Console.ReadKey();
 
-            // Query SYSTEM
-            Console.WriteLine( "\nQUERY SYSTEM" );
-            Console.WriteLine( "============" );
-            List<string> r = pc.Execute( "query system");
-            foreach ( string s in r ) {
-               Console.WriteLine( s.ToString() );
-            }
-            Console.WriteLine( "\n============" );
-            Console.WriteLine( "End QUERY SYSTEM" );
-            Console.ReadKey();
+            //// Query SYSTEM
+            //Console.WriteLine( "\nQUERY SYSTEM" );
+            //Console.WriteLine( "============" );
+            //List<string> r = pc.Execute( "query system");
+            //foreach ( string s in r ) {
+            //   Console.WriteLine( s.ToString() );
+            //}
+            //Console.WriteLine( "\n============" );
+            //Console.WriteLine( "End QUERY SYSTEM" );
+            //Console.ReadKey();
          }
       }
    }
