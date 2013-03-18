@@ -108,20 +108,24 @@
         
         if (command) {
             // get rid of whitespace lines
-            NSArray *rawCommandLInes = [command componentsSeparatedByString:@"\n"];
+            /*NSArray *rawCommandLines = [command componentsSeparatedByString:@"\n"];
             NSMutableArray *commandLineWoSpace = [[NSMutableArray alloc] init];
-            for (NSString *line in rawCommandLInes) {
+            for (NSString *line in rawCommandLines) {
                 NSString *newLine = [line stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
                 if (newLine.length) {
                     [commandLineWoSpace addObject:newLine];
                 }
             }
-            commandLines = [[NSArray alloc] initWithArray:commandLineWoSpace];
+            commandLines = [[NSArray alloc] initWithArray:commandLineWoSpace];*/
+
+            commandLines = [command componentsSeparatedByString:@"\n"];
         }
         
         NSString *updateString = [NSString stringWithFormat:@"UPDate SCRIpt %@", self.scriptName];
         
         NSString *descriptionUpdate = @"";
+        
+        int lastLineNumber = 0;
         
         for (int i = 0; i < commandLines.count; i++) {
             // only the fist command for description update
@@ -134,25 +138,45 @@
             if (i <= self.serverScriptCommands.count -1) {
                 ServerScriptCommand *cmd = [self.serverScriptCommands objectAtIndex:i];
                 if (cmd.lineNumber > 0) {
+                    lastLineNumber = cmd.lineNumber;
                     NSString *newCommand = [commandLines objectAtIndex:i];
-                    if (newCommand.length > 0 &&
-                        ![newCommand isEqualToString:cmd.command]) {
-                            // no equal == update
-                            [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d%@",
-                                               updateString,
-                                               [Common stringWithSpacesQuoted:newCommand],
-                                               cmd.lineNumber, descriptionUpdate]];
+                    if (![newCommand isEqualToString:cmd.command]) {
+                        NSString *trimmed = [newCommand stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+                        if (trimmed.length == 0) {
+                            newCommand = @"\"  \"";
+                        } else {
+                            newCommand = [Common stringWithSpacesQuoted:newCommand];
+                        }
+
+                        // no equal == update
+                        [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d%@",
+                                           updateString,
+                                           newCommand,
+                                           cmd.lineNumber, descriptionUpdate]];
                     }
                 }
             } else {
-                // append (let the system add the line numbers for us)
-                NSString *line  = [commandLines objectAtIndex:i];
-                if (line.length > 0) {
-                    [result addObject:[NSString stringWithFormat:@"%@ %@%@",
-                                       updateString,
-                                       [Common stringWithSpacesQuoted:line],
-                                       descriptionUpdate]];
+                // append 
+                NSString *newCommand  = [commandLines objectAtIndex:i];
+                NSString *trimmed = [newCommand stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+                if (trimmed.length == 0) {
+                    newCommand = @"\"  \"";
+                } else {
+                   newCommand = [Common stringWithSpacesQuoted:newCommand];
                 }
+                
+//                int newLineNumber = lastLineNumber + i;
+//                
+//                [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d%@",
+//                                   updateString,
+//                                   newCommand,
+//                                   newLineNumber, descriptionUpdate]];
+
+//               let the system add the line numbers for us
+                [result addObject:[NSString stringWithFormat:@"%@ %@%@",
+                                   updateString,
+                                   newCommand,
+                                   descriptionUpdate]];
             }
         }
         
@@ -166,7 +190,7 @@
                                    self.scriptName, cmd.lineNumber]];
             }
 
-            XLog(@"DELete SCRIpt %@ Line=%03d", self.scriptName, cmd.lineNumber);
+//            XLog(@"DELete SCRIpt %@ Line=%03d", self.scriptName, cmd.lineNumber);
         }
         
         // no lines only description update
