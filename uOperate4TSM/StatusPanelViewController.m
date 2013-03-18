@@ -59,23 +59,17 @@
 
 - (void)loadView {
     [super loadView];
-    
+
     UIFont *nonPropFont = [UIFont fontWithName:@"Courier" size:14];
-    CGRect textViewFrame = self.view.frame;
-                                    /*CGRectMake(DEFAULT_MARGIN_LEFT,
+    CGRect textViewFrame = CGRectMake(DEFAULT_MARGIN_LEFT,
                                       DEFAULT_MARGIN_TOP,
                                       self.view.width - (DEFAULT_MARGIN_LEFT + DEFAULT_MARGIN_RIGHT),
-                                      self.view.height - (DEFAULT_MARGIN_TOP + DEFAULT_MARGIN_BOTTOM));*/
+                                      self.view.height - (DEFAULT_MARGIN_TOP + DEFAULT_MARGIN_BOTTOM));
 
     self.systemMessageTextView = [[UITextView alloc] initWithFrame:textViewFrame];
     self.systemMessageTextView.font = nonPropFont;
     self.systemMessageTextView.editable = NO;
-    
-//    self.systemMessageTextView.width -= (DEFAULT_MARGIN_LEFT + DEFAULT_MARGIN_RIGHT);
-//    self.systemMessageTextView.height -= (DEFAULT_MARGIN_TOP + DEFAULT_MARGIN_BOTTOM);
-//    self.systemMessageTextView.left -= DEFAULT_MARGIN_LEFT;
-//    self.systemMessageTextView.right -=DEFAULT_MARGIN_RIGHT;
-    
+    self.systemMessageTextView.autoresizingMask = UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
     
     [self.view addSubview:self.systemMessageTextView];
 }
