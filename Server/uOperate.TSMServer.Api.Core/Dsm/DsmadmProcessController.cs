@@ -72,14 +72,13 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          List<StringBuilder> l = this.cli.WriteTo( str );
          foreach ( StringBuilder s in l ) {
             if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
-               RegexOptions.CultureInvariant | RegexOptions.Compiled) == true ) {
+               RegexOptions.CultureInvariant | RegexOptions.Compiled ) == true ) {
                // Die Meldungen 
                // ANR2034E, no record (select, query)
                // ANR0944E, no active processes (query process)
                // und Meldungen der Kagegorie W und I werden ignoriert. 
                string t = s.ToString().Substring( 0, 8 );
-               if ( ( t == "ANR2034E" ) ||
-                  ( t == "ANR0944E" ) ||
+               if ( ( t == "ANR2034E" ) || ( t == "ANR0944E" ) ||
                   ( t.Substring( 7, 1 ) == "I" ) || ( t.Substring( 7, 1 ) == "W" ) ) {
                   continue;
                }
@@ -102,13 +101,16 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// <param name="str">
       /// Auszuführendes Kommando.
       /// </param>
+      /// <param name="includeEmptyLines">
+      /// Leerzeilen sind Bestandteil der Ausgabe (Standardwert: false).
+      /// </param>
       /// <returns>
       /// Response des Servers als Liste von String-Objekten.
       /// </returns>
       /// <exception cref="DsmadmException">
       /// Wird ausgelöst, wenn der angegebene Prozess nicht existiert.
       /// </exception>
-      public List<string> Execute( string str ) {
+      public List<string> Execute( string str, bool includeEmptyLines = false ) {
          // Prüfung, ob Session ok ist
          if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) || ( this.cli.DsmadmcProcess.HasExited == true ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
@@ -117,11 +119,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          // Kommando ausführen
          List<StringBuilder> l = this.cli.WriteTo( str );
          foreach ( StringBuilder s in l ) {
-            // alle Ausgaben übernehmen
-            if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
-               RegexOptions.CultureInvariant | RegexOptions.Compiled  ) == true ) {
-               r.Add( s.ToString() );
-            }
+            r.Add( s.ToString() );
          }
          // Response des Servers zurückliefern
          return ( r );

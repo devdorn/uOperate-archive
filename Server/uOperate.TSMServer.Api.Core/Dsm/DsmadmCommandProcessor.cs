@@ -307,36 +307,45 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
             // (tsm: servername>) bestimmt werden.
             string s = string.Empty;
             bool checkForReconnect = true;
+            int lineCount = 0;
             while ( ( s = this.p.StandardOutput.ReadLine() ) != null ) {
+               ++lineCount;
                // Nach einem Timeout (15 Minuten Inaktivität) werden die Zeilen
                //    Session established with server ...
                //     Server Versíon ...
                //     Server date/time: ...
+               //     Leerzeile
                // vor der eigentlichen Ausgabe auf stdout geschrieben.
-               if ( checkForReconnect == true ) {
-                  if ( Regex.IsMatch( s, @"^(Session established with server).+",
-                  RegexOptions.CultureInvariant | RegexOptions.Compiled) == true ) {
+               if ( ( checkForReconnect == true ) && ( lineCount < 5 ) ) {
+                  // 1. Zeile
+                  if ( ( lineCount == 1 ) && ( Regex.IsMatch( s, @"^(Session established with server).+",
+                     RegexOptions.CultureInvariant | RegexOptions.Compiled ) == true ) ) {
                      continue;
                   }
-                  if ( Regex.IsMatch( s, @"^(\s+)(Server Version).+",
-                  RegexOptions.CultureInvariant | RegexOptions.Compiled) == true ) {
+                  // 2. Zeile
+                  if ( ( lineCount == 2 ) && ( Regex.IsMatch( s, @"^(\s+)(Server Version).+",
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled ) == true ) ) {
                      continue;
                   }
-                  if ( Regex.IsMatch( s, @"^(\s+)(Server date/time:).+",
-                  RegexOptions.CultureInvariant | RegexOptions.Compiled) == true ) {
+                  // 3. Zeile
+                  if ( ( lineCount == 3 ) && ( Regex.IsMatch( s, @"^(\s+)(Server date/time:).+",
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled ) == true ) ) {
+                     continue;
+                  }
+                  // 4. Zeile (Leerzeile)
+                  if ( ( lineCount == 4 ) && ( s.Trim() == string.Empty ) ) {
                      continue;
                   }
                   checkForReconnect = false;
                }
+
                // Verarbeitung bis Prompt-Zeile
                if ( Regex.IsMatch( s, @"^tsm:(\s+)([A-Z0-9\-_]{1,64})\>",
-                  RegexOptions.CultureInvariant | RegexOptions.Compiled) == true ) {
+                  RegexOptions.CultureInvariant | RegexOptions.Compiled ) == true ) {
                   break;
                }
-               // Ausgaben übernehmen (Leerzeilen ignorieren)
-               if ( s.Trim() != string.Empty) {
-                  l.Add( new StringBuilder( s ) );
-               }
+               // Ausgaben übernehmen
+               l.Add( new StringBuilder( s.Trim() ) );
             }
          }
          return ( l );
