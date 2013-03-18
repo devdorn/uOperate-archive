@@ -155,6 +155,9 @@ namespace uOperate.TSMServer.Api.Data {
         private static List<T> GetObjectsForQueryResult<T>(List<string[]> queryResult, List<PropertyInfo> queriedProperties) {
             List<T> result = new List<T>();
             foreach (var row in queryResult) {
+                if (row.Count() != queriedProperties.Count()) {
+                    throw new ApplicationException(string.Format("The count of result columns count differ to queried properties. Can't build Type '{0}'", typeof(T).Name));
+                }
                 var newObject = Activator.CreateInstance(typeof(T));
                 var fieldCounter = 0;
                 foreach (var columnValue in row) {
