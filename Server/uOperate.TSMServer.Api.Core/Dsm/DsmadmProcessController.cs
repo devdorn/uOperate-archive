@@ -69,7 +69,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          DsmadmException e = null;
          List<string[]> r = new List<string[]>();
          // Query-Kommando ausführen
-         List<StringBuilder> l = this.cli.WriteTo( str );
+         List<StringBuilder> l = this.cli.WriteTo( str, true );
          foreach ( StringBuilder s in l ) {
             if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[IDESW]",
                RegexOptions.CultureInvariant | RegexOptions.Compiled ) == true ) {
@@ -101,8 +101,8 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// <param name="str">
       /// Auszuführendes Kommando.
       /// </param>
-      /// <param name="includeEmptyLines">
-      /// Leerzeilen sind Bestandteil der Ausgabe (Standardwert: false).
+      /// <param name="suppressBlankLines">
+      /// Unterdrückt die Rückgabe von Leerzeilen (Standardwert: false).
       /// </param>
       /// <returns>
       /// Response des Servers als Liste von String-Objekten.
@@ -110,14 +110,14 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
       /// <exception cref="DsmadmException">
       /// Wird ausgelöst, wenn der angegebene Prozess nicht existiert.
       /// </exception>
-      public List<string> Execute( string str, bool includeEmptyLines = false ) {
+      public List<string> Execute( string str, bool suppressBlankLines = false ) {
          // Prüfung, ob Session ok ist
          if ( ( this.sessionGuid == Guid.Empty ) || ( this.cli == null ) || ( this.cli.DsmadmcProcess.HasExited == true ) ) {
             throw new DsmadmException( Properties.Resources.MsgProcessNotFound );
          }
          List<string> r = new List<string>();
          // Kommando ausführen
-         List<StringBuilder> l = this.cli.WriteTo( str );
+         List<StringBuilder> l = this.cli.WriteTo( str, suppressBlankLines );
          foreach ( StringBuilder s in l ) {
             r.Add( s.ToString() );
          }

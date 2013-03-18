@@ -16,37 +16,33 @@ namespace DsmTest {
          using ( DsmadmProcessController pc = new DsmadmProcessController( "admin", "admin2012",
             "bck-01.intern.urwtec.de" ) ) {
 
-            //List<string> r = pc.Execute( "query system", true );
-            //foreach ( string s in r ) {
-            //   Console.WriteLine( s.ToString() );
-            //}
-            //Console.ReadKey();
-
-            while ( true ) {
-               #region Command
-               Console.WriteLine( "\nQuery Status" );
-               Console.WriteLine( "============" );
-               List<string[]> l = pc.Query( "query status" );
-               foreach ( string[] a in l ) {
-                  foreach ( string s in a ) {
-                     Console.WriteLine( s );
-                  }
+            // Query STGPOOL
+            Console.WriteLine( "\nSELECT STGPOOL" );
+            Console.WriteLine( "==============" );
+            List<string[]> l = pc.Query( "select * from stgpools" );
+            int n = 0;
+            foreach ( string[] a in l ) {
+               ++n;
+               Console.WriteLine( "----------- Column {0} - Start", n );
+               foreach ( string s in a ) {
+                  Console.WriteLine( s );
                }
-               Console.WriteLine( "\n================" );
-               Console.WriteLine( "End Query Status" );
-               #endregion
-
-               int i = 17;
-               while ( i-- > 0 ) {
-                  Console.WriteLine( "{0} minute(s) remaining ...", i );
-                  Thread.Sleep( 60000 );
-               }
-               Console.WriteLine( "Press any key to continue ... ENTER to quit ..." );
-               ConsoleKeyInfo cki = Console.ReadKey();
-               if ( cki.Key == ConsoleKey.Enter ) {
-                  break;
-               }
+               Console.WriteLine( "----------- Column {0} - End", n );
             }
+            Console.WriteLine( "\n==================" );
+            Console.WriteLine( "End SELECT STGPOOL" );
+            Console.ReadKey();
+
+            // Query SYSTEM
+            Console.WriteLine( "\nQUERY SYSTEM" );
+            Console.WriteLine( "============" );
+            List<string> r = pc.Execute( "query system");
+            foreach ( string s in r ) {
+               Console.WriteLine( s.ToString() );
+            }
+            Console.WriteLine( "\n============" );
+            Console.WriteLine( "End QUERY SYSTEM" );
+            Console.ReadKey();
          }
       }
    }
@@ -92,3 +88,38 @@ namespace DsmTest {
 //      Console.WriteLine( s );
 //   }
 //}
+
+
+// Query SYSTEM
+//List<string> r = pc.Execute( "query system", true );
+//foreach ( string s in r ) {
+//   Console.WriteLine( s.ToString() );
+//}
+//Console.ReadKey();
+
+
+//   while ( true ) {
+//      #region Command
+//      Console.WriteLine( "\nQuery Status" );
+//      Console.WriteLine( "============" );
+//      List<string[]> l = pc.Query( "query status" );
+//      foreach ( string[] a in l ) {
+//         foreach ( string s in a ) {
+//            Console.WriteLine( s );
+//         }
+//      }
+//      Console.WriteLine( "\n================" );
+//      Console.WriteLine( "End Query Status" );
+//      #endregion
+
+//      int i = 17;
+//      while ( i-- > 0 ) {
+//         Console.WriteLine( "{0} minute(s) remaining ...", i );
+//         Thread.Sleep( 60000 );
+//      }
+//      Console.WriteLine( "Press any key to continue ... ENTER to quit ..." );
+//      ConsoleKeyInfo cki = Console.ReadKey();
+//      if ( cki.Key == ConsoleKey.Enter ) {
+//         break;
+//      }
+//   }
