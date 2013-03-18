@@ -117,6 +117,8 @@
             
             [result addObject:[NSString stringWithFormat:@"DELete SCRIpt %@ Line=%03d",
                                self.scriptName, cmd.lineNumber]];
+            
+//            XLog(@"DELete SCRIpt %@ Line=%03d", self.scriptName, cmd.lineNumber);
         }
         
         NSString *descriptionUpdate = @"";
@@ -139,7 +141,7 @@
                                        cmd.lineNumber, descriptionUpdate]];
                 }
             } else {
-                // append (let the system add the line numbers
+                // append (let the system add the line numbers for us)
                 NSString *line  = [commandLines objectAtIndex:i];
                 if (line.length > 0 || [line isEqualToString:@"\n"]) {
                     [result addObject:[NSString stringWithFormat:@"%@ %@%@",
