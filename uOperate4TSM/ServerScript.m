@@ -95,31 +95,31 @@
 }
 
 - (NSArray *)customExecutionCommandsForAction:(OperationItemAction *)operationItemAction {
-    NSMutableArray *result = [[NSMutableArray alloc] init];
+    NSMutableArray *result;
+    
     // define / update
     if (operationItemAction.identifier == 40202) {
+        result = [[NSMutableArray alloc] init];
+        
         NSString *description = [operationItemAction operationItemActionParameterForName:@"DESCription"].content;
         NSString *command = [operationItemAction operationItemActionParameterForName:@"command_line"].content;
         
         NSArray *commandLines;
         
         if (command) {
-            commandLines = [command componentsSeparatedByString:@"\n"];
+            // get rid of whitespace lines
+            NSArray *rawCommandLInes = [command componentsSeparatedByString:@"\n"];
+            NSMutableArray *commandLineWoSpace = [[NSMutableArray alloc] init];
+            for (NSString *line in rawCommandLInes) {
+                NSString *newLine = [line stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+                if (newLine.length) {
+                    [commandLineWoSpace addObject:newLine];
+                }
+            }
+            commandLines = [[NSArray alloc] initWithArray:commandLineWoSpace];
         }
         
         NSString *updateString = [NSString stringWithFormat:@"UPDate SCRIpt %@", self.scriptName];
-        
-        // do we somthing to delete?
-        int linesToDelete = self.serverScriptCommands.count - commandLines.count;
-        for (int i = 0; i < linesToDelete; i++) {
-            ServerScriptCommand *cmd = [self.serverScriptCommands
-                                        objectAtIndex:self.serverScriptCommands.count - (i +1)];
-            
-            [result addObject:[NSString stringWithFormat:@"DELete SCRIpt %@ Line=%03d",
-                               self.scriptName, cmd.lineNumber]];
-            
-//            XLog(@"DELete SCRIpt %@ Line=%03d", self.scriptName, cmd.lineNumber);
-        }
         
         NSString *descriptionUpdate = @"";
         
@@ -133,23 +133,40 @@
             
             if (i <= self.serverScriptCommands.count -1) {
                 ServerScriptCommand *cmd = [self.serverScriptCommands objectAtIndex:i];
-                if (![[commandLines objectAtIndex:i] isEqualToString:cmd.command]) {
-                    // no equal == update
-                    [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d%@",
-                                       updateString,
-                                       [Common stringWithSpacesQuoted:[commandLines objectAtIndex:i]],
-                                       cmd.lineNumber, descriptionUpdate]];
+                if (cmd.lineNumber > 0) {
+                    NSString *newCommand = [commandLines objectAtIndex:i];
+                    if (newCommand.length > 0 &&
+                        ![newCommand isEqualToString:cmd.command]) {
+                            // no equal == update
+                            [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d%@",
+                                               updateString,
+                                               [Common stringWithSpacesQuoted:newCommand],
+                                               cmd.lineNumber, descriptionUpdate]];
+                    }
                 }
             } else {
                 // append (let the system add the line numbers for us)
                 NSString *line  = [commandLines objectAtIndex:i];
-                if (line.length > 0 || [line isEqualToString:@"\n"]) {
+                if (line.length > 0) {
                     [result addObject:[NSString stringWithFormat:@"%@ %@%@",
                                        updateString,
                                        [Common stringWithSpacesQuoted:line],
                                        descriptionUpdate]];
                 }
             }
+        }
+        
+        // something to delete?
+        int linesToDelete = self.serverScriptCommands.count - commandLines.count;
+        for (int i = 0; i < linesToDelete; i++) {
+            ServerScriptCommand *cmd = [self.serverScriptCommands
+                                        objectAtIndex:self.serverScriptCommands.count - (i +1)];
+            if (cmd.lineNumber > 0) {
+                [result addObject:[NSString stringWithFormat:@"DELete SCRIpt %@ Line=%03d",
+                                   self.scriptName, cmd.lineNumber]];
+            }
+
+            XLog(@"DELete SCRIpt %@ Line=%03d", self.scriptName, cmd.lineNumber);
         }
         
         // no lines only description update
