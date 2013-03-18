@@ -352,7 +352,7 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
                   // Leerzeilen nicht übernehmen
                   continue; 
                }
-               l.Add( new StringBuilder( s.Trim() ) );
+               l.Add( new StringBuilder( s ) );
             }
          }
          return ( l );
