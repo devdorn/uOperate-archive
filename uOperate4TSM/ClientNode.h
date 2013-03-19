@@ -41,6 +41,10 @@
 @property (nonatomic, copy) NSString *tcpName;
 @property (nonatomic) NSInteger transactionGroupMax;
 @property (nonatomic, copy) NSString *validateProtocol;
+@property (nonatomic, copy) NSString *communicationMethodLastSession;
+@property (nonatomic) NSInteger invalidSignOnCount;
+@property (nonatomic, strong) NSDate *passwordSetDate;
+
 
 @end
 

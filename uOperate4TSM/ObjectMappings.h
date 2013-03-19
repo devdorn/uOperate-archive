@@ -8,6 +8,49 @@
 
 #import <Foundation/Foundation.h>
 #import <RestKit/RestKit.h>
+#import "ActionCommand.h"
+#import "RequestResultStatus.h"
+#import "TsmServer.h"
+#import "TsmServers.h"
+#import "OperationItemRefreshPostRequest.h"
+#import "Capability.h"
+#import "ServerActivity.h"
+#import "ServerActivityLogMessage.h"
+#import "ActionCommand.h"
+#import "AdminSchedule.h"
+#import "ArCopyGroup.h"
+#import "Association.h"
+#import "BackupRestoreNode.h"
+#import "ClientNode.h"
+#import "ClientOptionSet.h"
+#import "ClientSchedule.h"
+#import "CollocationGroup.h"
+#import "ConnectedServer.h"
+#import "TsmDatabaseLog.h"
+#import "Datamover.h"
+#import "Drive.h"
+#import "Library.h"
+#import "LibraryVolume.h"
+#import "ManagementClass.h"
+#import "Path.h"
+#import "PolicySet.h"
+#import "TsmProcess.h"
+#import "ServerScript.h"
+#import "ServerScriptCommand.h"
+#import "StoragePool.h"
+#import "StoragePoolVolume.h"
+#import "TsmAdministrator.h"
+#import "TsmSession.h"
+#import "StoragePoolSpaceTrigger.h"
+#import "TsmDatabaseVolume.h"
+#import "TsmDatabase.h"
+#import "TsmDatabaseLogVolume.h"
+#import "Deviceclass.h"
+#import "ServerOption.h"
+#import "GroupMemberName.h"
+#import "GroupMember.h"
+#import "ServerGroup.h"
+
 
 @interface ObjectMappings : NSObject
 + (RKObjectMapping *)RKObjectMapping;
@@ -64,6 +107,10 @@
 
 @interface DriveMappings : ObjectMappings @end
 
+@interface GroupMemberMappings : ObjectMappings @end
+
+@interface GroupMemberNameMappings : ObjectMappings @end
+
 @interface LibraryMappings : ObjectMappings @end
 
 @interface LibraryVolumeMappings : ObjectMappings @end
@@ -89,6 +136,8 @@
 @interface ServerScriptCommandMappings : ObjectMappings @end
 
 @interface ServerOptionMappings : ObjectMappings @end
+
+@interface ServerGroupMappings : ObjectMappings @end
 
 @interface StoragePoolMappings : ObjectMappings @end
 

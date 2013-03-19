@@ -224,7 +224,8 @@
                                [NSCharacterSet whitespaceCharacterSet]];
     
     if ([trimmedString componentsSeparatedByString:@" "].count > 1) {
-        trimmedString = [NSString stringWithFormat:@"\"%@\"", trimmedString];
+        trimmedString = [NSString stringWithFormat:@"\"%@\"",
+                         [trimmedString stringByReplacingOccurrencesOfString:@"\"" withString:@"\"\""]];
     }
     
     return trimmedString;

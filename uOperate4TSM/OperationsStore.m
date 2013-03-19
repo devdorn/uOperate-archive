@@ -9,30 +9,11 @@
 #import "OperationsStore.h"
 #import <RestKit/RestKit.h>
 
-#import "RequestResultStatus.h"
-#import "OperationItemRefreshPostRequest.h"
-#import "Capability.h"
-#import "Drive.h"
-#import "Library.h"
-#import "LibraryVolume.h"
-#import "Datamover.h"
-#import "Path.h"
-#import "StoragePoolVolume.h"
-#import "StoragePoolSpaceTrigger.h"
-#import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
 #import "ListFilterProperty.h"
-#import "ServerActivityLogMessage.h"
+#import "SettingsStoreUserDefaults.h"
 #import "Session.h"
-#import "TsmDatabase.h"
-#import "TsmDatabaseLog.h"
-#import "TsmDatabaseLogVolume.h"
-#import "TsmDatabaseVolume.h"
-#import "Deviceclass.h"
-#import "AdminSchedule.h"
-#import "ServerScript.h"
-#import "ServerOption.h"
 
 #define klocalServerList @"LocalServerList"
 
@@ -162,6 +143,9 @@
     [objectManager.mappingProvider setMapping:TsmDatabaseLogVolumeMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseLogVolumes"];
     [objectManager.mappingProvider setMapping:TsmDatabaseLogMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseLogs"];
     [objectManager.mappingProvider setMapping:TsmDatabaseVolumeMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseVolumes"];
+    [objectManager.mappingProvider setMapping:ServerGroupMappings.RKObjectMapping forKeyPath:@"data.serverGroups"];
+    [objectManager.mappingProvider setMapping:GroupMemberMappings.RKObjectMapping forKeyPath:@"data.groupMembers"];
+    [objectManager.mappingProvider setMapping:GroupMemberNameMappings.RKObjectMapping forKeyPath:@"data.groupMemberNames"];
     
     // routing
     RKObjectRouter *router = objectManager.router;
@@ -549,6 +533,20 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             [self loadServerOptionsForServer:server
                            withRequestFilter:requestFilter
                        withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+            
+        case OperationItemTypeServerGroup: {
+            [self loadServerGroupsForServer:server
+                           withRequestFilter:requestFilter
+                       withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+            
+        case OperationItemTypeGroupMemberName: {
+            [self loadGroupMemberNamesForServer:server
+                          withRequestFilter:requestFilter
+                      withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
             
@@ -961,6 +959,53 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                          usingBlock:block];
 }
 
+
+#pragma mark - ServerGroups
+- (void)loadServerGroupsForServer:(TsmServer *)server
+                 withRequestFilter:(RequestFilter *)requestFilter
+             withRequestIdentifier:(id)requestIdentifier
+                          andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyServerGroupsForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeServerGroup]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+- (void)loadGroupMemberNamesForServer:(TsmServer *)server
+                withRequestFilter:(RequestFilter *)requestFilter
+            withRequestIdentifier:(id)requestIdentifier
+                         andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyGroupMemberNamesForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeGroupMemberName]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+
 #pragma mark - Helper
 
 - (NSString *)ressourcePathForOperationItemTyp:(OperationItemType )operationItemType {
@@ -1103,7 +1148,17 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             result = @"serverOptions";
             break;
         }
-        
+        case OperationItemTypeServerGroup: {
+            result = @"serverGroups";
+        }
+        case OperationItemTypeGroupMemberName:{
+            result = @"serverGroups?members=true";
+            break;
+        }
+        case OperationItemTypeGroupMember: {
+            result = @"groupMembers";
+            break;
+        }
         case OperationItemTypeUnknown: {
             break;
         }
@@ -2539,6 +2594,73 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         ServerOption *testItem = [[ServerOption alloc] init];
         testItem.optionName = [options objectAtIndex:i];
         testItem.optionValue = @"some value";
+        testItem.server = server;
+        testItem.name = testItem.title;
+        testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+        
+        [result addObject:testItem];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyServerGroupsForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    NSMutableArray *dummyMember = [self dummyGroupMembersForServer:server];
+    
+    for (int i = 0; i < 30; i++) {
+        ServerGroup *testItem = [[ServerGroup alloc] init];
+        testItem.groupName = [self stringWithString:@"groupName" andCounter:20 *i];
+        testItem.groupDescription = [self dummyDescription];
+        
+        NSRange theRange;
+        theRange.location = i;
+        theRange.length = (i + 2 < 30) ? 2 : 1;
+        
+        testItem.groupMembers = [dummyMember subarrayWithRange:theRange];
+        
+        testItem.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:20 *i];
+        testItem.lastUpdate = [NSDate date];
+
+        testItem.server = server;
+        testItem.name = testItem.title;
+        testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+        
+        [result addObject:testItem];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyGroupMembersForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        GroupMember *testItem = [[GroupMember alloc] init];
+        testItem.memberName = [self stringWithString:@"memberName" andCounter:20 *i];
+        testItem.groupName = [self stringWithString:@"groupName" andCounter:20 *i];
+        
+        testItem.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:120 *i];
+        testItem.lastUpdate = [NSDate date];
+        
+        testItem.server = server;
+        testItem.name = testItem.title;
+        testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+        
+        [result addObject:testItem];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyGroupMemberNamesForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        GroupMemberName *testItem = [[GroupMemberName alloc] init];
+        testItem.name = [self stringWithString:@"memberName" andCounter:20 *i];
+        
         testItem.server = server;
         testItem.name = testItem.title;
         testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };

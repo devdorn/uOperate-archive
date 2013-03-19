@@ -184,11 +184,21 @@
 				<key>ViewController</key>
 				<string>ServerOptionListViewController</string>
 			</dict>
-			<dict>
+            <dict>
 				<key>Identifier</key>
 				<integer>40400</integer>
 				<key>SortOrder</key>
 				<integer>3</integer>
+				<key>Title</key>
+				<string>Server Groups</string>
+				<key>ViewController</key>
+				<string>ServerGroupListViewController</string>
+			</dict>
+			<dict>
+				<key>Identifier</key>
+				<integer>40500</integer>
+				<key>SortOrder</key>
+				<integer>4</integer>
 				<key>Title</key>
 				<string>Server</string>
 				<key>ViewController</key>
@@ -196,9 +206,9 @@
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>40500</integer>
+				<integer>40600</integer>
 				<key>SortOrder</key>
-				<integer>4</integer>
+				<integer>5</integer>
 				<key>Title</key>
 				<string>Administrators</string>
 				<key>ViewController</key>

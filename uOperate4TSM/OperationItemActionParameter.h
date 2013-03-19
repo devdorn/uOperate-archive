@@ -26,6 +26,7 @@
 #define kDataSourceKeyLibraryList @"LibraryList"
 #define kDataSourceKeyStoragePoolList @"StoragePoolList"
 #define kDataSourceKeyDeviceClassList @"DeviceClassList"
+#define kDataSourceKeyGroupMemberNameList @"GroupMemberNames"
 
 
 @interface OperationItemActionParameter : NSObject <NSCopying, NSCoding>
