@@ -535,6 +535,10 @@
             plistName = @"ServerOptionActions";
             break;
 
+        case OperationItemTypeServerGroup:
+            plistName = @"ServerGroupActions";
+            break;
+            
         default:
             plistName = @"unknown";
             break;

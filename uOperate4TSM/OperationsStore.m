@@ -536,6 +536,20 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             break;
         }
             
+        case OperationItemTypeServerGroup: {
+            [self loadServerGroupsForServer:server
+                           withRequestFilter:requestFilter
+                       withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+            
+        case OperationItemTypeGroupMemberName: {
+            [self loadGroupMemberNamesForServer:server
+                          withRequestFilter:requestFilter
+                      withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+            
         default:{
             NSError *error = [NSError
                               errorWithDomain:ERROR_DOMAIN
@@ -2601,8 +2615,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testItem.groupDescription = [self dummyDescription];
         
         NSRange theRange;
-        theRange.location = 0;
-        theRange.length = i;
+        theRange.location = i;
+        theRange.length = (i + 2 < 30) ? 2 : 1;
         
         testItem.groupMembers = [dummyMember subarrayWithRange:theRange];
         
@@ -2624,7 +2638,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 30; i++) {
         GroupMember *testItem = [[GroupMember alloc] init];
-        testItem.memberName = [self stringWithString:testItem.name andCounter:20 *i];
+        testItem.memberName = [self stringWithString:@"memberName" andCounter:20 *i];
         testItem.groupName = [self stringWithString:@"groupName" andCounter:20 *i];
         
         testItem.lastUpdateBy = [self stringWithString:@"Last Updated by" andCounter:120 *i];
@@ -2645,7 +2659,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 30; i++) {
         GroupMemberName *testItem = [[GroupMemberName alloc] init];
-        testItem.name = [self stringWithString:testItem.name andCounter:20 *i];
+        testItem.name = [self stringWithString:@"memberName" andCounter:20 *i];
         
         testItem.server = server;
         testItem.name = testItem.title;

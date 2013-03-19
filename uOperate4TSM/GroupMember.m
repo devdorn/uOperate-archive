@@ -24,7 +24,7 @@
 }
 
 - (NSString *)title {
-    return self.name;
+    return self.memberName;
 }
 
 - (OperationItemType)operationItemType {
