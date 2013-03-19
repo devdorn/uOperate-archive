@@ -121,8 +121,11 @@
         
         for (int i = 0; i < commandLines.count; i++) {
             // only the fist command for description update
-            if (description && i == 0) {
+            if (i == 0) {
                 if (![description isEqualToString:self.scriptDescription]) {
+                    if (!description) {
+                        description = @"\"\"";
+                    }
                     descriptionUpdate = [NSString stringWithFormat:@" DESCription=%@", [Common stringWithSpacesQuoted:description]];
                 }
             }

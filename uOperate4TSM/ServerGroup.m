@@ -96,6 +96,18 @@
     }
 }
 
+
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    NSString *result = nil;
+    // not define or edit grpmember
+    if (operationItemAction.identifier != 40401
+        || operationItemAction.identifier != 40406) {
+        result = self.groupName;
+    }
+    
+    return result;
+}
+
 - (NSArray *)customExecutionCommandsForAction:(OperationItemAction *)operationItemAction {
     NSMutableArray *result;
     
