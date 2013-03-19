@@ -61,6 +61,8 @@ SERVERS	VALIDATEPROTOCOL	VARCHAR	8	0	FALSE	Validate Protocol
         [TsmFieldContext("VALIDATEPROTOCOL")]
         public string ValidateProtocol { get; set; }
 
+        public List<GroupMember> GroupMember { get; set; }
+
         public ConnectedServer() {
             this.OperationItemType = OperationItemType.ConnectedServer;
         }

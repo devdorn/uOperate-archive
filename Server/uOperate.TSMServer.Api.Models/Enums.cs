@@ -49,7 +49,9 @@
         TsmDatabaseSpaceTrigger,
         TsmDatabaseBackupTrigger,
         TsmDatabaseLogSpaceTrigger,
-        ServerOption
+        ServerOption,
+        ServerGroup,
+        GroupMember
     }
 
     public enum ServerActivityType {
