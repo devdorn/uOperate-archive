@@ -27,6 +27,8 @@ SERVER_GROUP	PROFILE			VARCHAR	500	0	TRUE	Managing profile                      
         [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
 
+        public List<GroupMember> GroupMembers { get; set; }
+
         public ServerGroup() {
             this.OperationItemType = OperationItemType.ServerGroup;
         }

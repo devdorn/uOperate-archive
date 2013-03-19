@@ -290,6 +290,60 @@ namespace uOperate.TSMServer.Api.Data {
 
         #endregion
 
+        #region ServerGroups
+
+        public RepositoryResult<ServerGroup> GetServerGroups(DataFilter filter = null, List<ServerGroup> items = null) {
+            // get the rough data from tsmserver (without filter, if whereClause is null);
+            List<ServerGroup> roughData = null;
+            RepositoryResult<ServerGroup> result = null;
+
+            // get updates for items
+            if (items != null) {
+                roughData = QueryHelper.QueryItems<ServerGroup>(tsmController, items, currentServer.Version);
+                // prepare the result
+                result = new RepositoryResult<ServerGroup> {
+                    Data = roughData
+                };
+            } else {
+                // normal select
+                roughData = QueryHelper.QueryAllItems<ServerGroup>(tsmController, currentServer.Version);
+
+                // do the filtering
+                List<ServerGroup> filtered = null;
+
+                if (filter != null) {
+                    filtered = DataFilter.FilterData(roughData, filter).ToList();
+                } else {
+                    filtered = roughData;
+                }
+
+                // prepare the result
+                result = new RepositoryResult<ServerGroup> {
+                    Data = DataFilter.PageData(filtered, filter),
+                    MaxFilteredRecordCount = filtered.Count(),
+                    MaxRecordCount = roughData.Count()
+                };
+            }
+
+            // better after(!) filtering an paging
+            var roughMembers = QueryHelper.QueryAllItems<GroupMember>(tsmController, currentServer.Version);
+
+            foreach (var item in result.Data) {
+                var groups = roughMembers.Where(m => m.GroupName.Equals(item.GroupName, StringComparison.InvariantCultureIgnoreCase));
+
+                if (groups != null) {
+                    // we get linenumber 0, but this ist the same as the description and gets the client confused,
+                    // so we get rid of lineNumber 0!
+                    item.GroupMembers = groups.ToList();
+                }
+            }
+
+            return result;
+        }
+
+
+        #endregion
+
         #region Generic Data Lists
 
         public RepositoryResult<T> GetListForType<T>(DataFilter filter) {
