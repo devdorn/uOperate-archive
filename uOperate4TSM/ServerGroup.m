@@ -88,7 +88,12 @@
     for (GroupMember *member in self.groupMembers) {
         [result addObject:member.memberName];
     }
-    return [result componentsJoinedByString:@","];
+    
+    if (result.count) {
+        return [result componentsJoinedByString:@","];
+    } else {
+        return nil;
+    }
 }
 
 - (NSArray *)customExecutionCommandsForAction:(OperationItemAction *)operationItemAction {
