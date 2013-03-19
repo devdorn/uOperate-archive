@@ -274,6 +274,15 @@ namespace uOperate.TSMServer.Api.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A session was not established. The dsmadmc process ist not working proper..
+        /// </summary>
+        internal static string MsgSessionNotEstablished {
+            get {
+                return ResourceManager.GetString("MsgSessionNotEstablished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SOFTWARE\IBM\ADSM\CurrentVersion\AdminClient.
         /// </summary>
         internal static string RegKeyTsmAdminClient {
