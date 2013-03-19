@@ -123,10 +123,13 @@
             // only the fist command for description update
             if (i == 0) {
                 if (![description isEqualToString:self.scriptDescription]) {
-                    if (!description) {
+                    if (!description && self.scriptDescription != nil) {
+                        // delete description
                         description = @"\"\"";
                     }
-                    descriptionUpdate = [NSString stringWithFormat:@" DESCription=%@", [Common stringWithSpacesQuoted:description]];
+                    if (description) {
+                        descriptionUpdate = [NSString stringWithFormat:@" DESCription=%@", [Common stringWithSpacesQuoted:description]];
+                    }
                 }
             }
             
