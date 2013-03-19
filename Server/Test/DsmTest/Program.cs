@@ -16,30 +16,50 @@ namespace DsmTest {
          using ( DsmadmProcessController pc = new DsmadmProcessController( "admin", "admin2012",
             "bck-01.intern.urwtec.de" ) ) {
 
-            // SCRIPT
-            List<string[]> l = pc.Query( "select command, chg_time,chg_admin, line, name from scripts" );
-            int j = 0;
-            foreach ( string[] a in l ) {
-               Console.WriteLine( "*************************** Zeile {0}", ++j );
-               int i = 0;
-               foreach ( string s in a ) {
-                  Console.WriteLine( "{0}: >{1}<",++i, s );
-               }
-               Console.WriteLine();
+            // Test
+            List<string> r = null;
+            r = pc.Execute( "define script hu_01 /**/ desc=\"was auch immer\"" );
+            foreach ( string s in r ) {
+               Console.WriteLine( s.ToString() );
+            }
+            Console.WriteLine( "EOT" );
+
+            r = pc.Execute( "update script hu_01 \" \"" );
+            foreach ( string s in r ) {
+               Console.WriteLine( s.ToString() );
+            }
+            Console.WriteLine( "EOT" );
+
+            r = pc.Execute( "update script hu_01 \"TEST query system\"" );
+            foreach ( string s in r ) {
+               Console.WriteLine( s.ToString() );
             }
             Console.WriteLine( "EOT" );
             Console.ReadKey();
 
-            //// Query SYSTEM
-            //Console.WriteLine( "\nQUERY SYSTEM" );
-            //Console.WriteLine( "============" );
-            //List<string> r = pc.Execute( "query system");
-            //foreach ( string s in r ) {
-            //   Console.WriteLine( s.ToString() );
-            //}
-            //Console.WriteLine( "\n============" );
-            //Console.WriteLine( "End QUERY SYSTEM" );
-            //Console.ReadKey();
+         //   // SCRIPT
+         //   List<string[]> l = pc.Query( "select command, chg_time,chg_admin, line, name from scripts" );
+         //   int j = 0;
+         //   foreach ( string[] a in l ) {
+         //      Console.WriteLine( "*************************** Zeile {0}", ++j );
+         //      int i = 0;
+         //      foreach ( string s in a ) {
+         //         Console.WriteLine( "{0}: >{1}<",++i, s );
+         //      }
+         //      Console.WriteLine();
+         //   }
+         //   Console.WriteLine( "EOT" );
+         //   Console.ReadKey();
+
+         //   // Query SYSTEM
+         //   List<string> r = pc.Execute( "query system" );
+         //   foreach ( string s in r ) {
+         //      Console.WriteLine( s.ToString() );
+         //   }
+         //   Console.WriteLine( "EOT" );
+         //   Console.ReadKey();
+
+         
          }
       }
    }
