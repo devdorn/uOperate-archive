@@ -11,7 +11,7 @@
 @interface ServerGroup : BaseOperationItem
 
 @property (nonatomic, copy) NSString *groupDescription;
-@property (nonatomic, strong) NSMutableArray *groupMembers;
+@property (nonatomic, strong) NSArray *groupMembers;
 @property (nonatomic, copy) NSString *groupName;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;

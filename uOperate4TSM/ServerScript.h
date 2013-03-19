@@ -16,7 +16,7 @@
 @property (nonatomic, copy) NSString *profile;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;
-@property (nonatomic, copy) NSArray *serverScriptCommands;
+@property (nonatomic, strong) NSArray *serverScriptCommands;
 
 @property (nonatomic, readonly) NSString *scriptCommandsAsText;
 
