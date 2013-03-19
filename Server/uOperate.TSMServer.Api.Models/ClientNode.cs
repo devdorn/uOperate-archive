@@ -66,6 +66,8 @@ NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address
         public string Contact { get; set; }
         [TsmFieldContext("BACKDELETE")]
         public string BackupDeleteAllowed { get; set; }
+        [TsmFieldContext("LASTSESS_COMMMETH")]
+        public string CommunicationMethodLastSession { get; set; }
         [TsmFieldContext("CLIENT_VERSION")]
         public int ClientVersion { get; set; }
         [TsmFieldContext("CLIENT_RELEASE")]
@@ -84,6 +86,10 @@ NODES	EMAIL_ADDRESS			    VARCHAR	512	0	FALSE	Email Address
         public string NodeType { get; set; }
         [TsmFieldContext("PASSEXP")]
         public int PasswordExpirationPeriod { get; set; }
+        [TsmFieldContext("PWSET_TIME")]
+        public DateTime PasswordSetDate { get; set; }
+        [TsmFieldContext("INVALID_PW_COUNT")]
+        public int InvalidSignOnCount { get; set; }
         [TsmFieldContext("KEEP_MP")]
         public string KeepMountPoint { get; set; }
         [TsmFieldContext("MAX_MP_ALLOWED")]
