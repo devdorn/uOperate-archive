@@ -178,8 +178,12 @@ namespace uOperate.TSMServer.Api.Data {
         }
 
         private static object ConvertToType(this string input, Type type) {
-            object result = input;
+            object result = null;
             bool notNull = !string.IsNullOrWhiteSpace(input);
+
+            if (notNull) {
+                result = input;
+            }
 
             if (type == typeof(Boolean)) {
                 result = (notNull) ? Boolean.Parse(input) : false;
