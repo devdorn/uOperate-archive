@@ -9,30 +9,11 @@
 #import "OperationsStore.h"
 #import <RestKit/RestKit.h>
 
-#import "RequestResultStatus.h"
-#import "OperationItemRefreshPostRequest.h"
-#import "Capability.h"
-#import "Drive.h"
-#import "Library.h"
-#import "LibraryVolume.h"
-#import "Datamover.h"
-#import "Path.h"
-#import "StoragePoolVolume.h"
-#import "StoragePoolSpaceTrigger.h"
-#import "SettingsStoreUserDefaults.h"
 #import "ObjectMappings.h"
 #import "SettingsManager.h"
 #import "ListFilterProperty.h"
-#import "ServerActivityLogMessage.h"
+#import "SettingsStoreUserDefaults.h"
 #import "Session.h"
-#import "TsmDatabase.h"
-#import "TsmDatabaseLog.h"
-#import "TsmDatabaseLogVolume.h"
-#import "TsmDatabaseVolume.h"
-#import "Deviceclass.h"
-#import "AdminSchedule.h"
-#import "ServerScript.h"
-#import "ServerOption.h"
 
 #define klocalServerList @"LocalServerList"
 
@@ -162,6 +143,9 @@
     [objectManager.mappingProvider setMapping:TsmDatabaseLogVolumeMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseLogVolumes"];
     [objectManager.mappingProvider setMapping:TsmDatabaseLogMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseLogs"];
     [objectManager.mappingProvider setMapping:TsmDatabaseVolumeMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseVolumes"];
+    [objectManager.mappingProvider setMapping:ServerGroupMappings.RKObjectMapping forKeyPath:@"data.serverGroups"];
+    [objectManager.mappingProvider setMapping:GroupMemberMappings.RKObjectMapping forKeyPath:@"data.groupMembers"];
+    [objectManager.mappingProvider setMapping:GroupMemberNameMappings.RKObjectMapping forKeyPath:@"data.groupMemberNames"];
     
     // routing
     RKObjectRouter *router = objectManager.router;

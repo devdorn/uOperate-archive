@@ -7,45 +7,6 @@
 //
 
 #import "ObjectMappings.h"
-#import "ActionCommand.h"
-#import "RequestResultStatus.h"
-#import "TsmServer.h"
-#import "TsmServers.h"
-#import "OperationItemRefreshPostRequest.h"
-#import "Capability.h"
-#import "ServerActivity.h"
-#import "ServerActivityLogMessage.h"
-#import "ActionCommand.h"
-#import "AdminSchedule.h"
-#import "ArCopyGroup.h"
-#import "Association.h"
-#import "BackupRestoreNode.h"
-#import "ClientNode.h"
-#import "ClientOptionSet.h"
-#import "ClientSchedule.h"
-#import "CollocationGroup.h"
-#import "ConnectedServer.h"
-#import "TsmDatabaseLog.h"
-#import "Datamover.h"
-#import "Drive.h"
-#import "Library.h"
-#import "LibraryVolume.h"
-#import "ManagementClass.h"
-#import "Path.h"
-#import "PolicySet.h"
-#import "TsmProcess.h"
-#import "ServerScript.h"
-#import "ServerScriptCommand.h"
-#import "StoragePool.h"
-#import "StoragePoolVolume.h"
-#import "TsmAdministrator.h"
-#import "TsmSession.h"
-#import "StoragePoolSpaceTrigger.h"
-#import "TsmDatabaseVolume.h"
-#import "TsmDatabase.h"
-#import "TsmDatabaseLogVolume.h"
-#import "Deviceclass.h"
-#import "ServerOption.h"
 
 @implementation ObjectMappings
 + (RKObjectMapping *)RKObjectMapping{ return nil; }
@@ -238,7 +199,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ConnectedComputer class]];
-	[mapping mapAttributes:@"archiveDeleteAllowed", @"bytesReceivedLastSession", @"bytesSendLastSession", @"communicationMethodLastSession", @"communicationWaitLastSession", @"compression", @"durationOfLastSession",@"hLAddress", @"idleWaitLastSession", @"invalidSignOnCount", @"itemKeys", @"lastAccessDate", @"lLAddress", @"locked", @"mediaWaitLastSession", @"nodeName", @"operationItemType", @"passwordSetDate", @"registeringAdmin", @"registrationDate", @"url", @"name", nil];
+	[mapping mapAttributes:@"archiveDeleteAllowed", @"bytesReceivedLastSession", @"bytesSendLastSession",  @"communicationWaitLastSession", @"compression", @"durationOfLastSession",@"hLAddress", @"idleWaitLastSession", @"itemKeys", @"lastAccessDate", @"lLAddress", @"locked", @"mediaWaitLastSession", @"nodeName", @"operationItemType", @"registeringAdmin", @"registrationDate", @"url", @"name", nil];
 	return mapping;
 }
 @end
@@ -299,7 +260,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ConnectedServer class]];
-	[mapping mapAttributes:@"allowReplacement", @"archiveDeleteAllowed", @"bytesReceivedLastSession", @"bytesSendLastSession", @"communicationMethodLastSession", @"communicationWaitLastSession", @"compression", @"durationOfLastSession", @"graceDeletionPeriod",@"hLAddress", @"idleWaitLastSession", @"invalidSignOnCount", @"itemKeys", @"lastAccessDate", @"lLAddress", @"locked", @"mediaWaitLastSession", @"nodeName", @"operationItemType", @"passwordSetDate", @"profile", @"registeringAdmin", @"registrationDate", @"serverName", @"serverPasswordSet", @"url", @"validateProtocol", @"virtualVolumeInvalidSignOnCount", @"virtualVolumePasswordSet", @"virtualVolumePasswordSetDate", @"name", nil];
+	[mapping mapAttributes:@"allowReplacement", @"archiveDeleteAllowed", @"bytesReceivedLastSession", @"bytesSendLastSession", @"communicationWaitLastSession", @"compression", @"durationOfLastSession", @"graceDeletionPeriod",@"hLAddress", @"idleWaitLastSession",  @"itemKeys", @"lastAccessDate", @"lLAddress", @"locked", @"mediaWaitLastSession", @"nodeName", @"operationItemType", @"profile", @"registeringAdmin", @"registrationDate", @"serverName", @"serverPasswordSet", @"url", @"validateProtocol", @"virtualVolumeInvalidSignOnCount", @"virtualVolumePasswordSet", @"virtualVolumePasswordSetDate", @"name", nil];
     
     [mapping mapKeyPath:@"description" toAttribute:@"connectedServerDescription"];
     
@@ -347,6 +308,29 @@
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Library class]];
 	[mapping mapAttributes:@"acsId", @"autolabel", @"externalMgr",@"itemKeys", @"lanFree", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"librarySerial", @"libraryType", @"obeyMountRetention", @"operationItemType", @"primaryLibMgr", @"privateCategory", @"relabelScratch", @"resetDrives", @"scratchCategory", @"shared", @"wormScratchCat", @"name", nil];
+	return mapping;
+}
+@end
+
+
+#pragma mark - GroupMemberMappings
+
+@implementation GroupMemberMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[GroupMember class]];
+	[mapping mapAttributes:@"groupName", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"memberName", @"name", @"operationItemType", nil];
+	return mapping;
+}
+@end
+
+#pragma mark - GroupMemberNameMappings
+
+@implementation GroupMemberNameMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[GroupMemberName class]];
+	[mapping mapAttributes:@"itemKeys", @"name", @"operationItemType", nil];
 	return mapping;
 }
 @end
@@ -539,6 +523,20 @@
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[TsmAdministrator class]];
 	[mapping mapAttributes:@"administratorName", @"analystPrivilege", @"clientAccessPrivilege", @"clientOwnerPrivilege", @"contact", @"emailAddress",@"invalidSignOnCount", @"itemKeys", @"lastAccessDate", @"locked", @"operationItemType", @"operatorPrivilege", @"passwordExpirationPeriod", @"passwordSetDate", @"policyPrivilege", @"profile", @"registeringAdmin", @"registrationDate", @"storagePrivilege", @"systemPrivilege", @"name", nil];
+	return mapping;
+}
+@end
+
+#pragma mark - ServerGroupMappings
+
+@implementation ServerGroupMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ServerGroup class]];
+	[mapping mapAttributes:@"groupDescription", @"groupName", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"name", @"operationItemType", @"profile", nil];
+    
+    [mapping mapKeyPath:@"groupMembers" toRelationship:@"groupMembers" withMapping:GroupMember.RKObjectMapping];
+    
 	return mapping;
 }
 @end
