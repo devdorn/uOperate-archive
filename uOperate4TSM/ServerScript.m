@@ -224,7 +224,7 @@
     NSString *defineString = [NSString stringWithFormat:@"DEFine SCRIpt %@", scriptName];
     
     // first line define, then update!
-    defineString = [defineString stringByAppendingFormat:@" %@", [Common stringWithSpacesQuoted:commandLines[0]]];
+    defineString = [defineString stringByAppendingFormat:@" %@ Line=001", [Common stringWithSpacesQuoted:commandLines[0]]];
     
     if (description.length) {
         defineString = [defineString stringByAppendingFormat:@" DESCription=%@", [Common stringWithSpacesQuoted:description]];
