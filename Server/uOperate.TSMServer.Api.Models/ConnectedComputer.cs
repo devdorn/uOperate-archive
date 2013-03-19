@@ -8,9 +8,9 @@ namespace uOperate.TSMServer.Api.Models {
     public class ConnectedComputer : BaseOperationItem {
         [TsmFieldContext("COMPRESSION")]
         public string Compression { get; set; }
-        [TsmFieldContext("DOMAIN_NAME")]
+        [TsmFieldContext("HL_ADDRESS")]
         public string HLAddress { get; set; }
-        [TsmFieldContext("DOMAIN_NAME")]
+        [TsmFieldContext("LL_ADDRESS")]
         public string LLAddress { get; set; }
         [TsmFieldContext("LOCKED")]
         public string Locked { get; set; }
@@ -24,8 +24,6 @@ namespace uOperate.TSMServer.Api.Models {
         public DateTime RegistrationDate { get; set; }
         [TsmFieldContext("REG_ADMIN")]
         public string RegisteringAdmin { get; set; }
-        [TsmFieldContext("LASTSESS_COMMMETH")]
-        public string CommunicationMethodLastSession { get; set; }
         [TsmFieldContext("LASTSESS_RECVD")]
         public decimal BytesReceivedLastSession { get; set; }
         [TsmFieldContext("LASTSESS_SENT")]
@@ -38,9 +36,5 @@ namespace uOperate.TSMServer.Api.Models {
         public float CommunicationWaitLastSession { get; set; }
         [TsmFieldContext("LASTSESS_MEDIAWAIT")]
         public float MediaWaitLastSession { get; set; }
-        [TsmFieldContext("PWSET_TIME")]
-        public DateTime PasswordSetDate { get; set; }
-        [TsmFieldContext("INVALID_PW_COUNT")]
-        public int InvalidSignOnCount { get; set; }
     }
 }

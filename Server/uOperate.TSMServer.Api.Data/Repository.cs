@@ -341,6 +341,30 @@ namespace uOperate.TSMServer.Api.Data {
             return result;
         }
 
+        public RepositoryResult<GroupMemberName> GetServerGroupMembers() {
+            // normal select
+            List<ServerGroup> roughDataServerGroups = QueryHelper.QueryAllItems<ServerGroup>(tsmController, currentServer.Version);
+            List<ConnectedServer> roughDataServers = QueryHelper.QueryAllItems<ConnectedServer>(tsmController, currentServer.Version);
+
+            List<GroupMemberName> data = new List<GroupMemberName>();
+
+            foreach (var item in roughDataServerGroups) {
+                data.Add(new GroupMemberName(item.GroupName));
+            }
+
+            foreach (var item in roughDataServers) {
+                data.Add(new GroupMemberName(item.ServerName));
+            }
+
+            // prepare the result
+            RepositoryResult<GroupMemberName> result = new RepositoryResult<GroupMemberName> {
+                Data = data.OrderBy(d => d.Name).ToList(),
+                MaxFilteredRecordCount = data.Count(),
+                MaxRecordCount = data.Count()
+            };
+
+            return result;
+        }
 
         #endregion
 

@@ -51,7 +51,8 @@
         TsmDatabaseLogSpaceTrigger,
         ServerOption,
         ServerGroup,
-        GroupMember
+        GroupMember,
+        GroupMemberName
     }
 
     public enum ServerActivityType {

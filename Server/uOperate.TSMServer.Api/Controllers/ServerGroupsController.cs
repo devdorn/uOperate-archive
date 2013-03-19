@@ -1,4 +1,6 @@
-﻿using System;
+﻿using AttributeRouting;
+using AttributeRouting.Web.Http;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -20,6 +22,26 @@ namespace uOperate.TSMServer.Api.Controllers {
 
             var result = new ApiResult {
                 Data = new { ServerGroups = repoResult.Data },
+                ResultStatus = {
+                    MaxRecordCount = repoResult.MaxRecordCount,
+                    MaxFilteredRecordCount = repoResult.MaxFilteredRecordCount
+                }
+            };
+            return Request.CreateResponse(HttpStatusCode.OK, result);
+        }
+
+        public HttpResponseMessage GetMemberList(string serverId, bool members) {
+            if (!members) {
+                return GetListForServer(serverId);
+            }
+
+            RepositoryResult<GroupMemberName> repoResult = null;
+            using (var repo = new Repository(serverId)) {
+                repoResult = repo.GetServerGroupMembers();
+            }
+
+            var result = new ApiResult {
+                Data = new { GroupMemberItems = repoResult.Data },
                 ResultStatus = {
                     MaxRecordCount = repoResult.MaxRecordCount,
                     MaxFilteredRecordCount = repoResult.MaxFilteredRecordCount

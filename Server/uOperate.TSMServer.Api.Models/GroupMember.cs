@@ -27,4 +27,14 @@ GROUP_MEMBER	CHG_ADMIN			VARCHAR	64	0	FALSE	Last Update by (administrator)
             this.OperationItemType = OperationItemType.GroupMember;
         }
     }
+
+    public class GroupMemberName : BaseOperationItem {
+        public GroupMemberName(string name) : this() {
+            this.Name = name;
+        }
+
+        public GroupMemberName() {
+            this.OperationItemType = OperationItemType.GroupMemberName;
+        }
+    }
 }
