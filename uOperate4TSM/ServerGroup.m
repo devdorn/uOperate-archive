@@ -12,6 +12,10 @@
 #import "OperationItemAction.h"
 #import "GroupMember.h"
 
+#import "OperationItemActionParameter.h"
+#import "OperationItemActionParameterValue.h"
+#import "OperationItemActionParameterComplexValue.h"
+
 @implementation ServerGroup
 
 + (OperationItemType)operationItemTypeForClass {
@@ -94,12 +98,12 @@
     if (operationItemAction.identifier == 40406) {
         result = [[NSMutableArray alloc] init];
         
-        NSString *memberString = [operationItemAction operationItemActionParameterForName:@"member_name"].content;
-        
+        OperationItemActionParameter *param = [operationItemAction operationItemActionParameterForName:@"member_name"];
+         
         NSArray *members;
         
-        if (memberString) {
-            members = [memberString componentsSeparatedByString:@","];
+        if (param.hasContent) {
+            members = param.parameterValue.operationItemActionParameterValues;
         }
         
         // command is mandatory!
@@ -107,14 +111,12 @@
             return result;
         }
         
-        
-        
         /* DELETE */
         NSMutableArray *deleteMembers = [[NSMutableArray alloc] init];
         
         for (GroupMember *m in self.groupMembers) {
             NSInteger idx = [members indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-                if ([Common string:m.memberName isEqualToString:obj]) {
+                if ([Common string:m.memberName isEqualToString:((OperationItemActionParameterValue *)obj).content]) {
                     *stop = YES;
                     return YES;
                 }
@@ -135,9 +137,9 @@
         /* DEFINE */
         NSMutableArray *newMembers = [[NSMutableArray alloc] init];
         
-        for (NSString *name in members) {
+        for (OperationItemActionParameterValue *val in members) {
             NSInteger idx = [self.groupMembers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
-                if ([Common string:name isEqualToString:((GroupMember *)obj).memberName]) {
+                if ([Common string:val.content isEqualToString:((GroupMember *)obj).memberName]) {
                     *stop = YES;
                     return YES;
                 }
@@ -145,7 +147,7 @@
             }];
             
             if (idx == NSNotFound) {
-                [newMembers addObject:name];
+                [newMembers addObject:val.content];
             }
         }
         
