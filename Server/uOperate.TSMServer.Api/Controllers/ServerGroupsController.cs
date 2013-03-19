@@ -41,7 +41,7 @@ namespace uOperate.TSMServer.Api.Controllers {
             }
 
             var result = new ApiResult {
-                Data = new { GroupMemberItems = repoResult.Data },
+                Data = new { GroupMemberNames = repoResult.Data },
                 ResultStatus = {
                     MaxRecordCount = repoResult.MaxRecordCount,
                     MaxFilteredRecordCount = repoResult.MaxFilteredRecordCount
