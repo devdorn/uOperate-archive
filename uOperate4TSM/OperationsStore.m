@@ -2662,7 +2662,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testItem.name = [self stringWithString:@"memberName" andCounter:20 *i];
         
         testItem.server = server;
-        testItem.name = testItem.title;
         testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
         
         [result addObject:testItem];

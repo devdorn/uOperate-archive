@@ -33,7 +33,32 @@
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:ServerGroup.operationItemTypeForClass andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
+    
+    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SERVERGRoup"                                                                                                    inArray:result];
+    
+    OperationItemAction *updateAction = [OperationItemActionsReader operationItemActionForName:@"UPDate SERVERGRoup"                                                                                                    inArray:result];
+   
+    OperationItemAction *copyAction = [OperationItemActionsReader operationItemActionForName:@"COPy SERVERGRoup"                                                                                                    inArray:result];
+    
+    OperationItemAction *renameAction = [OperationItemActionsReader operationItemActionForName:@"REName SERVERGRoup"                                                                                                    inArray:result];
+    
+    OperationItemAction *editGrpAction = [OperationItemActionsReader operationItemActionForName:@"Edit GRPMember"                                                                                                    inArray:result];
 
+    
+    if (operationItems.count == 0) {
+        //
+        // only "Define" - Action!
+        //
+        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
+    } else {
+        defineAction.hidden = YES;
+    }
+    
+    updateAction.hidden = (operationItems.count != 1);
+    copyAction.hidden = (operationItems.count != 1);
+    renameAction.hidden = (operationItems.count != 1);
+    editGrpAction.hidden = (operationItems.count != 1);
+    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
@@ -61,6 +86,79 @@
     }
     return [result componentsJoinedByString:@","];
 }
+
+- (NSArray *)customExecutionCommandsForAction:(OperationItemAction *)operationItemAction {
+    NSMutableArray *result;
+    
+    // edit 
+    if (operationItemAction.identifier == 40406) {
+        result = [[NSMutableArray alloc] init];
+        
+        NSString *memberString = [operationItemAction operationItemActionParameterForName:@"member_name"].content;
+        
+        NSArray *members;
+        
+        if (memberString) {
+            members = [memberString componentsSeparatedByString:@","];
+        }
+        
+        // command is mandatory!
+        if (members.count == 0) {
+            return result;
+        }
+        
+        
+        
+        /* DELETE */
+        NSMutableArray *deleteMembers = [[NSMutableArray alloc] init];
+        
+        for (GroupMember *m in self.groupMembers) {
+            NSInteger idx = [members indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                if ([Common string:m.memberName isEqualToString:obj]) {
+                    *stop = YES;
+                    return YES;
+                }
+                return NO;
+            }];
+            
+            if (idx == NSNotFound) {
+                [deleteMembers addObject:m.memberName];
+            }
+        }
+        
+        if (deleteMembers.count > 0) {
+            [result addObject:[NSString stringWithFormat:@"DELete GRPMEMber %@ %@",
+                               self.groupName,
+                               [deleteMembers componentsJoinedByString:@","]]];
+        }
+
+        /* DEFINE */
+        NSMutableArray *newMembers = [[NSMutableArray alloc] init];
+        
+        for (NSString *name in members) {
+            NSInteger idx = [self.groupMembers indexOfObjectPassingTest:^BOOL(id obj, NSUInteger idx, BOOL *stop) {
+                if ([Common string:name isEqualToString:((GroupMember *)obj).memberName]) {
+                    *stop = YES;
+                    return YES;
+                }
+                return NO;
+            }];
+            
+            if (idx == NSNotFound) {
+                [newMembers addObject:name];
+            }
+        }
+        
+        if (newMembers.count > 0) {
+            [result addObject:[NSString stringWithFormat:@"DEFine GRPMEMber %@ %@",
+                               self.groupName,
+                               [newMembers componentsJoinedByString:@","]]];
+        }
+    }
+    
+    return result;
+}
+
 
 - (OperationItemType)operationItemType {
     return [ServerGroup operationItemTypeForClass];
