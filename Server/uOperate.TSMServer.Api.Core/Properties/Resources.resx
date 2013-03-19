@@ -225,6 +225,10 @@ Verb State: {19}</value>
     <value>The dsmadmc process is already running. Cannot set property '{0}' because of its usage as command line option of the already running process.</value>
     <comment>DsmadmCommandProcessor</comment>
   </data>
+  <data name="MsgSessionNotEstablished" xml:space="preserve">
+    <value>A session was not established. The dsmadmc process ist not working proper.</value>
+    <comment>DsmadmCommandProcessor</comment>
+  </data>
   <data name="RegKeyTsmAdminClient" xml:space="preserve">
     <value>SOFTWARE\IBM\ADSM\CurrentVersion\AdminClient</value>
     <comment>DsmadmCommandProcessor</comment>

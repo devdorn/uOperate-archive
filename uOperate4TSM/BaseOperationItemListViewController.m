@@ -306,14 +306,10 @@
             if ([self sortView] && !self.shouldReloadFilteredDataFromServer) {
                 [[self sortView] triggerSortWithCurrentValues];
             }
-            
-            self.currentActions = [self operationItemActionsForSelectedOperationItems];
-            [self enableActionButton:([self.currentActions count] > 0)];
-            
-//            if (self.selectedItems.count == 0) {
-//                [self enableActionButton:NO];
-//            }
         }
+        
+        self.currentActions = [self operationItemActionsForSelectedOperationItems];
+        [self enableActionButton:([self.currentActions count] > 0)];
         
         [self updateLastRefreshDateViewWithCurrentDate];
         [[self tableView] reloadData];

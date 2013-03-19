@@ -67,9 +67,12 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          lock ( lck ) {
             // Wenn die Session bereits einen Eintrag in der Liste der aktiven Sessions existiert,
             // wird der Prozess verwendet, welcher diesem Eintrag zugeordnet ist.
-            try {
-               return ( processDict[sessionDict[sessionGuid]] );
-            } catch ( KeyNotFoundException ) {
+            Guid tmpCommandProcessorGuid = Guid.Empty;
+            if ( sessionDict.TryGetValue( sessionGuid, out tmpCommandProcessorGuid ) == true ) {
+               DsmadmCommandProcessor tmpCommandProcessor = null;
+               if ( processDict.TryGetValue( tmpCommandProcessorGuid, out tmpCommandProcessor ) == true ) {
+                  return ( tmpCommandProcessor );
+               }
             }
             // Prüfung, ob ein Prozess mit den entsprechenden Eigenschaften im Prozess-Pool 
             // existiert, welcher noch keiner Session zugeordnet ist.
@@ -101,12 +104,24 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
                throw new DsmadmException( string.Format( Properties.Resources.MsgProcessNotStarted,
                   cmdProcess.DsmadmcProcess.ExitCode ) );
             }
+            bool established = false;
             foreach ( StringBuilder s in l ) {
+               // Alle Fehlermeldungen führen zu einer Exception
                if ( Regex.IsMatch( s.ToString(), @"^AN[RS]([0-9]{4})[DES]",
                RegexOptions.CultureInvariant | RegexOptions.Compiled ) == true ) {
                   throw new DsmadmException( string.Format( Properties.Resources.MsgProcessNotStarted,
                      s.ToString() ) );
                }
+               // Suche nach Session-established-Meldung
+               if ( established == false ) {
+                  established = Regex.IsMatch( s.ToString(), @"^(Session established with server).+",
+                     RegexOptions.CultureInvariant | RegexOptions.Compiled );
+               }
+            }
+            // wenn keine Session-established-Meldung in Ausgabe war, wird eine 
+            // Exception ausgelöst.
+            if ( established == false ) {
+               throw new DsmadmException( Properties.Resources.MsgSessionNotEstablished );
             }
             // Prozess in Prozess-Pool aufnehmen
             processCandidate = Guid.NewGuid();
@@ -116,7 +131,6 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          }
          // Prozess zurückliefern
          return ( cmdProcess );
-
       }
 
       /// <summary>
@@ -136,18 +150,20 @@ namespace uOperate.TSMServer.Api.Core.Dsm {
          lock ( lck ) {
             try {
                // zugeordneter Prozess ermitteln
-               processGuid = sessionDict[sessionGuid];
+               if ( sessionDict.TryGetValue( sessionGuid, out processGuid ) == false ) {
+                  processGuid = Guid.Empty;
+               }
                // Session aus Sessionliste entfernen
                sessionDict.Remove( sessionGuid );
-            } catch ( KeyNotFoundException ) {
+            } catch {
             }
             // Prozess aus Prozess-Pool entfernen
             if ( ( remainInPool == false ) && ( processGuid != Guid.Empty ) ) {
                try {
                   // Prozess stoppen
-                  DsmadmCommandProcessor c = processDict[processGuid];
-                  if ( c != null ) {
-                     c.StartProcess();
+                  DsmadmCommandProcessor c = null;
+                  if ( ( processDict.TryGetValue( processGuid, out c ) == true ) && ( c != null ) ) {
+                     c.StopProcess();
                   }
                   // Eintrag aus Dictonary entfernen
                   processDict.Remove( processGuid );

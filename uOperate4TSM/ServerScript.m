@@ -107,17 +107,6 @@
         NSArray *commandLines;
         
         if (command) {
-            // get rid of whitespace lines
-            /*NSArray *rawCommandLines = [command componentsSeparatedByString:@"\n"];
-            NSMutableArray *commandLineWoSpace = [[NSMutableArray alloc] init];
-            for (NSString *line in rawCommandLines) {
-                NSString *newLine = [line stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-                if (newLine.length) {
-                    [commandLineWoSpace addObject:newLine];
-                }
-            }
-            commandLines = [[NSArray alloc] initWithArray:commandLineWoSpace];*/
-
             commandLines = [command componentsSeparatedByString:@"\n"];
         }
         
@@ -184,8 +173,6 @@
                 [result addObject:[NSString stringWithFormat:@"DELete SCRIpt %@ Line=%03d",
                                    self.scriptName, cmd.lineNumber]];
             }
-
-//            XLog(@"DELete SCRIpt %@ Line=%03d", self.scriptName, cmd.lineNumber);
         }
         
         // no lines only description update
