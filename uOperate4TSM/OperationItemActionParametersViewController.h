@@ -39,6 +39,7 @@ didChangeOperationItemActionParametersOfOperationItemAction:(OperationItemAction
 @property (nonatomic, strong) OperationItemAction *operationItemAction;
 @property (nonatomic, strong) NSMutableDictionary *sectionHeaders;
 @property (nonatomic, strong) NSMutableDictionary *sectionFooters;
+@property (nonatomic, strong) UIBarButtonItem *executeButton;
 
 + (UITableViewCell *)tableView:(UITableView *)tableView cellForOperationItemActionParameter:(OperationItemActionParameter *) parameter andIndexPath:(NSIndexPath *)indexPath;
 

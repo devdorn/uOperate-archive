@@ -46,12 +46,12 @@
     [[self navigationItem] setLeftBarButtonItem:_cancelButton animated:YES];
     _cancelButton.accessibilityLabel = @"Cancel parameter editing";
     
-    _executeButton = [[UIBarButtonItem alloc] initWithTitle:
+    self.executeButton = [[UIBarButtonItem alloc] initWithTitle:
                    [Common localizedStringWithLocalisationPrefix:@"OperationItemActionParametersViewController.executeButton.text"] style:UIBarButtonItemStylePlain target:self action:@selector(done:)];
-    [_executeButton setEnabled:NO];
-    _executeButton.accessibilityLabel = @"Execute action disabled";
+    [self.executeButton setEnabled:NO];
+    self.executeButton.accessibilityLabel = @"Execute action disabled";
     
-    [[self navigationItem] setRightBarButtonItem:_executeButton animated:YES];
+    [[self navigationItem] setRightBarButtonItem:self.executeButton animated:YES];
 }
 
 - (void)viewDidLoad {
@@ -79,12 +79,12 @@
         }
     }
 
-    [_executeButton setEnabled:self.operationItemAction.isValidForExecution];
+    [self.executeButton setEnabled:self.operationItemAction.isValidForExecution];
     
-    if (_executeButton.isEnabled) {
-        _executeButton.accessibilityLabel = @"Execute action";
+    if (self.executeButton.isEnabled) {
+        self.executeButton.accessibilityLabel = @"Execute action";
     } else {
-        _executeButton.accessibilityLabel = @"Execute action disabled";
+        self.executeButton.accessibilityLabel = @"Execute action disabled";
     }
     
     // deletes nil values and set invalid values to nil
@@ -161,12 +161,12 @@
        isValid = [self.delegate operationItemActionParametersViewController:self evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]
          withChangedParameter:parameter];
 
-       _executeButton.enabled = self.operationItemAction.isValidForExecution && isValid;
+       self.executeButton.enabled = self.operationItemAction.isValidForExecution && isValid;
          
-       if (_executeButton.isEnabled) {
-           _executeButton.accessibilityLabel = @"Execute action";
+       if (self.executeButton.isEnabled) {
+           self.executeButton.accessibilityLabel = @"Execute action";
        } else {
-           _executeButton.accessibilityLabel = @"Execute action disabled";
+           self.executeButton.accessibilityLabel = @"Execute action disabled";
        }
      }
 }
