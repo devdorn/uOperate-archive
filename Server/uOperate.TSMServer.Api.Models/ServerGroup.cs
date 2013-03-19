@@ -19,7 +19,7 @@ SERVER_GROUP	PROFILE			VARCHAR	500	0	TRUE	Managing profile                      
         [TsmFieldContext("GROUP_NAME", IsPrimaryKey = true)]
         public string GroupName { get; set; }
         [TsmFieldContext("DESCRIPTION")]
-        public string Description { get; set; }
+        public string GroupDescription { get; set; }
         [TsmFieldContext("PROFILE")]
         public string Profile { get; set; }
         [TsmFieldContext("CHG_ADMIN")]
