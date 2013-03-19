@@ -16,5 +16,8 @@
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;
 @property (nonatomic, copy) NSString *profile;
+@property (nonatomic, readonly) NSString *groupMembersAsString;
+@property (nonatomic, readonly) NSString *groupMembersAsFormatedString;
+
 
 @end

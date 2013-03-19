@@ -15,7 +15,7 @@
     self = [super init];
     if (self) {
         self.sourceItemClass = [ServerOption class];
-        self.title = [Common localizedString:@"ServerOption" withLocalisationPrefix:@"ServerOptionListViewController"];
+        self.title = [Common localizedString:@"ServerOptions" withLocalisationPrefix:@"ServerOptionListViewController"];
         [self initSortView];
     }
     return self;

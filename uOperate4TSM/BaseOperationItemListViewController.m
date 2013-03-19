@@ -1059,8 +1059,11 @@
     // values are set, in this method we have to call the real process (execute!)
     // override/re-implement, if you want something special....
     if (operationItemAction) {
+        actionParametersViewController.executeButton.enabled = NO;
+        
         [operationItemAction saveChoosenParameterValuesAsUserDefault];
         [self postCommandForPropertyDialogWithBlock:^(id data, NSError *error) {
+            actionParametersViewController.executeButton.enabled = YES;
             if (error) {
                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
                 [alert show];

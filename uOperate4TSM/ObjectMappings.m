@@ -535,7 +535,7 @@
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ServerGroup class]];
 	[mapping mapAttributes:@"groupDescription", @"groupName", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"name", @"operationItemType", @"profile", nil];
     
-    [mapping mapKeyPath:@"groupMembers" toRelationship:@"groupMembers" withMapping:GroupMember.RKObjectMapping];
+    [mapping mapKeyPath:@"groupMembers" toRelationship:@"groupMembers" withMapping:GroupMemberMappings.RKObjectMapping];
     
 	return mapping;
 }

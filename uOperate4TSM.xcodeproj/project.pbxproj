@@ -222,6 +222,10 @@
 		01822BCB16F87A8200C63354 /* GroupMember.m in Sources */ = {isa = PBXBuildFile; fileRef = 01822BC916F87A8000C63354 /* GroupMember.m */; };
 		01822BCE16F8838E00C63354 /* GroupMemberName.m in Sources */ = {isa = PBXBuildFile; fileRef = 01822BCD16F8838D00C63354 /* GroupMemberName.m */; };
 		01822BCF16F8838E00C63354 /* GroupMemberName.m in Sources */ = {isa = PBXBuildFile; fileRef = 01822BCD16F8838D00C63354 /* GroupMemberName.m */; };
+		01822BD216F89A1E00C63354 /* ServerGroupListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01822BD116F89A1D00C63354 /* ServerGroupListViewController.m */; };
+		01822BD316F89A1E00C63354 /* ServerGroupListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01822BD116F89A1D00C63354 /* ServerGroupListViewController.m */; };
+		01822BD516F89D4800C63354 /* ServerGroupActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01822BD416F89D4800C63354 /* ServerGroupActions.plist */; };
+		01822BD616F89D4800C63354 /* ServerGroupActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01822BD416F89D4800C63354 /* ServerGroupActions.plist */; };
 		01839E3815DBA1B600753A95 /* AuthenticationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01839E3615DBA1B600753A95 /* AuthenticationViewController.m */; };
 		0185921216DCE9E900A3B9AC /* StoragePoolVolumeActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0185921116DCE9E900A3B9AC /* StoragePoolVolumeActions.plist */; };
 		0185921316DCE9E900A3B9AC /* StoragePoolVolumeActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0185921116DCE9E900A3B9AC /* StoragePoolVolumeActions.plist */; };
@@ -1162,6 +1166,9 @@
 		01822BC916F87A8000C63354 /* GroupMember.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GroupMember.m; sourceTree = "<group>"; };
 		01822BCC16F8838B00C63354 /* GroupMemberName.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GroupMemberName.h; sourceTree = "<group>"; };
 		01822BCD16F8838D00C63354 /* GroupMemberName.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GroupMemberName.m; sourceTree = "<group>"; };
+		01822BD016F89A1D00C63354 /* ServerGroupListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServerGroupListViewController.h; sourceTree = "<group>"; };
+		01822BD116F89A1D00C63354 /* ServerGroupListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServerGroupListViewController.m; sourceTree = "<group>"; };
+		01822BD416F89D4800C63354 /* ServerGroupActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = ServerGroupActions.plist; sourceTree = "<group>"; };
 		01839E3515DBA1B600753A95 /* AuthenticationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AuthenticationViewController.h; sourceTree = "<group>"; };
 		01839E3615DBA1B600753A95 /* AuthenticationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AuthenticationViewController.m; sourceTree = "<group>"; };
 		0185921116DCE9E900A3B9AC /* StoragePoolVolumeActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = StoragePoolVolumeActions.plist; sourceTree = "<group>"; };
@@ -1778,6 +1785,7 @@
 				015A22D816EE260000356B21 /* TsmDatabaseVolumeActions.plist */,
 				015A22D716EE260000356B21 /* TsmDatabaseLogVolumeActions.plist */,
 				01421B8216F1EB0D007ED810 /* ServerOptionActions.plist */,
+				01822BD416F89D4800C63354 /* ServerGroupActions.plist */,
 				01421B8316F1EB0D007ED810 /* ServerScriptActions.plist */,
 			);
 			name = OperationItemActionLists;
@@ -2065,6 +2073,8 @@
 				01421B7F16F1E335007ED810 /* ServerOptionListViewController.m */,
 				01421B8C16F23755007ED810 /* ServerScriptItemDetailListViewController.h */,
 				01421B8D16F23757007ED810 /* ServerScriptItemDetailListViewController.m */,
+				01822BD016F89A1D00C63354 /* ServerGroupListViewController.h */,
+				01822BD116F89A1D00C63354 /* ServerGroupListViewController.m */,
 			);
 			name = OperationItemViewController;
 			sourceTree = "<group>";
@@ -3014,6 +3024,7 @@
 				01B6982216F0E1B800E06260 /* RegexTestViewController.xib in Resources */,
 				01421B8516F1EB0E007ED810 /* ServerOptionActions.plist in Resources */,
 				01421B8716F1EB0E007ED810 /* ServerScriptActions.plist in Resources */,
+				01822BD616F89D4800C63354 /* ServerGroupActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3251,6 +3262,7 @@
 				01B6982116F0E1B800E06260 /* RegexTestViewController.xib in Resources */,
 				01421B8416F1EB0E007ED810 /* ServerOptionActions.plist in Resources */,
 				01421B8616F1EB0E007ED810 /* ServerScriptActions.plist in Resources */,
+				01822BD516F89D4800C63354 /* ServerGroupActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3495,6 +3507,7 @@
 				01822BC316F87A6B00C63354 /* ServerGroup.m in Sources */,
 				01822BCB16F87A8200C63354 /* GroupMember.m in Sources */,
 				01822BCF16F8838E00C63354 /* GroupMemberName.m in Sources */,
+				01822BD316F89A1E00C63354 /* ServerGroupListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3662,6 +3675,7 @@
 				01822BC216F87A6B00C63354 /* ServerGroup.m in Sources */,
 				01822BCA16F87A8200C63354 /* GroupMember.m in Sources */,
 				01822BCE16F8838E00C63354 /* GroupMemberName.m in Sources */,
+				01822BD216F89A1E00C63354 /* ServerGroupListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
