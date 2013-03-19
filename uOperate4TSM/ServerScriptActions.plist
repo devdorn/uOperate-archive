@@ -33,8 +33,10 @@
                         <string>DESCription</string>
                         <key>Type</key>
                         <string>TextParameter</string>
+                        <key>Information</key>
+                        <string>max. 255 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
+                        <string><![CDATA[^.{1,255}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -80,8 +82,10 @@
                         <string>scriptDescription</string>
                         <key>Type</key>
                         <string>TextParameter</string>
+                        <key>Information</key>
+                        <string>max. 255 characters</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
+                        <string><![CDATA[^.{1,255}$]]></string>
                     </dict>
 				</array>
             </dict>
@@ -142,7 +146,7 @@
                         <key>NamelesParameter</key>
                         <true />
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^.{1,255}$]]></string>
+                        <string><![CDATA[A-Z_][A-Z0-9_]{0,29}]]></string>
                     </dict>
 				</array>
             </dict>
@@ -172,7 +176,7 @@
                         <key>NamelesParameter</key>
                         <true />
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^.{1,255}$]]></string>
+                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
                     </dict>
 				</array>
             </dict>
@@ -199,8 +203,10 @@
                         <true />
                         <key>WithSpacesQuoted</key>
                         <false />
+                        <key>Information</key>
+                        <string>parameter1 [parameter2 ...]</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^.+(,.+)?$]]></string>
+                        <string><![CDATA[^.+( .+)?$]]></string>
                     </dict>
 				</array>
             </dict>
