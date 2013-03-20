@@ -87,7 +87,15 @@
 
 - (void)initObjectMappingsForObjectManager:(RKObjectManager *)objectManager {
     // Date/Time mapping > Restkit mapps with UTC (00:00)
-    [RKObjectMapping addDefaultDateFormatterForString:@"yyyy-MM-dd'T'HH:mm:ss'Z'" inTimeZone:[NSTimeZone timeZoneWithAbbreviation:[[SettingsManager sharedManager]timeZoneForRestkitMapping]]];
+    // be careful: addDefaultDateFormatterForString doesn't work for iOS 5.* (don't ask!) maybe "en_US_POSIX" is the issue....
+    // so we use the "Un-Convenience Methods
+    static NSDateFormatter *preferredDateFormatter = nil;
+    if (preferredDateFormatter == nil) {
+        preferredDateFormatter = [[NSDateFormatter alloc] init];
+        preferredDateFormatter.dateFormat = @"yyyy-MM-dd'T'HH:mm:ss'Z'";
+        preferredDateFormatter.timeZone = [NSTimeZone timeZoneWithAbbreviation:[[SettingsManager sharedManager]timeZoneForRestkitMapping]];
+    }
+    [RKObjectMapping addDefaultDateFormatter:preferredDateFormatter];
     
     // mapping
     [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"status"];
