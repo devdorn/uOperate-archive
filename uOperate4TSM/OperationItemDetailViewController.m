@@ -26,6 +26,15 @@
 
 -(void)loadView {
     [super loadView];
+    
+    if (!Common.isIPad) {
+        // iPhone handling
+        _frame = CGRectMake(self.view.frame.origin.x,
+                            self.view.frame.origin.y,
+                            self.view.frame.size.width,
+                            self.view.frame.size.height);
+    }
+    
     self.labelView = [[LabelValueView alloc]
                                  initWithLabelAndValueCollection:[self.detailObject labelValueListFromObject] 
                                  andFrame:CGRectMake(_frame.origin.x, _frame.origin.y, _frame.size.width, _frame.size.height)];
