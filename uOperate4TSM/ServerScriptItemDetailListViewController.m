@@ -36,7 +36,7 @@
         for (ServerScriptCommand *cmd in ((ServerScript *)self.detailObject).serverScriptCommands) {
             // with 0000 number format for line
 //            [lines addObject:[NSString stringWithFormat:@"%04d %@", cmd.lineNumber, cmd.command]];
-             [lines addObject:cmd.command];
+            [lines addObject:(cmd.command == nil) ? @"" : cmd.command];
         }
     }
     

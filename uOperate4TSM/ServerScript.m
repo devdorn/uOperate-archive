@@ -74,9 +74,9 @@
             counter++;
             if (counter == self.serverScriptCommands.count) {
                 // last row
-                [result appendFormat:@"%@", cmd.command];
+                [result appendFormat:@"%@",  ((cmd.command == nil) ? @"" : cmd.command)];
             } else {
-                [result appendFormat:@"%@\n", cmd.command];
+                [result appendFormat:@"%@\n", ((cmd.command == nil) ? @"" : cmd.command)];
             }
         }
         return result;
@@ -137,7 +137,7 @@
                 ServerScriptCommand *cmd = [self.serverScriptCommands objectAtIndex:i];
                 if (cmd.lineNumber > 0) {
                     NSString *newCommand = [commandLines objectAtIndex:i];
-                    if (![newCommand isEqualToString:cmd.command]) {
+                    if (![newCommand isEqualToString:((cmd.command == nil) ? @"" : cmd.command)]) {
                         NSString *trimmed = [newCommand stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
                         if (trimmed.length == 0) {
                             newCommand = @"\"  \"";
