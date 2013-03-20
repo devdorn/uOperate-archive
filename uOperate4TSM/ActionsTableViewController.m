@@ -32,6 +32,21 @@
 }
 
 - (void)refreshData {
+    NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
+    int count = self.currentSelectedItems.count;
+    
+    for (OperationItemAction *action in self.operationItemActionsForSelectedOperationItems) {
+        if (!action.isHidden) {
+            [actionTitles addObject:[NSString stringWithFormat:action.title, count]];
+        }
+    }
+    self.buttonTextList = actionTitles;
+    [self.tableView reloadData];
+    [self resizeView];
+    self.title = _backupTitle;
+    
+    /* since we can't get correct values for running processes on an per item base
+     we don't ask the server for possible action items. Decision from 02/2013!
     [[OperationsStore sharedStore]loadCapabilityIdentifiersForServer:self.currentServer andOperationItems:self.currentSelectedItems withRequestIdentifier:self andBlock:^(id data, NSError *error) {
         self.title = _backupTitle;
         if (!error) {
@@ -45,6 +60,7 @@
             }
         }
     }];
+     */
 }
 
 - (void)viewDidDisappear:(BOOL)animated{
