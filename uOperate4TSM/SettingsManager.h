@@ -15,6 +15,9 @@
 - (void)setBaseServerUrl:(NSString *)baseServerUrl;
 - (NSString *)baseServerUrl;
 
+- (void)timeZoneForRestkitMapping:(NSString *)timeZone;
+- (NSString *)timeZoneForRestkitMapping;
+
 - (void)setUseDemoData:(BOOL)useDemoData;
 - (BOOL)useDemoData;
 

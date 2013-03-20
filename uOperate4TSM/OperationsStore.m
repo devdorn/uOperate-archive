@@ -86,11 +86,8 @@
 }
 
 - (void)initObjectMappingsForObjectManager:(RKObjectManager *)objectManager {
-// TODO: check Date/Time mapping > Restkit is 1 hour after...
-//    NSDateFormatter* restKitDates = [NSDateFormatter new];
-//    [restKitDates setDateFormat:@"yyyy-MM-dd'T'HH:mm:ss.SSS"];
-//    [restKitDates setTimeZone:[NSTimeZone timeZoneWithAbbreviation:@"UTC"]];
-//    [RKObjectMapping addDefaultDateFormatter:restKitDates];
+    // Date/Time mapping > Restkit mapps with UTC (00:00)
+    [RKObjectMapping addDefaultDateFormatterForString:@"yyyy-MM-dd'T'HH:mm:ss'Z'" inTimeZone:[NSTimeZone timeZoneWithAbbreviation:[[SettingsManager sharedManager]timeZoneForRestkitMapping]]];
     
     // mapping
     [objectManager.mappingProvider setMapping:ResultStatusMappings.RKObjectMapping forKeyPath:@"status"];

@@ -12,6 +12,7 @@
 #define kBaseServerUrl @"baseServerUrl"
 #define kUseDemoData @"useDemoData"
 #define kMaxRecords @"maxRecords"
+#define kTimezone @"timezone"
 
 @implementation SettingsManager
 
@@ -43,8 +44,21 @@
     // dev @"http://vm-w8/api/"
     // stg @"http://web-01.intern.urwtec.de/api/"
     NSString *baseUrl = [[SettingsStoreUserDefaults sharedStore] objectForKey:kBaseServerUrl];
-//   XLog(@"BaseUrl : %@", baseUrl);
    return baseUrl;
+}
+
+- (void)timeZoneForRestkitMapping:(NSString *)timeZone {
+    [[SettingsStoreUserDefaults sharedStore] setObject:timeZone forKey:kTimezone];
+    [[SettingsStoreUserDefaults sharedStore] synchronize];
+}
+
+- (NSString *)timeZoneForRestkitMapping {
+    // German: @"UTC+01:00"
+    NSString *result = [[SettingsStoreUserDefaults sharedStore] objectForKey:kTimezone];
+    if (!result) {
+        return @"UTC+01:00";
+    }
+    return result;
 }
 
 - (void)setUseDemoData:(BOOL)useDemoData {
