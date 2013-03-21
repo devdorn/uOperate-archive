@@ -36,7 +36,7 @@
         for (ServerScriptCommand *cmd in ((ServerScript *)self.detailObject).serverScriptCommands) {
             // with 0000 number format for line
 //            [lines addObject:[NSString stringWithFormat:@"%04d %@", cmd.lineNumber, cmd.command]];
-             [lines addObject:cmd.command];
+            [lines addObject:(cmd.command == nil) ? @"" : cmd.command];
         }
     }
     
@@ -57,17 +57,18 @@
     // reset sizes (Baseclass should have done some adjustments
     // which we don't want here!
     self.scrollView.contentSize =  CGSizeMake(self.labelView.contentSize.width, textView.bottom);
-    self.labelView.height = self.scrollView.contentSize.height + DEFAULT_MARGIN_BOTTOM;
-
-    if (self.view.height < _frame.size.height) {
-        self.view.height = _frame.size.height;
-    }
-    
-    if (self.view.width < _frame.size.width) {
-        self.view.width = _frame.size.width;
+    if (self.scrollView.contentSize.height > self.labelView.height) {
+        self.labelView.height = self.scrollView.contentSize.height + DEFAULT_MARGIN_BOTTOM;    
     }
     
     if (Common.isIPad) {
+        if (self.view.height < _frame.size.height) {
+            self.view.height = _frame.size.height;
+        }
+        
+        if (self.view.width < _frame.size.width) {
+            self.view.width = _frame.size.width;
+        }
         if ((self.scrollView.contentSize.height + AdditionalPopUpHeight) < _frame.size.height) {
             self.view.frame = CGRectMake(_frame.origin.x, _frame.origin.y, _frame.size.width, self.scrollView.contentSize.height + AdditionalPopUpHeight);
         }

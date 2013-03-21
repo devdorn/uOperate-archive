@@ -730,6 +730,7 @@
                     if (self.currentOperationItemAction.isCreateAction
                         || self.currentOperationItemAction.isDeleteAction) {
                         // Reload all data! We have a new Item or some are gone...
+                        self.reloadCurrentRecordCount = YES;
                         [self refreshData];
                     } else {
                         // reload only selected items!

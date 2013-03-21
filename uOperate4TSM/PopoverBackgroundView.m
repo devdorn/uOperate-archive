@@ -73,7 +73,7 @@
     CGFloat _top = 0.0;
     CGFloat _coordinate = 0.0;
     CGAffineTransform _rotation = CGAffineTransformIdentity;
-    BOOL noRetina = (self.layer.contentsScale == 1.0);
+    BOOL noRetina = ([[UIScreen mainScreen] scale] == 1.0);
     // don't ask. At this point we have an image wich otherwise will not work on non-retina
     CGFloat _border = (noRetina) ? 3.8f : 3.0f;
 
