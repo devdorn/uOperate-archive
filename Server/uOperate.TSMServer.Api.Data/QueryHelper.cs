@@ -158,7 +158,7 @@ namespace uOperate.TSMServer.Api.Data {
                 if (row.Count() != queriedProperties.Count()) {
                     //// DUMMY!!!
                     //continue;
-                    throw new ApplicationException(string.Format("The count of result columns count differ to queried properties. Can't build Type '{0}'", typeof(T).Name));
+                    throw new ApplicationException(string.Format("The count of result columns differ to queried properties count. Can't build Type '{0}'", typeof(T).Name));
                 }
                 var newObject = Activator.CreateInstance(typeof(T));
                 var fieldCounter = 0;
