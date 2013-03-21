@@ -2528,9 +2528,6 @@
 		01ED0B1E156E36650066214D /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				01B6981C16F0E1B700E06260 /* RegexTestViewController.h */,
-				01B6981D16F0E1B700E06260 /* RegexTestViewController.m */,
-				01B6981E16F0E1B800E06260 /* RegexTestViewController.xib */,
 				013328071581E14D000B9C36 /* TsmServerMenuListViewController.h */,
 				01732539166CE9EA0084A598 /* TsmServerMenuListViewController.m */,
 				01AB951215C846C8001F7285 /* TsmServerListViewController.h */,
@@ -2541,6 +2538,9 @@
 				010E71A015CA68F2003FD6A7 /* EmptyPanelViewController.m */,
 				01ED0B22156E36CD0066214D /* SettingsListViewController.h */,
 				01ED0B23156E36CD0066214D /* SettingsListViewController.m */,
+				01B6981C16F0E1B700E06260 /* RegexTestViewController.h */,
+				01B6981D16F0E1B700E06260 /* RegexTestViewController.m */,
+				01B6981E16F0E1B800E06260 /* RegexTestViewController.xib */,
 				010C1DFE1587A5DC00531DE2 /* PanelsMenuListViewController.h */,
 				010C1DFF1587A5DC00531DE2 /* PanelsMenuListViewController.m */,
 				01839E3515DBA1B600753A95 /* AuthenticationViewController.h */,
