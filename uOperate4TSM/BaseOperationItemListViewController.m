@@ -96,7 +96,10 @@
     
     NSMutableArray *navButtons = [[NSMutableArray alloc] init];
     [navButtons addObject:self.refreshButton];
-    [navButtons addObject:self.sortButton];
+
+    if (self.sortItems.count) {
+        [navButtons addObject:self.sortButton];
+    }
     
     if (self.filterItems.count) {
         [navButtons addObject:self.filterButton];
@@ -809,8 +812,12 @@
     
     _requestFilter.pageIndex = self.currentPageIndex;
     _requestFilter.filter = [[ListFilterProperty dictionaryForListFilterPropertiesWithValues:self.filterItems] mutableCopy];
-    KeyLabelValue *sortItem = [self.sortItems objectAtIndex:self.currenSortItemIndex];
-    _requestFilter.orderBy = sortItem.key;
+
+    if (self.sortItems.count) {
+        KeyLabelValue *sortItem = [self.sortItems objectAtIndex:self.currenSortItemIndex];
+        _requestFilter.orderBy = sortItem.key;
+    }
+
     _requestFilter.sortDirection = self.currentSortDirection;
     
     return _requestFilter;
@@ -922,7 +929,7 @@
         // save filter
         [self saveListFilterPropertiesAsUserDefault];
         // deselect all
-        [self deselectAll:nil];
+        [self deselectAllCells:nil];
         
         // decide if we have to sort on the server!
         if (self.shouldReloadFilteredDataFromServer) {
@@ -985,7 +992,12 @@
     }
     _userRefresh = NO;
     
-    KeyLabelValue *item = [self.sortItems objectAtIndex:index];
+    KeyLabelValue *item = nil;
+    
+    if (self.sortItems.count) {
+        item = [self.sortItems objectAtIndex:index];
+    }
+    
     if (item) {
         self.currentSortDirection = sortDirection;
         self.currenSortItemIndex = index;
@@ -993,7 +1005,7 @@
         // save sort
         [self saveSortWithIndex:index];
         // deselect all
-        [self deselectAll:nil];
+        [self deselectAllCells:nil];
 
         // decide if we have to sort on the server!
         if (self.shouldReloadFilteredDataFromServer) {
@@ -1031,6 +1043,9 @@
 }
 
 - (void)saveSortWithIndex:(NSUInteger)itemIndex {
+    if (!self.sortItems.count) {
+        return;
+    }
     KeyLabelValue *sortItem = [self.sortItems objectAtIndex:itemIndex];
     
     [[SettingsStoreUserDefaults sharedStore] setObject:sortItem.key forKey:[self.keyPrefixForSavedSortParameters stringByAppendingString:kLastKeyLabelValueKey]];
@@ -1199,13 +1214,13 @@
     [self setSelectedItem:[self.sourceItems objectAtIndex:indexPath.row]];
 }
 
-- (void)deselectAll:(id)sender {
+- (void)deselectAllCells:(id)sender {
     [self.selectedItems removeAllObjects];
     [self.tableView reloadData];
     [self updateStatusBarItemStatistic];
 }
 
-- (void)selectAll:(id)sender {
+- (void)selectAllCells:(id)sender {
     [self.selectedItems removeAllObjects];
     [self.selectedItems addObjectsFromArray:self.sourceItems];
     [self.tableView reloadData];

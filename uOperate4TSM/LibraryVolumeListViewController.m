@@ -335,14 +335,14 @@
     }
 }
 
-- (void)deselectAll:(id)sender {
+- (void)deselectAllCells:(id)sender {
     _canPreselect = NO;
-    [super deselectAll:sender];
+    [super deselectAllCells:sender];
 }
 
-- (void)selectAll:(id)sender {
+- (void)selectAllCells:(id)sender {
      _canPreselect = NO;
-    [super selectAll:sender];
+    [super selectAllCells:sender];
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
@@ -363,10 +363,10 @@
     
     // select / deselect all
     if (canSelect) {
-        selector = @selector(selectAll:);
+        selector = @selector(selectAllCells:);
         [[UTThemeManager sharedTheme]setImagesForSelectAllButton:button];
     } else  if (canDeselect) {
-        selector = @selector(deselectAll:);
+        selector = @selector(deselectAllCells:);
         [[UTThemeManager sharedTheme]setImagesForDeselectAllButton:button];
     }
 

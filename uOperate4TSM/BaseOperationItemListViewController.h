@@ -118,8 +118,8 @@
 - (void)deselectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectCellAtIndexPath:(NSIndexPath *)indexPath;
 - (void)selectTableViewCellForCurrentItem:(id)currentItem forMaxiumSelectionCount:(NSUInteger)maximumSelectionCount atIndexPath:(NSIndexPath *)indexPath;
-- (void)deselectAll:(id)sender;
-- (void)selectAll:(id)sender;
+- (void)deselectAllCells:(id)sender;
+- (void)selectAllCells:(id)sender;
 - (void)selectCell:(UITableViewCell *)cell;
 - (void)deselectCell:(UITableViewCell *)cell;
 

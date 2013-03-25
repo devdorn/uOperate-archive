@@ -16,11 +16,9 @@
     if (self) {
         self.sourceItemClass = [TsmDatabase class];
         self.title = [Common localizedString:@"TsmDatabase" withLocalisationPrefix:@"TsmDatabaseListViewController"];
-        [self initSortView];
     }
     return self;
 }
-
 
 - (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
                                           withBlock:(void (^)(id data, NSError * error))block {

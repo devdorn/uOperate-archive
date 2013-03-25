@@ -1,3 +1,4 @@
+
 //
 //  DatabaseLog.m
 //  uOperate4TSM
@@ -19,29 +20,22 @@
 }
 
 + (NSArray *)entitySortColumnTitles {
-    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc] initWithKey:@"availableSpace" andLabel:@"Available Space"],
-                              [[KeyLabelValue alloc] initWithKey:@"assignedCapacity" andLabel:@"Assigned Capacity"],
-                              [[KeyLabelValue alloc] initWithKey:@"maximumExtension" andLabel:@"Maximum Extension"],
-                              [[KeyLabelValue alloc] initWithKey:@"maximumReduction" andLabel:@"Maximum Reduction"],
-                              [[KeyLabelValue alloc] initWithKey:@"pageSize" andLabel:@"Page Size"],
-                              [[KeyLabelValue alloc] initWithKey:@"totalUsablePages" andLabel:@"Total Usable Pages"],
-                              [[KeyLabelValue alloc] initWithKey:@"usedPages" andLabel:@"Used Pages"],
-                              [[KeyLabelValue alloc] initWithKey:@"pctUtil" andLabel:@"Pct Util"],
-                              [[KeyLabelValue alloc] initWithKey:@"maxPctUtil" andLabel:@"Max. Pct Util"],
-                              nil];
-    return result;
+//    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+//                              [[KeyLabelValue alloc] initWithKey:@"availableSpace" andLabel:@"Available Space"],
+//                              [[KeyLabelValue alloc] initWithKey:@"assignedCapacity" andLabel:@"Assigned Capacity"],
+//                              [[KeyLabelValue alloc] initWithKey:@"maximumExtension" andLabel:@"Maximum Extension"],
+//                              [[KeyLabelValue alloc] initWithKey:@"maximumReduction" andLabel:@"Maximum Reduction"],
+//                              [[KeyLabelValue alloc] initWithKey:@"pageSize" andLabel:@"Page Size"],
+//                              [[KeyLabelValue alloc] initWithKey:@"totalUsablePages" andLabel:@"Total Usable Pages"],
+//                              [[KeyLabelValue alloc] initWithKey:@"usedPages" andLabel:@"Used Pages"],
+//                              [[KeyLabelValue alloc] initWithKey:@"pctUtil" andLabel:@"Pct Util"],
+//                              [[KeyLabelValue alloc] initWithKey:@"maxPctUtil" andLabel:@"Max. Pct Util"],
+//                              nil];
+//    return result;
+    
+    return [[NSMutableArray alloc] init];
 }
 
-+ (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
-    NSSortDescriptor *currentDescriptor = [[NSSortDescriptor alloc] initWithKey:key
-                                                                      ascending: (sortDirection == SortDirectionAscending)];
-    NSMutableArray *result = [NSMutableArray array];
-    
-    [result addObject:currentDescriptor];
-    
-    return result;
-}
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     

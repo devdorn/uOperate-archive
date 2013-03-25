@@ -16,16 +16,11 @@
     if (self) {
         self.sourceItemClass = [TsmDatabaseLog class];
         self.title = [Common localizedString:@"TsmDatabaseLogs" withLocalisationPrefix:@"TsmDatabaseLogListViewController"];
-        [self initSortView];
     }
     return self;
 }
 
 #pragma mark - TableView
-
-- (NSInteger)maximumSelectionCount {
-    return 1;
-}
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *superCell = [super tableView:tableView cellForRowAtIndexPath:indexPath];

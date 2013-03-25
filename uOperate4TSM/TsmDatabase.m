@@ -19,18 +19,19 @@
 }
 
 + (NSArray *)entitySortColumnTitles {
-    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
-                              [[KeyLabelValue alloc] initWithKey:@"availableSpace" andLabel:@"Avail.Space"],
-                              [[KeyLabelValue alloc] initWithKey:@"assignedCapacity" andLabel:@"Capacity"],
-                              [[KeyLabelValue alloc] initWithKey:@"maximumExtension" andLabel:@"Max. Extension"],
-                              [[KeyLabelValue alloc] initWithKey:@"maximumReduction" andLabel:@"Max. Reduction"],
-                              [[KeyLabelValue alloc] initWithKey:@"pageSize" andLabel:@"Page Size"],
-                              [[KeyLabelValue alloc] initWithKey:@"totalUsablePages" andLabel:@"Usable Pages"],
-                              [[KeyLabelValue alloc] initWithKey:@"usedPages" andLabel:@"Used Pages"],
-                              [[KeyLabelValue alloc] initWithKey:@"pctUtil" andLabel:@"Pct.Util."],
-                              [[KeyLabelValue alloc] initWithKey:@"maxPctUtil" andLabel:@"Max Pct. Util."],
-                              nil];
-    return result;
+//    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+//                              [[KeyLabelValue alloc] initWithKey:@"availableSpace" andLabel:@"Avail.Space"],
+//                              [[KeyLabelValue alloc] initWithKey:@"assignedCapacity" andLabel:@"Capacity"],
+//                              [[KeyLabelValue alloc] initWithKey:@"maximumExtension" andLabel:@"Max. Extension"],
+//                              [[KeyLabelValue alloc] initWithKey:@"maximumReduction" andLabel:@"Max. Reduction"],
+//                              [[KeyLabelValue alloc] initWithKey:@"pageSize" andLabel:@"Page Size"],
+//                              [[KeyLabelValue alloc] initWithKey:@"totalUsablePages" andLabel:@"Usable Pages"],
+//                              [[KeyLabelValue alloc] initWithKey:@"usedPages" andLabel:@"Used Pages"],
+//                              [[KeyLabelValue alloc] initWithKey:@"pctUtil" andLabel:@"Pct.Util."],
+//                              [[KeyLabelValue alloc] initWithKey:@"maxPctUtil" andLabel:@"Max Pct. Util."],
+//                              nil];
+//    return result;
+    return [[NSMutableArray alloc] init];
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
