@@ -106,7 +106,7 @@
                         <key>NamelesParameter</key>
                         <true />
                         <key>ValidationExpression</key>
-                        <string><![CDATA[A-Z_][A-Z0-9_]{0,63}]]></string>
+                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
                     </dict>
 				</array>
             </dict>
