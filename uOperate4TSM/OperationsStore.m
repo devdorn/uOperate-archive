@@ -1155,6 +1155,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         }
         case OperationItemTypeServerGroup: {
             result = @"serverGroups";
+            break;
         }
         case OperationItemTypeGroupMemberName:{
             result = @"serverGroups?members=true";
