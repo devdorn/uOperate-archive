@@ -98,7 +98,7 @@
                         <key>Information</key>
                         <string>MM/DD/YYYY or TODAY or TODAY+n or +n</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^((0?[1-9]|[12][0-9]|3[01])/(0?[1-9]|1[012])/((19|20)\d\d))?([tT][oO][dD][aA][yY])?(\+([1-9]|[1-9][0-9]|[1-9][0-9][0-9]))?$]]></string>
+                        <string><![CDATA[^((0?[1-9]|1[012])/(0?[1-9]|[12][0-9]|3[01])/((19|20)\d\d))?([tT][oO][dD][aA][yY])?(\+([1-9]|[1-9][0-9]|[1-9][0-9][0-9]))?$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -364,7 +364,7 @@
                         <key>Information</key>
                         <string>MM/DD/YYYY or NEVER</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(0?[1-9]|[12][0-9]|3[01])/(0?[1-9]|1[012])/((19|20)\d\d)|([nN][eE][vV][eE][rR])$]]></string>
+                        <string><![CDATA[^(0?[1-9]|1[012])/(0?[1-9]|[12][0-9]|3[01])/((19|20)\d\d)|([nN][eE][vV][eE][rR])$]]></string>
                     </dict>
 				</array>
 			</dict>
@@ -462,7 +462,7 @@
                         <key>Information</key>
                         <string>MM/DD/YYYY or TODAY or TODAY+n or +n</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^((0?[1-9]|[12][0-9]|3[01])/(0?[1-9]|1[012])/((19|20)\d\d))?([tT][oO][dD][aA][yY])?(\+([1-9]|[1-9][0-9]|[1-9][0-9][0-9]))?$]]></string>
+                        <string><![CDATA[^((0?[1-9]|1[012])/(0?[1-9]|[12][0-9]|3[01])/((19|20)\d\d))?([tT][oO][dD][aA][yY])?(\+([1-9]|[1-9][0-9]|[1-9][0-9][0-9]))?$]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -750,7 +750,7 @@
                         <key>Information</key>
                         <string>MM/DD/YYYY or NEVER</string>
                         <key>ValidationExpression</key>
-                        <string><![CDATA[^(0?[1-9]|[12][0-9]|3[01])/(0?[1-9]|1[012])/((19|20)\d\d)|([nN][eE][vV][eE][rR])$]]></string>
+                        <string><![CDATA[^(0?[1-9]|1[012])/(0?[1-9]|[12][0-9]|3[01])/((19|20)\d\d)|([nN][eE][vV][eE][rR])$]]></string>
                     </dict>
 				</array>
 			</dict>
