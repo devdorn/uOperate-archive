@@ -660,6 +660,41 @@
         self.shouldClosePopoverOnInterfaceRotation = YES;
         [self presentPopoverControllerWithViewController:actionsController sender:sender];
     } else {
+        // iPhone
+        if (_actionSheet && _actionSheet.isVisible) {
+            [_actionSheet dismissWithClickedButtonIndex:_actionSheet.cancelButtonIndex animated:YES];
+            return;
+        }
+        
+        _actionSheet = [[UIActionSheet alloc] initWithTitle:title
+                                                   delegate:self
+                                          cancelButtonTitle:nil
+                                     destructiveButtonTitle:nil
+                                          otherButtonTitles:nil];
+        
+        [_actionSheet setActionSheetStyle:UIActionSheetStyleBlackTranslucent];
+        [_actionSheet setTag:ActionsDialogTagNumber];
+        
+        NSMutableArray *actionTitles = [[NSMutableArray alloc] init];
+        int count = self.selectedItems.count;
+        
+        for (OperationItemAction *action in self.operationItemActionsForSelectedOperationItems) {
+            if (!action.isHidden) {
+                [actionTitles addObject:[NSString stringWithFormat:action.title, count]];
+            }
+        }
+        
+        for (NSString *actionTitle in actionTitles) {
+            [_actionSheet addButtonWithTitle:actionTitle];
+        }
+        
+        if ([_actionSheet numberOfButtons] > 0) {
+            [_actionSheet addButtonWithTitle:[Common localizedString:@"Cancel" withLocalisationPrefix:@"Simple"]];
+            [_actionSheet setCancelButtonIndex:[actionTitles count]];
+            [_actionSheet showFromBarButtonItem:[self actionButton] animated:YES];
+        }
+
+/* OLD VERSION - We can't get the needet information from the server! Just keep the code for a while....
         // load capabilities from server
         [SVProgressHUD show];
         [[OperationsStore sharedStore]loadCapabilityIdentifiersForServer:self.currentServer andOperationItems:self.selectedItems withRequestIdentifier:self andBlock:^(id data, NSError *error) {
@@ -693,7 +728,7 @@
                 [alert show];
             }
         }];
-
+*/
     }
 }
 
