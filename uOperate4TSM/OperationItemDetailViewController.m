@@ -27,20 +27,19 @@
 -(void)loadView {
     [super loadView];
     
-    if (!Common.isIPad) {
-        // iPhone handling
-        _frame = CGRectMake(self.view.frame.origin.x,
-                            self.view.frame.origin.y,
-                            self.view.frame.size.width,
-                            self.view.frame.size.height);
-    }
-    
     self.labelView = [[LabelValueView alloc]
                                  initWithLabelAndValueCollection:[self.detailObject labelValueListFromObject] 
                                  andFrame:CGRectMake(_frame.origin.x, _frame.origin.y, _frame.size.width, _frame.size.height)];
 
-    self.scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, _frame.size.width, _frame.size.height)];
+    self.scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0,
+                                                                     _frame.size.width,
+                                                                     _frame.size.height)];
     self.scrollView.contentSize =  self.labelView.contentSize;
+    
+    if (self.scrollView.contentSize.height > self.labelView.height) {
+        self.labelView.height = self.scrollView.contentSize.height + DEFAULT_MARGIN_BOTTOM;
+    }
+    
     self.scrollView.backgroundColor = self.labelView.backgroundColor;
     self.scrollView.contentInset = UIEdgeInsetsMake(0, 0, DEFAULT_MARGIN_BOTTOM, 0);
     [self.scrollView addSubview:self.labelView];

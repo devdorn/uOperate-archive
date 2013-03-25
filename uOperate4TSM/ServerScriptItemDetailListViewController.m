@@ -9,7 +9,6 @@
 #import "ServerScriptItemDetailListViewController.h"
 #import "ServerScript.h"
 #import "ServerScriptCommand.h"
-#import "UIView+Size.h"
 
 @interface ServerScriptItemDetailListViewController() {
     CGRect _frame;
