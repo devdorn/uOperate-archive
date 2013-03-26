@@ -303,7 +303,14 @@
     if (!description.length 
         && !self.operationItemActionParameter.isRequired 
         && [[[self operationItemActionParameter] visiblePossibleValues] count] > 1) {
-        description = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesTableViewController.titleForSectionFooter"];
+        
+        // we need to show the user which value is default if he doesn't select anything
+        if (self.operationItemActionParameter.isUpdateActionParameterValue) {
+            description = [NSString stringWithFormat:
+                           [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesTableViewController.titleForSectionFooterUpdate"], self.operationItemActionParameter.operationItemActionParameterDefaultValue.content];
+        } else {
+            description = [Common localizedStringWithLocalisationPrefix:@"BaseOperationItemActionParameterValuesTableViewController.titleForSectionFooter"];
+        }
     }
     return description; 
 }
