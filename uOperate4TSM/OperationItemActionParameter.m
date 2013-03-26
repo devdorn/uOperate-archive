@@ -40,7 +40,8 @@
         
         // only used for validation purpose (and maybe "display" invalid parameterValues)
         _validParameterValue = YES;
-        _withSpacesQuoted = YES;
+        // static parameters don't have spaces to quote
+        _withSpacesQuoted = (![_type isEqualToString:kStaticListParameter]);
     }
     return self;
 }
@@ -561,10 +562,14 @@
         // if we are in "update mode", check if any value is empty and original not. so we make sure, that we update an empty value (delete)
         if (parameter.isUpdateMode) {
             if (parameter.currentUpdateValue) {
-                if (!parameter.parameterValue.operationItemActionParameterValues.count){
-                    result = [NSString stringWithFormat:@"%@=%@", parameter.name, @"\"\""];
-                }
-            }
+                // if value empty, use default value (if it wasn't set before)
+                if (!parameter.parameterValue.operationItemActionParameterValues.count
+                    && ![Common string:parameter.currentUpdateValue isEqualToString:self.operationItemActionParameterDefaultValue.content]
+                    ){
+                    result = [NSString stringWithFormat:@"%@=%@", parameter.name,
+                              self.operationItemActionParameterDefaultValue.content];
+                } 
+            } 
         }
     } else {
         // Parameter Values are not pre-defined and so, we don't need to check if they are in the list of possible values
