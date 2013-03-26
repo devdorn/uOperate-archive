@@ -1172,10 +1172,13 @@
     } else {
         // make sure we got the latest data
         NSMutableArray *freshSelectedItems = [[NSMutableArray alloc] init];
-        for (id item in _selectedItems) {
-            NSUInteger idx = [self.sourceItems indexOfObject:item];
-            if (idx != NSNotFound) {
-                [freshSelectedItems addObject:[self.sourceItems objectAtIndex:idx]];
+
+        if (self.sourceItems.count) {
+            for (id item in _selectedItems) {
+                NSUInteger idx = [self.sourceItems indexOfObject:item];
+                if (idx != NSNotFound && self.sourceItems.count) {
+                    [freshSelectedItems addObject:[self.sourceItems objectAtIndex:idx]];
+                }
             }
         }
         _selectedItems = freshSelectedItems;
