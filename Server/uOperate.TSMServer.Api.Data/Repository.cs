@@ -9,6 +9,7 @@ using uOperate.TSMServer.Api.Core;
 using uOperate.TSMServer.Api.Core.Dsm;
 using System.Threading;
 using System.Reflection;
+using System.Diagnostics;
 
 namespace uOperate.TSMServer.Api.Data {
     public class Repository : IDisposable {
@@ -75,6 +76,13 @@ namespace uOperate.TSMServer.Api.Data {
             }
 
             executeCmd.Result = result;
+
+            Debug.WriteLine("Command:");
+            Debug.WriteLine(executeCmd.Command);
+            Debug.WriteLine("with result:");
+            Debug.WriteLine(executeCmd.Result);
+
+            
             return executeCmd;
         }
         #endregion
