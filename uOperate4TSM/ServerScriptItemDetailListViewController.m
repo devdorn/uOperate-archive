@@ -33,9 +33,11 @@
     NSMutableArray *lines = [[NSMutableArray alloc]init];
     if ([self.detailObject isKindOfClass:[ServerScript class]]) {
         for (ServerScriptCommand *cmd in ((ServerScript *)self.detailObject).serverScriptCommands) {
+            
+            NSString *command = (cmd.command == nil) ? @"" : cmd.command;
             // with 0000 number format for line
-//            [lines addObject:[NSString stringWithFormat:@"%04d %@", cmd.lineNumber, cmd.command]];
-            [lines addObject:(cmd.command == nil) ? @"" : cmd.command];
+//            [lines addObject:[NSString stringWithFormat:@"%04d %@", cmd.lineNumber, command]];
+            [lines addObject:(cmd.command == nil) ? @"" : command];
         }
     }
     

@@ -82,9 +82,9 @@
     }
     
     CGRect frame = CGRectMake(margin, margin,
-                              self.contentView.frame.size.width - margin * 2,
+                              self.contentView.width - margin * 2,
                               300);
-    
+   
     UIFont *nonPropFont = [UIFont fontWithName:@"Courier" size:14];
     
     self.textView = [[UITextView alloc] initWithFrame:frame];
@@ -92,10 +92,18 @@
     self.textView.backgroundColor = [[UTThemeManager sharedTheme] textFieldBackgroundColor];
     self.textView.textColor = [[UTThemeManager sharedTheme] textFieldTextColor];
     self.textView.autocorrectionType = UITextAutocorrectionTypeNo;
+    self.textView.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     self.textView.font = nonPropFont;
+
+//    CGSize textSize = [self.operationItemActionParameter.content sizeWithFont:nonPropFont];
+//    CGSize contentSize = CGSizeMake(self.contentView.width * 100, self.textView.height);
     
     self.textView.text = self.operationItemActionParameter.content;
-
+//    XLog(@"Befor textView.contentsize = %@", NSStringFromCGSize(self.textView.contentSize));
+//    XLog(@"contentSize = %@", NSStringFromCGSize(contentSize));
+//    self.textView.contentSize = contentSize;
+//    XLog(@"After textView.contentsize = %@", NSStringFromCGSize(self.textView.contentSize));        
+    
     [self.contentView addSubview:self.textView];
 }
 

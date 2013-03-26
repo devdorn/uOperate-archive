@@ -30,6 +30,16 @@
     return self;
 }
 
+-(void)viewDidLoad {
+    [super viewDidLoad];
+    
+    // for "hidden Feature" Menue
+    UILongPressGestureRecognizer *lpgr = [[UILongPressGestureRecognizer alloc]
+                                          initWithTarget:self action:@selector(handleLongPress:)];
+    lpgr.minimumPressDuration = 1.0; //seconds
+    lpgr.delegate = self;
+    [self.tableView addGestureRecognizer:lpgr];
+}
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     ActionCommand *command = [self.sourceItems objectAtIndex:indexPath.row];
@@ -49,6 +59,28 @@
 - (void)done:(id)sender {
     [self.presentingViewController dismissViewControllerAnimated:YES completion:NULL];
 }
+
+-(void)handleLongPress:(UILongPressGestureRecognizer *)gestureRecognizer {
+    CGPoint p = [gestureRecognizer locationInView:self.tableView];
+    
+    NSIndexPath *indexPath = [self.tableView indexPathForRowAtPoint:p];
+    if (indexPath != nil) {
+        ActionCommand *command = [self.sourceItems objectAtIndex:indexPath.row];
+        UIMenuItem *info = [[UIMenuItem alloc] initWithTitle:command.commandString action:@selector(hideMenu:)];
+        BaseCell *cell =  (BaseCell *)[self.tableView cellForRowAtIndexPath:indexPath];
+        [cell becomeFirstResponder];
+        
+        UIMenuController *menu = [UIMenuController sharedMenuController];
+		[menu setMenuItems:[NSArray arrayWithObjects:info, nil]];
+		[menu setTargetRect:cell.frame inView:cell.superview];
+        [menu setMenuVisible:YES animated:YES];
+    }
+}
+
+- (void)hideMenu:(id)sender {
+	[((UIMenuController *)sender) setMenuVisible:NO animated:NO];
+}
+
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *messageCell = [self handleMessageCell];

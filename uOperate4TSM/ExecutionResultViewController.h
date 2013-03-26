@@ -9,7 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "BaseUITableViewController.h"
 
-@interface ExecutionResultViewController : BaseUITableViewController
+@interface ExecutionResultViewController : BaseUITableViewController<UIGestureRecognizerDelegate>
 
 - (id)initWithTitle:(NSString *)title andResults:(NSArray *)resultData;
 

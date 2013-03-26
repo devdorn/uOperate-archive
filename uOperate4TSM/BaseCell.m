@@ -12,11 +12,15 @@
 @implementation BaseCell
 
 // for derived cells with nibs 
--(void)awakeFromNib {
+- (void)awakeFromNib {
     [super awakeFromNib];
     if (!_initialized) {
         [self initStyles];
     }
+}
+
+- (BOOL)canBecomeFirstResponder {
+    return YES;
 }
 
 - (id)init {
