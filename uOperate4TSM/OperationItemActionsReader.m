@@ -319,7 +319,7 @@
     
     parameter.customValuesControllerName = [actionParamDict objectForKey:@"CustomValuesControllerName"];
 
-    NSString *parameterInformationPrefix = [NSString stringWithFormat:@"OperationItemActionParameter.%@.information", parameter.name];
+    NSString *parameterInformationPrefix = [NSString stringWithFormat:@"OperationItemActionParameter.%@.%@.information", paramGroup.operationItemAction.name, parameter.name];
     NSString *localizedParameterInformation = [Common localizedStringWithLocalisationPrefix:parameterInformationPrefix];
 
     if ([actionParamDict objectForKey:@"Information"]) {
