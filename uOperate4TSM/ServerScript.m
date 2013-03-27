@@ -177,6 +177,8 @@
             [result addObject:[updateString stringByAppendingString:descriptionUpdate]];
         }
     }
+    
+    // if we return the commands in reverse orde, the server don't fire errors because of validation (?)
     return [[result reverseObjectEnumerator] allObjects];
     //return result;
 }
