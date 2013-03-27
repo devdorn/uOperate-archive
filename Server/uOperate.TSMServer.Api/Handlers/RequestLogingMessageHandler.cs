@@ -23,7 +23,7 @@ namespace uOperate.TSMServer.Api.Handlers {
 
         private void LogRequest(HttpRequestMessage request) {
             var routeData = request.GetRouteData();
-            var route = "can't get route information.";
+            var route = "";
             if (routeData != null) {
                 route = routeData.Route.RouteTemplate;
             }

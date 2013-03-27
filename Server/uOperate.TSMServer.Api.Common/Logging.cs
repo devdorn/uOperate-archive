@@ -10,7 +10,6 @@ namespace uOperate.TSMServer.Api.Common {
     public class Logging {
         public static readonly ILog Log = LogManager.GetLogger(typeof(Logging));
         static Logging() {
-            XmlConfigurator.Configure();
         }
     }
 }

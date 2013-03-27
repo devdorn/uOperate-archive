@@ -9,20 +9,14 @@ using uOperate.TSMServer.Api.Core;
 using uOperate.TSMServer.Api.Core.Dsm;
 using System.Threading;
 using System.Reflection;
+using System.Diagnostics;
 
 namespace uOperate.TSMServer.Api.Data {
     public class Repository : IDisposable {
-        private ILog logger;
         private TsmServer currentServer;
         private DsmadmProcessController tsmController;
 
-        private void InitLogger() {
-            log4net.Config.XmlConfigurator.Configure();
-            logger = LogManager.GetLogger(GetType().FullName);
-        }
-
         public Repository(string tsmServerId, string username, string password) {
-            InitLogger();
             if (string.IsNullOrWhiteSpace(tsmServerId)) {
                 // if we have no server id, than we don't run in the context of any tsmserver
                 // this could be for eg. when we want the list of tsmserver (out of the configuration file)
@@ -75,6 +69,13 @@ namespace uOperate.TSMServer.Api.Data {
             }
 
             executeCmd.Result = result;
+
+            Debug.WriteLine("Command:");
+            Debug.WriteLine(executeCmd.Command);
+            Debug.WriteLine("with result:");
+            Debug.WriteLine(executeCmd.Result);
+
+            
             return executeCmd;
         }
         #endregion
