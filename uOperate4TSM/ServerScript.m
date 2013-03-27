@@ -138,13 +138,7 @@
                 if (cmd.lineNumber > 0) {
                     NSString *newCommand = [commandLines objectAtIndex:i];
                     if (![newCommand isEqualToString:((cmd.command == nil) ? @"" : cmd.command)]) {
-                        NSString *trimmed = [newCommand stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-                        if (trimmed.length == 0) {
-                            newCommand = @"\"  \"";
-                        } else {
-                            newCommand = [Common stringWithSpacesQuoted:newCommand];
-                        }
-
+                       newCommand = [ServerScript convertStringQuoted:newCommand];
                         // no equal == update
                         [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d%@",
                                            updateString,
@@ -154,15 +148,8 @@
                 }
             } else {
                 // append 
-                NSString *newCommand  = [commandLines objectAtIndex:i];
-                NSString *trimmed = [newCommand stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-                if (trimmed.length == 0) {
-                    newCommand = @"\"  \"";
-                } else {
-                   newCommand = [Common stringWithSpacesQuoted:newCommand];
-                }
-                
-//               let the system add the line numbers for us
+                NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:i]];
+                // let the system add the line numbers for us
                 [result addObject:[NSString stringWithFormat:@"%@ %@%@",
                                    updateString,
                                    newCommand,
@@ -217,7 +204,8 @@
     NSString *defineString = [NSString stringWithFormat:@"DEFine SCRIpt %@", scriptName];
     
     // first line define, then update!
-    defineString = [defineString stringByAppendingFormat:@" %@ Line=001", [Common stringWithSpacesQuoted:commandLines[0]]];
+    NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:0]];
+    defineString = [defineString stringByAppendingFormat:@" %@ Line=001", newCommand];
     
     if (description.length) {
         defineString = [defineString stringByAppendingFormat:@" DESCription=%@", [Common stringWithSpacesQuoted:description]];
@@ -229,18 +217,26 @@
     // now update
     NSString *updateString = [NSString stringWithFormat:@"UPDate SCRIpt %@", scriptName];
     for (int i = 1; i < commandLines.count; i++) {
-        NSString *newCommand  = [commandLines objectAtIndex:i];
-        NSString *trimmed = [newCommand stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-        if (trimmed.length == 0) {
-            newCommand = @"\"  \"";
-        } else {
-            newCommand = [Common stringWithSpacesQuoted:newCommand];
-        }
-        
+        NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:i]];
         // let the system add the line numbers for us
-        [result addObject:[NSString stringWithFormat:@"%@ %@",
+        [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d",
                            updateString,
-                           newCommand]];
+                           newCommand,
+                           (i * 5)]];
+    }
+    
+    return result;
+}
+
+
++ (NSString *)convertStringQuoted:(NSString *)string {
+    NSString *result = string;
+    
+    NSString *trimmed = [result stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (trimmed.length == 0) {
+        result = @"\"  \"";
+    } else {
+        result = [Common stringWithSpacesQuoted:result];
     }
     
     return result;
