@@ -67,6 +67,11 @@
 
     _objectManager.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
     _objectManager.serializationMIMEType = RKMIMETypeJSON;
+
+    // we ned this, because we have posts where the order ist important (eg: ServerScript)
+    // sorry...
+    _objectManager.requestQueue.concurrentRequestsLimit = 1;
+    
     
     if (initMappings) {
         [[OperationsStore sharedStore] initObjectMappingsForObjectManager:_objectManager];
