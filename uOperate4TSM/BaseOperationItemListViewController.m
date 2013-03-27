@@ -229,7 +229,10 @@
 - (void)enableSortButton:(BOOL)enable {
     [[self sortButton] setEnabled:enable];
     self.sortButton.image = [[UTThemeManager sharedTheme]sortBarButtonImageForState:((enable)
-                                                                                    ? UIControlStateNormal
+                                                                                    ?
+                                                                                     ((!self.sortView.isHidden) ?
+                                                                                     UIControlStateSelected
+                                                                                     :UIControlStateNormal)
                                                                                     : UIControlStateDisabled)];
 }
 

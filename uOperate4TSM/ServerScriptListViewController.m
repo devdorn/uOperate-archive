@@ -22,6 +22,17 @@
     return self;
 }
 
+#pragma mark - Overrides
+- (void)postCommands:(NSArray *)commands withBlock:(void (^)(id, NSError *))block {
+   
+    // define action
+    if (self.currentOperationItemAction.identifier == 40201) {
+        [super postCommands:[ServerScript customExecutionCommandsForDefineAction:self.currentOperationItemAction] withBlock:block];
+    } else {
+        [super postCommands:commands withBlock:block];
+    }
+}
+
 #pragma mark - OperationItemActionParametersViewControllerDelegate
 
 - (NSArray *)customCommandsForOperationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController andOperationItemAction:(OperationItemAction *)action {

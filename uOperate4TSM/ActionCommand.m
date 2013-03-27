@@ -19,4 +19,9 @@
     return self;
 }
 
+- (NSString *)description {
+    return [self toString];
+}
+
+
 @end
