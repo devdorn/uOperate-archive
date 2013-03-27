@@ -224,11 +224,11 @@
                                [NSCharacterSet whitespaceCharacterSet]];
     
     if ([trimmedString componentsSeparatedByString:@" "].count > 1) {
-        trimmedString = [NSString stringWithFormat:@"\"%@\"",
-                         [trimmedString stringByReplacingOccurrencesOfString:@"\"" withString:@"\"\""]];
+        string = [NSString stringWithFormat:@"\"%@\"",
+                  [string stringByReplacingOccurrencesOfString:@"\"" withString:@"\"\""]];
     }
     
-    return trimmedString;
+    return string;
 }
 
 + (NSString *)stringWithOutSpaces:(NSString *)string {

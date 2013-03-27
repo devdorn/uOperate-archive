@@ -118,6 +118,7 @@
         NSString *updateString = [NSString stringWithFormat:@"UPDate SCRIpt %@", self.scriptName];
         
         NSString *descriptionUpdate = @"";
+        int lastLineNumer = 1;
         
         for (int i = 0; i < commandLines.count; i++) {
             // only the fist command for description update
@@ -132,10 +133,10 @@
                     }
                 }
             }
-            
             if (i <= self.serverScriptCommands.count -1) {
                 ServerScriptCommand *cmd = [self.serverScriptCommands objectAtIndex:i];
                 if (cmd.lineNumber > 0) {
+                    lastLineNumer = cmd.lineNumber;
                     NSString *newCommand = [commandLines objectAtIndex:i];
                     if (![newCommand isEqualToString:((cmd.command == nil) ? @"" : cmd.command)]) {
                        newCommand = [ServerScript convertStringQuoted:newCommand];
@@ -147,12 +148,15 @@
                     }
                 }
             } else {
+                lastLineNumer += 5;
+                
                 // append 
                 NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:i]];
                 // let the system add the line numbers for us
-                [result addObject:[NSString stringWithFormat:@"%@ %@%@",
+                [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d%@",
                                    updateString,
                                    newCommand,
+                                   lastLineNumer,
                                    descriptionUpdate]];
             }
         }
@@ -173,8 +177,8 @@
             [result addObject:[updateString stringByAppendingString:descriptionUpdate]];
         }
     }
-    
-    return result;
+    return [[result reverseObjectEnumerator] allObjects];
+    //return result;
 }
 
 + (NSArray *)customExecutionCommandsForDefineAction:(OperationItemAction *)operationItemAction {
