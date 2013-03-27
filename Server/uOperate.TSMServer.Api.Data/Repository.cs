@@ -70,12 +70,6 @@ namespace uOperate.TSMServer.Api.Data {
 
             executeCmd.Result = result;
 
-            Debug.WriteLine("Command:");
-            Debug.WriteLine(executeCmd.Command);
-            Debug.WriteLine("with result:");
-            Debug.WriteLine(executeCmd.Result);
-
-            
             return executeCmd;
         }
         #endregion
