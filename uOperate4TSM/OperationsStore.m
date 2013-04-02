@@ -2791,6 +2791,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testItem.domainName = [self stringWithString:@"STANDARD" andCounter:20 *i];;
         testItem.domainDescription = [self dummyDescription];
         
+        testItem.lastUpdate = [[NSDate alloc]init];
+        testItem.lastUpdateBy = [self stringWithString:@"LastUpdateBy" andCounter:20 *i];
         testItem.server = server;
         testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
         
@@ -2807,6 +2809,16 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         PolicySet *testItem = [[PolicySet alloc] init];
         testItem.name = [self stringWithString:@"policyName" andCounter:20 *i];
         
+        testItem.setName = [self stringWithString:@"setName" andCounter:20 *i];
+        if (i == 0) {
+           testItem.setName = @"ACITVE";
+        }
+
+        testItem.policySetDescription = [self dummyDescription];
+        testItem.defaultManagementClass = [self stringWithString:@"defaultManagementClass" andCounter:20 *i];
+        
+        testItem.lastUpdate = [[NSDate alloc]init];
+        testItem.lastUpdateBy = [self stringWithString:@"LastUpdateBy" andCounter:20 *i];
         testItem.server = server;
         testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
         
@@ -2823,6 +2835,12 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         ManagementClass *testItem = [[ManagementClass alloc] init];
         testItem.name = [self stringWithString:@"managementClassName" andCounter:20 *i];
         
+        testItem.className = testItem.defaultManagementClass = [self stringWithString:@"className" andCounter:20 *i];
+        testItem.managementClassDescription  = [self dummyDescription];
+        testItem.defaultManagementClass =  ((i == 3) ? @"Yes" : @"No");
+        
+        testItem.lastUpdate = [[NSDate alloc]init];
+        testItem.lastUpdateBy = [self stringWithString:@"LastUpdateBy" andCounter:20 *i];
         testItem.server = server;
         testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
         
@@ -2831,5 +2849,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     return result;
 }
+
 
 @end

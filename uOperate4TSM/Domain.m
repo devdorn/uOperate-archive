@@ -20,13 +20,11 @@
 + (NSArray *)entitySortColumnTitles {
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc] initWithKey:@"domainName" andLabel:@"Name"],
-                              [[KeyLabelValue alloc] initWithKey:@"domainDescription" andLabel:@"Description"],
                               nil];
     return result;
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
-    
     
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Domain.operationItemTypeForClass andOperationItems:operationItems];
     
@@ -93,4 +91,5 @@
     
     return result;
 }
+
 @end

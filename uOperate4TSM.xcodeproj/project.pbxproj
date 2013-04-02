@@ -85,6 +85,22 @@
 		01196690170B06EB00F0E37A /* PolicySetListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119668E170B06EA00F0E37A /* PolicySetListViewController.m */; };
 		01196693170B070300F0E37A /* ManagementClassListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01196692170B070300F0E37A /* ManagementClassListViewController.m */; };
 		01196694170B070300F0E37A /* ManagementClassListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01196692170B070300F0E37A /* ManagementClassListViewController.m */; };
+		01196697170B175900F0E37A /* OperationItemsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01196696170B175300F0E37A /* OperationItemsMenuViewController.m */; };
+		01196698170B175900F0E37A /* OperationItemsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01196696170B175300F0E37A /* OperationItemsMenuViewController.m */; };
+		0119669B170B18C100F0E37A /* DomainsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119669A170B18B900F0E37A /* DomainsMenuViewController.m */; };
+		0119669C170B18C100F0E37A /* DomainsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119669A170B18B900F0E37A /* DomainsMenuViewController.m */; };
+		0119669F170B194C00F0E37A /* DomainsMenuForPolicySetsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119669E170B194700F0E37A /* DomainsMenuForPolicySetsViewController.m */; };
+		011966A0170B194C00F0E37A /* DomainsMenuForPolicySetsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119669E170B194700F0E37A /* DomainsMenuForPolicySetsViewController.m */; };
+		011966A3170B1AFC00F0E37A /* DomainsMenuForManagementClassViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 011966A2170B1AF400F0E37A /* DomainsMenuForManagementClassViewController.m */; };
+		011966A4170B1AFC00F0E37A /* DomainsMenuForManagementClassViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 011966A2170B1AF400F0E37A /* DomainsMenuForManagementClassViewController.m */; };
+		011966A7170B1B3900F0E37A /* PolicySetsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 011966A6170B1B3300F0E37A /* PolicySetsMenuViewController.m */; };
+		011966A8170B1B3900F0E37A /* PolicySetsMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 011966A6170B1B3300F0E37A /* PolicySetsMenuViewController.m */; };
+		011966AB170B1C0B00F0E37A /* ManagementClassesMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 011966AA170B1C0400F0E37A /* ManagementClassesMenuViewController.m */; };
+		011966AC170B1C0B00F0E37A /* ManagementClassesMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 011966AA170B1C0400F0E37A /* ManagementClassesMenuViewController.m */; };
+		011966AF170B1CA900F0E37A /* DomainsMenuForManagementClassesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 011966AE170B1CA200F0E37A /* DomainsMenuForManagementClassesViewController.m */; };
+		011966B0170B1CA900F0E37A /* DomainsMenuForManagementClassesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 011966AE170B1CA200F0E37A /* DomainsMenuForManagementClassesViewController.m */; };
+		011966B3170B1D1400F0E37A /* PolicySetsMenuForManagementClassesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 011966B2170B1D0900F0E37A /* PolicySetsMenuForManagementClassesViewController.m */; };
+		011966B4170B1D1400F0E37A /* PolicySetsMenuForManagementClassesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 011966B2170B1D0900F0E37A /* PolicySetsMenuForManagementClassesViewController.m */; };
 		0123DEE21640323500B39042 /* SettingsManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 0123DEE11640323500B39042 /* SettingsManager.m */; };
 		012AF7F81600BACD00A7D892 /* ButtonTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */; };
 		012AF8001601D2B700A7D892 /* bar_btn_selected@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7FD1601D2B600A7D892 /* bar_btn_selected@2x.png */; };
@@ -1020,6 +1036,22 @@
 		0119668E170B06EA00F0E37A /* PolicySetListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolicySetListViewController.m; sourceTree = "<group>"; };
 		01196691170B070200F0E37A /* ManagementClassListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ManagementClassListViewController.h; sourceTree = "<group>"; };
 		01196692170B070300F0E37A /* ManagementClassListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ManagementClassListViewController.m; sourceTree = "<group>"; };
+		01196695170B175000F0E37A /* OperationItemsMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OperationItemsMenuViewController.h; sourceTree = "<group>"; };
+		01196696170B175300F0E37A /* OperationItemsMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OperationItemsMenuViewController.m; sourceTree = "<group>"; };
+		01196699170B18B600F0E37A /* DomainsMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DomainsMenuViewController.h; sourceTree = "<group>"; };
+		0119669A170B18B900F0E37A /* DomainsMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DomainsMenuViewController.m; sourceTree = "<group>"; };
+		0119669D170B194300F0E37A /* DomainsMenuForPolicySetsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DomainsMenuForPolicySetsViewController.h; sourceTree = "<group>"; };
+		0119669E170B194700F0E37A /* DomainsMenuForPolicySetsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DomainsMenuForPolicySetsViewController.m; sourceTree = "<group>"; };
+		011966A1170B1AF000F0E37A /* DomainsMenuForManagementClassViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DomainsMenuForManagementClassViewController.h; sourceTree = "<group>"; };
+		011966A2170B1AF400F0E37A /* DomainsMenuForManagementClassViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DomainsMenuForManagementClassViewController.m; sourceTree = "<group>"; };
+		011966A5170B1B2C00F0E37A /* PolicySetsMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PolicySetsMenuViewController.h; sourceTree = "<group>"; };
+		011966A6170B1B3300F0E37A /* PolicySetsMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolicySetsMenuViewController.m; sourceTree = "<group>"; };
+		011966A9170B1BFC00F0E37A /* ManagementClassesMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ManagementClassesMenuViewController.h; sourceTree = "<group>"; };
+		011966AA170B1C0400F0E37A /* ManagementClassesMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ManagementClassesMenuViewController.m; sourceTree = "<group>"; };
+		011966AD170B1C9B00F0E37A /* DomainsMenuForManagementClassesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DomainsMenuForManagementClassesViewController.h; sourceTree = "<group>"; };
+		011966AE170B1CA200F0E37A /* DomainsMenuForManagementClassesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DomainsMenuForManagementClassesViewController.m; sourceTree = "<group>"; };
+		011966B1170B1D0100F0E37A /* PolicySetsMenuForManagementClassesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PolicySetsMenuForManagementClassesViewController.h; sourceTree = "<group>"; };
+		011966B2170B1D0900F0E37A /* PolicySetsMenuForManagementClassesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolicySetsMenuForManagementClassesViewController.m; sourceTree = "<group>"; };
 		0123DEE01640323500B39042 /* SettingsManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsManager.h; sourceTree = "<group>"; };
 		0123DEE11640323500B39042 /* SettingsManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsManager.m; sourceTree = "<group>"; };
 		012AF7F61600BACD00A7D892 /* ButtonTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ButtonTableViewController.h; sourceTree = "<group>"; };
@@ -2073,6 +2105,8 @@
 		01A27797159A132300A3E0F6 /* OperationItemViewController */ = {
 			isa = PBXGroup;
 			children = (
+				01196695170B175000F0E37A /* OperationItemsMenuViewController.h */,
+				01196696170B175300F0E37A /* OperationItemsMenuViewController.m */,
 				01BF8C6215D27C61003527BC /* CustomActionPopUpController.h */,
 				015A22E116EF449A00356B21 /* AdminScheduleListViewController.h */,
 				015A22E216EF44A000356B21 /* AdminScheduleListViewController.m */,
@@ -2088,10 +2122,22 @@
 				01A58970169AE56E00356A5A /* DatamoverListViewController.m */,
 				01196689170B06CF00F0E37A /* DomainListViewController.h */,
 				0119668A170B06CF00F0E37A /* DomainListViewController.m */,
+				01196699170B18B600F0E37A /* DomainsMenuViewController.h */,
+				0119669A170B18B900F0E37A /* DomainsMenuViewController.m */,
 				0119668D170B06EA00F0E37A /* PolicySetListViewController.h */,
 				0119668E170B06EA00F0E37A /* PolicySetListViewController.m */,
+				011966A5170B1B2C00F0E37A /* PolicySetsMenuViewController.h */,
+				011966A6170B1B3300F0E37A /* PolicySetsMenuViewController.m */,
+				0119669D170B194300F0E37A /* DomainsMenuForPolicySetsViewController.h */,
+				0119669E170B194700F0E37A /* DomainsMenuForPolicySetsViewController.m */,
+				011966AD170B1C9B00F0E37A /* DomainsMenuForManagementClassesViewController.h */,
+				011966AE170B1CA200F0E37A /* DomainsMenuForManagementClassesViewController.m */,
+				011966B1170B1D0100F0E37A /* PolicySetsMenuForManagementClassesViewController.h */,
+				011966B2170B1D0900F0E37A /* PolicySetsMenuForManagementClassesViewController.m */,
 				01196691170B070200F0E37A /* ManagementClassListViewController.h */,
 				01196692170B070300F0E37A /* ManagementClassListViewController.m */,
+				011966A9170B1BFC00F0E37A /* ManagementClassesMenuViewController.h */,
+				011966AA170B1C0400F0E37A /* ManagementClassesMenuViewController.m */,
 				01A58979169B09FC00356A5A /* PathListViewController.h */,
 				01A5897A169B09FC00356A5A /* PathListViewController.m */,
 				012CB6D616A4351D000C4DEA /* StoragePoolListViewController.h */,
@@ -2120,6 +2166,8 @@
 				01421B8D16F23757007ED810 /* ServerScriptItemDetailListViewController.m */,
 				01822BD016F89A1D00C63354 /* ServerGroupListViewController.h */,
 				01822BD116F89A1D00C63354 /* ServerGroupListViewController.m */,
+				011966A1170B1AF000F0E37A /* DomainsMenuForManagementClassViewController.h */,
+				011966A2170B1AF400F0E37A /* DomainsMenuForManagementClassViewController.m */,
 			);
 			name = OperationItemViewController;
 			sourceTree = "<group>";
@@ -3567,6 +3615,14 @@
 				0119668C170B06CF00F0E37A /* DomainListViewController.m in Sources */,
 				01196690170B06EB00F0E37A /* PolicySetListViewController.m in Sources */,
 				01196694170B070300F0E37A /* ManagementClassListViewController.m in Sources */,
+				01196698170B175900F0E37A /* OperationItemsMenuViewController.m in Sources */,
+				0119669C170B18C100F0E37A /* DomainsMenuViewController.m in Sources */,
+				011966A0170B194C00F0E37A /* DomainsMenuForPolicySetsViewController.m in Sources */,
+				011966A4170B1AFC00F0E37A /* DomainsMenuForManagementClassViewController.m in Sources */,
+				011966A8170B1B3900F0E37A /* PolicySetsMenuViewController.m in Sources */,
+				011966AC170B1C0B00F0E37A /* ManagementClassesMenuViewController.m in Sources */,
+				011966B0170B1CA900F0E37A /* DomainsMenuForManagementClassesViewController.m in Sources */,
+				011966B4170B1D1400F0E37A /* PolicySetsMenuForManagementClassesViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3740,6 +3796,14 @@
 				0119668B170B06CF00F0E37A /* DomainListViewController.m in Sources */,
 				0119668F170B06EB00F0E37A /* PolicySetListViewController.m in Sources */,
 				01196693170B070300F0E37A /* ManagementClassListViewController.m in Sources */,
+				01196697170B175900F0E37A /* OperationItemsMenuViewController.m in Sources */,
+				0119669B170B18C100F0E37A /* DomainsMenuViewController.m in Sources */,
+				0119669F170B194C00F0E37A /* DomainsMenuForPolicySetsViewController.m in Sources */,
+				011966A3170B1AFC00F0E37A /* DomainsMenuForManagementClassViewController.m in Sources */,
+				011966A7170B1B3900F0E37A /* PolicySetsMenuViewController.m in Sources */,
+				011966AB170B1C0B00F0E37A /* ManagementClassesMenuViewController.m in Sources */,
+				011966AF170B1CA900F0E37A /* DomainsMenuForManagementClassesViewController.m in Sources */,
+				011966B3170B1D1400F0E37A /* PolicySetsMenuForManagementClassesViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -12,7 +12,7 @@
 
 @interface PolicySet : BaseOperationItem
 
-@property (nonatomic, strong) Domain *policyDomain;
+@property (nonatomic, strong) Domain *domain;
 
 @property (nonatomic, copy) NSString *defaultManagementClass;
 @property (nonatomic, copy) NSString *policySetDescription;

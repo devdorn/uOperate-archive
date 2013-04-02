@@ -7,11 +7,8 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "TsmServer.h"
-#import "BaseUITableViewController.h"
+#import "OperationItemsMenuViewController.h"
 
-@interface StoragePoolsMenuViewController : BaseUITableViewController
-
-@property (nonatomic, strong) TsmServer *currentServer;
+@interface StoragePoolsMenuViewController : OperationItemsMenuViewController
 
 @end

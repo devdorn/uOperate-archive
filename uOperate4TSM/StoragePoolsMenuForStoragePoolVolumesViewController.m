@@ -11,15 +11,6 @@
 
 @implementation StoragePoolsMenuForStoragePoolVolumesViewController
 
-- (RequestFilter *)requestFilter {
-    RequestFilter *result = [super requestFilter];
-
-    // get all data
-    result.pageSize = 0;
-    result.pageIndex = 0;
-    return result;
-}
-
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     StoragePoolVolumeListViewController *controller = [[StoragePoolVolumeListViewController alloc] initWithStoragePool:[self.sourceItems objectAtIndex:indexPath.row]];
     [[self navigationController] pushViewController:controller animated:YES];
