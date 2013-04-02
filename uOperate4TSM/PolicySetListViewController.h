@@ -13,7 +13,7 @@
 
 @property (nonatomic, strong) Domain *currentDomain;
 
-- (id)initWithDomain:(Domain *)Domain;
+- (id)initWithDomain:(Domain *)domain;
 
 
 @end

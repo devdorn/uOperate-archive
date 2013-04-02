@@ -8,7 +8,11 @@
 
 #import <Foundation/Foundation.h>
 #import "OperationItemsMenuViewController.h"
-
+#import "PolicySet.h"
 @interface ManagementClassesMenuViewController : OperationItemsMenuViewController
+
+@property (nonatomic, strong) PolicySet *currentPolicySet;
+
+- (id)initWithPolicySet:(PolicySet *)policySet;
 
 @end

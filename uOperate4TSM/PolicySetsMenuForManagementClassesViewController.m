@@ -12,16 +12,7 @@
 
 @implementation PolicySetsMenuForManagementClassesViewController
 
-- (id)initWithDomain:(Domain *)domain {
-    self = [super init];
-    if (self) {
-        self.currentDomain = domain;
-    }
-    return self;
-}
-
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    
     PolicySet *policySet = [self.sourceItems objectAtIndex:indexPath.row];
     policySet.domain = self.currentDomain;
     

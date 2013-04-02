@@ -11,9 +11,5 @@
 
 @interface PolicySetsMenuForManagementClassesViewController : PolicySetsMenuViewController
 
-@property (nonatomic, strong) Domain *currentDomain;
-
-- (id)initWithDomain:(Domain *)Domain;
-
 
 @end

@@ -12,7 +12,7 @@
 @implementation DomainsMenuViewController
 
 - (id)init {
-    self = [super initWithStyle:UITableViewStyleGrouped];
+    self = [super init];
     if (self) {
         self.sourceItemClass = [Domain class];
         self.title = [Common localizedString:@"Domains" withLocalisationPrefix:@"DomainsMenuViewController"];

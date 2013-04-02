@@ -11,13 +11,25 @@
 
 @implementation PolicySetsMenuViewController
 
-- (id)init {
-    self = [super initWithStyle:UITableViewStyleGrouped];
+- (id)initWithDomain:(Domain *)domain {
+    self = [super init];
     if (self) {
+        self.currentDomain = domain;
+        self.currentServer = domain.server;
         self.sourceItemClass = [PolicySet class];
         self.title = [Common localizedString:@"PolicySets" withLocalisationPrefix:@"PolicySetsMenuViewController"];
     }
     return self;
+}
+
+- (RequestFilter *)requestFilter {
+    NSString *key = @"domainName";
+    RequestFilter *newfilter = [[super requestFilter] copy];
+    if (![newfilter.filter objectForKey:key]) {
+        [newfilter.filter setObject:@[self.currentDomain.domainName] forKey:key];
+    }
+    
+    return newfilter;
 }
 
 @end

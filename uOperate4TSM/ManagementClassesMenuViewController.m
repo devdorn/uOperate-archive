@@ -11,10 +11,11 @@
 
 @implementation ManagementClassesMenuViewController
 
-- (id)init {
-    self = [super initWithStyle:UITableViewStyleGrouped];
+- (id)initWithPolicySet:(PolicySet *)policySet {
+    self = [super init];
     if (self) {
         self.sourceItemClass = [ManagementClass class];
+        self.currentPolicySet = policySet;
         self.title = [Common localizedString:@"ManagementClasses" withLocalisationPrefix:@"ManagementClassesMenuViewController"];
     }
     return self;
