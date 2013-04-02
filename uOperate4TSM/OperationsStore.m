@@ -2788,7 +2788,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         Domain *testItem = [[Domain alloc] init];
         testItem.name = [self stringWithString:@"domainName" andCounter:20 *i];
         
-        testItem.domainName = [self stringWithString:@"STANDARD" andCounter:20 *i];;
+        testItem.domainName = [self stringWithString:@"STANDARD" andCounter:20 *i];
         testItem.domainDescription = [self dummyDescription];
         
         testItem.lastUpdate = [[NSDate alloc]init];
@@ -2810,6 +2810,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testItem.name = [self stringWithString:@"policyName" andCounter:20 *i];
         
         testItem.setName = [self stringWithString:@"setName" andCounter:20 *i];
+        testItem.domainName = [self stringWithString:@"STANDARD" andCounter:20 *i];
+
         if (i == 0) {
            testItem.setName = @"ACITVE";
         }

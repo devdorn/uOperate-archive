@@ -25,8 +25,37 @@
     return self;
 }
 
+- (RequestFilter *)requestFilter {
+    NSString *key = @"domainName";
+    RequestFilter *newfilter = [[super requestFilter] copy];
+    if (![newfilter.filter objectForKey:key]) {
+        [newfilter.filter setObject:@[self.currentDomain.domainName] forKey:key];
+    }
+    
+    return newfilter;
+}
+
+#pragma mark - OperationItemActionParametersViewControllerDelegate
+
+- (NSArray *)customCommandsForOperationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController andOperationItemAction:(OperationItemAction *)action {
+
+    // this is for the info view in the ParameterValueController
+    // we need to add the current domain name for the define action
+    NSMutableArray *result;
+    
+    result = [[NSMutableArray alloc] init];
+    
+    for (NSString *cmd in action.executionCommands) {
+        NSString *command = [NSString stringWithFormat:action.executionCommand, self.currentDomain.domainName];
+        [result addObject:command];
+    }
+    
+    return result;
+}
+
 #pragma mark - Overrides
 - (void)postCommands:(NSArray *)commands withBlock:(void (^)(id, NSError *))block {
+    // we have to add the domain name to every command
     NSMutableArray *newCommands = [[NSMutableArray alloc] init];
     for (NSString *commandString in commands) {
         [newCommands addObject:[NSString stringWithFormat:commandString, self.currentDomain.domainName]];
