@@ -251,6 +251,10 @@ namespace uOperate.TSMServer.Api.Data {
             data.Add(new Capability(40200));
             data.Add(new Capability(40300));
             data.Add(new Capability(40400));
+            data.Add(new Capability(50100));
+            data.Add(new Capability(50200));
+            data.Add(new Capability(50300));
+            data.Add(new Capability(50400));
             return data;
         }
 
