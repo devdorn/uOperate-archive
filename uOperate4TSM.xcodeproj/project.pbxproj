@@ -67,6 +67,18 @@
 		0119242E159DE9330007F253 /* DriveActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119242D159DE9330007F253 /* DriveActions.plist */; };
 		0119243515A187D30007F253 /* BaseSettingsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243415A187D30007F253 /* BaseSettingsStore.m */; };
 		0119243815A188820007F253 /* SettingsStoreUserDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119243715A188800007F253 /* SettingsStoreUserDefaults.m */; };
+		01196673170AD81400F0E37A /* Domain.m in Sources */ = {isa = PBXBuildFile; fileRef = 01196672170AD81400F0E37A /* Domain.m */; };
+		01196674170AD81400F0E37A /* Domain.m in Sources */ = {isa = PBXBuildFile; fileRef = 01196672170AD81400F0E37A /* Domain.m */; };
+		0119667B170AD97200F0E37A /* BuCopyGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119667A170AD97100F0E37A /* BuCopyGroup.m */; };
+		0119667C170AD97200F0E37A /* BuCopyGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119667A170AD97100F0E37A /* BuCopyGroup.m */; };
+		01196681170AE03200F0E37A /* CopyGroupActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119667D170AE03100F0E37A /* CopyGroupActions.plist */; };
+		01196682170AE03200F0E37A /* CopyGroupActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119667D170AE03100F0E37A /* CopyGroupActions.plist */; };
+		01196683170AE03200F0E37A /* DomainActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119667E170AE03200F0E37A /* DomainActions.plist */; };
+		01196684170AE03200F0E37A /* DomainActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119667E170AE03200F0E37A /* DomainActions.plist */; };
+		01196685170AE03200F0E37A /* ManagementClassActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119667F170AE03200F0E37A /* ManagementClassActions.plist */; };
+		01196686170AE03200F0E37A /* ManagementClassActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119667F170AE03200F0E37A /* ManagementClassActions.plist */; };
+		01196687170AE03200F0E37A /* PolicySetActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01196680170AE03200F0E37A /* PolicySetActions.plist */; };
+		01196688170AE03200F0E37A /* PolicySetActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01196680170AE03200F0E37A /* PolicySetActions.plist */; };
 		0123DEE21640323500B39042 /* SettingsManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 0123DEE11640323500B39042 /* SettingsManager.m */; };
 		012AF7F81600BACD00A7D892 /* ButtonTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */; };
 		012AF8001601D2B700A7D892 /* bar_btn_selected@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7FD1601D2B600A7D892 /* bar_btn_selected@2x.png */; };
@@ -988,6 +1000,14 @@
 		0119243415A187D30007F253 /* BaseSettingsStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseSettingsStore.m; sourceTree = "<group>"; };
 		0119243615A1887E0007F253 /* SettingsStoreUserDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsStoreUserDefaults.h; sourceTree = "<group>"; };
 		0119243715A188800007F253 /* SettingsStoreUserDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsStoreUserDefaults.m; sourceTree = "<group>"; };
+		01196671170AD81300F0E37A /* Domain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Domain.h; sourceTree = "<group>"; };
+		01196672170AD81400F0E37A /* Domain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Domain.m; sourceTree = "<group>"; };
+		01196679170AD97000F0E37A /* BuCopyGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BuCopyGroup.h; sourceTree = "<group>"; };
+		0119667A170AD97100F0E37A /* BuCopyGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BuCopyGroup.m; sourceTree = "<group>"; };
+		0119667D170AE03100F0E37A /* CopyGroupActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = CopyGroupActions.plist; sourceTree = "<group>"; };
+		0119667E170AE03200F0E37A /* DomainActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = DomainActions.plist; sourceTree = "<group>"; };
+		0119667F170AE03200F0E37A /* ManagementClassActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = ManagementClassActions.plist; sourceTree = "<group>"; };
+		01196680170AE03200F0E37A /* PolicySetActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = PolicySetActions.plist; sourceTree = "<group>"; };
 		0123DEE01640323500B39042 /* SettingsManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsManager.h; sourceTree = "<group>"; };
 		0123DEE11640323500B39042 /* SettingsManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsManager.m; sourceTree = "<group>"; };
 		012AF7F61600BACD00A7D892 /* ButtonTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ButtonTableViewController.h; sourceTree = "<group>"; };
@@ -1771,6 +1791,10 @@
 		01192422159C4B7A0007F253 /* OperationItemActionLists */ = {
 			isa = PBXGroup;
 			children = (
+				0119667D170AE03100F0E37A /* CopyGroupActions.plist */,
+				0119667E170AE03200F0E37A /* DomainActions.plist */,
+				0119667F170AE03200F0E37A /* ManagementClassActions.plist */,
+				01196680170AE03200F0E37A /* PolicySetActions.plist */,
 				015A22E516EF4BAF00356B21 /* AdminScheduleActions.plist */,
 				015CB9DE16E9E48900A92169 /* StoragePoolSpaceTriggerActions.plist */,
 				0185921116DCE9E900A3B9AC /* StoragePoolVolumeActions.plist */,
@@ -1933,6 +1957,8 @@
 				01B46A2B16760CC500BA09C9 /* Association.m */,
 				01B46A2D16760CEB00BA09C9 /* BackupRestoreNode.h */,
 				01B46A2E16760CEB00BA09C9 /* BackupRestoreNode.m */,
+				01196679170AD97000F0E37A /* BuCopyGroup.h */,
+				0119667A170AD97100F0E37A /* BuCopyGroup.m */,
 				01B46A3016760DC600BA09C9 /* ConnectedComputer.h */,
 				01B46A3116760DC700BA09C9 /* ConnectedComputer.m */,
 				01B46A3316760E0100BA09C9 /* ClientNode.h */,
@@ -1949,6 +1975,8 @@
 				01B46A4616760FB900BA09C9 /* Datamover.m */,
 				015A22BD16EDF2AC00356B21 /* Deviceclass.h */,
 				015A22BE16EDF2AC00356B21 /* Deviceclass.m */,
+				01196671170AD81300F0E37A /* Domain.h */,
+				01196672170AD81400F0E37A /* Domain.m */,
 				0136C861156B92B20085118A /* Drive.h */,
 				0136C862156B92B20085118A /* Drive.m */,
 				01B056FA158E188C00837375 /* Library.h */,
@@ -3025,6 +3053,10 @@
 				01421B8516F1EB0E007ED810 /* ServerOptionActions.plist in Resources */,
 				01421B8716F1EB0E007ED810 /* ServerScriptActions.plist in Resources */,
 				01822BD616F89D4800C63354 /* ServerGroupActions.plist in Resources */,
+				01196682170AE03200F0E37A /* CopyGroupActions.plist in Resources */,
+				01196684170AE03200F0E37A /* DomainActions.plist in Resources */,
+				01196686170AE03200F0E37A /* ManagementClassActions.plist in Resources */,
+				01196688170AE03200F0E37A /* PolicySetActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3263,6 +3295,10 @@
 				01421B8416F1EB0E007ED810 /* ServerOptionActions.plist in Resources */,
 				01421B8616F1EB0E007ED810 /* ServerScriptActions.plist in Resources */,
 				01822BD516F89D4800C63354 /* ServerGroupActions.plist in Resources */,
+				01196681170AE03200F0E37A /* CopyGroupActions.plist in Resources */,
+				01196683170AE03200F0E37A /* DomainActions.plist in Resources */,
+				01196685170AE03200F0E37A /* ManagementClassActions.plist in Resources */,
+				01196687170AE03200F0E37A /* PolicySetActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3508,6 +3544,8 @@
 				01822BCB16F87A8200C63354 /* GroupMember.m in Sources */,
 				01822BCF16F8838E00C63354 /* GroupMemberName.m in Sources */,
 				01822BD316F89A1E00C63354 /* ServerGroupListViewController.m in Sources */,
+				01196674170AD81400F0E37A /* Domain.m in Sources */,
+				0119667C170AD97200F0E37A /* BuCopyGroup.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3676,6 +3714,8 @@
 				01822BCA16F87A8200C63354 /* GroupMember.m in Sources */,
 				01822BCE16F8838E00C63354 /* GroupMemberName.m in Sources */,
 				01822BD216F89A1E00C63354 /* ServerGroupListViewController.m in Sources */,
+				01196673170AD81400F0E37A /* Domain.m in Sources */,
+				0119667B170AD97200F0E37A /* BuCopyGroup.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

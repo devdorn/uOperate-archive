@@ -166,7 +166,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ArCopyGroup class]];
-	[mapping mapAttributes:@"className", @"copyGroupName", @"destination", @"domainName",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"profile", @"retainMinimumDays", @"retainVersion", @"retentionInitiation", @"serialization", @"setName", @"name", nil];
+	[mapping mapAttributes:@"className", @"cpyGroupName", @"destination", @"domainName",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"operationItemType", @"profile", @"retainMinimumDays", @"retainVersion", @"retentionInitiation", @"serialization", @"setName", @"name", nil];
 	return mapping;
 }
 @end
@@ -192,6 +192,19 @@
 	return mapping;
 }
 @end
+
+
+#pragma mark - BuCopyGroupMappings
+
+@implementation BuCopyGroupMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[BuCopyGroup class]];
+	[mapping mapAttributes:@"className", @"cpyGroupName", @"cpyMode", @"destination", @"domainName", @"frequency", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"name", @"operationItemType", @"retainExtraVersions", @"retainOnlyVersions", @"serialization", @"setName", @"tocDestination", @"versionsDataDeleted", @"versionsDataExist", nil];
+	return mapping;
+}
+@end
+
 
 #pragma mark - ConnectedComputerMappings
 
@@ -297,6 +310,17 @@
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Drive class]];
 	[mapping mapAttributes:@"acsDriveId", @"allocatedTo", @"cleaningFrequency", @"deviceType", @"driveName", @"driveSerial", @"driveState",@"online", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"libraryName", @"operationItemType", @"readFormats", @"volumeName", @"writeFormats", @"name", nil];
+	return mapping;
+}
+@end
+
+#pragma mark - DomainMappings
+
+@implementation DomainMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Domain class]];
+	[mapping mapAttributes:@"activateDate", @"activatedPolicySet", @"activeStgPools", @"archiveRetention", @"backupRetention", @"defaultMgmtClass", @"domainDescription", @"domainName", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"name", @"numNodes", @"operationItemType", @"profile", nil];
 	return mapping;
 }
 @end

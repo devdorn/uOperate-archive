@@ -220,20 +220,20 @@
 		<key>Identifier</key>
 		<integer>50000</integer>
 		<key>Title</key>
-		<string>Policy Domain</string>
+		<string>Policies</string>
 		<key>SortOrder</key>
 		<integer>3</integer>
 		<key>MenuOperations</key>
 		<array>
-			<dict>
+            <dict>
 				<key>Identifier</key>
 				<integer>50100</integer>
 				<key>SortOrder</key>
 				<integer>0</integer>
 				<key>Title</key>
-				<string>Policy Sets</string>
+				<string>Policy Domains</string>
 				<key>ViewController</key>
-				<string>PolicySertListViewController</string>
+				<string>PolicyDomainListViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>
@@ -241,9 +241,9 @@
 				<key>SortOrder</key>
 				<integer>1</integer>
 				<key>Title</key>
-				<string>Management Classes</string>
+				<string>Policy Sets</string>
 				<key>ViewController</key>
-				<string>ManagementClassListViewController</string>
+				<string>PolicySetListViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>
@@ -251,15 +251,25 @@
 				<key>SortOrder</key>
 				<integer>2</integer>
 				<key>Title</key>
-				<string>Copy Groups</string>
+				<string>Management Classes</string>
 				<key>ViewController</key>
-				<string>CopyGroupListViewController</string>
+				<string>ManagementClassListViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>
 				<integer>50400</integer>
 				<key>SortOrder</key>
 				<integer>3</integer>
+				<key>Title</key>
+				<string>Copy Groups</string>
+				<key>ViewController</key>
+				<string>CopyGroupListViewController</string>
+			</dict>
+			<dict>
+				<key>Identifier</key>
+				<integer>50500</integer>
+				<key>SortOrder</key>
+				<integer>4</integer>
 				<key>Title</key>
 				<string>Client Schedules</string>
 				<key>ViewController</key>

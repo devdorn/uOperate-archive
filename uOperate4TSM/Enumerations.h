@@ -44,7 +44,9 @@ typedef enum OperationItemType {
     OperationItemTypeServerOption,
     OperationItemTypeServerGroup,
     OperationItemTypeGroupMember,
-    OperationItemTypeGroupMemberName
+    OperationItemTypeGroupMemberName,
+    OperationItemTypeDomain,
+    OperationItemTypeBuCopyGroup
 
 } OperationItemType;
 
