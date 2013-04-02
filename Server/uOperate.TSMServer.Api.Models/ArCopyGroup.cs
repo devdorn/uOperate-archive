@@ -28,7 +28,7 @@ AR_COPYGROUPS	RETMIN			        INTEGER	0	0	TRUE	Retain Minimum Days
         [TsmFieldContext("CLASS_NAME", IsPrimaryKey = true)]
         public string ClassName { get; set; }
         [TsmFieldContext("COPYGROUP_NAME", IsPrimaryKey = true)]
-        public string CopyGroupName { get; set; }
+        public string CpyGroupName { get; set; }
         [TsmFieldContext("RETVER")]
         public string RetainVersion { get; set; }
         [TsmFieldContext("SERIALIZATION")]
