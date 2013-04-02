@@ -6,9 +6,9 @@
 		<key>Identifier</key>
 		<integer>50101</integer>
 		<key>Name</key>
-		<string>DEFine SERVERGRoup</string>
+		<string>DEFine DOmain</string>
 		<key>Title</key>
-		<string>define servergroup</string>
+		<string>define domain</string>
         <key>NeedOperationItem</key>
         <false />
 		<key>ParameterGroups</key>
@@ -18,7 +18,7 @@
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>group_name</string>
+                        <string>domain_name</string>
                         <key>Type</key>
                         <string>StringParameter</string>
                         <key>Required</key>
@@ -26,7 +26,7 @@
                         <key>NamelesParameter</key>
                         <true />
                         <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
+                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -37,6 +37,46 @@
                         <string>max. 255 characters</string>
                         <key>ValidationExpression</key>
                         <string><![CDATA[^.{1,255}$]]></string>
+                    </dict>
+                </array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>BACKRETention</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Information</key>
+                        <string>0-9999</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[0-9]{1,4}$]]></string>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>ARCHRETention</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Information</key>
+                        <string>0-30000</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^([0-9]{1,4}|[12][0-9]{4}|30000)$]]></string>
+                    </dict>
+                </array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>ACTIVEDESTination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>10</integer>
                     </dict>
 				</array>
             </dict>
@@ -46,9 +86,9 @@
 		<key>Identifier</key>
 		<integer>50102</integer>
 		<key>Name</key>
-		<string>UPDate SERVERGRoup</string>
+		<string>UPDate DOmain</string>
 		<key>Title</key>
-		<string>update servergroup</string>
+		<string>update domain</string>
         <key>UpdateAction</key>
         <true/>
         <key>ParameterGroups</key>
@@ -56,17 +96,63 @@
             <dict>
                 <key>Parameters</key>
 				<array>
-                    <dict>
+                   <dict>
                         <key>Name</key>
                         <string>DESCription</string>
                         <key>UpdatePropertyName</key>
-                        <string>groupDescription</string>
+                        <string>domainDescription</string>
                         <key>Type</key>
                         <string>TextParameter</string>
                         <key>Information</key>
                         <string>max. 255 characters</string>
                         <key>ValidationExpression</key>
                         <string><![CDATA[^.{1,255}$]]></string>
+                    </dict>
+                </array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>BACKRETention</string>
+                        <key>UpdatePropertyName</key>
+                        <string>backupRetention</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Information</key>
+                        <string>0-9999</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^[0-9]{1,4}$]]></string>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>ARCHRETention</string>
+                        <key>UpdatePropertyName</key>
+                        <string>archiveRetention</string>
+                        <key>Type</key>
+                        <string>NumericParameter</string>
+                        <key>Information</key>
+                        <string>0-30000</string>
+                        <key>ValidationExpression</key>
+                        <string><![CDATA[^([0-9]{1,4}|[12][0-9]{4}|30000)$]]></string>
+                    </dict>
+                </array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>ACTIVEDESTination</string>
+                        <key>UpdatePropertyName</key>
+                        <string>activeStgPools</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>10</integer>
                     </dict>
 				</array>
             </dict>
@@ -76,9 +162,9 @@
 		<key>Identifier</key>
 		<integer>50103</integer>
 		<key>Name</key>
-		<string>DELete SERVERGRoup</string>
+		<string>DELete DOmain</string>
 		<key>Title</key>
-		<string>delete %d servergroup(s)</string>
+		<string>delete %d domain(s)</string>
         <key>DeleteAction</key>
         <true/>
 	</dict>
@@ -86,9 +172,9 @@
 		<key>Identifier</key>
 		<integer>50104</integer>
 		<key>Name</key>
-		<string>COPy SERVERGRoup</string>
+		<string>COPy DOmain</string>
 		<key>Title</key>
-		<string>copy servergroup</string>
+		<string>copy domain</string>
         <key>CreateAction</key>
         <true/>
         <key>ParameterGroups</key>
@@ -98,7 +184,7 @@
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>new_group_name</string>
+                        <string>new_domain_name</string>
                         <key>Type</key>
                         <string>StringParameter</string>
                         <key>Required</key>
@@ -106,37 +192,7 @@
                         <key>NamelesParameter</key>
                         <true />
                         <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
-                    </dict>
-				</array>
-            </dict>
-        </array>
-	</dict>
-    <dict>
-		<key>Identifier</key>
-		<integer>50105</integer>
-		<key>Name</key>
-		<string>REName SERVERGRoup</string>
-		<key>Title</key>
-		<string>rename servergroup</string>
-        <key>CreateAction</key>
-        <true/>
-        <key>ParameterGroups</key>
-		<array>
-            <dict>
-                <key>Parameters</key>
-				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>new_group_name</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>Required</key>
-                        <true />
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
+                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
                     </dict>
 				</array>
             </dict>

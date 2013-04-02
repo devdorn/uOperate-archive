@@ -32,6 +32,25 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
+    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine DOmain"                                                                                                    inArray:result];
+    
+    OperationItemAction *updateAction = [OperationItemActionsReader operationItemActionForName:@"UPDate DOmain"                                                                                                    inArray:result];
+    
+    OperationItemAction *copyAction = [OperationItemActionsReader operationItemActionForName:@"COPy DOmain"                                                                                                    inArray:result];
+    
+    
+    if (operationItems.count == 0) {
+        //
+        // only "Define" - Action!
+        //
+        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
+    } else {
+        defineAction.hidden = YES;
+    }
+    
+    updateAction.hidden = (operationItems.count != 1);
+    copyAction.hidden = (operationItems.count != 1);
+    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
@@ -42,6 +61,15 @@
     return self.domainName;
 }
 
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    NSString *result = nil;
+    // not define
+    if (operationItemAction.identifier != 50101) {
+        result = self.domainName;
+    }
+    
+    return result;
+}
 
 - (OperationItemType)operationItemType {
     return [Domain operationItemTypeForClass];
@@ -63,5 +91,6 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Active Data Pool List" andValue:self.activeStgPools],
                               nil];
     
-    return result;}
+    return result;
+}
 @end

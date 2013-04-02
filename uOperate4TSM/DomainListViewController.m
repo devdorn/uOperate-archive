@@ -21,10 +21,39 @@
     return self;
 }
 
+
+#pragma mark - OperationItemActionParametersViewControllerDelegate
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                                          withBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                              withOperationItemTyp:OperationItemTypeStoragePool
+                                                 withRequestFilter:nil
+                                             withRequestIdentifier:self
+                                                          andBlock:^(id data, NSUInteger recordCount, NSUInteger maxFilteredRecordCount, NSError *error)
+         {
+             NSMutableArray *filteredData;
+             if (!error) {
+                 // Filter data depending on current action and parameter (case insensitive ;))
+                 NSString *actionName = actionParametersViewController.operationItemAction.name;
+                 if ([Common string:actionName isEqualToString:@"DEFine DOmain"]
+                     || [Common string:actionName isEqualToString:@"UPDate DOmain"]) {
+                     // same dataformat
+                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"activedata"] mutableCopy];
+                 }
+             }
+             block(filteredData, error);
+         }];
+    } else {
+        block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
+    }
+}
+
 #pragma mark - TableView
 
 - (NSInteger)maximumSelectionCount {
-    return 1;
+    return [self.sourceItems count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

@@ -2788,6 +2788,9 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         Domain *testItem = [[Domain alloc] init];
         testItem.name = [self stringWithString:@"domainName" andCounter:20 *i];
         
+        testItem.domainName = [self stringWithString:@"STANDARD" andCounter:20 *i];;
+        testItem.domainDescription = [self dummyDescription];
+        
         testItem.server = server;
         testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
         
