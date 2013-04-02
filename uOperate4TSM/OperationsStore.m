@@ -126,6 +126,7 @@
     [objectManager.mappingProvider setMapping:ArCopyGroupMappings.RKObjectMapping forKeyPath:@"data.arCopyGroups"];
     [objectManager.mappingProvider setMapping:AssociationMappings.RKObjectMapping forKeyPath:@"data.associations"];
     [objectManager.mappingProvider setMapping:BackupRestoreNodeMappings.RKObjectMapping forKeyPath:@"data.backupRestoreNodes"];
+    [objectManager.mappingProvider setMapping:BuCopyGroupMappings.RKObjectMapping forKeyPath:@"data.buCopyGroups"];
     [objectManager.mappingProvider setMapping:ConnectedComputerMappings.RKObjectMapping forKeyPath:@"data.connectedComputers"];
     [objectManager.mappingProvider setMapping:ClientNodeMappings.RKObjectMapping forKeyPath:@"data.clientNodes"];
     [objectManager.mappingProvider setMapping:ClientOptionSetMappings.RKObjectMapping forKeyPath:@"data.clientOptionSets"];
@@ -135,6 +136,7 @@
     [objectManager.mappingProvider setMapping:TsmDatabaseLogMappings.RKObjectMapping forKeyPath:@"data.tsmDatabaseLogs"];
     [objectManager.mappingProvider setMapping:DatamoverMappings.RKObjectMapping forKeyPath:@"data.datamovers"];
     [objectManager.mappingProvider setMapping:DriveMappings.RKObjectMapping forKeyPath:@"data.drives"];
+    [objectManager.mappingProvider setMapping:DomainMappings.RKObjectMapping forKeyPath:@"data.domains"];
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
     [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
     [objectManager.mappingProvider setMapping:ManagementClassMappings.RKObjectMapping forKeyPath:@"data.managementClasss"];
@@ -1098,6 +1100,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             result = @"deviceclasses";
             break;
         }
+        case OperationItemTypeDomain: {
+            result = @"domains";
+            break;
+        }
         case OperationItemTypeDrive: {
             result = @"drives";
             break;
@@ -1168,6 +1174,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         }
         case OperationItemTypeGroupMember: {
             result = @"groupMembers";
+            break;
+        }
+        case OperationItemTypeBuCopyGroup: {
+            result = @"buCopyGroups";
             break;
         }
         case OperationItemTypeUnknown: {

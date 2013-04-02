@@ -50,6 +50,8 @@
 #import "GroupMemberName.h"
 #import "GroupMember.h"
 #import "ServerGroup.h"
+#import "BuCopyGroup.h"
+#import "Domain.h"
 
 
 @interface ObjectMappings : NSObject
@@ -89,6 +91,8 @@
 
 @interface BackupRestoreNodeMappings : ObjectMappings @end
 
+@interface BuCopyGroupMappings : ObjectMappings @end
+
 @interface ConnectedComputerMappings : ObjectMappings @end
 
 @interface ClientNodeMappings : ObjectMappings @end
@@ -106,6 +110,8 @@
 @interface DatamoverMappings : ObjectMappings @end
 
 @interface DriveMappings : ObjectMappings @end
+
+@interface DomainMappings : ObjectMappings @end
 
 @interface GroupMemberMappings : ObjectMappings @end
 
