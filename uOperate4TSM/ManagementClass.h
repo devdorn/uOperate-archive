@@ -8,8 +8,11 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseOperationItem.h"
+#import "PolicySet.h"
 
 @interface ManagementClass : BaseOperationItem
+
+@property (nonatomic, strong) PolicySet *policySet;
 
 @property (nonatomic) NSInteger autoMigrateOnNonUse;
 @property (nonatomic, copy) NSString *className;

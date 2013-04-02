@@ -233,7 +233,7 @@
 				<key>Title</key>
 				<string>Policy Domains</string>
 				<key>ViewController</key>
-				<string>PolicyDomainListViewController</string>
+				<string>DomainListViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>

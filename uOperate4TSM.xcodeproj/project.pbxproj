@@ -79,6 +79,12 @@
 		01196686170AE03200F0E37A /* ManagementClassActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0119667F170AE03200F0E37A /* ManagementClassActions.plist */; };
 		01196687170AE03200F0E37A /* PolicySetActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01196680170AE03200F0E37A /* PolicySetActions.plist */; };
 		01196688170AE03200F0E37A /* PolicySetActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 01196680170AE03200F0E37A /* PolicySetActions.plist */; };
+		0119668B170B06CF00F0E37A /* DomainListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119668A170B06CF00F0E37A /* DomainListViewController.m */; };
+		0119668C170B06CF00F0E37A /* DomainListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119668A170B06CF00F0E37A /* DomainListViewController.m */; };
+		0119668F170B06EB00F0E37A /* PolicySetListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119668E170B06EA00F0E37A /* PolicySetListViewController.m */; };
+		01196690170B06EB00F0E37A /* PolicySetListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0119668E170B06EA00F0E37A /* PolicySetListViewController.m */; };
+		01196693170B070300F0E37A /* ManagementClassListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01196692170B070300F0E37A /* ManagementClassListViewController.m */; };
+		01196694170B070300F0E37A /* ManagementClassListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 01196692170B070300F0E37A /* ManagementClassListViewController.m */; };
 		0123DEE21640323500B39042 /* SettingsManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 0123DEE11640323500B39042 /* SettingsManager.m */; };
 		012AF7F81600BACD00A7D892 /* ButtonTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 012AF7F71600BACD00A7D892 /* ButtonTableViewController.m */; };
 		012AF8001601D2B700A7D892 /* bar_btn_selected@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 012AF7FD1601D2B600A7D892 /* bar_btn_selected@2x.png */; };
@@ -1008,6 +1014,12 @@
 		0119667E170AE03200F0E37A /* DomainActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = DomainActions.plist; sourceTree = "<group>"; };
 		0119667F170AE03200F0E37A /* ManagementClassActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = ManagementClassActions.plist; sourceTree = "<group>"; };
 		01196680170AE03200F0E37A /* PolicySetActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = PolicySetActions.plist; sourceTree = "<group>"; };
+		01196689170B06CF00F0E37A /* DomainListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DomainListViewController.h; sourceTree = "<group>"; };
+		0119668A170B06CF00F0E37A /* DomainListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DomainListViewController.m; sourceTree = "<group>"; };
+		0119668D170B06EA00F0E37A /* PolicySetListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PolicySetListViewController.h; sourceTree = "<group>"; };
+		0119668E170B06EA00F0E37A /* PolicySetListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolicySetListViewController.m; sourceTree = "<group>"; };
+		01196691170B070200F0E37A /* ManagementClassListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ManagementClassListViewController.h; sourceTree = "<group>"; };
+		01196692170B070300F0E37A /* ManagementClassListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ManagementClassListViewController.m; sourceTree = "<group>"; };
 		0123DEE01640323500B39042 /* SettingsManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsManager.h; sourceTree = "<group>"; };
 		0123DEE11640323500B39042 /* SettingsManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsManager.m; sourceTree = "<group>"; };
 		012AF7F61600BACD00A7D892 /* ButtonTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ButtonTableViewController.h; sourceTree = "<group>"; };
@@ -2074,6 +2086,12 @@
 				0136C893156CF0E80085118A /* BaseOperationItemListViewController.m */,
 				01A5896F169AE56E00356A5A /* DatamoverListViewController.h */,
 				01A58970169AE56E00356A5A /* DatamoverListViewController.m */,
+				01196689170B06CF00F0E37A /* DomainListViewController.h */,
+				0119668A170B06CF00F0E37A /* DomainListViewController.m */,
+				0119668D170B06EA00F0E37A /* PolicySetListViewController.h */,
+				0119668E170B06EA00F0E37A /* PolicySetListViewController.m */,
+				01196691170B070200F0E37A /* ManagementClassListViewController.h */,
+				01196692170B070300F0E37A /* ManagementClassListViewController.m */,
 				01A58979169B09FC00356A5A /* PathListViewController.h */,
 				01A5897A169B09FC00356A5A /* PathListViewController.m */,
 				012CB6D616A4351D000C4DEA /* StoragePoolListViewController.h */,
@@ -3546,6 +3564,9 @@
 				01822BD316F89A1E00C63354 /* ServerGroupListViewController.m in Sources */,
 				01196674170AD81400F0E37A /* Domain.m in Sources */,
 				0119667C170AD97200F0E37A /* BuCopyGroup.m in Sources */,
+				0119668C170B06CF00F0E37A /* DomainListViewController.m in Sources */,
+				01196690170B06EB00F0E37A /* PolicySetListViewController.m in Sources */,
+				01196694170B070300F0E37A /* ManagementClassListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3716,6 +3737,9 @@
 				01822BD216F89A1E00C63354 /* ServerGroupListViewController.m in Sources */,
 				01196673170AD81400F0E37A /* Domain.m in Sources */,
 				0119667B170AD97200F0E37A /* BuCopyGroup.m in Sources */,
+				0119668B170B06CF00F0E37A /* DomainListViewController.m in Sources */,
+				0119668F170B06EB00F0E37A /* PolicySetListViewController.m in Sources */,
+				01196693170B070300F0E37A /* ManagementClassListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

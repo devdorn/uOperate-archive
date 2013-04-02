@@ -18,7 +18,11 @@
 }
 
 + (NSArray *)entitySortColumnTitles {
-    return [[NSMutableArray alloc] init];
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              [[KeyLabelValue alloc] initWithKey:@"domainName" andLabel:@"Name"],
+                              [[KeyLabelValue alloc] initWithKey:@"domainDescription" andLabel:@"Description"],
+                              nil];
+    return result;
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
@@ -44,7 +48,20 @@
 }
 
 - (NSArray *)labelValueListFromObject {
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-    return result;
-}
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              [[KeyLabelValue alloc]initWithLabel:@"Policy Domain Name" andValue:self.domainName],
+                              [[KeyLabelValue alloc]initWithLabel:@"Activated Policy Set" andValue:self.activatedPolicySet],
+                              [[KeyLabelValue alloc]initWithLabel:@"Activation Date/Time" andValue:self.activateDate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Activated Default Mgmt Class" andValue:self.defaultMgmtClass],
+                              [[KeyLabelValue alloc]initWithLabel:@"Number of Registered Nodes" andValue:[NSNumber numberWithInt:self.numNodes]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Backup Retention" andValue:[NSNumber numberWithInt:self.backupRetention]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Archive Retention" andValue:[NSNumber numberWithInt:self.archiveRetention]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.domainDescription],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.profile],
+                              [[KeyLabelValue alloc]initWithLabel:@"Active Data Pool List" andValue:self.activeStgPools],
+                              nil];
+    
+    return result;}
 @end
