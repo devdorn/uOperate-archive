@@ -52,7 +52,9 @@
         ServerOption,
         ServerGroup,
         GroupMember,
-        GroupMemberName
+        GroupMemberName,
+        Domain,
+        BuCopyGroup
     }
 
     public enum ServerActivityType {
