@@ -4,7 +4,7 @@
 <array>
     <dict>
 		<key>Identifier</key>
-		<integer>40401</integer>
+		<integer>50101</integer>
 		<key>Name</key>
 		<string>DEFine SERVERGRoup</string>
 		<key>Title</key>
@@ -44,7 +44,7 @@
 	</dict>
     <dict>
 		<key>Identifier</key>
-		<integer>40402</integer>
+		<integer>50102</integer>
 		<key>Name</key>
 		<string>UPDate SERVERGRoup</string>
 		<key>Title</key>
@@ -74,7 +74,7 @@
 	</dict>
     <dict>
 		<key>Identifier</key>
-		<integer>40403</integer>
+		<integer>50103</integer>
 		<key>Name</key>
 		<string>DELete SERVERGRoup</string>
 		<key>Title</key>
@@ -84,7 +84,7 @@
 	</dict>
     <dict>
 		<key>Identifier</key>
-		<integer>40404</integer>
+		<integer>50104</integer>
 		<key>Name</key>
 		<string>COPy SERVERGRoup</string>
 		<key>Title</key>
@@ -114,7 +114,7 @@
 	</dict>
     <dict>
 		<key>Identifier</key>
-		<integer>40405</integer>
+		<integer>50105</integer>
 		<key>Name</key>
 		<string>REName SERVERGRoup</string>
 		<key>Title</key>
@@ -137,38 +137,6 @@
                         <true />
                         <key>ValidationExpression</key>
                         <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
-                    </dict>
-				</array>
-            </dict>
-        </array>
-	</dict>
-    <dict>
-		<key>Identifier</key>
-		<integer>40406</integer>
-		<key>Name</key>
-		<string>Edit GRPMember</string>
-		<key>Title</key>
-		<string>edit grpmember</string>
-        <key>UpdateAction</key>
-        <true/>
-        <key>ParameterGroups</key>
-		<array>
-            <dict>
-                <key>Parameters</key>
-				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>member_name</string>
-                        <key>UpdatePropertyName</key>
-                        <string>groupMembersAsString</string>
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>Type</key>
-                        <string>DynamicListParameter</string>
-                        <key>DataSourceKey</key>
-                        <string>GroupMemberNames</string>
-                        <key>Required</key>
-                        <true />
                     </dict>
 				</array>
             </dict>

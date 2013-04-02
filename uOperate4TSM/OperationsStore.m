@@ -562,6 +562,27 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             break;
         }
             
+        case OperationItemTypeDomain: {
+            [self loadDomainsForServer:server
+                              withRequestFilter:requestFilter
+                          withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+            
+        case OperationItemTypePolicySet: {
+            [self loadPolicySetsForServer:server
+                              withRequestFilter:requestFilter
+                          withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+            
+        case OperationItemTypeManagementClass: {
+            [self loadManagementClassesForServer:server
+                              withRequestFilter:requestFilter
+                          withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
+            
         default:{
             NSError *error = [NSError
                               errorWithDomain:ERROR_DOMAIN
@@ -1011,6 +1032,75 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     }
     
     [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeGroupMemberName]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+#pragma mark - Domains
+- (void)loadDomainsForServer:(TsmServer *)server
+                withRequestFilter:(RequestFilter *)requestFilter
+            withRequestIdentifier:(id)requestIdentifier
+                         andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyDomainsForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeDomain]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+#pragma mark - PolicySets
+- (void)loadPolicySetsForServer:(TsmServer *)server
+           withRequestFilter:(RequestFilter *)requestFilter
+       withRequestIdentifier:(id)requestIdentifier
+                    andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyPolicySetsForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypePolicySet]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
+
+#pragma mark - ManagementClasses
+- (void)loadManagementClassesForServer:(TsmServer *)server
+              withRequestFilter:(RequestFilter *)requestFilter
+          withRequestIdentifier:(id)requestIdentifier
+                       andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyManagementClassesForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeManagementClass]]
                          withServer:server
                   withRequestFilter:requestFilter
               withRequestIdentifier:requestIdentifier
@@ -2681,6 +2771,54 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     for (int i = 0; i < 30; i++) {
         GroupMemberName *testItem = [[GroupMemberName alloc] init];
         testItem.name = [self stringWithString:@"memberName" andCounter:20 *i];
+        
+        testItem.server = server;
+        testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+        
+        [result addObject:testItem];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyDomainsForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        Domain *testItem = [[Domain alloc] init];
+        testItem.name = [self stringWithString:@"domainName" andCounter:20 *i];
+        
+        testItem.server = server;
+        testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+        
+        [result addObject:testItem];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyPolicySetsForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        PolicySet *testItem = [[PolicySet alloc] init];
+        testItem.name = [self stringWithString:@"policyName" andCounter:20 *i];
+        
+        testItem.server = server;
+        testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+        
+        [result addObject:testItem];
+    }
+    
+    return result;
+}
+
+- (NSMutableArray *)dummyManagementClassesForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        ManagementClass *testItem = [[ManagementClass alloc] init];
+        testItem.name = [self stringWithString:@"managementClassName" andCounter:20 *i];
         
         testItem.server = server;
         testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
