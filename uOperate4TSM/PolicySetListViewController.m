@@ -91,8 +91,6 @@
     [[cell subline1Label]setText:policySet.policySetDescription];
     [[cell subline2Label]setText:policySet.defaultManagementClass];
     
-    [[cell subline2Label]setText:[Common localizedBoolean:policySet.isActive]];
-    
     if ([[self selectedItems] containsObject:policySet]) {
         [self selectCell:cell];
     } else {
