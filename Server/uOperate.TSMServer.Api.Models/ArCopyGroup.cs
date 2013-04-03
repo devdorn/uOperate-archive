@@ -33,7 +33,7 @@ AR_COPYGROUPS	RETMIN			        INTEGER	0	0	TRUE	Retain Minimum Days
         public string RetainVersion { get; set; }
         [TsmFieldContext("SERIALIZATION")]
         public string Serialization { get; set; }
-        [TsmFieldContext("DESCRIPTION")]
+        [TsmFieldContext("DESTINATION")]
         public string Destination { get; set; }
         [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }

@@ -58,6 +58,7 @@ BU_COPYGROUPS	PROFILE			            VARCHAR	500	0	TRUE	Managing profile
         [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
         [TsmFieldContext("PROFILE")]
+        public string Profile { get; set; }
 
         public BuCopyGroup() {
             this.OperationItemType = OperationItemType.BuCopyGroup;

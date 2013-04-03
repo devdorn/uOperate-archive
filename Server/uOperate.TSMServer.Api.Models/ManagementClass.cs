@@ -30,7 +30,7 @@ MGMTCLASSES	PROFILE			    VARCHAR	500	0	TRUE	Managing profile
         [TsmFieldContext("DEFAULTMC")]
         public string DefaultManagementClass { get; set; }
         [TsmFieldContext("DESCRIPTION")]
-        public string Description { get; set; }
+        public string ManagementClassDescription { get; set; }
         [TsmFieldContext("SPACEMGTECHNIQUE")]
         public string SpaceManagementTechnique { get; set; }
         [TsmFieldContext("AUTOMIGNONUSE")]
@@ -43,8 +43,10 @@ MGMTCLASSES	PROFILE			    VARCHAR	500	0	TRUE	Managing profile
         public string Profile { get; set; }
         [TsmFieldContext("CHG_ADMIN")]
         public string LastUpdateBy { get; set; }
-        [TsmFieldContext("CHG_ADMIN")]
+        [TsmFieldContext("CHG_TIME")]
         public DateTime LastUpdate { get; set; }
+
+        public List<CopyGroup> CpyGroups { get; set; }
 
         public ManagementClass() {
             this.OperationItemType = OperationItemType.ManagementClass;
