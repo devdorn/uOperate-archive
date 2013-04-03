@@ -538,6 +538,18 @@
         case OperationItemTypeServerGroup:
             plistName = @"ServerGroupActions";
             break;
+        
+        case OperationItemTypeDomain:
+            plistName = @"DomainActions";
+            break;
+            
+        case OperationItemTypePolicySet:
+            plistName = @"PolicySetActions";
+            break;
+            
+        case OperationItemTypeManagementClass:
+            plistName = @"ManagementClassActions";
+            break;
             
         default:
             plistName = @"unknown";

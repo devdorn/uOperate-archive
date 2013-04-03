@@ -4,11 +4,11 @@
 <array>
     <dict>
 		<key>Identifier</key>
-		<integer>40401</integer>
+		<integer>50201</integer>
 		<key>Name</key>
-		<string>DEFine SERVERGRoup</string>
+		<string>DEFine POlicyset %@</string>
 		<key>Title</key>
-		<string>define servergroup</string>
+		<string>define policyset</string>
         <key>NeedOperationItem</key>
         <false />
 		<key>ParameterGroups</key>
@@ -18,7 +18,7 @@
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>group_name</string>
+                        <string>policy_set_name</string>
                         <key>Type</key>
                         <string>StringParameter</string>
                         <key>Required</key>
@@ -26,7 +26,7 @@
                         <key>NamelesParameter</key>
                         <true />
                         <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
+                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -44,11 +44,11 @@
 	</dict>
     <dict>
 		<key>Identifier</key>
-		<integer>40402</integer>
+		<integer>50202</integer>
 		<key>Name</key>
-		<string>UPDate SERVERGRoup</string>
+		<string>UPDate POlicyset %@</string>
 		<key>Title</key>
-		<string>update servergroup</string>
+		<string>update policyset</string>
         <key>UpdateAction</key>
         <true/>
         <key>ParameterGroups</key>
@@ -60,7 +60,7 @@
                         <key>Name</key>
                         <string>DESCription</string>
                         <key>UpdatePropertyName</key>
-                        <string>groupDescription</string>
+                        <string>policySetDescription</string>
                         <key>Type</key>
                         <string>TextParameter</string>
                         <key>Information</key>
@@ -74,21 +74,21 @@
 	</dict>
     <dict>
 		<key>Identifier</key>
-		<integer>40403</integer>
+		<integer>50203</integer>
 		<key>Name</key>
-		<string>DELete SERVERGRoup</string>
+		<string>DELete POlicyset %@</string>
 		<key>Title</key>
-		<string>delete %d servergroup(s)</string>
+		<string>delete %d policyset(s)</string>
         <key>DeleteAction</key>
         <true/>
 	</dict>
     <dict>
 		<key>Identifier</key>
-		<integer>40404</integer>
+		<integer>50204</integer>
 		<key>Name</key>
-		<string>COPy SERVERGRoup</string>
+		<string>COPy POlicyset %@</string>
 		<key>Title</key>
-		<string>copy servergroup</string>
+		<string>copy policyset</string>
         <key>CreateAction</key>
         <true/>
         <key>ParameterGroups</key>
@@ -98,7 +98,7 @@
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>new_group_name</string>
+                        <string>new_set_name</string>
                         <key>Type</key>
                         <string>StringParameter</string>
                         <key>Required</key>
@@ -106,7 +106,7 @@
                         <key>NamelesParameter</key>
                         <true />
                         <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
+                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
                     </dict>
 				</array>
             </dict>
@@ -114,65 +114,21 @@
 	</dict>
     <dict>
 		<key>Identifier</key>
-		<integer>40405</integer>
+		<integer>50205</integer>
 		<key>Name</key>
-		<string>REName SERVERGRoup</string>
+		<string>VAlidate POlicyset %@</string>
 		<key>Title</key>
-		<string>rename servergroup</string>
+		<string>validate policyset</string>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>50206</integer>
+		<key>Name</key>
+		<string>ACTivate POlicyset %@</string>
+		<key>Title</key>
+		<string>activate policyset</string>
         <key>CreateAction</key>
         <true/>
-        <key>ParameterGroups</key>
-		<array>
-            <dict>
-                <key>Parameters</key>
-				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>new_group_name</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>Required</key>
-                        <true />
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
-                    </dict>
-				</array>
-            </dict>
-        </array>
-	</dict>
-    <dict>
-		<key>Identifier</key>
-		<integer>40406</integer>
-		<key>Name</key>
-		<string>Edit GRPMember</string>
-		<key>Title</key>
-		<string>edit grpmember</string>
-        <key>UpdateAction</key>
-        <true/>
-        <key>ParameterGroups</key>
-		<array>
-            <dict>
-                <key>Parameters</key>
-				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>member_name</string>
-                        <key>UpdatePropertyName</key>
-                        <string>groupMembersAsString</string>
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>Type</key>
-                        <string>DynamicListParameter</string>
-                        <key>DataSourceKey</key>
-                        <string>GroupMemberNames</string>
-                        <key>Required</key>
-                        <true />
-                    </dict>
-				</array>
-            </dict>
-        </array>
 	</dict>
 </array>
 </plist>

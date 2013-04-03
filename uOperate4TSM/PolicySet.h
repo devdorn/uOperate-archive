@@ -8,8 +8,11 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseOperationItem.h"
+#import "Domain.h"
 
 @interface PolicySet : BaseOperationItem
+
+@property (nonatomic, strong) Domain *domain;
 
 @property (nonatomic, copy) NSString *defaultManagementClass;
 @property (nonatomic, copy) NSString *policySetDescription;

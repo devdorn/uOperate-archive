@@ -7,7 +7,6 @@
 //
 
 #import <Foundation/Foundation.h>
-
 #import "BaseOperationItem.h"
 
 @interface Domain : BaseOperationItem

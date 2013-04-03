@@ -233,7 +233,7 @@
 				<key>Title</key>
 				<string>Policy Domains</string>
 				<key>ViewController</key>
-				<string>PolicyDomainListViewController</string>
+				<string>DomainListViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>
@@ -243,7 +243,7 @@
 				<key>Title</key>
 				<string>Policy Sets</string>
 				<key>ViewController</key>
-				<string>PolicySetListViewController</string>
+				<string>DomainsMenuForPolicySetsViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>
@@ -253,7 +253,7 @@
 				<key>Title</key>
 				<string>Management Classes</string>
 				<key>ViewController</key>
-				<string>ManagementClassListViewController</string>
+				<string>DomainsMenuForManagementClassesViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>
