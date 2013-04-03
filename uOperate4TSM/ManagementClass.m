@@ -18,7 +18,11 @@
 }
 
 + (NSArray *)entitySortColumnTitles {
-    return [[NSMutableArray alloc] init];
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              [[KeyLabelValue alloc] initWithKey:@"className" andLabel:@"Name"],
+                              [[KeyLabelValue alloc] initWithKey:@"defaultManagementClass" andLabel:@"Default Management Class"],
+                              nil];
+    return result;
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
@@ -43,7 +47,23 @@
 }
 
 - (NSArray *)labelValueListFromObject {
-    NSMutableArray *result = [[NSMutableArray alloc] init];
+    
+    // TODO:include ArchiveCpyGoup and BackupCpyGroup!
+    
+    NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
+                              [[KeyLabelValue alloc]initWithLabel:@"Policy Domain Name" andValue:self.domainName],
+                              [[KeyLabelValue alloc]initWithLabel:@"Policy Set Name" andValue:self.setName],
+                              [[KeyLabelValue alloc]initWithLabel:@"Mgmt Class Name" andValue:self.className],
+                              [[KeyLabelValue alloc]initWithLabel:@"Default Mgmt Class?" andValue:self.defaultManagementClass],
+                              [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.description],
+                              [[KeyLabelValue alloc]initWithLabel:@"Space Mgmt. Technique" andValue:self.spaceManagementTechnique],
+                              [[KeyLabelValue alloc]initWithLabel:@"Auto-Migrate on Non-Use" andValue:[NSNumber numberWithInt:self.autoMigrateOnNonUse]],
+                              [[KeyLabelValue alloc]initWithLabel:@"Migration Requires Backup?" andValue:self.migrationRequiresBackup],
+                              [[KeyLabelValue alloc]initWithLabel:@"Migration Destination" andValue:self.migrationDestination],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.profile],
+                              nil];
     return result;
 }
 

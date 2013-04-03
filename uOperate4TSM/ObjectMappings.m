@@ -200,11 +200,22 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[BuCopyGroup class]];
-	[mapping mapAttributes:@"className", @"cpyGroupName", @"cpyMode", @"destination", @"domainName", @"frequency", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"name", @"operationItemType", @"retainExtraVersions", @"retainOnlyVersions", @"serialization", @"setName", @"tocDestination", @"versionsDataDeleted", @"versionsDataExist", nil];
+	[mapping mapAttributes:@"className", @"cpyGroupName", @"cpyMode", @"destination", @"domainName", @"frequency", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"name", @"operationItemType",  @"profile", @"retainExtraVersions", @"retainOnlyVersions", @"serialization", @"setName", @"tocDestination", @"versionsDataDeleted", @"versionsDataExist", nil];
 	return mapping;
 }
 @end
 
+
+#pragma mark - CopyGroupMappings
+
+@implementation CopyGroupMappings
+
++ (RKObjectMapping *)RKObjectMapping {
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[CopyGroup class]];
+	[mapping mapAttributes:@"className", @"cpyGroupName", @"cpyMode", @"destination", @"domainName", @"frequency", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"name", @"operationItemType", @"profile", @"retainExtraVersions", @"retainMinimumDays", @"retainOnlyVersions", @"retainVersion", @"retentionInitiation", @"serialization", @"setName", @"tocDestination", @"versionsDataDeleted", @"versionsDataExist", nil];
+	return mapping;
+}
+@end
 
 #pragma mark - ConnectedComputerMappings
 
@@ -370,19 +381,21 @@
 }
 @end
 
+
 #pragma mark - ManagementClassMappings
 
 @implementation ManagementClassMappings
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[ManagementClass class]];
-	[mapping mapAttributes:@"autoMigrateOnNonUse", @"className", @"defaultManagementClass", @"domainName",@"itemKeys", @"lastUpdate", @"lastUpdateBy", @"migrationDestination", @"migrationRequiresBackup", @"operationItemType", @"profile", @"setName", @"spaceManagementTechnique", @"name", nil];
+	[mapping mapAttributes:@"autoMigrateOnNonUse", @"className", @"defaultManagementClass", @"domainName", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"managementClassDescription", @"migrationDestination", @"migrationRequiresBackup", @"name", @"operationItemType", @"profile", @"setName", @"spaceManagementTechnique", nil];
     
-    [mapping mapKeyPath:@"description" toAttribute:@"managementClassDescription"];
+    [mapping mapKeyPath:@"cpyGroups" toRelationship:@"cpyGroups" withMapping:CopyGroupMappings.RKObjectMapping];
     
 	return mapping;
 }
 @end
+
 
 #pragma mark - PathMappings
 

@@ -27,4 +27,6 @@
 @property (nonatomic, copy) NSString *setName;
 @property (nonatomic, copy) NSString *spaceManagementTechnique;
 
+@property (nonatomic, strong) NSArray *cpyGroups;
+
 @end

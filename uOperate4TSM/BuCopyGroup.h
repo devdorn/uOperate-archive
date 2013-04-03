@@ -20,6 +20,7 @@
 @property (nonatomic) NSInteger frequency;
 @property (nonatomic, strong) NSDate *lastUpdate;
 @property (nonatomic, copy) NSString *lastUpdateBy;
+@property (nonatomic, copy) NSString *profile;
 @property (nonatomic, copy) NSString *retainExtraVersions;
 @property (nonatomic, copy) NSString *retainOnlyVersions;
 @property (nonatomic, copy) NSString *serialization;

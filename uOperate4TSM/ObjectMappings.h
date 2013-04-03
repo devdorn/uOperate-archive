@@ -52,6 +52,7 @@
 #import "ServerGroup.h"
 #import "BuCopyGroup.h"
 #import "Domain.h"
+#import "CopyGroup.h"
 
 
 @interface ObjectMappings : NSObject
@@ -92,6 +93,8 @@
 @interface BackupRestoreNodeMappings : ObjectMappings @end
 
 @interface BuCopyGroupMappings : ObjectMappings @end
+
+@interface CopyGroupMappings : ObjectMappings @end
 
 @interface ConnectedComputerMappings : ObjectMappings @end
 

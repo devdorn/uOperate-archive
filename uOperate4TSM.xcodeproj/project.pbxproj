@@ -277,6 +277,8 @@
 		01932E0F1649B1C70029A480 /* LaunchImageTransition.m in Sources */ = {isa = PBXBuildFile; fileRef = 01932E0D1649AFA20029A480 /* LaunchImageTransition.m */; };
 		01932E181649B5000029A480 /* SVProgressHUD.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 01932E151649B5000029A480 /* SVProgressHUD.bundle */; };
 		01932E191649B5000029A480 /* SVProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 01932E171649B5000029A480 /* SVProgressHUD.m */; };
+		01955472170C2F44001F30AF /* CopyGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 01955471170C2F44001F30AF /* CopyGroup.m */; };
+		01955473170C2F44001F30AF /* CopyGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 01955471170C2F44001F30AF /* CopyGroup.m */; };
 		01A27796159A0C4400A3E0F6 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A27795159A0C4400A3E0F6 /* User.m */; };
 		01A3B39215AB09F8005735C5 /* BaseCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A3B39115AB09F8005735C5 /* BaseCustomCell.m */; };
 		01A3B3A315AB294D005735C5 /* VolListTextFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 01A3B3A115AB294C005735C5 /* VolListTextFieldCell.m */; };
@@ -1255,6 +1257,8 @@
 		01932E151649B5000029A480 /* SVProgressHUD.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = SVProgressHUD.bundle; sourceTree = "<group>"; };
 		01932E161649B5000029A480 /* SVProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SVProgressHUD.h; sourceTree = "<group>"; };
 		01932E171649B5000029A480 /* SVProgressHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SVProgressHUD.m; sourceTree = "<group>"; };
+		01955470170C2F44001F30AF /* CopyGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CopyGroup.h; sourceTree = "<group>"; };
+		01955471170C2F44001F30AF /* CopyGroup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CopyGroup.m; sourceTree = "<group>"; };
 		01A27794159A0C4400A3E0F6 /* User.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = User.h; sourceTree = "<group>"; };
 		01A27795159A0C4400A3E0F6 /* User.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = User.m; sourceTree = "<group>"; };
 		01A3B39015AB09F8005735C5 /* BaseCustomCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseCustomCell.h; sourceTree = "<group>"; };
@@ -1995,14 +1999,16 @@
 				01B46A2216760B1200BA09C9 /* BaseTsmSchedule.m */,
 				01B46A2416760B4900BA09C9 /* AdminSchedule.h */,
 				01B46A2516760B4900BA09C9 /* AdminSchedule.m */,
-				01B46A2716760B7800BA09C9 /* ArCopyGroup.h */,
-				01B46A2816760B7800BA09C9 /* ArCopyGroup.m */,
 				01B46A2A16760CC500BA09C9 /* Association.h */,
 				01B46A2B16760CC500BA09C9 /* Association.m */,
 				01B46A2D16760CEB00BA09C9 /* BackupRestoreNode.h */,
 				01B46A2E16760CEB00BA09C9 /* BackupRestoreNode.m */,
+				01B46A2716760B7800BA09C9 /* ArCopyGroup.h */,
+				01B46A2816760B7800BA09C9 /* ArCopyGroup.m */,
 				01196679170AD97000F0E37A /* BuCopyGroup.h */,
 				0119667A170AD97100F0E37A /* BuCopyGroup.m */,
+				01955470170C2F44001F30AF /* CopyGroup.h */,
+				01955471170C2F44001F30AF /* CopyGroup.m */,
 				01B46A3016760DC600BA09C9 /* ConnectedComputer.h */,
 				01B46A3116760DC700BA09C9 /* ConnectedComputer.m */,
 				01B46A3316760E0100BA09C9 /* ClientNode.h */,
@@ -3623,6 +3629,7 @@
 				011966AC170B1C0B00F0E37A /* ManagementClassesMenuViewController.m in Sources */,
 				011966B0170B1CA900F0E37A /* DomainsMenuForManagementClassesViewController.m in Sources */,
 				011966B4170B1D1400F0E37A /* PolicySetsMenuForManagementClassesViewController.m in Sources */,
+				01955473170C2F44001F30AF /* CopyGroup.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3804,6 +3811,7 @@
 				011966AB170B1C0B00F0E37A /* ManagementClassesMenuViewController.m in Sources */,
 				011966AF170B1CA900F0E37A /* DomainsMenuForManagementClassesViewController.m in Sources */,
 				011966B3170B1D1400F0E37A /* PolicySetsMenuForManagementClassesViewController.m in Sources */,
+				01955472170C2F44001F30AF /* CopyGroup.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
