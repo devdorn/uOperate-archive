@@ -9,6 +9,8 @@
 #import <Foundation/Foundation.h>
 #import "BaseOperationItem.h"
 #import "PolicySet.h"
+#import "BuCopyGroup.h"
+#import "ArCopyGroup.h"
 
 @interface ManagementClass : BaseOperationItem
 
@@ -28,5 +30,8 @@
 @property (nonatomic, copy) NSString *spaceManagementTechnique;
 
 @property (nonatomic, strong) NSArray *cpyGroups;
+
+@property (nonatomic, readonly) ArCopyGroup *arCopyGroup;
+@property (nonatomic, readonly) BuCopyGroup *buCopyGroup;
 
 @end

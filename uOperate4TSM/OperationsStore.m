@@ -2833,11 +2833,46 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 - (NSMutableArray *)dummyManagementClassesForServer:(TsmServer *)server{
     NSMutableArray *result = [[NSMutableArray alloc]init];
     
+    BuCopyGroup *buGroup = [[BuCopyGroup alloc] init];
+    buGroup.cpyGroupName = @"BUGroup";
+    buGroup.cpyMode = @"Mode";
+    buGroup.destination = @"destination";
+    buGroup.frequency = @"frequency";
+    buGroup.lastUpdate = [[NSDate alloc]init];
+    buGroup.lastUpdateBy = @"LastUpdateBy";
+    buGroup.profile = @"profile";
+    buGroup.retainExtraVersions = @"retainExtraVersions";
+    buGroup.retainOnlyVersions = @"retainOnlyVersions";
+    buGroup.serialization = @"serialization";
+    buGroup.tocDestination = @"tocDestination";
+    buGroup.versionsDataDeleted = @"versionsDataDeleted";
+    buGroup.versionsDataExist = @"versionsDataExist";
+    
+    
+    ArCopyGroup *arGroup = [[ArCopyGroup alloc]init];
+    arGroup.cpyGroupName = @"ARGroup";
+    arGroup.destination = @"destination";
+    arGroup.lastUpdate = [[NSDate alloc]init];
+    arGroup.lastUpdateBy = @"LastUpdateBy";
+    arGroup.profile = @"profile";
+    arGroup.serialization = @"serialization";
+    arGroup.retainMinimumDays = 5;
+    arGroup.retainVersion = @"retainVersion";
+    arGroup.retentionInitiation = @"retentionInitiation";
+    
     for (int i = 0; i < 30; i++) {
         ManagementClass *testItem = [[ManagementClass alloc] init];
         testItem.name = [self stringWithString:@"managementClassName" andCounter:20 *i];
         
-        testItem.className = testItem.defaultManagementClass = [self stringWithString:@"className" andCounter:20 *i];
+        testItem.className = [self stringWithString:@"className" andCounter:20 *i];
+        testItem.domainName = [self stringWithString:@"className" andCounter:20 *i];
+        testItem.setName = [self stringWithString:@"setName" andCounter:20 *i];
+        
+        if (i < 10) {
+            testItem.domainName = @"STANDARD_0";
+            testItem.setName = @"ACTIVE";
+        }
+        
         testItem.managementClassDescription  = [self dummyDescription];
         testItem.defaultManagementClass =  ((i == 3) ? @"Yes" : @"No");
         
@@ -2845,7 +2880,27 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testItem.lastUpdateBy = [self stringWithString:@"LastUpdateBy" andCounter:20 *i];
         testItem.server = server;
         testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+
+        NSMutableArray *cpyGroups = [[NSMutableArray alloc]init];
         
+        buGroup.className = testItem.className;
+        buGroup.domainName = testItem.domainName;
+        buGroup.setName = testItem.setName;
+
+        [cpyGroups addObject:buGroup];
+        
+        arGroup.className = testItem.className;
+        arGroup.domainName = testItem.domainName;
+        arGroup.setName = testItem.setName;
+
+        [cpyGroups addObject:arGroup];
+        
+        if (i % 2 == 0) {
+            [cpyGroups removeObject:arGroup];
+        }
+        
+        testItem.cpyGroups = cpyGroups;
+
         [result addObject:testItem];
     }
     

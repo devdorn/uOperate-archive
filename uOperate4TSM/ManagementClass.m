@@ -46,6 +46,39 @@
     return [ManagementClass operationItemTypeForClass];
 }
 
+- (id)copyGroupOfType:(OperationItemType)type {
+    id result = nil;
+    
+    if (!self.cpyGroups.count) {
+        result =  nil;
+    } else {
+        NSArray *found = [self.cpyGroups filteredArrayUsingPredicate:[NSPredicate
+                                                                      predicateWithFormat:@"operationItemType == %d", type]];
+        if (found.count == 1) {
+            result = [found lastObject];
+        }
+    }
+    
+    return  result;
+}
+
+- (ArCopyGroup *)arCopyGroup {
+    id result = [self copyGroupOfType:OperationItemTypeArCopyGroup];
+    if (result) {
+        return (ArCopyGroup *) result;
+    }
+    return nil;
+}
+
+
+- (BuCopyGroup *)buCopyGroup {
+    id result = [self copyGroupOfType:OperationItemTypeBuCopyGroup];
+    if (result) {
+        return (BuCopyGroup *) result;
+    }
+    return nil;
+}
+
 - (NSArray *)labelValueListFromObject {
     
     // TODO:include ArchiveCpyGoup and BackupCpyGroup!
@@ -55,7 +88,7 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Policy Set Name" andValue:self.setName],
                               [[KeyLabelValue alloc]initWithLabel:@"Mgmt Class Name" andValue:self.className],
                               [[KeyLabelValue alloc]initWithLabel:@"Default Mgmt Class?" andValue:self.defaultManagementClass],
-                              [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.description],
+                              [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.managementClassDescription],
                               [[KeyLabelValue alloc]initWithLabel:@"Space Mgmt. Technique" andValue:self.spaceManagementTechnique],
                               [[KeyLabelValue alloc]initWithLabel:@"Auto-Migrate on Non-Use" andValue:[NSNumber numberWithInt:self.autoMigrateOnNonUse]],
                               [[KeyLabelValue alloc]initWithLabel:@"Migration Requires Backup?" andValue:self.migrationRequiresBackup],
@@ -64,6 +97,39 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
                               [[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.profile],
                               nil];
+    
+    
+    if (self.arCopyGroup) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"--------- ArCopyGroup" andValue:@"---------"]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Group Name" andValue:self.arCopyGroup.cpyGroupName]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Destination" andValue:self.arCopyGroup.destination]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.arCopyGroup.lastUpdateBy]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.arCopyGroup.lastUpdate]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.arCopyGroup.profile]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retain Minimum Days" andValue:[NSNumber numberWithInt:self.arCopyGroup.retainMinimumDays]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retain Version" andValue:self.arCopyGroup.retainVersion]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retention Initiation" andValue:self.arCopyGroup.retentionInitiation]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Serialization" andValue:self.arCopyGroup.serialization]];
+    }
+    
+    if (self.buCopyGroup) {
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"--------- BuCopyGroup" andValue:@"---------"]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Group Name" andValue:self.buCopyGroup.cpyGroupName]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Versions Data Exists" andValue:self.buCopyGroup.versionsDataExist]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Versions Data Deleted" andValue:self.buCopyGroup.versionsDataDeleted]];        
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retain Extra Versions" andValue:self.buCopyGroup.retainExtraVersions]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retain Only Version" andValue:self.buCopyGroup.retainOnlyVersions]]; 
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Mode" andValue:self.buCopyGroup.cpyMode]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Serialization" andValue:self.buCopyGroup.serialization]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Frequency" andValue:[NSNumber numberWithInt:self.buCopyGroup.frequency]]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Destination" andValue:self.buCopyGroup.destination]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"TOC Destination" andValue:self.buCopyGroup.tocDestination]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.buCopyGroup.lastUpdateBy]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.buCopyGroup.lastUpdate]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.buCopyGroup.profile]];
+
+    }
+    
     return result;
 }
 
