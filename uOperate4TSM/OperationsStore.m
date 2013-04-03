@@ -2880,6 +2880,8 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testItem.lastUpdateBy = [self stringWithString:@"LastUpdateBy" andCounter:20 *i];
         testItem.server = server;
         testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+        
+        testItem.migrationDestination = @"Test_P_S_NATive";
 
         NSMutableArray *cpyGroups = [[NSMutableArray alloc]init];
         

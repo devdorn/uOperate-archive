@@ -150,35 +150,41 @@
     return result;
 }
 
-
-
-- (NSArray *)customExecutionCommandsForAction:(OperationItemAction *)operationItemAction {
-    NSMutableArray *result;
-    
-    // TODO decide edit / insert copyGroups
-    
-    // edit ar
-    if (operationItemAction.identifier == 0000) {
-        result = [[NSMutableArray alloc] init];
+- (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
+    NSString *result = nil;
+    // not define
+    if (operationItemAction.identifier != 50301) {
+        result = self.className;
         
-        if (self.arCopyGroup) {
-            // edit
-        } else {
-            // insert
+        // specials (copygroup and policySet functions)
+        switch (operationItemAction.identifier) {
+                
+            case 50306:
+                //ACTivate POlicyset
+            case 50307:
+                //VAlidate POlicyset
+                result = self.policySet.setName;
+                break;
+                
+            case 50308:
+                // DEFine COpygroup Archive
+            case 50309:
+                // UPDate COpygroup Archive
+            case 50312:
+                // DELete COpygroup Archive
+                result = [result stringByAppendingString:@" STANDARD Type=Archive"];
+                break;
+                
+            case 50310:
+                // DEFine COpygroup Backup
+            case 50311:
+                // UPDate COpygroup Backup
+            case 50313:
+                // DELete COpygroup Backup
+                result = [result stringByAppendingString:@" STANDARD Type=Backup"];
+                break;
         }
     }
-
-    // edit bu
-    if (operationItemAction.identifier == 0000) {
-        result = [[NSMutableArray alloc] init];
-        
-        if (self.buCopyGroup) {
-            // edit
-        } else {
-            // insert
-        }
-    }
-
     
     return result;
 }

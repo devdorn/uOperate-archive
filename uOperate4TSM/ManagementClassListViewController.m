@@ -43,6 +43,62 @@
     return newfilter;
 }
 
+
+#pragma mark - OperationItemActionParametersViewControllerDelegate
+
+- (NSArray *)customCommandsForOperationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController andOperationItemAction:(OperationItemAction *)action {
+
+    // this is for the info view in the ParameterValueController
+    // we need to add the current domain name / policySet name
+    NSMutableArray *result = [[NSMutableArray alloc] init];
+    for (NSString *cmd in action.executionCommands) {
+        NSString *command = [NSString stringWithFormat:action.executionCommand, self.currentPolicySet.domain.domainName, self.currentPolicySet.setName];
+        [result addObject:command];
+    }
+    
+    return result;
+}
+
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                                          withBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyStoragePoolList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                              withOperationItemTyp:OperationItemTypeStoragePool
+                                                 withRequestFilter:nil
+                                             withRequestIdentifier:self
+                                                          andBlock:^(id data, NSUInteger recordCount, NSUInteger maxFilteredRecordCount, NSError *error)
+         {
+             NSMutableArray *filteredData;
+             if (!error) {
+                 // Filter data depending on current action and parameter (case insensitive ;))
+                 int identifier = actionParametersViewController.operationItemAction.identifier;
+                 // define / update MGmtclass
+                 if (identifier == 50301 || identifier == 50302) {
+                     // same dataformat
+                     filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"PRimary"] mutableCopy];
+                 }
+             }
+             block(filteredData, error);
+         }];
+    } else {
+        block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
+    }
+}
+
+#pragma mark - Overrides
+- (void)postCommands:(NSArray *)commands withBlock:(void (^)(id, NSError *))block {
+    // we have to add the domain and policy set name to every command with defined format string
+    // 
+    NSMutableArray *newCommands = [[NSMutableArray alloc] init];
+    for (NSString *commandString in commands) {
+        [newCommands addObject:[NSString stringWithFormat:commandString, self.currentPolicySet.domain.domainName, self.currentPolicySet.setName]];
+    }
+    
+    [super postCommands:newCommands withBlock:block];
+}
+
+
 #pragma mark - TableView
 
 - (NSInteger)maximumSelectionCount {
