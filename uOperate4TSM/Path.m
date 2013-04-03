@@ -112,12 +112,10 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    // "UPDate PATH" only, if only one item is selected
-    OperationItemAction *updatePathAction = [OperationItemActionsReader operationItemActionForIdentifier:10403 inArray:result];
-    updatePathAction.hidden = (operationItems.count > 1);
-    
-    
     if (operationItems.count == 1) {
+        // "UPDate PATH" only, if only one item is selected
+        OperationItemAction *updatePathAction = [OperationItemActionsReader operationItemActionForIdentifier:10403 inArray:result];
+
         Path *currentItem = (Path *) [operationItems objectAtIndex:0];
 
         if (![Common string:currentItem.destionationType isEqualToString:@"DRive"]) {

@@ -2648,7 +2648,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 30; i++) {
         ServerScript *testItem = [[ServerScript alloc] init];
-       
+        testItem.scriptName = [self stringWithString:@"ScriptName" andCounter:20 *i];
         
         testItem.server = server;
         testItem.name = testItem.title;

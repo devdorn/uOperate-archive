@@ -2,251 +2,256 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <array>
-    <dict>
+	<dict>
 		<key>Identifier</key>
 		<integer>40201</integer>
 		<key>Name</key>
 		<string>DEFine SCRipt</string>
 		<key>Title</key>
 		<string>define script</string>
-        <key>NeedOperationItem</key>
-        <false />
+		<key>CreateAction</key>
+		<true/>
 		<key>ParameterGroups</key>
 		<array>
-            <dict>
-                <key>Parameters</key>
+			<dict>
+				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>script_name</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>Required</key>
-                        <true />
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
-                    </dict>
-                    <dict>
-                        <key>Name</key>
-                        <string>command_line</string>
-                        <key>Type</key>
-                        <string>CustomControlParameter</string>
-                        <key>CustomValuesControllerName</key>
-                        <string>ServerScriptCommandViewController</string>
-                        <key>Required</key>
-                        <true />
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[((.*\n){0,1200})+]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>script_name</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Required</key>
+						<true/>
+						<key>NamelesParameter</key>
+						<true/>
+						<key>ValidationExpression</key>
+						<string>[A-Z_][A-Z0-9_]{0,29}</string>
+					</dict>
+					<dict>
+						<key>Name</key>
+						<string>command_line</string>
+						<key>Type</key>
+						<string>CustomControlParameter</string>
+						<key>CustomValuesControllerName</key>
+						<string>ServerScriptCommandViewController</string>
+						<key>Required</key>
+						<true/>
+						<key>NamelesParameter</key>
+						<true/>
+						<key>ValidationExpression</key>
+						<string>((.*\n){0,1200})+</string>
+					</dict>
 				</array>
-            </dict>
-            <dict>
-                <key>Parameters</key>
+			</dict>
+			<dict>
+				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>DESCription</string>
-                        <key>Type</key>
-                        <string>TextParameter</string>
-                        <key>Information</key>
-                        <string>max. 255 characters</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^.{1,255}$]]></string>
-                    </dict>
-                    
+					<dict>
+						<key>Name</key>
+						<string>DESCription</string>
+						<key>Type</key>
+						<string>TextParameter</string>
+						<key>Information</key>
+						<string>max. 255 characters</string>
+						<key>ValidationExpression</key>
+						<string>^.{1,255}$</string>
+					</dict>
 				</array>
-            </dict>
-        </array>
+			</dict>
+		</array>
 	</dict>
-    <dict>
+	<dict>
 		<key>Identifier</key>
 		<integer>40202</integer>
 		<key>Name</key>
 		<string>UPDate SCRipt</string>
 		<key>Title</key>
 		<string>update script</string>
-        <key>UpdateAction</key>
-        <true/>
-        <key>ParameterGroups</key>
+		<key>UpdateAction</key>
+		<true/>
+		<key>ParameterGroups</key>
 		<array>
-            <dict>
-                <key>Parameters</key>
+			<dict>
+				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>command_line</string>
-                        <key>UpdatePropertyName</key>
-                        <string>scriptCommandsAsText</string>
-                        <key>Type</key>
-                        <string>CustomControlParameter</string>
-                        <key>CustomValuesControllerName</key>
-                        <string>ServerScriptCommandViewController</string>
-                        <key>Required</key>
-                        <true />
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[((.*\n){0,1200})+]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>command_line</string>
+						<key>UpdatePropertyName</key>
+						<string>scriptCommandsAsText</string>
+						<key>Type</key>
+						<string>CustomControlParameter</string>
+						<key>CustomValuesControllerName</key>
+						<string>ServerScriptCommandViewController</string>
+						<key>Required</key>
+						<true/>
+						<key>NamelesParameter</key>
+						<true/>
+						<key>ValidationExpression</key>
+						<string>((.*\n){0,1200})+</string>
+					</dict>
 				</array>
-            </dict>
-            <dict>
-                <key>Parameters</key>
+			</dict>
+			<dict>
+				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>DESCription</string>
-                        <key>UpdatePropertyName</key>
-                        <string>scriptDescription</string>
-                        <key>Type</key>
-                        <string>TextParameter</string>
-                        <key>Information</key>
-                        <string>max. 255 characters</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^.{1,255}$]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>DESCription</string>
+						<key>UpdatePropertyName</key>
+						<string>scriptDescription</string>
+						<key>Type</key>
+						<string>TextParameter</string>
+						<key>Information</key>
+						<string>max. 255 characters</string>
+						<key>ValidationExpression</key>
+						<string>^.{1,255}$</string>
+					</dict>
 				</array>
-            </dict>
-        </array>
+			</dict>
+		</array>
 	</dict>
-    <dict>
+	<dict>
 		<key>Identifier</key>
 		<integer>40203</integer>
 		<key>Name</key>
 		<string>DELete SCRipt</string>
 		<key>Title</key>
 		<string>delete %d script(s)</string>
-        <key>DeleteAction</key>
-        <true/>
+		<key>DeleteAction</key>
+		<true/>
 	</dict>
-    <dict>
+	<dict>
 		<key>Identifier</key>
 		<integer>40204</integer>
 		<key>Name</key>
 		<string>COPy SCRipt</string>
 		<key>Title</key>
 		<string>copy script</string>
-        <key>CreateAction</key>
-        <true/>
-        <key>ParameterGroups</key>
+		<key>RefreshList</key>
+		<true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
+		<key>ParameterGroups</key>
 		<array>
-            <dict>
-                <key>Parameters</key>
+			<dict>
+				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>new_script_name</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>Required</key>
-                        <true />
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>new_script_name</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Required</key>
+						<true/>
+						<key>NamelesParameter</key>
+						<true/>
+						<key>ValidationExpression</key>
+						<string>[A-Z_][A-Z0-9_]{0,29}</string>
+					</dict>
 				</array>
-            </dict>
-        </array>
+			</dict>
+		</array>
 	</dict>
-    <dict>
+	<dict>
 		<key>Identifier</key>
 		<integer>40205</integer>
 		<key>Name</key>
 		<string>REName SCRipt</string>
 		<key>Title</key>
 		<string>rename script</string>
-        <key>CreateAction</key>
-        <true/>
-        <key>ParameterGroups</key>
+		<key>RefreshList</key>
+		<true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
+		<key>ParameterGroups</key>
 		<array>
-            <dict>
-                <key>Parameters</key>
+			<dict>
+				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>new_script_name</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>Required</key>
-                        <true />
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>new_script_name</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Required</key>
+						<true/>
+						<key>NamelesParameter</key>
+						<true/>
+						<key>ValidationExpression</key>
+						<string>[A-Z_][A-Z0-9_]{0,29}</string>
+					</dict>
 				</array>
-            </dict>
-        </array>
+			</dict>
+		</array>
 	</dict>
-    <dict>
+	<dict>
 		<key>Identifier</key>
 		<integer>40206</integer>
 		<key>Name</key>
 		<string>RUn</string>
 		<key>Title</key>
 		<string>run script</string>
-        <key>ParameterGroups</key>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
+		<key>ParameterGroups</key>
 		<array>
-            <dict>
-                <key>Parameters</key>
+			<dict>
+				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>substitution_value</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>WithSpacesQuoted</key>
-                        <false />
-                        <key>Information</key>
-                        <string>parameter1 [parameter2 ...]</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^.+( .+)?$]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>substitution_value</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>NamelesParameter</key>
+						<true/>
+						<key>WithSpacesQuoted</key>
+						<false/>
+						<key>Information</key>
+						<string>parameter1 [parameter2 ...]</string>
+						<key>ValidationExpression</key>
+						<string>^.+( .+)?$</string>
+					</dict>
 				</array>
-            </dict>
-            <dict>
-                <key>Parameters</key>
+			</dict>
+			<dict>
+				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>Preview</string>
-                        <key>PossibleValues</key>
-                        <array>
-                            <dict>
-                                <key>Value</key>
-                                <string>Yes</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>No</string>
-                            </dict>
-                        </array>
-                    </dict>
-                    <dict>
-                        <key>Name</key>
-                        <string>Verbose</string>
-                        <key>PossibleValues</key>
-                        <array>
-                            <dict>
-                                <key>Value</key>
-                                <string>Yes</string>
-                            </dict>
-                            <dict>
-                                <key>Value</key>
-                                <string>No</string>
-                            </dict>
-                        </array>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>Preview</string>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>Yes</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>No</string>
+							</dict>
+						</array>
+					</dict>
+					<dict>
+						<key>Name</key>
+						<string>Verbose</string>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>Yes</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>No</string>
+							</dict>
+						</array>
+					</dict>
 				</array>
-            </dict>
-        </array>
+			</dict>
+		</array>
 	</dict>
 </array>
 </plist>

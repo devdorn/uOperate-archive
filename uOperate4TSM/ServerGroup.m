@@ -38,31 +38,7 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SERVERGRoup"                                                                                                    inArray:result];
-    
-    OperationItemAction *updateAction = [OperationItemActionsReader operationItemActionForName:@"UPDate SERVERGRoup"                                                                                                    inArray:result];
    
-    OperationItemAction *copyAction = [OperationItemActionsReader operationItemActionForName:@"COPy SERVERGRoup"                                                                                                    inArray:result];
-    
-    OperationItemAction *renameAction = [OperationItemActionsReader operationItemActionForName:@"REName SERVERGRoup"                                                                                                    inArray:result];
-    
-    OperationItemAction *editGrpAction = [OperationItemActionsReader operationItemActionForName:@"Edit GRPMember"                                                                                                    inArray:result];
-
-    
-    if (operationItems.count == 0) {
-        //
-        // only "Define" - Action!
-        //
-        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
-    } else {
-        defineAction.hidden = YES;
-    }
-    
-    updateAction.hidden = (operationItems.count != 1);
-    copyAction.hidden = (operationItems.count != 1);
-    renameAction.hidden = (operationItems.count != 1);
-    editGrpAction.hidden = (operationItems.count != 1);
-    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     

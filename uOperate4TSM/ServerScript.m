@@ -31,36 +31,11 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SCRipt"                                                                                                    inArray:result];
-    
-    OperationItemAction *updateAction = [OperationItemActionsReader operationItemActionForName:@"UPDate SCRipt"                                                                                                    inArray:result];
-    
-    OperationItemAction *copyAction = [OperationItemActionsReader operationItemActionForName:@"COPy SCRipt"                                                                                                    inArray:result];
-    
-    OperationItemAction *renameAction = [OperationItemActionsReader operationItemActionForName:@"REName SCRipt"                                                                                                    inArray:result];
-
-    OperationItemAction *runAction = [OperationItemActionsReader operationItemActionForName:@"RUn"                                                                                                    inArray:result];
-    
-    if (operationItems.count == 0) {
-        //
-        // only "Define" - Action!
-        //
-        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
-    } else {
-        defineAction.hidden = YES;
-    }
-    
-    updateAction.hidden = (operationItems.count != 1);
-    copyAction.hidden = (operationItems.count != 1);
-    renameAction.hidden = (operationItems.count != 1);
-    runAction.hidden = (operationItems.count != 1);
-    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
     return result;
 }
-
 
 + (NSArray *)customExecutionCommandsForDefineAction:(OperationItemAction *)operationItemAction {
     NSMutableArray *result;

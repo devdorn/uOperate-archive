@@ -31,42 +31,16 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    // we are working with formattrings in command name, so it's saver to use identifier
-    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForIdentifier:50201                                                                                                    inArray:result];
-    
-    OperationItemAction *updateAction = [OperationItemActionsReader operationItemActionForIdentifier:50202                                                                                                    inArray:result];
-    
     OperationItemAction *copyAction = [OperationItemActionsReader operationItemActionForIdentifier:50204                                                                                                    inArray:result];
     
-    OperationItemAction *deleteAction = [OperationItemActionsReader operationItemActionForIdentifier:50203                                                                                                    inArray:result];
-    
-    OperationItemAction *validateAction = [OperationItemActionsReader operationItemActionForIdentifier:50205                                                                                                    inArray:result];
-
-    OperationItemAction *activateAction = [OperationItemActionsReader operationItemActionForIdentifier:50206                                                                                                    inArray:result];
-    
-    if (operationItems.count == 0) {
-        //
-        // only "Define" - Action!
-        //
-        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
-    } else {
-        defineAction.hidden = YES;
-    
-        // hide actions that need exact one item
-        updateAction.hidden = (operationItems.count != 1);
-        copyAction.hidden = (operationItems.count != 1);
-        validateAction.hidden = (operationItems.count != 1);
-        activateAction.hidden = (operationItems.count != 1);
-        
+    if (operationItems.count > 0) {
         // check, if "the active" PolicySet is selected
         NSArray *activeItems = [operationItems filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isActive == YES"]];
         
         if (activeItems.count == 1) {
-            updateAction.hidden = YES;
+            [OperationItemActionsReader hideOperationItemActions:result exceptName:copyAction.name];
+            // now we only have the copy option. Check if we have the only one selection
             copyAction.hidden = (operationItems.count != 1);
-            validateAction.hidden = YES;
-            activateAction.hidden = YES;
-            deleteAction.hidden = YES;
         }
     }
     

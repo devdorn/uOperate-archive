@@ -9,6 +9,10 @@
 		<string>SETOPT</string>
 		<key>Title</key>
 		<string>set option</string>
+        <key>RefreshList</key>
+		<true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
 		<key>ParameterGroups</key>
 		<array>
             <dict>

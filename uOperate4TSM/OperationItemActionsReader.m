@@ -38,9 +38,12 @@
         
         BOOL result = [SoftwareVersionRange isVersion:version inSoftwareVersionRange:action.availableVersionRange];
 
-        if ((action.needOperationItem && [action.operationItems count] == 0)) {
+        if (action.maxOperationItems == NSNotFound && [action.operationItems count] == 0) {
             result = false;
-        } 
+        } else if (action.maxOperationItems != NSNotFound
+            && [action.operationItems count] != action.maxOperationItems) {
+            result = false;
+        }
         
         return result;
     }];
@@ -231,10 +234,6 @@
             action.hidden = [[actionDict objectForKey:@"Hidden"] boolValue];                
         }
 
-        if ([actionDict objectForKey:@"NeedOperationItem"]) {
-            action.needOperationItem = [[actionDict objectForKey:@"NeedOperationItem"] boolValue];
-        }
-
         if ([actionDict objectForKey:@"UpdateAction"]) {
             action.updateAction = [[actionDict objectForKey:@"UpdateAction"] boolValue];
         }
@@ -245,6 +244,16 @@
         
         if ([actionDict objectForKey:@"DeleteAction"]) {
             action.deleteAction = [[actionDict objectForKey:@"DeleteAction"] boolValue];
+        }
+
+        if ([actionDict objectForKey:@"RefreshList"]) {
+            action.refreshList = [[actionDict objectForKey:@"RefreshList"] boolValue];
+        }
+
+        if ([actionDict objectForKey:@"MaxOperationItems"]) {
+            action.maxOperationItems = [[actionDict objectForKey:@"MaxOperationItems"] intValue];
+        } else {
+            action.maxOperationItems = NSNotFound;
         }
         
         action.customPopUpController = [actionDict objectForKey:@"CustomPopUpController"];

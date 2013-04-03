@@ -768,8 +768,7 @@
                 if (commandExecutionsCounter == commandExecutions) {
 
                     block(results, error);
-                    if (self.currentOperationItemAction.isCreateAction
-                        || self.currentOperationItemAction.isDeleteAction) {
+                    if (self.currentOperationItemAction.shouldRefreshList) {
                         // Reload all data! We have a new Item or some are gone...
                         self.reloadCurrentRecordCount = YES;
                         [self refreshData];

@@ -90,23 +90,6 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SPACETrigger STG"                                                                                                    inArray:result];
-    
-    
-    if (operationItems.count == 0) {
-        //
-        // only "Define" - Action!
-        //
-        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
-    } else {
-        defineAction.hidden = YES;
-        if (operationItems.count > 1) {
-            [OperationItemActionsReader operationItemActionForName:@"UPDate SPACETrigger"                                                                                                    inArray:result].hidden = YES;
-        }
-        
-        
-    }
-
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     

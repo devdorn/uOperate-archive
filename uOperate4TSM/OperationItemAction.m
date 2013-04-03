@@ -42,10 +42,11 @@
         _operationItems = operationItems;
         _identifier = indentifier;
         _hidden = NO;
-        _needOperationItem = YES; //default!
         _updateAction = NO;
         _createAction = NO;
         _deleteAction = NO;
+        _maxOperationItems = NSNotFound;
+        _refreshList = NO;
     }
     
     return self;
@@ -66,11 +67,12 @@
         [copy setTitle:self.title];
         [copy setAvailableVersionRange:self.availableVersionRange];
         [copy setHidden:self.hidden];
-        [copy setNeedOperationItem:self.needOperationItem];
         [copy setCustomPopUpController:self.customPopUpController];
         [copy setUpdateAction:self.updateAction];
         [copy setCreateAction:self.createAction];
         [copy setDeleteAction:self.deleteAction];
+        [copy setMaxOperationItems:self.maxOperationItems];
+        [copy setRefreshList:self.shouldRefreshList];
         
         // re-set the Pointer for children
         for (OperationItemActionParameterGroup *group in ((OperationItemAction*)copy).parameterGroups) {
@@ -185,12 +187,25 @@
     return [[[self.visibleParameterGroups objectAtIndex:indexPath.section] visibleParameters] objectAtIndex:indexPath.row];
 }
 
-- (BOOL)isCreateAction {
-    if (!_createAction) {
-        // usually, if we don't need an operationItem, we want to create one
-        _createAction = !_needOperationItem;
+- (BOOL)shouldRefreshList {
+    if (!_refreshList) {
+        _refreshList = self.isCreateAction || self.isDeleteAction;
     }
-    return _createAction;
+    return _refreshList;
+}
+
+- (int)maxOperationItems {
+    if (_maxOperationItems == NSNotFound) {
+        if (self.isCreateAction) {
+            _maxOperationItems = 0;
+        }
+        
+        if (self.isUpdateAction) {
+            _maxOperationItems = 1;
+        }
+    }
+    
+    return _maxOperationItems;
 }
 
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index {
