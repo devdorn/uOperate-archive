@@ -34,4 +34,8 @@
 @property (nonatomic, readonly) ArCopyGroup *arCopyGroup;
 @property (nonatomic, readonly) BuCopyGroup *buCopyGroup;
 
+/* only used for edit CopyGroup Action (to make sure there is an instance)*/
+@property (nonatomic, readonly) ArCopyGroup *updateArCopyGroup;
+@property (nonatomic, readonly) BuCopyGroup *updateBuCopyGroup;
+
 @end

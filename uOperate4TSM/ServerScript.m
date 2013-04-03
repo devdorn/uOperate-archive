@@ -61,6 +61,71 @@
     return result;
 }
 
+
++ (NSArray *)customExecutionCommandsForDefineAction:(OperationItemAction *)operationItemAction {
+    NSMutableArray *result;
+    if (operationItemAction.identifier != 40201) {
+        return result;
+    }
+    
+    result = [[NSMutableArray alloc] init];
+    
+    NSString *scriptName = [operationItemAction operationItemActionParameterForName:@"script_name"].content;
+    NSString *description = [operationItemAction operationItemActionParameterForName:@"DESCription"].content;
+    NSString *command = [operationItemAction operationItemActionParameterForName:@"command_line"].content;
+    
+    NSArray *commandLines;
+    
+    if (command) {
+        commandLines = [command componentsSeparatedByString:@"\n"];
+    }
+    
+    // command is mandatory!
+    if (commandLines.count == 0) {
+        return result;
+    }
+    
+    // first define
+    NSString *defineString = [NSString stringWithFormat:@"DEFine SCRIpt %@", scriptName];
+    
+    // first line define, then update!
+    NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:0]];
+    defineString = [defineString stringByAppendingFormat:@" %@ Line=001", newCommand];
+    
+    if (description.length) {
+        defineString = [defineString stringByAppendingFormat:@" DESCription=%@", [Common stringWithSpacesQuoted:description]];
+    }
+    
+    [result addObject:defineString];
+    
+    
+    // now update
+    NSString *updateString = [NSString stringWithFormat:@"UPDate SCRIpt %@", scriptName];
+    for (int i = 1; i < commandLines.count; i++) {
+        NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:i]];
+        // let the system add the line numbers for us
+        [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d",
+                           updateString,
+                           newCommand,
+                           (i * 5)]];
+    }
+    
+    return result;
+}
+
++ (NSString *)convertStringQuoted:(NSString *)string {
+    NSString *result = string;
+    
+    NSString *trimmed = [result stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (trimmed.length == 0) {
+        result = @"\"  \"";
+    } else {
+        result = [Common stringWithSpacesQuoted:result];
+    }
+    
+    return result;
+}
+
 - (NSString *)title {
     return self.scriptName;
 }
@@ -181,71 +246,6 @@
     // if we return the commands in reverse orde, the server don't fire errors because of validation (?)
     return [[result reverseObjectEnumerator] allObjects];
     //return result;
-}
-
-+ (NSArray *)customExecutionCommandsForDefineAction:(OperationItemAction *)operationItemAction {
-    NSMutableArray *result;
-    if (operationItemAction.identifier != 40201) {
-        return result;
-    }
-    
-    result = [[NSMutableArray alloc] init];
-
-    NSString *scriptName = [operationItemAction operationItemActionParameterForName:@"script_name"].content;
-    NSString *description = [operationItemAction operationItemActionParameterForName:@"DESCription"].content;
-    NSString *command = [operationItemAction operationItemActionParameterForName:@"command_line"].content;
-    
-    NSArray *commandLines;
-    
-    if (command) {
-        commandLines = [command componentsSeparatedByString:@"\n"];
-    }
-    
-    // command is mandatory!
-    if (commandLines.count == 0) {
-        return result;
-    }
-    
-    // first define
-    NSString *defineString = [NSString stringWithFormat:@"DEFine SCRIpt %@", scriptName];
-    
-    // first line define, then update!
-    NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:0]];
-    defineString = [defineString stringByAppendingFormat:@" %@ Line=001", newCommand];
-    
-    if (description.length) {
-        defineString = [defineString stringByAppendingFormat:@" DESCription=%@", [Common stringWithSpacesQuoted:description]];
-    }
-    
-    [result addObject:defineString];
-    
-    
-    // now update
-    NSString *updateString = [NSString stringWithFormat:@"UPDate SCRIpt %@", scriptName];
-    for (int i = 1; i < commandLines.count; i++) {
-        NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:i]];
-        // let the system add the line numbers for us
-        [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d",
-                           updateString,
-                           newCommand,
-                           (i * 5)]];
-    }
-    
-    return result;
-}
-
-
-+ (NSString *)convertStringQuoted:(NSString *)string {
-    NSString *result = string;
-    
-    NSString *trimmed = [result stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    if (trimmed.length == 0) {
-        result = @"\"  \"";
-    } else {
-        result = [Common stringWithSpacesQuoted:result];
-    }
-    
-    return result;
 }
 
 - (OperationItemType)operationItemType {

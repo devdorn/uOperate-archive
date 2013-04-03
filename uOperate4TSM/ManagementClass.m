@@ -26,8 +26,6 @@
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
-    
-    
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:ManagementClass.operationItemTypeForClass andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
@@ -62,12 +60,34 @@
     return  result;
 }
 
+
+- (ArCopyGroup *)updateArCopyGroup {
+    ArCopyGroup *result = self.arCopyGroup;
+    
+    if (!result) {
+        result = [[ArCopyGroup alloc]init];
+    }
+    
+    return result;
+}
+
+
 - (ArCopyGroup *)arCopyGroup {
     id result = [self copyGroupOfType:OperationItemTypeArCopyGroup];
     if (result) {
         return (ArCopyGroup *) result;
     }
     return nil;
+}
+
+- (BuCopyGroup *)updateBuCopyGroup {
+    BuCopyGroup *result = self.buCopyGroup;
+    
+    if (!result) {
+        result = [[BuCopyGroup alloc]init];
+    }
+    
+    return result;
 }
 
 
@@ -80,9 +100,6 @@
 }
 
 - (NSArray *)labelValueListFromObject {
-    
-    // TODO:include ArchiveCpyGoup and BackupCpyGroup!
-    
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc]initWithLabel:@"Policy Domain Name" andValue:self.domainName],
                               [[KeyLabelValue alloc]initWithLabel:@"Policy Set Name" andValue:self.setName],
@@ -129,6 +146,39 @@
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.buCopyGroup.profile]];
 
     }
+    
+    return result;
+}
+
+
+
+- (NSArray *)customExecutionCommandsForAction:(OperationItemAction *)operationItemAction {
+    NSMutableArray *result;
+    
+    // TODO decide edit / insert copyGroups
+    
+    // edit ar
+    if (operationItemAction.identifier == 0000) {
+        result = [[NSMutableArray alloc] init];
+        
+        if (self.arCopyGroup) {
+            // edit
+        } else {
+            // insert
+        }
+    }
+
+    // edit bu
+    if (operationItemAction.identifier == 0000) {
+        result = [[NSMutableArray alloc] init];
+        
+        if (self.buCopyGroup) {
+            // edit
+        } else {
+            // insert
+        }
+    }
+
     
     return result;
 }
