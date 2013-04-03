@@ -52,6 +52,7 @@
   <ItemGroup>
     <Compile Include="BaseTsmDbSpaceTrigger.cs" />
     <Compile Include="BuCopyGroup.cs" />
+    <Compile Include="CopyGroup.cs" />
     <Compile Include="Domain.cs" />
     <Compile Include="GroupMember.cs" />
     <Compile Include="ServerOption.cs" />

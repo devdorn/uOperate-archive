@@ -99,7 +99,7 @@ namespace uOperate.TSMServer.Api.Data {
                 }
 
                 activity.Id = row[1];
-                activity.StartDate = row[2]; 
+                activity.StartDate = row[2];
                 activity.Title = row[3];
                 activity.Description = row[4];
 
@@ -277,6 +277,109 @@ namespace uOperate.TSMServer.Api.Data {
                     // we get linenumber 0, but this ist the same as the description and gets the client confused,
                     // so we get rid of lineNumber 0!
                     item.ServerScriptCommands = commands.Where(o => o.LineNumber > 0).OrderBy(o => o.LineNumber).ToList();
+                }
+            }
+
+            return result;
+        }
+
+        #endregion
+
+        #region ManagementClasses
+
+        public RepositoryResult<ManagementClass> GetManagementClasses(DataFilter filter = null, List<ManagementClass> items = null) {
+            // get the rough data from tsmserver (without filter, if whereClause is null);
+            List<ManagementClass> roughData = null;
+            RepositoryResult<ManagementClass> result = null;
+
+            // get updates for items
+            if (items != null) {
+                roughData = QueryHelper.QueryItems<ManagementClass>(tsmController, items, currentServer.Version);
+                // prepare the result
+                result = new RepositoryResult<ManagementClass> {
+                    Data = roughData
+                };
+            } else {
+                // normal select
+                roughData = QueryHelper.QueryAllItems<ManagementClass>(tsmController, currentServer.Version);
+
+                // do the filtering
+                List<ManagementClass> filtered = null;
+
+                if (filter != null) {
+                    filtered = DataFilter.FilterData(roughData, filter).ToList();
+                } else {
+                    filtered = roughData;
+                }
+
+                // prepare the result
+                result = new RepositoryResult<ManagementClass> {
+                    Data = DataFilter.PageData(filtered, filter),
+                    MaxFilteredRecordCount = filtered.Count(),
+                    MaxRecordCount = roughData.Count()
+                };
+            }
+
+            var buCpyGroups = QueryHelper.QueryAllItems<BuCopyGroup>(tsmController, currentServer.Version);
+            var arCpyGroups = QueryHelper.QueryAllItems<ArCopyGroup>(tsmController, currentServer.Version);
+
+            foreach (var item in result.Data) {
+                var buCpyGroup = buCpyGroups.Where(cg => cg.DomainName.Equals(item.DomainName, StringComparison.InvariantCultureIgnoreCase)
+                    && cg.SetName.Equals(item.SetName, StringComparison.InvariantCultureIgnoreCase)
+                    && cg.ClassName.Equals(item.ClassName, StringComparison.InvariantCultureIgnoreCase)).SingleOrDefault();
+
+                var arCpyGroup = arCpyGroups.Where(cg => cg.DomainName.Equals(item.DomainName, StringComparison.InvariantCultureIgnoreCase)
+                    && cg.SetName.Equals(item.SetName, StringComparison.InvariantCultureIgnoreCase)
+                    && cg.ClassName.Equals(item.ClassName, StringComparison.InvariantCultureIgnoreCase)).SingleOrDefault();
+
+                if (buCpyGroup != null) {
+                    CopyGroup cg = new CopyGroup {
+                        OperationItemType = Models.OperationItemType.BuCopyGroup,
+                        DomainName = buCpyGroup.DomainName,
+                        SetName = buCpyGroup.SetName,
+                        ClassName = buCpyGroup.ClassName,
+                        CpyGroupName = buCpyGroup.CpyGroupName,
+                        VersionsDataExist = buCpyGroup.VersionsDataExist,
+                        VersionsDataDeleted = buCpyGroup.VersionsDataDeleted,
+                        RetainExtraVersions = buCpyGroup.RetainExtraVersions,
+                        RetainOnlyVersions = buCpyGroup.RetainOnlyVersions,
+                        CpyMode = buCpyGroup.CpyMode,
+                        Serialization = buCpyGroup.Serialization,
+                        Frequency = buCpyGroup.Frequency,
+                        Destination = buCpyGroup.Destination,
+                        TocDestination = buCpyGroup.TocDestination,
+                        LastUpdateBy = buCpyGroup.LastUpdateBy,
+                        LastUpdate = buCpyGroup.LastUpdate,
+                        Profile = buCpyGroup.Profile
+                    };
+
+                    if (item.CpyGroups == null) {
+                        item.CpyGroups = new List<CopyGroup>();
+                    }
+                    item.CpyGroups.Add(cg);
+                }
+
+                if (arCpyGroup != null) {
+                    CopyGroup cg = new CopyGroup {
+                        OperationItemType = Models.OperationItemType.ArCopyGroup,
+                        DomainName = arCpyGroup.DomainName,
+                        SetName = arCpyGroup.SetName,
+                        ClassName = arCpyGroup.ClassName,
+                        CpyGroupName = arCpyGroup.CpyGroupName,
+                        RetainVersion = arCpyGroup.RetainVersion,
+                        Serialization = arCpyGroup.Serialization,
+                        Destination = arCpyGroup.Destination,
+                        LastUpdateBy = arCpyGroup.LastUpdateBy,
+                        LastUpdate = arCpyGroup.LastUpdate,
+                        Profile = arCpyGroup.Profile,
+                        RetentionInitiation = arCpyGroup.RetentionInitiation,
+                        RetainMinimumDays = arCpyGroup.RetainMinimumDays
+                    };
+
+                    if (item.CpyGroups == null) {
+                        item.CpyGroups = new List<CopyGroup>();
+                    }
+                    item.CpyGroups.Add(cg);
                 }
             }
 
