@@ -2810,14 +2810,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testItem.name = [self stringWithString:@"policyName" andCounter:20 *i];
         
         testItem.setName = [self stringWithString:@"setName" andCounter:20 *i];
-        testItem.domainName = [self stringWithString:@"STANDARD" andCounter:20 *i];
+        testItem.domainName = @"STANDARD_0";
 
         if (i == 0) {
-           testItem.setName = @"ACITVE";
+           testItem.setName = @"ACTIVE";
         }
 
         testItem.policySetDescription = [self dummyDescription];
-        testItem.defaultManagementClass = [self stringWithString:@"defaultManagementClass" andCounter:20 *i];
+        testItem.defaultManagementClass = [self stringWithString:@"A_defaultManagementClass" andCounter:20 *i];
         
         testItem.lastUpdate = [[NSDate alloc]init];
         testItem.lastUpdateBy = [self stringWithString:@"LastUpdateBy" andCounter:20 *i];
