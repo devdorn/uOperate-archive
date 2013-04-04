@@ -271,26 +271,6 @@
 		<true/>
         <key>MaxOperationItems</key>
         <integer>1</integer>
-        <key>ParameterGroups</key>
-		<array>
-            <dict>
-                <key>Parameters</key>
-				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>new_group_name</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>Required</key>
-                        <true />
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
-                    </dict>
-				</array>
-            </dict>
-        </array>
 	</dict>
     <dict>
 		<key>Identifier</key>

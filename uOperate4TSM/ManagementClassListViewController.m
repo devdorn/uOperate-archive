@@ -124,7 +124,7 @@
     
     [[cell headlineLabel]setText:managementClass.className];
     [[cell subline1Label]setText:managementClass.managementClassDescription];
-    [[cell subline2Label]setText:managementClass.defaultManagementClass];
+    [[cell subline2Label]setText:[NSString stringWithFormat:@"Default: %@", managementClass.defaultManagementClass]];
     
     if ([[self selectedItems] containsObject:managementClass]) {
         [self selectCell:cell];

@@ -30,6 +30,20 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
+    if (operationItems.count == 1) {
+        
+        ManagementClass *mgmntClass = [operationItems objectAtIndex:0];
+        
+        OperationItemAction *assignAction = [OperationItemActionsReader operationItemActionForIdentifier:50305
+                                                                                                 inArray:result];
+        
+        // no assign default for if already default
+        assignAction.hidden = [Common string:mgmntClass.defaultManagementClass isEqualToString:@"Yes"];
+        
+    }
+    
+    
+    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
