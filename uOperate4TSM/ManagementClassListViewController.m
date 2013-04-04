@@ -75,8 +75,13 @@
                  int identifier = actionParametersViewController.operationItemAction.identifier;
                  // define / update MGmtclass define/update copygroup archive
                  if (identifier == 50301 || identifier == 50302 || identifier == 50308 || identifier == 50309) {
-                     // same dataformat
+                     // primary tpye
                      filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"PRimary"] mutableCopy];
+                     
+                     if ([Common string:parameter.name isEqualToString:@"TOCDestination"]) {
+                         // DATAFormat=NATive or DATAFormat=NONblock
+                         filteredData =  [[Common filterArray:filteredData withKey:@"storagePoolDataFormat" withOrValues:@[@"NATive", @"NONblock"]] mutableCopy];
+                     }
                  }
              }
              block(filteredData, error);

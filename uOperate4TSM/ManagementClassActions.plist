@@ -323,7 +323,7 @@
 						<key>Name</key>
 						<string>RETVer</string>
 						<key>Type</key>
-						<string>NumericParameter</string>
+						<string>StringParameter</string>
 						<key>Information</key>
 						<string>0-30000 | NOLimit</string>
 						<key>ValidationExpression</key>
@@ -358,7 +358,7 @@
 						<key>Name</key>
 						<string>RETMin</string>
 						<key>Type</key>
-						<string>NumericParameter</string>
+						<string>StringParameter</string>
 						<key>Information</key>
 						<string>0-30000 | NOLimit</string>
 						<key>ValidationExpression</key>
@@ -415,6 +415,134 @@
 		<string>edit backup copygroup</string>
         <key>UpdateAction</key>
         <true/>
+        <key>ParameterGroups</key>
+		<array>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>DESTination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                        <key>Required</key>
+                        <true />
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>TOCDestination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>VERExists</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>1-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([1-9]|[1-9][0-9]|[1-9][0-9][0-9]|[1-9][0-9][0-9][0-9])|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>VERDeleted</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]{1,4})|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETEtra</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]{1,4})|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETonly</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]{1,4})|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>MODE</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>MODified</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>ABSolute</string>
+                            </dict>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>SERialization</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRSTatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>STatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRDYnamic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>DYnamic</string>
+                            </dict>
+                        </array>
+                    </dict>
+				</array>
+            </dict>
+        </array>
 	</dict>
     <dict>
 		<key>Identifier</key>
