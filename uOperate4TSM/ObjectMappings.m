@@ -212,7 +212,7 @@
 
 + (RKObjectMapping *)RKObjectMapping {
 	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[CopyGroup class]];
-	[mapping mapAttributes:@"className", @"cpyGroupName", @"cpyMode", @"destination", @"domainName", @"frequency", @"itemKeys", @"lastUpdate", @"lastUpdateBy", @"name", @"operationItemType", @"profile", @"retainExtraVersions", @"retainMinimumDays", @"retainOnlyVersions", @"retainVersion", @"retentionInitiation", @"serialization", @"setName", @"tocDestination", @"versionsDataDeleted", @"versionsDataExist", nil];
+	[mapping mapAttributes:@"className", @"cpyGroupName", @"cpyMode", @"destination", @"domainName", @"frequency", @"cpyGroupType", @"lastUpdate", @"lastUpdateBy", @"profile", @"retainExtraVersions", @"retainMinimumDays", @"retainOnlyVersions", @"retainVersion", @"retentionInitiation", @"serialization", @"setName", @"tocDestination", @"versionsDataDeleted", @"versionsDataExist", nil];
 	return mapping;
 }
 @end

@@ -89,8 +89,7 @@
 - (NSArray *)executionCommands {
     NSMutableArray *result = [[NSMutableArray alloc] init];
     
-    // check, if we have som complete different set of commands
-    // from operationItem
+    // check, if we have a different set of commands from operationItem
     if (self.operationItems.count) {
         BOOL returnResult = NO;
         for (BaseOperationItem *operationItem in self.operationItems) {
@@ -125,19 +124,21 @@
         return result;
     }
 
-    if (self.operationItems.count) {
+    // check if we have to repeat the command for every operation item
+    // maxOperationItem == -1 means this is an operationItem independent action!
+    if (self.operationItems.count && self.maxOperationItems != -1) {
         for (BaseOperationItem *operationItem in self.operationItems) {
-            [result addObject:[self comandForOperationItem:operationItem andParameterCommandsArray:parameterCommandsArray]];
+            [result addObject:[self commandForOperationItem:operationItem andParameterCommandsArray:parameterCommandsArray]];
         }
     } else {
-        [result addObject:[self comandForOperationItem:nil andParameterCommandsArray:parameterCommandsArray]];
+        [result addObject:[self commandForOperationItem:nil andParameterCommandsArray:parameterCommandsArray]];
     }
 
     return result;
 }
 
 
-- (NSString *)comandForOperationItem:(BaseOperationItem *)operationItem
+- (NSString *)commandForOperationItem:(BaseOperationItem *)operationItem
            andParameterCommandsArray:(NSMutableArray *)parameterCommandsArray {
 
     NSString *parameterValuesString;

@@ -38,11 +38,16 @@
         
         BOOL result = [SoftwareVersionRange isVersion:version inSoftwareVersionRange:action.availableVersionRange];
 
-        if (action.maxOperationItems == NSNotFound && [action.operationItems count] == 0) {
-            result = false;
+        if (action.maxOperationItems == -1) {
+            // -1 means any selection (including no selection) == independent of selected operationItems!
+            result &= YES;
         } else if (action.maxOperationItems != NSNotFound
             && [action.operationItems count] != action.maxOperationItems) {
-            result = false;
+            // there is a max defined and the current selected itemcont is different
+            result = NO;
+        } else if (action.maxOperationItems == NSNotFound && [action.operationItems count] == 0) {
+            // NSNotFound means no max but at least one
+            result = NO;
         }
         
         return result;

@@ -95,7 +95,7 @@
         result =  nil;
     } else {
         NSArray *found = [self.cpyGroups filteredArrayUsingPredicate:[NSPredicate
-                                                                      predicateWithFormat:@"operationItemType == %d", type]];
+                                                                      predicateWithFormat:@"cpyGroupType == %d", type]];
         if (found.count == 1) {
             result = [found lastObject];
         }
@@ -194,19 +194,14 @@
 
 - (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
     NSString *result = nil;
-    // not define
-    if (operationItemAction.identifier != 50301) {
+    // not define validate & activate policy set
+    if (operationItemAction.identifier != 50301
+        && operationItemAction.identifier != 50306
+        && operationItemAction.identifier != 50307) {
         result = self.className;
         
         // specials (copygroup and policySet functions)
         switch (operationItemAction.identifier) {
-                
-            case 50306:
-                //ACTivate POlicyset
-            case 50307:
-                //VAlidate POlicyset
-                result = self.policySet.setName;
-                break;
                 
             case 50308:
                 // DEFine COpygroup Archive

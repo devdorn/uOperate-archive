@@ -779,7 +779,7 @@
                         // Reload all data! We have a new Item or some are gone...
                         self.reloadCurrentRecordCount = YES;
                         [self refreshData];
-                    } else {
+                    } else if (self.selectedItems.count){
                         // reload only selected items!
                         [self refreshSelectedData];
                     }

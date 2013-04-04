@@ -49,7 +49,7 @@
     
 //    RKLogSetAppLoggingLevel(RKLogLevelDebug);
 //    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
-//    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
+    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
 
     if (![RKObjectManager sharedManager]) {
         _objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
@@ -123,10 +123,8 @@
     
     /* OperationItems */
     [objectManager.mappingProvider setMapping:AdminScheduleMappings.RKObjectMapping forKeyPath:@"data.adminSchedules"];
-    [objectManager.mappingProvider setMapping:ArCopyGroupMappings.RKObjectMapping forKeyPath:@"data.arCopyGroups"];
     [objectManager.mappingProvider setMapping:AssociationMappings.RKObjectMapping forKeyPath:@"data.associations"];
     [objectManager.mappingProvider setMapping:BackupRestoreNodeMappings.RKObjectMapping forKeyPath:@"data.backupRestoreNodes"];
-    [objectManager.mappingProvider setMapping:BuCopyGroupMappings.RKObjectMapping forKeyPath:@"data.buCopyGroups"];
     [objectManager.mappingProvider setMapping:ConnectedComputerMappings.RKObjectMapping forKeyPath:@"data.connectedComputers"];
     [objectManager.mappingProvider setMapping:ClientNodeMappings.RKObjectMapping forKeyPath:@"data.clientNodes"];
     [objectManager.mappingProvider setMapping:ClientOptionSetMappings.RKObjectMapping forKeyPath:@"data.clientOptionSets"];
@@ -139,7 +137,7 @@
     [objectManager.mappingProvider setMapping:DomainMappings.RKObjectMapping forKeyPath:@"data.domains"];
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
     [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
-    [objectManager.mappingProvider setMapping:ManagementClassMappings.RKObjectMapping forKeyPath:@"data.managementClassses"];
+    [objectManager.mappingProvider setMapping:ManagementClassMappings.RKObjectMapping forKeyPath:@"data.managementClasses"];
     [objectManager.mappingProvider setMapping:PathMappings.RKObjectMapping forKeyPath:@"data.paths"];
     [objectManager.mappingProvider setMapping:PolicySetMappings.RKObjectMapping forKeyPath:@"data.policySets"];
     [objectManager.mappingProvider setMapping:TsmProcessMappings.RKObjectMapping forKeyPath:@"data.tsmProcesss"];
@@ -1502,7 +1500,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                 resultStatus.code = -1;
                 resultStatus.message = @"undefined error.";
             }
-            
             
             if (resultStatus.code != 1) {
                 NSError *error = [NSError

@@ -10,7 +10,7 @@
 #import "BaseOperationItem.h"
 
 /* Container for both (Backup and Archive) CopyGroups */
-@interface CopyGroup : BaseOperationItem
+@interface CopyGroup : NSObject
 
 @property (nonatomic, copy) NSString *className;
 @property (nonatomic, copy) NSString *cpyGroupName;
@@ -31,5 +31,7 @@
 @property (nonatomic, copy) NSString *tocDestination;
 @property (nonatomic, copy) NSString *versionsDataDeleted;
 @property (nonatomic, copy) NSString *versionsDataExist;
+
+@property (nonatomic) OperationItemType cpyGroupType;
 
 @end

@@ -276,17 +276,21 @@
 		<key>Identifier</key>
 		<integer>50306</integer>
 		<key>Name</key>
-		<string>VAlidate POlicyset</string>
+		<string>VAlidate POlicyset %@ %@</string>
 		<key>Title</key>
 		<string>validate policyset</string>
+        <key>MaxOperationItems</key>
+        <integer>-1</integer>
 	</dict>
     <dict>
 		<key>Identifier</key>
 		<integer>50307</integer>
 		<key>Name</key>
-		<string>ACTivate POlicyset</string>
+		<string>ACTivate POlicyset %@ %@</string>
 		<key>Title</key>
 		<string>activate policyset</string>
+        <key>MaxOperationItems</key>
+        <integer>-1</integer>
 	</dict>
     <dict>
 		<key>Identifier</key>

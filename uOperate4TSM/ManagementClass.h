@@ -31,11 +31,11 @@
 
 @property (nonatomic, strong) NSArray *cpyGroups;
 
-@property (nonatomic, readonly) ArCopyGroup *arCopyGroup;
-@property (nonatomic, readonly) BuCopyGroup *buCopyGroup;
+@property (nonatomic, readonly, strong) ArCopyGroup *arCopyGroup;
+@property (nonatomic, readonly, strong) BuCopyGroup *buCopyGroup;
 
 /* only used for edit CopyGroup Action (to make sure there is an instance)*/
-@property (nonatomic, readonly) ArCopyGroup *updateArCopyGroup;
-@property (nonatomic, readonly) BuCopyGroup *updateBuCopyGroup;
+@property (nonatomic, readonly, strong) ArCopyGroup *updateArCopyGroup;
+@property (nonatomic, readonly, strong) BuCopyGroup *updateBuCopyGroup;
 
 @end
