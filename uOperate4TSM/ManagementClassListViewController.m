@@ -73,8 +73,8 @@
              if (!error) {
                  // Filter data depending on current action and parameter (case insensitive ;))
                  int identifier = actionParametersViewController.operationItemAction.identifier;
-                 // define / update MGmtclass
-                 if (identifier == 50301 || identifier == 50302) {
+                 // define / update MGmtclass define/update copygroup archive
+                 if (identifier == 50301 || identifier == 50302 || identifier == 50308 || identifier == 50309) {
                      // same dataformat
                      filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"PRimary"] mutableCopy];
                  }

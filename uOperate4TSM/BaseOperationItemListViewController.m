@@ -596,7 +596,7 @@
     NSString *message = [NSString stringWithFormat:self.currentOperationItemAction.title, self.selectedItems.count];
     if (self.currentOperationItemAction.isParameterless
         && !self.currentOperationItemAction.customPopUpController) {
-        [self postCommandWithMessage:message andBlock:^(id data, NSError *error) {
+        [self postCommandWithMessage:message parametersViewController:nil andBlock:^(id data, NSError *error) {
             if (error) {
                 UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
                 [alert show];
@@ -738,21 +738,28 @@
     }
 }
 
-- (void)postCommandForPropertyDialogWithBlock:(void (^)(id data, NSError * error))block {
-    [self postCommandWithMessage:self.currentOperationItemAction.title andBlock:block];
+- (void)postCommandForPropertyDialogWithParametersViewController: (OperationItemActionParametersViewController *) actionParametersViewController andBlock:(void (^)(id data, NSError *error))block {
+    [self postCommandWithMessage:self.currentOperationItemAction.title parametersViewController: (OperationItemActionParametersViewController *) actionParametersViewController andBlock:block];
 }
 
-- (void)postCommandWithMessage:(NSString *)message andBlock:(void (^)(id data, NSError * error))block{
+- (void)postCommandWithMessage:(NSString *)message parametersViewController: (OperationItemActionParametersViewController *) actionParametersViewController andBlock:(void (^)(id data, NSError *error))block{
     UTAlertView *alert = [[UTAlertView alloc]initWithDefaultOkCancelButtonsAndTitle:[Common localizedStringWithLocalisationPrefix:@"BaseOperationItemListViewController.AlertView.ActionExecute.title"]
                                                                         message:message
     onOk:^{
+        if (actionParametersViewController) {
+            actionParametersViewController.executeButton.enabled = YES;
+        }
         [self postCommands:self.currentOperationItemAction.executionCommands withBlock:block];
-    } onCancel:^{}];
+    } onCancel:^{
+        if (actionParametersViewController) {
+            actionParametersViewController.executeButton.enabled = YES;
+        }
+    }];
     
     [alert show];
 }
 
-- (void)postCommands:(NSArray *)commands withBlock:(void (^)(id data, NSError * error))block {
+- (void)postCommands:(NSArray *)commands withBlock:(void (^)(id data, NSError *error))block {
     if (commands.count) {
         [SVProgressHUD show];
 
@@ -1108,20 +1115,19 @@
     // values are set, in this method we have to call the real process (execute!)
     // override/re-implement, if you want something special....
     if (operationItemAction) {
-        actionParametersViewController.executeButton.enabled = NO;
-        
         [operationItemAction saveChoosenParameterValuesAsUserDefault];
-        [self postCommandForPropertyDialogWithBlock:^(id data, NSError *error) {
-            actionParametersViewController.executeButton.enabled = YES;
-            if (error) {
-                UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
-                [alert show];
-            } else {
-                [self dismissViewControllerAnimated:YES completion:^{
-                    [Common showCommandExecutionResultDialog:data forUIViewController:self];
-                }];
-            }
-        }];
+        [self postCommandForPropertyDialogWithParametersViewController:actionParametersViewController
+              andBlock:^(id data, NSError *error) {
+                  actionParametersViewController.executeButton.enabled = YES;
+                  if (error) {
+                      UTAlertView *alert = [[UTAlertView alloc]initSimpleErrorDialogWithMessage:[error localizedDescription] onOk:^{}];
+                      [alert show];
+                  } else {
+                      [self dismissViewControllerAnimated:YES completion:^{
+                          [Common showCommandExecutionResultDialog:data forUIViewController:self];
+                      }];
+                  }
+              }];
     } else {
         [self cancelRefreshData];
         [self dismissViewControllerAnimated:YES completion:NULL];

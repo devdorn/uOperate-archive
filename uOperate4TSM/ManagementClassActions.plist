@@ -297,6 +297,104 @@
 		<string>edit archive copygroup</string>
         <key>UpdateAction</key>
         <true/>
+        <key>ParameterGroups</key>
+		<array>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>DESTination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                        <key>Required</key>
+                        <true />
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETVer</string>
+						<key>Type</key>
+						<string>NumericParameter</string>
+						<key>Information</key>
+						<string>0-30000 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|[1-9][0-9][0-9][0-9]|[1-2][0-9][0-9][0-9][0-9]|30000)|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>RETInit</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>CREATion</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>EVent</string>
+                            </dict>
+                        </array>
+                    </dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETMin</string>
+						<key>Type</key>
+						<string>NumericParameter</string>
+						<key>Information</key>
+						<string>0-30000 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|[1-9][0-9][0-9][0-9]|[1-2][0-9][0-9][0-9][0-9]|30000)|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>RETInit</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRSTatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>STatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRDYnamic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>DYnamic</string>
+                            </dict>
+                        </array>
+                    </dict>
+				</array>
+            </dict>
+        </array>
 	</dict>
     <dict>
 		<key>Identifier</key>
