@@ -323,12 +323,12 @@
     
     if (self.updatePropertyName) {
         @try {
-            id propVal = [currentOperationItem valueForKey:self.updatePropertyName];
+            id propVal = [currentOperationItem valueForKeyPath:self.updatePropertyName];
             if ([propVal isEqual:[NSNumber numberWithInt:NSNotFound]]
                 || [propVal isEqual:NSDecimalNumber.maximumDecimalNumber]) {
                 currentValue = nil;
             } else {
-                currentValue = [Common convertToString:[currentOperationItem valueForKey:self.updatePropertyName]];
+                currentValue = [Common convertToString:[currentOperationItem valueForKeyPath:self.updatePropertyName]];
             }
         } @catch (NSException *ex) {
             // - @"NSUnknownUserInfoKey": the key that was used in the failed KVC message.
@@ -459,7 +459,7 @@
     if (!_currentUpdateValue) {
         if (self.updatePropertyName) {
             @try {
-                _currentUpdateValue = [Common convertToString:[[self.operationItems objectAtIndex:0] valueForKey:self.updatePropertyName]];
+                _currentUpdateValue = [Common convertToString:[[self.operationItems objectAtIndex:0] valueForKeyPath:self.updatePropertyName]];
                 if ([self isBooleanListParameter]) {
                     _currentUpdateValue = [self convertStringValueToListEntry:[Common convertToString:_currentUpdateValue]];
                 }
