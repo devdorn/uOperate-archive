@@ -525,8 +525,10 @@
 		<string>DELete COpygroup %@ %@</string>
 		<key>Title</key>
 		<string>delete archive copygroup</string>
-        <key>UpdateAction</key>
+        <key>RefreshSelected</key>
         <true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
 	</dict>
     <dict>
 		<key>Identifier</key>
@@ -827,8 +829,10 @@
 		<string>DELete COpygroup %@ %@</string>
 		<key>Title</key>
 		<string>delete backup copygroup</string>
-        <key>UpdateAction</key>
+        <key>RefreshSelected</key>
         <true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
 	</dict>
 </array>
 </plist>

@@ -254,7 +254,11 @@
         if ([actionDict objectForKey:@"RefreshList"]) {
             action.refreshList = [[actionDict objectForKey:@"RefreshList"] boolValue];
         }
-
+        
+        if ([actionDict objectForKey:@"RefreshSelected"]) {
+            action.refreshSelected = [[actionDict objectForKey:@"RefreshSelected"] boolValue];
+        }
+        
         if ([actionDict objectForKey:@"MaxOperationItems"]) {
             action.maxOperationItems = [[actionDict objectForKey:@"MaxOperationItems"] intValue];
         } else {

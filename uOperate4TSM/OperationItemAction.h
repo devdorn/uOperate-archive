@@ -28,6 +28,7 @@
 @property (nonatomic, getter = isCreateAction) BOOL createAction;
 @property (nonatomic, getter = isDeleteAction) BOOL deleteAction;
 @property (nonatomic, getter = shouldRefreshList) BOOL refreshList;
+@property (nonatomic, getter = shouldRefreshSelected) BOOL refreshSelected;
 @property (nonatomic, getter = isValidForExecution, readonly) BOOL validForExecution;
 
 

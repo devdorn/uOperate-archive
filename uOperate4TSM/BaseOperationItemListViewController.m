@@ -779,8 +779,8 @@
                         // Reload all data! We have a new Item or some are gone...
                         self.reloadCurrentRecordCount = YES;
                         [self refreshData];
-                    } else if (self.selectedItems.count){
-                        // reload only selected items!
+                    } else if (self.currentOperationItemAction.shouldRefreshSelected){
+                        // reload only selected items if defined in action (UpdateAction refreshes by default)
                         [self refreshSelectedData];
                     }
 

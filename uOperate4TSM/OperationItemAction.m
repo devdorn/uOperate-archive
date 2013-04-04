@@ -47,6 +47,7 @@
         _deleteAction = NO;
         _maxOperationItems = NSNotFound;
         _refreshList = NO;
+        _refreshSelected = NO;
     }
     
     return self;
@@ -73,6 +74,7 @@
         [copy setDeleteAction:self.deleteAction];
         [copy setMaxOperationItems:self.maxOperationItems];
         [copy setRefreshList:self.shouldRefreshList];
+        [copy setRefreshSelected:self.refreshSelected];
         
         // re-set the Pointer for children
         for (OperationItemActionParameterGroup *group in ((OperationItemAction*)copy).parameterGroups) {
@@ -194,6 +196,16 @@
     }
     return _refreshList;
 }
+
+- (BOOL)shouldRefreshSelected {
+    if (!_refreshSelected) {
+        _refreshSelected = self.updateAction;
+    }
+    _refreshSelected &= (self.operationItems.count > 0);
+    
+    return _refreshSelected;
+}
+
 
 - (int)maxOperationItems {
     if (_maxOperationItems == NSNotFound) {
