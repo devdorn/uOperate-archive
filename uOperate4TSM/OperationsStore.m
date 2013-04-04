@@ -49,7 +49,7 @@
     
 //    RKLogSetAppLoggingLevel(RKLogLevelDebug);
 //    RKLogConfigureByName("RestKit/Network", RKLogLevelDebug);
-    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
+//    RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
 
     if (![RKObjectManager sharedManager]) {
         _objectManager = [[RKObjectManager alloc] initWithBaseURL:baseUrl];
