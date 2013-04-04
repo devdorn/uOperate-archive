@@ -410,6 +410,16 @@
 		<key>Identifier</key>
 		<integer>50310</integer>
 		<key>Name</key>
+		<string>DELete COpygroup %@ %@</string>
+		<key>Title</key>
+		<string>delete archive copygroup</string>
+        <key>UpdateAction</key>
+        <true/>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>50311</integer>
+		<key>Name</key>
 		<string>DEFine COpygroup %@ %@</string>
 		<key>Title</key>
 		<string>edit backup copygroup</string>
@@ -546,21 +556,11 @@
 	</dict>
     <dict>
 		<key>Identifier</key>
-		<integer>50311</integer>
+		<integer>50312</integer>
 		<key>Name</key>
 		<string>UPDate COpygroup %@ %@</string>
 		<key>Title</key>
 		<string>edit backup copygroup</string>
-        <key>UpdateAction</key>
-        <true/>
-	</dict>
-    <dict>
-		<key>Identifier</key>
-		<integer>50312</integer>
-		<key>Name</key>
-		<string>DELete COpygroup %@ %@</string>
-		<key>Title</key>
-		<string>delete archive copygroup</string>
         <key>UpdateAction</key>
         <true/>
 	</dict>

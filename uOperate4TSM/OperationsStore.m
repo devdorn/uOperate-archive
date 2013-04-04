@@ -2868,7 +2868,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testItem.domainName = [self stringWithString:@"className" andCounter:20 *i];
         testItem.setName = [self stringWithString:@"setName" andCounter:20 *i];
         
-        if (i < 10) {
+        if (i < 20) {
             testItem.domainName = @"STANDARD_0";
             testItem.setName = @"ACTIVE";
         }
@@ -2899,6 +2899,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         if (i % 2 == 0) {
             [cpyGroups removeObject:arGroup];
+        }
+        
+        if (i % 3 == 0) {
+            [cpyGroups removeObject:buGroup];
         }
         
         testItem.cpyGroups = cpyGroups;

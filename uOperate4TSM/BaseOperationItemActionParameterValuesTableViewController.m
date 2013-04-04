@@ -301,8 +301,9 @@
     
     NSString *description = [[self operationItemActionParameter] information];
     if (!description.length 
-        && !self.operationItemActionParameter.isRequired 
-        && [[[self operationItemActionParameter] visiblePossibleValues] count] > 1) {
+        && !self.operationItemActionParameter.isRequired
+        && self.operationItemActionParameter.visiblePossibleValues.count > 1
+        && ![Common string:self.operationItemActionParameter.type isEqualToString:kDynamicListParameter]) {
         
         // we need to show the user which value is default if he doesn't select anything
         if (self.operationItemActionParameter.isUpdateActionParameterValue) {

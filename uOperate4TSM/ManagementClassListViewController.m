@@ -73,8 +73,10 @@
              if (!error) {
                  // Filter data depending on current action and parameter (case insensitive ;))
                  int identifier = actionParametersViewController.operationItemAction.identifier;
-                 // define / update MGmtclass define/update copygroup archive
-                 if (identifier == 50301 || identifier == 50302 || identifier == 50308 || identifier == 50309) {
+                 // define / update MGmtclass define/update copygroup archive / backup
+                 if (identifier == 50301 || identifier == 50302
+                     || identifier == 50308 || identifier == 50309
+                     || identifier == 50311 || identifier == 50312) {
                      // primary tpye
                      filteredData = [[Common filterArray:data withKey:@"storagePoolType" hasValue:@"PRimary"] mutableCopy];
                      

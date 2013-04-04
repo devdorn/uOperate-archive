@@ -43,12 +43,12 @@
                                                                                                  inArray:result];
         OperationItemAction *updateArAction = [OperationItemActionsReader operationItemActionForIdentifier:50309
                                                                                                    inArray:result];
-        OperationItemAction *deleteArAction = [OperationItemActionsReader operationItemActionForIdentifier:50312
+        OperationItemAction *deleteArAction = [OperationItemActionsReader operationItemActionForIdentifier:50310
                                                                                                    inArray:result];
         
-        OperationItemAction *defineBuAction = [OperationItemActionsReader operationItemActionForIdentifier:50310
+        OperationItemAction *defineBuAction = [OperationItemActionsReader operationItemActionForIdentifier:50311
                                                                                                    inArray:result];
-        OperationItemAction *updateBuAction = [OperationItemActionsReader operationItemActionForIdentifier:50311
+        OperationItemAction *updateBuAction = [OperationItemActionsReader operationItemActionForIdentifier:50312
                                                                                                    inArray:result];
         OperationItemAction *deleteBuAction = [OperationItemActionsReader operationItemActionForIdentifier:50313
                                                                                                    inArray:result];
@@ -212,14 +212,14 @@
                 // DEFine COpygroup Archive
             case 50309:
                 // UPDate COpygroup Archive
-            case 50312:
+            case 50310:
                 // DELete COpygroup Archive
                 result = [result stringByAppendingString:@" STANDARD Type=Archive"];
                 break;
                 
-            case 50310:
-                // DEFine COpygroup Backup
             case 50311:
+                // DEFine COpygroup Backup
+            case 50312:
                 // UPDate COpygroup Backup
             case 50313:
                 // DELete COpygroup Backup
