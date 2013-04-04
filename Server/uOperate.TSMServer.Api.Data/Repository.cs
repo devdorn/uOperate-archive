@@ -301,7 +301,9 @@ namespace uOperate.TSMServer.Api.Data {
                 };
             } else {
                 // normal select
-                roughData = QueryHelper.QueryAllItems<ManagementClass>(tsmController, currentServer.Version);
+                string whereClause = WhereClauseForSQL<ManagementClass>(filter);
+                // get the rough data from tsmserver (without filter, if whereClause is null);
+                roughData = QueryHelper.QueryAllItems<ManagementClass>(tsmController, currentServer.Version, whereClause);
 
                 // do the filtering
                 List<ManagementClass> filtered = null;
@@ -334,7 +336,7 @@ namespace uOperate.TSMServer.Api.Data {
 
                 if (buCpyGroup != null) {
                     CopyGroup cg = new CopyGroup {
-                        OperationItemType = Models.OperationItemType.BuCopyGroup,
+                        CpyGroupType = Models.OperationItemType.BuCopyGroup,
                         DomainName = buCpyGroup.DomainName,
                         SetName = buCpyGroup.SetName,
                         ClassName = buCpyGroup.ClassName,
@@ -361,7 +363,7 @@ namespace uOperate.TSMServer.Api.Data {
 
                 if (arCpyGroup != null) {
                     CopyGroup cg = new CopyGroup {
-                        OperationItemType = Models.OperationItemType.ArCopyGroup,
+                        CpyGroupType = Models.OperationItemType.ArCopyGroup,
                         DomainName = arCpyGroup.DomainName,
                         SetName = arCpyGroup.SetName,
                         ClassName = arCpyGroup.ClassName,
@@ -543,6 +545,36 @@ namespace uOperate.TSMServer.Api.Data {
                     value = filter.Filter[key].First();
                     filter.Filter.Remove(key);
                     result = string.Format("STGPOOL_NAME = '{0}'", value);
+                }
+            }
+
+            if (typeof(T) == typeof(PolicySet)) {
+                string value = "";
+                string key = "domainName";
+                if (filter.Filter.ContainsKey(key)) {
+                    value = filter.Filter[key].First();
+                    filter.Filter.Remove(key);
+                    result = string.Format("DOMAIN_NAME = '{0}'", value);
+                }
+            }
+
+            if (typeof(T) == typeof(ManagementClass)) {
+                string value = "";
+                string key = "domainName";
+                if (filter.Filter.ContainsKey(key)) {
+                    value = filter.Filter[key].First();
+                    filter.Filter.Remove(key);
+                    result = string.Format("DOMAIN_NAME = '{0}'", value);
+                }
+                key = "setName";
+                if (filter.Filter.ContainsKey(key)) {
+                    value = filter.Filter[key].First();
+                    filter.Filter.Remove(key);
+                    var s = string.Format("SET_NAME = '{0}'", value);
+                    if (result != null) {
+                        result += " AND " + s;
+                    } else
+                        result = s; 
                 }
             }
 

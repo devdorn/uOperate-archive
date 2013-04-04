@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace uOperate.TSMServer.Api.Models {
-    public class CopyGroup : BaseOperationItem {
+    public class CopyGroup  {
         public string DomainName { get; set; }
         public string SetName { get; set; }
         public string ClassName { get; set; }
@@ -25,5 +25,7 @@ namespace uOperate.TSMServer.Api.Models {
         public string CpyMode { get; set; }
         public int Frequency { get; set; }
         public string TocDestination { get; set; }
+
+        public OperationItemType CpyGroupType { get; set; }
     }
 }
