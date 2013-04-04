@@ -53,8 +53,8 @@
                               [[KeyLabelValue alloc]initWithLabel:@"TCP/IP Port Number" andValue:self.lLAddress],
                               [[KeyLabelValue alloc]initWithLabel:@"User Name" andValue:self.userName],
                               [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Data Format" andValue:self.dataFormat],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Online" andValue:self.online],
                               nil];
     return result;

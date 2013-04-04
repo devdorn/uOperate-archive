@@ -124,28 +124,26 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Auto-Migrate on Non-Use" andValue:[NSNumber numberWithInt:self.autoMigrateOnNonUse]],
                               [[KeyLabelValue alloc]initWithLabel:@"Migration Requires Backup?" andValue:self.migrationRequiresBackup],
                               [[KeyLabelValue alloc]initWithLabel:@"Migration Destination" andValue:self.migrationDestination],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.profile],
                               nil];
     
     
     if (self.arCopyGroup) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"--------- ArCopyGroup" andValue:@"---------"]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Group Name" andValue:self.arCopyGroup.cpyGroupName]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Destination" andValue:self.arCopyGroup.destination]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.arCopyGroup.lastUpdateBy]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.arCopyGroup.lastUpdate]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.arCopyGroup.profile]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retain Minimum Days" andValue:[NSNumber numberWithInt:self.arCopyGroup.retainMinimumDays]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retain Version" andValue:self.arCopyGroup.retainVersion]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retention Initiation" andValue:self.arCopyGroup.retentionInitiation]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Serialization" andValue:self.arCopyGroup.serialization]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Destination" andValue:self.arCopyGroup.destination]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.arCopyGroup.lastUpdate]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.arCopyGroup.lastUpdateBy]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.arCopyGroup.profile]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retention Initiation" andValue:self.arCopyGroup.retentionInitiation]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retain Minimum Days" andValue:[NSNumber numberWithInt:self.arCopyGroup.retainMinimumDays]]];
     }
     
     if (self.buCopyGroup) {
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"--------- BuCopyGroup" andValue:@"---------"]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Group Name" andValue:self.buCopyGroup.cpyGroupName]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Versions Data Exists" andValue:self.buCopyGroup.versionsDataExist]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Versions Data Deleted" andValue:self.buCopyGroup.versionsDataDeleted]];        
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Retain Extra Versions" andValue:self.buCopyGroup.retainExtraVersions]];
@@ -155,8 +153,8 @@
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Frequency" andValue:[NSNumber numberWithInt:self.buCopyGroup.frequency]]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Copy Destination" andValue:self.buCopyGroup.destination]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"TOC Destination" andValue:self.buCopyGroup.tocDestination]];
-        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.buCopyGroup.lastUpdateBy]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.buCopyGroup.lastUpdate]];
+        [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.buCopyGroup.lastUpdateBy]];
         [result addObject:[[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.buCopyGroup.profile]];
 
     }

@@ -94,8 +94,8 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Policy Set Name" andValue:self.setName],
                               [[KeyLabelValue alloc]initWithLabel:@"Default Mgmt Class Name" andValue:self.defaultManagementClass],
                               [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.policySetDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],                              
                               [[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.profile],
                               nil];
     return result;

@@ -231,8 +231,8 @@
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc]initWithLabel:@"Name" andValue:self.scriptName],
                               [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.scriptDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Profil" andValue:self.profile],
                               nil];
     

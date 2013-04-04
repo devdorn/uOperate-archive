@@ -64,8 +64,8 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Backup Retention" andValue:[NSNumber numberWithInt:self.backupRetention]],
                               [[KeyLabelValue alloc]initWithLabel:@"Archive Retention" andValue:[NSNumber numberWithInt:self.archiveRetention]],
                               [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.domainDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.profile],
                               [[KeyLabelValue alloc]initWithLabel:@"Active Data Pool List" andValue:self.activeStgPools],
                               nil];

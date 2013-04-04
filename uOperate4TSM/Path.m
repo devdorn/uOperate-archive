@@ -62,8 +62,8 @@
                               [[KeyLabelValue alloc]initWithLabel:@"LUN" andValue:self.lun],
                               [[KeyLabelValue alloc]initWithLabel:@"Initiator Id" andValue:[NSNumber numberWithInt:self.initiatorId]],
                               [[KeyLabelValue alloc]initWithLabel:@"Directory" andValue:self.directory],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],                              
                               [[KeyLabelValue alloc]initWithLabel:@"Online" andValue:self.online],
                               nil];
     return result;

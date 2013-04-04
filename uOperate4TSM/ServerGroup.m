@@ -163,8 +163,8 @@
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc]initWithLabel:@"Name" andValue:self.groupName],
                               [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.groupDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Profil" andValue:self.profile],
                               [[KeyLabelValue alloc]initWithLabel:@"Member" andValue:self.groupMembersAsFormatedString],
                               nil];
