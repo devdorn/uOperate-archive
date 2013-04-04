@@ -67,9 +67,9 @@
                           [[KeyLabelValue alloc]initWithLabel:@"ACS Drive Id" andValue:self.acsDriveId],                                                            
                           [[KeyLabelValue alloc]initWithLabel:@"Drive State" andValue:self.driveState],                              
                           [[KeyLabelValue alloc]initWithLabel:@"Allocated to" andValue:self.allocatedTo],                                                            
-                          [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],                                                            
                           [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
-                          [[KeyLabelValue alloc]initWithLabel:@"Cleaning Frequency" andValue:self.cleaningFrequency],                                                            
+                          [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
+                          [[KeyLabelValue alloc]initWithLabel:@"Cleaning Frequency" andValue:self.cleaningFrequency],
                           [[KeyLabelValue alloc]initWithLabel:@"Serial Number" andValue:self.driveSerial],                                                            
                           [[KeyLabelValue alloc]initWithLabel:@"Volume Name" andValue:self.volumeName],                                                            
                           nil];

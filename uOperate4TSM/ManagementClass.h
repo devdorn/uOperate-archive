@@ -9,6 +9,8 @@
 #import <Foundation/Foundation.h>
 #import "BaseOperationItem.h"
 #import "PolicySet.h"
+#import "BuCopyGroup.h"
+#import "ArCopyGroup.h"
 
 @interface ManagementClass : BaseOperationItem
 
@@ -26,5 +28,14 @@
 @property (nonatomic, copy) NSString *profile;
 @property (nonatomic, copy) NSString *setName;
 @property (nonatomic, copy) NSString *spaceManagementTechnique;
+
+@property (nonatomic, strong) NSArray *cpyGroups;
+
+@property (nonatomic, readonly, strong) ArCopyGroup *arCopyGroup;
+@property (nonatomic, readonly, strong) BuCopyGroup *buCopyGroup;
+
+/* only used for edit CopyGroup Action (to make sure there is an instance)*/
+@property (nonatomic, readonly, strong) ArCopyGroup *updateArCopyGroup;
+@property (nonatomic, readonly, strong) BuCopyGroup *updateBuCopyGroup;
 
 @end

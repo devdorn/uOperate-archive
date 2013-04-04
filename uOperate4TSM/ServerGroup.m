@@ -38,31 +38,7 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SERVERGRoup"                                                                                                    inArray:result];
-    
-    OperationItemAction *updateAction = [OperationItemActionsReader operationItemActionForName:@"UPDate SERVERGRoup"                                                                                                    inArray:result];
    
-    OperationItemAction *copyAction = [OperationItemActionsReader operationItemActionForName:@"COPy SERVERGRoup"                                                                                                    inArray:result];
-    
-    OperationItemAction *renameAction = [OperationItemActionsReader operationItemActionForName:@"REName SERVERGRoup"                                                                                                    inArray:result];
-    
-    OperationItemAction *editGrpAction = [OperationItemActionsReader operationItemActionForName:@"Edit GRPMember"                                                                                                    inArray:result];
-
-    
-    if (operationItems.count == 0) {
-        //
-        // only "Define" - Action!
-        //
-        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
-    } else {
-        defineAction.hidden = YES;
-    }
-    
-    updateAction.hidden = (operationItems.count != 1);
-    copyAction.hidden = (operationItems.count != 1);
-    renameAction.hidden = (operationItems.count != 1);
-    editGrpAction.hidden = (operationItems.count != 1);
-    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
@@ -187,8 +163,8 @@
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc]initWithLabel:@"Name" andValue:self.groupName],
                               [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.groupDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Profil" andValue:self.profile],
                               [[KeyLabelValue alloc]initWithLabel:@"Member" andValue:self.groupMembersAsFormatedString],
                               nil];

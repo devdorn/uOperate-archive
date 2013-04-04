@@ -18,8 +18,8 @@
 @property (nonatomic, copy) NSString *title;
 @property (nonatomic, strong) NSMutableArray *parameterGroups;
 @property (nonatomic, getter = isHidden) BOOL hidden;
-@property (nonatomic) BOOL needOperationItem;
 @property (nonatomic, strong) NSArray *operationItems;
+@property (nonatomic) NSInteger maxOperationItems;
 @property (nonatomic, strong) SoftwareVersionRange *availableVersionRange;
 @property (nonatomic, copy, readonly) NSString *executionCommand;
 @property (nonatomic, copy, readonly) NSArray *executionCommands;
@@ -27,7 +27,10 @@
 @property (nonatomic, getter = isUpdateAction) BOOL updateAction;
 @property (nonatomic, getter = isCreateAction) BOOL createAction;
 @property (nonatomic, getter = isDeleteAction) BOOL deleteAction;
+@property (nonatomic, getter = shouldRefreshList) BOOL refreshList;
+@property (nonatomic, getter = shouldRefreshSelected) BOOL refreshSelected;
 @property (nonatomic, getter = isValidForExecution, readonly) BOOL validForExecution;
+
 
 + (NSMutableArray *)actionTitlesForSelectedItem:(NSArray *)selectedItems andPossibleActions:(NSArray *)actions andCapabilityList:(NSArray *)capabilities;
 

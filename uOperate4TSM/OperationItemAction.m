@@ -42,10 +42,12 @@
         _operationItems = operationItems;
         _identifier = indentifier;
         _hidden = NO;
-        _needOperationItem = YES; //default!
         _updateAction = NO;
         _createAction = NO;
         _deleteAction = NO;
+        _maxOperationItems = NSNotFound;
+        _refreshList = NO;
+        _refreshSelected = NO;
     }
     
     return self;
@@ -66,11 +68,13 @@
         [copy setTitle:self.title];
         [copy setAvailableVersionRange:self.availableVersionRange];
         [copy setHidden:self.hidden];
-        [copy setNeedOperationItem:self.needOperationItem];
         [copy setCustomPopUpController:self.customPopUpController];
         [copy setUpdateAction:self.updateAction];
         [copy setCreateAction:self.createAction];
         [copy setDeleteAction:self.deleteAction];
+        [copy setMaxOperationItems:self.maxOperationItems];
+        [copy setRefreshList:self.shouldRefreshList];
+        [copy setRefreshSelected:self.refreshSelected];
         
         // re-set the Pointer for children
         for (OperationItemActionParameterGroup *group in ((OperationItemAction*)copy).parameterGroups) {
@@ -87,8 +91,7 @@
 - (NSArray *)executionCommands {
     NSMutableArray *result = [[NSMutableArray alloc] init];
     
-    // check, if we have som complete different set of commands
-    // from operationItem
+    // check, if we have a different set of commands from operationItem
     if (self.operationItems.count) {
         BOOL returnResult = NO;
         for (BaseOperationItem *operationItem in self.operationItems) {
@@ -123,19 +126,21 @@
         return result;
     }
 
-    if (self.operationItems.count) {
+    // check if we have to repeat the command for every operation item
+    // maxOperationItem == -1 means this is an operationItem independent action!
+    if (self.operationItems.count && self.maxOperationItems != -1) {
         for (BaseOperationItem *operationItem in self.operationItems) {
-            [result addObject:[self comandForOperationItem:operationItem andParameterCommandsArray:parameterCommandsArray]];
+            [result addObject:[self commandForOperationItem:operationItem andParameterCommandsArray:parameterCommandsArray]];
         }
     } else {
-        [result addObject:[self comandForOperationItem:nil andParameterCommandsArray:parameterCommandsArray]];
+        [result addObject:[self commandForOperationItem:nil andParameterCommandsArray:parameterCommandsArray]];
     }
 
     return result;
 }
 
 
-- (NSString *)comandForOperationItem:(BaseOperationItem *)operationItem
+- (NSString *)commandForOperationItem:(BaseOperationItem *)operationItem
            andParameterCommandsArray:(NSMutableArray *)parameterCommandsArray {
 
     NSString *parameterValuesString;
@@ -185,12 +190,35 @@
     return [[[self.visibleParameterGroups objectAtIndex:indexPath.section] visibleParameters] objectAtIndex:indexPath.row];
 }
 
-- (BOOL)isCreateAction {
-    if (!_createAction) {
-        // usually, if we don't need an operationItem, we want to create one
-        _createAction = !_needOperationItem;
+- (BOOL)shouldRefreshList {
+    if (!_refreshList) {
+        _refreshList = self.isCreateAction || self.isDeleteAction;
     }
-    return _createAction;
+    return _refreshList;
+}
+
+- (BOOL)shouldRefreshSelected {
+    if (!_refreshSelected) {
+        _refreshSelected = self.updateAction;
+    }
+    _refreshSelected &= (self.operationItems.count > 0);
+    
+    return _refreshSelected;
+}
+
+
+- (int)maxOperationItems {
+    if (_maxOperationItems == NSNotFound) {
+        if (self.isCreateAction) {
+            _maxOperationItems = 0;
+        }
+        
+        if (self.isUpdateAction) {
+            _maxOperationItems = 1;
+        }
+    }
+    
+    return _maxOperationItems;
 }
 
 - (NSUInteger)numberOfParametersInGroupAtIndex:(NSUInteger)index {

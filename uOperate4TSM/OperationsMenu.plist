@@ -261,16 +261,6 @@
 				<key>SortOrder</key>
 				<integer>3</integer>
 				<key>Title</key>
-				<string>Copy Groups</string>
-				<key>ViewController</key>
-				<string>CopyGroupListViewController</string>
-			</dict>
-			<dict>
-				<key>Identifier</key>
-				<integer>50500</integer>
-				<key>SortOrder</key>
-				<integer>4</integer>
-				<key>Title</key>
 				<string>Client Schedules</string>
 				<key>ViewController</key>
 				<string>ClientScheduleListViewController</string>

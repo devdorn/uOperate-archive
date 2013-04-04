@@ -9,8 +9,8 @@
 		<string>DEFine POlicyset %@</string>
 		<key>Title</key>
 		<string>define policyset</string>
-        <key>NeedOperationItem</key>
-        <false />
+        <key>CreateAction</key>
+        <true/>
 		<key>ParameterGroups</key>
 		<array>
             <dict>
@@ -89,8 +89,10 @@
 		<string>COPy POlicyset %@</string>
 		<key>Title</key>
 		<string>copy policyset</string>
-        <key>CreateAction</key>
-        <true/>
+        <key>RefreshList</key>
+		<true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
         <key>ParameterGroups</key>
 		<array>
             <dict>
@@ -117,6 +119,8 @@
 		<integer>50205</integer>
 		<key>Name</key>
 		<string>VAlidate POlicyset %@</string>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
 		<key>Title</key>
 		<string>validate policyset</string>
 	</dict>
@@ -125,9 +129,11 @@
 		<integer>50206</integer>
 		<key>Name</key>
 		<string>ACTivate POlicyset %@</string>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
 		<key>Title</key>
 		<string>activate policyset</string>
-        <key>CreateAction</key>
+        <key>RefreshList</key>
         <true/>
 	</dict>
 </array>

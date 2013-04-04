@@ -9,158 +9,158 @@
 		<string>DEFine SPACETrigger STG</string>
 		<key>Title</key>
 		<string>define spacetrigger</string>
-        <key>NeedOperationItem</key>
-        <false />
+		<key>CreateAction</key>
+		<true/>
 		<key>ParameterGroups</key>
 		<array>
-            <dict>
+			<dict>
 				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>STGPOOL</string>
-                        <key>Type</key>
-                        <string>DynamicListParameter</string>
-                        <key>DataSourceKey</key>
-                        <string>StoragePoolList</string>
-                        <key>MaximumSelectionCount</key>
-                        <integer>1</integer>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>STGPOOL</string>
+						<key>Type</key>
+						<string>DynamicListParameter</string>
+						<key>DataSourceKey</key>
+						<string>StoragePoolList</string>
+						<key>MaximumSelectionCount</key>
+						<integer>1</integer>
+					</dict>
 				</array>
 			</dict>
-            <dict>
+			<dict>
 				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>Fullpct</string>
-                        <key>Type</key>
-                        <string>NumericParameter</string>
-                        <key>Information</key>
-                        <string>0-99</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^[0-9]{1,2}$]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>Fullpct</string>
+						<key>Type</key>
+						<string>NumericParameter</string>
+						<key>Information</key>
+						<string>0-99</string>
+						<key>ValidationExpression</key>
+						<string>^[0-9]{1,2}$</string>
+					</dict>
 				</array>
 			</dict>
-            <dict>
+			<dict>
 				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>SPACEexpansion</string>
-                        <key>Type</key>
-                        <string>NumericParameter</string>
-                        <key>Information</key>
-                        <string>0-100</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^([0-9]{1,2}|100)$]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>SPACEexpansion</string>
+						<key>Type</key>
+						<string>NumericParameter</string>
+						<key>Information</key>
+						<string>0-100</string>
+						<key>ValidationExpression</key>
+						<string>^([0-9]{1,2}|100)$</string>
+					</dict>
 				</array>
 			</dict>
-            <dict>
+			<dict>
 				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>EXPansionprefix</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+$]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>EXPansionprefix</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>ValidationExpression</key>
+						<string>^(/)?([^/\0000]+(/)?)+$</string>
+					</dict>
 				</array>
 			</dict>
 		</array>
 	</dict>
-    <dict>
+	<dict>
 		<key>Identifier</key>
 		<integer>20302</integer>
 		<key>Name</key>
 		<string>UPDate SPACETrigger</string>
 		<key>Title</key>
 		<string>update spacetrigger</string>
-        <key>UpdateAction</key>
-        <true/>
+		<key>UpdateAction</key>
+		<true/>
 		<key>ParameterGroups</key>
 		<array>
-            <dict>
+			<dict>
 				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>STGPOOL</string>
-                        <key>Type</key>
-                        <string>DynamicListParameter</string>
-                        <key>UpdatePropertyName</key>
-                        <string>storagePoolName</string>
-                        <key>DataSourceKey</key>
-                        <string>StoragePoolList</string>
-                        <key>MaximumSelectionCount</key>
-                        <integer>1</integer>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>STGPOOL</string>
+						<key>Type</key>
+						<string>DynamicListParameter</string>
+						<key>UpdatePropertyName</key>
+						<string>storagePoolName</string>
+						<key>DataSourceKey</key>
+						<string>StoragePoolList</string>
+						<key>MaximumSelectionCount</key>
+						<integer>1</integer>
+					</dict>
 				</array>
 			</dict>
-            <dict>
+			<dict>
 				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>Fullpct</string>
-                        <key>Type</key>
-                        <string>NumericParameter</string>
-                        <key>UpdatePropertyName</key>
-                        <string>fullPercentage</string>
-                        <key>Information</key>
-                        <string>0-99</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^[0-9]{1,2}$]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>Fullpct</string>
+						<key>Type</key>
+						<string>NumericParameter</string>
+						<key>UpdatePropertyName</key>
+						<string>fullPercentage</string>
+						<key>Information</key>
+						<string>0-99</string>
+						<key>ValidationExpression</key>
+						<string>^[0-9]{1,2}$</string>
+					</dict>
 				</array>
 			</dict>
-            <dict>
+			<dict>
 				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>SPACEexpansion</string>
-                        <key>Type</key>
-                        <string>NumericParameter</string>
-                        <key>UpdatePropertyName</key>
-                        <string>expansionPercentage</string>
-                        <key>Information</key>
-                        <string>0-100</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^([0-9]{1,2}|100)$]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>SPACEexpansion</string>
+						<key>Type</key>
+						<string>NumericParameter</string>
+						<key>UpdatePropertyName</key>
+						<string>expansionPercentage</string>
+						<key>Information</key>
+						<string>0-100</string>
+						<key>ValidationExpression</key>
+						<string>^([0-9]{1,2}|100)$</string>
+					</dict>
 				</array>
 			</dict>
-            <dict>
+			<dict>
 				<key>Parameters</key>
 				<array>
-                    <dict>
-                        <key>Name</key>
-                        <string>EXPansionprefix</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>UpdatePropertyName</key>
-                        <string>expansionPrefix</string>
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[^(/)?([^/\0000]+(/)?)+$]]></string>
-                    </dict>
+					<dict>
+						<key>Name</key>
+						<string>EXPansionprefix</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>UpdatePropertyName</key>
+						<string>expansionPrefix</string>
+						<key>ValidationExpression</key>
+						<string>^(/)?([^/\0000]+(/)?)+$</string>
+					</dict>
 				</array>
 			</dict>
 		</array>
 	</dict>
-    <dict>
+	<dict>
 		<key>Identifier</key>
 		<integer>20303</integer>
 		<key>Name</key>
 		<string>DELete SPACETrigger</string>
 		<key>Title</key>
 		<string>delete %d spacetrigger(s)</string>
-        <key>DeleteAction</key>
-        <true/>
+		<key>DeleteAction</key>
+		<true/>
 	</dict>
 </array>
 </plist>

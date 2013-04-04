@@ -53,8 +53,8 @@
                               [[KeyLabelValue alloc]initWithLabel:@"TCP/IP Port Number" andValue:self.lLAddress],
                               [[KeyLabelValue alloc]initWithLabel:@"User Name" andValue:self.userName],
                               [[KeyLabelValue alloc]initWithLabel:@"Storage Pool Data Format" andValue:self.dataFormat],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Online" andValue:self.online],
                               nil];
     return result;
@@ -99,12 +99,6 @@
     OperationItemActionsReader *reader = [[OperationItemActionsReader alloc] initWithOperationItemType:Datamover.operationItemTypeForClass andOperationItems:operationItems];
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
-    
-    // "UPDate DATAMover" only, if only one item is selected
-    OperationItemAction *updateDatamover = [OperationItemActionsReader operationItemActionForIdentifier:10303
-                                                                                             inArray:result];
-    updateDatamover.hidden = (operationItems.count > 1);
-    
     
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];

@@ -6,11 +6,11 @@
 		<key>Identifier</key>
 		<integer>50301</integer>
 		<key>Name</key>
-		<string>DEFine SERVERGRoup</string>
+		<string>DEFine MGmtclass %@ %@</string>
 		<key>Title</key>
-		<string>define servergroup</string>
-        <key>NeedOperationItem</key>
-        <false />
+		<string>define mgmtclass</string>
+        <key>CreateAction</key>
+        <true />
 		<key>ParameterGroups</key>
 		<array>
             <dict>
@@ -18,7 +18,7 @@
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>group_name</string>
+                        <string>class_name</string>
                         <key>Type</key>
                         <string>StringParameter</string>
                         <key>Required</key>
@@ -26,7 +26,7 @@
                         <key>NamelesParameter</key>
                         <true />
                         <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
+                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,29}]]></string>
                     </dict>
                     <dict>
                         <key>Name</key>
@@ -40,15 +40,84 @@
                     </dict>
 				</array>
             </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>SPACEMGTECHnique</string>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>NONE</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>AUTOmatic</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>SELective</string>
+							</dict>
+						</array>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Name</key>
+                <string>AUTOMIGNOnuse</string>
+                <key>Type</key>
+                <string>NumericParameter</string>
+                <key>Information</key>
+                <string>0-9999</string>
+                <key>ValidationExpression</key>
+                <string><![CDATA[^[0-9]{1,4}$]]></string>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>MIGREQUIRESBkup</string>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>Yes</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>No</string>
+							</dict>
+						</array>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>Name</key>
+                        <string>MIGDESTination</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
         </array>
 	</dict>
     <dict>
 		<key>Identifier</key>
 		<integer>50302</integer>
 		<key>Name</key>
-		<string>UPDate SERVERGRoup</string>
+		<string>UPDate MGmtclass %@ %@</string>
 		<key>Title</key>
-		<string>update servergroup</string>
+		<string>update mgmtclass</string>
         <key>UpdateAction</key>
         <true/>
         <key>ParameterGroups</key>
@@ -60,7 +129,7 @@
                         <key>Name</key>
                         <string>DESCription</string>
                         <key>UpdatePropertyName</key>
-                        <string>groupDescription</string>
+                        <string>managementClassDescription</string>
                         <key>Type</key>
                         <string>TextParameter</string>
                         <key>Information</key>
@@ -70,15 +139,92 @@
                     </dict>
 				</array>
             </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>SPACEMGTECHnique</string>
+                        <key>UpdatePropertyName</key>
+                        <string>spaceManagementTechnique</string>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>NONE</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>AUTOmatic</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>SELective</string>
+							</dict>
+						</array>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Name</key>
+                <string>AUTOMIGNOnuse</string>
+                <key>UpdatePropertyName</key>
+                <string>autoMigrateOnNonUse</string>
+                <key>Type</key>
+                <string>NumericParameter</string>
+                <key>Information</key>
+                <string>0-9999</string>
+                <key>ValidationExpression</key>
+                <string><![CDATA[^[0-9]{1,4}$]]></string>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>MIGREQUIRESBkup</string>
+                        <key>UpdatePropertyName</key>
+                        <string>migrationRequiresBackup</string>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>Yes</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>No</string>
+							</dict>
+						</array>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>MIGDESTination</string>
+                        <key>UpdatePropertyName</key>
+                        <string>migrationDestination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
         </array>
 	</dict>
     <dict>
 		<key>Identifier</key>
 		<integer>50303</integer>
 		<key>Name</key>
-		<string>DELete SERVERGRoup</string>
+		<string>DELete MGmtclass %@ %@</string>
 		<key>Title</key>
-		<string>delete %d servergroup(s)</string>
+		<string>delete %d mgmtclass(s)</string>
         <key>DeleteAction</key>
         <true/>
 	</dict>
@@ -86,11 +232,13 @@
 		<key>Identifier</key>
 		<integer>50304</integer>
 		<key>Name</key>
-		<string>COPy SERVERGRoup</string>
+		<string>COPy MGmtclass %@ %@</string>
 		<key>Title</key>
-		<string>copy servergroup</string>
-        <key>CreateAction</key>
-        <true/>
+		<string>copy mgmtclass</string>
+        <key>RefreshList</key>
+		<true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
         <key>ParameterGroups</key>
 		<array>
             <dict>
@@ -116,31 +264,575 @@
 		<key>Identifier</key>
 		<integer>50305</integer>
 		<key>Name</key>
-		<string>REName SERVERGRoup</string>
+		<string>ASsign DEFMGmtclass %@ %@</string>
 		<key>Title</key>
-		<string>rename servergroup</string>
-        <key>CreateAction</key>
+		<string>assign defmgtmclass</string>
+        <key>RefreshList</key>
+		<true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>50306</integer>
+		<key>Name</key>
+		<string>VAlidate POlicyset %@ %@</string>
+		<key>Title</key>
+		<string>validate policyset</string>
+        <key>MaxOperationItems</key>
+        <integer>-1</integer>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>50307</integer>
+		<key>Name</key>
+		<string>ACTivate POlicyset %@ %@</string>
+		<key>Title</key>
+		<string>activate policyset</string>
+        <key>MaxOperationItems</key>
+        <integer>-1</integer>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>50308</integer>
+		<key>Name</key>
+		<string>Define COpygroup %@ %@</string>
+		<key>Title</key>
+		<string>edit archive copygroup</string>
+        <key>UpdateAction</key>
         <true/>
         <key>ParameterGroups</key>
 		<array>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>DESTination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                        <key>Required</key>
+                        <true />
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETVer</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-30000 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|[1-9][0-9][0-9][0-9]|[1-2][0-9][0-9][0-9][0-9]|30000)|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
             <dict>
                 <key>Parameters</key>
 				<array>
                     <dict>
                         <key>Name</key>
-                        <string>new_group_name</string>
-                        <key>Type</key>
-                        <string>StringParameter</string>
-                        <key>Required</key>
-                        <true />
-                        <key>NamelesParameter</key>
-                        <true />
-                        <key>ValidationExpression</key>
-                        <string><![CDATA[[A-Z_][A-Z0-9_]{0,63}]]></string>
+                        <string>RETInit</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>CREATion</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>EVent</string>
+                            </dict>
+                        </array>
+                    </dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETMin</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-30000 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|[1-9][0-9][0-9][0-9]|[1-2][0-9][0-9][0-9][0-9]|30000)|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>SERialization</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRSTatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>STatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRDYnamic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>DYnamic</string>
+                            </dict>
+                        </array>
                     </dict>
 				</array>
             </dict>
         </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>50309</integer>
+		<key>Name</key>
+		<string>UPDate COpygroup %@ %@</string>
+		<key>Title</key>
+		<string>edit archive copygroup</string>
+        <key>UpdateAction</key>
+        <true/>
+        <key>ParameterGroups</key>
+		<array>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>DESTination</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateArCopyGroup.destination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                        <key>Required</key>
+                        <true />
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETVer</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateArCopyGroup.retainVersion</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-30000 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|[1-9][0-9][0-9][0-9]|[1-2][0-9][0-9][0-9][0-9]|30000)|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>RETInit</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateArCopyGroup.retentionInitiation</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>CREATion</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>EVent</string>
+                            </dict>
+                        </array>
+                    </dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETMin</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateArCopyGroup.retainMinimumDays</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-30000 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|[1-9][0-9][0-9][0-9]|[1-2][0-9][0-9][0-9][0-9]|30000)|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>SERialization</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateArCopyGroup.serialization</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRSTatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>STatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRDYnamic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>DYnamic</string>
+                            </dict>
+                        </array>
+                    </dict>
+				</array>
+            </dict>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>50310</integer>
+		<key>Name</key>
+		<string>DELete COpygroup %@ %@</string>
+		<key>Title</key>
+		<string>delete archive copygroup</string>
+        <key>RefreshSelected</key>
+        <true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>50311</integer>
+		<key>Name</key>
+		<string>DEFine COpygroup %@ %@</string>
+		<key>Title</key>
+		<string>edit backup copygroup</string>
+        <key>UpdateAction</key>
+        <true/>
+        <key>ParameterGroups</key>
+		<array>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>DESTination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                        <key>Required</key>
+                        <true />
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>TOCDestination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>VERExists</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>1-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([1-9]|[1-9][0-9]|[1-9][0-9][0-9]|[1-9][0-9][0-9][0-9])|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>VERDeleted</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]{1,4})|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETEtra</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]{1,4})|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETonly</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]{1,4})|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>MODE</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>MODified</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>ABSolute</string>
+                            </dict>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>SERialization</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRSTatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>STatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRDYnamic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>DYnamic</string>
+                            </dict>
+                        </array>
+                    </dict>
+				</array>
+            </dict>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>50312</integer>
+		<key>Name</key>
+		<string>UPDate COpygroup %@ %@</string>
+		<key>Title</key>
+		<string>edit backup copygroup</string>
+        <key>UpdateAction</key>
+        <true/>
+        <key>ParameterGroups</key>
+        <array>
+            <dict>
+				<key>Parameters</key>
+				<array>
+                    <dict>
+                        <key>Name</key>
+                        <string>DESTination</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateBuCopyGroup.destination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                        <key>Required</key>
+                        <true />
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>TOCDestination</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateBuCopyGroup.tocDestination</string>
+                        <key>Type</key>
+                        <string>DynamicListParameter</string>
+                        <key>DataSourceKey</key>
+                        <string>StoragePoolList</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
+                    </dict>
+				</array>
+			</dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>VERExists</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateBuCopyGroup.versionsDataExist</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>1-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([1-9]|[1-9][0-9]|[1-9][0-9][0-9]|[1-9][0-9][0-9][0-9])|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>VERDeleted</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateBuCopyGroup.versionsDataDeleted</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]{1,4})|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETEtra</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateBuCopyGroup.retainExtraVersions</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]{1,4})|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+				</array>
+            </dict>
+            <dict>
+                <key>Parameters</key>
+				<array>
+                    <dict>
+						<key>Name</key>
+						<string>RETonly</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateBuCopyGroup.retainOnlyVersions</string>
+						<key>Type</key>
+						<string>StringParameter</string>
+						<key>Information</key>
+						<string>0-9999 | NOLimit</string>
+						<key>ValidationExpression</key>
+						<string>([0-9]{1,4})|[nN][oO][lL][iI]([mM][iI][tT])?</string>
+					</dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>MODE</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateBuCopyGroup.cpyMode</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>MODified</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>ABSolute</string>
+                            </dict>
+                        </array>
+                    </dict>
+                    <dict>
+                        <key>Name</key>
+                        <string>SERialization</string>
+                        <key>UpdatePropertyName</key>
+                        <string>updateBuCopyGroup.serialization</string>
+                        <key>PossibleValues</key>
+                        <array>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRSTatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>STatic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>SHRDYnamic</string>
+                            </dict>
+                            <dict>
+                                <key>Value</key>
+                                <string>DYnamic</string>
+                            </dict>
+                        </array>
+                    </dict>
+				</array>
+            </dict>
+        </array>
+	</dict>
+    <dict>
+		<key>Identifier</key>
+		<integer>50313</integer>
+		<key>Name</key>
+		<string>DELete COpygroup %@ %@</string>
+		<key>Title</key>
+		<string>delete backup copygroup</string>
+        <key>RefreshSelected</key>
+        <true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
 	</dict>
 </array>
 </plist>

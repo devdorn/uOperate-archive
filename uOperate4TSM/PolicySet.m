@@ -31,30 +31,18 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    // we are working with formattrings in command name, so it's saver to use identifier
-    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForIdentifier:50201                                                                                                    inArray:result];
-    
-    OperationItemAction *updateAction = [OperationItemActionsReader operationItemActionForIdentifier:50202                                                                                                    inArray:result];
-    
     OperationItemAction *copyAction = [OperationItemActionsReader operationItemActionForIdentifier:50204                                                                                                    inArray:result];
     
-    OperationItemAction *validateAction = [OperationItemActionsReader operationItemActionForIdentifier:50205                                                                                                    inArray:result];
-
-    OperationItemAction *activateAction = [OperationItemActionsReader operationItemActionForIdentifier:50206                                                                                                    inArray:result];
-    
-    if (operationItems.count == 0) {
-        //
-        // only "Define" - Action!
-        //
-        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
-    } else {
-        defineAction.hidden = YES;
+    if (operationItems.count > 0) {
+        // check, if "the active" PolicySet is selected
+        NSArray *activeItems = [operationItems filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"isActive == YES"]];
+        
+        if (activeItems.count == 1) {
+            [OperationItemActionsReader hideOperationItemActions:result exceptName:copyAction.name];
+            // now we only have the copy option. Check if we have the only one selection
+            copyAction.hidden = (operationItems.count != 1);
+        }
     }
-    
-    updateAction.hidden = (operationItems.count != 1);
-    copyAction.hidden = (operationItems.count != 1);
-    validateAction.hidden = (operationItems.count != 1);
-    activateAction.hidden = (operationItems.count != 1);
     
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
@@ -62,8 +50,28 @@
     return result;
 }
 
+
++ (NSArray *)sortDescriptorsForKey:(NSString *)key sortDirection:(SortDirection)sortDirection {
+    NSSortDescriptor *baseDescriptor = [[NSSortDescriptor alloc] initWithKey:@"isActive"
+                                                                   ascending:NO];
+    
+    NSSortDescriptor *currentDescriptor = [[NSSortDescriptor alloc] initWithKey:key
+                                                                      ascending: (sortDirection == SortDirectionAscending)];
+    NSMutableArray *result = [NSMutableArray array];
+
+    [result addObject:baseDescriptor];
+    [result addObject:currentDescriptor];
+    
+    return result;
+}
+
 - (NSString *)title {
     return self.setName;
+}
+
+
+- (BOOL)isActive {
+    return [Common string:self.setName isEqualToString:@"ACTIVE"];
 }
 
 - (NSString *)contextStringForAction:(OperationItemAction *)operationItemAction {
@@ -86,8 +94,8 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Policy Set Name" andValue:self.setName],
                               [[KeyLabelValue alloc]initWithLabel:@"Default Mgmt Class Name" andValue:self.defaultManagementClass],
                               [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.policySetDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],                              
                               [[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.profile],
                               nil];
     return result;

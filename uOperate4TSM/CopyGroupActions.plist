@@ -9,8 +9,8 @@
 		<string>DEFine SERVERGRoup</string>
 		<key>Title</key>
 		<string>define servergroup</string>
-        <key>NeedOperationItem</key>
-        <false />
+        <key>CreateAction</key>
+        <true/>
 		<key>ParameterGroups</key>
 		<array>
             <dict>
@@ -89,8 +89,10 @@
 		<string>COPy SERVERGRoup</string>
 		<key>Title</key>
 		<string>copy servergroup</string>
-        <key>CreateAction</key>
-        <true/>
+        <key>RefreshList</key>
+		<true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
         <key>ParameterGroups</key>
 		<array>
             <dict>
@@ -119,8 +121,10 @@
 		<string>REName SERVERGRoup</string>
 		<key>Title</key>
 		<string>rename servergroup</string>
-        <key>CreateAction</key>
-        <true/>
+        <key>RefreshList</key>
+		<true/>
+        <key>MaxOperationItems</key>
+        <integer>1</integer>
         <key>ParameterGroups</key>
 		<array>
             <dict>

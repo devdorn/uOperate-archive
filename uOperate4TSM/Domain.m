@@ -30,25 +30,6 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine DOmain"                                                                                                    inArray:result];
-    
-    OperationItemAction *updateAction = [OperationItemActionsReader operationItemActionForName:@"UPDate DOmain"                                                                                                    inArray:result];
-    
-    OperationItemAction *copyAction = [OperationItemActionsReader operationItemActionForName:@"COPy DOmain"                                                                                                    inArray:result];
-    
-    
-    if (operationItems.count == 0) {
-        //
-        // only "Define" - Action!
-        //
-        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
-    } else {
-        defineAction.hidden = YES;
-    }
-    
-    updateAction.hidden = (operationItems.count != 1);
-    copyAction.hidden = (operationItems.count != 1);
-    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
     
@@ -83,8 +64,8 @@
                               [[KeyLabelValue alloc]initWithLabel:@"Backup Retention" andValue:[NSNumber numberWithInt:self.backupRetention]],
                               [[KeyLabelValue alloc]initWithLabel:@"Archive Retention" andValue:[NSNumber numberWithInt:self.archiveRetention]],
                               [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.domainDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Managing profile" andValue:self.profile],
                               [[KeyLabelValue alloc]initWithLabel:@"Active Data Pool List" andValue:self.activeStgPools],
                               nil];

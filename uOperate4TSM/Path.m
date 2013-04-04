@@ -62,8 +62,8 @@
                               [[KeyLabelValue alloc]initWithLabel:@"LUN" andValue:self.lun],
                               [[KeyLabelValue alloc]initWithLabel:@"Initiator Id" andValue:[NSNumber numberWithInt:self.initiatorId]],
                               [[KeyLabelValue alloc]initWithLabel:@"Directory" andValue:self.directory],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],                              
                               [[KeyLabelValue alloc]initWithLabel:@"Online" andValue:self.online],
                               nil];
     return result;
@@ -112,12 +112,10 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    // "UPDate PATH" only, if only one item is selected
-    OperationItemAction *updatePathAction = [OperationItemActionsReader operationItemActionForIdentifier:10403 inArray:result];
-    updatePathAction.hidden = (operationItems.count > 1);
-    
-    
     if (operationItems.count == 1) {
+        // "UPDate PATH" only, if only one item is selected
+        OperationItemAction *updatePathAction = [OperationItemActionsReader operationItemActionForIdentifier:10403 inArray:result];
+
         Path *currentItem = (Path *) [operationItems objectAtIndex:0];
 
         if (![Common string:currentItem.destionationType isEqualToString:@"DRive"]) {

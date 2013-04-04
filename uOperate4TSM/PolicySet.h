@@ -22,4 +22,6 @@
 @property (nonatomic, copy) NSString *profile;
 @property (nonatomic, copy) NSString *setName;
 
+@property (nonatomic, readonly) BOOL isActive;
+
 @end

@@ -49,8 +49,6 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    
-    
     OperationItemAction *defineSpaceTrigger = [OperationItemActionsReader operationItemActionForName:@"DEFine SPACETrigger LOG"                                                                                                    inArray:result];
     OperationItemAction *updateSpaceTrigger = [OperationItemActionsReader operationItemActionForName:@"UPDate SPACETrigger LOG"                                                                                                    inArray:result];
     OperationItemAction *deleteSpaceTrigger = [OperationItemActionsReader operationItemActionForName:@"DELete SPACETrigger LOG"                                                                                                    inArray:result];

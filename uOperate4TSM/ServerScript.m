@@ -31,32 +31,72 @@
     
     NSArray *result = [reader operationItemActionsForSoftwareVersion:version];
     
-    OperationItemAction *defineAction = [OperationItemActionsReader operationItemActionForName:@"DEFine SCRipt"                                                                                                    inArray:result];
-    
-    OperationItemAction *updateAction = [OperationItemActionsReader operationItemActionForName:@"UPDate SCRipt"                                                                                                    inArray:result];
-    
-    OperationItemAction *copyAction = [OperationItemActionsReader operationItemActionForName:@"COPy SCRipt"                                                                                                    inArray:result];
-    
-    OperationItemAction *renameAction = [OperationItemActionsReader operationItemActionForName:@"REName SCRipt"                                                                                                    inArray:result];
-
-    OperationItemAction *runAction = [OperationItemActionsReader operationItemActionForName:@"RUn"                                                                                                    inArray:result];
-    
-    if (operationItems.count == 0) {
-        //
-        // only "Define" - Action!
-        //
-        [OperationItemActionsReader hideOperationItemActions:result exceptName:defineAction.name];
-    } else {
-        defineAction.hidden = YES;
-    }
-    
-    updateAction.hidden = (operationItems.count != 1);
-    copyAction.hidden = (operationItems.count != 1);
-    renameAction.hidden = (operationItems.count != 1);
-    runAction.hidden = (operationItems.count != 1);
-    
     // only enabled actions
     result = [result filteredArrayUsingPredicate:HIDDEN_PREDICATE];
+    
+    return result;
+}
+
++ (NSArray *)customExecutionCommandsForDefineAction:(OperationItemAction *)operationItemAction {
+    NSMutableArray *result;
+    if (operationItemAction.identifier != 40201) {
+        return result;
+    }
+    
+    result = [[NSMutableArray alloc] init];
+    
+    NSString *scriptName = [operationItemAction operationItemActionParameterForName:@"script_name"].content;
+    NSString *description = [operationItemAction operationItemActionParameterForName:@"DESCription"].content;
+    NSString *command = [operationItemAction operationItemActionParameterForName:@"command_line"].content;
+    
+    NSArray *commandLines;
+    
+    if (command) {
+        commandLines = [command componentsSeparatedByString:@"\n"];
+    }
+    
+    // command is mandatory!
+    if (commandLines.count == 0) {
+        return result;
+    }
+    
+    // first define
+    NSString *defineString = [NSString stringWithFormat:@"DEFine SCRIpt %@", scriptName];
+    
+    // first line define, then update!
+    NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:0]];
+    defineString = [defineString stringByAppendingFormat:@" %@ Line=001", newCommand];
+    
+    if (description.length) {
+        defineString = [defineString stringByAppendingFormat:@" DESCription=%@", [Common stringWithSpacesQuoted:description]];
+    }
+    
+    [result addObject:defineString];
+    
+    
+    // now update
+    NSString *updateString = [NSString stringWithFormat:@"UPDate SCRIpt %@", scriptName];
+    for (int i = 1; i < commandLines.count; i++) {
+        NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:i]];
+        // let the system add the line numbers for us
+        [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d",
+                           updateString,
+                           newCommand,
+                           (i * 5)]];
+    }
+    
+    return result;
+}
+
++ (NSString *)convertStringQuoted:(NSString *)string {
+    NSString *result = string;
+    
+    NSString *trimmed = [result stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (trimmed.length == 0) {
+        result = @"\"  \"";
+    } else {
+        result = [Common stringWithSpacesQuoted:result];
+    }
     
     return result;
 }
@@ -183,71 +223,6 @@
     //return result;
 }
 
-+ (NSArray *)customExecutionCommandsForDefineAction:(OperationItemAction *)operationItemAction {
-    NSMutableArray *result;
-    if (operationItemAction.identifier != 40201) {
-        return result;
-    }
-    
-    result = [[NSMutableArray alloc] init];
-
-    NSString *scriptName = [operationItemAction operationItemActionParameterForName:@"script_name"].content;
-    NSString *description = [operationItemAction operationItemActionParameterForName:@"DESCription"].content;
-    NSString *command = [operationItemAction operationItemActionParameterForName:@"command_line"].content;
-    
-    NSArray *commandLines;
-    
-    if (command) {
-        commandLines = [command componentsSeparatedByString:@"\n"];
-    }
-    
-    // command is mandatory!
-    if (commandLines.count == 0) {
-        return result;
-    }
-    
-    // first define
-    NSString *defineString = [NSString stringWithFormat:@"DEFine SCRIpt %@", scriptName];
-    
-    // first line define, then update!
-    NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:0]];
-    defineString = [defineString stringByAppendingFormat:@" %@ Line=001", newCommand];
-    
-    if (description.length) {
-        defineString = [defineString stringByAppendingFormat:@" DESCription=%@", [Common stringWithSpacesQuoted:description]];
-    }
-    
-    [result addObject:defineString];
-    
-    
-    // now update
-    NSString *updateString = [NSString stringWithFormat:@"UPDate SCRIpt %@", scriptName];
-    for (int i = 1; i < commandLines.count; i++) {
-        NSString *newCommand  = [ServerScript convertStringQuoted:[commandLines objectAtIndex:i]];
-        // let the system add the line numbers for us
-        [result addObject:[NSString stringWithFormat:@"%@ %@ Line=%03d",
-                           updateString,
-                           newCommand,
-                           (i * 5)]];
-    }
-    
-    return result;
-}
-
-
-+ (NSString *)convertStringQuoted:(NSString *)string {
-    NSString *result = string;
-    
-    NSString *trimmed = [result stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    if (trimmed.length == 0) {
-        result = @"\"  \"";
-    } else {
-        result = [Common stringWithSpacesQuoted:result];
-    }
-    
-    return result;
-}
-
 - (OperationItemType)operationItemType {
     return [ServerScript operationItemTypeForClass];
 }
@@ -256,8 +231,8 @@
     NSMutableArray *result = [[NSMutableArray alloc] initWithObjects:
                               [[KeyLabelValue alloc]initWithLabel:@"Name" andValue:self.scriptName],
                               [[KeyLabelValue alloc]initWithLabel:@"Description" andValue:self.scriptDescription],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
                               [[KeyLabelValue alloc]initWithLabel:@"Profil" andValue:self.profile],
                               nil];
     

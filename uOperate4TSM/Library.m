@@ -55,9 +55,9 @@
                               [[KeyLabelValue alloc]initWithLabel:@"AutoLabel" andValue:self.autolabel],
                               [[KeyLabelValue alloc]initWithLabel:@"Reset Drives" andValue:self.resetDrives],
                               [[KeyLabelValue alloc]initWithLabel:@"Relabel Scratch" andValue:self.relabelScratch],
-                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],                                                            
                               [[KeyLabelValue alloc]initWithLabel:@"Last Update Date/Time" andValue:self.lastUpdate],
-                              nil];    
+                              [[KeyLabelValue alloc]initWithLabel:@"Last Update by" andValue:self.lastUpdateBy],
+                              nil];
     return result;
 }
 

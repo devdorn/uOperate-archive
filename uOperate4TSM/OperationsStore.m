@@ -123,10 +123,8 @@
     
     /* OperationItems */
     [objectManager.mappingProvider setMapping:AdminScheduleMappings.RKObjectMapping forKeyPath:@"data.adminSchedules"];
-    [objectManager.mappingProvider setMapping:ArCopyGroupMappings.RKObjectMapping forKeyPath:@"data.arCopyGroups"];
     [objectManager.mappingProvider setMapping:AssociationMappings.RKObjectMapping forKeyPath:@"data.associations"];
     [objectManager.mappingProvider setMapping:BackupRestoreNodeMappings.RKObjectMapping forKeyPath:@"data.backupRestoreNodes"];
-    [objectManager.mappingProvider setMapping:BuCopyGroupMappings.RKObjectMapping forKeyPath:@"data.buCopyGroups"];
     [objectManager.mappingProvider setMapping:ConnectedComputerMappings.RKObjectMapping forKeyPath:@"data.connectedComputers"];
     [objectManager.mappingProvider setMapping:ClientNodeMappings.RKObjectMapping forKeyPath:@"data.clientNodes"];
     [objectManager.mappingProvider setMapping:ClientOptionSetMappings.RKObjectMapping forKeyPath:@"data.clientOptionSets"];
@@ -139,7 +137,7 @@
     [objectManager.mappingProvider setMapping:DomainMappings.RKObjectMapping forKeyPath:@"data.domains"];
     [objectManager.mappingProvider setMapping:LibraryMappings.RKObjectMapping forKeyPath:@"data.libraries"];
     [objectManager.mappingProvider setMapping:LibraryVolumeMappings.RKObjectMapping forKeyPath:@"data.libraryVolumes"];
-    [objectManager.mappingProvider setMapping:ManagementClassMappings.RKObjectMapping forKeyPath:@"data.managementClasss"];
+    [objectManager.mappingProvider setMapping:ManagementClassMappings.RKObjectMapping forKeyPath:@"data.managementClasses"];
     [objectManager.mappingProvider setMapping:PathMappings.RKObjectMapping forKeyPath:@"data.paths"];
     [objectManager.mappingProvider setMapping:PolicySetMappings.RKObjectMapping forKeyPath:@"data.policySets"];
     [objectManager.mappingProvider setMapping:TsmProcessMappings.RKObjectMapping forKeyPath:@"data.tsmProcesss"];
@@ -1503,7 +1501,6 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                 resultStatus.message = @"undefined error.";
             }
             
-            
             if (resultStatus.code != 1) {
                 NSError *error = [NSError
                                   errorWithDomain:ERROR_DOMAIN
@@ -2648,7 +2645,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 30; i++) {
         ServerScript *testItem = [[ServerScript alloc] init];
-       
+        testItem.scriptName = [self stringWithString:@"ScriptName" andCounter:20 *i];
         
         testItem.server = server;
         testItem.name = testItem.title;
@@ -2810,14 +2807,14 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testItem.name = [self stringWithString:@"policyName" andCounter:20 *i];
         
         testItem.setName = [self stringWithString:@"setName" andCounter:20 *i];
-        testItem.domainName = [self stringWithString:@"STANDARD" andCounter:20 *i];
+        testItem.domainName = @"STANDARD_0";
 
         if (i == 0) {
-           testItem.setName = @"ACITVE";
+           testItem.setName = @"ACTIVE";
         }
 
         testItem.policySetDescription = [self dummyDescription];
-        testItem.defaultManagementClass = [self stringWithString:@"defaultManagementClass" andCounter:20 *i];
+        testItem.defaultManagementClass = [self stringWithString:@"A_defaultManagementClass" andCounter:20 *i];
         
         testItem.lastUpdate = [[NSDate alloc]init];
         testItem.lastUpdateBy = [self stringWithString:@"LastUpdateBy" andCounter:20 *i];
@@ -2833,11 +2830,46 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
 - (NSMutableArray *)dummyManagementClassesForServer:(TsmServer *)server{
     NSMutableArray *result = [[NSMutableArray alloc]init];
     
+    BuCopyGroup *buGroup = [[BuCopyGroup alloc] init];
+    buGroup.cpyGroupName = @"BUGroup";
+    buGroup.cpyMode = @"Mode";
+    buGroup.destination = @"destination";
+    buGroup.frequency = @"frequency";
+    buGroup.lastUpdate = [[NSDate alloc]init];
+    buGroup.lastUpdateBy = @"LastUpdateBy";
+    buGroup.profile = @"profile";
+    buGroup.retainExtraVersions = @"retainExtraVersions";
+    buGroup.retainOnlyVersions = @"retainOnlyVersions";
+    buGroup.serialization = @"serialization";
+    buGroup.tocDestination = @"tocDestination";
+    buGroup.versionsDataDeleted = @"versionsDataDeleted";
+    buGroup.versionsDataExist = @"versionsDataExist";
+    
+    
+    ArCopyGroup *arGroup = [[ArCopyGroup alloc]init];
+    arGroup.cpyGroupName = @"ARGroup";
+    arGroup.destination = @"destination";
+    arGroup.lastUpdate = [[NSDate alloc]init];
+    arGroup.lastUpdateBy = @"LastUpdateBy";
+    arGroup.profile = @"profile";
+    arGroup.serialization = @"serialization";
+    arGroup.retainMinimumDays = 5;
+    arGroup.retainVersion = @"retainVersion";
+    arGroup.retentionInitiation = @"retentionInitiation";
+    
     for (int i = 0; i < 30; i++) {
         ManagementClass *testItem = [[ManagementClass alloc] init];
         testItem.name = [self stringWithString:@"managementClassName" andCounter:20 *i];
         
-        testItem.className = testItem.defaultManagementClass = [self stringWithString:@"className" andCounter:20 *i];
+        testItem.className = [self stringWithString:@"className" andCounter:20 *i];
+        testItem.domainName = [self stringWithString:@"className" andCounter:20 *i];
+        testItem.setName = [self stringWithString:@"setName" andCounter:20 *i];
+        
+        if (i < 20) {
+            testItem.domainName = @"STANDARD_0";
+            testItem.setName = @"ACTIVE";
+        }
+        
         testItem.managementClassDescription  = [self dummyDescription];
         testItem.defaultManagementClass =  ((i == 3) ? @"Yes" : @"No");
         
@@ -2846,6 +2878,32 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         testItem.server = server;
         testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
         
+        testItem.migrationDestination = @"Test_P_S_NATive";
+
+        NSMutableArray *cpyGroups = [[NSMutableArray alloc]init];
+        
+        buGroup.className = testItem.className;
+        buGroup.domainName = testItem.domainName;
+        buGroup.setName = testItem.setName;
+
+        [cpyGroups addObject:buGroup];
+        
+        arGroup.className = testItem.className;
+        arGroup.domainName = testItem.domainName;
+        arGroup.setName = testItem.setName;
+
+        [cpyGroups addObject:arGroup];
+        
+        if (i % 2 == 0) {
+            [cpyGroups removeObject:arGroup];
+        }
+        
+        if (i % 3 == 0) {
+            [cpyGroups removeObject:buGroup];
+        }
+        
+        testItem.cpyGroups = cpyGroups;
+
         [result addObject:testItem];
     }
     
