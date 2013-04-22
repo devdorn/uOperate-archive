@@ -24,6 +24,11 @@
     return self;
 }
 
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.backgroundView = nil;
+}
+
 -(void)loadView {
     [super loadView];
     

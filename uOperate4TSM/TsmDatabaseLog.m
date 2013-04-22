@@ -64,7 +64,7 @@
 }
 
 - (NSString *)title {
-    return @"Database Log";
+    return @"Recovery Log";
 }
 
 - (NSString *)mirrorPrefixes {
