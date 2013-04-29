@@ -578,6 +578,16 @@ namespace uOperate.TSMServer.Api.Data {
                 }
             }
 
+            if (typeof(T) == typeof(ClientSchedule)) {
+                string value = "";
+                string key = "domainName";
+                if (filter.Filter.ContainsKey(key)) {
+                    value = filter.Filter[key].First();
+                    filter.Filter.Remove(key);
+                    result = string.Format("DOMAIN_NAME = '{0}'", value);
+                }
+            }
+
             return result;
         }
 
