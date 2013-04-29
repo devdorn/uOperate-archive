@@ -247,6 +247,42 @@
 		0167D86B172E5E4800DC4B84 /* DomainsMenuForClientSchedulesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0167D869172E5E4700DC4B84 /* DomainsMenuForClientSchedulesViewController.m */; };
 		0167D86E172E5F6100DC4B84 /* ClientScheduleListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0167D86D172E5F5A00DC4B84 /* ClientScheduleListViewController.m */; };
 		0167D86F172E5F6100DC4B84 /* ClientScheduleListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0167D86D172E5F5A00DC4B84 /* ClientScheduleListViewController.m */; };
+		0167D883172E74F500DC4B84 /* Tap view with accessibility label "(null)".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D871172E74F500DC4B84 /* Tap view with accessibility label "(null)".png */; };
+		0167D884172E74F500DC4B84 /* Tap view with accessibility label "(null)".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D871172E74F500DC4B84 /* Tap view with accessibility label "(null)".png */; };
+		0167D885172E74F500DC4B84 /* Tap view with accessibility label "Action".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D872172E74F500DC4B84 /* Tap view with accessibility label "Action".png */; };
+		0167D886172E74F500DC4B84 /* Tap view with accessibility label "Action".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D872172E74F500DC4B84 /* Tap view with accessibility label "Action".png */; };
+		0167D887172E74F500DC4B84 /* Tap view with accessibility label "backup storagepool".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D873172E74F500DC4B84 /* Tap view with accessibility label "backup storagepool".png */; };
+		0167D888172E74F500DC4B84 /* Tap view with accessibility label "backup storagepool".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D873172E74F500DC4B84 /* Tap view with accessibility label "backup storagepool".png */; };
+		0167D889172E74F500DC4B84 /* Tap view with accessibility label "Cancel editing parameter values".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D874172E74F500DC4B84 /* Tap view with accessibility label "Cancel editing parameter values".png */; };
+		0167D88A172E74F500DC4B84 /* Tap view with accessibility label "Cancel editing parameter values".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D874172E74F500DC4B84 /* Tap view with accessibility label "Cancel editing parameter values".png */; };
+		0167D88B172E74F500DC4B84 /* Tap view with accessibility label "define volume".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D875172E74F500DC4B84 /* Tap view with accessibility label "define volume".png */; };
+		0167D88C172E74F500DC4B84 /* Tap view with accessibility label "define volume".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D875172E74F500DC4B84 /* Tap view with accessibility label "define volume".png */; };
+		0167D88D172E74F500DC4B84 /* Tap view with accessibility label "Done editing parameter values".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D876172E74F500DC4B84 /* Tap view with accessibility label "Done editing parameter values".png */; };
+		0167D88E172E74F500DC4B84 /* Tap view with accessibility label "Done editing parameter values".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D876172E74F500DC4B84 /* Tap view with accessibility label "Done editing parameter values".png */; };
+		0167D88F172E74F500DC4B84 /* Tap view with accessibility label "Numberofvolumes_field".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D877172E74F500DC4B84 /* Tap view with accessibility label "Numberofvolumes_field".png */; };
+		0167D890172E74F500DC4B84 /* Tap view with accessibility label "Numberofvolumes_field".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D877172E74F500DC4B84 /* Tap view with accessibility label "Numberofvolumes_field".png */; };
+		0167D891172E74F500DC4B84 /* Tap view with accessibility label "volume_name_field".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D878172E74F500DC4B84 /* Tap view with accessibility label "volume_name_field".png */; };
+		0167D892172E74F500DC4B84 /* Tap view with accessibility label "volume_name_field".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D878172E74F500DC4B84 /* Tap view with accessibility label "volume_name_field".png */; };
+		0167D893172E74F500DC4B84 /* Type the text "opt_tivoli_tsm_server_bin_sbkup01.dsm" into the view with accessibility label "volume_name_field".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D879172E74F500DC4B84 /* Type the text "opt_tivoli_tsm_server_bin_sbkup01.dsm" into the view with accessibility label "volume_name_field".png */; };
+		0167D894172E74F500DC4B84 /* Type the text "opt_tivoli_tsm_server_bin_sbkup01.dsm" into the view with accessibility label "volume_name_field".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D879172E74F500DC4B84 /* Type the text "opt_tivoli_tsm_server_bin_sbkup01.dsm" into the view with accessibility label "volume_name_field".png */; };
+		0167D895172E74F500DC4B84 /* Wait for tappable view with accessibility label "(null)".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87A172E74F500DC4B84 /* Wait for tappable view with accessibility label "(null)".png */; };
+		0167D896172E74F500DC4B84 /* Wait for tappable view with accessibility label "(null)".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87A172E74F500DC4B84 /* Wait for tappable view with accessibility label "(null)".png */; };
+		0167D897172E74F500DC4B84 /* Wait for view with accessibility label "Action".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87B172E74F500DC4B84 /* Wait for view with accessibility label "Action".png */; };
+		0167D898172E74F500DC4B84 /* Wait for view with accessibility label "Action".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87B172E74F500DC4B84 /* Wait for view with accessibility label "Action".png */; };
+		0167D899172E74F500DC4B84 /* Wait for view with accessibility label "Command to be executed".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87C172E74F500DC4B84 /* Wait for view with accessibility label "Command to be executed".png */; };
+		0167D89A172E74F500DC4B84 /* Wait for view with accessibility label "Command to be executed".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87C172E74F500DC4B84 /* Wait for view with accessibility label "Command to be executed".png */; };
+		0167D89B172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed" to be gone.png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87D172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed" to be gone.png */; };
+		0167D89C172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed" to be gone.png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87D172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed" to be gone.png */; };
+		0167D89D172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87E172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed".png */; };
+		0167D89E172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87E172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed".png */; };
+		0167D89F172E74F500DC4B84 /* Wait for view with accessibility label "Execute action" to be gone.png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87F172E74F500DC4B84 /* Wait for view with accessibility label "Execute action" to be gone.png */; };
+		0167D8A0172E74F500DC4B84 /* Wait for view with accessibility label "Execute action" to be gone.png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D87F172E74F500DC4B84 /* Wait for view with accessibility label "Execute action" to be gone.png */; };
+		0167D8A1172E74F500DC4B84 /* Wait for view with accessibility label "EXTERNALManager" to be gone.png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D880172E74F500DC4B84 /* Wait for view with accessibility label "EXTERNALManager" to be gone.png */; };
+		0167D8A2172E74F500DC4B84 /* Wait for view with accessibility label "EXTERNALManager" to be gone.png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D880172E74F500DC4B84 /* Wait for view with accessibility label "EXTERNALManager" to be gone.png */; };
+		0167D8A3172E74F500DC4B84 /* Wait for view with accessibility label "library volumes".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D881172E74F500DC4B84 /* Wait for view with accessibility label "library volumes".png */; };
+		0167D8A4172E74F500DC4B84 /* Wait for view with accessibility label "library volumes".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D881172E74F500DC4B84 /* Wait for view with accessibility label "library volumes".png */; };
+		0167D8A5172E74F500DC4B84 /* Wait for view with accessibility label "StoragePoolVolumes".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D882172E74F500DC4B84 /* Wait for view with accessibility label "StoragePoolVolumes".png */; };
+		0167D8A6172E74F500DC4B84 /* Wait for view with accessibility label "StoragePoolVolumes".png in Resources */ = {isa = PBXBuildFile; fileRef = 0167D882172E74F500DC4B84 /* Wait for view with accessibility label "StoragePoolVolumes".png */; };
 		0168541915FF5E49008ADAD6 /* PopoverBackgroundView.m in Sources */ = {isa = PBXBuildFile; fileRef = 0168541815FF5E48008ADAD6 /* PopoverBackgroundView.m */; };
 		01687AEE15E7CC6C004DFBFC /* Session.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AED15E7CC6C004DFBFC /* Session.m */; };
 		01687AF115EBB9EF004DFBFC /* CredentialStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AF015EBB9EF004DFBFC /* CredentialStore.m */; };
@@ -1221,6 +1257,24 @@
 		0167D869172E5E4700DC4B84 /* DomainsMenuForClientSchedulesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DomainsMenuForClientSchedulesViewController.m; sourceTree = "<group>"; };
 		0167D86C172E5F5400DC4B84 /* ClientScheduleListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClientScheduleListViewController.h; sourceTree = "<group>"; };
 		0167D86D172E5F5A00DC4B84 /* ClientScheduleListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClientScheduleListViewController.m; sourceTree = "<group>"; };
+		0167D871172E74F500DC4B84 /* Tap view with accessibility label "(null)".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tap view with accessibility label \"(null)\".png"; sourceTree = "<group>"; };
+		0167D872172E74F500DC4B84 /* Tap view with accessibility label "Action".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tap view with accessibility label \"Action\".png"; sourceTree = "<group>"; };
+		0167D873172E74F500DC4B84 /* Tap view with accessibility label "backup storagepool".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tap view with accessibility label \"backup storagepool\".png"; sourceTree = "<group>"; };
+		0167D874172E74F500DC4B84 /* Tap view with accessibility label "Cancel editing parameter values".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tap view with accessibility label \"Cancel editing parameter values\".png"; sourceTree = "<group>"; };
+		0167D875172E74F500DC4B84 /* Tap view with accessibility label "define volume".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tap view with accessibility label \"define volume\".png"; sourceTree = "<group>"; };
+		0167D876172E74F500DC4B84 /* Tap view with accessibility label "Done editing parameter values".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tap view with accessibility label \"Done editing parameter values\".png"; sourceTree = "<group>"; };
+		0167D877172E74F500DC4B84 /* Tap view with accessibility label "Numberofvolumes_field".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tap view with accessibility label \"Numberofvolumes_field\".png"; sourceTree = "<group>"; };
+		0167D878172E74F500DC4B84 /* Tap view with accessibility label "volume_name_field".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tap view with accessibility label \"volume_name_field\".png"; sourceTree = "<group>"; };
+		0167D879172E74F500DC4B84 /* Type the text "opt_tivoli_tsm_server_bin_sbkup01.dsm" into the view with accessibility label "volume_name_field".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Type the text \"opt_tivoli_tsm_server_bin_sbkup01.dsm\" into the view with accessibility label \"volume_name_field\".png"; sourceTree = "<group>"; };
+		0167D87A172E74F500DC4B84 /* Wait for tappable view with accessibility label "(null)".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Wait for tappable view with accessibility label \"(null)\".png"; sourceTree = "<group>"; };
+		0167D87B172E74F500DC4B84 /* Wait for view with accessibility label "Action".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Wait for view with accessibility label \"Action\".png"; sourceTree = "<group>"; };
+		0167D87C172E74F500DC4B84 /* Wait for view with accessibility label "Command to be executed".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Wait for view with accessibility label \"Command to be executed\".png"; sourceTree = "<group>"; };
+		0167D87D172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed" to be gone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Wait for view with accessibility label \"DEStroyed\" to be gone.png"; sourceTree = "<group>"; };
+		0167D87E172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Wait for view with accessibility label \"DEStroyed\".png"; sourceTree = "<group>"; };
+		0167D87F172E74F500DC4B84 /* Wait for view with accessibility label "Execute action" to be gone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Wait for view with accessibility label \"Execute action\" to be gone.png"; sourceTree = "<group>"; };
+		0167D880172E74F500DC4B84 /* Wait for view with accessibility label "EXTERNALManager" to be gone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Wait for view with accessibility label \"EXTERNALManager\" to be gone.png"; sourceTree = "<group>"; };
+		0167D881172E74F500DC4B84 /* Wait for view with accessibility label "library volumes".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Wait for view with accessibility label \"library volumes\".png"; sourceTree = "<group>"; };
+		0167D882172E74F500DC4B84 /* Wait for view with accessibility label "StoragePoolVolumes".png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Wait for view with accessibility label \"StoragePoolVolumes\".png"; sourceTree = "<group>"; };
 		0168541715FF5E48008ADAD6 /* PopoverBackgroundView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverBackgroundView.h; sourceTree = "<group>"; };
 		0168541815FF5E48008ADAD6 /* PopoverBackgroundView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PopoverBackgroundView.m; sourceTree = "<group>"; };
 		01687AEC15E7CC6C004DFBFC /* Session.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Session.h; sourceTree = "<group>"; };
@@ -2110,6 +2164,31 @@
 			name = OperationItemAction;
 			sourceTree = "<group>";
 		};
+		0167D870172E74F500DC4B84 /* output */ = {
+			isa = PBXGroup;
+			children = (
+				0167D871172E74F500DC4B84 /* Tap view with accessibility label "(null)".png */,
+				0167D872172E74F500DC4B84 /* Tap view with accessibility label "Action".png */,
+				0167D873172E74F500DC4B84 /* Tap view with accessibility label "backup storagepool".png */,
+				0167D874172E74F500DC4B84 /* Tap view with accessibility label "Cancel editing parameter values".png */,
+				0167D875172E74F500DC4B84 /* Tap view with accessibility label "define volume".png */,
+				0167D876172E74F500DC4B84 /* Tap view with accessibility label "Done editing parameter values".png */,
+				0167D877172E74F500DC4B84 /* Tap view with accessibility label "Numberofvolumes_field".png */,
+				0167D878172E74F500DC4B84 /* Tap view with accessibility label "volume_name_field".png */,
+				0167D879172E74F500DC4B84 /* Type the text "opt_tivoli_tsm_server_bin_sbkup01.dsm" into the view with accessibility label "volume_name_field".png */,
+				0167D87A172E74F500DC4B84 /* Wait for tappable view with accessibility label "(null)".png */,
+				0167D87B172E74F500DC4B84 /* Wait for view with accessibility label "Action".png */,
+				0167D87C172E74F500DC4B84 /* Wait for view with accessibility label "Command to be executed".png */,
+				0167D87D172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed" to be gone.png */,
+				0167D87E172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed".png */,
+				0167D87F172E74F500DC4B84 /* Wait for view with accessibility label "Execute action" to be gone.png */,
+				0167D880172E74F500DC4B84 /* Wait for view with accessibility label "EXTERNALManager" to be gone.png */,
+				0167D881172E74F500DC4B84 /* Wait for view with accessibility label "library volumes".png */,
+				0167D882172E74F500DC4B84 /* Wait for view with accessibility label "StoragePoolVolumes".png */,
+			);
+			path = output;
+			sourceTree = "<group>";
+		};
 		01932E141649B5000029A480 /* SVProgressHUD */ = {
 			isa = PBXGroup;
 			children = (
@@ -2331,6 +2410,7 @@
 		01B46BEF167B365800BA09C9 /* uOperate4TSMIntegrationTests */ = {
 			isa = PBXGroup;
 			children = (
+				0167D870172E74F500DC4B84 /* output */,
 				01B46C0F167B3B3D00BA09C9 /* uOperate4TSMIntegrationTests-Info.plist */,
 				01B46BF0167B365800BA09C9 /* TestController.h */,
 				01B46BF1167B365800BA09C9 /* TestController.m */,
@@ -3146,6 +3226,24 @@
 				01196686170AE03200F0E37A /* ManagementClassActions.plist in Resources */,
 				01196688170AE03200F0E37A /* PolicySetActions.plist in Resources */,
 				0167D863172E594B00DC4B84 /* ClientScheduleActions.plist in Resources */,
+				0167D884172E74F500DC4B84 /* Tap view with accessibility label "(null)".png in Resources */,
+				0167D886172E74F500DC4B84 /* Tap view with accessibility label "Action".png in Resources */,
+				0167D888172E74F500DC4B84 /* Tap view with accessibility label "backup storagepool".png in Resources */,
+				0167D88A172E74F500DC4B84 /* Tap view with accessibility label "Cancel editing parameter values".png in Resources */,
+				0167D88C172E74F500DC4B84 /* Tap view with accessibility label "define volume".png in Resources */,
+				0167D88E172E74F500DC4B84 /* Tap view with accessibility label "Done editing parameter values".png in Resources */,
+				0167D890172E74F500DC4B84 /* Tap view with accessibility label "Numberofvolumes_field".png in Resources */,
+				0167D892172E74F500DC4B84 /* Tap view with accessibility label "volume_name_field".png in Resources */,
+				0167D894172E74F500DC4B84 /* Type the text "opt_tivoli_tsm_server_bin_sbkup01.dsm" into the view with accessibility label "volume_name_field".png in Resources */,
+				0167D896172E74F500DC4B84 /* Wait for tappable view with accessibility label "(null)".png in Resources */,
+				0167D898172E74F500DC4B84 /* Wait for view with accessibility label "Action".png in Resources */,
+				0167D89A172E74F500DC4B84 /* Wait for view with accessibility label "Command to be executed".png in Resources */,
+				0167D89C172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed" to be gone.png in Resources */,
+				0167D89E172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed".png in Resources */,
+				0167D8A0172E74F500DC4B84 /* Wait for view with accessibility label "Execute action" to be gone.png in Resources */,
+				0167D8A2172E74F500DC4B84 /* Wait for view with accessibility label "EXTERNALManager" to be gone.png in Resources */,
+				0167D8A4172E74F500DC4B84 /* Wait for view with accessibility label "library volumes".png in Resources */,
+				0167D8A6172E74F500DC4B84 /* Wait for view with accessibility label "StoragePoolVolumes".png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3389,6 +3487,24 @@
 				01196685170AE03200F0E37A /* ManagementClassActions.plist in Resources */,
 				01196687170AE03200F0E37A /* PolicySetActions.plist in Resources */,
 				0167D862172E594B00DC4B84 /* ClientScheduleActions.plist in Resources */,
+				0167D883172E74F500DC4B84 /* Tap view with accessibility label "(null)".png in Resources */,
+				0167D885172E74F500DC4B84 /* Tap view with accessibility label "Action".png in Resources */,
+				0167D887172E74F500DC4B84 /* Tap view with accessibility label "backup storagepool".png in Resources */,
+				0167D889172E74F500DC4B84 /* Tap view with accessibility label "Cancel editing parameter values".png in Resources */,
+				0167D88B172E74F500DC4B84 /* Tap view with accessibility label "define volume".png in Resources */,
+				0167D88D172E74F500DC4B84 /* Tap view with accessibility label "Done editing parameter values".png in Resources */,
+				0167D88F172E74F500DC4B84 /* Tap view with accessibility label "Numberofvolumes_field".png in Resources */,
+				0167D891172E74F500DC4B84 /* Tap view with accessibility label "volume_name_field".png in Resources */,
+				0167D893172E74F500DC4B84 /* Type the text "opt_tivoli_tsm_server_bin_sbkup01.dsm" into the view with accessibility label "volume_name_field".png in Resources */,
+				0167D895172E74F500DC4B84 /* Wait for tappable view with accessibility label "(null)".png in Resources */,
+				0167D897172E74F500DC4B84 /* Wait for view with accessibility label "Action".png in Resources */,
+				0167D899172E74F500DC4B84 /* Wait for view with accessibility label "Command to be executed".png in Resources */,
+				0167D89B172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed" to be gone.png in Resources */,
+				0167D89D172E74F500DC4B84 /* Wait for view with accessibility label "DEStroyed".png in Resources */,
+				0167D89F172E74F500DC4B84 /* Wait for view with accessibility label "Execute action" to be gone.png in Resources */,
+				0167D8A1172E74F500DC4B84 /* Wait for view with accessibility label "EXTERNALManager" to be gone.png in Resources */,
+				0167D8A3172E74F500DC4B84 /* Wait for view with accessibility label "library volumes".png in Resources */,
+				0167D8A5172E74F500DC4B84 /* Wait for view with accessibility label "StoragePoolVolumes".png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
