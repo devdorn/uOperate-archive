@@ -1828,7 +1828,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                [newServer setStatus:TsmServerStatusError];        
         }
         
-       [newServer setVersion:@"7"];
+       [newServer setVersion:@"6.3"];
+        
+        if (i % 1 == 0) {
+            [newServer setVersion:@"6.2"];
+        }
         
         if (i % 2 == 0) {
             [newServer setVersion:@"5.5"];
