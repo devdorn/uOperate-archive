@@ -39,7 +39,9 @@ CLIENT_SCHEDULES	WEEKOFMONTH			    VARCHAR	50	0	TRUE	Week of Month
         public string Options { get; set; }
         [TsmFieldContext("OBJECTS")]
         public string Objects { get; set; }
-
+        [TsmFieldContext("SUB_ACTION", Version="6.2")]
+        public string SubAction { get; set; }
+        
         public ClientSchedule() {
             this.OperationItemType = OperationItemType.ClientSchedule;
         }
