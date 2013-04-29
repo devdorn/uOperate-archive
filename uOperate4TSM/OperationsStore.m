@@ -1824,13 +1824,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
             [newServer setStatus:TsmServerStatusWarning];        
         }
 
-        if (i % 3 == 0) {
+        if (i % 5 == 0) {
                [newServer setStatus:TsmServerStatusError];        
         }
         
        [newServer setVersion:@"6.3"];
         
-        if (i % 1 == 0) {
+        if (i % 3 == 0) {
             [newServer setVersion:@"6.2"];
         }
         
@@ -2950,7 +2950,7 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
     
     for (int i = 0; i < 30; i++) {
         ClientSchedule *testItem = [[ClientSchedule alloc] init];
-        testItem.action = [self stringWithString:@"Action" andCounter:20 *i];
+        testItem.action = @"Archive";
         testItem.objects = [self stringWithString:@"Objects" andCounter:20 *i];
         testItem.options = [self stringWithString:@"Options" andCounter:20 *i];
         testItem.dayOfMonth = @"Friday";
@@ -2974,6 +2974,10 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         
         testItem.domainName = [self stringWithString:@"className" andCounter:20 *i];
+        
+        if (i % 2 == 0) {
+            testItem.action = @"Backup";
+        }
         
         if (i < 20) {
             testItem.domainName = @"STANDARD_0";

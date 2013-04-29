@@ -510,7 +510,7 @@
 						<key>Name</key>
 						<string>ACTion</string>
                         <key>UpdatePropertyName</key>
-						<string>active</string>
+						<string>action</string>
 						<key>PossibleValues</key>
 						<array>
                             <dict>
@@ -627,7 +627,7 @@
 						<key>Type</key>
 						<string>TextParameter</string>
                         <key>UpdatePropertyName</key>
-						<string>option</string>
+						<string>options</string>
 						<key>ValidationExpression</key>
 						<string>^'?"?((\-[A-Z0-9_]+=.+)\s)+"?'?$</string>
 					</dict>

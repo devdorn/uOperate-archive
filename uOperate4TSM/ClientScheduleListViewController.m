@@ -54,6 +54,80 @@
     return result;
 }
 
+- (BOOL)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:(OperationItemAction *)operationItemAction withChangedParameter:(OperationItemActionParameter *)parameter{
+    
+    BOOL result = [super operationItemActionParametersViewController:actionParametersViewController evaluateOperationItemActionParametersOfOperationItemAction:operationItemAction withChangedParameter:parameter];
+    
+    // update and define actions
+    if(operationItemAction.identifier == 60101
+       || operationItemAction.identifier == 60102) {
+        OperationItemActionParameter *schedStyle = [operationItemAction operationItemActionParameterForName:@"SCHEDStyle"];
+        BOOL enhanced = [Common string:schedStyle.content isEqualToString:@"Enhanced"];
+        
+        OperationItemActionParameter *monthParam = [operationItemAction operationItemActionParameterForName:@"MONth"];
+        OperationItemActionParameter *dayOfMonthParam = [operationItemAction operationItemActionParameterForName:@"DAYOFMonth"];
+        
+        OperationItemActionParameter *weekOfMonthParam = [operationItemAction operationItemActionParameterForName:@"WEEKofmonth"];
+        
+        if (!enhanced) {
+            monthParam.parameterValue = nil;
+            dayOfMonthParam.parameterValue = nil;
+            weekOfMonthParam.parameterValue = nil;
+        }
+        
+        monthParam.hidden = !enhanced;
+        dayOfMonthParam.hidden = !enhanced;
+        weekOfMonthParam.hidden = !enhanced;
+        
+        // filter values dependent on Action=Archive/Backup
+        OperationItemActionParameter *actionParam = [operationItemAction operationItemActionParameterForName:@"ACTion"];
+        OperationItemActionParameter *subActionParam = [operationItemAction operationItemActionParameterForName:@"SUBACTion"];
+        
+        if ([Common string:actionParam.content isEqualToString:@"Archive"] ||
+            [Common string:actionParam.content isEqualToString:@"Backup"]) {
+            subActionParam.hidden = NO;
+        
+            NSPredicate *actionPredicate = [NSPredicate predicateWithBlock:^BOOL(id evaluatedObject, NSDictionary *bindings) {
+                OperationItemActionParameterValue *val = evaluatedObject;
+                
+                if ([Common string:actionParam.content isEqualToString:@"Archive"]) {
+                    // remove parameter values "", SYSTEMState, VM
+                    if ([Common string:val.content isEqualToString:@"\"\""]
+                        || [Common string:val.content isEqualToString:@"SYSTEMState"]
+                        || [Common string:val.content isEqualToString:@"VM"]) {
+                        val.hidden = YES;
+                    }
+                } else {
+                     val.hidden = NO;
+                }
+                return YES;
+            }];
+            
+             [subActionParam.possibleValues filterUsingPredicate:actionPredicate];
+        } else {
+            subActionParam.hidden = YES;
+        }
+        
+        BOOL hasOptionalParameter = NO;
+        
+        // at least on optional parameter must be set
+        for (OperationItemActionParameterGroup *g in operationItemAction.parameterGroups) {
+            for (OperationItemActionParameter *p in g.parameters) {
+                if (!p.isRequired) {
+                    if (p.content) {
+                        hasOptionalParameter = YES;
+                    }
+                }
+            }
+        }
+        if (!hasOptionalParameter) {
+            result = NO;
+        }
+    }
+    
+    return result;
+}
+
 #pragma mark - Overrides
 - (void)postCommands:(NSArray *)commands withBlock:(void (^)(id, NSError *))block {
     // we have to add the domain name to every command

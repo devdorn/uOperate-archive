@@ -71,22 +71,24 @@
 -(void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
 
+    BOOL isValid = YES;
+    
     // let the responsable Controller (hopefully the guy we got the OperationItemAction in the first place) handle
     // connected parameter checks and let him disable parameters if necessary
     for (OperationItemActionParameterGroup *g in self.operationItemAction.parameterGroups) {
         for (OperationItemActionParameter *p in g.visibleParameters) {
-            [self validateParametersWithChangedParameter:p];
+           isValid &= [self validateParametersWithChangedParameter:p];
         }
     }
 
-    [self.executeButton setEnabled:self.operationItemAction.isValidForExecution];
+    self.executeButton.enabled =  isValid;
     
     if (self.executeButton.isEnabled) {
         self.executeButton.accessibilityLabel = @"Execute action";
     } else {
         self.executeButton.accessibilityLabel = @"Execute action disabled";
     }
-    
+
     // deletes nil values and set invalid values to nil
     [self.operationItemAction cleanValuesForParameters];
 
@@ -150,7 +152,7 @@
     }
 }
 
-- (void)validateParametersWithChangedParameter:(OperationItemActionParameter *)parameter {
+- (BOOL)validateParametersWithChangedParameter:(OperationItemActionParameter *)parameter {
     BOOL isValid = NO;
     
      if (self.delegate
@@ -161,20 +163,22 @@
        isValid = [self.delegate operationItemActionParametersViewController:self evaluateOperationItemActionParametersOfOperationItemAction:[self operationItemAction]
          withChangedParameter:parameter];
 
-       self.executeButton.enabled = self.operationItemAction.isValidForExecution && isValid;
-         
-       if (self.executeButton.isEnabled) {
-           self.executeButton.accessibilityLabel = @"Execute action";
-       } else {
-           self.executeButton.accessibilityLabel = @"Execute action disabled";
-       }
+       isValid = self.operationItemAction.isValidForExecution && isValid;
      }
+    
+    return isValid;
 }
 
 - (void)parameterValueChanged:(NSNotification *)notification {
     OperationItemActionParameter *parameter =  [[notification userInfo] objectForKey:kOperationItemActionParameter];
     
-    [self validateParametersWithChangedParameter:parameter];
+    self.executeButton.enabled =  [self validateParametersWithChangedParameter:parameter];
+    
+    if (self.executeButton.isEnabled) {
+        self.executeButton.accessibilityLabel = @"Execute action";
+    } else {
+        self.executeButton.accessibilityLabel = @"Execute action disabled";
+    }
     [[self tableView] reloadData];
 }
 
