@@ -998,13 +998,25 @@
 			<dict>
 				<key>Parameters</key>
 				<array>
+                    <dict>
+						<key>Name</key>
+						<string>new_domain_name</string>
+						<key>Type</key>
+						<string>DynamicListParameter</string>
+						<key>DataSourceKey</key>
+						<string>DomainList</string>
+						<key>Required</key>
+						<true/>
+						<key>NamelesParameter</key>
+						<true/>
+                        <key>UpdatePropertyName</key>
+						<string>domainName</string>
+					</dict>
 					<dict>
 						<key>Name</key>
 						<string>new_schedule_name</string>
 						<key>Type</key>
 						<string>StringParameter</string>
-						<key>Required</key>
-						<true/>
 						<key>NamelesParameter</key>
 						<true/>
 						<key>ValidationExpression</key>

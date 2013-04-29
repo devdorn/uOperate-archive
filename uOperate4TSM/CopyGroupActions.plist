@@ -170,7 +170,7 @@
                         <key>Type</key>
                         <string>DynamicListParameter</string>
                         <key>DataSourceKey</key>
-                        <string>GroupMemberNames</string>
+                        <string>GroupMemberNameList</string>
                         <key>Required</key>
                         <true />
                     </dict>

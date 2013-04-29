@@ -128,6 +128,26 @@
     return result;
 }
 
+- (void)operationItemActionParametersViewController:(OperationItemActionParametersViewController *)actionParametersViewController needsDataForOperationItemActionParameter:(OperationItemActionParameter *)parameter
+                                          withBlock:(void (^)(id data, NSError * error))block {
+    
+    if ([Common string:parameter.dataSourceKey isEqualToString:kDataSourceKeyDomainList]) {
+        [[OperationsStore sharedStore] loadOperationItemsForServer:self.currentServer
+                                              withOperationItemTyp:OperationItemTypeDomain
+                                                 withRequestFilter:nil
+                                             withRequestIdentifier:self
+                                                          andBlock:^(id data, NSUInteger recordCount, NSUInteger maxFilteredRecordCount, NSError *error)
+         {
+             if (!error) {
+                 block(data, error);
+             }
+         }];
+    } else {
+        block(nil, [self errorForWrongDataSourceKey:parameter.dataSourceKey]);
+    }
+}
+
+
 #pragma mark - Overrides
 - (void)postCommands:(NSArray *)commands withBlock:(void (^)(id, NSError *))block {
     // we have to add the domain name to every command
@@ -135,7 +155,13 @@
     for (NSString *commandString in commands) {
         NSString *command = [NSString stringWithFormat:commandString,
                              self.currentDomain.domainName];
-        [newCommands addObject:[command stringByAppendingString:@" Type=Client"]];
+
+        // hack for copy! NO Type for copy
+        if ([command hasPrefix:@"COPy"]) {
+            [newCommands addObject:command];
+        } else {
+            [newCommands addObject:[command stringByAppendingString:@" Type=Client"]];
+        }
     }
     
     [super postCommands:newCommands withBlock:block];
