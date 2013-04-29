@@ -15,6 +15,7 @@
 @property (nonatomic, strong) Domain *domain;
 
 @property (nonatomic, copy) NSString *action;
+@property (nonatomic, copy) NSString *subAction;
 @property (nonatomic, copy) NSString *domainName;
 @property (nonatomic, copy) NSString *objects;
 @property (nonatomic, copy) NSString *options;

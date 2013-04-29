@@ -45,42 +45,147 @@
 				<array>
 					<dict>
 						<key>Name</key>
-						<string>CMD</string>
-						<key>Type</key>
-						<string>TextParameter</string>
-						<key>Required</key>
-						<true/>
-						<key>Information</key>
-						<string>max. 512 characters</string>
-						<key>ValidationExpression</key>
-						<string>^.{1,512}$</string>
-					</dict>
-				</array>
-			</dict>
-			<dict>
-				<key>Parameters</key>
-				<array>
-					<dict>
-						<key>Name</key>
-						<string>ACTIVE</string>
+						<string>ACTion</string>
 						<key>PossibleValues</key>
 						<array>
-							<dict>
+                            <dict>
 								<key>Value</key>
-								<string>Yes</string>
+								<string>Incremental</string>
 							</dict>
-							<dict>
+                            <dict>
 								<key>Value</key>
-								<string>No</string>
+								<string>Selective</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Archive</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Backup</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>FASTBack</string>
+                                <key>VersionRange</key>
+                                <array>
+                                    <string>6.3</string>
+                                </array>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>SYSTEMSTate</string>
+                                <key>VersionRange</key>
+                                <array>
+                                    <string>6.3</string>
+                                </array>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>VM</string>
+                                <key>VersionRange</key>
+                                <array>
+                                    <string>6.3</string>
+                                </array>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>REStore</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>RETrieve</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>IMAGEBACkup</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>IMAGEREStore</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Command</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Macro</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Deploy</string>
+                                <key>VersionRange</key>
+                                <array>
+                                    <string>6.3</string>
+                                </array>
 							</dict>
 						</array>
 					</dict>
 					<dict>
 						<key>Name</key>
+						<string>SUBACTion</string>
+                        <key>VersionRange</key>
+                        <array>
+                            <string>6.2</string>
+                        </array>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>""</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>FASTBack</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>SYSTEMState</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>VM</string>
+							</dict>
+						</array>
+					</dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+					<dict>
+						<key>Name</key>
+						<string>OPTions</string>
+						<key>Type</key>
+						<string>TextParameter</string>
+						<key>ValidationExpression</key>
+						<string>^'?"?((\-[A-Z0-9_]+=.+)\s)+"?'?$</string>
+					</dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+					<dict>
+						<key>Name</key>
+						<string>OBJects</string>
+						<key>Type</key>
+						<string>TextParameter</string>
+						<key>ValidationExpression</key>
+						<string>^'?"?(.+)\s){1,20}"?'?$</string>
+					</dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+					<dict>
+						<key>Name</key>
 						<string>PRIority</string>
 						<key>Type</key>
 						<string>NumericParameter</string>
-						<key>Information</key>
+                        <key>Information</key>
 						<string>1-10</string>
 						<key>ValidationExpression</key>
 						<string>^([1-9]|10)$</string>
@@ -403,38 +508,149 @@
 				<array>
 					<dict>
 						<key>Name</key>
-						<string>CMD</string>
+						<string>ACTion</string>
+                        <key>UpdatePropertyName</key>
+						<string>active</string>
+						<key>PossibleValues</key>
+						<array>
+                            <dict>
+								<key>Value</key>
+								<string>Incremental</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Selective</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Archive</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Backup</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>FASTBack</string>
+                                <key>VersionRange</key>
+                                <array>
+                                    <string>6.3</string>
+                                </array>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>SYSTEMSTate</string>
+                                <key>VersionRange</key>
+                                <array>
+                                    <string>6.3</string>
+                                </array>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>VM</string>
+                                <key>VersionRange</key>
+                                <array>
+                                    <string>6.3</string>
+                                </array>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>REStore</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>RETrieve</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>IMAGEBACkup</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>IMAGEREStore</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Command</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Macro</string>
+							</dict>
+                            <dict>
+								<key>Value</key>
+								<string>Deploy</string>
+                                <key>VersionRange</key>
+                                <array>
+                                    <string>6.3</string>
+                                </array>
+							</dict>
+						</array>
+					</dict>
+					<dict>
+						<key>Name</key>
+						<string>SUBACTion</string>
+                        <key>UpdatePropertyName</key>
+						<string>subAction</string>
+                        <key>VersionRange</key>
+                        <array>
+                            <string>6.2</string>
+                        </array>
+						<key>PossibleValues</key>
+						<array>
+							<dict>
+								<key>Value</key>
+								<string>""</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>FASTBack</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>SYSTEMState</string>
+							</dict>
+							<dict>
+								<key>Value</key>
+								<string>VM</string>
+							</dict>
+						</array>
+					</dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+					<dict>
+						<key>Name</key>
+						<string>OPTions</string>
 						<key>Type</key>
 						<string>TextParameter</string>
-						<key>UpdatePropertyName</key>
-						<string>command</string>
-						<key>Information</key>
-						<string>max. 512 characters</string>
+                        <key>UpdatePropertyName</key>
+						<string>option</string>
 						<key>ValidationExpression</key>
-						<string>^.{1,512}$</string>
+						<string>^'?"?((\-[A-Z0-9_]+=.+)\s)+"?'?$</string>
+					</dict>
+				</array>
+			</dict>
+            <dict>
+				<key>Parameters</key>
+				<array>
+					<dict>
+						<key>Name</key>
+						<string>OBJects</string>
+						<key>Type</key>
+						<string>TextParameter</string>
+                        <key>UpdatePropertyName</key>
+						<string>objects</string>
+						<key>ValidationExpression</key>
+						<string>^'?"?(.+)\s){1,20}"?'?$</string>
 					</dict>
 				</array>
 			</dict>
 			<dict>
 				<key>Parameters</key>
 				<array>
-					<dict>
-						<key>Name</key>
-						<string>ACTIVE</string>
-						<key>UpdatePropertyName</key>
-						<string>active</string>
-						<key>PossibleValues</key>
-						<array>
-							<dict>
-								<key>Value</key>
-								<string>Yes</string>
-							</dict>
-							<dict>
-								<key>Value</key>
-								<string>No</string>
-							</dict>
-						</array>
-					</dict>
 					<dict>
 						<key>Name</key>
 						<string>PRIority</string>
