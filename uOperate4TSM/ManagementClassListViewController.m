@@ -94,6 +94,17 @@
 }
 
 #pragma mark - Overrides
+
+- (NSArray *)operationItemActionsForSelectedOperationItems {
+    if (self.currentPolicySet.isActive) {
+        // no actions on children of "Active" PolicySet!
+        return [NSArray array];
+    } else {
+        return [super operationItemActionsForSelectedOperationItems];
+    }
+}
+
+
 - (void)postCommands:(NSArray *)commands withBlock:(void (^)(id, NSError *))block {
     // we have to add the domain and policy set name to every command with defined format string
     // 

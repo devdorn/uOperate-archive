@@ -580,6 +580,13 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                           withRequestIdentifier:requestIdentifier andBlock:block];
             break;
         }
+           
+        case OperationItemTypeClientSchedule: {
+            [self loadClientSchedulesForServer:server
+                               withRequestFilter:requestFilter
+                           withRequestIdentifier:requestIdentifier andBlock:block];
+            break;
+        }
             
         default:{
             NSError *error = [NSError
@@ -1105,6 +1112,29 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                          usingBlock:block];
 }
 
+
+#pragma mark - Clientschedule
+- (void)loadClientSchedulesForServer:(TsmServer *)server
+                  withRequestFilter:(RequestFilter *)requestFilter
+              withRequestIdentifier:(id)requestIdentifier
+                           andBlock:(void (^)(id data, NSUInteger maxRecordCount, NSUInteger maxFilteredRecordCount, NSError *error))block {
+    
+    if ([[SettingsManager sharedManager] useDemoData]){
+        // just want the block to run during the next iteration of the main loop
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSMutableArray *data = [[OperationsStore sharedStore] dummyClientSchedulesForServer:server];
+            NSArray *filteredData = [Common filterArray:data usingRequestFilter:requestFilter];
+            block(filteredData, data.count, filteredData.count, nil);
+        }];
+        return;
+    }
+    
+    [self loadObjectsAtResourcePath:[self ressourcePathForServer:server withPath:[self ressourcePathForOperationItemTyp:OperationItemTypeClientSchedule]]
+                         withServer:server
+                  withRequestFilter:requestFilter
+              withRequestIdentifier:requestIdentifier
+                         usingBlock:block];
+}
 
 #pragma mark - Helper
 
@@ -1798,7 +1828,11 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
                [newServer setStatus:TsmServerStatusError];        
         }
         
-       [newServer setVersion:@"7"];
+       [newServer setVersion:@"6.3"];
+        
+        if (i % 1 == 0) {
+            [newServer setVersion:@"6.2"];
+        }
         
         if (i % 2 == 0) {
             [newServer setVersion:@"5.5"];
@@ -2904,6 +2938,51 @@ withRequestIdentifier:(id)requestIdentifier andBlock:(void (^)(id data, NSError 
         
         testItem.cpyGroups = cpyGroups;
 
+        [result addObject:testItem];
+    }
+    
+    return result;
+}
+
+
+- (NSMutableArray *)dummyClientSchedulesForServer:(TsmServer *)server{
+    NSMutableArray *result = [[NSMutableArray alloc]init];
+    
+    for (int i = 0; i < 30; i++) {
+        ClientSchedule *testItem = [[ClientSchedule alloc] init];
+        testItem.action = [self stringWithString:@"Action" andCounter:20 *i];
+        testItem.objects = [self stringWithString:@"Objects" andCounter:20 *i];
+        testItem.options = [self stringWithString:@"Options" andCounter:20 *i];
+        testItem.dayOfMonth = @"Friday";
+        testItem.dayOfWeek = @"Firday";
+        testItem.duration = i;
+        testItem.durationUnits = [self stringWithString:@"DurationUnits" andCounter:20 *i];
+        testItem.expiration = [[NSDate alloc] init];
+        testItem.lastUpdate = [[NSDate alloc] init];
+        testItem.lastUpdateBy = [self stringWithString:@"LastUpdateBy" andCounter:20 *i];
+        testItem.month = @"April";
+        testItem.period = i;
+        testItem.periodUnits = [self stringWithString:@"PeriodUnits" andCounter:20 *i];
+        testItem.priority = i;
+        testItem.profile = [self stringWithString:@"Profil" andCounter:20 *i];
+        testItem.scheduleDescription =  [self dummyStringWithLength:100];
+        testItem.scheduleName = [self stringWithString:@"ScheduleName" andCounter:20 *i];
+        testItem.scheduleStyle = [self stringWithString:@"ScheduleStyle" andCounter:20 *i];
+        testItem.startDate = [[NSDate alloc] init];
+        testItem.startTime = [[NSDate alloc] init];
+        testItem.weekOfMonth = @"First";
+        
+        
+        testItem.domainName = [self stringWithString:@"className" andCounter:20 *i];
+        
+        if (i < 20) {
+            testItem.domainName = @"STANDARD_0";
+        }
+        
+        testItem.server = server;
+        testItem.name = testItem.title;
+        testItem.itemKeys = @{ @"Name" : [self stringWithString:testItem.name andCounter:20 *i]  };
+        
         [result addObject:testItem];
     }
     

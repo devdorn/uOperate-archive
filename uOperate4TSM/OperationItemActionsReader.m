@@ -568,7 +568,9 @@
         case OperationItemTypeManagementClass:
             plistName = @"ManagementClassActions";
             break;
-            
+        case OperationItemTypeClientSchedule:
+            plistName = @"ClientScheduleActions";
+            break;
         default:
             plistName = @"unknown";
             break;

@@ -241,6 +241,12 @@
 		0163633B16313F80002CFA54 /* next_btn@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0163633816313F80002CFA54 /* next_btn@2x.png */; };
 		0163633C16313F80002CFA54 /* next_btn_selected@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 0163633916313F80002CFA54 /* next_btn_selected@2x.png */; };
 		0166BFCF15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */; };
+		0167D862172E594B00DC4B84 /* ClientScheduleActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0167D861172E594B00DC4B84 /* ClientScheduleActions.plist */; };
+		0167D863172E594B00DC4B84 /* ClientScheduleActions.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0167D861172E594B00DC4B84 /* ClientScheduleActions.plist */; };
+		0167D86A172E5E4800DC4B84 /* DomainsMenuForClientSchedulesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0167D869172E5E4700DC4B84 /* DomainsMenuForClientSchedulesViewController.m */; };
+		0167D86B172E5E4800DC4B84 /* DomainsMenuForClientSchedulesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0167D869172E5E4700DC4B84 /* DomainsMenuForClientSchedulesViewController.m */; };
+		0167D86E172E5F6100DC4B84 /* ClientScheduleListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0167D86D172E5F5A00DC4B84 /* ClientScheduleListViewController.m */; };
+		0167D86F172E5F6100DC4B84 /* ClientScheduleListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0167D86D172E5F5A00DC4B84 /* ClientScheduleListViewController.m */; };
 		0168541915FF5E49008ADAD6 /* PopoverBackgroundView.m in Sources */ = {isa = PBXBuildFile; fileRef = 0168541815FF5E48008ADAD6 /* PopoverBackgroundView.m */; };
 		01687AEE15E7CC6C004DFBFC /* Session.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AED15E7CC6C004DFBFC /* Session.m */; };
 		01687AF115EBB9EF004DFBFC /* CredentialStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 01687AF015EBB9EF004DFBFC /* CredentialStore.m */; };
@@ -1210,6 +1216,11 @@
 		0163633916313F80002CFA54 /* next_btn_selected@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "next_btn_selected@2x.png"; sourceTree = "<group>"; };
 		0166BFCD15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CheckOutLibVolumeVolumeNameViewController.h; sourceTree = "<group>"; };
 		0166BFCE15B96F0B009C5740 /* CheckOutLibVolumeVolumeNameViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CheckOutLibVolumeVolumeNameViewController.m; sourceTree = "<group>"; };
+		0167D861172E594B00DC4B84 /* ClientScheduleActions.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = ClientScheduleActions.plist; sourceTree = "<group>"; };
+		0167D868172E5E4600DC4B84 /* DomainsMenuForClientSchedulesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DomainsMenuForClientSchedulesViewController.h; sourceTree = "<group>"; };
+		0167D869172E5E4700DC4B84 /* DomainsMenuForClientSchedulesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DomainsMenuForClientSchedulesViewController.m; sourceTree = "<group>"; };
+		0167D86C172E5F5400DC4B84 /* ClientScheduleListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClientScheduleListViewController.h; sourceTree = "<group>"; };
+		0167D86D172E5F5A00DC4B84 /* ClientScheduleListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClientScheduleListViewController.m; sourceTree = "<group>"; };
 		0168541715FF5E48008ADAD6 /* PopoverBackgroundView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverBackgroundView.h; sourceTree = "<group>"; };
 		0168541815FF5E48008ADAD6 /* PopoverBackgroundView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PopoverBackgroundView.m; sourceTree = "<group>"; };
 		01687AEC15E7CC6C004DFBFC /* Session.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Session.h; sourceTree = "<group>"; };
@@ -1844,6 +1855,7 @@
 				0119667F170AE03200F0E37A /* ManagementClassActions.plist */,
 				01196680170AE03200F0E37A /* PolicySetActions.plist */,
 				015A22E516EF4BAF00356B21 /* AdminScheduleActions.plist */,
+				0167D861172E594B00DC4B84 /* ClientScheduleActions.plist */,
 				015CB9DE16E9E48900A92169 /* StoragePoolSpaceTriggerActions.plist */,
 				0185921116DCE9E900A3B9AC /* StoragePoolVolumeActions.plist */,
 				01FF5A1815B2F32F00D6C318 /* TestActions.plist */,
@@ -2174,6 +2186,10 @@
 				01822BD116F89A1D00C63354 /* ServerGroupListViewController.m */,
 				011966A1170B1AF000F0E37A /* DomainsMenuForManagementClassViewController.h */,
 				011966A2170B1AF400F0E37A /* DomainsMenuForManagementClassViewController.m */,
+				0167D868172E5E4600DC4B84 /* DomainsMenuForClientSchedulesViewController.h */,
+				0167D869172E5E4700DC4B84 /* DomainsMenuForClientSchedulesViewController.m */,
+				0167D86C172E5F5400DC4B84 /* ClientScheduleListViewController.h */,
+				0167D86D172E5F5A00DC4B84 /* ClientScheduleListViewController.m */,
 			);
 			name = OperationItemViewController;
 			sourceTree = "<group>";
@@ -3129,6 +3145,7 @@
 				01196684170AE03200F0E37A /* DomainActions.plist in Resources */,
 				01196686170AE03200F0E37A /* ManagementClassActions.plist in Resources */,
 				01196688170AE03200F0E37A /* PolicySetActions.plist in Resources */,
+				0167D863172E594B00DC4B84 /* ClientScheduleActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3371,6 +3388,7 @@
 				01196683170AE03200F0E37A /* DomainActions.plist in Resources */,
 				01196685170AE03200F0E37A /* ManagementClassActions.plist in Resources */,
 				01196687170AE03200F0E37A /* PolicySetActions.plist in Resources */,
+				0167D862172E594B00DC4B84 /* ClientScheduleActions.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3630,6 +3648,8 @@
 				011966B0170B1CA900F0E37A /* DomainsMenuForManagementClassesViewController.m in Sources */,
 				011966B4170B1D1400F0E37A /* PolicySetsMenuForManagementClassesViewController.m in Sources */,
 				01955473170C2F44001F30AF /* CopyGroup.m in Sources */,
+				0167D86B172E5E4800DC4B84 /* DomainsMenuForClientSchedulesViewController.m in Sources */,
+				0167D86F172E5F6100DC4B84 /* ClientScheduleListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3812,6 +3832,8 @@
 				011966AF170B1CA900F0E37A /* DomainsMenuForManagementClassesViewController.m in Sources */,
 				011966B3170B1D1400F0E37A /* PolicySetsMenuForManagementClassesViewController.m in Sources */,
 				01955472170C2F44001F30AF /* CopyGroup.m in Sources */,
+				0167D86A172E5E4800DC4B84 /* DomainsMenuForClientSchedulesViewController.m in Sources */,
+				0167D86E172E5F6100DC4B84 /* ClientScheduleListViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4079,6 +4101,7 @@
 		01BBAAB8156646BD007C0154 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "uOperate4TSM/uOperate4TSM-Prefix.pch";
 				HEADER_SEARCH_PATHS = "\"$(BUILT_PRODUCTS_DIR)/../../Headers\"";
@@ -4089,6 +4112,7 @@
 					"-all_load",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -4097,6 +4121,7 @@
 		01BBAAB9156646BD007C0154 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "uOperate4TSM/uOperate4TSM-Prefix.pch";
 				HEADER_SEARCH_PATHS = "\"$(BUILT_PRODUCTS_DIR)/../../Headers\"";
@@ -4107,6 +4132,7 @@
 					"-all_load",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
