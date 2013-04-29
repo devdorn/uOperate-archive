@@ -8,8 +8,11 @@
 
 #import <Foundation/Foundation.h>
 #import "BaseTsmSchedule.h"
+#import "Domain.h"
 
 @interface ClientSchedule : BaseTsmSchedule
+
+@property (nonatomic, strong) Domain *domain;
 
 @property (nonatomic, copy) NSString *action;
 @property (nonatomic, copy) NSString *domainName;

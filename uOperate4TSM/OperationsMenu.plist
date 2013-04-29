@@ -255,16 +255,6 @@
 				<key>ViewController</key>
 				<string>DomainsMenuForManagementClassesViewController</string>
 			</dict>
-			<dict>
-				<key>Identifier</key>
-				<integer>50400</integer>
-				<key>SortOrder</key>
-				<integer>3</integer>
-				<key>Title</key>
-				<string>Client Schedules</string>
-				<key>ViewController</key>
-				<string>ClientScheduleListViewController</string>
-			</dict>
 		</array>
 	</dict>
 	<dict>
@@ -276,15 +266,15 @@
 		<integer>4</integer>
 		<key>MenuOperations</key>
 		<array>
-			<dict>
+            <dict>
 				<key>Identifier</key>
 				<integer>60100</integer>
 				<key>SortOrder</key>
 				<integer>0</integer>
 				<key>Title</key>
-				<string>Client Nodes</string>
+				<string>Client Schedules</string>
 				<key>ViewController</key>
-				<string>ClientNodeListViewController</string>
+				<string>DomainsMenuForClientSchedulesViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>
@@ -292,9 +282,9 @@
 				<key>SortOrder</key>
 				<integer>1</integer>
 				<key>Title</key>
-				<string>Associations</string>
+				<string>Client Nodes</string>
 				<key>ViewController</key>
-				<string>AssociationListViewController</string>
+				<string>ClientNodeListViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>
@@ -302,9 +292,9 @@
 				<key>SortOrder</key>
 				<integer>2</integer>
 				<key>Title</key>
-				<string>Collation Groups and Members</string>
+				<string>Associations</string>
 				<key>ViewController</key>
-				<string>CollationGroupListViewController</string>
+				<string>AssociationListViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>
@@ -312,15 +302,25 @@
 				<key>SortOrder</key>
 				<integer>3</integer>
 				<key>Title</key>
+				<string>Collation Groups and Members</string>
+				<key>ViewController</key>
+				<string>CollationGroupListViewController</string>
+			</dict>
+			<dict>
+				<key>Identifier</key>
+				<integer>60500</integer>
+				<key>SortOrder</key>
+				<integer>4</integer>
+				<key>Title</key>
 				<string>Client Option Sets</string>
 				<key>ViewController</key>
 				<string>ClientOptionSetListViewController</string>
 			</dict>
 			<dict>
 				<key>Identifier</key>
-				<integer>50500</integer>
+				<integer>60600</integer>
 				<key>SortOrder</key>
-				<integer>4</integer>
+				<integer>5</integer>
 				<key>Title</key>
 				<string>Backup and Restore Nodes (NAS)</string>
 				<key>ViewController</key>

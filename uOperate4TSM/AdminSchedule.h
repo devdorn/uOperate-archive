@@ -7,7 +7,6 @@
 //
 
 #import <Foundation/Foundation.h>
-
 #import "BaseTsmSchedule.h"
 
 @interface AdminSchedule : BaseTsmSchedule
