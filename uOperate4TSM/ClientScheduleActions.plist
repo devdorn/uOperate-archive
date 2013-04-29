@@ -159,8 +159,8 @@
 						<string>OPTions</string>
 						<key>Type</key>
 						<string>TextParameter</string>
-						<key>ValidationExpression</key>
-						<string>^'?"?((\-[A-Z0-9_]+=.+)\s)+"?'?$</string>
+						<!--<key>ValidationExpression</key>
+						<string>^'?"?((\-[A-Z0-9_]+=.+)\s)+"?'?$</string>-->
 					</dict>
 				</array>
 			</dict>
@@ -172,8 +172,8 @@
 						<string>OBJects</string>
 						<key>Type</key>
 						<string>TextParameter</string>
-						<key>ValidationExpression</key>
-						<string>^'?"?(.+)\s){1,20}"?'?$</string>
+						<!--<key>ValidationExpression</key>
+						<string>^'?"?(.+)\s){1,20}"?'?$</string>-->
 					</dict>
 				</array>
 			</dict>
@@ -628,8 +628,8 @@
 						<string>TextParameter</string>
                         <key>UpdatePropertyName</key>
 						<string>options</string>
-						<key>ValidationExpression</key>
-						<string>^'?"?((\-[A-Z0-9_]+=.+)\s)+"?'?$</string>
+						<!--<key>ValidationExpression</key>
+						<string>^'?"?((\-[A-Z0-9_]+=.+)\s)+"?'?$</string>-->
 					</dict>
 				</array>
 			</dict>
@@ -643,8 +643,8 @@
 						<string>TextParameter</string>
                         <key>UpdatePropertyName</key>
 						<string>objects</string>
-						<key>ValidationExpression</key>
-						<string>^'?"?(.+)\s){1,20}"?'?$</string>
+						<!--<key>ValidationExpression</key>
+						<string>^'?"?(.+)\s){1,20}"?'?$</string>-->
 					</dict>
 				</array>
 			</dict>
