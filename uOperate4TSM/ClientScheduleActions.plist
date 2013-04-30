@@ -1011,6 +1011,8 @@
 						<true/>
                         <key>UpdatePropertyName</key>
 						<string>domainName</string>
+                        <key>MaximumSelectionCount</key>
+                        <integer>1</integer>
 					</dict>
 					<dict>
 						<key>Name</key>

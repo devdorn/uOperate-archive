@@ -17,10 +17,6 @@
     return OperationItemTypeBuCopyGroup;
 }
 
-+ (NSArray *)entitySortColumnTitles {
-    return [[NSMutableArray alloc] init];
-}
-
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
     
     
@@ -40,11 +36,6 @@
 
 - (OperationItemType)operationItemType {
     return [BuCopyGroup operationItemTypeForClass];
-}
-
-- (NSArray *)labelValueListFromObject {
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-    return result;
 }
 
 @end

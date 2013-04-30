@@ -105,8 +105,5 @@
     return [ServerOption operationItemTypeForClass];
 }
 
-- (NSArray *)labelValueListFromObject {
-    return nil;
-}
 
 @end

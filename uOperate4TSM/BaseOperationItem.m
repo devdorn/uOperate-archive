@@ -12,8 +12,6 @@
 @implementation BaseOperationItem
 
 + (NSArray *)entitySortColumnTitles {
-    [NSException raise:@"Unimplemented"
-                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
 
@@ -36,14 +34,10 @@
 }
 
 + (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSNumber *)version {
-    [NSException raise:@"Unimplemented"
-                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
 
 - (NSArray *)labelValueListFromObject {
-    [NSException raise:@"Unimplemented"
-                format:ERROR_STRING, NSStringFromSelector(_cmd)];
     return [NSArray array];
 }
 

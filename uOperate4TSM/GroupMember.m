@@ -14,15 +14,6 @@
     return OperationItemTypeGroupMember;
 }
 
-+ (NSArray *)entitySortColumnTitles {
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-    return result;
-}
-
-+ (NSArray *)operationItemActionsForOperationItems:(NSArray *)operationItems andVersion:(NSString *)version {
-    return nil;
-}
-
 - (NSString *)title {
     return self.memberName;
 }
@@ -31,10 +22,5 @@
     return [GroupMember operationItemTypeForClass];
 }
 
-- (NSArray *)labelValueListFromObject {
-    NSMutableArray *result = [[NSMutableArray alloc] init];
-    
-    return result;
-}
 
 @end
