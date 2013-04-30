@@ -90,7 +90,8 @@
     }
 
     // deletes nil values and set invalid values to nil
-    [self.operationItemAction cleanValuesForParameters];
+    // TODO: really necessary?
+//    [self.operationItemAction cleanValuesForParameters];
 
     [[self tableView] reloadData];
     

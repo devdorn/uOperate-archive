@@ -69,15 +69,24 @@
         
         OperationItemActionParameter *weekOfMonthParam = [operationItemAction operationItemActionParameterForName:@"WEEKofmonth"];
         
+        monthParam.hidden = !enhanced;
+        dayOfMonthParam.hidden = !enhanced;
+        weekOfMonthParam.hidden = !enhanced;
+        
         if (!enhanced) {
             monthParam.parameterValue = nil;
             dayOfMonthParam.parameterValue = nil;
             weekOfMonthParam.parameterValue = nil;
+        } else {
+            // validation weekOfMonth in enhanced mode
+            OperationItemActionParameter *dayOfweek = [operationItemAction operationItemActionParameterForName:@"DAYofweek"];
+            weekOfMonthParam.validParameterValue = YES;
+            if ([Common string:dayOfweek.content isEqualToString:@"WEEKDay"]
+                || [Common string:dayOfweek.content isEqualToString:@"WEEKEnd"]) {
+                weekOfMonthParam.validParameterValue = ([Common string:weekOfMonthParam.content isEqualToString:@"FIrst"]
+                                                        || [Common string:weekOfMonthParam.content isEqualToString:@"Last"]);
+            }
         }
-        
-        monthParam.hidden = !enhanced;
-        dayOfMonthParam.hidden = !enhanced;
-        weekOfMonthParam.hidden = !enhanced;
         
         // filter values dependent on Action=Archive/Backup
         OperationItemActionParameter *actionParam = [operationItemAction operationItemActionParameterForName:@"ACTion"];

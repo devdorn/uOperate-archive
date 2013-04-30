@@ -212,6 +212,9 @@
 }
 
 + (BOOL)string:(NSString *)firstString isEqualToString:(NSString *)secondString {
+    if ((firstString && !secondString) || (!firstString && secondString)) {
+        return NO;
+    }
     return ([[firstString lowercaseString] isEqualToString:[secondString lowercaseString]]);
 }
 
