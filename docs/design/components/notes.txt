@@ -1,0 +1,4 @@
+Server headline 17, fett
+sublines 12
+selected font color = #2d3030
+default font color white, shadow up 2px 90° 35% black opacity
